@@ -415,6 +415,64 @@ RSpec.describe AutoAssignment::AssignmentService do
       end
     end
 
+    context 'with distribution settings' do
+      before do
+        create(:inbox_member, inbox: inbox, user: agent2)
+        allow(OnlineStatusTracker).to receive(:get_available_users)
+          .and_return({ agent.id.to_s => 'online', agent2.id.to_s => 'online' })
+      end
+
+      it 'skips agents who reached the simultaneous conversation limit' do
+        inbox.update!(auto_assignment_config: { 'max_assignment_limit' => 1 })
+        create(:conversation, inbox: inbox, assignee: agent, status: :open)
+        waiting = create(:conversation, inbox: inbox, assignee: nil, status: :open)
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(waiting.reload.assignee).to eq(agent2)
+      end
+
+      it 'leaves the conversation in the queue when every agent is at the limit' do
+        inbox.update!(auto_assignment_config: { 'max_assignment_limit' => 1 })
+        create(:conversation, inbox: inbox, assignee: agent, status: :open)
+        create(:conversation, inbox: inbox, assignee: agent2, status: :open)
+        waiting = create(:conversation, inbox: inbox, assignee: nil, status: :open)
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(waiting.reload.assignee).to be_nil
+      end
+
+      it 'gives the conversation to the lowest score in score mode' do
+        inbox.update!(auto_assignment_config: { 'distribution_mode' => 'score' })
+        create(:reporting_event, account: account, inbox: inbox, user: agent, conversation: nil, name: 'conversation_resolved')
+        waiting = create(:conversation, inbox: inbox, assignee: nil, status: :open)
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(waiting.reload.assignee).to eq(agent2)
+      end
+
+      it 'schedules the response timeout for the assigned agent' do
+        inbox.update!(auto_assignment_config: { 'response_timeout_minutes' => 3 })
+        create(:conversation, inbox: inbox, assignee: nil, status: :open)
+
+        expect { service.perform_bulk_assignment(limit: 1) }.to have_enqueued_job(AutoAssignment::ResponseTimeoutJob)
+      end
+
+      it 'prefers another agent after a response timeout' do
+        waiting = create(:conversation, inbox: inbox, assignee: nil, status: :open)
+        skipped_key = format(Redis::Alfred::AUTO_ASSIGNMENT_SKIPPED_AGENT_KEY, conversation_id: waiting.id)
+        Redis::Alfred.setex(skipped_key, agent.id, 1.hour)
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(waiting.reload.assignee).to eq(agent2)
+      ensure
+        Redis::Alfred.delete(skipped_key)
+      end
+    end
+
     context 'with team assignments' do
       let(:team) { create(:team, account: account, allow_auto_assign: true) }
       let(:team_member) { create(:user, account: account, role: :agent, availability: :online) }

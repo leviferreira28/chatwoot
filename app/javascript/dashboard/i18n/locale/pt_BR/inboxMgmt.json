@@ -1446,7 +1446,15 @@
     "AUTO_ASSIGNMENT": {
       "MAX_ASSIGNMENT_LIMIT": "Limite de atribuição automática",
       "MAX_ASSIGNMENT_LIMIT_RANGE_ERROR": "Por favor, insira um valor maior que 0",
-      "MAX_ASSIGNMENT_LIMIT_SUB_TEXT": "Limitar o número máximo de conversas desta caixa de entrada que pode ser atribuído automaticamente a um agente"
+      "MAX_ASSIGNMENT_LIMIT_SUB_TEXT": "Limitar o número máximo de conversas desta caixa de entrada que pode ser atribuído automaticamente a um agente",
+      "DISTRIBUTION_MODE": {
+        "LABEL": "Formato de distribuição",
+        "ROUND_ROBIN": "Rodízio",
+        "SCORE": "Menor pontuação do dia",
+        "SUB_TEXT": "Rodízio alterna entre os atendentes. Menor pontuação envia a conversa para o atendente com menos pontos no dia: cada conversa em andamento vale 1 ponto e cada conversa resolvida hoje vale 2 pontos."
+      },
+      "RESPONSE_TIMEOUT": "Tempo limite para responder (minutos)",
+      "RESPONSE_TIMEOUT_SUB_TEXT": "Se o atendente não responder dentro desse tempo após receber a conversa automaticamente, ela volta para a fila e é oferecida a outro atendente. Deixe em branco para desativar."
     },
     "ASSIGNMENT": {
       "TITLE": "Atribuição de conversa",

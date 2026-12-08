@@ -99,6 +99,8 @@ module Redis::RedisKeys
   ASSIGNMENT_KEY = 'ASSIGNMENT::%<inbox_id>d::AGENT::%<agent_id>d'.freeze
   # At-most-one AssignmentJob per inbox in-flight (queued or running); further enqueues are skipped
   AUTO_ASSIGNMENT_IN_FLIGHT_KEY = 'AUTO_ASSIGNMENT_IN_FLIGHT::%<inbox_id>d'.freeze
+  # Agent whose auto-assigned conversation timed out without a reply; skipped when it is redistributed
+  AUTO_ASSIGNMENT_SKIPPED_AGENT_KEY = 'AUTO_ASSIGNMENT_SKIPPED_AGENT::%<conversation_id>d'.freeze
 
   ## Account Onboarding
   ACCOUNT_ONBOARDING_ENRICHMENT = 'ONBOARDING_ENRICHMENT::%<account_id>d'.freeze

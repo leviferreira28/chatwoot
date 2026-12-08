@@ -15,6 +15,7 @@ import SettingsToggleSection from 'dashboard/components-next/Settings/SettingsTo
 import DropdownMenu from 'dashboard/components-next/dropdown-menu/DropdownMenu.vue';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
 import TagInput from 'dashboard/components-next/taginput/TagInput.vue';
+import Select from 'dashboard/components-next/select/Select.vue';
 import assignmentPoliciesAPI from 'dashboard/api/assignmentPolicies';
 import { useI18n } from 'vue-i18n';
 
@@ -24,6 +25,11 @@ const props = defineProps({
     default: () => ({}),
   },
 });
+
+const DISTRIBUTION_MODES = {
+  ROUND_ROBIN: 'round_robin',
+  SCORE: 'score',
+};
 
 const store = useStore();
 const route = useRoute();
@@ -43,6 +49,8 @@ const selectedAgentIds = ref([]);
 const isAgentListUpdating = ref(false);
 const enableAutoAssignment = ref(false);
 const maxAssignmentLimit = ref(null);
+const distributionMode = ref(DISTRIBUTION_MODES.ROUND_ROBIN);
+const responseTimeoutMinutes = ref(null);
 const assignmentPolicy = ref(null);
 const isLoadingPolicy = ref(false);
 const isDeletingPolicy = ref(false);
@@ -130,9 +138,23 @@ const rules = {
   maxAssignmentLimit: {
     minValue: minValue(1),
   },
+  responseTimeoutMinutes: {
+    minValue: minValue(1),
+  },
 };
 
-const v$ = useVuelidate(rules, { maxAssignmentLimit });
+const v$ = useVuelidate(rules, { maxAssignmentLimit, responseTimeoutMinutes });
+
+const distributionModeOptions = computed(() => [
+  {
+    value: DISTRIBUTION_MODES.ROUND_ROBIN,
+    label: t('INBOX_MGMT.AUTO_ASSIGNMENT.DISTRIBUTION_MODE.ROUND_ROBIN'),
+  },
+  {
+    value: DISTRIBUTION_MODES.SCORE,
+    label: t('INBOX_MGMT.AUTO_ASSIGNMENT.DISTRIBUTION_MODE.SCORE'),
+  },
+]);
 
 const assignmentHeader = computed(() =>
   hasAssignmentV2.value
@@ -148,6 +170,13 @@ const assignmentDescription = computed(() =>
 
 const maxAssignmentLimitErrors = computed(() => {
   if (v$.value.maxAssignmentLimit.$error) {
+    return t('INBOX_MGMT.AUTO_ASSIGNMENT.MAX_ASSIGNMENT_LIMIT_RANGE_ERROR');
+  }
+  return '';
+});
+
+const responseTimeoutErrors = computed(() => {
+  if (v$.value.responseTimeoutMinutes.$error) {
     return t('INBOX_MGMT.AUTO_ASSIGNMENT.MAX_ASSIGNMENT_LIMIT_RANGE_ERROR');
   }
   return '';
@@ -291,7 +320,9 @@ const updateInbox = async () => {
       formData: false,
       enable_auto_assignment: enableAutoAssignment.value,
       auto_assignment_config: {
-        max_assignment_limit: maxAssignmentLimit.value,
+        max_assignment_limit: maxAssignmentLimit.value || null,
+        distribution_mode: distributionMode.value,
+        response_timeout_minutes: responseTimeoutMinutes.value || null,
       },
     };
     await store.dispatch('inboxes/updateInbox', payload);
@@ -361,8 +392,11 @@ const deleteAssignmentPolicy = async () => {
 
 const setDefaults = () => {
   enableAutoAssignment.value = props.inbox.enable_auto_assignment;
-  maxAssignmentLimit.value =
-    props.inbox.auto_assignment_config?.max_assignment_limit || null;
+  const config = props.inbox.auto_assignment_config || {};
+  maxAssignmentLimit.value = config.max_assignment_limit || null;
+  distributionMode.value =
+    config.distribution_mode || DISTRIBUTION_MODES.ROUND_ROBIN;
+  responseTimeoutMinutes.value = config.response_timeout_minutes || null;
   fetchAttachedAgents();
   if (showAdvancedAssignmentUI.value) {
     fetchAssignmentPolicy();
@@ -424,10 +458,7 @@ onMounted(() => {
         :description="assignmentDescription"
         @update:model-value="handleToggleAutoAssignment"
       >
-        <template
-          v-if="enableAutoAssignment && (isEnterprise || hasAssignmentV2)"
-          #editor
-        >
+        <template v-if="enableAutoAssignment" #editor>
           <!-- assignment_v2 UI -->
           <template v-if="hasAssignmentV2">
             <!-- Policy Card - When policy is attached -->
@@ -669,9 +700,9 @@ onMounted(() => {
             </div>
           </template>
 
-          <!-- Old UI for non-assignment_v2 -->
-          <template v-else-if="isEnterprise">
-            <div class="p-4">
+          <!-- Distribution settings (limit, mode, response timeout) -->
+          <div v-if="!showAdvancedAssignmentUI" class="flex flex-col gap-4 p-4">
+            <div>
               <woot-input
                 v-model="maxAssignmentLimit"
                 type="number"
@@ -681,22 +712,51 @@ onMounted(() => {
                 class="[&>input]:!mb-0"
                 @blur="v$.maxAssignmentLimit.$touch"
               />
-
               <p class="mt-1.5 text-label-small text-n-slate-11">
                 {{
                   $t('INBOX_MGMT.AUTO_ASSIGNMENT.MAX_ASSIGNMENT_LIMIT_SUB_TEXT')
                 }}
               </p>
-
-              <div class="flex justify-end mt-4">
-                <NextButton
-                  :label="$t('INBOX_MGMT.SETTINGS_POPUP.UPDATE')"
-                  :disabled="v$.maxAssignmentLimit.$invalid"
-                  @click="updateInbox"
-                />
-              </div>
             </div>
-          </template>
+
+            <div>
+              <label class="mb-1 text-sm font-medium text-n-slate-12">
+                {{ $t('INBOX_MGMT.AUTO_ASSIGNMENT.DISTRIBUTION_MODE.LABEL') }}
+              </label>
+              <Select
+                v-model="distributionMode"
+                :options="distributionModeOptions"
+              />
+              <p class="mt-1.5 text-label-small text-n-slate-11">
+                {{
+                  $t('INBOX_MGMT.AUTO_ASSIGNMENT.DISTRIBUTION_MODE.SUB_TEXT')
+                }}
+              </p>
+            </div>
+
+            <div>
+              <woot-input
+                v-model="responseTimeoutMinutes"
+                type="number"
+                :class="{ error: v$.responseTimeoutMinutes.$error }"
+                :error="responseTimeoutErrors"
+                :label="$t('INBOX_MGMT.AUTO_ASSIGNMENT.RESPONSE_TIMEOUT')"
+                class="[&>input]:!mb-0"
+                @blur="v$.responseTimeoutMinutes.$touch"
+              />
+              <p class="mt-1.5 text-label-small text-n-slate-11">
+                {{ $t('INBOX_MGMT.AUTO_ASSIGNMENT.RESPONSE_TIMEOUT_SUB_TEXT') }}
+              </p>
+            </div>
+
+            <div class="flex justify-end">
+              <NextButton
+                :label="$t('INBOX_MGMT.SETTINGS_POPUP.UPDATE')"
+                :disabled="v$.$invalid"
+                @click="updateInbox"
+              />
+            </div>
+          </div>
         </template>
       </SettingsToggleSection>
     </SettingsAccordion>

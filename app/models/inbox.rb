@@ -45,6 +45,7 @@ class Inbox < ApplicationRecord
   include OutOfOffisable
   include AccountCacheRevalidator
   include InboxAgentAvailability
+  include InboxAssignmentSettings
   include InboxBrandedEmailLayoutable
   include InboxBotStatus
   include InboxCsat

@@ -1446,7 +1446,15 @@
     "AUTO_ASSIGNMENT": {
       "MAX_ASSIGNMENT_LIMIT": "Auto assignment limit",
       "MAX_ASSIGNMENT_LIMIT_RANGE_ERROR": "Please enter a value greater than 0",
-      "MAX_ASSIGNMENT_LIMIT_SUB_TEXT": "Limit the maximum number of conversations from this inbox that can be auto assigned to an agent"
+      "MAX_ASSIGNMENT_LIMIT_SUB_TEXT": "Limit the maximum number of conversations from this inbox that can be auto assigned to an agent",
+      "DISTRIBUTION_MODE": {
+        "LABEL": "Distribution mode",
+        "ROUND_ROBIN": "Round robin",
+        "SCORE": "Lowest score of the day",
+        "SUB_TEXT": "Round robin takes turns between agents. Lowest score sends the conversation to the agent with the lowest score today: each open conversation counts 1 point and each conversation resolved today counts 2 points."
+      },
+      "RESPONSE_TIMEOUT": "Response timeout (minutes)",
+      "RESPONSE_TIMEOUT_SUB_TEXT": "If the agent does not reply within this time after an automatic assignment, the conversation goes back to the queue and is offered to another agent. Leave blank to disable."
     },
     "ASSIGNMENT": {
       "TITLE": "Conversation Assignment",

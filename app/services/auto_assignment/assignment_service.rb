@@ -70,9 +70,11 @@ class AutoAssignment::AssignmentService
     return nil if agents.nil?
 
     agents = filter_agents_by_rate_limit(agents)
+    agents = filter_agents_by_assignment_limit(agents)
+    agents = skip_agent_who_timed_out(agents, conversation)
     return nil if agents.empty?
 
-    round_robin_selector.select_agent(agents)
+    agent_selector.select_agent(agents)
   end
 
   def filter_agents_by_team(agents, conversation)
@@ -92,6 +94,24 @@ class AutoAssignment::AssignmentService
     end
   end
 
+  def filter_agents_by_assignment_limit(agents)
+    agent_ids_at_limit = inbox.agent_ids_over_assignment_limit
+    return agents if agent_ids_at_limit.empty?
+
+    agents.reject { |agent_member| agent_ids_at_limit.include?(agent_member.user_id) }
+  end
+
+  # Prefer someone else after a response timeout, but fall back to the same agent when nobody else is free
+  def skip_agent_who_timed_out(agents, conversation)
+    return agents if conversation.nil?
+
+    skipped_agent_id = AutoAssignment::ResponseTimeout.new(conversation: conversation).skipped_agent_id
+    return agents if skipped_agent_id.blank?
+
+    other_agents = agents.reject { |agent_member| agent_member.user_id == skipped_agent_id }
+    other_agents.empty? ? agents : other_agents
+  end
+
   def assign_conversation(conversation, agent)
     return false unless claim_and_assign(conversation, agent)
 
@@ -99,6 +119,7 @@ class AutoAssignment::AssignmentService
 
     rate_limiter = build_rate_limiter(agent)
     rate_limiter.track_assignment(conversation)
+    AutoAssignment::ResponseTimeout.new(conversation: conversation).schedule(agent)
 
     dispatch_assignment_event(conversation, agent)
     true
@@ -134,6 +155,14 @@ class AutoAssignment::AssignmentService
 
   def build_rate_limiter(agent)
     AutoAssignment::RateLimiter.new(inbox: inbox, agent: agent)
+  end
+
+  def agent_selector
+    inbox.score_based_distribution? ? score_selector : round_robin_selector
+  end
+
+  def score_selector
+    @score_selector ||= AutoAssignment::ScoreSelector.new(inbox: inbox)
   end
 
   def round_robin_selector
