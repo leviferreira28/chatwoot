@@ -72,6 +72,7 @@ class AutoAssignment::AssignmentService
     agents = filter_agents_by_rate_limit(agents)
     agents = filter_agents_by_assignment_limit(agents)
     agents = skip_agent_who_timed_out(agents, conversation)
+    agents = consecutive_assignment_tracker.filter_agents(agents)
     return nil if agents.empty?
 
     agent_selector.select_agent(agents)
@@ -120,6 +121,7 @@ class AutoAssignment::AssignmentService
     rate_limiter = build_rate_limiter(agent)
     rate_limiter.track_assignment(conversation)
     AutoAssignment::ResponseTimeout.new(conversation: conversation).schedule(agent)
+    consecutive_assignment_tracker.track(agent)
 
     dispatch_assignment_event(conversation, agent)
     true
@@ -155,6 +157,10 @@ class AutoAssignment::AssignmentService
 
   def build_rate_limiter(agent)
     AutoAssignment::RateLimiter.new(inbox: inbox, agent: agent)
+  end
+
+  def consecutive_assignment_tracker
+    @consecutive_assignment_tracker ||= AutoAssignment::ConsecutiveAssignmentTracker.new(inbox: inbox)
   end
 
   def agent_selector

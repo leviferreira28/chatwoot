@@ -1454,7 +1454,9 @@
         "SUB_TEXT": "Rodízio alterna entre os atendentes. Menor pontuação envia a conversa para o atendente com menos pontos no dia: cada conversa em andamento vale 1 ponto e cada conversa resolvida hoje vale 2 pontos."
       },
       "RESPONSE_TIMEOUT": "Tempo limite para responder (minutos)",
-      "RESPONSE_TIMEOUT_SUB_TEXT": "Se o atendente não responder dentro desse tempo após receber a conversa automaticamente, ela volta para a fila e é oferecida a outro atendente. Deixe em branco para desativar."
+      "RESPONSE_TIMEOUT_SUB_TEXT": "Se o atendente não responder dentro desse tempo após receber a conversa automaticamente, ela volta para a fila e é oferecida a outro atendente. Deixe em branco para desativar.",
+      "CONSECUTIVE_ASSIGNMENT_LIMIT": "Limite de transferências consecutivas",
+      "CONSECUTIVE_ASSIGNMENT_LIMIT_SUB_TEXT": "Quantas conversas seguidas um mesmo atendente pode receber antes de a próxima ir para outro atendente. Deixe em branco para não limitar."
     },
     "ASSIGNMENT": {
       "TITLE": "Atribuição de conversa",

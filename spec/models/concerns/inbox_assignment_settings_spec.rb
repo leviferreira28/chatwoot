@@ -6,7 +6,9 @@ RSpec.describe InboxAssignmentSettings do
 
   describe 'validations' do
     it 'accepts positive limits, timeouts and known distribution modes' do
-      inbox.auto_assignment_config = { 'max_assignment_limit' => 3, 'response_timeout_minutes' => '5', 'distribution_mode' => 'score' }
+      inbox.auto_assignment_config = {
+        'max_assignment_limit' => 3, 'response_timeout_minutes' => '5', 'consecutive_assignment_limit' => 2, 'distribution_mode' => 'score'
+      }
 
       expect(inbox).to be_valid
     end

@@ -1454,7 +1454,9 @@
         "SUB_TEXT": "Round robin takes turns between agents. Lowest score sends the conversation to the agent with the lowest score today: each open conversation counts 1 point and each conversation resolved today counts 2 points."
       },
       "RESPONSE_TIMEOUT": "Response timeout (minutes)",
-      "RESPONSE_TIMEOUT_SUB_TEXT": "If the agent does not reply within this time after an automatic assignment, the conversation goes back to the queue and is offered to another agent. Leave blank to disable."
+      "RESPONSE_TIMEOUT_SUB_TEXT": "If the agent does not reply within this time after an automatic assignment, the conversation goes back to the queue and is offered to another agent. Leave blank to disable.",
+      "CONSECUTIVE_ASSIGNMENT_LIMIT": "Consecutive assignment limit",
+      "CONSECUTIVE_ASSIGNMENT_LIMIT_SUB_TEXT": "How many conversations in a row one agent can receive before the next one goes to another agent. Leave blank for no limit."
     },
     "ASSIGNMENT": {
       "TITLE": "Conversation Assignment",

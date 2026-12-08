@@ -460,6 +460,19 @@ RSpec.describe AutoAssignment::AssignmentService do
         expect { service.perform_bulk_assignment(limit: 1) }.to have_enqueued_job(AutoAssignment::ResponseTimeoutJob)
       end
 
+      it 'passes the conversation to another agent after the consecutive limit' do
+        inbox.update!(auto_assignment_config: { 'consecutive_assignment_limit' => 1 })
+        streak_key = format(Redis::Alfred::AUTO_ASSIGNMENT_STREAK_KEY, inbox_id: inbox.id)
+        Redis::Alfred.setex(streak_key, "#{agent.id}:1", 1.hour)
+        waiting = create(:conversation, inbox: inbox, assignee: nil, status: :open)
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(waiting.reload.assignee).to eq(agent2)
+      ensure
+        Redis::Alfred.delete(streak_key)
+      end
+
       it 'prefers another agent after a response timeout' do
         waiting = create(:conversation, inbox: inbox, assignee: nil, status: :open)
         skipped_key = format(Redis::Alfred::AUTO_ASSIGNMENT_SKIPPED_AGENT_KEY, conversation_id: waiting.id)

@@ -2,11 +2,12 @@
 #   max_assignment_limit     - open conversations an agent can hold before auto assignment skips them
 #   distribution_mode        - 'round_robin' (default) or 'score' (lowest daily score gets the conversation)
 #   response_timeout_minutes - unanswered auto-assigned conversations return to the queue after this time
+#   consecutive_assignment_limit - conversations in a row one agent can receive before the next agent gets one
 module InboxAssignmentSettings
   extend ActiveSupport::Concern
 
   DISTRIBUTION_MODES = %w[round_robin score].freeze
-  POSITIVE_INTEGER_SETTINGS = %w[max_assignment_limit response_timeout_minutes].freeze
+  POSITIVE_INTEGER_SETTINGS = %w[max_assignment_limit response_timeout_minutes consecutive_assignment_limit].freeze
 
   included do
     validate :validate_assignment_distribution_settings
@@ -18,6 +19,10 @@ module InboxAssignmentSettings
 
   def response_timeout_minutes
     auto_assignment_config['response_timeout_minutes'].presence&.to_i
+  end
+
+  def consecutive_assignment_limit
+    auto_assignment_config['consecutive_assignment_limit'].presence&.to_i
   end
 
   def score_based_distribution?

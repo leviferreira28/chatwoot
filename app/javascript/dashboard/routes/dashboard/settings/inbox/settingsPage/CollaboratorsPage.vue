@@ -51,6 +51,7 @@ const enableAutoAssignment = ref(false);
 const maxAssignmentLimit = ref(null);
 const distributionMode = ref(DISTRIBUTION_MODES.ROUND_ROBIN);
 const responseTimeoutMinutes = ref(null);
+const consecutiveAssignmentLimit = ref(null);
 const assignmentPolicy = ref(null);
 const isLoadingPolicy = ref(false);
 const isDeletingPolicy = ref(false);
@@ -141,9 +142,16 @@ const rules = {
   responseTimeoutMinutes: {
     minValue: minValue(1),
   },
+  consecutiveAssignmentLimit: {
+    minValue: minValue(1),
+  },
 };
 
-const v$ = useVuelidate(rules, { maxAssignmentLimit, responseTimeoutMinutes });
+const v$ = useVuelidate(rules, {
+  maxAssignmentLimit,
+  responseTimeoutMinutes,
+  consecutiveAssignmentLimit,
+});
 
 const distributionModeOptions = computed(() => [
   {
@@ -170,6 +178,13 @@ const assignmentDescription = computed(() =>
 
 const maxAssignmentLimitErrors = computed(() => {
   if (v$.value.maxAssignmentLimit.$error) {
+    return t('INBOX_MGMT.AUTO_ASSIGNMENT.MAX_ASSIGNMENT_LIMIT_RANGE_ERROR');
+  }
+  return '';
+});
+
+const consecutiveAssignmentLimitErrors = computed(() => {
+  if (v$.value.consecutiveAssignmentLimit.$error) {
     return t('INBOX_MGMT.AUTO_ASSIGNMENT.MAX_ASSIGNMENT_LIMIT_RANGE_ERROR');
   }
   return '';
@@ -323,6 +338,7 @@ const updateInbox = async () => {
         max_assignment_limit: maxAssignmentLimit.value || null,
         distribution_mode: distributionMode.value,
         response_timeout_minutes: responseTimeoutMinutes.value || null,
+        consecutive_assignment_limit: consecutiveAssignmentLimit.value || null,
       },
     };
     await store.dispatch('inboxes/updateInbox', payload);
@@ -397,6 +413,8 @@ const setDefaults = () => {
   distributionMode.value =
     config.distribution_mode || DISTRIBUTION_MODES.ROUND_ROBIN;
   responseTimeoutMinutes.value = config.response_timeout_minutes || null;
+  consecutiveAssignmentLimit.value =
+    config.consecutive_assignment_limit || null;
   fetchAttachedAgents();
   if (showAdvancedAssignmentUI.value) {
     fetchAssignmentPolicy();
@@ -746,6 +764,27 @@ onMounted(() => {
               />
               <p class="mt-1.5 text-label-small text-n-slate-11">
                 {{ $t('INBOX_MGMT.AUTO_ASSIGNMENT.RESPONSE_TIMEOUT_SUB_TEXT') }}
+              </p>
+            </div>
+
+            <div>
+              <woot-input
+                v-model="consecutiveAssignmentLimit"
+                type="number"
+                :class="{ error: v$.consecutiveAssignmentLimit.$error }"
+                :error="consecutiveAssignmentLimitErrors"
+                :label="
+                  $t('INBOX_MGMT.AUTO_ASSIGNMENT.CONSECUTIVE_ASSIGNMENT_LIMIT')
+                "
+                class="[&>input]:!mb-0"
+                @blur="v$.consecutiveAssignmentLimit.$touch"
+              />
+              <p class="mt-1.5 text-label-small text-n-slate-11">
+                {{
+                  $t(
+                    'INBOX_MGMT.AUTO_ASSIGNMENT.CONSECUTIVE_ASSIGNMENT_LIMIT_SUB_TEXT'
+                  )
+                }}
               </p>
             </div>
 
