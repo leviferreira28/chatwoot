@@ -1,0 +1,41 @@
+{
+  "SOFTPHONE": {
+    "TITLE": "Telefone",
+    "DIAL_PLACEHOLDER": "Número ou ramal",
+    "CALL_CONTACT": "Ligar pelo telefone do Chatwoot",
+    "STATUS": {
+      "NOT_CONFIGURED": "Ramal não configurado",
+      "CONNECTING": "Conectando…",
+      "REGISTERED": "Ramal conectado",
+      "DISCONNECTED": "Ramal desconectado",
+      "FAILED": "Falha no login do ramal"
+    },
+    "CALL": {
+      "INCOMING": "Chamada recebida",
+      "CALLING": "Chamando…",
+      "IN_CALL": "Em ligação",
+      "ANSWER": "Atender",
+      "DECLINE": "Recusar",
+      "HANG_UP": "Desligar",
+      "DIAL": "Ligar",
+      "MUTE": "Mudo",
+      "HOLD": "Espera",
+      "TRANSFER": "Transferir",
+      "TRANSFER_PLACEHOLDER": "Ramal ou número",
+      "TRANSFER_CONFIRM": "Transferir"
+    },
+    "SETTINGS": {
+      "TITLE": "Ramal telefônico",
+      "NOTE": "Login WebRTC do seu ramal no PABX (o usuário que termina em _wss). É usado pelo telefone no canto da tela para fazer e receber ligações.",
+      "USERNAME": "Usuário WebRTC",
+      "PASSWORD": "Senha",
+      "PASSWORD_KEEP": "Deixe em branco para manter a senha atual",
+      "SAVE": "Salvar e conectar",
+      "REMOVE": "Remover ramal",
+      "SAVED": "Ramal salvo",
+      "REMOVED": "Ramal removido",
+      "ERROR": "Não foi possível salvar o ramal",
+      "SERVER_MISSING": "O endereço do PABX não está configurado no servidor (VOIP_WEBSOCKET_URL e VOIP_SIP_DOMAIN)."
+    }
+  }
+}

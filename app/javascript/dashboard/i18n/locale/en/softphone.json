@@ -1,0 +1,41 @@
+{
+  "SOFTPHONE": {
+    "TITLE": "Phone",
+    "DIAL_PLACEHOLDER": "Number or extension",
+    "CALL_CONTACT": "Call with the dashboard phone",
+    "STATUS": {
+      "NOT_CONFIGURED": "Extension not set up",
+      "CONNECTING": "Connecting…",
+      "REGISTERED": "Extension online",
+      "DISCONNECTED": "Extension offline",
+      "FAILED": "Extension login failed"
+    },
+    "CALL": {
+      "INCOMING": "Incoming call",
+      "CALLING": "Calling…",
+      "IN_CALL": "In call",
+      "ANSWER": "Answer",
+      "DECLINE": "Decline",
+      "HANG_UP": "Hang up",
+      "DIAL": "Call",
+      "MUTE": "Mute",
+      "HOLD": "Hold",
+      "TRANSFER": "Transfer",
+      "TRANSFER_PLACEHOLDER": "Extension or number",
+      "TRANSFER_CONFIRM": "Transfer"
+    },
+    "SETTINGS": {
+      "TITLE": "Phone extension",
+      "NOTE": "WebRTC login of your PBX extension (the user ending in _wss). Used by the phone in the corner of the dashboard to make and receive calls.",
+      "USERNAME": "WebRTC user",
+      "PASSWORD": "Password",
+      "PASSWORD_KEEP": "Leave blank to keep the current password",
+      "SAVE": "Save and connect",
+      "REMOVE": "Remove extension",
+      "SAVED": "Extension saved",
+      "REMOVED": "Extension removed",
+      "ERROR": "Could not save the extension",
+      "SERVER_MISSING": "The PBX address is not configured on the server (VOIP_WEBSOCKET_URL and VOIP_SIP_DOMAIN)."
+    }
+  }
+}

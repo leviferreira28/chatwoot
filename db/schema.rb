@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_08_172622) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_08_213437) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -194,6 +194,17 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_08_172622) do
     t.index ["document_ids"], name: "index_agent_sessions_on_document_ids", using: :gin
     t.index ["used_faq_ids"], name: "index_agent_sessions_on_used_faq_ids", using: :gin
     t.index ["user_id"], name: "index_agent_sessions_on_user_id"
+  end
+
+  create_table "agent_sip_credentials", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "user_id", null: false
+    t.string "sip_username", null: false
+    t.text "sip_password", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "user_id"], name: "index_agent_sip_credentials_on_account_id_and_user_id", unique: true
+    t.index ["user_id"], name: "index_agent_sip_credentials_on_user_id"
   end
 
   create_table "applied_slas", force: :cascade do |t|

@@ -9,6 +9,7 @@ import {
 import { useExactTimestamp } from 'shared/composables/useExactTimestamp';
 import { useAdmin } from 'dashboard/composables/useAdmin';
 import ContactInfoRow from './ContactInfoRow.vue';
+import { useSoftphone } from 'dashboard/composables/useSoftphone';
 import ViewAllConversations from './ViewAllConversations.vue';
 import Avatar from 'next/avatar/Avatar.vue';
 import SocialProfileLinks from 'dashboard/components-next/social-profiles/SocialProfileLinks.vue';
@@ -49,8 +50,11 @@ export default {
   emits: ['panelClose'],
   setup() {
     const { isAdmin } = useAdmin();
+    const { isRegistered: isSoftphoneRegistered, call } = useSoftphone();
     return {
       isAdmin,
+      isSoftphoneRegistered,
+      callSoftphone: call,
       exactTimestamp: useExactTimestamp(),
     };
   },
@@ -136,6 +140,9 @@ export default {
     },
   },
   methods: {
+    callContact() {
+      this.callSoftphone(this.contact.phone_number);
+    },
     toggleEditModal() {
       this.showEditModal = !this.showEditModal;
     },
@@ -287,7 +294,18 @@ export default {
             show-copy
             editable
             @update="value => onFieldUpdate('phone_number', value)"
-          />
+          >
+            <NextButton
+              v-if="isSoftphoneRegistered"
+              v-tooltip.top="$t('SOFTPHONE.CALL_CONTACT')"
+              ghost
+              xs
+              teal
+              class="-ms-1"
+              icon="i-lucide-phone-outgoing"
+              @click="callContact"
+            />
+          </ContactInfoRow>
           <ContactInfoRow
             v-if="formattedWhatsappUsername"
             :value="formattedWhatsappUsername"

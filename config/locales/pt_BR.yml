@@ -774,6 +774,14 @@ pt_BR:
     seconds:
       one: '%{count} segundo'
       other: '%{count} segundos'
+  call_logs:
+    errors:
+      invalid: 'O registro da ligação precisa de telefone, sentido (inbound/outbound), situação (answered/missed) e duração em segundos'
+    activity:
+      inbound_answered: '📞 Ligação recebida de %{phone}, atendida por %{agent} (%{duration})'
+      inbound_missed: '📞 Ligação perdida de %{phone} (tocou para %{agent})'
+      outbound_answered: '📞 %{agent} ligou para %{phone} (%{duration})'
+      outbound_missed: '📞 %{agent} ligou para %{phone}, sem resposta'
   agent_pauses:
     errors:
       already_paused: 'Este atendente já está em pausa'

@@ -28,6 +28,7 @@ const FloatingCallWidget = defineAsyncComponent(
 import CopilotLauncher from 'dashboard/components-next/copilot/CopilotLauncher.vue';
 import CopilotContainer from 'dashboard/components/copilot/CopilotContainer.vue';
 import AgentPauseOverlay from 'dashboard/components-next/agentPause/AgentPauseOverlay.vue';
+import Softphone from 'dashboard/components-next/softphone/Softphone.vue';
 
 import MobileSidebarLauncher from 'dashboard/components-next/sidebar/MobileSidebarLauncher.vue';
 import { useCallsStore } from 'dashboard/stores/calls';
@@ -43,6 +44,7 @@ export default {
     CopilotLauncher,
     CopilotContainer,
     AgentPauseOverlay,
+    Softphone,
     FloatingCallWidget,
     MobileSidebarLauncher,
   },
@@ -172,6 +174,7 @@ export default {
         />
         <CopilotContainer />
         <AgentPauseOverlay />
+        <Softphone />
         <FloatingCallWidget v-if="hasActiveCall || hasIncomingCall" />
       </template>
       <CommandBarV2 v-if="hasCommandBarV2" :is-paywalled="isAccountPaywalled" />

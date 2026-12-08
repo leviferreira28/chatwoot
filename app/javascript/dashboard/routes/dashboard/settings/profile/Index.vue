@@ -19,6 +19,7 @@ import AudioNotifications from './AudioNotifications.vue';
 import SectionLayout from '../account/components/SectionLayout.vue';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import AccessToken from './AccessToken.vue';
+import SipCredentialForm from './SipCredentialForm.vue';
 import MfaSettingsCard from './MfaSettingsCard.vue';
 import ActiveSessions from './ActiveSessions.vue';
 import Policy from 'dashboard/components/policy.vue';
@@ -42,6 +43,7 @@ export default {
     NotificationPreferences,
     AudioNotifications,
     AccessToken,
+    SipCredentialForm,
     MfaSettingsCard,
     ActiveSessions,
     BaseSettingsHeader,
@@ -357,6 +359,13 @@ export default {
         <NotificationPreferences />
       </SectionLayout>
     </Policy>
+    <SectionLayout
+      with-border
+      :title="$t('SOFTPHONE.SETTINGS.TITLE')"
+      :description="$t('SOFTPHONE.SETTINGS.NOTE')"
+    >
+      <SipCredentialForm />
+    </SectionLayout>
     <SectionLayout
       with-border
       :title="$t('PROFILE_SETTINGS.FORM.ACCESS_TOKEN.TITLE')"

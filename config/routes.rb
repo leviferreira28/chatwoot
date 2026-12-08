@@ -177,6 +177,8 @@ Rails.application.routes.draw do
           end
           resources :canned_responses, only: [:index, :create, :update, :destroy]
           resources :pause_reasons, only: [:index, :create, :update]
+          resource :sip_credential, only: [:show, :update, :destroy]
+          resources :call_logs, only: [:create]
           resources :agent_pauses, only: [:index, :create] do
             collection do
               get :current

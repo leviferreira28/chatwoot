@@ -801,6 +801,14 @@ en:
     seconds:
       one: '%{count} second'
       other: '%{count} seconds'
+  call_logs:
+    errors:
+      invalid: 'Call log needs a phone, a direction (inbound/outbound), a status (answered/missed) and a duration in seconds'
+    activity:
+      inbound_answered: '📞 Call received from %{phone}, answered by %{agent} (%{duration})'
+      inbound_missed: '📞 Missed call from %{phone} (ringing for %{agent})'
+      outbound_answered: '📞 %{agent} called %{phone} (%{duration})'
+      outbound_missed: '📞 %{agent} called %{phone}, no answer'
   agent_pauses:
     errors:
       already_paused: 'This agent is already on a pause'
