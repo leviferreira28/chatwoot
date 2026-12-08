@@ -1,0 +1,73 @@
+{
+  "AGENT_PAUSE": {
+    "MENU_ITEM": "Take a break",
+    "START": {
+      "TITLE": "Take a break",
+      "DESCRIPTION": "Choose the reason. You won't receive new conversations until you end the break.",
+      "CONFIRM": "Start break",
+      "NO_REASONS": "No break reasons are set up yet. Ask an administrator to create them under Settings → Break reasons.",
+      "LIMIT": "up to {minutes} min",
+      "ERROR": "Could not start the break"
+    },
+    "ACTIVE": {
+      "TITLE": "You are on a break",
+      "REASON": "Reason: {reason}",
+      "LIMIT": "Limit: {minutes} min",
+      "EXCEEDED": "Time limit exceeded",
+      "END": "End break",
+      "END_ERROR": "Could not end the break"
+    },
+    "REASONS": {
+      "SIDEBAR": "Break reasons",
+      "HEADER": "Break reasons",
+      "DESCRIPTION": "Reasons agents pick when they take a break. Deactivate a reason instead of deleting it so past breaks keep their history.",
+      "ADD": "Add reason",
+      "EDIT": "Edit reason",
+      "EMPTY": "No break reasons yet",
+      "NAME": "Name",
+      "MAX_DURATION": "Time limit (minutes)",
+      "MAX_DURATION_HELP": "Optional. Breaks longer than this are flagged for supervisors.",
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive",
+      "STATUS": "Status",
+      "ACTIONS": "Actions",
+      "ACTIVATE": "Activate",
+      "DEACTIVATE": "Deactivate",
+      "NO_LIMIT": "No limit",
+      "SAVE": "Save",
+      "SAVE_SUCCESS": "Break reason saved",
+      "SAVE_ERROR": "Could not save the break reason"
+    },
+    "REPORT": {
+      "SIDEBAR": "Breaks",
+      "HEADER": "Breaks",
+      "DESCRIPTION": "Audit of agent breaks: who paused, why, for how long and who ended it.",
+      "ON_BREAK_NOW": "On a break now",
+      "NOBODY_ON_BREAK": "Nobody is on a break right now",
+      "END_FOR_AGENT": "End break",
+      "FROM": "From",
+      "TO": "To",
+      "AGENT": "Agent",
+      "ALL_AGENTS": "All agents",
+      "REASON": "Reason",
+      "ALL_REASONS": "All reasons",
+      "APPLY": "Apply",
+      "EXPORT": "Export CSV",
+      "SUMMARY": "Summary by agent",
+      "HISTORY": "History",
+      "BREAKS": "Breaks",
+      "TOTAL_TIME": "Total time",
+      "EXCEEDED_COUNT": "Over the limit",
+      "STARTED_AT": "Started",
+      "ENDED_AT": "Ended",
+      "DURATION": "Duration",
+      "LIMIT": "Limit",
+      "ENDED_BY": "Ended by",
+      "IN_PROGRESS": "In progress",
+      "EXCEEDED": "Over the limit",
+      "EMPTY": "No breaks in this period",
+      "LOAD_ERROR": "Could not load the breaks report",
+      "RANGE_ERROR": "Choose a period of at most 92 days"
+    }
+  }
+}

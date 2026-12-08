@@ -732,6 +732,11 @@ const menuItems = computed(() => {
           label: t('SIDEBAR.REPORTS_BOT'),
           to: accountScopedRoute('bot_reports'),
         },
+        {
+          name: 'Reports Pauses',
+          label: t('AGENT_PAUSE.REPORT.SIDEBAR'),
+          to: accountScopedRoute('pause_reports'),
+        },
         ...(isMonitorsAvailable.value
           ? [
               {
@@ -932,6 +937,12 @@ const menuItems = computed(() => {
           label: t('SIDEBAR.CANNED_RESPONSES'),
           icon: 'i-lucide-message-square-quote',
           to: accountScopedRoute('canned_list'),
+        },
+        {
+          name: 'Settings Pause Reasons',
+          label: t('AGENT_PAUSE.REASONS.SIDEBAR'),
+          icon: 'i-lucide-coffee',
+          to: accountScopedRoute('pause_reasons_list'),
         },
         {
           name: 'Settings Integrations',

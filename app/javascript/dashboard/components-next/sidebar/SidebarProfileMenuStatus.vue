@@ -5,6 +5,7 @@ import wootConstants from 'dashboard/constants/globals';
 import { useAlert } from 'dashboard/composables';
 import { useI18n } from 'vue-i18n';
 import { useImpersonation } from 'dashboard/composables/useImpersonation';
+import { useAgentPause } from 'dashboard/composables/useAgentPause';
 
 import {
   DropdownContainer,
@@ -33,6 +34,7 @@ const currentUserAcceptsConversations = useMapGetter(
 const currentUserAcceptsCalls = useMapGetter('getCurrentUserAcceptsCalls');
 
 const { isImpersonating } = useImpersonation();
+const { openStartDialog } = useAgentPause();
 
 const { AVAILABILITY_STATUS_KEYS } = wootConstants;
 const statusList = computed(() => {
@@ -203,6 +205,12 @@ function changeAvailabilityStatus(availability) {
           {{ $t('SIDEBAR.WORK_PAUSED') }}
         </div>
       </template>
+      <DropdownItem
+        :label="$t('AGENT_PAUSE.MENU_ITEM')"
+        icon="i-lucide-coffee"
+        class="cursor-pointer"
+        :click="openStartDialog"
+      />
       <DropdownSeparator class="my-1" />
       <DropdownItem preserve-open>
         <div class="flex flex-grow gap-3 items-center min-w-0">

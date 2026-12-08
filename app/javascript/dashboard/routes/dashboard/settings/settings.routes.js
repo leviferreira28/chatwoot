@@ -13,6 +13,7 @@ import automation from './automation/automation.routes';
 import auditlogs from './auditlogs/audit.routes';
 import billing from './billing/billing.routes';
 import canned from './canned/canned.routes';
+import pauseReasons from './pauseReasons/pauseReasons.routes';
 import inbox from './inbox/inbox.routes';
 import templates from './templates/templates.routes';
 import integrations from './integrations/integrations.routes';
@@ -58,6 +59,7 @@ export default {
     ...auditlogs.routes,
     ...billing.routes,
     ...canned.routes,
+    ...pauseReasons.routes,
     ...inbox.routes,
     ...templates.routes,
     ...integrations.routes,

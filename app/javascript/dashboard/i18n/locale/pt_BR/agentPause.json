@@ -1,0 +1,73 @@
+{
+  "AGENT_PAUSE": {
+    "MENU_ITEM": "Pausar atendimento",
+    "START": {
+      "TITLE": "Pausar atendimento",
+      "DESCRIPTION": "Escolha o motivo. Você não recebe novas conversas até encerrar a pausa.",
+      "CONFIRM": "Iniciar pausa",
+      "NO_REASONS": "Ainda não há motivos de pausa cadastrados. Peça a um administrador para criar em Configurações → Motivos de pausa.",
+      "LIMIT": "até {minutes} min",
+      "ERROR": "Não foi possível iniciar a pausa"
+    },
+    "ACTIVE": {
+      "TITLE": "Você está em pausa",
+      "REASON": "Motivo: {reason}",
+      "LIMIT": "Limite: {minutes} min",
+      "EXCEEDED": "Tempo limite ultrapassado",
+      "END": "Encerrar pausa",
+      "END_ERROR": "Não foi possível encerrar a pausa"
+    },
+    "REASONS": {
+      "SIDEBAR": "Motivos de pausa",
+      "HEADER": "Motivos de pausa",
+      "DESCRIPTION": "Motivos que os atendentes escolhem ao pausar. Desative um motivo em vez de excluir, para manter o histórico das pausas.",
+      "ADD": "Adicionar motivo",
+      "EDIT": "Editar motivo",
+      "EMPTY": "Nenhum motivo de pausa cadastrado",
+      "NAME": "Nome",
+      "MAX_DURATION": "Tempo máximo (minutos)",
+      "MAX_DURATION_HELP": "Opcional. Pausas mais longas que isso ficam destacadas para o supervisor.",
+      "ACTIVE": "Ativo",
+      "INACTIVE": "Inativo",
+      "STATUS": "Situação",
+      "ACTIONS": "Ações",
+      "ACTIVATE": "Ativar",
+      "DEACTIVATE": "Desativar",
+      "NO_LIMIT": "Sem limite",
+      "SAVE": "Salvar",
+      "SAVE_SUCCESS": "Motivo de pausa salvo",
+      "SAVE_ERROR": "Não foi possível salvar o motivo de pausa"
+    },
+    "REPORT": {
+      "SIDEBAR": "Pausas",
+      "HEADER": "Pausas",
+      "DESCRIPTION": "Auditoria das pausas: quem pausou, por quê, por quanto tempo e quem encerrou.",
+      "ON_BREAK_NOW": "Em pausa agora",
+      "NOBODY_ON_BREAK": "Ninguém em pausa no momento",
+      "END_FOR_AGENT": "Encerrar pausa",
+      "FROM": "De",
+      "TO": "Até",
+      "AGENT": "Atendente",
+      "ALL_AGENTS": "Todos os atendentes",
+      "REASON": "Motivo",
+      "ALL_REASONS": "Todos os motivos",
+      "APPLY": "Aplicar",
+      "EXPORT": "Exportar CSV",
+      "SUMMARY": "Resumo por atendente",
+      "HISTORY": "Histórico",
+      "BREAKS": "Pausas",
+      "TOTAL_TIME": "Tempo total",
+      "EXCEEDED_COUNT": "Acima do limite",
+      "STARTED_AT": "Início",
+      "ENDED_AT": "Fim",
+      "DURATION": "Duração",
+      "LIMIT": "Limite",
+      "ENDED_BY": "Encerrada por",
+      "IN_PROGRESS": "Em andamento",
+      "EXCEEDED": "Acima do limite",
+      "EMPTY": "Nenhuma pausa neste período",
+      "LOAD_ERROR": "Não foi possível carregar o relatório de pausas",
+      "RANGE_ERROR": "Escolha um período de no máximo 92 dias"
+    }
+  }
+}
