@@ -801,6 +801,11 @@ en:
     seconds:
       one: '%{count} second'
       other: '%{count} seconds'
+  agent_pauses:
+    errors:
+      already_paused: 'This agent is already on a pause'
+      immutable: 'Pause records cannot be changed after they end or be deleted'
+      invalid_range: 'The report range must be at most 92 days'
   auto_assignment:
     default_policy_name: 'Default Policy'
     policy_actor: 'Automation System via %{policy_name}'

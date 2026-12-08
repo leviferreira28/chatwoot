@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_02_172547) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_08_172622) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -148,6 +148,22 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_02_172547) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_agent_capacity_policies_on_account_id"
+  end
+
+  create_table "agent_pauses", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "user_id", null: false
+    t.bigint "pause_reason_id", null: false
+    t.bigint "ended_by_id"
+    t.string "reason_name", null: false
+    t.integer "max_duration_minutes"
+    t.datetime "started_at", null: false
+    t.datetime "ended_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "started_at"], name: "index_agent_pauses_on_account_id_and_started_at"
+    t.index ["account_id", "user_id", "ended_at"], name: "index_agent_pauses_on_account_id_and_user_id_and_ended_at"
+    t.index ["pause_reason_id"], name: "index_agent_pauses_on_pause_reason_id"
   end
 
   create_table "agent_sessions", force: :cascade do |t|
@@ -1625,6 +1641,16 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_02_172547) do
     t.index ["secondary_actor_type", "secondary_actor_id"], name: "uniq_secondary_actor_per_account_notifications"
     t.index ["user_id", "account_id", "snoozed_until", "read_at"], name: "idx_notifications_performance"
     t.index ["user_id"], name: "index_notifications_on_user_id"
+  end
+
+  create_table "pause_reasons", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.integer "max_duration_minutes"
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_pause_reasons_on_account_id"
   end
 
   create_table "platform_app_permissibles", force: :cascade do |t|

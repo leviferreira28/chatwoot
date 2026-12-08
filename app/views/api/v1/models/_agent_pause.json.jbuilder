@@ -1,0 +1,13 @@
+json.id resource.id
+json.user_id resource.user_id
+json.user_name resource.user&.available_name
+json.user_thumbnail resource.user&.avatar_url
+json.pause_reason_id resource.pause_reason_id
+json.reason_name resource.reason_name
+json.max_duration_minutes resource.max_duration_minutes
+json.started_at resource.started_at.to_i
+json.ended_at resource.ended_at&.to_i
+json.ended_by_id resource.ended_by_id
+json.ended_by_name resource.ended_by&.available_name
+json.duration_seconds resource.duration_seconds
+json.exceeded resource.exceeded?

@@ -176,6 +176,16 @@ Rails.application.routes.draw do
             end
           end
           resources :canned_responses, only: [:index, :create, :update, :destroy]
+          resources :pause_reasons, only: [:index, :create, :update]
+          resources :agent_pauses, only: [:index, :create] do
+            collection do
+              get :current
+              get :active
+            end
+            member do
+              post :finish
+            end
+          end
           resources :automation_rules, only: [:index, :create, :show, :update, :destroy] do
             post :clone
           end

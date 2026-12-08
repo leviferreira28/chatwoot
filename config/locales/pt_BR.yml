@@ -774,6 +774,11 @@ pt_BR:
     seconds:
       one: '%{count} segundo'
       other: '%{count} segundos'
+  agent_pauses:
+    errors:
+      already_paused: 'Este atendente já está em pausa'
+      immutable: 'Registros de pausa não podem ser alterados depois de encerrados nem excluídos'
+      invalid_range: 'O período do relatório deve ter no máximo 92 dias'
   auto_assignment:
     default_policy_name: 'Política Padrão'
     policy_actor: 'Sistema de Automação via %{policy_name}'
