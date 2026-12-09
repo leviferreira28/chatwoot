@@ -2,8 +2,8 @@ require 'rails_helper'
 
 RSpec.describe 'Internal chat rooms API', type: :request do
   let(:account) { create(:account) }
-  let(:agent) { create(:user, account: account, role: :agent, name: 'Bruno') }
-  let(:colleague) { create(:user, account: account, role: :agent, name: 'Maria') }
+  let(:agent) { create(:user, account: account, role: :agent, display_name: 'Bruno') }
+  let(:colleague) { create(:user, account: account, role: :agent, display_name: 'Maria') }
   let(:outsider) { create(:user, account: create(:account), role: :agent) }
   let(:base_url) { "/api/v1/accounts/#{account.id}/internal_chat/rooms" }
 
