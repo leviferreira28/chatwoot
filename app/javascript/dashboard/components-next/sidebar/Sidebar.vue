@@ -24,6 +24,7 @@ import ChannelIcon from 'next/icon/ChannelIcon.vue';
 import EmojiIcon from 'next/emoji-icon-picker/EmojiIcon.vue';
 import SidebarAccountSwitcher from './SidebarAccountSwitcher.vue';
 import { useAccountAppearance } from 'dashboard/composables/useAccountAppearance';
+import { useAdmin } from 'dashboard/composables/useAdmin';
 import Logo from 'next/icon/Logo.vue';
 import ComposeConversation from 'dashboard/components-next/NewConversation/ComposeConversation.vue';
 import {
@@ -162,6 +163,7 @@ const {
 
 // On mobile, sidebar is always expanded (flyout mode)
 const { sidebarStyle: appearanceSidebarStyle } = useAccountAppearance();
+const { isAdmin } = useAdmin();
 
 const isEffectivelyCollapsed = computed(
   () => !isMobile.value && isCollapsed.value
@@ -617,6 +619,17 @@ const menuItems = computed(() => {
             icon: 'i-lucide-phone',
             to: accountScopedRoute('calls_dashboard_index'),
             activeOn: ['calls_dashboard_index'],
+          },
+        ]
+      : []),
+    ...(isAdmin.value
+      ? [
+          {
+            name: 'Supervision',
+            label: t('SUPERVISION.SIDEBAR'),
+            icon: 'i-lucide-monitor-dot',
+            to: accountScopedRoute('supervision_index'),
+            activeOn: ['supervision_index'],
           },
         ]
       : []),

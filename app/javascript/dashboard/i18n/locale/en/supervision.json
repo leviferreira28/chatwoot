@@ -1,0 +1,29 @@
+{
+  "SUPERVISION": {
+    "SIDEBAR": "Supervision",
+    "HEADER": "Live supervision",
+    "DESCRIPTION": "Every open conversation, updated every few seconds. Watch, leave private notes or take a conversation over to reply.",
+    "ALL_AGENTS": "All agents",
+    "ALL_INBOXES": "All channels",
+    "ALL_TEAMS": "All teams",
+    "UNASSIGNED": "Unassigned",
+    "OPEN_COUNT": "{count} open",
+    "UNASSIGNED_COUNT": "{count} unassigned",
+    "LONG_WAIT_COUNT": "{count} waiting {minutes}+ min",
+    "WAITING": "waiting {minutes} min",
+    "EMPTY": "No open conversations with these filters",
+    "ASSIGNED_TO": "with {name}",
+    "TAKE_OVER": "Take over",
+    "ASSIGNED": "Conversation is now yours; you can reply to the customer",
+    "ASSIGN_ERROR": "Could not take over the conversation",
+    "OPEN_CONVERSATION": "Open in the inbox",
+    "PRIVATE_NOTE": "private note",
+    "ATTACHMENT": "Attachment ({type})",
+    "MODE_PRIVATE": "Private note",
+    "MODE_REPLY": "Reply to customer",
+    "REPLY_NEEDS_TAKE_OVER": "Take the conversation over to reply to the customer",
+    "PRIVATE_PLACEHOLDER": "Private note, only agents see it",
+    "REPLY_PLACEHOLDER": "Message to the customer",
+    "SEND_ERROR": "Could not send the message"
+  }
+}

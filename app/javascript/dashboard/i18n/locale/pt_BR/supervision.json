@@ -1,0 +1,29 @@
+{
+  "SUPERVISION": {
+    "SIDEBAR": "Supervisão",
+    "HEADER": "Supervisão em tempo real",
+    "DESCRIPTION": "Todos os atendimentos abertos, atualizados a cada poucos segundos. Acompanhe, deixe notas privadas ou assuma o atendimento para responder.",
+    "ALL_AGENTS": "Todos os atendentes",
+    "ALL_INBOXES": "Todos os canais",
+    "ALL_TEAMS": "Todos os times",
+    "UNASSIGNED": "Sem atendente",
+    "OPEN_COUNT": "{count} abertos",
+    "UNASSIGNED_COUNT": "{count} sem atendente",
+    "LONG_WAIT_COUNT": "{count} esperando {minutes}+ min",
+    "WAITING": "esperando {minutes} min",
+    "EMPTY": "Nenhum atendimento aberto com esses filtros",
+    "ASSIGNED_TO": "com {name}",
+    "TAKE_OVER": "Assumir atendimento",
+    "ASSIGNED": "O atendimento agora é seu; você já pode responder ao cliente",
+    "ASSIGN_ERROR": "Não foi possível assumir o atendimento",
+    "OPEN_CONVERSATION": "Abrir na caixa de entrada",
+    "PRIVATE_NOTE": "nota privada",
+    "ATTACHMENT": "Anexo ({type})",
+    "MODE_PRIVATE": "Nota privada",
+    "MODE_REPLY": "Responder ao cliente",
+    "REPLY_NEEDS_TAKE_OVER": "Assuma o atendimento para responder ao cliente",
+    "PRIVATE_PLACEHOLDER": "Nota privada, só os atendentes veem",
+    "REPLY_PLACEHOLDER": "Mensagem para o cliente",
+    "SEND_ERROR": "Não foi possível enviar a mensagem"
+  }
+}
