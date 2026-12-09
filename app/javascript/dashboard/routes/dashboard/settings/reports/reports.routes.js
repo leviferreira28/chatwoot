@@ -27,6 +27,7 @@ import MonitorShow from './monitors/MonitorShow.vue';
 import MonitorsIndex from './monitors/MonitorsIndex.vue';
 import SLAReports from './SLAReports.vue';
 import PauseReports from './PauseReports.vue';
+import CallReports from './CallReports.vue';
 
 const meta = {
   featureFlag: FEATURE_FLAGS.REPORTS,
@@ -179,6 +180,12 @@ export default {
           name: 'pause_reports',
           meta: { ...meta, permissions: ['administrator'] },
           component: PauseReports,
+        },
+        {
+          path: 'calls',
+          name: 'call_reports',
+          meta: { ...meta, permissions: ['administrator'] },
+          component: CallReports,
         },
       ],
     },

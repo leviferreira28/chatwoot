@@ -1,17 +1,10 @@
 import {
-  formatPauseDuration,
   elapsedPauseSeconds,
   isPauseOverLimit,
   summarizePausesByAgent,
-  pausesToCsv,
 } from '../agentPause';
 
 describe('agentPause helper', () => {
-  it('formats durations as HH:MM:SS', () => {
-    expect(formatPauseDuration(0)).toBe('00:00:00');
-    expect(formatPauseDuration(3725)).toBe('01:02:05');
-  });
-
   it('measures open pauses up to now and closed pauses up to their end', () => {
     const now = 1_000_000_000;
     expect(elapsedPauseSeconds({ started_at: 999_000 }, now)).toBe(1000);
@@ -62,16 +55,5 @@ describe('agentPause report helpers', () => {
         exceededCount: 0,
       },
     ]);
-  });
-
-  it('builds a CSV with escaped values', () => {
-    const csv = pausesToCsv(
-      [{ user_name: 'Silva, Ana', reason_name: 'Café' }],
-      [
-        { header: 'Agent', value: pause => pause.user_name },
-        { header: 'Reason', value: pause => pause.reason_name },
-      ]
-    );
-    expect(csv).toBe('Agent,Reason\n"Silva, Ana",Café');
   });
 });

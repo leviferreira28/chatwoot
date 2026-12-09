@@ -745,6 +745,11 @@ const menuItems = computed(() => {
           label: t('AGENT_PAUSE.REPORT.SIDEBAR'),
           to: accountScopedRoute('pause_reports'),
         },
+        {
+          name: 'Reports Calls',
+          label: t('SOFTPHONE.REPORT.SIDEBAR'),
+          to: accountScopedRoute('call_reports'),
+        },
         ...(isMonitorsAvailable.value
           ? [
               {

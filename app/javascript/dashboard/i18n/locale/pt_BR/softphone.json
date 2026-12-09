@@ -22,7 +22,6 @@
       "HOLD": "Espera",
       "TRANSFER": "Transferir",
       "TRANSFER_PLACEHOLDER": "Ramal ou número",
-      "TRANSFER_CONFIRM": "Transferir",
       "CONSULT_FIRST": "Falar antes",
       "TRANSFER_DIRECT": "Transferir direto",
       "CONSULT_CALLING": "Chamando {target}… o cliente está em espera",
@@ -42,6 +41,45 @@
       "REMOVED": "Ramal removido",
       "ERROR": "Não foi possível salvar o ramal",
       "SERVER_MISSING": "O endereço do PABX não está configurado no servidor (VOIP_WEBSOCKET_URL e VOIP_SIP_DOMAIN)."
+    },
+    "REPORT": {
+      "SIDEBAR": "Ligações",
+      "HEADER": "Ligações",
+      "DESCRIPTION": "Ligações feitas e recebidas pelo telefone do Chatwoot, inclusive de números que não estão salvos como contato.",
+      "FROM": "De",
+      "TO": "Até",
+      "ALL_AGENTS": "Todos os atendentes",
+      "ALL_DIRECTIONS": "Feitas e recebidas",
+      "ALL_STATUSES": "Atendidas e perdidas",
+      "APPLY": "Aplicar",
+      "EXPORT": "Exportar CSV",
+      "SUMMARY": "Resumo por atendente",
+      "HISTORY": "Ligações",
+      "EMPTY": "Nenhuma ligação neste período",
+      "AGENT": "Atendente",
+      "MADE": "Feitas",
+      "RECEIVED": "Recebidas",
+      "MISSED": "Perdidas",
+      "TALK_TIME": "Tempo em ligação",
+      "STARTED_AT": "Data",
+      "NUMBER": "Número",
+      "CONTACT": "Contato",
+      "DIRECTION": "Tipo",
+      "STATUS": "Resultado",
+      "DURATION": "Duração",
+      "RECORDING": "Gravação",
+      "LISTEN": "Ouvir",
+      "OPEN_CONVERSATION": "Abrir conversa",
+      "DIRECTIONS": {
+        "inbound": "Recebida",
+        "outbound": "Feita"
+      },
+      "STATUSES": {
+        "answered": "Atendida",
+        "missed": "Perdida"
+      },
+      "RANGE_ERROR": "Escolha um período de até 92 dias",
+      "LOAD_ERROR": "Não foi possível carregar as ligações"
     }
   }
 }

@@ -6,12 +6,25 @@ class CallLogsAPI extends ApiClient {
     super('call_logs', { accountScoped: true });
   }
 
-  log({ phone, direction, status, durationSeconds }) {
+  log({ phone, direction, status, durationSeconds, startedAt }) {
     return axios.post(this.url, {
       phone,
       direction,
       status,
       duration_seconds: durationSeconds,
+      started_at: startedAt,
+    });
+  }
+
+  getReport({ since, until, userId, direction, status }) {
+    return axios.get(this.url, {
+      params: {
+        since,
+        until,
+        user_id: userId || undefined,
+        direction: direction || undefined,
+        status: status || undefined,
+      },
     });
   }
 }

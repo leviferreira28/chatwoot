@@ -68,7 +68,7 @@ const findContact = async number => {
 
 const logCall = () => {
   if (!currentCall) return;
-  const { direction, number, answeredAt } = currentCall;
+  const { direction, number, answeredAt, startedAt } = currentCall;
   const durationSeconds = answeredAt
     ? Math.round((Date.now() - answeredAt) / 1000)
     : 0;
@@ -77,6 +77,7 @@ const logCall = () => {
     direction,
     status: answeredAt ? 'answered' : 'missed',
     durationSeconds,
+    startedAt: Math.floor(startedAt / 1000),
   }).catch(() => {});
 };
 
@@ -116,7 +117,7 @@ const markAnswered = () => {
 
 const trackSession = (session, direction, number) => {
   currentSession = session;
-  currentCall = { direction, number, answeredAt: null };
+  currentCall = { direction, number, answeredAt: null, startedAt: Date.now() };
   remoteNumber.value = number;
   isPanelOpen.value = true;
   session.on('confirmed', markAnswered);

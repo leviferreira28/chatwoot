@@ -1,23 +1,20 @@
-# Records a softphone call as an activity in the caller's latest conversation, so the
-# call shows up in the customer's history next to their chats.
+# Records a softphone call for the calls report and, when the number belongs to a contact,
+# adds an activity to their latest conversation so the call shows up next to their chats.
 class CallLogs::CreateService
-  DIRECTIONS = %w[inbound outbound].freeze
-  STATUSES = %w[answered missed].freeze
   # Brazilian numbers may arrive with or without +55 and with or without the mobile 9,
   # so the last 8 digits identify the line
   PHONE_MATCH_DIGITS = 8
 
-  pattr_initialize [:account!, :user!, :phone!, :direction!, :status!, :duration_seconds!]
+  pattr_initialize [:account!, :user!, :phone!, :direction!, :status!, :duration_seconds!, :started_at!]
 
   def perform
-    return if conversation.nil?
-
-    conversation.messages.create!(
-      account: account,
-      inbox: conversation.inbox,
-      message_type: :activity,
-      content: activity_content
+    call_log = CallLog.create!(
+      account: account, user: user, contact: contact, conversation: conversation,
+      phone: phone, direction: direction, status: status,
+      duration_seconds: duration_seconds, started_at: started_at
     )
+    create_activity if conversation
+    call_log
   end
 
   def contact
@@ -36,6 +33,15 @@ class CallLogs::CreateService
     return if contact.nil?
 
     @conversation ||= contact.conversations.order(last_activity_at: :desc).first
+  end
+
+  def create_activity
+    conversation.messages.create!(
+      account: account,
+      inbox: conversation.inbox,
+      message_type: :activity,
+      content: activity_content
+    )
   end
 
   def activity_content

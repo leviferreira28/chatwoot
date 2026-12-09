@@ -22,12 +22,12 @@ Leia junto com o CLAUDE.md. Este arquivo descreve as personalizações da KzNet 
 
 ## PABX VMix VoIP
 - Ramais têm usuário SIP/UDP (`<tenant>_<ramal>`) e WebRTC (`<tenant>_<ramal>_wss`). O WSS aceita conexão de outra origem (testado).
-- Webhooks (Ajustes Gerais → Webhooks): Nova Chamada, Tocando, Atendida, Desligou, Perdida, Gravação Disponível. Formato do corpo ainda desconhecido — capturar antes de integrar.
+- Webhooks (Ajustes Gerais → Webhooks): Nova Chamada, Tocando, Atendida, Desligou, Perdida, Gravação Disponível. Formato do corpo ainda desconhecido. O Chatwoot recebe em `https://<domínio>/webhooks/vmix/<VOIP_WEBHOOK_TOKEN>` e por enquanto só grava o corpo no log (`[VMix webhook]`); com uma amostra real, preencher `CallLog#recording_url` no evento Gravação Disponível.
 
 ## Próximos passos
 1. Subir o teste no Swarm (depois de testado, o mesmo processo será repetido num servidor de produção — então deixar o deploy reproduzível: stack file, Dockerfile/script de build e passo a passo versionados no repositório em `deploy/kznet/`, sem segredos): build da imagem CE a partir de `feat/softphone`; stack com rails, sidekiq, postgres (com pgvector), redis; HTTPS no subdomínio de teste; variáveis acima. **Feito em 2026-12-09:** `deploy/kznet/` (veja o README de lá), no ar em https://kzchat2.kznet.com.br.
 2. ~~Rodar migrations e os specs novos e corrigir o que falhar.~~ Feito em 2026-12-09: migrations aplicadas no teste; `spec/services/auto_assignment`, `spec/jobs/auto_assignment`, `spec/models/concerns/inbox_assignment_settings_spec.rb`, `spec/models/agent_pause_spec.rb`, `spec/services/agent_pauses`, `spec/services/call_logs` e `spec/controllers/api/v1/accounts/{agent_pauses,pause_reasons,sip_credentials,call_logs}_controller_spec.rb` passam (123 exemplos). As 6 falhas iniciais eram dos próprios specs. Instáveis herdados do Chatwoot, não relacionados ao fork: `spec/models/conversation_spec.rb:1175` (falha sempre neste servidor, também no código original) e `spec/services/auto_assignment/rate_limiter_spec.rb:149` (TTL do Redis, falha de vez em quando).
-3. Pendentes: copiloto de IA por ticket, integração Hubsoft (Dashboard App), chat interno, webhook da VMix para gravações.
+3. Pendentes: copiloto de IA por ticket, integração Hubsoft (Dashboard App), chat interno, link da gravação no relatório de ligações (depende da amostra do webhook).
 
 ## Chat interno (branch `feat/chat-interno`)
 - Canal geral da conta, grupos e conversas privadas; anexos, lido/não lido, compartilhar conversa pelo número, digitando…, online pelo status do atendente, botão de ligar pro ramal do colega (usa o softphone).

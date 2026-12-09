@@ -178,7 +178,7 @@ Rails.application.routes.draw do
           resources :canned_responses, only: [:index, :create, :update, :destroy]
           resources :pause_reasons, only: [:index, :create, :update]
           resource :sip_credential, only: [:show, :update, :destroy]
-          resources :call_logs, only: [:create]
+          resources :call_logs, only: [:index, :create]
           namespace :internal_chat do
             resources :rooms, only: [:index, :show, :create, :update] do
               member do
@@ -778,6 +778,7 @@ Rails.application.routes.draw do
   post 'webhooks/line/:line_channel_id', to: 'webhooks/line#process_payload'
   post 'webhooks/telegram/:bot_token', to: 'webhooks/telegram#process_payload'
   post 'webhooks/sms/:phone_number', to: 'webhooks/sms#process_payload'
+  post 'webhooks/vmix/:token', to: 'webhooks/vmix#process_payload'
   get 'webhooks/whatsapp/:phone_number', to: 'webhooks/whatsapp#verify'
   post 'webhooks/whatsapp/:phone_number', to: 'webhooks/whatsapp#process_payload'
   get 'webhooks/instagram', to: 'webhooks/instagram#verify'

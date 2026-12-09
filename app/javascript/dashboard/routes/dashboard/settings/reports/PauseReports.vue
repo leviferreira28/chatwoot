@@ -16,11 +16,10 @@ import {
   PAUSE_STATUS_POLL_INTERVAL_MS,
   PAUSE_CLOCK_TICK_MS,
   elapsedPauseSeconds,
-  formatPauseDuration,
   isPauseOverLimit,
-  pausesToCsv,
   summarizePausesByAgent,
 } from 'dashboard/helper/agentPause';
+import { formatDuration, rowsToCsv } from 'dashboard/helper/reportExport';
 import ReportHeader from './components/ReportHeader.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Select from 'dashboard/components-next/select/Select.vue';
@@ -54,7 +53,7 @@ const formatTime = timestamp =>
   timestamp ? format(fromUnixTime(timestamp), DATE_TIME_FORMAT) : '';
 
 const durationLabel = pause =>
-  formatPauseDuration(elapsedPauseSeconds(pause, now.value));
+  formatDuration(elapsedPauseSeconds(pause, now.value));
 
 const agentOptions = computed(() => [
   { value: ALL_OPTION, label: t('AGENT_PAUSE.REPORT.ALL_AGENTS') },
@@ -158,7 +157,7 @@ const endPauseForAgent = async pause => {
 };
 
 const exportCsv = () => {
-  const csv = pausesToCsv(pauses.value, historyColumns.value);
+  const csv = rowsToCsv(pauses.value, historyColumns.value);
   downloadCsvFile(`pausas-${fromDate.value}-${toDate.value}.csv`, csv);
 };
 
@@ -277,7 +276,7 @@ onMounted(async () => {
               <BaseTableCell class="w-full">{{ row.userName }}</BaseTableCell>
               <BaseTableCell>{{ row.count }}</BaseTableCell>
               <BaseTableCell class="whitespace-nowrap tabular-nums">
-                {{ formatPauseDuration(row.totalSeconds) }}
+                {{ formatDuration(row.totalSeconds) }}
               </BaseTableCell>
               <BaseTableCell
                 :class="

@@ -809,7 +809,8 @@ en:
       invalid_room_type: 'Room type must be direct or group'
   call_logs:
     errors:
-      invalid: 'Call log needs a phone, a direction (inbound/outbound), a status (answered/missed) and a duration in seconds'
+      invalid: 'Call log needs a phone, a direction (inbound/outbound), a status (answered/missed), a duration in seconds and a start time from the last day'
+      invalid_report: 'Choose a period of up to 92 days and a valid direction and status'
     activity:
       inbound_answered: '📞 Call received from %{phone}, answered by %{agent} (%{duration})'
       inbound_missed: '📞 Missed call from %{phone} (ringing for %{agent})'

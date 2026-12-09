@@ -7,10 +7,10 @@ import { useAgentPause } from 'dashboard/composables/useAgentPause';
 import {
   PAUSE_STATUS_POLL_INTERVAL_MS,
   PAUSE_CLOCK_TICK_MS,
-  formatPauseDuration,
   elapsedPauseSeconds,
   isPauseOverLimit,
 } from 'dashboard/helper/agentPause';
+import { formatDuration } from 'dashboard/helper/reportExport';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 
@@ -33,7 +33,7 @@ const now = ref(Date.now());
 
 const elapsedLabel = computed(() =>
   currentPause.value
-    ? formatPauseDuration(elapsedPauseSeconds(currentPause.value, now.value))
+    ? formatDuration(elapsedPauseSeconds(currentPause.value, now.value))
     : ''
 );
 const isOverLimit = computed(
