@@ -5,14 +5,15 @@ RSpec.describe 'VoIP webhooks', type: :request do
     create(:account).create_voip_setting!(websocket_url: 'wss://pabx.example.com/ws', sip_domain: 'pabx.example.com')
   end
 
-  it 'accepts and logs the payload for the account of the token' do
+  it 'queues the event and logs only its name' do
     allow(Rails.logger).to receive(:info)
 
-    post "/webhooks/voip?token=#{voip_setting.webhook_token}", params: { event: 'recording' }, as: :json
+    expect do
+      post "/webhooks/voip?token=#{voip_setting.webhook_token}", params: { event: 'call.recording', transcription: 'segredo' }, as: :json
+    end.to have_enqueued_job(Voip::WebhookEventJob)
 
     expect(response).to have_http_status(:ok)
-    expect(Rails.logger).to have_received(:info)
-      .with(a_string_including('[VoIP webhook]', "account=#{voip_setting.account_id}", 'recording'))
+    expect(Rails.logger).to have_received(:info).with("[VoIP webhook] account=#{voip_setting.account_id} event=call.recording")
   end
 
   it 'rejects an unknown token' do

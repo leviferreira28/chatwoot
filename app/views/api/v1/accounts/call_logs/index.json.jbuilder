@@ -12,5 +12,6 @@ json.payload do
     json.duration_seconds call_log.duration_seconds
     json.started_at call_log.started_at.to_i
     json.recording_url call_log.recording_url
+    json.transcription call_log.transcription
   end
 end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_09_195742) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_09_204936) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -392,6 +392,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_09_195742) do
     t.string "recording_url"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "provider_call_id"
+    t.text "transcription"
     t.index ["account_id", "started_at"], name: "index_call_logs_on_account_id_and_started_at"
     t.index ["account_id", "user_id", "started_at"], name: "index_call_logs_on_account_id_and_user_id_and_started_at"
   end

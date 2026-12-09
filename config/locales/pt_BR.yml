@@ -788,6 +788,21 @@ pt_BR:
       inbound_missed: '📞 Ligação perdida de %{phone} (tocou para %{agent})'
       outbound_answered: '📞 %{agent} ligou para %{phone} (%{duration})'
       outbound_missed: '📞 %{agent} ligou para %{phone}, sem resposta'
+    recording_note: "🎙️ Transcrição da ligação (%{agent} ↔ %{phone}):\n%{transcription}"
+  teams:
+    errors:
+      duplicate_business_day: 'Cada dia da semana só pode aparecer uma vez'
+      close_before_open: 'O horário de fechamento deve ser depois da abertura'
+      invalid_timezone: 'Escolha um fuso horário válido'
+      holiday_end_before_start: 'O feriado precisa terminar depois de começar'
+      holiday_team_not_found: 'Time não encontrado nesta conta'
+  account_appearance:
+    errors:
+      image_too_big: 'As imagens devem ter até 1 MB'
+      image_type: 'Use uma imagem PNG, JPEG ou WebP'
+  voip_settings:
+    errors:
+      websocket_url: 'Use o endereço WebSocket do PABX, começando com wss://'
   agent_pauses:
     errors:
       already_paused: 'Este atendente já está em pausa'

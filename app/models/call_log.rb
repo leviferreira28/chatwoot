@@ -6,9 +6,11 @@
 #  direction        :integer          not null
 #  duration_seconds :integer          default(0), not null
 #  phone            :string           not null
+#  provider_call_id :string
 #  recording_url    :string
 #  started_at       :datetime         not null
 #  status           :integer          not null
+#  transcription    :text
 #  created_at       :datetime         not null
 #  updated_at       :datetime         not null
 #  account_id       :bigint           not null

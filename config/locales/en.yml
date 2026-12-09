@@ -830,6 +830,7 @@ en:
       inbound_missed: '📞 Missed call from %{phone} (ringing for %{agent})'
       outbound_answered: '📞 %{agent} called %{phone} (%{duration})'
       outbound_missed: '📞 %{agent} called %{phone}, no answer'
+    recording_note: "🎙️ Call transcription (%{agent} ↔ %{phone}):\n%{transcription}"
   agent_pauses:
     errors:
       already_paused: 'This agent is already on a pause'

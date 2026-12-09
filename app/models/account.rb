@@ -102,6 +102,7 @@ class Account < ApplicationRecord
   has_many :sms_channels, dependent: :destroy_async, class_name: '::Channel::Sms'
   has_many :teams, dependent: :destroy_async
   has_many :team_holidays, dependent: :destroy_async
+  has_many :call_logs, dependent: :destroy_async
   has_one :appearance, class_name: 'AccountAppearance', dependent: :destroy_async
   has_one :voip_setting, class_name: 'AccountVoipSetting', dependent: :destroy_async
   has_many :telegram_channels, dependent: :destroy_async, class_name: '::Channel::Telegram'

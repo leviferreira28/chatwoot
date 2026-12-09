@@ -79,7 +79,8 @@
         "missed": "Missed"
       },
       "RANGE_ERROR": "Choose a period of up to 92 days",
-      "LOAD_ERROR": "Could not load the calls"
+      "LOAD_ERROR": "Could not load the calls",
+      "TRANSCRIPTION": "Transcription"
     }
   }
 }

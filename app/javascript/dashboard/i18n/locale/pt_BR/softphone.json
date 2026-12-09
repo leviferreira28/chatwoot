@@ -79,7 +79,8 @@
         "missed": "Perdida"
       },
       "RANGE_ERROR": "Escolha um período de até 92 dias",
-      "LOAD_ERROR": "Não foi possível carregar as ligações"
+      "LOAD_ERROR": "Não foi possível carregar as ligações",
+      "TRANSCRIPTION": "Transcrição"
     }
   }
 }

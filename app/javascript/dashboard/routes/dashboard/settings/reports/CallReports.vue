@@ -109,10 +109,15 @@ const csvColumns = computed(() => [
     header: t('SOFTPHONE.REPORT.RECORDING'),
     value: call => call.recording_url,
   },
+  {
+    header: t('SOFTPHONE.REPORT.TRANSCRIPTION'),
+    value: call => call.transcription,
+  },
 ]);
 
+// The transcription goes in a tooltip and the CSV, not in its own column
 const historyHeaders = computed(() =>
-  csvColumns.value.map(column => column.header)
+  csvColumns.value.slice(0, -1).map(column => column.header)
 );
 
 const fetchReport = async () => {
@@ -277,6 +282,11 @@ onMounted(async () => {
                 >
                   {{ $t('SOFTPHONE.REPORT.LISTEN') }}
                 </a>
+                <span
+                  v-if="call.transcription"
+                  v-tooltip.left="call.transcription"
+                  class="i-lucide-file-text size-4 ms-2 align-middle text-n-slate-11 cursor-help"
+                />
               </BaseTableCell>
             </template>
           </BaseTableRow>
