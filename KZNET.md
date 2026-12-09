@@ -9,7 +9,7 @@ Leia junto com o CLAUDE.md. Este arquivo descreve as personalizações da KzNet 
 ## Regras
 - Edição **Community (CE)**. Não usar nem modificar `enterprise/` (licença comercial exige assinatura). Construir a imagem sem a pasta `enterprise/`, como o workflow FOSS oficial (`.github/workflows`).
 - Os specs Ruby das funcionalidades novas **nunca rodaram** (o ambiente onde foram escritos não tinha RubyGems). Front-end: lint, vitest e `vite build` passaram.
-- O servidor de teste roda **Docker Swarm** junto com serviços em produção (ZPRO, n8n). Nunca remover ou atualizar stacks/serviços que não sejam do Chatwoot de teste.
+- O servidor de teste (`chatwoot`) roda **Docker Swarm** dedicado a este teste, sem serviços em produção. O ZPRO e o n8n de produção ficam em outra máquina.
 - Segredos (senhas do banco, `SECRET_KEY_BASE`, `ACTIVE_RECORD_ENCRYPTION_*`, senhas de ramal) são gerados no servidor e guardados como secrets do Swarm ou em `.env` fora do git. Nunca imprimir nem commitar.
 
 ## Funcionalidades
