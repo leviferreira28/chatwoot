@@ -1,0 +1,95 @@
+# Stack do Chatwoot CE da KzNet. Implantar com ./deploy.sh, que carrega
+# ENV_FILE, IMAGE e APP_REPLICAS. O HTTPS fica a cargo de um Traefik v3 com o
+# provider swarm, ligado à rede externa traefik_public (veja traefik.yml).
+#
+# Volumes locais: todos os serviços ficam no nó manager. Para vários nós, troque
+# a restrição por um label de nó e use storage compartilhado.
+
+x-app: &app
+  image: ${IMAGE:?defina IMAGE}
+  env_file: ${ENV_FILE:?defina ENV_FILE}
+  entrypoint: docker/entrypoints/rails.sh
+  volumes:
+    - storage:/app/storage
+  networks:
+    - internal
+
+services:
+  rails:
+    <<: *app
+    command: ['bundle', 'exec', 'rails', 's', '-p', '3000', '-b', '0.0.0.0']
+    networks:
+      - internal
+      - traefik_public
+    deploy:
+      replicas: ${APP_REPLICAS:-1}
+      placement:
+        constraints: [node.role == manager]
+      resources:
+        limits:
+          memory: 2G
+      update_config:
+        order: start-first
+        failure_action: rollback
+      labels:
+        traefik.enable: 'true'
+        traefik.swarm.network: traefik_public
+        traefik.http.routers.kzchat.rule: Host(`${CHATWOOT_DOMAIN:?defina CHATWOOT_DOMAIN}`)
+        traefik.http.routers.kzchat.entrypoints: websecure
+        traefik.http.routers.kzchat.tls.certresolver: letsencrypt
+        traefik.http.services.kzchat.loadbalancer.server.port: '3000'
+
+  sidekiq:
+    <<: *app
+    command: ['bundle', 'exec', 'sidekiq', '-C', 'config/sidekiq.yml']
+    deploy:
+      replicas: ${APP_REPLICAS:-1}
+      placement:
+        constraints: [node.role == manager]
+      resources:
+        limits:
+          memory: 1536M
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    env_file: ${ENV_FILE}
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: chatwoot_production
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - internal
+    deploy:
+      placement:
+        constraints: [node.role == manager]
+      resources:
+        limits:
+          memory: 1G
+
+  redis:
+    image: redis:7-alpine
+    env_file: ${ENV_FILE}
+    command: ['sh', '-c', 'exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"']
+    volumes:
+      - redis_data:/data
+    networks:
+      - internal
+    deploy:
+      placement:
+        constraints: [node.role == manager]
+      resources:
+        limits:
+          memory: 256M
+
+volumes:
+  storage:
+  postgres_data:
+  redis_data:
+
+networks:
+  internal:
+    driver: overlay
+    attachable: true
+  traefik_public:
+    external: true
