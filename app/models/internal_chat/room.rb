@@ -24,7 +24,7 @@ class InternalChat::Room < ApplicationRecord
 
   def self.direct_between(account, user, other_user)
     shared_room_ids = InternalChat::Member.where(user_id: user.id).select(:room_id)
-    direct.where(account: account, id: shared_room_ids).joins(:members).find_by(internal_chat_members: { user_id: other_user.id })
+    where(room_type: :direct, account: account, id: shared_room_ids).joins(:members).find_by(internal_chat_members: { user_id: other_user.id })
   end
 
   # Users who receive realtime events for this room
