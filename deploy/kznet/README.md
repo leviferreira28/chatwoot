@@ -11,6 +11,7 @@ Passo a passo reproduzível para subir este fork (edição Community, sem `enter
 | `traefik.yml` | Traefik com Let's Encrypt, para servidores sem proxy. |
 | `migrate.sh` | Roda `rails db:chatwoot_prepare` num container avulso. |
 | `deploy.sh` | Sobe/atualiza a stack: banco → migrations → aplicação. |
+| `specs.sh` | Roda RSpec/RuboCop na edição CE num ambiente de teste isolado (veja "Testes"). |
 
 ## Pré-requisitos
 
@@ -79,6 +80,18 @@ docker exec $(docker ps -qf name=kzchat_postgres) pg_dump -U postgres -Fc chatwo
 ```
 
 Guarde também `/etc/kzchat/kzchat.env`: sem `ACTIVE_RECORD_ENCRYPTION_*` os dados criptografados (como senhas de ramal) não podem ser lidos. Os anexos ficam no volume `kzchat_storage`.
+
+## Testes
+
+`specs.sh` roda comandos de teste numa cópia do repositório sem `enterprise/`, como o workflow `run_foss_spec.yml`. Usa containers comuns, fora do Swarm e sem tocar na stack `kzchat`: `kzspecs-pg` (pgvector pg16 em memória), `kzspecs-redis` e a imagem `kzspecs-ruby`. Na primeira vez cria tudo e carrega o schema (alguns minutos); as gems ficam no volume `kzspecs_gems`.
+
+```sh
+./specs.sh 'bundle exec rspec spec/services/call_logs'
+./specs.sh 'bundle exec rubocop app/services/call_logs'
+
+# desligar
+docker rm -f kzspecs-pg kzspecs-redis && docker network rm kzspecs
+```
 
 ## Diagnóstico
 

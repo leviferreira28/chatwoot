@@ -5,7 +5,9 @@ RSpec.describe AutoAssignment::ResponseTimeout do
   let(:inbox) { create(:inbox, account: account, auto_assignment_config: { 'response_timeout_minutes' => 5 }) }
   let(:agent) { create(:user, account: account, role: :agent) }
   let(:conversation) { create(:conversation, account: account, inbox: inbox, assignee: agent, status: :open) }
-  let(:response_timeout) { described_class.new(conversation: conversation) }
+  # Loaded from the database like ResponseTimeoutJob does: a freshly created conversation keeps
+  # display_id dirty (set by a DB trigger), and with_lock refuses records with pending changes
+  let(:response_timeout) { described_class.new(conversation: Conversation.find(conversation.id)) }
   let(:assigned_at) { 10.minutes.ago }
 
   before do

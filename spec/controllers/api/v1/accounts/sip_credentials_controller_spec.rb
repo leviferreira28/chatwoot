@@ -5,6 +5,12 @@ RSpec.describe 'SIP Credentials API', type: :request do
   let(:agent) { create(:user, account: account, role: :agent) }
   let(:url) { "/api/v1/accounts/#{account.id}/sip_credential" }
 
+  # sip_password is always encrypted, and the test environment has no ACTIVE_RECORD_ENCRYPTION_* keys
+  around do |example|
+    key_provider = ActiveRecord::Encryption::KeyProvider.new([ActiveRecord::Encryption::Key.new('sip-credential-test-key-32-bytes')])
+    ActiveRecord::Encryption.with_encryption_context(key_provider: key_provider) { example.run }
+  end
+
   it 'saves and returns the softphone login of the current agent only' do
     with_modified_env VOIP_WEBSOCKET_URL: 'wss://pbx.example.com/ws', VOIP_SIP_DOMAIN: 'pbx.example.com' do
       put url, params: { sip_credential: { sip_username: '605967f5_100_wss', sip_password: 'secret' } },
@@ -26,8 +32,12 @@ RSpec.describe 'SIP Credentials API', type: :request do
     put url, params: { sip_credential: { sip_username: 'user_wss', sip_password: 'secret' } },
              headers: agent.create_new_auth_token, as: :json
 
-    raw_password = AgentSipCredential.connection.select_value(AgentSipCredential.select(:sip_password).to_sql)
-    expect(raw_password).not_to eq('secret')
+    expect(response).to have_http_status(:success)
+    credential = AgentSipCredential.find_by!(account: account, user: agent)
+    raw_password = credential.read_attribute_before_type_cast(:sip_password)
+    expect(raw_password).to be_present
+    expect(raw_password).not_to include('secret')
+    expect(credential.sip_password).to eq('secret')
   end
 
   it 'keeps the saved password when the form sends it blank' do

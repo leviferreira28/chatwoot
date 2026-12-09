@@ -8,7 +8,7 @@ Leia junto com o CLAUDE.md. Este arquivo descreve as personalizações da KzNet 
 
 ## Regras
 - Edição **Community (CE)**. Não usar nem modificar `enterprise/` (licença comercial exige assinatura). Construir a imagem sem a pasta `enterprise/`, como o workflow FOSS oficial (`.github/workflows`).
-- Os specs Ruby das funcionalidades novas **nunca rodaram** (o ambiente onde foram escritos não tinha RubyGems). Front-end: lint, vitest e `vite build` passaram.
+- Specs Ruby das funcionalidades novas: rodam com `deploy/kznet/specs.sh` (edição CE, ambiente isolado). Front-end: lint, vitest e `vite build` passaram.
 - O servidor de teste (`chatwoot`) roda **Docker Swarm** dedicado a este teste, sem serviços em produção.
 - Segredos (senhas do banco, `SECRET_KEY_BASE`, `ACTIVE_RECORD_ENCRYPTION_*`, senhas de ramal) são gerados no servidor e guardados como secrets do Swarm ou em `.env` fora do git. Nunca imprimir nem commitar.
 
@@ -24,6 +24,6 @@ Leia junto com o CLAUDE.md. Este arquivo descreve as personalizações da KzNet 
 - Webhooks (Ajustes Gerais → Webhooks): Nova Chamada, Tocando, Atendida, Desligou, Perdida, Gravação Disponível. Formato do corpo ainda desconhecido — capturar antes de integrar.
 
 ## Próximos passos
-1. Subir o teste no Swarm (depois de testado, o mesmo processo será repetido num servidor de produção — então deixar o deploy reproduzível: stack file, Dockerfile/script de build e passo a passo versionados no repositório em `deploy/kznet/`, sem segredos): build da imagem CE a partir de `feat/softphone`; stack com rails, sidekiq, postgres (com pgvector), redis; HTTPS no subdomínio de teste; variáveis acima.
-2. Rodar migrations e os specs novos (`spec/services/auto_assignment`, `spec/models/concerns/inbox_assignment_settings_spec.rb`, `spec/models/agent_pause_spec.rb`, `spec/services/agent_pauses`, `spec/services/call_logs`, `spec/controllers/api/v1/accounts/{agent_pauses,pause_reasons,sip_credentials,call_logs}_controller_spec.rb`) e corrigir o que falhar.
+1. Subir o teste no Swarm (depois de testado, o mesmo processo será repetido num servidor de produção — então deixar o deploy reproduzível: stack file, Dockerfile/script de build e passo a passo versionados no repositório em `deploy/kznet/`, sem segredos): build da imagem CE a partir de `feat/softphone`; stack com rails, sidekiq, postgres (com pgvector), redis; HTTPS no subdomínio de teste; variáveis acima. **Feito em 2026-12-09:** `deploy/kznet/` (veja o README de lá), no ar em https://kzchat2.kznet.com.br.
+2. ~~Rodar migrations e os specs novos e corrigir o que falhar.~~ Feito em 2026-12-09: migrations aplicadas no teste; `spec/services/auto_assignment`, `spec/jobs/auto_assignment`, `spec/models/concerns/inbox_assignment_settings_spec.rb`, `spec/models/agent_pause_spec.rb`, `spec/services/agent_pauses`, `spec/services/call_logs` e `spec/controllers/api/v1/accounts/{agent_pauses,pause_reasons,sip_credentials,call_logs}_controller_spec.rb` passam (123 exemplos). As 6 falhas iniciais eram dos próprios specs. Instáveis herdados do Chatwoot, não relacionados ao fork: `spec/models/conversation_spec.rb:1175` (falha sempre neste servidor, também no código original) e `spec/services/auto_assignment/rate_limiter_spec.rb:149` (TTL do Redis, falha de vez em quando).
 3. Pendentes: copiloto de IA por ticket, integração Hubsoft (Dashboard App), chat interno, webhook da VMix para gravações.

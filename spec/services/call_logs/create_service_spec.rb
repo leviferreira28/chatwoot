@@ -2,7 +2,7 @@ require 'rails_helper'
 
 RSpec.describe CallLogs::CreateService do
   let(:account) { create(:account) }
-  let(:agent) { create(:user, account: account, role: :agent, name: 'Bruno') }
+  let(:agent) { create(:user, account: account, role: :agent, display_name: 'Bruno') }
   let(:contact) { create(:contact, account: account, phone_number: '+5575999318329') }
   let!(:conversation) { create(:conversation, account: account, contact: contact) }
 
