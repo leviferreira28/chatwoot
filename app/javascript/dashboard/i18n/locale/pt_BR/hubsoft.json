@@ -1,0 +1,29 @@
+{
+  "HUBSOFT": {
+    "TITLE": "HubSoft",
+    "SEARCH_TYPES": {
+      "CPF_CNPJ": "CPF/CNPJ",
+      "PHONE": "Telefone",
+      "NAME": "Nome",
+      "CODE": "Código"
+    },
+    "SEARCH_PLACEHOLDER": "Buscar no HubSoft",
+    "NOT_FOUND": "Nenhum cliente do HubSoft encontrado para este contato. Busque pelo CPF/CNPJ acima.",
+    "LOAD_ERROR": "Não foi possível carregar os dados do HubSoft",
+    "CODE": "código {code}",
+    "INVOICES": "Faturas em aberto",
+    "NO_OPEN_INVOICES": "Nenhuma fatura em aberto",
+    "SEND_BOLETO": "Enviar boleto",
+    "SEND_PIX": "Enviar PIX",
+    "COPY_BARCODE": "Copiar linha digitável",
+    "COPIED": "Copiado",
+    "SENT": "Enviado ao cliente",
+    "SEND_ERROR": "Não foi possível enviar a mensagem",
+    "BOLETO_MESSAGE": "Segue a 2ª via da sua fatura com vencimento em {date}, no valor de {amount}:\n{link}\n\nLinha digitável: {barcode}",
+    "PIX_MESSAGE": "PIX copia e cola da sua fatura com vencimento em {date} ({amount}):\n\n{pix}",
+    "TRUST_UNLOCK": "Desbloqueio em confiança",
+    "TRUST_UNLOCK_DAYS": "Desbloquear por (dias):",
+    "TRUST_UNLOCK_CONFIRM": "Desbloquear",
+    "UNLOCK_ERROR": "Não foi possível desbloquear o serviço"
+  }
+}

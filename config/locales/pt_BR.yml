@@ -800,6 +800,20 @@ pt_BR:
     errors:
       image_too_big: 'As imagens devem ter até 1 MB'
       image_type: 'Use uma imagem PNG, JPEG ou WebP'
+  hubsoft:
+    errors:
+      base_url: 'Use o endereço da API do HubSoft começando com https://'
+      not_configured: 'Configure o HubSoft em Configurações > Integração primeiro'
+      unreachable: 'Não foi possível acessar o HubSoft: %{error}'
+      login: 'O HubSoft recusou o login: %{error}'
+      http: 'O HubSoft respondeu com erro %{code}'
+      search: 'Escolha o tipo de busca (CPF/CNPJ, telefone, nome ou código do cliente) e digite o que procurar'
+      days: 'O desbloqueio em confiança deve ser de 1 a %{max} dias'
+    test:
+      success: 'Conectado ao HubSoft'
+    trust_unlock:
+      done: 'Desbloqueio em confiança realizado'
+      activity: '🔓 %{agent} fez desbloqueio em confiança por %{days} dia(s) no HubSoft: %{result}'
   media_backup:
     errors:
       endpoint: 'Use o endereço do endpoint S3 começando com https://'

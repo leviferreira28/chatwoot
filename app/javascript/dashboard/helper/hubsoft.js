@@ -1,0 +1,29 @@
+export const SEARCH_TYPES = [
+  'cpf_cnpj',
+  'telefone',
+  'nome_razaosocial',
+  'codigo_cliente',
+];
+export const TRUST_UNLOCK_DAYS = [1, 2, 3];
+
+const currency = new Intl.NumberFormat('pt-BR', {
+  style: 'currency',
+  currency: 'BRL',
+});
+
+export const formatCurrency = value => currency.format(Number(value) || 0);
+
+// HubSoft sends dates as YYYY-MM-DD
+export const formatDueDate = date => {
+  const [year, month, day] = String(date || '').split('-');
+  return year && month && day ? `${day}/${month}/${year}` : date || '';
+};
+
+// HubSoft status keys look like servico_habilitado, servico_suspenso, servico_cancelado…
+export const statusClass = statusKey => {
+  const key = statusKey || '';
+  if (key.includes('habilitado')) return 'bg-n-teal-9/10 text-n-teal-11';
+  if (/cancel|bloque/.test(key)) return 'bg-n-ruby-9/10 text-n-ruby-11';
+  if (key.includes('suspen')) return 'bg-n-amber-9/10 text-n-amber-11';
+  return 'bg-n-alpha-2 text-n-slate-11';
+};

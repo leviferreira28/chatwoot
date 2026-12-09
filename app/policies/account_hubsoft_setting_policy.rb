@@ -1,0 +1,13 @@
+class AccountHubsoftSettingPolicy < ApplicationPolicy
+  def show?
+    @account_user.administrator?
+  end
+
+  def update?
+    @account_user.administrator?
+  end
+
+  def test?
+    @account_user.administrator?
+  end
+end

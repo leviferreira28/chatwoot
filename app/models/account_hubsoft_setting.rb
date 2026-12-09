@@ -1,0 +1,46 @@
+# == Schema Information
+#
+# Table name: account_hubsoft_settings
+#
+#  id            :bigint           not null, primary key
+#  base_url      :string           not null
+#  client_id     :string           not null
+#  client_secret :text             not null
+#  enabled       :boolean          default(TRUE), not null
+#  password      :text             not null
+#  username      :string           not null
+#  created_at    :datetime         not null
+#  updated_at    :datetime         not null
+#  account_id    :bigint           not null
+#
+# Indexes
+#
+#  index_account_hubsoft_settings_on_account_id  (account_id) UNIQUE
+#
+
+# API access to the account's HubSoft ERP (customers, invoices, connection, trust
+# unlock), created by the provider's HubSoft administrator.
+class AccountHubsoftSetting < ApplicationRecord
+  belongs_to :account
+
+  encrypts :client_secret, :password
+
+  validates :account_id, uniqueness: true
+  validates :client_id, :client_secret, :username, :password, presence: true
+  validate :base_url_uses_https
+
+  def api_url
+    base_url.delete_suffix('/')
+  end
+
+  private
+
+  def base_url_uses_https
+    uri = URI.parse(base_url.to_s)
+    return if uri.scheme == 'https' && uri.host.present?
+
+    errors.add(:base_url, I18n.t('hubsoft.errors.base_url'))
+  rescue URI::InvalidURIError
+    errors.add(:base_url, I18n.t('hubsoft.errors.base_url'))
+  end
+end

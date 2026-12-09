@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import VoipSettingAPI from 'dashboard/api/voipSetting';
+import HubsoftSettingAPI from 'dashboard/api/hubsoftSetting';
 import { useMapGetter } from 'dashboard/composables/store';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
@@ -10,6 +11,7 @@ import SettingsLayout from '../SettingsLayout.vue';
 const { t } = useI18n();
 
 const isPhoneConfigured = ref(false);
+const isHubsoftConfigured = ref(false);
 const currentUser = useMapGetter('getCurrentUser');
 // The mail server and backups are installation-wide, so only super admins manage them
 const isSuperAdmin = computed(() => currentUser.value?.type === 'SuperAdmin');
@@ -53,9 +55,11 @@ const cards = computed(() => [
     icon: 'i-lucide-router',
     title: t('INTEGRATION_HUB.HUBSOFT.TITLE'),
     description: t('INTEGRATION_HUB.HUBSOFT.DESCRIPTION'),
-    status: t('INTEGRATION_HUB.COMING_SOON'),
-    isConnected: false,
-    to: null,
+    status: isHubsoftConfigured.value
+      ? t('INTEGRATION_HUB.CONNECTED')
+      : t('INTEGRATION_HUB.NOT_CONFIGURED'),
+    isConnected: isHubsoftConfigured.value,
+    to: { name: 'settings_integration_hubsoft' },
   },
   {
     key: 'apps',
@@ -69,12 +73,14 @@ const cards = computed(() => [
 ]);
 
 onMounted(async () => {
-  try {
-    const response = await VoipSettingAPI.show();
-    isPhoneConfigured.value = response.data.configured;
-  } catch (error) {
-    isPhoneConfigured.value = false;
-  }
+  const [phone, hubsoft] = await Promise.allSettled([
+    VoipSettingAPI.show(),
+    HubsoftSettingAPI.show(),
+  ]);
+  isPhoneConfigured.value =
+    phone.status === 'fulfilled' && phone.value.data.configured;
+  isHubsoftConfigured.value =
+    hubsoft.status === 'fulfilled' && hubsoft.value.data.configured;
 });
 </script>
 

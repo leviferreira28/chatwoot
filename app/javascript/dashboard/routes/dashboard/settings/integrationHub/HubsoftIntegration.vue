@@ -1,0 +1,172 @@
+<script setup>
+import { onMounted, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useAlert } from 'dashboard/composables';
+import HubsoftSettingAPI from 'dashboard/api/hubsoftSetting';
+import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
+import SettingsLayout from '../SettingsLayout.vue';
+import Button from 'dashboard/components-next/button/Button.vue';
+import Switch from 'dashboard/components-next/switch/Switch.vue';
+
+const { t } = useI18n();
+
+const isLoading = ref(true);
+const isSaving = ref(false);
+const isTesting = ref(false);
+const isConfigured = ref(false);
+const secretsSaved = ref(false);
+const form = ref({
+  enabled: true,
+  base_url: '',
+  client_id: '',
+  client_secret: '',
+  username: '',
+  password: '',
+});
+
+const fillForm = data => {
+  isConfigured.value = data.configured;
+  secretsSaved.value = data.secrets_saved;
+  form.value = {
+    enabled: data.configured ? data.enabled : true,
+    base_url: data.base_url || '',
+    client_id: data.client_id || '',
+    client_secret: '',
+    username: data.username || '',
+    password: '',
+  };
+};
+
+const errorMessage = (error, fallback) =>
+  error?.response?.data?.message || fallback;
+
+const save = async () => {
+  isSaving.value = true;
+  try {
+    const response = await HubsoftSettingAPI.save(form.value);
+    fillForm(response.data);
+    useAlert(t('INTEGRATION_HUB.HUBSOFT.SAVED'));
+  } catch (error) {
+    useAlert(errorMessage(error, t('INTEGRATION_HUB.HUBSOFT.SAVE_ERROR')));
+  } finally {
+    isSaving.value = false;
+  }
+};
+
+const testConnection = async () => {
+  isTesting.value = true;
+  try {
+    const response = await HubsoftSettingAPI.test();
+    useAlert(response.data.message);
+  } catch (error) {
+    useAlert(errorMessage(error, t('INTEGRATION_HUB.HUBSOFT.TEST_ERROR')));
+  } finally {
+    isTesting.value = false;
+  }
+};
+
+onMounted(async () => {
+  try {
+    const response = await HubsoftSettingAPI.show();
+    fillForm(response.data);
+  } finally {
+    isLoading.value = false;
+  }
+});
+</script>
+
+<template>
+  <SettingsLayout :is-loading="isLoading">
+    <template #header>
+      <BaseSettingsHeader
+        :title="$t('INTEGRATION_HUB.HUBSOFT.TITLE')"
+        :description="$t('INTEGRATION_HUB.HUBSOFT.PAGE_DESCRIPTION')"
+        :back-button-label="$t('INTEGRATION_HUB.BACK')"
+        feature-name="integrations"
+      />
+    </template>
+    <template #body>
+      <div class="flex flex-col gap-6 max-w-2xl">
+        <label class="flex items-center gap-3 text-body-main text-n-slate-12">
+          <Switch v-model="form.enabled" />
+          {{ $t('INTEGRATION_HUB.HUBSOFT.ENABLED') }}
+        </label>
+
+        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+          {{ $t('INTEGRATION_HUB.HUBSOFT.BASE_URL') }}
+          <input
+            v-model.trim="form.base_url"
+            type="url"
+            class="!mb-0 font-mono"
+            :placeholder="$t('INTEGRATION_HUB.HUBSOFT.BASE_URL_PLACEHOLDER')"
+          />
+        </label>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+            {{ $t('INTEGRATION_HUB.HUBSOFT.CLIENT_ID') }}
+            <input
+              v-model.trim="form.client_id"
+              type="text"
+              autocomplete="off"
+              class="!mb-0 font-mono"
+            />
+          </label>
+          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+            {{ $t('INTEGRATION_HUB.HUBSOFT.CLIENT_SECRET') }}
+            <input
+              v-model="form.client_secret"
+              type="password"
+              autocomplete="new-password"
+              class="!mb-0 font-mono"
+              :placeholder="
+                secretsSaved ? $t('INTEGRATION_HUB.HUBSOFT.SECRET_KEEP') : ''
+              "
+            />
+          </label>
+          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+            {{ $t('INTEGRATION_HUB.HUBSOFT.USERNAME') }}
+            <input
+              v-model.trim="form.username"
+              type="text"
+              autocomplete="off"
+              class="!mb-0"
+            />
+          </label>
+          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+            {{ $t('INTEGRATION_HUB.HUBSOFT.PASSWORD') }}
+            <input
+              v-model="form.password"
+              type="password"
+              autocomplete="new-password"
+              class="!mb-0"
+              :placeholder="
+                secretsSaved ? $t('INTEGRATION_HUB.HUBSOFT.SECRET_KEEP') : ''
+              "
+            />
+          </label>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <Button
+            :label="$t('INTEGRATION_HUB.HUBSOFT.SAVE')"
+            :is-loading="isSaving"
+            @click="save"
+          />
+          <Button
+            v-if="isConfigured"
+            :label="$t('INTEGRATION_HUB.HUBSOFT.TEST')"
+            :is-loading="isTesting"
+            icon="i-lucide-plug"
+            slate
+            faded
+            @click="testConnection"
+          />
+        </div>
+        <p class="text-body-main text-n-slate-11">
+          {{ $t('INTEGRATION_HUB.HUBSOFT.USAGE_HINT') }}
+        </p>
+      </div>
+    </template>
+  </SettingsLayout>
+</template>

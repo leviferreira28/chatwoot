@@ -1,0 +1,6 @@
+json.configured @setting.persisted?
+json.enabled @setting.enabled
+json.base_url @setting.base_url
+json.client_id @setting.client_id
+json.username @setting.username
+json.secrets_saved @setting.client_secret.present? && @setting.password.present?

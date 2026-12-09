@@ -807,6 +807,20 @@ en:
       conversation_not_found: 'Conversation not found in this account'
       too_many_files: 'Send at most %{count} files per message'
       invalid_room_type: 'Room type must be direct or group'
+  hubsoft:
+    errors:
+      base_url: 'Use the HubSoft API address starting with https://'
+      not_configured: 'Set up HubSoft under Settings > Integration first'
+      unreachable: 'Could not reach HubSoft: %{error}'
+      login: 'HubSoft refused the login: %{error}'
+      http: 'HubSoft answered with error %{code}'
+      search: 'Choose a search type (CPF/CNPJ, phone, name or customer code) and type what to look for'
+      days: 'Trust unlock must be between 1 and %{max} days'
+    test:
+      success: 'Connected to HubSoft'
+    trust_unlock:
+      done: 'Trust unlock done'
+      activity: '🔓 %{agent} unlocked the service in trust for %{days} day(s) in HubSoft: %{result}'
   media_backup:
     errors:
       endpoint: 'Use the S3 endpoint address starting with https://'

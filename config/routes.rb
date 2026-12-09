@@ -181,6 +181,16 @@ Rails.application.routes.draw do
           resources :call_logs, only: [:index, :create]
           resources :team_holidays, only: [:index, :create, :update, :destroy]
           resource :appearance, only: [:show, :update]
+          resource :hubsoft_setting, only: [:show, :update] do
+            post :test
+          end
+          resources :hubsoft, only: [] do
+            collection do
+              get :customers
+              get :invoices
+              post :trust_unlock
+            end
+          end
           resource :voip_setting, only: [:show, :update] do
             post :regenerate_webhook_token
           end

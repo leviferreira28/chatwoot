@@ -27,6 +27,7 @@ import SidebarActionsHeader from 'dashboard/components-next/SidebarActionsHeader
 import LinearIssuesList from 'dashboard/components/widgets/conversation/linear/IssuesList.vue';
 import LinearSetupCTA from 'dashboard/components/widgets/conversation/linear/LinearSetupCTA.vue';
 import StripeCustomer from 'dashboard/components/widgets/conversation/StripeCustomer.vue';
+import HubsoftPanel from 'dashboard/components-next/hubsoft/HubsoftPanel.vue';
 
 const props = defineProps({
   conversationId: {
@@ -326,6 +327,19 @@ onMounted(() => {
                 v-if="isContactSidebarItemOpen('is_stripe_customer_open')"
                 :conversation-id="conversationId"
                 :contact-email="contact.email"
+              />
+            </AccordionItem>
+          </div>
+          <div v-else-if="element.name === 'hubsoft'">
+            <AccordionItem
+              :title="$t('HUBSOFT.TITLE')"
+              :is-open="isContactSidebarItemOpen('is_hubsoft_open')"
+              compact
+              @toggle="value => toggleSidebarUIState('is_hubsoft_open', value)"
+            >
+              <HubsoftPanel
+                v-if="isContactSidebarItemOpen('is_hubsoft_open')"
+                :conversation-id="conversationId"
               />
             </AccordionItem>
           </div>

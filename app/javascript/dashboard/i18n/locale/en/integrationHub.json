@@ -33,7 +33,22 @@
     },
     "HUBSOFT": {
       "TITLE": "Hubsoft",
-      "DESCRIPTION": "Customer, contract and connection data next to the conversation."
+      "DESCRIPTION": "Customer, contracts, invoices and connection next to the conversation.",
+      "PAGE_DESCRIPTION": "API access created by the HubSoft administrator. Agents then see the customer, contracts, open invoices and connection in the conversation panel.",
+      "ENABLED": "Show HubSoft data in conversations",
+      "BASE_URL": "API address",
+      "BASE_URL_PLACEHOLDER": "https://api.yourprovider.hubsoft.com.br",
+      "CLIENT_ID": "Client ID",
+      "CLIENT_SECRET": "Client secret",
+      "USERNAME": "API user",
+      "PASSWORD": "API password",
+      "SECRET_KEEP": "Leave blank to keep the saved value",
+      "SAVE": "Save",
+      "SAVED": "HubSoft saved",
+      "SAVE_ERROR": "Could not save HubSoft",
+      "TEST": "Test connection",
+      "TEST_ERROR": "Could not connect to HubSoft",
+      "USAGE_HINT": "The secret and password are stored encrypted and never shown again."
     },
     "APPS": {
       "TITLE": "Other apps",

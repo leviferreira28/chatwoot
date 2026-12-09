@@ -4,6 +4,7 @@ import Index from './Index.vue';
 import PhoneIntegration from './PhoneIntegration.vue';
 import EmailIntegration from './EmailIntegration.vue';
 import BackupIntegration from './BackupIntegration.vue';
+import HubsoftIntegration from './HubsoftIntegration.vue';
 
 export default {
   routes: [
@@ -26,6 +27,14 @@ export default {
             permissions: ['administrator'],
           },
           component: PhoneIntegration,
+        },
+        {
+          path: 'hubsoft',
+          name: 'settings_integration_hubsoft',
+          meta: {
+            permissions: ['administrator'],
+          },
+          component: HubsoftIntegration,
         },
         {
           path: 'email',

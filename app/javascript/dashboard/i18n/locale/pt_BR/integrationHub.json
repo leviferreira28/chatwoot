@@ -33,7 +33,22 @@
     },
     "HUBSOFT": {
       "TITLE": "Hubsoft",
-      "DESCRIPTION": "Dados do cliente, contrato e conexão ao lado da conversa."
+      "DESCRIPTION": "Cliente, contratos, faturas e conexão ao lado da conversa.",
+      "PAGE_DESCRIPTION": "Acesso à API criado pelo administrador do HubSoft. Com ele, os atendentes veem cliente, contratos, faturas em aberto e conexão no painel da conversa.",
+      "ENABLED": "Mostrar os dados do HubSoft nas conversas",
+      "BASE_URL": "Endereço da API",
+      "BASE_URL_PLACEHOLDER": "https://api.seuprovedor.hubsoft.com.br",
+      "CLIENT_ID": "Client ID",
+      "CLIENT_SECRET": "Client secret",
+      "USERNAME": "Usuário da API",
+      "PASSWORD": "Senha da API",
+      "SECRET_KEEP": "Deixe em branco para manter o valor salvo",
+      "SAVE": "Salvar",
+      "SAVED": "HubSoft salvo",
+      "SAVE_ERROR": "Não foi possível salvar o HubSoft",
+      "TEST": "Testar conexão",
+      "TEST_ERROR": "Não foi possível conectar ao HubSoft",
+      "USAGE_HINT": "O secret e a senha ficam guardados criptografados e não aparecem de novo."
     },
     "APPS": {
       "TITLE": "Outros aplicativos",

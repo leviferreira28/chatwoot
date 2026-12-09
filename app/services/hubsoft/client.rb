@@ -1,0 +1,75 @@
+# Calls the HubSoft integration API of one account. The OAuth token lasts 30 days and the
+# token route allows only 30 requests per minute, so it is cached and renewed once when
+# HubSoft answers 401.
+class Hubsoft::Client
+  class Error < StandardError; end
+
+  TIMEOUT_SECONDS = 15
+  TOKEN_SAFETY_MARGIN = 1.hour
+
+  def initialize(setting)
+    @setting = setting
+  end
+
+  def get(path, query = {})
+    request(:get, path, query: query)
+  end
+
+  def post(path, body = {})
+    request(:post, path, body: body.to_json)
+  end
+
+  def fetch_token!
+    Rails.cache.delete(token_cache_key)
+    token
+  end
+
+  private
+
+  attr_reader :setting
+
+  def request(method, path, options, retried: false)
+    response = HTTParty.public_send(
+      method, "#{setting.api_url}/api/v1/integracao/#{path}",
+      options.merge(headers: { 'Authorization' => "Bearer #{token}", 'Content-Type' => 'application/json' }, timeout: TIMEOUT_SECONDS)
+    )
+    if response.code == 401 && !retried
+      Rails.cache.delete(token_cache_key)
+      return request(method, path, options, retried: true)
+    end
+
+    parse(response)
+  rescue HTTParty::Error, SocketError, SystemCallError, Timeout::Error, OpenSSL::SSL::SSLError => e
+    raise Error, I18n.t('hubsoft.errors.unreachable', error: e.message.truncate(150))
+  end
+
+  def parse(response)
+    body = response.parsed_response
+    body = {} unless body.is_a?(Hash)
+    return body if response.success? && body['status'] != 'error'
+
+    raise Error, body['msg'].presence || body['message'].presence || I18n.t('hubsoft.errors.http', code: response.code)
+  end
+
+  def token
+    Rails.cache.read(token_cache_key) || request_token
+  end
+
+  def request_token
+    response = HTTParty.post(
+      "#{setting.api_url}/oauth/token",
+      body: { client_id: setting.client_id, client_secret: setting.client_secret, username: setting.username,
+              password: setting.password, grant_type: 'password' }.to_json,
+      headers: { 'Content-Type' => 'application/json' }, timeout: TIMEOUT_SECONDS
+    )
+    raise Error, I18n.t('hubsoft.errors.login', error: response.parsed_response.try(:[], 'message') || response.code) unless response.success?
+
+    Rails.cache.write(token_cache_key, response['access_token'], expires_in: response['expires_in'].to_i.seconds - TOKEN_SAFETY_MARGIN)
+    response['access_token']
+  end
+
+  # Saving new credentials changes updated_at and drops the old token
+  def token_cache_key
+    "hubsoft_token:#{setting.account_id}:#{setting.updated_at.to_i}"
+  end
+end

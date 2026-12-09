@@ -1,0 +1,29 @@
+{
+  "HUBSOFT": {
+    "TITLE": "HubSoft",
+    "SEARCH_TYPES": {
+      "CPF_CNPJ": "CPF/CNPJ",
+      "PHONE": "Phone",
+      "NAME": "Name",
+      "CODE": "Code"
+    },
+    "SEARCH_PLACEHOLDER": "Search in HubSoft",
+    "NOT_FOUND": "No HubSoft customer found for this contact. Search by CPF/CNPJ above.",
+    "LOAD_ERROR": "Could not load HubSoft data",
+    "CODE": "code {code}",
+    "INVOICES": "Open invoices",
+    "NO_OPEN_INVOICES": "No open invoices",
+    "SEND_BOLETO": "Send boleto",
+    "SEND_PIX": "Send PIX",
+    "COPY_BARCODE": "Copy barcode",
+    "COPIED": "Copied",
+    "SENT": "Sent to the customer",
+    "SEND_ERROR": "Could not send the message",
+    "BOLETO_MESSAGE": "Here is your invoice due {date}, amount {amount}:\n{link}\n\nBarcode: {barcode}",
+    "PIX_MESSAGE": "PIX copy-and-paste for your invoice due {date} ({amount}):\n\n{pix}",
+    "TRUST_UNLOCK": "Trust unlock",
+    "TRUST_UNLOCK_DAYS": "Unlock for (days):",
+    "TRUST_UNLOCK_CONFIRM": "Unlock",
+    "UNLOCK_ERROR": "Could not unlock the service"
+  }
+}

@@ -1,0 +1,96 @@
+require 'rails_helper'
+
+RSpec.describe 'HubSoft API', type: :request do
+  let(:account) { create(:account) }
+  let(:agent) { create(:user, account: account, role: :agent) }
+  let(:inbox) { create(:inbox, account: account) }
+  let(:contact) { create(:contact, account: account, phone_number: '+5575992511474') }
+  let(:conversation) { create(:conversation, account: account, inbox: inbox, contact: contact) }
+  let(:base) { 'https://api.kznet.hubsoft.com.br' }
+  let(:url) { "/api/v1/accounts/#{account.id}/hubsoft" }
+  let(:customer) do
+    {
+      id_cliente: 10, codigo_cliente: 77, nome_razaosocial: 'Maria Silva', cpf_cnpj: '123.456.789-00', telefone_primario: '75992511474',
+      servicos: [{ id_cliente_servico: 11_000, nome: 'Fibra 500', valor: 99.9, status: 'Serviço Habilitado', status_prefixo: 'servico_habilitado',
+                   login: 'maria', endereco_instalacao: { completo: 'Rua A, 1 - Centro' },
+                   ultima_conexao: { conectado: true, status_txt_resumido: 'CONECTADO HÁ 2 DIAS', ultimo_ipv4: '189.1.1.1' } }]
+    }
+  end
+
+  around do |example|
+    key_provider = ActiveRecord::Encryption::KeyProvider.new([ActiveRecord::Encryption::Key.new('hubsoft-setting-test-key-32-byte')])
+    ActiveRecord::Encryption.with_encryption_context(key_provider: key_provider) { example.run }
+  end
+
+  before do
+    create(:inbox_member, inbox: inbox, user: agent)
+    account.create_hubsoft_setting!(base_url: base, client_id: '89', client_secret: 'secret', username: 'api@kznet', password: 'pass')
+    stub_request(:post, "#{base}/oauth/token").to_return(status: 200, body: { access_token: 'tok', expires_in: 2_592_000 }.to_json,
+                                                         headers: { 'Content-Type' => 'application/json' })
+  end
+
+  it 'finds the customer of the conversation contact by phone, without the country code' do
+    search = stub_request(:get, "#{base}/api/v1/integracao/cliente")
+             .with(query: hash_including(busca: 'telefone', termo_busca: '75992511474'), headers: { 'Authorization' => 'Bearer tok' })
+             .to_return(status: 200, body: { status: 'success', clientes: [customer] }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+    get "#{url}/customers", params: { conversation_id: conversation.display_id }, headers: agent.create_new_auth_token, as: :json
+
+    expect(search).to have_been_requested
+    service = response.parsed_body['payload'].first['services'].first
+    expect(service).to include('id' => 11_000, 'plan' => 'Fibra 500', 'connected' => true, 'address' => 'Rua A, 1 - Centro')
+  end
+
+  it 'searches by the CPF saved on the contact' do
+    contact.update!(custom_attributes: { cpf: '123.456.789-00' })
+    search = stub_request(:get, "#{base}/api/v1/integracao/cliente").with(query: hash_including(busca: 'cpf_cnpj', termo_busca: '12345678900'))
+                                                                     .to_return(status: 200, body: { clientes: [] }.to_json,
+                                                                                headers: { 'Content-Type' => 'application/json' })
+
+    get "#{url}/customers", params: { conversation_id: conversation.display_id }, headers: agent.create_new_auth_token, as: :json
+
+    expect(search).to have_been_requested
+  end
+
+  it 'lists the open invoices of a service' do
+    stub_request(:get, "#{base}/api/v1/integracao/cliente/financeiro")
+      .with(query: hash_including(busca: 'id_cliente_servico', termo_busca: '11000', apenas_pendente: 'sim'))
+      .to_return(status: 200, body: { faturas: [{ id_fatura: 5, status: 'vencido', valor: 99.9, data_vencimento: '2026-12-10',
+                                                  linha_digitavel: '7569', pix_copia_cola: '000201', link: 'https://boleto' }] }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    get "#{url}/invoices", params: { service_id: 11_000 }, headers: agent.create_new_auth_token, as: :json
+
+    expect(response.parsed_body['payload']).to eq([{ 'id' => 5, 'status' => 'vencido', 'amount' => 99.9, 'due_date' => '2026-12-10',
+                                                     'barcode' => '7569', 'pix' => '000201', 'link' => 'https://boleto' }])
+  end
+
+  it 'unlocks in trust and records it in the conversation' do
+    stub_request(:post, "#{base}/api/v1/integracao/cliente/desbloqueio_confianca")
+      .with(body: { id_cliente_servico: '11000', dias_desbloqueio: '2' }.to_json)
+      .to_return(status: 200, body: { status: 'success', msg: 'Desbloqueio realizado até 12/12/2026' }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    post "#{url}/trust_unlock", params: { service_id: 11_000, days: 2, conversation_id: conversation.display_id },
+                                headers: agent.create_new_auth_token, as: :json
+
+    expect(response.parsed_body['message']).to eq('Desbloqueio realizado até 12/12/2026')
+    expect(conversation.messages.activity.last.content).to include('Desbloqueio realizado até 12/12/2026')
+  end
+
+  it 'shows the HubSoft error message' do
+    stub_request(:post, "#{base}/api/v1/integracao/cliente/desbloqueio_confianca")
+      .to_return(status: 200, body: { status: 'error', msg: 'Dias acima do permitido' }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+    post "#{url}/trust_unlock", params: { service_id: 11_000, days: 3 }, headers: agent.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response.parsed_body['message']).to eq('Dias acima do permitido')
+  end
+
+  it 'limits trust unlock days' do
+    post "#{url}/trust_unlock", params: { service_id: 11_000, days: 30 }, headers: agent.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:unprocessable_entity)
+  end
+end
