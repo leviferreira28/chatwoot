@@ -1,5 +1,5 @@
 <script>
-import { defineAsyncComponent, ref, computed } from 'vue';
+import { defineAsyncComponent, ref, computed, watch } from 'vue';
 
 import NextSidebar from 'next/sidebar/Sidebar.vue';
 import WootKeyShortcutModal from 'dashboard/components/widgets/modal/WootKeyShortcutModal.vue';
@@ -8,6 +8,7 @@ import UpgradePage from 'dashboard/routes/dashboard/upgrade/UpgradePage.vue';
 
 import { useUISettings } from 'dashboard/composables/useUISettings';
 import { useAccount } from 'dashboard/composables/useAccount';
+import { useAccountAppearance } from 'dashboard/composables/useAccountAppearance';
 import { useRingingCallsOnLoad } from 'dashboard/composables/useRingingCallsOnLoad';
 import { useWindowSize } from '@vueuse/core';
 
@@ -57,6 +58,14 @@ export default {
     const { width: windowWidth } = useWindowSize();
     const callsStore = useCallsStore();
     useRingingCallsOnLoad();
+    const { load: loadAppearance } = useAccountAppearance();
+    watch(
+      accountId,
+      id => {
+        if (id) loadAppearance().catch(() => {});
+      },
+      { immediate: true }
+    );
 
     return {
       uiSettings,

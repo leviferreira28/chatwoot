@@ -24,6 +24,7 @@ import ChannelIcon from 'next/icon/ChannelIcon.vue';
 import EmojiIcon from 'next/emoji-icon-picker/EmojiIcon.vue';
 import SidebarAccountSwitcher from './SidebarAccountSwitcher.vue';
 import SidebarAgentToolbar from './SidebarAgentToolbar.vue';
+import { useAccountAppearance } from 'dashboard/composables/useAccountAppearance';
 import Logo from 'next/icon/Logo.vue';
 import ComposeConversation from 'dashboard/components-next/NewConversation/ComposeConversation.vue';
 import {
@@ -161,6 +162,8 @@ const {
 } = useSidebarResize();
 
 // On mobile, sidebar is always expanded (flyout mode)
+const { sidebarStyle: appearanceSidebarStyle } = useAccountAppearance();
+
 const isEffectivelyCollapsed = computed(
   () => !isMobile.value && isCollapsed.value
 );
@@ -952,6 +955,12 @@ const menuItems = computed(() => {
           to: accountScopedRoute('canned_list'),
         },
         {
+          name: 'Settings Appearance',
+          label: t('APPEARANCE.SIDEBAR'),
+          icon: 'i-lucide-palette',
+          to: accountScopedRoute('settings_appearance'),
+        },
+        {
           name: 'Settings Pause Reasons',
           label: t('AGENT_PAUSE.REASONS.SIDEBAR'),
           icon: 'i-lucide-coffee',
@@ -1023,7 +1032,7 @@ const menuItems = computed(() => {
         ],
       },
     ]"
-    class="bg-n-background flex flex-col text-sm pb-px fixed top-0 ltr:left-0 rtl:right-0 h-full z-40 w-[200px] md:w-auto md:relative md:flex-shrink-0 md:ltr:translate-x-0 md:rtl:translate-x-0 ltr:border-r rtl:border-l border-n-weak"
+    class="bg-n-sidebar flex flex-col text-sm pb-px fixed top-0 ltr:left-0 rtl:right-0 h-full z-40 w-[200px] md:w-auto md:relative md:flex-shrink-0 md:ltr:translate-x-0 md:rtl:translate-x-0 ltr:border-r rtl:border-l border-n-weak"
     :class="[
       {
         'shadow-lg md:shadow-none': isMobileSidebarOpen,
@@ -1032,7 +1041,10 @@ const menuItems = computed(() => {
           !isResizing,
       },
     ]"
-    :style="isMobile ? undefined : { width: `${sidebarWidth}px` }"
+    :style="[
+      appearanceSidebarStyle,
+      isMobile ? undefined : { width: `${sidebarWidth}px` },
+    ]"
   >
     <section
       class="grid"

@@ -1,0 +1,42 @@
+{
+  "APPEARANCE": {
+    "SIDEBAR": "Appearance",
+    "HEADER": "Appearance",
+    "DESCRIPTION": "Name, logos and colors of this account's dashboard. Only this account's agents see them.",
+    "BRANDING": "Branding",
+    "APP_NAME": "System name",
+    "APP_NAME_PLACEHOLDER": "Shown in the browser tab",
+    "LOGO": "Logo (light mode)",
+    "LOGO_HINT": "PNG, JPEG or WebP up to 1 MB",
+    "LOGO_DARK": "Logo (dark mode)",
+    "LOGO_DARK_HINT": "Optional; uses the light logo when empty",
+    "FAVICON": "Icon",
+    "FAVICON_HINT": "Square image for the browser tab and menu",
+    "CHOOSE_IMAGE": "Choose",
+    "REMOVE_IMAGE": "Remove",
+    "COLORS": "Colors",
+    "COLORS_HINT": "Pick a ready palette or set each color. Changes show right away and are kept only after saving.",
+    "PRIMARY_COLOR": "Main color",
+    "SIDEBAR_BACKGROUND": "Menu background",
+    "SIDEBAR_TEXT": "Menu text",
+    "DEFAULT_COLOR": "Default",
+    "USE_DEFAULT": "Use default",
+    "PALETTES": {
+      "BLUE": "Default blue",
+      "OCEAN": "Ocean",
+      "FOREST": "Forest",
+      "SUNSET": "Sunset",
+      "VIOLET": "Violet",
+      "ROSE": "Rose",
+      "GRAPHITE": "Graphite",
+      "INDIGO": "Indigo"
+    },
+    "PREVIEW_BUTTON": "Button",
+    "PREVIEW_LINK": "Link and highlights",
+    "RESET": "Restore default",
+    "SAVE": "Save",
+    "SAVED": "Appearance saved",
+    "SAVE_ERROR": "Could not save the appearance",
+    "LOAD_ERROR": "Could not load the appearance"
+  }
+}

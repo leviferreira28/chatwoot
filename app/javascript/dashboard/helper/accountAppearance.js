@@ -1,0 +1,75 @@
+export const DEFAULT_PRIMARY_COLOR = '#2781F6';
+
+export const PALETTES = [
+  { key: 'BLUE', primary: '#2781F6', sidebarBackground: '', sidebarText: '' },
+  {
+    key: 'OCEAN',
+    primary: '#0E8FA8',
+    sidebarBackground: '#0B2A33',
+    sidebarText: '#E6F6F9',
+  },
+  {
+    key: 'FOREST',
+    primary: '#1F7A4D',
+    sidebarBackground: '#0F2A1D',
+    sidebarText: '#E7F4EC',
+  },
+  {
+    key: 'SUNSET',
+    primary: '#E0632B',
+    sidebarBackground: '#2B160D',
+    sidebarText: '#FCEFE7',
+  },
+  {
+    key: 'VIOLET',
+    primary: '#7C4DDB',
+    sidebarBackground: '#1E1436',
+    sidebarText: '#F0EAFD',
+  },
+  {
+    key: 'ROSE',
+    primary: '#D6336C',
+    sidebarBackground: '#2D0F1B',
+    sidebarText: '#FCE9F0',
+  },
+  {
+    key: 'GRAPHITE',
+    primary: '#3F4A56',
+    sidebarBackground: '#1C2128',
+    sidebarText: '#E8EBEE',
+  },
+  {
+    key: 'INDIGO',
+    primary: '#4353D6',
+    sidebarBackground: '#151A3D',
+    sidebarText: '#E9EBFC',
+  },
+];
+
+const HEX_COLOR = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i;
+
+// Tailwind colors read "r g b" channels from CSS variables
+export const hexToRgbChannels = hex => {
+  const match = HEX_COLOR.exec(hex || '');
+  if (!match) return null;
+  return match
+    .slice(1)
+    .map(channel => parseInt(channel, 16))
+    .join(' ');
+};
+
+// Sidebar text shades used by its items, links and icons
+const SIDEBAR_TEXT_VARIABLES = ['--slate-10', '--slate-11', '--slate-12'];
+
+export const sidebarStyle = appearance => {
+  const style = {};
+  const background = hexToRgbChannels(appearance?.sidebar_background);
+  const text = hexToRgbChannels(appearance?.sidebar_text);
+  if (background) style['--sidebar-background'] = background;
+  if (text) {
+    SIDEBAR_TEXT_VARIABLES.forEach(variable => {
+      style[variable] = text;
+    });
+  }
+  return style;
+};

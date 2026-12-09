@@ -180,6 +180,7 @@ Rails.application.routes.draw do
           resource :sip_credential, only: [:show, :update, :destroy]
           resources :call_logs, only: [:index, :create]
           resources :team_holidays, only: [:index, :create, :update, :destroy]
+          resource :appearance, only: [:show, :update]
           namespace :internal_chat do
             resources :rooms, only: [:index, :show, :create, :update] do
               member do

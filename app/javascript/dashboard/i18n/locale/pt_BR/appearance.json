@@ -1,0 +1,42 @@
+{
+  "APPEARANCE": {
+    "SIDEBAR": "Aparência",
+    "HEADER": "Aparência",
+    "DESCRIPTION": "Nome, logos e cores do painel desta conta. Só os atendentes desta conta veem.",
+    "BRANDING": "Marca",
+    "APP_NAME": "Nome do sistema",
+    "APP_NAME_PLACEHOLDER": "Aparece na aba do navegador",
+    "LOGO": "Logo (modo claro)",
+    "LOGO_HINT": "PNG, JPEG ou WebP de até 1 MB",
+    "LOGO_DARK": "Logo (modo escuro)",
+    "LOGO_DARK_HINT": "Opcional; sem ele, usa o logo claro",
+    "FAVICON": "Ícone",
+    "FAVICON_HINT": "Imagem quadrada da aba do navegador e do menu",
+    "CHOOSE_IMAGE": "Escolher",
+    "REMOVE_IMAGE": "Remover",
+    "COLORS": "Cores",
+    "COLORS_HINT": "Escolha uma paleta pronta ou ajuste cada cor. As mudanças aparecem na hora e só ficam valendo depois de salvar.",
+    "PRIMARY_COLOR": "Cor principal",
+    "SIDEBAR_BACKGROUND": "Fundo do menu",
+    "SIDEBAR_TEXT": "Texto do menu",
+    "DEFAULT_COLOR": "Padrão",
+    "USE_DEFAULT": "Usar padrão",
+    "PALETTES": {
+      "BLUE": "Azul padrão",
+      "OCEAN": "Oceano",
+      "FOREST": "Floresta",
+      "SUNSET": "Pôr do sol",
+      "VIOLET": "Violeta",
+      "ROSE": "Rosa",
+      "GRAPHITE": "Grafite",
+      "INDIGO": "Índigo"
+    },
+    "PREVIEW_BUTTON": "Botão",
+    "PREVIEW_LINK": "Links e destaques",
+    "RESET": "Restaurar padrão",
+    "SAVE": "Salvar",
+    "SAVED": "Aparência salva",
+    "SAVE_ERROR": "Não foi possível salvar a aparência",
+    "LOAD_ERROR": "Não foi possível carregar a aparência"
+  }
+}

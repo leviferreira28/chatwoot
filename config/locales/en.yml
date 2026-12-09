@@ -807,6 +807,10 @@ en:
       conversation_not_found: 'Conversation not found in this account'
       too_many_files: 'Send at most %{count} files per message'
       invalid_room_type: 'Room type must be direct or group'
+  account_appearance:
+    errors:
+      image_too_big: 'Images must be up to 1 MB'
+      image_type: 'Use a PNG, JPEG or WebP image'
   teams:
     errors:
       duplicate_business_day: 'Each day of the week can appear only once'

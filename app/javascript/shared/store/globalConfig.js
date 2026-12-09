@@ -76,9 +76,27 @@ export const getters = {
   isAChatwootInstance: $state => $state.installationName === 'Chatwoot',
 };
 
-export const actions = {};
+// Installation branding, restored when the account has no branding of its own
+const installationBranding = {
+  installationName,
+  logo,
+  logoDark,
+  logoThumbnail,
+};
 
-export const mutations = {};
+export const actions = {
+  applyAccountBranding: ({ commit }, branding) => {
+    commit('SET_BRANDING', branding);
+  },
+};
+
+export const mutations = {
+  SET_BRANDING($state, branding = {}) {
+    Object.keys(installationBranding).forEach(key => {
+      $state[key] = branding[key] || installationBranding[key];
+    });
+  },
+};
 
 export default {
   namespaced: true,
