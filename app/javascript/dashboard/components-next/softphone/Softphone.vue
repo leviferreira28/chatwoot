@@ -8,6 +8,7 @@ import { useSoftphone } from 'dashboard/composables/useSoftphone';
 import {
   CALL_STATES,
   CONNECTION_STATES,
+  CONSULT_STATES,
   DTMF_KEYS,
   formatCallDuration,
 } from 'dashboard/helper/softphone';
@@ -38,6 +39,11 @@ const {
   toggleHold,
   sendDigit,
   transfer,
+  consultState,
+  consultTarget,
+  startConsult,
+  cancelConsult,
+  completeAttendedTransfer,
 } = useSoftphone();
 
 const dialNumber = ref('');
@@ -106,8 +112,19 @@ const placeCall = () => {
   dialNumber.value = '';
 };
 
+const isConsulting = computed(() => consultState.value !== CONSULT_STATES.NONE);
+const isConsultTalking = computed(
+  () => consultState.value === CONSULT_STATES.TALKING
+);
+
 const confirmTransfer = () => {
   transfer(transferTarget.value);
+  transferTarget.value = '';
+  isTransferOpen.value = false;
+};
+
+const consultFirst = () => {
+  startConsult(transferTarget.value);
   transferTarget.value = '';
   isTransferOpen.value = false;
 };
@@ -225,18 +242,64 @@ onBeforeUnmount(stop);
                 @click="isTransferOpen = !isTransferOpen"
               />
             </div>
-            <div v-if="isTransferOpen" class="flex gap-2">
+            <div
+              v-if="isTransferOpen && !isConsulting"
+              class="flex flex-col gap-2"
+            >
               <input
                 v-model="transferTarget"
                 type="tel"
-                class="!mb-0 flex-1"
+                class="!mb-0"
                 :placeholder="$t('SOFTPHONE.CALL.TRANSFER_PLACEHOLDER')"
-                @keyup.enter="confirmTransfer"
+                @keyup.enter="consultFirst"
+              />
+              <div class="grid grid-cols-2 gap-2">
+                <Button
+                  :label="$t('SOFTPHONE.CALL.CONSULT_FIRST')"
+                  sm
+                  class="justify-center"
+                  @click="consultFirst"
+                />
+                <Button
+                  :label="$t('SOFTPHONE.CALL.TRANSFER_DIRECT')"
+                  sm
+                  slate
+                  faded
+                  class="justify-center"
+                  @click="confirmTransfer"
+                />
+              </div>
+            </div>
+            <div
+              v-if="isConsulting"
+              class="flex flex-col gap-2 p-2 rounded-lg bg-n-amber-9/10"
+            >
+              <span class="text-label-small text-n-amber-11">
+                {{
+                  isConsultTalking
+                    ? $t('SOFTPHONE.CALL.CONSULT_TALKING', {
+                        target: consultTarget,
+                      })
+                    : $t('SOFTPHONE.CALL.CONSULT_CALLING', {
+                        target: consultTarget,
+                      })
+                }}
+              </span>
+              <Button
+                :label="$t('SOFTPHONE.CALL.CONSULT_COMPLETE')"
+                icon="i-lucide-phone-forwarded"
+                :disabled="!isConsultTalking"
+                sm
+                class="justify-center"
+                @click="completeAttendedTransfer"
               />
               <Button
-                :label="$t('SOFTPHONE.CALL.TRANSFER_CONFIRM')"
+                :label="$t('SOFTPHONE.CALL.CONSULT_CANCEL')"
+                slate
+                faded
                 sm
-                @click="confirmTransfer"
+                class="justify-center"
+                @click="cancelConsult"
               />
             </div>
             <Button

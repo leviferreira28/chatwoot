@@ -22,7 +22,13 @@
       "HOLD": "Hold",
       "TRANSFER": "Transfer",
       "TRANSFER_PLACEHOLDER": "Extension or number",
-      "TRANSFER_CONFIRM": "Transfer"
+      "TRANSFER_CONFIRM": "Transfer",
+      "CONSULT_FIRST": "Talk first",
+      "TRANSFER_DIRECT": "Transfer now",
+      "CONSULT_CALLING": "Calling {target}… the customer is on hold",
+      "CONSULT_TALKING": "Talking to {target}. The customer is on hold",
+      "CONSULT_COMPLETE": "Complete transfer",
+      "CONSULT_CANCEL": "Cancel and return to the customer"
     },
     "SETTINGS": {
       "TITLE": "Phone extension",

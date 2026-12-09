@@ -22,7 +22,13 @@
       "HOLD": "Espera",
       "TRANSFER": "Transferir",
       "TRANSFER_PLACEHOLDER": "Ramal ou número",
-      "TRANSFER_CONFIRM": "Transferir"
+      "TRANSFER_CONFIRM": "Transferir",
+      "CONSULT_FIRST": "Falar antes",
+      "TRANSFER_DIRECT": "Transferir direto",
+      "CONSULT_CALLING": "Chamando {target}… o cliente está em espera",
+      "CONSULT_TALKING": "Falando com {target}. O cliente está em espera",
+      "CONSULT_COMPLETE": "Concluir transferência",
+      "CONSULT_CANCEL": "Cancelar e voltar ao cliente"
     },
     "SETTINGS": {
       "TITLE": "Ramal telefônico",

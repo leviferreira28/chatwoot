@@ -6,6 +6,7 @@ import ContactAPI from 'dashboard/api/contacts';
 import {
   CALL_STATES,
   CONNECTION_STATES,
+  CONSULT_STATES,
   contactSearchKey,
   normalizeDialNumber,
 } from 'dashboard/helper/softphone';
@@ -24,9 +25,14 @@ const isMuted = ref(false);
 const isOnHold = ref(false);
 const callStartedAt = ref(null);
 const isPanelOpen = ref(false);
+// Attended transfer: the customer waits on hold while the agent talks to the colleague
+const consultState = ref(CONSULT_STATES.NONE);
+const consultTarget = ref('');
 
 let userAgent = null;
 let currentSession = null;
+let consultSession = null;
+let isTransferring = false;
 let currentCall = null;
 const remoteAudio = new Audio();
 remoteAudio.autoplay = true;
@@ -74,8 +80,21 @@ const logCall = () => {
   }).catch(() => {});
 };
 
+const endSession = session => {
+  if (session && !session.isEnded()) session.terminate();
+};
+
+const clearConsult = () => {
+  consultSession = null;
+  isTransferring = false;
+  consultState.value = CONSULT_STATES.NONE;
+  consultTarget.value = '';
+};
+
 const resetCall = () => {
   stopRingtone();
+  endSession(consultSession);
+  clearConsult();
   logCall();
   currentSession = null;
   currentCall = null;
@@ -255,7 +274,77 @@ export function useSoftphone() {
     currentSession.refer(`sip:${target}@${settings.value.sip_domain}`);
   };
 
+  const startConsult = rawTarget => {
+    const target = normalizeDialNumber(
+      rawTarget,
+      settings.value?.dial_strip_prefix
+    );
+    if (!currentSession || consultSession || !target) return;
+
+    if (!isOnHold.value) {
+      currentSession.hold();
+      isOnHold.value = true;
+    }
+    consultTarget.value = target;
+    consultState.value = CONSULT_STATES.CALLING;
+    consultSession = userAgent.call(
+      `sip:${target}@${settings.value.sip_domain}`,
+      {
+        mediaConstraints: MEDIA_CONSTRAINTS,
+        pcConfig: { iceServers: STUN_SERVERS },
+      }
+    );
+    attachRemoteAudio(consultSession.connection);
+    consultSession.on('confirmed', () => {
+      consultState.value = CONSULT_STATES.TALKING;
+    });
+    const backToCustomer = () => {
+      const transferred = isTransferring;
+      clearConsult();
+      if (transferred || !currentSession || currentSession.isEnded()) return;
+      if (isOnHold.value) {
+        currentSession.unhold();
+        isOnHold.value = false;
+        // The customer's audio replaces the colleague's again
+        const [receiver] = currentSession.connection.getReceivers();
+        if (receiver?.track) {
+          remoteAudio.srcObject = new MediaStream([receiver.track]);
+        }
+      }
+    };
+    consultSession.on('ended', backToCustomer);
+    consultSession.on('failed', backToCustomer);
+  };
+
+  const cancelConsult = () => {
+    endSession(consultSession);
+  };
+
+  // Hands the customer to the colleague the agent is talking to (REFER with Replaces)
+  const completeAttendedTransfer = () => {
+    if (!currentSession || !consultSession) return;
+    if (consultState.value !== CONSULT_STATES.TALKING) return;
+    isTransferring = true;
+    const subscriber = currentSession.refer(
+      consultSession.remote_identity.uri,
+      { replaces: consultSession }
+    );
+    subscriber.on('accepted', () => {
+      // The PBX now bridges customer and colleague; drop both of our legs
+      endSession(consultSession);
+      endSession(currentSession);
+    });
+    subscriber.on('failed', () => {
+      isTransferring = false;
+    });
+  };
+
   return {
+    consultState,
+    consultTarget,
+    startConsult,
+    cancelConsult,
+    completeAttendedTransfer,
     settings,
     connectionState,
     callState,

@@ -23,6 +23,12 @@ export const CALL_STATES = {
   IN_CALL: 'in_call',
 };
 
+export const CONSULT_STATES = {
+  NONE: 'none',
+  CALLING: 'calling',
+  TALKING: 'talking',
+};
+
 export const CONNECTION_STATES = {
   NOT_CONFIGURED: 'not_configured',
   CONNECTING: 'connecting',
