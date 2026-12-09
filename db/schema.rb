@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_09_204936) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_09_211627) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1885,6 +1885,20 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_09_204936) do
     t.string "description"
     t.float "resolution_time_threshold"
     t.index ["account_id"], name: "index_sla_policies_on_account_id"
+  end
+
+  create_table "smtp_settings", force: :cascade do |t|
+    t.boolean "enabled", default: true, null: false
+    t.string "address", null: false
+    t.integer "port", null: false
+    t.string "security", default: "starttls", null: false
+    t.string "username"
+    t.text "password"
+    t.string "domain"
+    t.string "sender_name"
+    t.string "sender_email", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "taggings", id: :serial, force: :cascade do |t|

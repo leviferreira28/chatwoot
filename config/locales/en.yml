@@ -807,6 +807,13 @@ en:
       conversation_not_found: 'Conversation not found in this account'
       too_many_files: 'Send at most %{count} files per message'
       invalid_room_type: 'Room type must be direct or group'
+  smtp_settings:
+    errors:
+      already_exists: 'The installation already has a mail server; edit it instead'
+    test:
+      sent: 'Test email sent to %{email}'
+      failed: 'The mail server refused the test email: %{error}'
+      not_configured: 'Save the mail server before sending a test'
   voip_settings:
     errors:
       websocket_url: 'Use the PBX WebSocket address starting with wss://'

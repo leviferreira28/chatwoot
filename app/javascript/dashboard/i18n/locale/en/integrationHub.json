@@ -38,6 +38,41 @@
     "APPS": {
       "TITLE": "Other apps",
       "DESCRIPTION": "Webhooks, dashboard apps, Slack, Linear, Notion, Shopify and other Chatwoot integrations."
+    },
+    "EMAIL": {
+      "TITLE": "Email (SMTP)",
+      "DESCRIPTION": "Mail server for password resets, invitations, new accounts and system notices. Super admins only.",
+      "PAGE_DESCRIPTION": "Mail server used by the whole installation for password resets, invitations, new accounts and system notices. Changes apply immediately.",
+      "ENABLED": "Send system email through this server",
+      "PRESET": "Fill in for",
+      "PRESETS": {
+        "GMAIL": "Gmail / Google Workspace",
+        "MICROSOFT": "Microsoft 365",
+        "HOSTINGER": "Hostinger",
+        "ZOHO": "Zoho"
+      },
+      "ADDRESS": "Server",
+      "ADDRESS_PLACEHOLDER": "smtp.yourprovider.com",
+      "PORT": "Port",
+      "SECURITY": "Security",
+      "SECURITY_STARTTLS": "STARTTLS (usually port 587)",
+      "SECURITY_SSL": "SSL/TLS (usually port 465)",
+      "SECURITY_NONE": "None",
+      "USERNAME": "User",
+      "PASSWORD": "Password",
+      "PASSWORD_KEEP": "Leave blank to keep the saved password",
+      "PASSWORD_HINT": "For Gmail and Microsoft 365 use an app password, not the account password. The password is stored encrypted and never shown again.",
+      "SENDER_NAME": "Sender name",
+      "SENDER_NAME_PLACEHOLDER": "e.g. KzNet Support",
+      "SENDER_EMAIL": "Sender email",
+      "DOMAIN": "HELO domain (optional)",
+      "DOMAIN_HINT": "Only if your provider asks for it",
+      "SAVE": "Save",
+      "SAVED": "Mail server saved",
+      "SAVE_ERROR": "Could not save the mail server",
+      "TEST": "Send test email",
+      "TEST_ERROR": "Could not send the test email",
+      "USAGE_HINT": "The test goes to your own email address. Without a server here, the SMTP_* variables of the server apply."
     }
   }
 }

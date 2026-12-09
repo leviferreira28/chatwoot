@@ -2,6 +2,7 @@ import { frontendURL } from '../../../../helper/URLHelper';
 import SettingsWrapper from '../SettingsWrapper.vue';
 import Index from './Index.vue';
 import PhoneIntegration from './PhoneIntegration.vue';
+import EmailIntegration from './EmailIntegration.vue';
 
 export default {
   routes: [
@@ -24,6 +25,14 @@ export default {
             permissions: ['administrator'],
           },
           component: PhoneIntegration,
+        },
+        {
+          path: 'email',
+          name: 'settings_integration_email',
+          meta: {
+            permissions: ['administrator'],
+          },
+          component: EmailIntegration,
         },
       ],
     },

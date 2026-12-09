@@ -1,7 +1,11 @@
 class ApplicationMailer < ActionMailer::Base
   include ActionView::Helpers::SanitizeHelper
 
-  default from: ENV.fetch('MAILER_SENDER_EMAIL', 'Chatwoot <accounts@chatwoot.com>')
+  # The mail server saved by a super admin wins over the SMTP_* variables. A nil
+  # delivery method keeps the one configured in config/initializers/mailer.rb.
+  default from: -> { SmtpSetting.sender_address },
+          delivery_method: -> { :smtp if smtp_setting },
+          delivery_method_options: -> { smtp_setting&.delivery_options }
   before_action { ensure_current_account(params.try(:[], :account)) }
   around_action :switch_locale
   layout 'mailer/base'
@@ -19,10 +23,15 @@ class ApplicationMailer < ActionMailer::Base
   rescue_from(*ExceptionList::SMTP_EXCEPTIONS, with: :handle_smtp_exceptions)
 
   def smtp_config_set_or_development?
-    ENV.fetch('SMTP_ADDRESS', nil).present? || Rails.env.development?
+    smtp_setting.present? || ENV.fetch('SMTP_ADDRESS', nil).present? || Rails.env.development?
   end
 
   private
+
+  def smtp_setting
+    @smtp_setting = SmtpSetting.active unless defined?(@smtp_setting)
+    @smtp_setting
+  end
 
   def handle_smtp_exceptions(message)
     Rails.logger.warn 'Failed to send Email'

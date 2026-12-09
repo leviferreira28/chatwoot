@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import VoipSettingAPI from 'dashboard/api/voipSetting';
+import { useMapGetter } from 'dashboard/composables/store';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 
@@ -9,6 +10,9 @@ import SettingsLayout from '../SettingsLayout.vue';
 const { t } = useI18n();
 
 const isPhoneConfigured = ref(false);
+const currentUser = useMapGetter('getCurrentUser');
+// The mail server is installation-wide, so only super admins manage it
+const isSuperAdmin = computed(() => currentUser.value?.type === 'SuperAdmin');
 
 const cards = computed(() => [
   {
@@ -22,6 +26,19 @@ const cards = computed(() => [
     isConnected: isPhoneConfigured.value,
     to: { name: 'settings_integration_phone' },
   },
+  ...(isSuperAdmin.value
+    ? [
+        {
+          key: 'email',
+          icon: 'i-lucide-mail',
+          title: t('INTEGRATION_HUB.EMAIL.TITLE'),
+          description: t('INTEGRATION_HUB.EMAIL.DESCRIPTION'),
+          status: '',
+          isConnected: false,
+          to: { name: 'settings_integration_email' },
+        },
+      ]
+    : []),
   {
     key: 'hubsoft',
     icon: 'i-lucide-router',

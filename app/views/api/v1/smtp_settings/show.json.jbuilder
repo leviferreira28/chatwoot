@@ -1,0 +1,10 @@
+json.configured @smtp_setting.persisted?
+json.enabled @smtp_setting.enabled
+json.address @smtp_setting.address
+json.port @smtp_setting.port
+json.security @smtp_setting.security
+json.username @smtp_setting.username
+json.password_saved @smtp_setting.password.present?
+json.domain @smtp_setting.domain
+json.sender_name @smtp_setting.sender_name
+json.sender_email @smtp_setting.sender_email

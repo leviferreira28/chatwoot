@@ -800,6 +800,13 @@ pt_BR:
     errors:
       image_too_big: 'As imagens devem ter até 1 MB'
       image_type: 'Use uma imagem PNG, JPEG ou WebP'
+  smtp_settings:
+    errors:
+      already_exists: 'A instalação já tem um servidor de e-mail; edite o existente'
+    test:
+      sent: 'E-mail de teste enviado para %{email}'
+      failed: 'O servidor de e-mail recusou o teste: %{error}'
+      not_configured: 'Salve o servidor de e-mail antes de enviar o teste'
   voip_settings:
     errors:
       websocket_url: 'Use o endereço WebSocket do PABX, começando com wss://'
