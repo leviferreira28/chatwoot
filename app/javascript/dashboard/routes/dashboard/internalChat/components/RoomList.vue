@@ -13,6 +13,10 @@ const props = defineProps({
     type: Number,
     default: null,
   },
+  compact: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 const emit = defineEmits(['select', 'newDirect', 'newGroup']);
@@ -45,7 +49,10 @@ const filteredRooms = computed(() => {
 </script>
 
 <template>
-  <aside class="flex flex-col w-80 border-e border-n-weak min-h-0">
+  <aside
+    class="flex flex-col min-h-0"
+    :class="compact ? 'flex-1 w-full' : 'w-80 border-e border-n-weak'"
+  >
     <div class="flex items-center gap-2 p-3">
       <input
         v-model="search"

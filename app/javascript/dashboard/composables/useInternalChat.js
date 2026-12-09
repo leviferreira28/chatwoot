@@ -15,6 +15,7 @@ const messagesByRoom = ref({});
 const typingByRoom = ref({});
 const activeRoomId = ref(null);
 const lastIncoming = ref(null);
+const isWindowOpen = ref(false);
 let currentUserId = null;
 
 const sortRooms = () => {
@@ -161,6 +162,7 @@ export function useInternalChat() {
     activeRoomId,
     activeRoom,
     lastIncoming,
+    isWindowOpen,
     totalUnread,
     setCurrentUser,
     fetchRooms,

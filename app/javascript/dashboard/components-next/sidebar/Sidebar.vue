@@ -23,7 +23,7 @@ import ChannelLeaf from './ChannelLeaf.vue';
 import ChannelIcon from 'next/icon/ChannelIcon.vue';
 import EmojiIcon from 'next/emoji-icon-picker/EmojiIcon.vue';
 import SidebarAccountSwitcher from './SidebarAccountSwitcher.vue';
-import SidebarPauseButton from './SidebarPauseButton.vue';
+import SidebarAgentToolbar from './SidebarAgentToolbar.vue';
 import Logo from 'next/icon/Logo.vue';
 import ComposeConversation from 'dashboard/components-next/NewConversation/ComposeConversation.vue';
 import {
@@ -1050,7 +1050,6 @@ const menuItems = computed(() => {
             is-collapsed
             @show-create-account-modal="emit('showCreateAccountModal')"
           />
-          <SidebarPauseButton is-collapsed />
         </template>
         <template v-else>
           <div class="grid flex-shrink-0 place-content-center size-6">
@@ -1061,9 +1060,9 @@ const menuItems = computed(() => {
             class="flex-grow -mx-1 min-w-0"
             @show-create-account-modal="emit('showCreateAccountModal')"
           />
-          <SidebarPauseButton />
         </template>
       </div>
+      <SidebarAgentToolbar :is-collapsed="isEffectivelyCollapsed" />
       <div
         class="flex gap-2 min-w-0"
         :class="isEffectivelyCollapsed ? 'flex-col items-center' : 'px-2'"

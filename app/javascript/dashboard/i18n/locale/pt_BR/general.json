@@ -15,5 +15,10 @@
   "CHOICE_TOGGLE": {
     "YES": "Sim",
     "NO": "Não"
+  },
+  "FLOATING_WINDOW": {
+    "MINIMIZE": "Minimizar",
+    "RESTORE": "Restaurar",
+    "CLOSE": "Fechar"
   }
 }

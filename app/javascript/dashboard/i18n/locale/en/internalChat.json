@@ -34,6 +34,9 @@
     "GROUP_NAME": "Group name",
     "GROUP_MEMBERS": "Members",
     "CREATE": "Create",
-    "CREATE_ERROR": "Could not create the chat"
+    "CREATE_ERROR": "Could not create the chat",
+    "OPEN_FULL_PAGE": "Open full page",
+    "BACK_TO_ROOMS": "Back to chats",
+    "SHORT_BUTTON": "Chat"
   }
 }

@@ -14,8 +14,10 @@ import {
 } from 'dashboard/helper/softphone';
 import { frontendURL } from 'dashboard/helper/URLHelper';
 import Button from 'dashboard/components-next/button/Button.vue';
+import FloatingWindow from 'dashboard/components-next/floatingWindow/FloatingWindow.vue';
 
 const CLOCK_TICK_MS = 1000;
+const WINDOW_WIDTH_REM = 18;
 
 const { t } = useI18n();
 const router = useRouter();
@@ -147,31 +149,24 @@ onBeforeUnmount(stop);
 
 <template>
   <div>
-    <div
-      v-if="isConfigured"
-      class="fixed bottom-4 end-4 z-40 flex flex-col items-end gap-2"
+    <FloatingWindow
+      v-if="isConfigured && (isPanelOpen || !isIdle)"
+      :title="$t('SOFTPHONE.TITLE')"
+      storage-key="softphone"
+      :width="WINDOW_WIDTH_REM"
+      :closable="isIdle"
+      @close="isPanelOpen = false"
     >
-      <div
-        v-if="isPanelOpen || !isIdle"
-        class="w-72 p-4 flex flex-col gap-3 rounded-2xl bg-n-surface-1 outline outline-1 -outline-offset-1 outline-n-weak shadow-lg"
-      >
-        <div class="flex items-center justify-between">
-          <span
-            class="flex items-center gap-2 text-label-small text-n-slate-11"
-          >
-            <span class="size-2 rounded-full" :class="statusDotClass" />
-            {{ connectionLabel }}
-          </span>
-          <Button
-            v-if="isIdle"
-            icon="i-lucide-x"
-            ghost
-            slate
-            xs
-            @click="isPanelOpen = false"
-          />
-        </div>
-
+      <template #title>
+        <span
+          class="size-2 flex-shrink-0 rounded-full"
+          :class="statusDotClass"
+        />
+        <span class="text-label-small text-n-slate-12 truncate">
+          {{ connectionLabel }}
+        </span>
+      </template>
+      <div class="p-4 flex flex-col gap-3">
         <template v-if="!isIdle">
           <div class="flex flex-col items-center gap-1 py-2">
             <span class="text-label-small text-n-slate-11">
@@ -344,20 +339,6 @@ onBeforeUnmount(stop);
           @click="placeCall"
         />
       </div>
-
-      <button
-        v-if="isIdle"
-        type="button"
-        class="relative flex items-center justify-center size-12 rounded-full bg-n-brand text-white shadow-lg"
-        :title="$t('SOFTPHONE.TITLE')"
-        @click="isPanelOpen = !isPanelOpen"
-      >
-        <span class="i-lucide-phone size-5" />
-        <span
-          class="absolute top-1 end-1 size-2.5 rounded-full outline outline-2 outline-n-surface-1"
-          :class="statusDotClass"
-        />
-      </button>
-    </div>
+    </FloatingWindow>
   </div>
 </template>

@@ -34,6 +34,9 @@
     "GROUP_NAME": "Nome do grupo",
     "GROUP_MEMBERS": "Participantes",
     "CREATE": "Criar",
-    "CREATE_ERROR": "Não foi possível criar a conversa"
+    "CREATE_ERROR": "Não foi possível criar a conversa",
+    "OPEN_FULL_PAGE": "Abrir em tela cheia",
+    "BACK_TO_ROOMS": "Voltar para as conversas",
+    "SHORT_BUTTON": "Chat"
   }
 }
