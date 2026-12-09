@@ -52,8 +52,9 @@ services:
 
   postgres:
     image: pgvector/pgvector:pg16
-    env_file: ${ENV_FILE}
+    # Only the variables it needs, so editing the app's ENV_FILE doesn't restart it
     environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD}
       POSTGRES_USER: postgres
       POSTGRES_DB: chatwoot_production
     volumes:
@@ -69,7 +70,8 @@ services:
 
   redis:
     image: redis:7-alpine
-    env_file: ${ENV_FILE}
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?defina REDIS_PASSWORD}
     command: ['sh', '-c', 'exec redis-server --appendonly yes --requirepass "$$REDIS_PASSWORD"']
     volumes:
       - redis_data:/data

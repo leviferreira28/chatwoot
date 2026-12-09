@@ -10,8 +10,15 @@ ENV_FILE="${ENV_FILE:-/etc/kzchat/kzchat.env}"
 STACK="${STACK:-kzchat}"
 DIR="$(cd "$(dirname "$0")" && pwd)"
 
-CHATWOOT_DOMAIN="$(sed -n 's/^CHATWOOT_DOMAIN=//p' "$ENV_FILE")"
-export IMAGE ENV_FILE CHATWOOT_DOMAIN
+read_env() {
+  sed -n "s/^$1=//p" "$ENV_FILE"
+}
+
+CHATWOOT_DOMAIN="$(read_env CHATWOOT_DOMAIN)"
+# Postgres and redis get only their passwords, so other edits to ENV_FILE don't restart them
+POSTGRES_PASSWORD="$(read_env POSTGRES_PASSWORD)"
+REDIS_PASSWORD="$(read_env REDIS_PASSWORD)"
+export IMAGE ENV_FILE CHATWOOT_DOMAIN POSTGRES_PASSWORD REDIS_PASSWORD
 
 if ! docker service inspect "${STACK}_postgres" >/dev/null 2>&1; then
   echo "Primeira implantação: subindo só postgres e redis."
