@@ -20,10 +20,14 @@ RSpec.describe 'Account VoIP settings API', type: :request do
 
   it 'gives the agents softphone the account PBX instead of the installation default' do
     account.create_voip_setting!(pbx_params[:voip_setting])
-    AgentSipCredential.create!(account: account, user: agent, sip_username: '1001_wss', sip_password: 'secret')
+    # sip_password is always encrypted, and the test environment has no ACTIVE_RECORD_ENCRYPTION_* keys
+    key_provider = ActiveRecord::Encryption::KeyProvider.new([ActiveRecord::Encryption::Key.new('sip-credential-test-key-32-bytes')])
+    ActiveRecord::Encryption.with_encryption_context(key_provider: key_provider) do
+      AgentSipCredential.create!(account: account, user: agent, sip_username: '1001_wss', sip_password: 'secret')
 
-    with_modified_env VOIP_WEBSOCKET_URL: 'wss://default.example.com/ws', VOIP_SIP_DOMAIN: 'default.example.com' do
-      get "/api/v1/accounts/#{account.id}/sip_credential", headers: agent.create_new_auth_token, as: :json
+      with_modified_env VOIP_WEBSOCKET_URL: 'wss://default.example.com/ws', VOIP_SIP_DOMAIN: 'default.example.com' do
+        get "/api/v1/accounts/#{account.id}/sip_credential", headers: agent.create_new_auth_token, as: :json
+      end
     end
 
     expect(response.parsed_body).to include('websocket_url' => 'wss://pabx.example.com:8089/ws', 'sip_domain' => 'pabx.example.com')
