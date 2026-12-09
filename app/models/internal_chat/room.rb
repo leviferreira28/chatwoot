@@ -8,7 +8,8 @@ class InternalChat::Room < ApplicationRecord
   has_many :users, through: :members
   has_many :messages, class_name: 'InternalChat::Message', dependent: :destroy_async
 
-  enum :room_type, { direct: 0, group: 1, general: 2 }
+  # scopes: false because a `group` scope would override ActiveRecord#group (GROUP BY)
+  enum :room_type, { direct: 0, group: 1, general: 2 }, scopes: false
 
   validates :name, presence: true, length: { maximum: 80 }, if: :group?
   validates :room_type, uniqueness: { scope: :account_id }, if: :general?

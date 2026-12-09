@@ -37,14 +37,14 @@ RSpec.describe 'Internal chat rooms API', type: :request do
     it 'reuses the existing direct room between two agents' do
       2.times { post base_url, params: { room_type: 'direct', user_id: colleague.id }, headers: agent.create_new_auth_token, as: :json }
 
-      expect(InternalChat::Room.direct.count).to eq(1)
+      expect(InternalChat::Room.where(room_type: :direct).count).to eq(1)
     end
 
     it 'creates a group with the creator and the chosen members of the account only' do
       post base_url, params: { room_type: 'group', name: 'Suporte N2', user_ids: [colleague.id, outsider.id] },
                      headers: agent.create_new_auth_token, as: :json
 
-      room = InternalChat::Room.group.last
+      room = InternalChat::Room.where(room_type: :group).last
       expect(room.users).to contain_exactly(agent, colleague)
     end
 
