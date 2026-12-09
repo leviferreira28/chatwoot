@@ -68,6 +68,7 @@
       "EMPTY": "No breaks in this period",
       "LOAD_ERROR": "Could not load the breaks report",
       "RANGE_ERROR": "Choose a period of at most 92 days"
-    }
+    },
+    "SHORT_BUTTON": "Break"
   }
 }

@@ -68,6 +68,7 @@
       "EMPTY": "Nenhuma pausa neste período",
       "LOAD_ERROR": "Não foi possível carregar o relatório de pausas",
       "RANGE_ERROR": "Escolha um período de no máximo 92 dias"
-    }
+    },
+    "SHORT_BUTTON": "Pausar"
   }
 }
