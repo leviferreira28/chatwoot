@@ -1,5 +1,6 @@
-# Receives call events from an account's PBX. The token in the URL identifies the
-# account (Settings > Integration > Phone). PBXs don't share a body format, so for now
+# Receives call events from an account's PBX. The token query parameter identifies the
+# account (Settings > Integration > Phone); as a query parameter it is filtered out of
+# the request logs, which a path segment would not be. PBXs don't share a body format, so for now
 # the payload is only logged; once real samples are captured, the "recording available"
 # event will fill CallLog#recording_url.
 class Webhooks::VoipController < ActionController::API

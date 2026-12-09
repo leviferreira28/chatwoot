@@ -8,7 +8,7 @@ RSpec.describe 'VoIP webhooks', type: :request do
   it 'accepts and logs the payload for the account of the token' do
     allow(Rails.logger).to receive(:info)
 
-    post "/webhooks/voip/#{voip_setting.webhook_token}", params: { event: 'recording' }, as: :json
+    post "/webhooks/voip?token=#{voip_setting.webhook_token}", params: { event: 'recording' }, as: :json
 
     expect(response).to have_http_status(:ok)
     expect(Rails.logger).to have_received(:info)
@@ -16,7 +16,7 @@ RSpec.describe 'VoIP webhooks', type: :request do
   end
 
   it 'rejects an unknown token' do
-    post '/webhooks/voip/unknown-token', params: { event: 'recording' }, as: :json
+    post '/webhooks/voip?token=unknown-token', params: { event: 'recording' }, as: :json
 
     expect(response).to have_http_status(:not_found)
   end

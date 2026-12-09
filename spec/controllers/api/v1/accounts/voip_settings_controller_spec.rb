@@ -15,7 +15,7 @@ RSpec.describe 'Account VoIP settings API', type: :request do
 
     expect(response).to have_http_status(:success)
     expect(response.parsed_body).to include('configured' => true, 'sip_domain' => 'pabx.example.com')
-    expect(response.parsed_body['webhook_url']).to end_with("/webhooks/voip/#{account.voip_setting.webhook_token}")
+    expect(response.parsed_body['webhook_url']).to end_with("/webhooks/voip?token=#{account.voip_setting.webhook_token}")
   end
 
   it 'gives the agents softphone the account PBX instead of the installation default' do
