@@ -1,0 +1,98 @@
+<script setup>
+import { computed, onMounted, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import VoipSettingAPI from 'dashboard/api/voipSetting';
+import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
+import SettingsLayout from '../SettingsLayout.vue';
+
+// Every integration of the account in one place: our own and Chatwoot's apps
+const { t } = useI18n();
+
+const isPhoneConfigured = ref(false);
+
+const cards = computed(() => [
+  {
+    key: 'phone',
+    icon: 'i-lucide-phone',
+    title: t('INTEGRATION_HUB.PHONE.TITLE'),
+    description: t('INTEGRATION_HUB.PHONE.DESCRIPTION'),
+    status: isPhoneConfigured.value
+      ? t('INTEGRATION_HUB.CONNECTED')
+      : t('INTEGRATION_HUB.NOT_CONFIGURED'),
+    isConnected: isPhoneConfigured.value,
+    to: { name: 'settings_integration_phone' },
+  },
+  {
+    key: 'hubsoft',
+    icon: 'i-lucide-router',
+    title: t('INTEGRATION_HUB.HUBSOFT.TITLE'),
+    description: t('INTEGRATION_HUB.HUBSOFT.DESCRIPTION'),
+    status: t('INTEGRATION_HUB.COMING_SOON'),
+    isConnected: false,
+    to: null,
+  },
+  {
+    key: 'apps',
+    icon: 'i-lucide-blocks',
+    title: t('INTEGRATION_HUB.APPS.TITLE'),
+    description: t('INTEGRATION_HUB.APPS.DESCRIPTION'),
+    status: '',
+    isConnected: false,
+    to: { name: 'settings_applications' },
+  },
+]);
+
+onMounted(async () => {
+  try {
+    const response = await VoipSettingAPI.show();
+    isPhoneConfigured.value = response.data.configured;
+  } catch (error) {
+    isPhoneConfigured.value = false;
+  }
+});
+</script>
+
+<template>
+  <SettingsLayout>
+    <template #header>
+      <BaseSettingsHeader
+        :title="$t('INTEGRATION_HUB.HEADER')"
+        :description="$t('INTEGRATION_HUB.DESCRIPTION')"
+        feature-name="integrations"
+      />
+    </template>
+    <template #body>
+      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <component
+          :is="card.to ? 'router-link' : 'div'"
+          v-for="card in cards"
+          :key="card.key"
+          :to="card.to || undefined"
+          class="flex flex-col gap-3 p-5 rounded-xl outline outline-1 -outline-offset-1 outline-n-weak"
+          :class="card.to ? 'hover:bg-n-alpha-1' : 'opacity-60'"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span
+              class="grid place-content-center size-10 rounded-lg bg-n-brand/10 text-n-brand"
+            >
+              <span class="size-5" :class="card.icon" />
+            </span>
+            <span
+              v-if="card.status"
+              class="px-2 py-0.5 rounded-md text-label-small"
+              :class="
+                card.isConnected
+                  ? 'bg-n-teal-9/10 text-n-teal-11'
+                  : 'bg-n-alpha-2 text-n-slate-11'
+              "
+            >
+              {{ card.status }}
+            </span>
+          </div>
+          <h3 class="text-heading-3 text-n-slate-12">{{ card.title }}</h3>
+          <p class="text-body-main text-n-slate-11">{{ card.description }}</p>
+        </component>
+      </div>
+    </template>
+  </SettingsLayout>
+</template>

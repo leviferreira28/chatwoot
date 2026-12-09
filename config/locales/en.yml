@@ -807,6 +807,9 @@ en:
       conversation_not_found: 'Conversation not found in this account'
       too_many_files: 'Send at most %{count} files per message'
       invalid_room_type: 'Room type must be direct or group'
+  voip_settings:
+    errors:
+      websocket_url: 'Use the PBX WebSocket address starting with wss://'
   account_appearance:
     errors:
       image_too_big: 'Images must be up to 1 MB'

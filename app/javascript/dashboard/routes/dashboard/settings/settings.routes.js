@@ -15,6 +15,7 @@ import billing from './billing/billing.routes';
 import canned from './canned/canned.routes';
 import pauseReasons from './pauseReasons/pauseReasons.routes';
 import appearance from './appearance/appearance.routes';
+import integrationHub from './integrationHub/integrationHub.routes';
 import inbox from './inbox/inbox.routes';
 import templates from './templates/templates.routes';
 import integrations from './integrations/integrations.routes';
@@ -62,6 +63,7 @@ export default {
     ...canned.routes,
     ...pauseReasons.routes,
     ...appearance.routes,
+    ...integrationHub.routes,
     ...inbox.routes,
     ...templates.routes,
     ...integrations.routes,

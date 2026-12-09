@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_09_192924) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_09_195742) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -72,6 +72,19 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_09_192924) do
     t.index ["agent_capacity_policy_id"], name: "index_account_users_on_agent_capacity_policy_id"
     t.index ["custom_role_id"], name: "index_account_users_on_custom_role_id"
     t.index ["user_id"], name: "index_account_users_on_user_id"
+  end
+
+  create_table "account_voip_settings", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "provider_name"
+    t.string "websocket_url", null: false
+    t.string "sip_domain", null: false
+    t.string "dial_strip_prefix", default: "", null: false
+    t.string "webhook_token", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_account_voip_settings_on_account_id", unique: true
+    t.index ["webhook_token"], name: "index_account_voip_settings_on_webhook_token", unique: true
   end
 
   create_table "accounts", id: :serial, force: :cascade do |t|

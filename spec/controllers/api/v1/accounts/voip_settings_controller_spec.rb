@@ -1,0 +1,53 @@
+require 'rails_helper'
+
+RSpec.describe 'Account VoIP settings API', type: :request do
+  let(:account) { create(:account) }
+  let(:admin) { create(:user, account: account, role: :administrator) }
+  let(:agent) { create(:user, account: account, role: :agent) }
+  let(:url) { "/api/v1/accounts/#{account.id}/voip_setting" }
+  let(:pbx_params) do
+    { voip_setting: { provider_name: 'Issabel', websocket_url: 'wss://pabx.example.com:8089/ws',
+                      sip_domain: 'pabx.example.com', dial_strip_prefix: '55' } }
+  end
+
+  it 'saves the PBX of the account and gives it a webhook address' do
+    patch url, params: pbx_params, headers: admin.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:success)
+    expect(response.parsed_body).to include('configured' => true, 'sip_domain' => 'pabx.example.com')
+    expect(response.parsed_body['webhook_url']).to end_with("/webhooks/voip/#{account.voip_setting.webhook_token}")
+  end
+
+  it 'gives the agents softphone the account PBX instead of the installation default' do
+    account.create_voip_setting!(pbx_params[:voip_setting])
+    AgentSipCredential.create!(account: account, user: agent, sip_username: '1001_wss', sip_password: 'secret')
+
+    with_modified_env VOIP_WEBSOCKET_URL: 'wss://default.example.com/ws', VOIP_SIP_DOMAIN: 'default.example.com' do
+      get "/api/v1/accounts/#{account.id}/sip_credential", headers: agent.create_new_auth_token, as: :json
+    end
+
+    expect(response.parsed_body).to include('websocket_url' => 'wss://pabx.example.com:8089/ws', 'sip_domain' => 'pabx.example.com')
+  end
+
+  it 'rejects an address that is not wss' do
+    patch url, params: { voip_setting: pbx_params[:voip_setting].merge(websocket_url: 'http://pabx.example.com') },
+               headers: admin.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:unprocessable_entity)
+  end
+
+  it 'replaces the webhook token' do
+    setting = account.create_voip_setting!(pbx_params[:voip_setting])
+    old_token = setting.webhook_token
+
+    post "#{url}/regenerate_webhook_token", headers: admin.create_new_auth_token, as: :json
+
+    expect(setting.reload.webhook_token).not_to eq(old_token)
+  end
+
+  it 'is only available to administrators' do
+    get url, headers: agent.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:unauthorized)
+  end
+end

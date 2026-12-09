@@ -181,6 +181,9 @@ Rails.application.routes.draw do
           resources :call_logs, only: [:index, :create]
           resources :team_holidays, only: [:index, :create, :update, :destroy]
           resource :appearance, only: [:show, :update]
+          resource :voip_setting, only: [:show, :update] do
+            post :regenerate_webhook_token
+          end
           namespace :internal_chat do
             resources :rooms, only: [:index, :show, :create, :update] do
               member do
@@ -780,7 +783,7 @@ Rails.application.routes.draw do
   post 'webhooks/line/:line_channel_id', to: 'webhooks/line#process_payload'
   post 'webhooks/telegram/:bot_token', to: 'webhooks/telegram#process_payload'
   post 'webhooks/sms/:phone_number', to: 'webhooks/sms#process_payload'
-  post 'webhooks/vmix/:token', to: 'webhooks/vmix#process_payload'
+  post 'webhooks/voip/:token', to: 'webhooks/voip#process_payload'
   get 'webhooks/whatsapp/:phone_number', to: 'webhooks/whatsapp#verify'
   post 'webhooks/whatsapp/:phone_number', to: 'webhooks/whatsapp#process_payload'
   get 'webhooks/instagram', to: 'webhooks/instagram#verify'

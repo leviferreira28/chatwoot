@@ -1,0 +1,43 @@
+{
+  "INTEGRATION_HUB": {
+    "SIDEBAR": "Integração",
+    "HEADER": "Integração",
+    "DESCRIPTION": "Conecte esta conta ao PABX, ao sistema de gestão do provedor e a outros aplicativos.",
+    "CONNECTED": "Conectado",
+    "NOT_CONFIGURED": "Não configurado",
+    "COMING_SOON": "Em breve",
+    "BACK": "Voltar para Integração",
+    "PHONE": {
+      "TITLE": "Telefone (PABX)",
+      "DESCRIPTION": "Faça e receba ligações no Chatwoot pelo seu PABX: Asterisk, Issabel, VMix ou qualquer servidor SIP com WebRTC.",
+      "PAGE_DESCRIPTION": "PABX ao qual os telefones dos atendentes desta conta se conectam. Depois, cada atendente salva o próprio ramal no perfil.",
+      "PROVIDER_NAME": "Nome do PABX",
+      "PROVIDER_PLACEHOLDER": "Ex.: Issabel KzNet",
+      "WEBSOCKET_URL": "Endereço WebSocket (WSS)",
+      "WEBSOCKET_URL_HINT": "Endereço do servidor WebRTC do PABX, começando com wss://",
+      "SIP_DOMAIN": "Domínio SIP",
+      "DIAL_STRIP_PREFIX": "Código do país a remover na discagem",
+      "DIAL_STRIP_PREFIX_HINT": "Os contatos ficam salvos como +55…; use 55 se o PABX disca sem o código do país, ou deixe vazio para manter",
+      "SAVE": "Salvar",
+      "SAVED": "PABX salvo. Os atendentes reconectam o telefone ao recarregar a página.",
+      "SAVE_ERROR": "Não foi possível salvar o PABX",
+      "EXTENSIONS_HINT": "Sem PABX cadastrado aqui, os telefones usam o padrão da instalação.",
+      "WEBHOOK_TITLE": "Eventos de chamada e gravações",
+      "WEBHOOK_HINT": "Cole este endereço nos webhooks do seu PABX (nova chamada, atendida, desligou, perdida, gravação disponível). Não compartilhe: quem tiver o endereço consegue enviar eventos para esta conta.",
+      "COPY": "Copiar",
+      "COPIED": "Endereço copiado",
+      "REGENERATE": "Gerar novo endereço",
+      "REGENERATED": "Novo endereço gerado. Atualize no seu PABX.",
+      "WEBSOCKET_URL_PLACEHOLDER": "wss://pabx.suaempresa.com.br:8089/ws",
+      "SIP_DOMAIN_PLACEHOLDER": "pabx.suaempresa.com.br"
+    },
+    "HUBSOFT": {
+      "TITLE": "Hubsoft",
+      "DESCRIPTION": "Dados do cliente, contrato e conexão ao lado da conversa."
+    },
+    "APPS": {
+      "TITLE": "Outros aplicativos",
+      "DESCRIPTION": "Webhooks, apps do painel, Slack, Linear, Notion, Shopify e outras integrações do Chatwoot."
+    }
+  }
+}

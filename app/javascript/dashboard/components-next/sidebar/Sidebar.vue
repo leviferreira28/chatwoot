@@ -968,9 +968,9 @@ const menuItems = computed(() => {
         },
         {
           name: 'Settings Integrations',
-          label: t('SIDEBAR.INTEGRATIONS'),
+          label: t('INTEGRATION_HUB.SIDEBAR'),
           icon: 'i-lucide-blocks',
-          to: accountScopedRoute('settings_applications'),
+          to: accountScopedRoute('settings_integration_hub'),
         },
         {
           name: 'Settings Data',

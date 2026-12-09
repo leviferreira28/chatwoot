@@ -1,0 +1,43 @@
+{
+  "INTEGRATION_HUB": {
+    "SIDEBAR": "Integration",
+    "HEADER": "Integration",
+    "DESCRIPTION": "Connect this account to its phone system, ISP management system and other apps.",
+    "CONNECTED": "Connected",
+    "NOT_CONFIGURED": "Not configured",
+    "COMING_SOON": "Coming soon",
+    "BACK": "Back to integrations",
+    "PHONE": {
+      "TITLE": "Phone (PBX)",
+      "DESCRIPTION": "Make and receive calls in the dashboard through your PBX: Asterisk, Issabel, VMix or any SIP server with WebRTC.",
+      "PAGE_DESCRIPTION": "PBX the agents' phones of this account connect to. Each agent then saves their own extension under Profile settings.",
+      "PROVIDER_NAME": "PBX name",
+      "PROVIDER_PLACEHOLDER": "e.g. Issabel KzNet",
+      "WEBSOCKET_URL": "WebSocket address (WSS)",
+      "WEBSOCKET_URL_HINT": "Address of the PBX WebRTC server, starting with wss://",
+      "SIP_DOMAIN": "SIP domain",
+      "DIAL_STRIP_PREFIX": "Country code to remove when dialing",
+      "DIAL_STRIP_PREFIX_HINT": "Contacts are saved as +55…; use 55 if the PBX dials without the country code, or leave blank to keep it",
+      "SAVE": "Save",
+      "SAVED": "PBX saved. Agents reconnect their phones when reloading the page.",
+      "SAVE_ERROR": "Could not save the PBX",
+      "EXTENSIONS_HINT": "Without a PBX here, the phones use the installation default.",
+      "WEBHOOK_TITLE": "Call events and recordings",
+      "WEBHOOK_HINT": "Paste this address in your PBX webhooks (new call, answered, hung up, missed, recording available). Keep it private: anyone with it can send events to this account.",
+      "COPY": "Copy",
+      "COPIED": "Address copied",
+      "REGENERATE": "Generate a new address",
+      "REGENERATED": "New address generated. Update it in your PBX.",
+      "WEBSOCKET_URL_PLACEHOLDER": "wss://pbx.yourcompany.com:8089/ws",
+      "SIP_DOMAIN_PLACEHOLDER": "pbx.yourcompany.com"
+    },
+    "HUBSOFT": {
+      "TITLE": "Hubsoft",
+      "DESCRIPTION": "Customer, contract and connection data next to the conversation."
+    },
+    "APPS": {
+      "TITLE": "Other apps",
+      "DESCRIPTION": "Webhooks, dashboard apps, Slack, Linear, Notion, Shopify and other Chatwoot integrations."
+    }
+  }
+}
