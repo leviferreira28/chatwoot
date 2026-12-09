@@ -15,7 +15,12 @@ class Captain::ReplySuggestionService < Captain::BaseTaskService
 
   def system_prompt
     template = prompt_from_file('reply')
-    render_liquid_template(template, prompt_variables)
+    [render_liquid_template(template, prompt_variables), custom_instructions].compact_blank.join("\n\n")
+  end
+
+  # Extra instructions the account saved for its copilot (tone, company, rules)
+  def custom_instructions
+    openai_hook&.settings&.dig('custom_prompt')
   end
 
   def prompt_variables

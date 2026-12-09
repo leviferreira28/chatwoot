@@ -79,6 +79,9 @@ const { buildConversationPath, buildConversationListPath } =
 
 const resolveAttributesModalRef = ref(null);
 
+// Pseudo tab of the list: pending conversations of every assignee
+const AUTOMATION_TAB = 'automation';
+
 const activeAssigneeTab = ref(wootConstants.ASSIGNEE_TYPE.ME);
 const activeStatus = ref(wootConstants.STATUS_TYPE.OPEN);
 const sortOptions = useMapGetter('getConversationSortOptions');
@@ -185,6 +188,12 @@ const userPermissions = computed(() => {
   return getUserPermissions(currentUser.value, currentAccountId.value);
 });
 
+const isAutomationTabActive = computed(
+  () =>
+    activeStatus.value === wootConstants.STATUS_TYPE.PENDING &&
+    activeAssigneeTab.value === wootConstants.ASSIGNEE_TYPE.ALL
+);
+
 const assigneeTabItems = computed(() => {
   return filterItemsByPermission(
     ASSIGNEE_TYPE_TAB_PERMISSIONS,
@@ -196,6 +205,34 @@ const assigneeTabItems = computed(() => {
     count: conversationStats.value[countKey] || 0,
   }));
 });
+
+// Assignee tabs plus "Automation": every pending conversation, the ones still with
+// the bot. Pending is a status filter, so its count only shows while it is open.
+const chatTypeTabItems = computed(() => {
+  const items = assigneeTabItems.value;
+  if (!items.some(item => item.key === wootConstants.ASSIGNEE_TYPE.ALL)) {
+    return items;
+  }
+  const automationTab = {
+    key: AUTOMATION_TAB,
+    name: t('CHAT_LIST.ASSIGNEE_TYPE_TABS.automation'),
+    count: isAutomationTabActive.value
+      ? conversationStats.value.allCount
+      : null,
+  };
+  const allTabIndex = items.findIndex(
+    item => item.key === wootConstants.ASSIGNEE_TYPE.ALL
+  );
+  return [
+    ...items.slice(0, allTabIndex),
+    automationTab,
+    ...items.slice(allTabIndex),
+  ];
+});
+
+const activeChatTypeTab = computed(() =>
+  isAutomationTabActive.value ? AUTOMATION_TAB : activeAssigneeTab.value
+);
 
 const showAssigneeInConversationCard = computed(() => {
   return (
@@ -651,6 +688,22 @@ function updateAssigneeTab(selectedTab) {
   }
 }
 
+function onChatTypeTabChange(selectedTab) {
+  if (selectedTab === AUTOMATION_TAB) {
+    activeAssigneeTab.value = wootConstants.ASSIGNEE_TYPE.ALL;
+    activeStatus.value = wootConstants.STATUS_TYPE.PENDING;
+    resetAndFetchData();
+    return;
+  }
+  if (isAutomationTabActive.value) {
+    activeAssigneeTab.value = selectedTab;
+    activeStatus.value = wootConstants.STATUS_TYPE.OPEN;
+    resetAndFetchData();
+    return;
+  }
+  updateAssigneeTab(selectedTab);
+}
+
 function onBasicFilterChange(value, type) {
   if (type === 'status') {
     activeStatus.value = value;
@@ -972,10 +1025,10 @@ watch(appliedFilters, () => resetBulkActions());
 
     <ChatTypeTabs
       v-if="!hasAppliedFiltersOrActiveFolders"
-      :items="assigneeTabItems"
-      :active-tab="activeAssigneeTab"
+      :items="chatTypeTabItems"
+      :active-tab="activeChatTypeTab"
       is-compact
-      @chat-tab-change="updateAssigneeTab"
+      @chat-tab-change="onChatTypeTabChange"
     />
 
     <p

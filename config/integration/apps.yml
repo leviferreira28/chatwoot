@@ -36,6 +36,8 @@ openai:
       'properties':
         {
           'api_key': { 'type': 'string' },
+          'auto_suggestions': { 'type': 'boolean' },
+          'custom_prompt': { 'type': 'string' },
         },
       'required': ['api_key'],
       'additionalProperties': false,

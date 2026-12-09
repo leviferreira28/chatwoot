@@ -5,6 +5,13 @@ export const SEARCH_TYPES = [
   'codigo_cliente',
 ];
 export const TRUST_UNLOCK_DAYS = [1, 2, 3];
+// Tabs of the conversation side bar that show HubSoft data
+export const HUBSOFT_SECTIONS = Object.freeze({
+  CUSTOMER: 'customer',
+  FINANCE: 'finance',
+  SUPPORT: 'support',
+  NETWORK: 'network',
+});
 // Conversation attribute with the HubSoft service (id_cliente_servico) in question
 export const SELECTED_SERVICE_ATTRIBUTE = 'hubsoft_servico_id';
 
@@ -33,3 +40,9 @@ export const statusClass = statusKey => {
   if (key.includes('suspen')) return 'bg-n-amber-9/10 text-n-amber-11';
   return 'bg-n-alpha-2 text-n-slate-11';
 };
+
+// HubSoft marks late invoices with the status "vencido"
+export const isOverdue = invoice =>
+  String(invoice?.status || '')
+    .toLowerCase()
+    .startsWith('vencid');

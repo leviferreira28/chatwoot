@@ -52,6 +52,17 @@ RSpec.describe Captain::ReplySuggestionService do
       expect(user_message[:content]).to include('User: I need help')
     end
 
+    it 'adds the instructions the account saved for its copilot' do
+      stub_request(:get, 'https://api.openai.com/v1/models').to_return(status: 200)
+      create(:integrations_hook, account: account, app_id: 'openai',
+                                 settings: { 'api_key' => 'sk-account', 'custom_prompt' => 'Sign as Katia from KzNet' })
+
+      service.perform
+
+      system_prompt = captured_messages.find { |m| m[:role] == 'system' }[:content]
+      expect(system_prompt).to end_with('Sign as Katia from KzNet')
+    end
+
     context 'with chat channel' do
       it 'uses chat-specific instructions' do
         service.perform

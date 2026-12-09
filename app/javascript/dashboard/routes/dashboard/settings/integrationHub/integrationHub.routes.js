@@ -5,6 +5,7 @@ import PhoneIntegration from './PhoneIntegration.vue';
 import EmailIntegration from './EmailIntegration.vue';
 import BackupIntegration from './BackupIntegration.vue';
 import HubsoftIntegration from './HubsoftIntegration.vue';
+import CopilotIntegration from './CopilotIntegration.vue';
 
 export default {
   routes: [
@@ -35,6 +36,14 @@ export default {
             permissions: ['administrator'],
           },
           component: HubsoftIntegration,
+        },
+        {
+          path: 'copilot',
+          name: 'settings_integration_copilot',
+          meta: {
+            permissions: ['administrator'],
+          },
+          component: CopilotIntegration,
         },
         {
           path: 'email',

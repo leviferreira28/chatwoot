@@ -18,6 +18,36 @@ class HubsoftAPI extends ApiClient {
     });
   }
 
+  status() {
+    return axios.get(`${this.url}/status`);
+  }
+
+  tickets(serviceId) {
+    return axios.get(`${this.url}/tickets`, {
+      params: { service_id: serviceId },
+    });
+  }
+
+  ticketTypes() {
+    return axios.get(`${this.url}/ticket_types`);
+  }
+
+  createTicket({
+    serviceId,
+    ticketTypeId,
+    description,
+    openOrder,
+    conversationId,
+  }) {
+    return axios.post(`${this.url}/create_ticket`, {
+      service_id: serviceId,
+      ticket_type_id: ticketTypeId,
+      description,
+      open_order: openOrder,
+      conversation_id: conversationId,
+    });
+  }
+
   trustUnlock({ serviceId, days, conversationId }) {
     return axios.post(`${this.url}/trust_unlock`, {
       service_id: serviceId,

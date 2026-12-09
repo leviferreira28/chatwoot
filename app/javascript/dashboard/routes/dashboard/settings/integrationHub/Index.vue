@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import VoipSettingAPI from 'dashboard/api/voipSetting';
 import HubsoftSettingAPI from 'dashboard/api/hubsoftSetting';
+import CopilotSettingAPI from 'dashboard/api/copilotSetting';
 import { useMapGetter } from 'dashboard/composables/store';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
@@ -12,6 +13,7 @@ const { t } = useI18n();
 
 const isPhoneConfigured = ref(false);
 const isHubsoftConfigured = ref(false);
+const isCopilotConfigured = ref(false);
 const currentUser = useMapGetter('getCurrentUser');
 // The mail server and backups are installation-wide, so only super admins manage them
 const isSuperAdmin = computed(() => currentUser.value?.type === 'SuperAdmin');
@@ -62,6 +64,17 @@ const cards = computed(() => [
     to: { name: 'settings_integration_hubsoft' },
   },
   {
+    key: 'copilot',
+    icon: 'i-ph-sparkle-fill',
+    title: t('INTEGRATION_HUB.COPILOT.TITLE'),
+    description: t('INTEGRATION_HUB.COPILOT.DESCRIPTION'),
+    status: isCopilotConfigured.value
+      ? t('INTEGRATION_HUB.CONNECTED')
+      : t('INTEGRATION_HUB.NOT_CONFIGURED'),
+    isConnected: isCopilotConfigured.value,
+    to: { name: 'settings_integration_copilot' },
+  },
+  {
     key: 'apps',
     icon: 'i-lucide-blocks',
     title: t('INTEGRATION_HUB.APPS.TITLE'),
@@ -73,14 +86,17 @@ const cards = computed(() => [
 ]);
 
 onMounted(async () => {
-  const [phone, hubsoft] = await Promise.allSettled([
+  const [phone, hubsoft, copilot] = await Promise.allSettled([
     VoipSettingAPI.show(),
     HubsoftSettingAPI.show(),
+    CopilotSettingAPI.show(),
   ]);
   isPhoneConfigured.value =
     phone.status === 'fulfilled' && phone.value.data.configured;
   isHubsoftConfigured.value =
     hubsoft.status === 'fulfilled' && hubsoft.value.data.configured;
+  isCopilotConfigured.value =
+    copilot.status === 'fulfilled' && copilot.value.data.configured;
 });
 </script>
 

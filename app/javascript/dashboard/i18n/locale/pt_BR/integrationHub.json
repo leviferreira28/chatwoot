@@ -118,6 +118,23 @@
       "PENDING": "Aguardando",
       "LAST_ERROR": "Último erro:",
       "USAGE_HINT": "Os arquivos mantêm a estrutura de pastas do armazenamento, então restaurar é copiá-los de volta para o volume. A chave secreta fica guardada criptografada."
+    },
+    "COPILOT": {
+      "TITLE": "Copiloto de IA",
+      "DESCRIPTION": "Sugestões de resposta e reescrita com IA junto ao campo de mensagem.",
+      "PAGE_DESCRIPTION": "Chave da OpenAI da empresa. O atendente recebe uma resposta sugerida quando o cliente escreve, e o botão ✨ reescreve, corrige e resume com a mesma chave.",
+      "ENABLED": "Copiloto ligado",
+      "API_KEY": "Chave da API da OpenAI",
+      "API_KEY_KEEP": "Salva — deixe em branco para manter",
+      "API_KEY_PLACEHOLDER": "sk-…",
+      "AUTO_SUGGESTIONS": "Sugestões automáticas",
+      "AUTO_SUGGESTIONS_HINT": "Sugere uma resposta acima do campo de mensagem quando o cliente escreve. Cada mensagem do cliente usa a IA uma vez.",
+      "CUSTOM_PROMPT": "Instruções extras (opcional)",
+      "CUSTOM_PROMPT_PLACEHOLDER": "Ex.: Somos a KzNet, provedor de internet na Bahia. Seja breve e simpático.",
+      "SAVE": "Salvar",
+      "SAVED": "Copiloto salvo",
+      "SAVE_ERROR": "Não foi possível salvar o copiloto",
+      "USAGE_HINT": "A chave é conferida ao salvar e nunca é mostrada de novo."
     }
   }
 }

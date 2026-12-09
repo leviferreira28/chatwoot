@@ -20,6 +20,9 @@ vi.mock('dashboard/composables/useAccount', async () => {
   return { useAccount: () => ({ accountId: createRef(1) }) };
 });
 
+vi.mock('dashboard/composables/useAccountAppearance', () => ({
+  useAccountAppearance: () => ({ load: vi.fn().mockResolvedValue() }),
+}));
 vi.mock('dashboard/composables/useRingingCallsOnLoad', () => ({
   useRingingCallsOnLoad: vi.fn(),
 }));
@@ -112,6 +115,10 @@ describe('Dashboard', () => {
           FloatingCallWidget: true,
           AddAccountModal: true,
           WootKeyShortcutModal: true,
+          AgentTopBar: true,
+          AgentPauseOverlay: true,
+          Softphone: true,
+          InternalChatWindow: true,
         },
       },
     });

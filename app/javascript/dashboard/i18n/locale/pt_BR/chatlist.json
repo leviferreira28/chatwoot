@@ -16,9 +16,10 @@
     },
     "FILTER_ALL": "Todos",
     "ASSIGNEE_TYPE_TABS": {
-      "me": "Minhas",
-      "unassigned": "Não atribuídas",
-      "all": "Todos"
+      "me": "Andamento",
+      "unassigned": "Espera",
+      "all": "Todos",
+      "automation": "Automação"
     },
     "CHAT_STATUS_FILTER_ITEMS": {
       "open": {

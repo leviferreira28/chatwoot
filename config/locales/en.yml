@@ -821,6 +821,10 @@ en:
     trust_unlock:
       done: 'Trust unlock done'
       activity: '🔓 %{agent} unlocked HubSoft service %{service} in trust for %{days} day(s): %{result}'
+    ticket:
+      done: 'Ticket opened, protocol %{protocol}'
+      activity: '🎫 %{agent} opened HubSoft ticket %{protocol} (%{type}) for service %{service}'
+      activity_with_order: '🎫 %{agent} opened HubSoft ticket %{protocol} (%{type}) with a service order for service %{service}'
   media_backup:
     errors:
       endpoint: 'Use the S3 endpoint address starting with https://'

@@ -1,11 +1,14 @@
 # HubSoft data for the conversation panel: the contact's customers and services,
-# invoices of a service, and trust unlock. Available to every agent of the account.
+# invoices of a service, trust unlock and support tickets (atendimentos). Available to
+# every agent of the account.
 class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
   MAX_TRUST_UNLOCK_DAYS = 7
   INVOICE_LIMIT = 12
+  TICKET_LIMIT = 10
+  TICKET_TYPES_CACHE_TTL = 10.minutes
 
-  before_action :fetch_setting
-  before_action :fetch_conversation, only: [:customers, :trust_unlock]
+  before_action :fetch_setting, except: [:status]
+  before_action :fetch_conversation, only: [:customers, :trust_unlock, :create_ticket]
   before_action :validate_search, only: [:customers]
 
   def customers
@@ -29,6 +32,36 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
       client: client, user: Current.user, service_id: params.require(:service_id).to_i, days: days, conversation: @conversation
     ).perform
     render json: { message: message }
+  end
+
+  # Tells the conversation panel whether to show the HubSoft tabs
+  def status
+    render json: { enabled: Current.account.hubsoft_setting&.enabled? || false }
+  end
+
+  def tickets
+    response = client.get('cliente/atendimento', busca: 'id_cliente_servico', termo_busca: params.require(:service_id).to_i,
+                                                 apenas_pendente: 'nao', order_by: 'data_cadastro', order_type: 'desc', limit: TICKET_LIMIT)
+    render json: { payload: Array(response['atendimentos']).map { |ticket| present_ticket(ticket) } }
+  end
+
+  def ticket_types
+    types = Rails.cache.fetch("hubsoft_ticket_types:#{@setting.account_id}:#{@setting.updated_at.to_i}", expires_in: TICKET_TYPES_CACHE_TTL) do
+      Array(client.get('configuracao/tipo_atendimento')['tipos_atendimento']).map do |type|
+        { id: type['id_tipo_atendimento'], name: type['descricao'] }
+      end
+    end
+    render json: { payload: types }
+  end
+
+  def create_ticket
+    params.require(:conversation_id)
+    result = Hubsoft::OpenTicketService.new(
+      client: client, user: Current.user, conversation: @conversation, service_id: params.require(:service_id).to_i,
+      ticket_type_id: params[:ticket_type_id].presence&.to_i, description: params.require(:description),
+      open_order: ActiveModel::Type::Boolean.new.cast(params[:open_order]) || false
+    ).perform
+    render json: result
   end
 
   rescue_from Hubsoft::Client::Error do |error|
@@ -57,6 +90,15 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
 
   def client
     @client ||= Hubsoft::Client.new(@setting)
+  end
+
+  def present_ticket(ticket)
+    orders = Array(ticket['ordens_servico'])
+    {
+      id: ticket['id_atendimento'], protocol: ticket['protocolo'], type: ticket['tipo_atendimento'], status: ticket['status'],
+      opened_on: ticket['data_cadastro'], closed_on: ticket['data_fechamento'], description: ticket['descricao_abertura'],
+      responsible: ticket['usuario_responsavel'], orders: orders.map { |order| { number: order['numero_ordem_servico'], status: order['status'] } }
+    }
   end
 
   def present_invoice(invoice)

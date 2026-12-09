@@ -1,6 +1,7 @@
 import {
   formatCurrency,
   formatDueDate,
+  isOverdue,
   serviceOptionLabel,
   statusClass,
 } from '../hubsoft';
@@ -27,5 +28,16 @@ describe('hubsoft helper', () => {
     expect(statusClass('servico_bloqueado')).toContain('ruby');
     expect(statusClass('servico_suspenso')).toContain('amber');
     expect(statusClass('outro')).toContain('slate');
+  });
+
+  it('spots late invoices', () => {
+    expect(isOverdue({ status: 'vencido' })).toBe(true);
+    expect(isOverdue({ status: 'Vencida' })).toBe(true);
+    expect(isOverdue({ status: 'aguardando_pagamento' })).toBe(false);
+    expect(isOverdue({})).toBe(false);
+  });
+
+  it('keeps dates HubSoft already sends as DD/MM/YYYY', () => {
+    expect(formatDueDate('10/12/2026')).toBe('10/12/2026');
   });
 });

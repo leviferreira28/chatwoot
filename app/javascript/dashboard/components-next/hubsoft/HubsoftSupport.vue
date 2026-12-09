@@ -1,0 +1,207 @@
+<script setup>
+import { ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useAlert } from 'dashboard/composables';
+import HubsoftAPI from 'dashboard/api/hubsoft';
+import Button from 'dashboard/components-next/button/Button.vue';
+import HubsoftConnection from './HubsoftConnection.vue';
+
+// Support for the service: its connection at a glance, a form that opens a HubSoft
+// atendimento (with an optional service order) and the service's ticket history.
+const props = defineProps({
+  service: {
+    type: Object,
+    required: true,
+  },
+  conversationId: {
+    type: [Number, String],
+    required: true,
+  },
+});
+
+const TABS = { NEW: 'new', HISTORY: 'history' };
+
+const { t } = useI18n();
+
+const activeTab = ref(TABS.NEW);
+const ticketTypes = ref([]);
+const ticketTypeId = ref(null);
+const description = ref('');
+const openOrder = ref(false);
+const isCreating = ref(false);
+const tickets = ref([]);
+const isLoadingTickets = ref(false);
+
+const loadTicketTypes = async () => {
+  if (ticketTypes.value.length) return;
+  try {
+    const response = await HubsoftAPI.ticketTypes();
+    ticketTypes.value = response.data.payload;
+  } catch (error) {
+    useAlert(error?.response?.data?.message || t('HUBSOFT.LOAD_ERROR'));
+  }
+};
+
+const loadTickets = async () => {
+  isLoadingTickets.value = true;
+  try {
+    const response = await HubsoftAPI.tickets(props.service.id);
+    tickets.value = response.data.payload;
+  } catch (error) {
+    tickets.value = [];
+    useAlert(error?.response?.data?.message || t('HUBSOFT.LOAD_ERROR'));
+  } finally {
+    isLoadingTickets.value = false;
+  }
+};
+
+const createTicket = async () => {
+  if (!description.value.trim()) return;
+  isCreating.value = true;
+  try {
+    const response = await HubsoftAPI.createTicket({
+      serviceId: props.service.id,
+      ticketTypeId: ticketTypeId.value,
+      description: description.value.trim(),
+      openOrder: openOrder.value,
+      conversationId: props.conversationId,
+    });
+    useAlert(response.data.message);
+    description.value = '';
+    openOrder.value = false;
+    activeTab.value = TABS.HISTORY;
+    loadTickets();
+  } catch (error) {
+    useAlert(error?.response?.data?.message || t('HUBSOFT.TICKET_ERROR'));
+  } finally {
+    isCreating.value = false;
+  }
+};
+
+watch(
+  () => props.service.id,
+  () => {
+    activeTab.value = TABS.NEW;
+    tickets.value = [];
+    loadTicketTypes();
+  },
+  { immediate: true }
+);
+
+watch(activeTab, tab => {
+  if (tab === TABS.HISTORY) loadTickets();
+});
+</script>
+
+<template>
+  <div class="flex flex-col gap-3">
+    <HubsoftConnection :service="service" />
+
+    <div class="flex flex-col gap-2 pt-3 border-t border-n-weak">
+      <span class="text-label text-n-slate-12">
+        {{ $t('HUBSOFT.TICKETS') }}
+      </span>
+      <div class="flex gap-1 p-0.5 rounded-lg bg-n-alpha-2">
+        <button
+          v-for="tab in [TABS.NEW, TABS.HISTORY]"
+          :key="tab"
+          type="button"
+          class="flex-1 py-1 rounded-md text-label-small"
+          :class="
+            activeTab === tab
+              ? 'bg-n-surface-1 text-n-slate-12 shadow-sm'
+              : 'text-n-slate-11 hover:text-n-slate-12'
+          "
+          @click="activeTab = tab"
+        >
+          {{
+            tab === TABS.NEW
+              ? $t('HUBSOFT.NEW_TICKET')
+              : $t('HUBSOFT.TICKET_HISTORY')
+          }}
+        </button>
+      </div>
+
+      <form
+        v-if="activeTab === TABS.NEW"
+        class="flex flex-col gap-2"
+        @submit.prevent="createTicket"
+      >
+        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+          {{ $t('HUBSOFT.TICKET_TYPE') }}
+          <select v-model="ticketTypeId" class="!mb-0 !py-1 text-label-small">
+            <option :value="null">
+              {{ $t('HUBSOFT.TICKET_TYPE_DEFAULT') }}
+            </option>
+            <option v-for="type in ticketTypes" :key="type.id" :value="type.id">
+              {{ type.name }}
+            </option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+          {{ $t('HUBSOFT.TICKET_DESCRIPTION') }}
+          <textarea
+            v-model="description"
+            rows="3"
+            class="!mb-0 text-label-small"
+            :placeholder="$t('HUBSOFT.TICKET_DESCRIPTION_PLACEHOLDER')"
+          />
+        </label>
+        <label class="flex items-center gap-2 text-label-small text-n-slate-12">
+          <input v-model="openOrder" type="checkbox" class="!m-0" />
+          {{ $t('HUBSOFT.OPEN_ORDER') }}
+        </label>
+        <Button
+          type="submit"
+          :label="$t('HUBSOFT.CREATE_TICKET')"
+          icon="i-lucide-ticket-plus"
+          :is-loading="isCreating"
+          :disabled="!description.trim()"
+          sm
+        />
+      </form>
+
+      <template v-else>
+        <p
+          v-if="!isLoadingTickets && !tickets.length"
+          class="text-label-small text-n-slate-11"
+        >
+          {{ $t('HUBSOFT.NO_TICKETS') }}
+        </p>
+        <div
+          v-for="ticket in tickets"
+          :key="ticket.id"
+          class="flex flex-col gap-1 p-2.5 rounded-lg border border-n-weak bg-n-alpha-1 text-label-small"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-n-slate-12 tabular-nums">
+              {{ ticket.protocol }}
+            </span>
+            <span class="px-1.5 rounded bg-n-alpha-2 text-n-slate-11">
+              {{ ticket.status }}
+            </span>
+          </div>
+          <span class="text-n-slate-12">{{ ticket.type }}</span>
+          <span class="text-n-slate-11">
+            {{
+              $t('HUBSOFT.TICKET_OPENED', {
+                date: ticket.opened_on,
+                user: ticket.responsible || '',
+              })
+            }}
+          </span>
+          <span v-if="ticket.description" class="text-n-slate-11 line-clamp-2">
+            {{ ticket.description }}
+          </span>
+          <span
+            v-for="order in ticket.orders"
+            :key="order.number"
+            class="text-n-slate-11"
+          >
+            {{ $t('HUBSOFT.SERVICE_ORDER', order) }}
+          </span>
+        </div>
+      </template>
+    </div>
+  </div>
+</template>

@@ -5,24 +5,30 @@ import { useAlert } from 'dashboard/composables';
 import { useStore, useMapGetter } from 'dashboard/composables/store';
 import HubsoftAPI from 'dashboard/api/hubsoft';
 import {
+  HUBSOFT_SECTIONS,
   SEARCH_TYPES,
   SELECTED_SERVICE_ATTRIBUTE,
   serviceOptionLabel,
 } from 'dashboard/helper/hubsoft';
 import Button from 'dashboard/components-next/button/Button.vue';
-import HubsoftServiceDetails from './HubsoftServiceDetails.vue';
+import HubsoftInvoices from './HubsoftInvoices.vue';
+import HubsoftSupport from './HubsoftSupport.vue';
+import HubsoftConnection from './HubsoftConnection.vue';
 
-// HubSoft data next to the conversation, in two tabs: the customer's record and the
-// service being handled. The service comes from the conversation attribute
-// hubsoft_servico_id (set by n8n or an agent) and can be switched at any time.
+// HubSoft data next to the conversation, one section per tab of the side bar
+// (customer, finance, support, network). The customer is looked up once per
+// conversation and shared by the sections. The service comes from the conversation
+// attribute hubsoft_servico_id (set by n8n or an agent) and can be switched at any time.
 const props = defineProps({
   conversationId: {
     type: [Number, String],
     required: true,
   },
+  section: {
+    type: String,
+    default: HUBSOFT_SECTIONS.CUSTOMER,
+  },
 });
-
-const TABS = { CUSTOMER: 'customer', SERVICE: 'service' };
 
 const { t } = useI18n();
 const store = useStore();
@@ -34,7 +40,6 @@ const isLoading = ref(false);
 const errorMessage = ref('');
 const searchType = ref(SEARCH_TYPES[0]);
 const searchTerm = ref('');
-const activeTab = ref(TABS.SERVICE);
 
 const conversation = computed(() =>
   getConversationById.value(Number(props.conversationId))
@@ -50,6 +55,16 @@ const searchLabels = computed(() => ({
   codigo_cliente: t('HUBSOFT.SEARCH_TYPES.CODE'),
 }));
 
+const sectionTitles = computed(() => ({
+  [HUBSOFT_SECTIONS.CUSTOMER]: t('HUBSOFT.SECTIONS.CUSTOMER'),
+  [HUBSOFT_SECTIONS.FINANCE]: t('HUBSOFT.SECTIONS.FINANCE'),
+  [HUBSOFT_SECTIONS.SUPPORT]: t('HUBSOFT.SECTIONS.SUPPORT'),
+  [HUBSOFT_SECTIONS.NETWORK]: t('HUBSOFT.SECTIONS.NETWORK'),
+}));
+
+const isCustomerSection = computed(
+  () => props.section === HUBSOFT_SECTIONS.CUSTOMER
+);
 const customer = computed(() => customers.value[customerIndex.value]);
 const services = computed(() => customer.value?.services || []);
 const isServiceSaved = computed(() =>
@@ -105,7 +120,6 @@ watch(
   () => props.conversationId,
   () => {
     searchTerm.value = '';
-    activeTab.value = TABS.SERVICE;
     load();
   },
   { immediate: true }
@@ -113,8 +127,27 @@ watch(
 </script>
 
 <template>
-  <div class="flex flex-col gap-3 px-2 pb-2">
-    <form class="flex gap-1.5" @submit.prevent="searchManually">
+  <div class="flex flex-col gap-3 p-3">
+    <div class="flex items-center justify-between gap-2">
+      <h3 class="text-heading-3 text-n-slate-12">
+        {{ sectionTitles[section] }}
+      </h3>
+      <Button
+        v-tooltip.top="$t('HUBSOFT.RELOAD')"
+        icon="i-lucide-refresh-cw"
+        :is-loading="isLoading"
+        slate
+        ghost
+        xs
+        @click="load()"
+      />
+    </div>
+
+    <form
+      v-if="isCustomerSection"
+      class="flex gap-1.5"
+      @submit.prevent="searchManually"
+    >
       <select v-model="searchType" class="!mb-0 !w-28 !py-1 text-label-small">
         <option v-for="type in SEARCH_TYPES" :key="type" :value="type">
           {{ searchLabels[type] }}
@@ -147,50 +180,73 @@ watch(
     </p>
 
     <template v-if="customer">
-      <select
-        v-if="customers.length > 1"
-        v-model.number="customerIndex"
-        class="!mb-0 !py-1 text-label-small"
+      <div
+        class="flex flex-col gap-2 p-2.5 rounded-lg border border-n-weak bg-n-alpha-1"
       >
-        <option
-          v-for="(item, index) in customers"
-          :key="item.id"
-          :value="index"
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-label-small text-n-slate-11">
+            {{ $t('HUBSOFT.IDENTIFIED_CUSTOMER') }}
+          </span>
+          <span
+            v-if="isServiceSaved"
+            class="px-1.5 py-0.5 rounded bg-n-brand/10 text-n-brand text-label-small"
+          >
+            {{ $t('HUBSOFT.SELECTED_SERVICE') }}
+          </span>
+        </div>
+        <select
+          v-if="customers.length > 1"
+          v-model.number="customerIndex"
+          class="!mb-0 !py-1 text-label-small"
         >
-          {{ $t('HUBSOFT.CUSTOMER_OPTION', item) }}
-        </option>
-      </select>
+          <option
+            v-for="(item, index) in customers"
+            :key="item.id"
+            :value="index"
+          >
+            {{ $t('HUBSOFT.CUSTOMER_OPTION', item) }}
+          </option>
+        </select>
+        <div v-else class="flex flex-col">
+          <span class="text-body-main text-n-slate-12">
+            {{ customer.name }}
+          </span>
+          <span class="text-label-small text-n-slate-11">
+            {{ customer.document }}
+          </span>
+        </div>
 
-      <div class="flex flex-col">
-        <span class="text-body-main text-n-slate-12">{{ customer.name }}</span>
-        <span class="text-label-small text-n-slate-11">
-          {{ customer.document }}
-        </span>
-      </div>
-
-      <div class="flex gap-1 p-0.5 rounded-lg bg-n-alpha-2">
-        <button
-          v-for="tab in [TABS.CUSTOMER, TABS.SERVICE]"
-          :key="tab"
-          type="button"
-          class="flex-1 py-1 rounded-md text-label-small"
-          :class="
-            activeTab === tab
-              ? 'bg-n-surface-1 text-n-slate-12 shadow-sm'
-              : 'text-n-slate-11 hover:text-n-slate-12'
-          "
-          @click="activeTab = tab"
-        >
-          {{
-            tab === TABS.CUSTOMER
-              ? $t('HUBSOFT.TAB_CUSTOMER')
-              : $t('HUBSOFT.TAB_SERVICE')
-          }}
-        </button>
+        <p v-if="!services.length" class="text-label-small text-n-slate-11">
+          {{ $t('HUBSOFT.NO_SERVICES') }}
+        </p>
+        <template v-else>
+          <select
+            :value="currentService.id"
+            :aria-label="$t('HUBSOFT.SERVICE')"
+            class="!mb-0 !py-1 text-label-small"
+            @change="selectService(Number($event.target.value))"
+          >
+            <option
+              v-for="service in services"
+              :key="service.id"
+              :value="service.id"
+            >
+              {{ serviceOptionLabel(service) }}
+            </option>
+          </select>
+          <Button
+            v-if="!isServiceSaved"
+            :label="$t('HUBSOFT.SELECT_SERVICE')"
+            icon="i-lucide-check"
+            xs
+            class="self-start"
+            @click="selectService(currentService.id)"
+          />
+        </template>
       </div>
 
       <dl
-        v-if="activeTab === TABS.CUSTOMER"
+        v-if="isCustomerSection"
         class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-label-small"
       >
         <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.DOCUMENT') }}</dt>
@@ -203,6 +259,14 @@ watch(
         <dd class="text-n-slate-12 break-all">{{ customer.email }}</dd>
         <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.SERVICES') }}</dt>
         <dd class="text-n-slate-12">{{ services.length }}</dd>
+        <template v-if="currentService">
+          <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.PLAN') }}</dt>
+          <dd class="text-n-slate-12">{{ currentService.plan }}</dd>
+          <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.STATUS') }}</dt>
+          <dd class="text-n-slate-12">{{ currentService.status }}</dd>
+          <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.ADDRESS') }}</dt>
+          <dd class="text-n-slate-12">{{ currentService.address }}</dd>
+        </template>
         <dd
           v-if="customer.alert"
           class="col-span-2 mt-1 px-2 py-1 rounded-md bg-n-amber-9/10 text-n-amber-11"
@@ -211,48 +275,21 @@ watch(
         </dd>
       </dl>
 
-      <template v-else>
-        <p v-if="!services.length" class="text-label-small text-n-slate-11">
-          {{ $t('HUBSOFT.NO_SERVICES') }}
-        </p>
-        <template v-else>
-          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
-            <span class="flex items-center justify-between gap-2">
-              {{ $t('HUBSOFT.SERVICE') }}
-              <span
-                v-if="isServiceSaved"
-                class="px-1.5 py-0.5 rounded bg-n-brand/10 text-n-brand"
-              >
-                {{ $t('HUBSOFT.SELECTED_SERVICE') }}
-              </span>
-            </span>
-            <select
-              :value="currentService.id"
-              class="!mb-0 !py-1 text-label-small"
-              @change="selectService(Number($event.target.value))"
-            >
-              <option
-                v-for="service in services"
-                :key="service.id"
-                :value="service.id"
-              >
-                {{ serviceOptionLabel(service) }}
-              </option>
-            </select>
-          </label>
-          <Button
-            v-if="!isServiceSaved"
-            :label="$t('HUBSOFT.SELECT_SERVICE')"
-            icon="i-lucide-check"
-            xs
-            class="self-start"
-            @click="selectService(currentService.id)"
-          />
-          <HubsoftServiceDetails
-            :service="currentService"
-            :conversation-id="conversationId"
-          />
-        </template>
+      <template v-else-if="currentService">
+        <HubsoftInvoices
+          v-if="section === HUBSOFT_SECTIONS.FINANCE"
+          :service="currentService"
+          :conversation-id="conversationId"
+        />
+        <HubsoftSupport
+          v-else-if="section === HUBSOFT_SECTIONS.SUPPORT"
+          :service="currentService"
+          :conversation-id="conversationId"
+        />
+        <HubsoftConnection
+          v-else-if="section === HUBSOFT_SECTIONS.NETWORK"
+          :service="currentService"
+        />
       </template>
     </template>
   </div>

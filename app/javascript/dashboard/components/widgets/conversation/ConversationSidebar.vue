@@ -1,6 +1,11 @@
 <script setup>
 import { computed } from 'vue';
 import ContactPanel from 'dashboard/routes/dashboard/conversation/ContactPanel.vue';
+import HubsoftPanel from 'dashboard/components-next/hubsoft/HubsoftPanel.vue';
+import {
+  CONTACT_TAB,
+  useConversationSideTabs,
+} from 'dashboard/composables/useConversationSideTabs';
 import { useUISettings } from 'dashboard/composables/useUISettings';
 import { useWindowSize } from '@vueuse/core';
 import { vOnClickOutside } from '@vueuse/components';
@@ -14,6 +19,7 @@ defineProps({
 });
 
 const { uiSettings, updateUISettings } = useUISettings();
+const { activeTab: activeSideTab } = useConversationSideTabs();
 const { width: windowWidth } = useWindowSize();
 
 const activeTab = computed(() => {
@@ -61,9 +67,15 @@ const closeContactPanel = () => {
   >
     <div class="flex flex-1 overflow-auto">
       <ContactPanel
-        v-show="activeTab === 0"
+        v-if="activeSideTab === CONTACT_TAB"
         :conversation-id="currentChat.id"
         :inbox-id="currentChat.inbox_id"
+      />
+      <HubsoftPanel
+        v-else
+        class="w-full"
+        :conversation-id="currentChat.id"
+        :section="activeSideTab"
       />
     </div>
   </div>

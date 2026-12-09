@@ -104,4 +104,63 @@ RSpec.describe 'HubSoft API', type: :request do
 
     expect(response).to have_http_status(:unprocessable_entity)
   end
+
+  it 'tells whether HubSoft is set up, even when it is not' do
+    account.hubsoft_setting.destroy!
+
+    get "#{url}/status", headers: agent.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:ok)
+    expect(response.parsed_body).to eq('enabled' => false)
+  end
+
+  it 'lists the tickets of a service, newest first' do
+    stub_request(:get, "#{base}/api/v1/integracao/cliente/atendimento")
+      .with(query: hash_including(busca: 'id_cliente_servico', termo_busca: '11000', apenas_pendente: 'nao', order_type: 'desc'))
+      .to_return(status: 200, body: { atendimentos: [{ id_atendimento: 300, protocolo: '2018111610', tipo_atendimento: 'SAC',
+                                                       status: 'Aguardando Análise', data_cadastro: '16/11/2018',
+                                                       ordens_servico: [{ numero_ordem_servico: '320',
+                                                                          status: 'aguardando_agendamento' }] }] }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    get "#{url}/tickets", params: { service_id: 11_000 }, headers: agent.create_new_auth_token, as: :json
+
+    ticket = response.parsed_body['payload'].first
+    expect(ticket).to include('protocol' => '2018111610', 'type' => 'SAC', 'status' => 'Aguardando Análise')
+    expect(ticket['orders']).to eq([{ 'number' => '320', 'status' => 'aguardando_agendamento' }])
+  end
+
+  it 'lists the ticket types' do
+    stub_request(:get, "#{base}/api/v1/integracao/configuracao/tipo_atendimento")
+      .to_return(status: 200, body: { tipos_atendimento: [{ id_tipo_atendimento: 109, descricao: 'SEM ACESSO A INTERNET' }] }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    get "#{url}/ticket_types", headers: agent.create_new_auth_token, as: :json
+
+    expect(response.parsed_body['payload']).to eq([{ 'id' => 109, 'name' => 'SEM ACESSO A INTERNET' }])
+  end
+
+  it 'opens a ticket with a service order for the conversation contact and records the protocol' do
+    contact.update!(name: 'Maria Silva')
+    request = stub_request(:post, "#{base}/api/v1/integracao/atendimento")
+              .with(body: { id_cliente_servico: '11000', id_tipo_atendimento: 109, descricao: 'Sem internet desde ontem',
+                            nome: 'Maria Silva', telefone: '75992511474', abrir_os: true }.to_json)
+              .to_return(status: 200, body: { status: 'success', msg: 'Atendimento aberto. Protocolo: 2026120901',
+                                              atendimento: { protocolo: '2026120901', tipo_atendimento: 'SEM ACESSO A INTERNET' } }.to_json,
+                         headers: { 'Content-Type' => 'application/json' })
+
+    post "#{url}/create_ticket", params: { service_id: 11_000, ticket_type_id: 109, description: 'Sem internet desde ontem', open_order: true,
+                                           conversation_id: conversation.display_id },
+                                 headers: agent.create_new_auth_token, as: :json
+
+    expect(request).to have_been_requested
+    expect(response.parsed_body).to eq('message' => 'Atendimento aberto. Protocolo: 2026120901', 'protocol' => '2026120901')
+    expect(conversation.messages.activity.last.content).to include('2026120901')
+  end
+
+  it 'requires the conversation to open a ticket' do
+    post "#{url}/create_ticket", params: { service_id: 11_000, description: 'Sem internet' }, headers: agent.create_new_auth_token, as: :json
+
+    expect(response).not_to have_http_status(:ok)
+  end
 end

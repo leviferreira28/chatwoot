@@ -814,6 +814,10 @@ pt_BR:
     trust_unlock:
       done: 'Desbloqueio em confiança realizado'
       activity: '🔓 %{agent} fez desbloqueio em confiança do serviço %{service} do HubSoft por %{days} dia(s): %{result}'
+    ticket:
+      done: 'Atendimento aberto, protocolo %{protocol}'
+      activity: '🎫 %{agent} abriu o atendimento %{protocol} (%{type}) no HubSoft para o serviço %{service}'
+      activity_with_order: '🎫 %{agent} abriu o atendimento %{protocol} (%{type}) com ordem de serviço no HubSoft para o serviço %{service}'
   media_backup:
     errors:
       endpoint: 'Use o endereço do endpoint S3 começando com https://'

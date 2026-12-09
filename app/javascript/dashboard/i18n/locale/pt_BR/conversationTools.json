@@ -1,0 +1,21 @@
+{
+  "CONVERSATION_SIDE_TABS": {
+    "CONTACT": "Contato",
+    "CUSTOMER": "Cliente",
+    "FINANCE": "Financeiro",
+    "SUPPORT": "Suporte",
+    "NETWORK": "Rede"
+  },
+  "CONVERSATION_TIMER": {
+    "ELAPSED": "Tempo decorrido",
+    "PROTOCOL": "Protocolo",
+    "COPY_PROTOCOL": "Copiar protocolo",
+    "PROTOCOL_COPIED": "Protocolo copiado"
+  },
+  "COPILOT_SUGGESTION": {
+    "TITLE": "Sugestão do Copiloto",
+    "LOADING": "Escrevendo uma sugestão…",
+    "USE": "Usar",
+    "DISMISS": "Dispensar"
+  }
+}

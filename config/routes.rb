@@ -189,8 +189,13 @@ Rails.application.routes.draw do
               get :customers
               get :invoices
               post :trust_unlock
+              get :status
+              get :tickets
+              get :ticket_types
+              post :create_ticket
             end
           end
+          resource :copilot_setting, only: [:show, :update]
           resource :voip_setting, only: [:show, :update] do
             post :regenerate_webhook_token
           end

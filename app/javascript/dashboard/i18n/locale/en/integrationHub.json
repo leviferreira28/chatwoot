@@ -118,6 +118,23 @@
       "PENDING": "Waiting",
       "LAST_ERROR": "Last error:",
       "USAGE_HINT": "Files keep the storage folder layout, so a restore is copying them back into the storage volume. The secret key is stored encrypted."
+    },
+    "COPILOT": {
+      "TITLE": "AI copilot",
+      "DESCRIPTION": "Reply suggestions and rewrite with AI next to the reply box.",
+      "PAGE_DESCRIPTION": "OpenAI key of the company. Agents get a suggested reply when the customer writes, and the ✨ button rewrites, fixes and summarizes with the same key.",
+      "ENABLED": "Copilot on",
+      "API_KEY": "OpenAI API key",
+      "API_KEY_KEEP": "Saved — leave blank to keep it",
+      "API_KEY_PLACEHOLDER": "sk-…",
+      "AUTO_SUGGESTIONS": "Automatic suggestions",
+      "AUTO_SUGGESTIONS_HINT": "Suggest a reply above the reply box when the customer writes. Each customer message uses the AI once.",
+      "CUSTOM_PROMPT": "Extra instructions (optional)",
+      "CUSTOM_PROMPT_PLACEHOLDER": "E.g. We are KzNet, an internet provider in Bahia. Be brief and friendly.",
+      "SAVE": "Save",
+      "SAVED": "Copilot saved",
+      "SAVE_ERROR": "Could not save the copilot",
+      "USAGE_HINT": "The key is checked when saved and is never shown again."
     }
   }
 }
