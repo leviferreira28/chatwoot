@@ -1,7 +1,7 @@
 import {
   formatCurrency,
   formatDueDate,
-  sortSelectedFirst,
+  serviceOptionLabel,
   statusClass,
 } from '../hubsoft';
 
@@ -12,10 +12,14 @@ describe('hubsoft helper', () => {
     expect(formatDueDate('')).toBe('');
   });
 
-  it('puts the selected service first', () => {
-    const services = [{ id: 1 }, { id: 2 }, { id: 3 }];
-    expect(sortSelectedFirst(services, 3).map(s => s.id)).toEqual([3, 1, 2]);
-    expect(sortSelectedFirst(services, NaN).map(s => s.id)).toEqual([1, 2, 3]);
+  it('labels services by address and plan', () => {
+    expect(
+      serviceOptionLabel({
+        address_short: 'Rua A, 161 - Centro',
+        plan: 'Fibra 500',
+      })
+    ).toBe('Rua A, 161 - Centro · Fibra 500');
+    expect(serviceOptionLabel({ plan: 'Fibra 500' })).toBe('Fibra 500');
   });
 
   it('colors service statuses', () => {

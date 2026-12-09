@@ -8,11 +8,9 @@ export const TRUST_UNLOCK_DAYS = [1, 2, 3];
 // Conversation attribute with the HubSoft service (id_cliente_servico) in question
 export const SELECTED_SERVICE_ATTRIBUTE = 'hubsoft_servico_id';
 
-export const sortSelectedFirst = (services, selectedId) =>
-  [...services].sort(
-    (first, second) =>
-      Number(second.id === selectedId) - Number(first.id === selectedId)
-  );
+// "Rua A, 161 - Centro · Fibra 500", to tell a customer's services apart
+export const serviceOptionLabel = service =>
+  [service.address_short, service.plan].filter(Boolean).join(' · ');
 
 const currency = new Intl.NumberFormat('pt-BR', {
   style: 'currency',

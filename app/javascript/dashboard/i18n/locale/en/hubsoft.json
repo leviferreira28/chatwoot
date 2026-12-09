@@ -10,7 +10,6 @@
     "SEARCH_PLACEHOLDER": "Search in HubSoft",
     "NOT_FOUND": "No HubSoft customer found for this contact. Search by CPF/CNPJ above.",
     "LOAD_ERROR": "Could not load HubSoft data",
-    "CODE": "code {code}",
     "INVOICES": "Open invoices",
     "NO_OPEN_INVOICES": "No open invoices",
     "SEND_BOLETO": "Send boleto",
@@ -30,6 +29,21 @@
     "SERVICE_SELECTED": "Service selected for this conversation",
     "SELECT_ERROR": "Could not select the service",
     "TRUST_UNLOCK_OF": "Trust unlock of {place}",
-    "INVOICES_OF": "Open invoices of {place}"
+    "TAB_CUSTOMER": "Customer",
+    "TAB_SERVICE": "Service",
+    "SERVICE": "Service",
+    "NO_SERVICES": "This customer has no services",
+    "CUSTOMER_OPTION": "{name} ({document})",
+    "LOGIN": "· login {login}",
+    "LAST_IP": "· IP {ip}",
+    "INVOICE_LINE": "{date} · {amount}",
+    "RELOAD": "Reload",
+    "FIELDS": {
+      "DOCUMENT": "CPF/CNPJ",
+      "CODE": "Code",
+      "PHONES": "Phones",
+      "EMAIL": "Email",
+      "SERVICES": "Services"
+    }
   }
 }

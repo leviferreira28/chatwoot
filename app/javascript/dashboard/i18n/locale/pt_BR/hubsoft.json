@@ -10,7 +10,6 @@
     "SEARCH_PLACEHOLDER": "Buscar no HubSoft",
     "NOT_FOUND": "Nenhum cliente do HubSoft encontrado para este contato. Busque pelo CPF/CNPJ acima.",
     "LOAD_ERROR": "Não foi possível carregar os dados do HubSoft",
-    "CODE": "código {code}",
     "INVOICES": "Faturas em aberto",
     "NO_OPEN_INVOICES": "Nenhuma fatura em aberto",
     "SEND_BOLETO": "Enviar boleto",
@@ -30,6 +29,21 @@
     "SERVICE_SELECTED": "Serviço selecionado nesta conversa",
     "SELECT_ERROR": "Não foi possível selecionar o serviço",
     "TRUST_UNLOCK_OF": "Desbloqueio em confiança de {place}",
-    "INVOICES_OF": "Faturas em aberto de {place}"
+    "TAB_CUSTOMER": "Cliente",
+    "TAB_SERVICE": "Serviço",
+    "SERVICE": "Serviço",
+    "NO_SERVICES": "Este cliente não tem serviços",
+    "CUSTOMER_OPTION": "{name} ({document})",
+    "LOGIN": "· login {login}",
+    "LAST_IP": "· IP {ip}",
+    "INVOICE_LINE": "{date} · {amount}",
+    "RELOAD": "Atualizar",
+    "FIELDS": {
+      "DOCUMENT": "CPF/CNPJ",
+      "CODE": "Código",
+      "PHONES": "Telefones",
+      "EMAIL": "E-mail",
+      "SERVICES": "Serviços"
+    }
   }
 }
