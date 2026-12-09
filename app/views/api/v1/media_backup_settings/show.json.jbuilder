@@ -1,0 +1,13 @@
+json.configured @setting.persisted?
+json.enabled @setting.enabled
+json.endpoint @setting.endpoint
+json.region @setting.region
+json.bucket @setting.bucket
+json.prefix @setting.prefix
+json.force_path_style @setting.force_path_style
+json.access_key_id @setting.access_key_id
+json.secret_saved @setting.secret_access_key.present?
+json.backed_up_count @setting.backed_up_count
+json.last_run_at @setting.last_run_at&.to_i
+json.last_error @setting.last_error
+json.pending_count ActiveStorage::Blob.where(ActiveStorage::Blob.arel_table[:id].gt(@setting.last_blob_id)).count

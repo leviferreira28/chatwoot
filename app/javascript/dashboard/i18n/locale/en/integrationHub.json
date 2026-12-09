@@ -73,6 +73,36 @@
       "TEST": "Send test email",
       "TEST_ERROR": "Could not send the test email",
       "USAGE_HINT": "The test goes to your own email address. Without a server here, the SMTP_* variables of the server apply."
+    },
+    "BACKUP": {
+      "TITLE": "Media backup (S3)",
+      "DESCRIPTION": "Copy of every attachment, audio and image to an S3-compatible bucket. Super admins only.",
+      "PAGE_DESCRIPTION": "Every hour, files uploaded to the installation are copied to this bucket (AWS S3, Wasabi, Backblaze B2, Cloudflare R2, MinIO, Contabo…). Deleting a file in the dashboard keeps its copy.",
+      "ENABLED": "Back up media to this bucket every hour",
+      "ENDPOINT": "Endpoint",
+      "ENDPOINT_PLACEHOLDER": "https://s3.us-east-1.wasabisys.com",
+      "ENDPOINT_HINT": "Leave blank for Amazon S3; other providers show it in their panel",
+      "REGION": "Region",
+      "REGION_PLACEHOLDER": "us-east-1",
+      "BUCKET": "Bucket",
+      "ACCESS_KEY_ID": "Access key",
+      "SECRET": "Secret key",
+      "SECRET_KEEP": "Leave blank to keep the saved key",
+      "PREFIX": "Folder in the bucket (optional)",
+      "PREFIX_PLACEHOLDER": "chatwoot",
+      "PATH_STYLE": "Use path-style addresses (MinIO and some providers need it)",
+      "SAVE": "Save",
+      "SAVED": "Backup bucket saved",
+      "SAVE_ERROR": "Could not save the backup bucket",
+      "TEST": "Test connection",
+      "RUN_NOW": "Back up now",
+      "ACTION_ERROR": "Could not complete the action",
+      "LAST_RUN": "Last backup",
+      "NEVER": "Never",
+      "COPIED": "Files copied",
+      "PENDING": "Waiting",
+      "LAST_ERROR": "Last error:",
+      "USAGE_HINT": "Files keep the storage folder layout, so a restore is copying them back into the storage volume. The secret key is stored encrypted."
     }
   }
 }

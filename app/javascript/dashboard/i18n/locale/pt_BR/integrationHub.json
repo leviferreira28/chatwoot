@@ -73,6 +73,36 @@
       "TEST": "Enviar e-mail de teste",
       "TEST_ERROR": "Não foi possível enviar o e-mail de teste",
       "USAGE_HINT": "O teste vai para o seu próprio e-mail. Sem servidor cadastrado aqui, valem as variáveis SMTP_* do servidor."
+    },
+    "BACKUP": {
+      "TITLE": "Backup das mídias (S3)",
+      "DESCRIPTION": "Cópia de todos os anexos, áudios e imagens num bucket compatível com S3. Só para super admin.",
+      "PAGE_DESCRIPTION": "A cada hora, os arquivos enviados na instalação são copiados para este bucket (AWS S3, Wasabi, Backblaze B2, Cloudflare R2, MinIO, Contabo…). Apagar um arquivo no Chatwoot mantém a cópia.",
+      "ENABLED": "Fazer backup das mídias neste bucket a cada hora",
+      "ENDPOINT": "Endpoint",
+      "ENDPOINT_PLACEHOLDER": "https://s3.us-east-1.wasabisys.com",
+      "ENDPOINT_HINT": "Deixe em branco para Amazon S3; nos outros provedores ele aparece no painel",
+      "REGION": "Região",
+      "REGION_PLACEHOLDER": "us-east-1",
+      "BUCKET": "Bucket",
+      "ACCESS_KEY_ID": "Chave de acesso",
+      "SECRET": "Chave secreta",
+      "SECRET_KEEP": "Deixe em branco para manter a chave salva",
+      "PREFIX": "Pasta no bucket (opcional)",
+      "PREFIX_PLACEHOLDER": "chatwoot",
+      "PATH_STYLE": "Usar endereço no formato de caminho (MinIO e alguns provedores exigem)",
+      "SAVE": "Salvar",
+      "SAVED": "Bucket de backup salvo",
+      "SAVE_ERROR": "Não foi possível salvar o bucket de backup",
+      "TEST": "Testar conexão",
+      "RUN_NOW": "Fazer backup agora",
+      "ACTION_ERROR": "Não foi possível concluir a ação",
+      "LAST_RUN": "Último backup",
+      "NEVER": "Nunca",
+      "COPIED": "Arquivos copiados",
+      "PENDING": "Aguardando",
+      "LAST_ERROR": "Último erro:",
+      "USAGE_HINT": "Os arquivos mantêm a estrutura de pastas do armazenamento, então restaurar é copiá-los de volta para o volume. A chave secreta fica guardada criptografada."
     }
   }
 }

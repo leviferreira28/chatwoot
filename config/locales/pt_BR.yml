@@ -800,6 +800,16 @@ pt_BR:
     errors:
       image_too_big: 'As imagens devem ter até 1 MB'
       image_type: 'Use uma imagem PNG, JPEG ou WebP'
+  media_backup:
+    errors:
+      endpoint: 'Use o endereço do endpoint S3 começando com https://'
+      already_exists: 'A instalação já tem um bucket de backup; edite o existente'
+    test:
+      success: 'Conectado: um arquivo de teste foi gravado e removido de %{bucket}'
+      failed: 'O armazenamento recusou a conexão: %{error}'
+      not_configured: 'Salve o bucket de backup primeiro'
+    run:
+      queued: 'Backup iniciado; o andamento aparece aqui conforme os arquivos são copiados'
   smtp_settings:
     errors:
       already_exists: 'A instalação já tem um servidor de e-mail; edite o existente'

@@ -3,6 +3,7 @@ import SettingsWrapper from '../SettingsWrapper.vue';
 import Index from './Index.vue';
 import PhoneIntegration from './PhoneIntegration.vue';
 import EmailIntegration from './EmailIntegration.vue';
+import BackupIntegration from './BackupIntegration.vue';
 
 export default {
   routes: [
@@ -33,6 +34,14 @@ export default {
             permissions: ['administrator'],
           },
           component: EmailIntegration,
+        },
+        {
+          path: 'backup',
+          name: 'settings_integration_backup',
+          meta: {
+            permissions: ['administrator'],
+          },
+          component: BackupIntegration,
         },
       ],
     },

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_09_211627) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_09_212229) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1624,6 +1624,23 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_09_211627) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_macros_on_account_id"
+  end
+
+  create_table "media_backup_settings", force: :cascade do |t|
+    t.boolean "enabled", default: true, null: false
+    t.string "endpoint"
+    t.string "region", null: false
+    t.string "bucket", null: false
+    t.string "prefix"
+    t.boolean "force_path_style", default: false, null: false
+    t.string "access_key_id", null: false
+    t.text "secret_access_key", null: false
+    t.bigint "last_blob_id", default: 0, null: false
+    t.integer "backed_up_count", default: 0, null: false
+    t.datetime "last_run_at"
+    t.text "last_error"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "mentions", force: :cascade do |t|

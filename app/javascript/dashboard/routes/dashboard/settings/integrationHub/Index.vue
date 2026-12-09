@@ -11,7 +11,7 @@ const { t } = useI18n();
 
 const isPhoneConfigured = ref(false);
 const currentUser = useMapGetter('getCurrentUser');
-// The mail server is installation-wide, so only super admins manage it
+// The mail server and backups are installation-wide, so only super admins manage them
 const isSuperAdmin = computed(() => currentUser.value?.type === 'SuperAdmin');
 
 const cards = computed(() => [
@@ -36,6 +36,15 @@ const cards = computed(() => [
           status: '',
           isConnected: false,
           to: { name: 'settings_integration_email' },
+        },
+        {
+          key: 'backup',
+          icon: 'i-lucide-hard-drive-upload',
+          title: t('INTEGRATION_HUB.BACKUP.TITLE'),
+          description: t('INTEGRATION_HUB.BACKUP.DESCRIPTION'),
+          status: '',
+          isConnected: false,
+          to: { name: 'settings_integration_backup' },
         },
       ]
     : []),

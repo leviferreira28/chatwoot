@@ -807,6 +807,16 @@ en:
       conversation_not_found: 'Conversation not found in this account'
       too_many_files: 'Send at most %{count} files per message'
       invalid_room_type: 'Room type must be direct or group'
+  media_backup:
+    errors:
+      endpoint: 'Use the S3 endpoint address starting with https://'
+      already_exists: 'The installation already has a backup bucket; edit it instead'
+    test:
+      success: 'Connected: a test file was written to and removed from %{bucket}'
+      failed: 'The storage refused the connection: %{error}'
+      not_configured: 'Save the backup bucket first'
+    run:
+      queued: 'Backup started; the status updates here as files are copied'
   smtp_settings:
     errors:
       already_exists: 'The installation already has a mail server; edit it instead'

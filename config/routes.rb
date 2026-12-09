@@ -576,6 +576,11 @@ Rails.application.routes.draw do
       # Frontend API endpoint to trigger SAML authentication flow
       post 'auth/saml_login', to: 'auth#saml_login'
 
+      resource :media_backup_setting, only: [:show, :update] do
+        post :test
+        post :run
+      end
+
       resource :smtp_setting, only: [:show, :update] do
         post :test
       end
