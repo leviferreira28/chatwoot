@@ -1,0 +1,86 @@
+# Weekly opening hours and holidays of a team. While a team is closed its conversations
+# are not auto-assigned and customers get the team's out-of-office message.
+module TeamBusinessHours
+  extend ActiveSupport::Concern
+
+  TIME_OF_DAY_PATTERN = '^([01][0-9]|2[0-3]):[0-5][0-9]$'.freeze
+  BUSINESS_HOURS_SCHEMA = {
+    'type' => 'array',
+    'maxItems' => 7,
+    'items' => {
+      'type' => 'object',
+      'additionalProperties' => false,
+      'required' => %w[day_of_week closed open close],
+      'properties' => {
+        'day_of_week' => { 'type' => 'integer', 'minimum' => 0, 'maximum' => 6 },
+        'closed' => { 'type' => 'boolean' },
+        'open' => { 'type' => 'string', 'pattern' => TIME_OF_DAY_PATTERN },
+        'close' => { 'type' => 'string', 'pattern' => TIME_OF_DAY_PATTERN }
+      }
+    }
+  }.freeze
+
+  included do
+    has_many :holidays, class_name: 'TeamHoliday', dependent: :destroy_async
+
+    validates_with JsonSchemaValidator, schema: BUSINESS_HOURS_SCHEMA, attribute_resolver: ->(record) { record.business_hours }
+    validate :validate_business_hours_timezone
+    validate :validate_business_hours_days
+  end
+
+  def open_at?(time = Time.current)
+    return true unless business_hours_enabled?
+
+    local_time = time.in_time_zone(business_hours_timezone)
+    return false if holiday_at?(time, local_time.to_date)
+
+    day = business_hours.find { |entry| entry['day_of_week'] == local_time.wday }
+    return false if day.nil? || day['closed']
+
+    current_minutes = (local_time.hour * 60) + local_time.min
+    current_minutes.between?(minutes_of_day(day['open']), minutes_of_day(day['close']))
+  end
+
+  def closed_at?(time = Time.current)
+    !open_at?(time)
+  end
+
+  # Conversations of a closed team wait in the queue until it opens
+  def auto_assign_now?
+    allow_auto_assign.present? && open_at?
+  end
+
+  private
+
+  def holiday_at?(time, local_date)
+    TeamHoliday.where(account_id: account_id)
+               .where(team_id: [nil, id])
+               .covering(time, local_date)
+               .exists?
+  end
+
+  def minutes_of_day(time_of_day)
+    hours, minutes = time_of_day.split(':').map(&:to_i)
+    (hours * 60) + minutes
+  end
+
+  def validate_business_hours_timezone
+    return if ActiveSupport::TimeZone[business_hours_timezone.to_s]
+
+    errors.add(:business_hours_timezone, I18n.t('teams.errors.invalid_timezone'))
+  end
+
+  def validate_business_hours_days
+    return unless business_hours.is_a?(Array) && business_hours.all?(Hash)
+
+    days = business_hours.pluck('day_of_week')
+    errors.add(:business_hours, I18n.t('teams.errors.duplicate_business_day')) if days.uniq.size != days.size
+
+    business_hours.each do |day|
+      next if day['closed'] || !day['open'].to_s.match?(TIME_OF_DAY_PATTERN) || !day['close'].to_s.match?(TIME_OF_DAY_PATTERN)
+      next if minutes_of_day(day['close']) > minutes_of_day(day['open'])
+
+      errors.add(:business_hours, I18n.t('teams.errors.close_before_open'))
+    end
+  end
+end

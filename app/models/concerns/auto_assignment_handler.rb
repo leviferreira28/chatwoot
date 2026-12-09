@@ -50,7 +50,7 @@ module AutoAssignmentHandler
   end
 
   def team_member_ids_with_capacity
-    return [] if team.blank? || team.allow_auto_assign.blank?
+    return [] unless team&.auto_assign_now?
 
     inbox.member_ids_with_assignment_capacity & team.members.ids
   end

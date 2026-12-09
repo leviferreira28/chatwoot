@@ -2,15 +2,19 @@
 #
 # Table name: teams
 #
-#  id                :bigint           not null, primary key
-#  allow_auto_assign :boolean          default(TRUE)
-#  description       :text
-#  icon              :string           default("")
-#  icon_color        :string           default("")
-#  name              :string           not null
-#  created_at        :datetime         not null
-#  updated_at        :datetime         not null
-#  account_id        :bigint           not null
+#  id                      :bigint           not null, primary key
+#  allow_auto_assign       :boolean          default(TRUE)
+#  business_hours          :jsonb            not null
+#  business_hours_enabled  :boolean          default(FALSE), not null
+#  business_hours_timezone :string           default("America/Bahia"), not null
+#  description             :text
+#  icon                    :string           default("")
+#  icon_color              :string           default("")
+#  name                    :string           not null
+#  out_of_office_message   :text
+#  created_at              :datetime         not null
+#  updated_at              :datetime         not null
+#  account_id              :bigint           not null
 #
 # Indexes
 #
@@ -19,6 +23,7 @@
 #
 class Team < ApplicationRecord
   include AccountCacheRevalidator
+  include TeamBusinessHours
 
   belongs_to :account
   has_many :team_members, dependent: :destroy_async

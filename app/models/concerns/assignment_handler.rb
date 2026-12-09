@@ -22,7 +22,7 @@ module AssignmentHandler
   end
 
   def find_assignee_from_team
-    return if team&.allow_auto_assign.blank?
+    return unless team&.auto_assign_now?
 
     team_members_with_capacity = inbox.member_ids_with_assignment_capacity & team.members.ids
     ::AutoAssignment::AgentAssignmentService.new(conversation: self, allowed_agent_ids: team_members_with_capacity).find_assignee

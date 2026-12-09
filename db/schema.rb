@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_09_175002) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_09_192300) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1887,6 +1887,20 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_09_175002) do
     t.index ["name"], name: "index_tags_on_name", unique: true
   end
 
+  create_table "team_holidays", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "team_id"
+    t.string "name", null: false
+    t.boolean "all_day", default: true, null: false
+    t.date "date"
+    t.datetime "starts_at"
+    t.datetime "ends_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "date"], name: "index_team_holidays_on_account_id_and_date"
+    t.index ["account_id", "ends_at"], name: "index_team_holidays_on_account_id_and_ends_at"
+  end
+
   create_table "team_members", force: :cascade do |t|
     t.bigint "team_id", null: false
     t.bigint "user_id", null: false
@@ -1906,6 +1920,10 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_09_175002) do
     t.datetime "updated_at", null: false
     t.string "icon", default: ""
     t.string "icon_color", default: ""
+    t.boolean "business_hours_enabled", default: false, null: false
+    t.jsonb "business_hours", default: [], null: false
+    t.string "business_hours_timezone", default: "America/Bahia", null: false
+    t.text "out_of_office_message"
     t.index ["account_id"], name: "index_teams_on_account_id"
     t.index ["name", "account_id"], name: "index_teams_on_name_and_account_id", unique: true
   end

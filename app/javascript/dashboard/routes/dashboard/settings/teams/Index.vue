@@ -102,6 +102,15 @@ const confirmPlaceHolderText = computed(() =>
           </span>
         </template>
         <template #actions>
+          <router-link v-if="isAdmin" :to="{ name: 'settings_teams_holidays' }">
+            <Button
+              :label="$t('TEAM_BUSINESS_HOURS.HOLIDAYS_BUTTON')"
+              icon="i-lucide-calendar-x"
+              slate
+              faded
+              size="sm"
+            />
+          </router-link>
           <router-link v-if="isAdmin" :to="{ name: 'settings_teams_new' }">
             <Button :label="$t('TEAMS_SETTINGS.NEW_TEAM')" size="sm" />
           </router-link>
@@ -148,6 +157,20 @@ const confirmPlaceHolderText = computed(() =>
             </div>
           </div>
           <div class="flex justify-end gap-3">
+            <router-link
+              v-if="isAdmin"
+              :to="{
+                name: 'settings_teams_business_hours',
+                params: { teamId: team.id },
+              }"
+            >
+              <Button
+                v-tooltip.top="$t('TEAM_BUSINESS_HOURS.LIST_BUTTON')"
+                icon="i-lucide-clock"
+                slate
+                sm
+              />
+            </router-link>
             <router-link
               :to="{
                 name: 'settings_teams_edit',

@@ -33,7 +33,7 @@ class AutoAssignment::AssignmentService
   end
 
   def unassigned_conversations(limit)
-    scope = inbox.conversations.unassigned.open
+    scope = exclude_closed_teams(inbox.conversations.unassigned.open)
 
     # Skip stale backlog with no activity beyond the age threshold
     policy = inbox.assignment_policy
@@ -47,6 +47,15 @@ class AutoAssignment::AssignmentService
             end
 
     scope.limit(limit)
+  end
+
+  # Keeps conversations of closed teams from filling the batch while they can't be assigned
+  def exclude_closed_teams(scope)
+    closed_team_ids = inbox.account.teams.where(business_hours_enabled: true).select(&:closed_at?).map(&:id)
+    return scope if closed_team_ids.empty?
+
+    team_id = Conversation.arel_table[:team_id]
+    scope.where(team_id.eq(nil).or(team_id.not_in(closed_team_ids)))
   end
 
   def age_exclusion_hours(policy)
@@ -82,7 +91,7 @@ class AutoAssignment::AssignmentService
     return agents if conversation&.team_id.blank?
 
     team = conversation.team
-    return nil if team.blank? || team.allow_auto_assign.blank?
+    return nil unless team&.auto_assign_now?
 
     team_member_ids = team.members.ids
     agents.where(user_id: team_member_ids)

@@ -179,6 +179,7 @@ Rails.application.routes.draw do
           resources :pause_reasons, only: [:index, :create, :update]
           resource :sip_credential, only: [:show, :update, :destroy]
           resources :call_logs, only: [:index, :create]
+          resources :team_holidays, only: [:index, :create, :update, :destroy]
           namespace :internal_chat do
             resources :rooms, only: [:index, :show, :create, :update] do
               member do

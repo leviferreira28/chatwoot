@@ -1,0 +1,41 @@
+require 'rails_helper'
+
+RSpec.describe Teams::OutOfOfficeMessageService do
+  let(:account) { create(:account) }
+  let(:team) do
+    create(:team, account: account, business_hours_enabled: true, business_hours: [],
+                  out_of_office_message: 'Nosso suporte volta amanhã às 8h')
+  end
+  let(:conversation) { create(:conversation, account: account, team: team, status: :open) }
+
+  before do
+    create(:message, conversation: conversation, message_type: :incoming, account: account, inbox: conversation.inbox)
+  end
+
+  it 'replies once while the team is closed' do
+    described_class.new(conversation: conversation).perform
+    described_class.new(conversation: conversation).perform
+
+    templates = conversation.messages.template
+    expect(templates.count).to eq(1)
+    expect(templates.first.content).to eq('Nosso suporte volta amanhã às 8h')
+  end
+
+  it 'does nothing while the team is open' do
+    team.update!(business_hours_enabled: false)
+
+    expect { described_class.new(conversation: conversation).perform }.not_to change(Message, :count)
+  end
+
+  it 'does nothing while a bot handles the conversation' do
+    conversation.update!(status: :pending)
+
+    expect { described_class.new(conversation: conversation).perform }.not_to change(Message, :count)
+  end
+
+  it 'does not interrupt an agent who just replied' do
+    create(:message, conversation: conversation, message_type: :outgoing, account: account, inbox: conversation.inbox)
+
+    expect { described_class.new(conversation: conversation).perform }.not_to change(conversation.messages.template, :count)
+  end
+end

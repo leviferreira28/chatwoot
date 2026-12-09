@@ -1,0 +1,65 @@
+# == Schema Information
+#
+# Table name: team_holidays
+#
+#  id         :bigint           not null, primary key
+#  all_day    :boolean          default(TRUE), not null
+#  date       :date
+#  ends_at    :datetime
+#  name       :string           not null
+#  starts_at  :datetime
+#  created_at :datetime         not null
+#  updated_at :datetime         not null
+#  account_id :bigint           not null
+#  team_id    :bigint
+#
+# Indexes
+#
+#  index_team_holidays_on_account_id_and_date     (account_id,date)
+#  index_team_holidays_on_account_id_and_ends_at  (account_id,ends_at)
+#
+
+# A day or a period when a team (or every team, when team is empty) is closed.
+# All-day holidays use the date in each team's time zone; periods use exact times.
+class TeamHoliday < ApplicationRecord
+  belongs_to :account
+  belongs_to :team, optional: true
+
+  validates :name, presence: true
+  validates :date, presence: true, if: :all_day?
+  validates :starts_at, :ends_at, presence: true, unless: :all_day?
+  validate :ends_after_start, unless: :all_day?
+  validate :team_belongs_to_account
+
+  before_save :clear_unused_fields
+
+  scope :covering, lambda { |time, local_date|
+    holidays = arel_table
+    all_day_match = holidays[:all_day].eq(true).and(holidays[:date].eq(local_date))
+    period_match = holidays[:all_day].eq(false).and(holidays[:starts_at].lteq(time)).and(holidays[:ends_at].gt(time))
+    where(all_day_match.or(period_match))
+  }
+
+  private
+
+  def ends_after_start
+    return if starts_at.blank? || ends_at.blank? || ends_at > starts_at
+
+    errors.add(:ends_at, I18n.t('teams.errors.holiday_end_before_start'))
+  end
+
+  def team_belongs_to_account
+    return if team.nil? || team.account_id == account_id
+
+    errors.add(:team, I18n.t('teams.errors.holiday_team_not_found'))
+  end
+
+  def clear_unused_fields
+    if all_day?
+      self.starts_at = nil
+      self.ends_at = nil
+    else
+      self.date = nil
+    end
+  end
+end

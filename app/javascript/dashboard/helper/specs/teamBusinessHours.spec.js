@@ -1,0 +1,61 @@
+import {
+  normalizeBusinessHours,
+  isDayRangeValid,
+  holidayPayload,
+  holidayWhenLabel,
+} from '../teamBusinessHours';
+
+describe('teamBusinessHours helper', () => {
+  it('fills the week from Monday, keeping saved days', () => {
+    const week = normalizeBusinessHours([
+      { day_of_week: 3, closed: false, open: '09:00', close: '17:00' },
+    ]);
+
+    expect(week.map(day => day.day_of_week)).toEqual([1, 2, 3, 4, 5, 6, 0]);
+    expect(week[2]).toEqual({
+      day_of_week: 3,
+      closed: false,
+      open: '09:00',
+      close: '17:00',
+    });
+    expect(week[6].closed).toBe(true);
+  });
+
+  it('requires closing after opening on open days', () => {
+    expect(
+      isDayRangeValid({ closed: false, open: '18:00', close: '08:00' })
+    ).toBe(false);
+    expect(
+      isDayRangeValid({ closed: true, open: '18:00', close: '08:00' })
+    ).toBe(true);
+  });
+
+  it('builds an all-day holiday payload for every team', () => {
+    expect(
+      holidayPayload({
+        name: ' Natal ',
+        teamId: '',
+        allDay: true,
+        date: '2026-12-25',
+      })
+    ).toEqual({
+      name: 'Natal',
+      team_id: null,
+      all_day: true,
+      date: '2026-12-25',
+      starts_at: null,
+      ends_at: null,
+    });
+  });
+
+  it('labels holidays by date or period', () => {
+    expect(holidayWhenLabel({ all_day: true, date: '2026-12-25' })).toBe(
+      '25/12/2026'
+    );
+    const startsAt = new Date(2026, 11, 24, 12, 0).getTime() / 1000;
+    const endsAt = new Date(2026, 11, 26, 8, 0).getTime() / 1000;
+    expect(
+      holidayWhenLabel({ all_day: false, starts_at: startsAt, ends_at: endsAt })
+    ).toBe('24/12/2026 12:00 → 26/12/2026 08:00');
+  });
+});

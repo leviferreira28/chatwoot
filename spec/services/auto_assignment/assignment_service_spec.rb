@@ -47,6 +47,21 @@ RSpec.describe AutoAssignment::AssignmentService do
         expect(conv.reload.assignee).to eq(agent)
       end
 
+      it 'holds conversations of a closed team until the team opens' do
+        team = create(:team, account: account, business_hours_enabled: true, business_hours: [])
+        create(:team_member, team: team, user: agent)
+        conv = create(:conversation, inbox: inbox, status: 'open', team: team)
+        conv.update!(assignee_id: nil)
+
+        expect(service.perform_bulk_assignment(limit: 5)).to eq(0)
+        expect(conv.reload.assignee).to be_nil
+
+        team.update!(business_hours_enabled: false)
+
+        expect(service.perform_bulk_assignment(limit: 5)).to eq(1)
+        expect(conv.reload.assignee).to eq(agent)
+      end
+
       it 'returns 0 when no agents are online' do
         allow(OnlineStatusTracker).to receive(:get_available_users).and_return({})
 

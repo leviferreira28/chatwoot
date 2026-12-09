@@ -807,6 +807,13 @@ en:
       conversation_not_found: 'Conversation not found in this account'
       too_many_files: 'Send at most %{count} files per message'
       invalid_room_type: 'Room type must be direct or group'
+  teams:
+    errors:
+      duplicate_business_day: 'Each day of the week can appear only once'
+      close_before_open: 'Closing time must be after opening time'
+      invalid_timezone: 'Choose a valid time zone'
+      holiday_end_before_start: 'The holiday must end after it starts'
+      holiday_team_not_found: 'Team not found in this account'
   call_logs:
     errors:
       invalid: 'Call log needs a phone, a direction (inbound/outbound), a status (answered/missed), a duration in seconds and a start time from the last day'

@@ -2,6 +2,8 @@ import { frontendURL } from '../../../../helper/URLHelper';
 import { FEATURE_FLAGS } from '../../../../featureFlags';
 
 import TeamsIndex from './Index.vue';
+import TeamBusinessHours from './TeamBusinessHours.vue';
+import TeamHolidays from './TeamHolidays.vue';
 import CreateStepWrap from './Create/Index.vue';
 import EditStepWrap from './Edit/Index.vue';
 import CreateTeam from './Create/CreateTeam.vue';
@@ -28,6 +30,24 @@ export default {
           path: 'list',
           name: 'settings_teams_list',
           component: TeamsIndex,
+          meta: {
+            featureFlag: FEATURE_FLAGS.TEAM_MANAGEMENT,
+            permissions: ['administrator'],
+          },
+        },
+        {
+          path: 'holidays',
+          name: 'settings_teams_holidays',
+          component: TeamHolidays,
+          meta: {
+            featureFlag: FEATURE_FLAGS.TEAM_MANAGEMENT,
+            permissions: ['administrator'],
+          },
+        },
+        {
+          path: ':teamId/business-hours',
+          name: 'settings_teams_business_hours',
+          component: TeamBusinessHours,
           meta: {
             featureFlag: FEATURE_FLAGS.TEAM_MANAGEMENT,
             permissions: ['administrator'],
