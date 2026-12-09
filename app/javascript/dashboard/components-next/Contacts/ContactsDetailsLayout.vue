@@ -8,6 +8,7 @@ import Button from 'dashboard/components-next/button/Button.vue';
 import Breadcrumb from 'dashboard/components-next/breadcrumb/Breadcrumb.vue';
 import ComposeConversation from 'dashboard/components-next/NewConversation/ComposeConversation.vue';
 import VoiceCallButton from 'dashboard/components-next/Contacts/VoiceCallButton.vue';
+import SoftphoneCallButton from 'dashboard/components-next/softphone/SoftphoneCallButton.vue';
 
 const props = defineProps({
   selectedContact: {
@@ -99,6 +100,10 @@ const closeMobileSidebar = () => {
                 :is-loading="isUpdating"
                 :disabled="isUpdating"
                 @click="toggleBlock"
+              />
+              <SoftphoneCallButton
+                :phone="selectedContact?.phoneNumber"
+                :label="$t('SOFTPHONE.CALL_BUTTON')"
               />
               <VoiceCallButton
                 :phone="selectedContact?.phoneNumber"

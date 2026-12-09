@@ -9,6 +9,7 @@ import Avatar from 'dashboard/components-next/avatar/Avatar.vue';
 import Flag from 'dashboard/components-next/flag/Flag.vue';
 import ContactDeleteSection from 'dashboard/components-next/Contacts/ContactsCard/ContactDeleteSection.vue';
 import Checkbox from 'dashboard/components-next/checkbox/Checkbox.vue';
+import SoftphoneCallButton from 'dashboard/components-next/softphone/SoftphoneCallButton.vue';
 import countries from 'shared/constants/countries';
 
 const props = defineProps({
@@ -176,8 +177,12 @@ const handleAvatarHover = isHovered => {
               </span>
             </div>
             <div v-if="email" class="w-px h-3 truncate bg-n-slate-6" />
-            <span v-if="phoneNumber" class="text-sm truncate text-n-slate-11">
+            <span
+              v-if="phoneNumber"
+              class="inline-flex items-center gap-1 text-sm truncate text-n-slate-11"
+            >
               {{ phoneNumber }}
+              <SoftphoneCallButton :phone="phoneNumber" />
             </span>
             <div v-if="phoneNumber" class="w-px h-3 truncate bg-n-slate-6" />
             <span
