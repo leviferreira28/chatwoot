@@ -1,11 +1,14 @@
-# Finds the HubSoft customers of a contact (by CPF/CNPJ attribute, else by phone) or by a
-# search an agent typed, and returns only what the conversation panel shows.
+# Finds the HubSoft customers of a conversation and returns only what the panel shows.
+# Search order: what the agent typed, the service the bot already selected (conversation
+# attribute hubsoft_servico_id, set by n8n), a CPF/CNPJ attribute, then the phone.
 class Hubsoft::CustomerLookupService
   SEARCH_TYPES = %w[cpf_cnpj telefone nome_razaosocial codigo_cliente].freeze
   DOCUMENT_ATTRIBUTES = %w[cpf_cnpj cpf cnpj].freeze
   RESULT_LIMIT = 5
 
-  pattr_initialize [:client!, :contact, :busca, :termo]
+  SELECTED_SERVICE_ATTRIBUTE = 'hubsoft_servico_id'.freeze
+
+  pattr_initialize [:client!, :conversation, :busca, :termo]
 
   def perform
     search_type, term = search
@@ -20,10 +23,25 @@ class Hubsoft::CustomerLookupService
   def search
     return [busca, termo.to_s.strip] if busca.present?
 
-    document = DOCUMENT_ATTRIBUTES.lazy.map { |key| contact&.custom_attributes&.dig(key) }.find(&:present?)
+    service_id = conversation&.custom_attributes&.dig(SELECTED_SERVICE_ATTRIBUTE)
+    return ['id_cliente_servico', service_id.to_s.gsub(/\D/, '')] if service_id.present?
+
+    document = document_attribute
     return ['cpf_cnpj', document.to_s.gsub(/\D/, '')] if document.present?
 
     ['telefone', national_phone]
+  end
+
+  def contact
+    conversation&.contact
+  end
+
+  def document_attribute
+    [conversation&.custom_attributes, contact&.custom_attributes].compact.each do |attributes|
+      value = DOCUMENT_ATTRIBUTES.lazy.map { |key| attributes[key] }.find(&:present?)
+      return value if value.present?
+    end
+    nil
   end
 
   # HubSoft keeps Brazilian numbers without the +55 country code
@@ -42,6 +60,14 @@ class Hubsoft::CustomerLookupService
     }
   end
 
+  # "Rua A, 161 - Centro", to tell a customer's services apart at a glance
+  def short_address(address)
+    return if address.blank?
+
+    street = [address['endereco'].presence || address['logradouro'], address['numero']].compact_blank.join(', ')
+    [street, address['bairro']].compact_blank.join(' - ').presence || address['completo']
+  end
+
   def alert_text(messages)
     Array.wrap(messages).map { |message| message.is_a?(Hash) ? message.values.compact.join(' ') : message.to_s }.compact_blank.join(' • ').presence
   end
@@ -51,7 +77,7 @@ class Hubsoft::CustomerLookupService
     {
       id: service['id_cliente_servico'], plan: service['nome'], price: service['valor'],
       status: service['status'], status_key: service['status_prefixo'], login: service['login'],
-      address: service.dig('endereco_instalacao', 'completo'),
+      address: service.dig('endereco_instalacao', 'completo'), address_short: short_address(service['endereco_instalacao']),
       connected: connection['conectado'], connection_text: connection['status_txt_resumido'],
       last_ip: connection['ultimo_ipv4']
     }

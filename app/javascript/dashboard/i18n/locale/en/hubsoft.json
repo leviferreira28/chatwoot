@@ -24,6 +24,12 @@
     "TRUST_UNLOCK": "Trust unlock",
     "TRUST_UNLOCK_DAYS": "Unlock for (days):",
     "TRUST_UNLOCK_CONFIRM": "Unlock",
-    "UNLOCK_ERROR": "Could not unlock the service"
+    "UNLOCK_ERROR": "Could not unlock the service",
+    "SELECTED_SERVICE": "Selected service",
+    "SELECT_SERVICE": "Select this service",
+    "SERVICE_SELECTED": "Service selected for this conversation",
+    "SELECT_ERROR": "Could not select the service",
+    "TRUST_UNLOCK_OF": "Trust unlock of {place}",
+    "INVOICES_OF": "Open invoices of {place}"
   }
 }

@@ -820,7 +820,7 @@ en:
       success: 'Connected to HubSoft'
     trust_unlock:
       done: 'Trust unlock done'
-      activity: '🔓 %{agent} unlocked the service in trust for %{days} day(s) in HubSoft: %{result}'
+      activity: '🔓 %{agent} unlocked HubSoft service %{service} in trust for %{days} day(s): %{result}'
   media_backup:
     errors:
       endpoint: 'Use the S3 endpoint address starting with https://'

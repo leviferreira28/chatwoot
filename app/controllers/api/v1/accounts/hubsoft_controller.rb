@@ -10,7 +10,7 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
 
   def customers
     customers = Hubsoft::CustomerLookupService.new(
-      client: client, contact: @conversation&.contact, busca: params[:busca], termo: params[:termo]
+      client: client, conversation: @conversation, busca: params[:busca], termo: params[:termo]
     ).perform
     render json: { payload: customers }
   end

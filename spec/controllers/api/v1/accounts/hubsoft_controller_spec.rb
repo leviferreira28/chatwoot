@@ -52,6 +52,17 @@ RSpec.describe 'HubSoft API', type: :request do
     expect(search).to have_been_requested
   end
 
+  it 'finds the customer by the service the bot selected in the conversation' do
+    conversation.update!(custom_attributes: { hubsoft_servico_id: 11_000 })
+    search = stub_request(:get, "#{base}/api/v1/integracao/cliente")
+             .with(query: hash_including(busca: 'id_cliente_servico', termo_busca: '11000'))
+             .to_return(status: 200, body: { clientes: [customer] }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+    get "#{url}/customers", params: { conversation_id: conversation.display_id }, headers: agent.create_new_auth_token, as: :json
+
+    expect(search).to have_been_requested
+  end
+
   it 'lists the open invoices of a service' do
     stub_request(:get, "#{base}/api/v1/integracao/cliente/financeiro")
       .with(query: hash_including(busca: 'id_cliente_servico', termo_busca: '11000', apenas_pendente: 'sim'))

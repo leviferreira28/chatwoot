@@ -1,8 +1,14 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useAlert } from 'dashboard/composables';
+import { useStore, useMapGetter } from 'dashboard/composables/store';
 import HubsoftAPI from 'dashboard/api/hubsoft';
-import { SEARCH_TYPES } from 'dashboard/helper/hubsoft';
+import {
+  SEARCH_TYPES,
+  SELECTED_SERVICE_ATTRIBUTE,
+  sortSelectedFirst,
+} from 'dashboard/helper/hubsoft';
 import Button from 'dashboard/components-next/button/Button.vue';
 import HubsoftService from './HubsoftService.vue';
 
@@ -16,6 +22,16 @@ const props = defineProps({
 });
 
 const { t } = useI18n();
+const store = useStore();
+const getConversationById = useMapGetter('getConversationById');
+
+const conversation = computed(() =>
+  getConversationById.value(Number(props.conversationId))
+);
+// Set by the bot (n8n) or by an agent, so whoever takes over sees the right contract
+const selectedServiceId = computed(() =>
+  Number(conversation.value?.custom_attributes?.[SELECTED_SERVICE_ATTRIBUTE])
+);
 
 const customers = ref([]);
 const isLoading = ref(false);
@@ -45,6 +61,21 @@ const load = async (search = {}) => {
       error?.response?.data?.message || t('HUBSOFT.LOAD_ERROR');
   } finally {
     isLoading.value = false;
+  }
+};
+
+const selectService = async serviceId => {
+  try {
+    await store.dispatch('updateCustomAttributes', {
+      conversationId: conversation.value.id,
+      customAttributes: {
+        ...conversation.value.custom_attributes,
+        [SELECTED_SERVICE_ATTRIBUTE]: serviceId,
+      },
+    });
+    useAlert(t('HUBSOFT.SERVICE_SELECTED'));
+  } catch (error) {
+    useAlert(t('HUBSOFT.SELECT_ERROR'));
   }
 };
 
@@ -118,10 +149,18 @@ watch(
         </span>
       </div>
       <HubsoftService
-        v-for="service in customer.services"
+        v-for="service in sortSelectedFirst(
+          customer.services,
+          selectedServiceId
+        )"
         :key="service.id"
         :service="service"
         :conversation-id="conversationId"
+        :is-selected="service.id === selectedServiceId"
+        :start-expanded="
+          service.id === selectedServiceId || customer.services.length === 1
+        "
+        @select="selectService(service.id)"
       />
     </div>
   </div>

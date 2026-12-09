@@ -24,6 +24,12 @@
     "TRUST_UNLOCK": "Desbloqueio em confiança",
     "TRUST_UNLOCK_DAYS": "Desbloquear por (dias):",
     "TRUST_UNLOCK_CONFIRM": "Desbloquear",
-    "UNLOCK_ERROR": "Não foi possível desbloquear o serviço"
+    "UNLOCK_ERROR": "Não foi possível desbloquear o serviço",
+    "SELECTED_SERVICE": "Serviço selecionado",
+    "SELECT_SERVICE": "Selecionar este serviço",
+    "SERVICE_SELECTED": "Serviço selecionado nesta conversa",
+    "SELECT_ERROR": "Não foi possível selecionar o serviço",
+    "TRUST_UNLOCK_OF": "Desbloqueio em confiança de {place}",
+    "INVOICES_OF": "Faturas em aberto de {place}"
   }
 }

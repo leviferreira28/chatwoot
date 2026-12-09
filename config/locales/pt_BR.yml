@@ -813,7 +813,7 @@ pt_BR:
       success: 'Conectado ao HubSoft'
     trust_unlock:
       done: 'Desbloqueio em confiança realizado'
-      activity: '🔓 %{agent} fez desbloqueio em confiança por %{days} dia(s) no HubSoft: %{result}'
+      activity: '🔓 %{agent} fez desbloqueio em confiança do serviço %{service} do HubSoft por %{days} dia(s): %{result}'
   media_backup:
     errors:
       endpoint: 'Use o endereço do endpoint S3 começando com https://'

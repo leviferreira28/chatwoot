@@ -5,6 +5,14 @@ export const SEARCH_TYPES = [
   'codigo_cliente',
 ];
 export const TRUST_UNLOCK_DAYS = [1, 2, 3];
+// Conversation attribute with the HubSoft service (id_cliente_servico) in question
+export const SELECTED_SERVICE_ATTRIBUTE = 'hubsoft_servico_id';
+
+export const sortSelectedFirst = (services, selectedId) =>
+  [...services].sort(
+    (first, second) =>
+      Number(second.id === selectedId) - Number(first.id === selectedId)
+  );
 
 const currency = new Intl.NumberFormat('pt-BR', {
   style: 'currency',

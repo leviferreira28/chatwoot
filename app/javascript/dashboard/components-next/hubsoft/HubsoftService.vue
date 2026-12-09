@@ -24,7 +24,17 @@ const props = defineProps({
     type: [Number, String],
     required: true,
   },
+  isSelected: {
+    type: Boolean,
+    default: false,
+  },
+  startExpanded: {
+    type: Boolean,
+    default: false,
+  },
 });
+
+const emit = defineEmits(['select']);
 
 const { t } = useI18n();
 const { copy } = useClipboard();
@@ -34,6 +44,11 @@ const isLoadingInvoices = ref(false);
 const isUnlocking = ref(false);
 const unlockDays = ref(TRUST_UNLOCK_DAYS[0]);
 const showUnlock = ref(false);
+const isExpanded = ref(props.startExpanded);
+
+const placeLabel = computed(
+  () => props.service.address_short || props.service.plan
+);
 
 const connectionClass = computed(() => {
   if (props.service.connected === true) return 'bg-n-teal-9';
@@ -114,131 +129,172 @@ const trustUnlock = async () => {
 
 <template>
   <div
-    class="flex flex-col gap-2 p-3 rounded-lg outline outline-1 -outline-offset-1 outline-n-weak"
+    class="flex flex-col gap-2 p-3 rounded-lg outline -outline-offset-1"
+    :class="
+      isSelected ? 'outline-2 outline-n-brand' : 'outline-1 outline-n-weak'
+    "
   >
-    <div class="flex items-start justify-between gap-2">
-      <div class="flex flex-col min-w-0">
-        <span class="text-body-main text-n-slate-12">{{ service.plan }}</span>
+    <button
+      type="button"
+      class="flex items-start justify-between gap-2 text-start"
+      @click="isExpanded = !isExpanded"
+    >
+      <span class="flex flex-col min-w-0">
+        <span
+          v-if="isSelected"
+          class="self-start mb-1 px-1.5 py-0.5 rounded bg-n-brand/10 text-label-small text-n-brand"
+        >
+          {{ $t('HUBSOFT.SELECTED_SERVICE') }}
+        </span>
+        <span class="flex items-center gap-1 text-body-main text-n-slate-12">
+          <span
+            class="i-lucide-map-pin size-3.5 flex-shrink-0 text-n-slate-10"
+          />
+          <span class="truncate">{{ placeLabel }}</span>
+        </span>
         <span class="text-label-small text-n-slate-11">
-          {{ formatCurrency(service.price) }}
+          {{ service.plan }} · {{ formatCurrency(service.price) }}
           <template v-if="service.login"> · {{ service.login }}</template>
         </span>
-      </div>
+      </span>
+      <span class="flex flex-shrink-0 items-center gap-1">
+        <span
+          class="px-2 py-0.5 rounded-md text-label-small"
+          :class="statusClass(service.status_key)"
+        >
+          {{ service.status }}
+        </span>
+        <span
+          class="size-4 text-n-slate-10"
+          :class="isExpanded ? 'i-lucide-chevron-up' : 'i-lucide-chevron-down'"
+        />
+      </span>
+    </button>
+
+    <template v-if="isExpanded">
       <span
-        class="flex-shrink-0 px-2 py-0.5 rounded-md text-label-small"
-        :class="statusClass(service.status_key)"
+        v-if="service.connection_text"
+        class="flex items-center gap-1.5 text-label-small text-n-slate-11"
       >
-        {{ service.status }}
+        <span
+          class="size-2 flex-shrink-0 rounded-full"
+          :class="connectionClass"
+        />
+        {{ service.connection_text }}
+        <template v-if="service.last_ip"> · {{ service.last_ip }}</template>
       </span>
-    </div>
-
-    <span
-      v-if="service.connection_text"
-      class="flex items-center gap-1.5 text-label-small text-n-slate-11"
-    >
-      <span
-        class="size-2 flex-shrink-0 rounded-full"
-        :class="connectionClass"
-      />
-      {{ service.connection_text }}
-      <template v-if="service.last_ip"> · {{ service.last_ip }}</template>
-    </span>
-    <span v-if="service.address" class="text-label-small text-n-slate-11">
-      {{ service.address }}
-    </span>
-
-    <div class="flex flex-wrap gap-2">
-      <Button
-        :label="$t('HUBSOFT.INVOICES')"
-        :is-loading="isLoadingInvoices"
-        icon="i-lucide-receipt"
-        slate
-        faded
-        xs
-        @click="toggleInvoices"
-      />
-      <Button
-        :label="$t('HUBSOFT.TRUST_UNLOCK')"
-        icon="i-lucide-unlock"
-        slate
-        faded
-        xs
-        @click="showUnlock = !showUnlock"
-      />
-    </div>
-
-    <div
-      v-if="showUnlock"
-      class="flex flex-wrap items-center gap-2 p-2 rounded-md bg-n-amber-9/10"
-    >
-      <span class="text-label-small text-n-amber-11">
-        {{ $t('HUBSOFT.TRUST_UNLOCK_DAYS') }}
+      <span v-if="service.address" class="text-label-small text-n-slate-11">
+        {{ service.address }}
       </span>
-      <select v-model.number="unlockDays" class="!mb-0 !w-auto !py-1">
-        <option v-for="days in TRUST_UNLOCK_DAYS" :key="days" :value="days">
-          {{ days }}
-        </option>
-      </select>
-      <Button
-        :label="$t('HUBSOFT.TRUST_UNLOCK_CONFIRM')"
-        :is-loading="isUnlocking"
-        amber
-        xs
-        @click="trustUnlock"
-      />
-    </div>
 
-    <template v-if="invoices">
-      <p v-if="!invoices.length" class="text-label-small text-n-slate-11">
-        {{ $t('HUBSOFT.NO_OPEN_INVOICES') }}
-      </p>
+      <div class="flex flex-wrap gap-2">
+        <Button
+          v-if="!isSelected"
+          :label="$t('HUBSOFT.SELECT_SERVICE')"
+          icon="i-lucide-check"
+          xs
+          @click="emit('select')"
+        />
+        <Button
+          :label="$t('HUBSOFT.INVOICES')"
+          :is-loading="isLoadingInvoices"
+          icon="i-lucide-receipt"
+          slate
+          faded
+          xs
+          @click="toggleInvoices"
+        />
+        <Button
+          :label="$t('HUBSOFT.TRUST_UNLOCK')"
+          icon="i-lucide-unlock"
+          slate
+          faded
+          xs
+          @click="showUnlock = !showUnlock"
+        />
+      </div>
+
       <div
-        v-for="invoice in invoices"
-        :key="invoice.id"
-        class="flex flex-col gap-1.5 p-2 rounded-md bg-n-alpha-1"
+        v-if="showUnlock"
+        class="flex flex-col gap-2 p-2 rounded-md bg-n-amber-9/10"
       >
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-label-small text-n-slate-12 tabular-nums">
-            {{ formatDueDate(invoice.due_date) }} ·
-            {{ formatCurrency(invoice.amount) }}
+        <span class="text-label-small text-n-amber-11">
+          {{ $t('HUBSOFT.TRUST_UNLOCK_OF', { place: placeLabel }) }}
+        </span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-label-small text-n-amber-11">
+            {{ $t('HUBSOFT.TRUST_UNLOCK_DAYS') }}
           </span>
-          <span
-            class="text-label-small"
-            :class="
-              invoice.status === 'vencido'
-                ? 'text-n-ruby-11'
-                : 'text-n-slate-11'
-            "
-          >
-            {{ invoice.status }}
-          </span>
-        </div>
-        <div class="flex flex-wrap gap-1.5">
+          <select v-model.number="unlockDays" class="!mb-0 !w-auto !py-1">
+            <option v-for="days in TRUST_UNLOCK_DAYS" :key="days" :value="days">
+              {{ days }}
+            </option>
+          </select>
           <Button
-            v-if="invoice.link || invoice.barcode"
-            :label="$t('HUBSOFT.SEND_BOLETO')"
-            icon="i-lucide-send"
+            :label="$t('HUBSOFT.TRUST_UNLOCK_CONFIRM')"
+            :is-loading="isUnlocking"
+            amber
             xs
-            @click="sendBoleto(invoice)"
-          />
-          <Button
-            v-if="invoice.pix"
-            :label="$t('HUBSOFT.SEND_PIX')"
-            icon="i-lucide-send"
-            xs
-            @click="sendPix(invoice)"
-          />
-          <Button
-            v-if="invoice.barcode"
-            v-tooltip.top="$t('HUBSOFT.COPY_BARCODE')"
-            icon="i-lucide-copy"
-            slate
-            faded
-            xs
-            @click="copyText(invoice.barcode)"
+            @click="trustUnlock"
           />
         </div>
       </div>
+
+      <template v-if="invoices">
+        <span class="text-label-small text-n-slate-11">
+          {{ $t('HUBSOFT.INVOICES_OF', { place: placeLabel }) }}
+        </span>
+        <p v-if="!invoices.length" class="text-label-small text-n-slate-11">
+          {{ $t('HUBSOFT.NO_OPEN_INVOICES') }}
+        </p>
+        <div
+          v-for="invoice in invoices"
+          :key="invoice.id"
+          class="flex flex-col gap-1.5 p-2 rounded-md bg-n-alpha-1"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-label-small text-n-slate-12 tabular-nums">
+              {{ formatDueDate(invoice.due_date) }} ·
+              {{ formatCurrency(invoice.amount) }}
+            </span>
+            <span
+              class="text-label-small"
+              :class="
+                invoice.status === 'vencido'
+                  ? 'text-n-ruby-11'
+                  : 'text-n-slate-11'
+              "
+            >
+              {{ invoice.status }}
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <Button
+              v-if="invoice.link || invoice.barcode"
+              :label="$t('HUBSOFT.SEND_BOLETO')"
+              icon="i-lucide-send"
+              xs
+              @click="sendBoleto(invoice)"
+            />
+            <Button
+              v-if="invoice.pix"
+              :label="$t('HUBSOFT.SEND_PIX')"
+              icon="i-lucide-send"
+              xs
+              @click="sendPix(invoice)"
+            />
+            <Button
+              v-if="invoice.barcode"
+              v-tooltip.top="$t('HUBSOFT.COPY_BARCODE')"
+              icon="i-lucide-copy"
+              slate
+              faded
+              xs
+              @click="copyText(invoice.barcode)"
+            />
+          </div>
+        </div>
+      </template>
     </template>
   </div>
 </template>
