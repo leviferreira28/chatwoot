@@ -23,7 +23,6 @@ import ChannelLeaf from './ChannelLeaf.vue';
 import ChannelIcon from 'next/icon/ChannelIcon.vue';
 import EmojiIcon from 'next/emoji-icon-picker/EmojiIcon.vue';
 import SidebarAccountSwitcher from './SidebarAccountSwitcher.vue';
-import SidebarAgentToolbar from './SidebarAgentToolbar.vue';
 import { useAccountAppearance } from 'dashboard/composables/useAccountAppearance';
 import Logo from 'next/icon/Logo.vue';
 import ComposeConversation from 'dashboard/components-next/NewConversation/ComposeConversation.vue';
@@ -1053,7 +1052,7 @@ const menuItems = computed(() => {
       <div
         class="flex gap-2 items-center min-w-0"
         :class="{
-          'justify-center px-1': isEffectivelyCollapsed,
+          'flex-col justify-center px-1': isEffectivelyCollapsed,
           'px-2': !isEffectivelyCollapsed,
         }"
       >
@@ -1062,6 +1061,15 @@ const menuItems = computed(() => {
             is-collapsed
             @show-create-account-modal="emit('showCreateAccountModal')"
           />
+          <button
+            v-tooltip.right="$t('SIDEBAR_TOGGLE.EXPAND')"
+            type="button"
+            class="hidden md:grid place-content-center size-7 rounded-md text-n-slate-11 hover:text-n-slate-12 hover:bg-n-alpha-2"
+            :aria-label="$t('SIDEBAR_TOGGLE.EXPAND')"
+            @click="snapToExpanded"
+          >
+            <span class="i-lucide-panel-left-open size-4" />
+          </button>
         </template>
         <template v-else>
           <div class="grid flex-shrink-0 place-content-center size-6">
@@ -1072,9 +1080,17 @@ const menuItems = computed(() => {
             class="flex-grow -mx-1 min-w-0"
             @show-create-account-modal="emit('showCreateAccountModal')"
           />
+          <button
+            v-tooltip.bottom="$t('SIDEBAR_TOGGLE.COLLAPSE')"
+            type="button"
+            class="hidden md:grid flex-shrink-0 place-content-center size-7 rounded-md text-n-slate-11 hover:text-n-slate-12 hover:bg-n-alpha-2"
+            :aria-label="$t('SIDEBAR_TOGGLE.COLLAPSE')"
+            @click="snapToCollapsed"
+          >
+            <span class="i-lucide-panel-left-close size-4" />
+          </button>
         </template>
       </div>
-      <SidebarAgentToolbar :is-collapsed="isEffectivelyCollapsed" />
       <div
         class="flex gap-2 min-w-0"
         :class="isEffectivelyCollapsed ? 'flex-col items-center' : 'px-2'"

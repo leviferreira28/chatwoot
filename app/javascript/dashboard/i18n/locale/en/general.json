@@ -20,5 +20,9 @@
     "MINIMIZE": "Minimize",
     "RESTORE": "Restore",
     "CLOSE": "Close"
+  },
+  "SIDEBAR_TOGGLE": {
+    "COLLAPSE": "Collapse menu",
+    "EXPAND": "Expand menu"
   }
 }
