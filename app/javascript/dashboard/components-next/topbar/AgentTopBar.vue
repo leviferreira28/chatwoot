@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useAgentPause } from 'dashboard/composables/useAgentPause';
 import { useSoftphone } from 'dashboard/composables/useSoftphone';
 import { useInternalChat } from 'dashboard/composables/useInternalChat';
@@ -9,7 +9,21 @@ import { CALL_STATES, CONNECTION_STATES } from 'dashboard/helper/softphone';
 const { openStartDialog } = useAgentPause();
 const { connectionState, callState, isPanelOpen, isConfigured } =
   useSoftphone();
-const { totalUnread, isWindowOpen, openRoom } = useInternalChat();
+const { totalUnread, isWindowOpen, openRoom, lastIncoming } = useInternalChat();
+
+// The Chat badge pulses for a moment when a message arrives with the panel closed
+const NEW_MESSAGE_PULSE_MS = 5000;
+const isChatPulsing = ref(false);
+let pulseTimer = null;
+
+watch(lastIncoming, message => {
+  if (!message || isWindowOpen.value) return;
+  isChatPulsing.value = true;
+  clearTimeout(pulseTimer);
+  pulseTimer = setTimeout(() => {
+    isChatPulsing.value = false;
+  }, NEW_MESSAGE_PULSE_MS);
+});
 
 const isOnCall = computed(() => callState.value !== CALL_STATES.IDLE);
 
@@ -30,6 +44,7 @@ const togglePhone = () => {
 const toggleChat = () => {
   if (isWindowOpen.value) openRoom(null);
   isWindowOpen.value = !isWindowOpen.value;
+  isChatPulsing.value = false;
 };
 </script>
 
@@ -79,12 +94,17 @@ const toggleChat = () => {
           : 'text-n-slate-11 hover:text-n-slate-12 hover:bg-n-alpha-2'
       "
       :aria-label="$t('INTERNAL_CHAT.TITLE')"
+      data-internal-chat-toggle
       @click="toggleChat"
     >
       <span class="i-lucide-message-circle size-4" />
       <span
+        v-if="isChatPulsing"
+        class="absolute top-0.5 end-0.5 size-4 rounded-full bg-n-ruby-9 animate-ping"
+      />
+      <span
         v-if="totalUnread"
-        class="absolute top-0.5 end-0.5 min-w-4 h-4 px-1 grid place-content-center rounded-full bg-n-ruby-9 text-white text-[0.625rem] leading-none"
+        class="absolute top-0.5 end-0.5 min-w-4 h-4 px-1 grid place-content-center rounded-full bg-n-ruby-9 text-white text-xxs leading-none"
       >
         {{ totalUnread }}
       </span>

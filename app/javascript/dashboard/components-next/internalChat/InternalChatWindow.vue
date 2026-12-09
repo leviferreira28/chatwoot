@@ -5,20 +5,24 @@ import { useRoute, useRouter } from 'vue-router';
 import { useAlert } from 'dashboard/composables';
 import { useStore, useMapGetter } from 'dashboard/composables/store';
 import { useInternalChat } from 'dashboard/composables/useInternalChat';
-import FloatingWindow from 'dashboard/components-next/floatingWindow/FloatingWindow.vue';
+import { vOnClickOutside } from '@vueuse/components';
 import Button from 'dashboard/components-next/button/Button.vue';
 import RoomList from 'dashboard/routes/dashboard/internalChat/components/RoomList.vue';
 import RoomConversation from 'dashboard/routes/dashboard/internalChat/components/RoomConversation.vue';
 import NewRoomDialog from 'dashboard/routes/dashboard/internalChat/components/NewRoomDialog.vue';
 
-// Mini internal chat that floats over any dashboard page, opened from the sidebar
-// toolbar, plus the short notice shown when a message arrives while it is closed.
-const NOTICE_DURATION_MS = 6000;
+// Small internal chat panel that drops down from the Chat button of the top bar.
+// It closes when the agent clicks outside it or goes to another page; messages that
+// arrive while it is closed show up as the unread badge on that button.
 const CHAT_ROUTE = 'internal_chat_index';
-const WINDOW_WIDTH_REM = 22;
-const WINDOW_HEIGHT_REM = 30;
-// Opens beside the phone window instead of on top of it
-const DEFAULT_END_OFFSET_REM = 19;
+// Clicks here do not count as outside: the Chat button toggles the panel itself and
+// the new room dialog and popovers are rendered outside the panel
+const OUTSIDE_CLICK_IGNORE = [
+  '[data-internal-chat-toggle]',
+  'dialog',
+  '[data-popover-content]',
+  '[data-popover-backdrop]',
+];
 
 const { t } = useI18n();
 const route = useRoute();
@@ -30,7 +34,6 @@ const {
   rooms,
   activeRoomId,
   activeRoom,
-  lastIncoming,
   isWindowOpen,
   fetchRooms,
   openRoom,
@@ -40,17 +43,9 @@ const {
 } = useInternalChat();
 
 const newRoomDialogRef = ref(null);
-const notice = ref(null);
-let noticeTimer = null;
 
 const isOnChatPage = computed(() => route.name === CHAT_ROUTE);
 const isVisible = computed(() => isWindowOpen.value && !isOnChatPage.value);
-
-const openWindow = roomId => {
-  notice.value = null;
-  isWindowOpen.value = true;
-  if (roomId) openRoom(roomId);
-};
 
 const closeWindow = () => {
   isWindowOpen.value = false;
@@ -83,15 +78,16 @@ const handleCreateGroup = async payload => {
   }
 };
 
-watch(lastIncoming, message => {
-  if (!message || isOnChatPage.value) return;
-  if (isVisible.value && activeRoomId.value === message.room_id) return;
-  notice.value = message;
-  clearTimeout(noticeTimer);
-  noticeTimer = setTimeout(() => {
-    notice.value = null;
-  }, NOTICE_DURATION_MS);
-});
+const closeOnOutsideClick = () => {
+  if (isVisible.value) closeWindow();
+};
+
+watch(
+  () => route.fullPath,
+  () => {
+    if (isWindowOpen.value) closeWindow();
+  }
+);
 
 watch(isVisible, visible => {
   if (visible) store.dispatch('agents/get');
@@ -112,48 +108,65 @@ onMounted(() => {
 
 <template>
   <div>
-    <FloatingWindow
+    <section
       v-if="isVisible"
-      :title="$t('INTERNAL_CHAT.TITLE')"
-      storage-key="internal-chat"
-      :width="WINDOW_WIDTH_REM"
-      :height="WINDOW_HEIGHT_REM"
-      :default-end-offset="DEFAULT_END_OFFSET_REM"
-      @close="closeWindow"
+      v-on-click-outside="[
+        closeOnOutsideClick,
+        { ignore: OUTSIDE_CLICK_IGNORE },
+      ]"
+      class="fixed top-12 end-3 z-50 flex flex-col w-[22rem] h-[30rem] max-h-[calc(100vh-4rem)] overflow-hidden rounded-xl bg-n-surface-1 outline outline-1 -outline-offset-1 outline-n-weak shadow-xl"
+      :aria-label="$t('INTERNAL_CHAT.TITLE')"
     >
-      <template #actions>
-        <Button
-          v-tooltip.top="$t('INTERNAL_CHAT.OPEN_FULL_PAGE')"
-          icon="i-lucide-maximize-2"
-          ghost
-          slate
-          xs
-          @click="openFullPage"
-        />
-      </template>
-
-      <RoomConversation v-if="activeRoom" compact>
-        <template #start>
+      <header
+        class="flex items-center justify-between gap-2 h-10 px-3 border-b border-n-weak"
+      >
+        <span class="text-label text-n-slate-12">
+          {{ $t('INTERNAL_CHAT.TITLE') }}
+        </span>
+        <div class="flex items-center gap-1">
           <Button
-            v-tooltip.top="$t('INTERNAL_CHAT.BACK_TO_ROOMS')"
-            icon="i-lucide-arrow-left"
+            v-tooltip.bottom="$t('INTERNAL_CHAT.OPEN_FULL_PAGE')"
+            icon="i-lucide-maximize-2"
             ghost
             slate
             xs
-            @click="openRoom(null)"
+            @click="openFullPage"
           />
-        </template>
-      </RoomConversation>
-      <RoomList
-        v-else
-        compact
-        :rooms="rooms"
-        :active-room-id="activeRoomId"
-        @select="openRoom"
-        @new-direct="newRoomDialogRef.open('direct')"
-        @new-group="newRoomDialogRef.open('group')"
-      />
-    </FloatingWindow>
+          <Button
+            icon="i-lucide-x"
+            ghost
+            slate
+            xs
+            :aria-label="$t('INTERNAL_CHAT.CLOSE')"
+            @click="closeWindow"
+          />
+        </div>
+      </header>
+
+      <div class="flex flex-col flex-1 min-h-0">
+        <RoomConversation v-if="activeRoom" compact>
+          <template #start>
+            <Button
+              v-tooltip.top="$t('INTERNAL_CHAT.BACK_TO_ROOMS')"
+              icon="i-lucide-arrow-left"
+              ghost
+              slate
+              xs
+              @click="openRoom(null)"
+            />
+          </template>
+        </RoomConversation>
+        <RoomList
+          v-else
+          compact
+          :rooms="rooms"
+          :active-room-id="activeRoomId"
+          @select="openRoom"
+          @new-direct="newRoomDialogRef.open('direct')"
+          @new-group="newRoomDialogRef.open('group')"
+        />
+      </div>
+    </section>
 
     <NewRoomDialog
       ref="newRoomDialogRef"
@@ -162,31 +175,5 @@ onMounted(() => {
       @create-direct="handleCreateDirect"
       @create-group="handleCreateGroup"
     />
-
-    <button
-      v-if="notice"
-      type="button"
-      class="fixed bottom-4 end-4 z-50 w-72 p-3 flex flex-col gap-1 text-start rounded-2xl bg-n-surface-1 outline outline-1 -outline-offset-1 outline-n-weak shadow-lg"
-      @click="openWindow(notice.room_id)"
-    >
-      <span class="text-label-small text-n-slate-11">
-        {{
-          $t('INTERNAL_CHAT.NEW_MESSAGE_FROM', { name: notice.sender?.name })
-        }}
-        <template v-if="notice.roomType !== 'direct'">
-          {{
-            $t('INTERNAL_CHAT.IN_ROOM', {
-              room:
-                notice.roomType === 'general'
-                  ? $t('INTERNAL_CHAT.GENERAL')
-                  : notice.roomName,
-            })
-          }}
-        </template>
-      </span>
-      <span class="text-body-main text-n-slate-12 line-clamp-2">
-        {{ notice.content || $t('INTERNAL_CHAT.ATTACHMENT') }}
-      </span>
-    </button>
   </div>
 </template>

@@ -26,8 +26,6 @@
     "BUSY": "busy",
     "CONVERSATION_CARD": "Conversation #{id}",
     "OPEN": "Open",
-    "NEW_MESSAGE_FROM": "New message from {name}",
-    "IN_ROOM": "in {room}",
     "ATTACHMENT": "Attachment",
     "SEND_ERROR": "Could not send the message",
     "PICK_AGENT": "Choose an agent",
@@ -37,6 +35,7 @@
     "CREATE_ERROR": "Could not create the chat",
     "OPEN_FULL_PAGE": "Open full page",
     "BACK_TO_ROOMS": "Back to chats",
-    "SHORT_BUTTON": "Chat"
+    "SHORT_BUTTON": "Chat",
+    "CLOSE": "Close"
   }
 }

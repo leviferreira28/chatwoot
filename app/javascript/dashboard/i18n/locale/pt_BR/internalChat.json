@@ -26,8 +26,6 @@
     "BUSY": "ocupado",
     "CONVERSATION_CARD": "Conversa #{id}",
     "OPEN": "Abrir",
-    "NEW_MESSAGE_FROM": "Nova mensagem de {name}",
-    "IN_ROOM": "em {room}",
     "ATTACHMENT": "Anexo",
     "SEND_ERROR": "Não foi possível enviar a mensagem",
     "PICK_AGENT": "Escolha um atendente",
@@ -37,6 +35,7 @@
     "CREATE_ERROR": "Não foi possível criar a conversa",
     "OPEN_FULL_PAGE": "Abrir em tela cheia",
     "BACK_TO_ROOMS": "Voltar para as conversas",
-    "SHORT_BUTTON": "Chat"
+    "SHORT_BUTTON": "Chat",
+    "CLOSE": "Fechar"
   }
 }
