@@ -29,6 +29,7 @@ import CopilotLauncher from 'dashboard/components-next/copilot/CopilotLauncher.v
 import CopilotContainer from 'dashboard/components/copilot/CopilotContainer.vue';
 import AgentPauseOverlay from 'dashboard/components-next/agentPause/AgentPauseOverlay.vue';
 import Softphone from 'dashboard/components-next/softphone/Softphone.vue';
+import InternalChatLauncher from 'dashboard/components-next/internalChat/InternalChatLauncher.vue';
 
 import MobileSidebarLauncher from 'dashboard/components-next/sidebar/MobileSidebarLauncher.vue';
 import { useCallsStore } from 'dashboard/stores/calls';
@@ -45,6 +46,7 @@ export default {
     CopilotContainer,
     AgentPauseOverlay,
     Softphone,
+    InternalChatLauncher,
     FloatingCallWidget,
     MobileSidebarLauncher,
   },
@@ -175,6 +177,7 @@ export default {
         <CopilotContainer />
         <AgentPauseOverlay />
         <Softphone />
+        <InternalChatLauncher />
         <FloatingCallWidget v-if="hasActiveCall || hasIncomingCall" />
       </template>
       <CommandBarV2 v-if="hasCommandBarV2" :is-paywalled="isAccountPaywalled" />

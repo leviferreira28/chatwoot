@@ -15,6 +15,10 @@ import { VOICE_CALL_PROVIDERS } from 'dashboard/helper/inbox';
 import { markCallDismissed, isLocalCall } from 'dashboard/helper/voice';
 import { VOICE_CALL_DIRECTION } from 'dashboard/components-next/message/constants';
 import { FEATURE_FLAGS } from 'dashboard/featureFlags';
+import {
+  handleInternalChatEvent,
+  INTERNAL_CHAT_EVENTS,
+} from 'dashboard/composables/useInternalChat';
 
 const { isImpersonating } = useImpersonation();
 const UNREAD_COUNTS_REFETCH_THROTTLE_MS = 5000;
@@ -40,6 +44,12 @@ class ActionCableConnector extends BaseActionCableConnector {
     this.filteredUnreadCountsRetryTimer = null;
     this.events = {
       'monitor.updated': this.onMonitorUpdated,
+      ...Object.fromEntries(
+        Object.values(INTERNAL_CHAT_EVENTS).map(eventName => [
+          eventName,
+          data => handleInternalChatEvent(eventName, data),
+        ])
+      ),
       'message.created': this.onMessageCreated,
       'message.updated': this.onMessageUpdated,
       'conversation.created': this.onConversationCreated,

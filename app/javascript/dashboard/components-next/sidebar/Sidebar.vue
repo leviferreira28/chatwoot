@@ -619,6 +619,13 @@ const menuItems = computed(() => {
         ]
       : []),
     {
+      name: 'Internal Chat',
+      label: t('INTERNAL_CHAT.SIDEBAR'),
+      icon: 'i-lucide-messages-square',
+      to: accountScopedRoute('internal_chat_index'),
+      activeOn: ['internal_chat_index'],
+    },
+    {
       name: 'Contacts',
       label: t('SIDEBAR.CONTACTS'),
       icon: 'i-lucide-contact',
