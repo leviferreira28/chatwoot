@@ -6,7 +6,7 @@ class ConversationReplyMailer < ApplicationMailer
   include ConversationReplyMailerHelper
   include ReferencesHeaderBuilder
   include EmailAddressParseable
-  default from: -> { SmtpSetting.sender_address }
+  default from: proc { SmtpSetting.sender_address }
   layout :choose_layout
 
   def reply_with_summary(conversation, last_queued_id)

@@ -3,9 +3,11 @@ class ApplicationMailer < ActionMailer::Base
 
   # The mail server saved by a super admin wins over the SMTP_* variables. A nil
   # delivery method keeps the one configured in config/initializers/mailer.rb.
-  default from: -> { SmtpSetting.sender_address },
-          delivery_method: -> { :smtp if smtp_setting },
-          delivery_method_options: -> { smtp_setting&.delivery_options }
+  # Plain procs, not lambdas: Devise evaluates the default from with instance_eval,
+  # which passes the mailer as an argument.
+  default from: proc { SmtpSetting.sender_address },
+          delivery_method: proc { :smtp if smtp_setting },
+          delivery_method_options: proc { smtp_setting&.delivery_options }
   before_action { ensure_current_account(params.try(:[], :account)) }
   around_action :switch_locale
   layout 'mailer/base'

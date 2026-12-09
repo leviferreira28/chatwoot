@@ -39,7 +39,9 @@ RSpec.describe 'SMTP settings API', type: :request do
   it 'reports the mail server error of a failed test' do
     SmtpSetting.create!(smtp_params[:smtp_setting])
     smtp_error = Net::SMTPAuthenticationError.new(Net::SMTP::Response.parse('535 bad credentials'))
-    allow_any_instance_of(Mail::Message).to receive(:deliver).and_raise(smtp_error) # rubocop:disable RSpec/AnyInstance
+    test_mail = instance_double(Mail::Message)
+    allow(test_mail).to receive(:deliver).and_raise(smtp_error)
+    allow(EmailDeliveryTestMailer).to receive(:delivery_test).and_return(instance_double(ActionMailer::MessageDelivery, message: test_mail))
 
     post "#{url}/test", headers: super_admin.create_new_auth_token, as: :json
 
