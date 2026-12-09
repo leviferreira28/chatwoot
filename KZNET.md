@@ -24,6 +24,6 @@ Leia junto com o CLAUDE.md. Este arquivo descreve as personalizações da KzNet 
 - Webhooks (Ajustes Gerais → Webhooks): Nova Chamada, Tocando, Atendida, Desligou, Perdida, Gravação Disponível. Formato do corpo ainda desconhecido — capturar antes de integrar.
 
 ## Próximos passos
-1. Subir o teste no Swarm: build da imagem CE a partir de `feat/softphone`; stack com rails, sidekiq, postgres (com pgvector), redis; HTTPS no subdomínio de teste; variáveis acima.
+1. Subir o teste no Swarm (depois de testado, o mesmo processo será repetido num servidor de produção — então deixar o deploy reproduzível: stack file, Dockerfile/script de build e passo a passo versionados no repositório em `deploy/kznet/`, sem segredos): build da imagem CE a partir de `feat/softphone`; stack com rails, sidekiq, postgres (com pgvector), redis; HTTPS no subdomínio de teste; variáveis acima.
 2. Rodar migrations e os specs novos (`spec/services/auto_assignment`, `spec/models/concerns/inbox_assignment_settings_spec.rb`, `spec/models/agent_pause_spec.rb`, `spec/services/agent_pauses`, `spec/services/call_logs`, `spec/controllers/api/v1/accounts/{agent_pauses,pause_reasons,sip_credentials,call_logs}_controller_spec.rb`) e corrigir o que falhar.
 3. Pendentes: copiloto de IA por ticket, integração Hubsoft (Dashboard App), chat interno, webhook da VMix para gravações.
