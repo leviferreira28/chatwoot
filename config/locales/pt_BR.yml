@@ -774,6 +774,12 @@ pt_BR:
     seconds:
       one: '%{count} segundo'
       other: '%{count} segundos'
+  internal_chat:
+    errors:
+      empty_message: 'Escreva uma mensagem, anexe um arquivo ou compartilhe uma conversa'
+      conversation_not_found: 'Conversa não encontrada nesta conta'
+      too_many_files: 'Envie no máximo %{count} arquivos por mensagem'
+      invalid_room_type: 'O tipo da sala deve ser direct ou group'
   call_logs:
     errors:
       invalid: 'O registro da ligação precisa de telefone, sentido (inbound/outbound), situação (answered/missed) e duração em segundos'

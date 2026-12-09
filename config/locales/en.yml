@@ -801,6 +801,12 @@ en:
     seconds:
       one: '%{count} second'
       other: '%{count} seconds'
+  internal_chat:
+    errors:
+      empty_message: 'Write a message, attach a file or share a conversation'
+      conversation_not_found: 'Conversation not found in this account'
+      too_many_files: 'Send at most %{count} files per message'
+      invalid_room_type: 'Room type must be direct or group'
   call_logs:
     errors:
       invalid: 'Call log needs a phone, a direction (inbound/outbound), a status (answered/missed) and a duration in seconds'

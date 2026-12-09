@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_08_213437) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_09_172200) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1507,6 +1507,38 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_08_213437) do
     t.datetime "updated_at", null: false
     t.jsonb "settings", default: {}
     t.text "shopify_refresh_token"
+  end
+
+  create_table "internal_chat_members", force: :cascade do |t|
+    t.bigint "room_id", null: false
+    t.bigint "user_id", null: false
+    t.datetime "last_read_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["room_id", "user_id"], name: "index_internal_chat_members_on_room_id_and_user_id", unique: true
+    t.index ["user_id"], name: "index_internal_chat_members_on_user_id"
+  end
+
+  create_table "internal_chat_messages", force: :cascade do |t|
+    t.bigint "room_id", null: false
+    t.bigint "account_id", null: false
+    t.bigint "sender_id"
+    t.text "content"
+    t.bigint "shared_conversation_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["room_id", "id"], name: "index_internal_chat_messages_on_room_id_and_id"
+  end
+
+  create_table "internal_chat_rooms", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.integer "room_type", default: 0, null: false
+    t.string "name"
+    t.bigint "created_by_id"
+    t.datetime "last_message_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_internal_chat_rooms_on_account_id"
   end
 
   create_table "labels", force: :cascade do |t|

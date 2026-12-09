@@ -179,6 +179,15 @@ Rails.application.routes.draw do
           resources :pause_reasons, only: [:index, :create, :update]
           resource :sip_credential, only: [:show, :update, :destroy]
           resources :call_logs, only: [:create]
+          namespace :internal_chat do
+            resources :rooms, only: [:index, :show, :create, :update] do
+              member do
+                post :read
+                post :typing
+              end
+              resources :messages, only: [:index, :create]
+            end
+          end
           resources :agent_pauses, only: [:index, :create] do
             collection do
               get :current
