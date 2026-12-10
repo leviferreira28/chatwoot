@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_10_090436) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_10_124305) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -64,6 +64,19 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_10_090436) do
     t.string "metadata_url"
     t.datetime "metadata_refreshed_at"
     t.index ["account_id"], name: "index_account_saml_settings_on_account_id"
+  end
+
+  create_table "account_transcription_settings", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.boolean "enabled", default: false, null: false
+    t.boolean "transcribe_incoming", default: true, null: false
+    t.boolean "transcribe_outgoing", default: false, null: false
+    t.text "api_key"
+    t.string "language", default: "pt", null: false
+    t.string "model", default: "whisper-large-v3", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_account_transcription_settings_on_account_id", unique: true
   end
 
   create_table "account_users", force: :cascade do |t|

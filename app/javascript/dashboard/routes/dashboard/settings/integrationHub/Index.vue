@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import VoipSettingAPI from 'dashboard/api/voipSetting';
 import HubsoftSettingAPI from 'dashboard/api/hubsoftSetting';
 import CopilotSettingAPI from 'dashboard/api/copilotSetting';
+import TranscriptionSettingAPI from 'dashboard/api/transcriptionSetting';
 import { useMapGetter } from 'dashboard/composables/store';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
@@ -14,6 +15,7 @@ const { t } = useI18n();
 const isPhoneConfigured = ref(false);
 const isHubsoftConfigured = ref(false);
 const isCopilotConfigured = ref(false);
+const isTranscriptionConfigured = ref(false);
 const currentUser = useMapGetter('getCurrentUser');
 // The mail server, the WhatsApp QR servers and backups are installation-wide, so only super admins manage them
 const isSuperAdmin = computed(() => currentUser.value?.type === 'SuperAdmin');
@@ -84,6 +86,17 @@ const cards = computed(() => [
     to: { name: 'settings_integration_copilot' },
   },
   {
+    key: 'transcription',
+    icon: 'i-lucide-audio-lines',
+    title: t('INTEGRATION_HUB.TRANSCRIPTION.TITLE'),
+    description: t('INTEGRATION_HUB.TRANSCRIPTION.DESCRIPTION'),
+    status: isTranscriptionConfigured.value
+      ? t('INTEGRATION_HUB.CONNECTED')
+      : t('INTEGRATION_HUB.NOT_CONFIGURED'),
+    isConnected: isTranscriptionConfigured.value,
+    to: { name: 'settings_integration_transcription' },
+  },
+  {
     key: 'apps',
     icon: 'i-lucide-blocks',
     title: t('INTEGRATION_HUB.APPS.TITLE'),
@@ -95,10 +108,11 @@ const cards = computed(() => [
 ]);
 
 onMounted(async () => {
-  const [phone, hubsoft, copilot] = await Promise.allSettled([
+  const [phone, hubsoft, copilot, transcription] = await Promise.allSettled([
     VoipSettingAPI.show(),
     HubsoftSettingAPI.show(),
     CopilotSettingAPI.show(),
+    TranscriptionSettingAPI.show(),
   ]);
   isPhoneConfigured.value =
     phone.status === 'fulfilled' && phone.value.data.configured;
@@ -106,6 +120,9 @@ onMounted(async () => {
     hubsoft.status === 'fulfilled' && hubsoft.value.data.configured;
   isCopilotConfigured.value =
     copilot.status === 'fulfilled' && copilot.value.data.configured;
+  isTranscriptionConfigured.value =
+    transcription.status === 'fulfilled' &&
+    transcription.value.data.configured;
 });
 </script>
 

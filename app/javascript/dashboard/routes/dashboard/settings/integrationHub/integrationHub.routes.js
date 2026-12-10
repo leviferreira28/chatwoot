@@ -6,6 +6,7 @@ import EmailIntegration from './EmailIntegration.vue';
 import BackupIntegration from './BackupIntegration.vue';
 import HubsoftIntegration from './HubsoftIntegration.vue';
 import CopilotIntegration from './CopilotIntegration.vue';
+import TranscriptionIntegration from './TranscriptionIntegration.vue';
 import WhatsappQrIntegration from './WhatsappQrIntegration.vue';
 
 export default {
@@ -45,6 +46,14 @@ export default {
             permissions: ['administrator'],
           },
           component: CopilotIntegration,
+        },
+        {
+          path: 'transcription',
+          name: 'settings_integration_transcription',
+          meta: {
+            permissions: ['administrator'],
+          },
+          component: TranscriptionIntegration,
         },
         {
           path: 'email',

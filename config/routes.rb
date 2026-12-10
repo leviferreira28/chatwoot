@@ -199,6 +199,7 @@ Rails.application.routes.draw do
             end
           end
           resource :copilot_setting, only: [:show, :update]
+          resource :transcription_setting, only: [:show, :update]
           resources :whatsapp_qr_inboxes, only: [:create]
           resource :voip_setting, only: [:show, :update] do
             post :regenerate_webhook_token

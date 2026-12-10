@@ -156,6 +156,31 @@
       "SAVE_ERROR": "Não foi possível salvar o servidor",
       "TEST_ERROR": "O servidor não respondeu",
       "POWERED_BY": "As caixas WhatsApp (QR Code) usam o Evolution Go e a Evolution API (evolutionfoundation.com.br)."
+    },
+    "TRANSCRIPTION": {
+      "TITLE": "Transcrição de áudio (GroqCloud)",
+      "DESCRIPTION": "Transforma em texto os áudios do cliente e do atendente com o Whisper da GroqCloud.",
+      "PAGE_DESCRIPTION": "O texto aparece embaixo de cada áudio na conversa.",
+      "ENABLED": "Habilitar GroqCloud",
+      "ENABLED_HINT": "Ativa a transcrição de áudios via GroqCloud.",
+      "INCOMING": "Transcrever os áudios do cliente",
+      "OUTGOING": "Transcrever também os áudios enviados pelo atendente",
+      "OUTGOING_HINT": "Mensagens de voz gravadas no painel também ganham o texto embaixo do áudio.",
+      "API_KEY": "API Key",
+      "API_KEY_PLACEHOLDER": "gsk_...",
+      "API_KEY_KEEP": "Salva. Digite uma nova chave para trocar.",
+      "API_KEY_HINT": "Crie em console.groq.com → API Keys.",
+      "LANGUAGE": "Idioma",
+      "MODEL": "Modelo",
+      "SAVE": "Salvar",
+      "SAVED": "Transcrição salva",
+      "SAVE_ERROR": "Não foi possível salvar. Para habilitar, digite a API Key.",
+      "LANGUAGES": {
+        "PT": "Português",
+        "EN": "Inglês",
+        "ES": "Espanhol",
+        "AUTO": "Detectar automaticamente"
+      }
     }
   }
 }
