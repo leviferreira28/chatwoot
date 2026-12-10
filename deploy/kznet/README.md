@@ -69,15 +69,10 @@ git pull
 
 A stack sobe o serviço `evolution-go` (imagem fixada em `evoapicloud/evolution-go:0.7.3`;
 troque com `EVOLUTION_GO_IMAGE`). Ele usa o mesmo postgres, nos bancos `evogo_auth` e
-`evogo_users`, que cria sozinho. Num servidor instalado antes disso, acrescente ao
-`/etc/kzchat/kzchat.env` (num terminal à parte):
-
-```
-EVOLUTION_GO_URL=http://evolution-go:8080
-EVOLUTION_GO_API_KEY=<saída de: openssl rand -hex 32>
-```
-
-Depois é só o `./deploy.sh` de sempre.
+`evogo_users`, que cria sozinho. Na primeira vez, o `deploy.sh` acrescenta ao arquivo de
+ambiente `EVOLUTION_GO_URL` e uma `EVOLUTION_GO_API_KEY` aleatória; não é preciso editar
+nada. Para usar outro servidor Evolution Go, o super admin cadastra em Configurações →
+Integração → Evolution Go, que tem prioridade sobre essas variáveis.
 
 ## Voltar uma versão
 

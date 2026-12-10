@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 describe Whatsapp::HybridSendService do
+  include_context 'with Evolution Go encryption'
+
   let(:transport) { create(:evolution_go_connection) }
   let(:official) do
     create(:channel_whatsapp, provider: 'whatsapp_cloud', sync_templates: false, validate_provider_config: false, account: transport.account)

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_10_003924) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_10_010031) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1492,6 +1492,13 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_10_003924) do
     t.index ["account_id"], name: "index_evolution_go_connections_on_account_id"
     t.index ["inbox_id"], name: "index_evolution_go_connections_on_inbox_id", unique: true
     t.index ["webhook_token"], name: "index_evolution_go_connections_on_webhook_token", unique: true
+  end
+
+  create_table "evolution_go_settings", force: :cascade do |t|
+    t.string "base_url", null: false
+    t.text "api_key", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "folders", force: :cascade do |t|

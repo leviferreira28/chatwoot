@@ -135,6 +135,23 @@
       "SAVED": "Copilot saved",
       "SAVE_ERROR": "Could not save the copilot",
       "USAGE_HINT": "The key is checked when saved and is never shown again."
+    },
+    "EVOLUTION_GO": {
+      "TITLE": "Evolution Go (WhatsApp QR code)",
+      "DESCRIPTION": "Server of the unofficial WhatsApp sessions of every company.",
+      "PAGE_DESCRIPTION": "Address and server key of Evolution Go, used by every WhatsApp (QR code) inbox of the installation.",
+      "USING_STACK": "In use now: the stack's own server ({url}). Fill in below only to use another Evolution Go server.",
+      "URL": "Server address",
+      "URL_PLACEHOLDER": "https://evolution.yourdomain.com",
+      "API_KEY": "Server key (GLOBAL_API_KEY)",
+      "API_KEY_KEEP": "Saved — leave blank to keep it",
+      "API_KEY_HINT": "The key is never shown again after saving.",
+      "SAVE": "Save",
+      "TEST": "Test connection",
+      "SAVED": "Evolution Go saved",
+      "SAVE_ERROR": "Could not save Evolution Go",
+      "TEST_ERROR": "Evolution Go did not answer",
+      "POWERED_BY": "WhatsApp (QR code) inboxes use Evolution Go (evolutionfoundation.com.br)."
     }
   }
 }

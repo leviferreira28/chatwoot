@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe 'Hybrid mode API', type: :request do
+  include_context 'with Evolution Go encryption'
+
   let(:transport) { create(:evolution_go_connection) }
   let(:account) { transport.account }
   let(:official) do

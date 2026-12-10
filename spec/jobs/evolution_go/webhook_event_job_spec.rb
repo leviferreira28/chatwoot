@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe EvolutionGo::WebhookEventJob do
+  include_context 'with Evolution Go encryption'
+
   let(:connection) { create(:evolution_go_connection, status: 'connecting') }
   let(:message_payload) do
     { 'event' => 'Message',

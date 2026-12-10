@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe 'Evolution Go connections API', type: :request do
+  include_context 'with Evolution Go encryption'
+
   let(:connection) { create(:evolution_go_connection, status: 'disconnected') }
   let(:account) { connection.account }
   let(:admin) { create(:user, account: account, role: :administrator) }

@@ -14,6 +14,13 @@ read_env() {
   sed -n "s/^$1=//p" "$ENV_FILE"
 }
 
+# The stack's Evolution Go (unofficial WhatsApp) gets its server key once, here, so an
+# older env file needs no manual edit. Rails reads the same variables.
+if ! grep -q '^EVOLUTION_GO_API_KEY=' "$ENV_FILE"; then
+  printf '\nEVOLUTION_GO_URL=http://evolution-go:8080\nEVOLUTION_GO_API_KEY=%s\n' "$(openssl rand -hex 32)" >> "$ENV_FILE"
+  echo "Chave do Evolution Go criada em $ENV_FILE."
+fi
+
 CHATWOOT_DOMAIN="$(read_env CHATWOOT_DOMAIN)"
 # Postgres and redis get only their passwords, so other edits to ENV_FILE don't restart them
 POSTGRES_PASSWORD="$(read_env POSTGRES_PASSWORD)"

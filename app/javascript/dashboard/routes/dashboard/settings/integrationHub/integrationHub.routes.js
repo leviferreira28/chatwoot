@@ -6,6 +6,7 @@ import EmailIntegration from './EmailIntegration.vue';
 import BackupIntegration from './BackupIntegration.vue';
 import HubsoftIntegration from './HubsoftIntegration.vue';
 import CopilotIntegration from './CopilotIntegration.vue';
+import EvolutionGoIntegration from './EvolutionGoIntegration.vue';
 
 export default {
   routes: [
@@ -52,6 +53,14 @@ export default {
             permissions: ['administrator'],
           },
           component: EmailIntegration,
+        },
+        {
+          path: 'evolution-go',
+          name: 'settings_integration_evolution_go',
+          meta: {
+            permissions: ['administrator'],
+          },
+          component: EvolutionGoIntegration,
         },
         {
           path: 'backup',

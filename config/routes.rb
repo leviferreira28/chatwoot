@@ -607,6 +607,10 @@ Rails.application.routes.draw do
         post :test
       end
 
+      resource :evolution_go_setting, only: [:show, :update] do
+        post :test
+      end
+
       resource :profile, only: [:show, :update] do
         delete :avatar, on: :collection
         member do

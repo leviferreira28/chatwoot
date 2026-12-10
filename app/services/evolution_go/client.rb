@@ -1,6 +1,6 @@
-# Calls the Evolution Go server that keeps the unofficial WhatsApp sessions. Creating and
-# deleting instances takes the server key (EVOLUTION_GO_API_KEY); everything else takes
-# the token of the instance.
+# Calls the Evolution Go server that keeps the unofficial WhatsApp sessions (see
+# EvolutionGoSetting). Creating, listing and deleting instances takes the server key;
+# everything else takes the token of the instance.
 class EvolutionGo::Client
   class Error < StandardError; end
 
@@ -13,6 +13,10 @@ class EvolutionGo::Client
 
   def create_instance(name:, token:)
     request(:post, '/instance/create', { name: name, token: token }, key: server_key)
+  end
+
+  def list_instances
+    request(:get, '/instance/all', nil, key: server_key)
   end
 
   def delete_instance(instance_id)
@@ -68,14 +72,14 @@ class EvolutionGo::Client
   end
 
   def base_url
-    required_env('EVOLUTION_GO_URL').delete_suffix('/')
+    required(EvolutionGoSetting.base_url).delete_suffix('/')
   end
 
   def server_key
-    required_env('EVOLUTION_GO_API_KEY')
+    required(EvolutionGoSetting.api_key)
   end
 
-  def required_env(name)
-    ENV.fetch(name) { raise Error, I18n.t('evolution_go.errors.not_configured') }
+  def required(value)
+    value.presence || raise(Error, I18n.t('evolution_go.errors.not_configured'))
   end
 end

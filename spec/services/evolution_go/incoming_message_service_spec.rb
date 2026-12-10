@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 describe EvolutionGo::IncomingMessageService do
+  include_context 'with Evolution Go encryption'
+
   let(:connection) { create(:evolution_go_connection) }
   let(:inbox) { connection.inbox }
 

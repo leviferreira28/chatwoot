@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 describe EvolutionGo::SendOnEvolutionGoService do
+  include_context 'with Evolution Go encryption'
+
   let(:connection) { create(:evolution_go_connection) }
   let(:inbox) { connection.inbox }
   let(:contact) { create(:contact, account: inbox.account, phone_number: '+5575999990000') }
