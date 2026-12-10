@@ -56,10 +56,12 @@ class Painel::MetricsBuilder
     }
   end
 
-  # Conversations opened by the company: the first public message is ours (agent or template)
+  # Conversations opened by the company: the first public message is ours (agent or template).
+  # Messages sort by default, which a grouped subquery can't carry.
   def outbound_count(period_conversations)
     first_message_ids = Message.where(conversation_id: period_conversations.select(:id), private: false,
                                       message_type: [:incoming, :outgoing, :template])
+                               .unscope(:order)
                                .group(:conversation_id)
                                .select(Message.arel_table[:id].minimum)
     Message.where(id: first_message_ids, message_type: [:outgoing, :template]).count
