@@ -1,24 +1,19 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useMapGetter } from 'dashboard/composables/store';
-import { useUISettings } from 'dashboard/composables/useUISettings';
 import { LocalStorage } from 'shared/helpers/localStorage';
 import { LOCAL_STORAGE_KEYS } from 'dashboard/constants/localStorage';
 import { setColorTheme } from 'dashboard/helper/themeHelper';
-import { initializeAudioAlerts } from 'dashboard/helper/scriptHelpers';
+import { useSoundMode } from 'dashboard/composables/useSoundMode';
+import { SOUND_MODES } from 'dashboard/helper/soundMode';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
 
 defineProps({
   isCollapsed: { type: Boolean, default: false },
 });
 
-const AUDIO_OFF = 'none';
-const AUDIO_DEFAULT = 'mine';
-
 const { t } = useI18n();
-const { uiSettings, updateUISettings } = useUISettings();
-const currentUser = useMapGetter('getCurrentUser');
+const { mode: soundMode, setMode: setSoundMode } = useSoundMode();
 
 const isDark = ref(document.body.classList.contains('dark'));
 
@@ -29,24 +24,11 @@ const toggleTheme = () => {
   isDark.value = theme === 'dark';
 };
 
-const audioAlerts = computed(
-  () => uiSettings.value.enable_audio_alerts || AUDIO_OFF
-);
-const isSoundOn = computed(() => audioAlerts.value !== AUDIO_OFF);
+const isSoundOn = computed(() => soundMode.value !== SOUND_MODES.NONE);
 
-// Turning the sound back on restores the agent's last choice (mine or all)
+// Same setting as the sound menu of the top bar: everything on or everything off
 const toggleSound = () => {
-  const next = isSoundOn.value
-    ? {
-        enable_audio_alerts: AUDIO_OFF,
-        last_audio_alerts: audioAlerts.value,
-      }
-    : {
-        enable_audio_alerts:
-          uiSettings.value.last_audio_alerts || AUDIO_DEFAULT,
-      };
-  updateUISettings(next);
-  initializeAudioAlerts(currentUser.value);
+  setSoundMode(isSoundOn.value ? SOUND_MODES.NONE : SOUND_MODES.ALL);
 };
 
 const buttons = computed(() => [

@@ -4,6 +4,8 @@ import { useAgentPause } from 'dashboard/composables/useAgentPause';
 import { useSoftphone } from 'dashboard/composables/useSoftphone';
 import { useInternalChat } from 'dashboard/composables/useInternalChat';
 import { CALL_STATES, CONNECTION_STATES } from 'dashboard/helper/softphone';
+import { useSoundMode } from 'dashboard/composables/useSoundMode';
+import SoundModeMenu from './SoundModeMenu.vue';
 
 // Bar above every dashboard page with the agent's shortcuts: pause, phone and chat
 const { openStartDialog } = useAgentPause();
@@ -16,8 +18,12 @@ const NEW_MESSAGE_PULSE_MS = 5000;
 const isChatPulsing = ref(false);
 let pulseTimer = null;
 
+const { playInternalChatSound } = useSoundMode();
+
 watch(lastIncoming, message => {
-  if (!message || isWindowOpen.value) return;
+  if (!message) return;
+  playInternalChatSound(message.roomType);
+  if (isWindowOpen.value) return;
   isChatPulsing.value = true;
   clearTimeout(pulseTimer);
   pulseTimer = setTimeout(() => {
@@ -62,6 +68,8 @@ const toggleChat = () => {
       <span class="i-lucide-coffee size-4" />
       <span class="text-label-small">{{ $t('AGENT_PAUSE.SHORT_BUTTON') }}</span>
     </button>
+
+    <SoundModeMenu />
 
     <button
       v-if="isConfigured"

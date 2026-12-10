@@ -71,5 +71,28 @@
       "RANGE_ERROR": "Choose a period of at most 92 days"
     },
     "SHORT_BUTTON": "Break"
+  },
+  "SOUND_MODE": {
+    "TITLE": "Notification sound",
+    "DESCRIPTION": "Only for you, on every device you use. Only the sound changes: on-screen alerts and the bell keep working.",
+    "CALLS_NOTE": "The phone ringtone does not change, so you never miss a call.",
+    "OPTIONS": {
+      "ALL": {
+        "TITLE": "Sound on",
+        "DESCRIPTION": "Rings for conversations and every internal chat message."
+      },
+      "QUIET_GROUPS": {
+        "TITLE": "Groups muted",
+        "DESCRIPTION": "Internal chat groups and the company channel arrive silent. Conversations and direct messages keep ringing."
+      },
+      "NO_INTERNAL_CHAT": {
+        "TITLE": "Internal chat muted",
+        "DESCRIPTION": "Only conversations ring; the internal chat arrives silent."
+      },
+      "NONE": {
+        "TITLE": "Everything muted",
+        "DESCRIPTION": "Nothing rings: conversations, groups and internal chat. Keep an eye on the bell."
+      }
+    }
   }
 }

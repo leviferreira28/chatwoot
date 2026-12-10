@@ -71,5 +71,28 @@
       "RANGE_ERROR": "Escolha um período de no máximo 92 dias"
     },
     "SHORT_BUTTON": "Pausar"
+  },
+  "SOUND_MODE": {
+    "TITLE": "Som das notificações",
+    "DESCRIPTION": "Vale só para você, em todos os aparelhos em que você entra. Só o som some: o aviso na tela e o sino continuam.",
+    "CALLS_NOTE": "O toque de chamada não muda, para você não perder ligação.",
+    "OPTIONS": {
+      "ALL": {
+        "TITLE": "Som ligado",
+        "DESCRIPTION": "Toca para atendimentos e para todas as mensagens do chat interno."
+      },
+      "QUIET_GROUPS": {
+        "TITLE": "Grupos sem som",
+        "DESCRIPTION": "Grupos do chat interno e o canal geral chegam sem som. Continuam tocando os atendimentos e as mensagens diretas."
+      },
+      "NO_INTERNAL_CHAT": {
+        "TITLE": "Chat interno sem som",
+        "DESCRIPTION": "Só os atendimentos tocam; o chat interno chega sem som."
+      },
+      "NONE": {
+        "TITLE": "Tudo sem som",
+        "DESCRIPTION": "Nada toca: atendimentos, grupos e chat interno. Fique de olho no sino."
+      }
+    }
   }
 }
