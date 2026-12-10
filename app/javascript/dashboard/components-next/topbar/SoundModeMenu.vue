@@ -15,20 +15,28 @@ onClickOutside(menuRef, () => {
   isOpen.value = false;
 });
 
-const OPTION_KEYS = {
-  [SOUND_MODES.ALL]: 'ALL',
-  [SOUND_MODES.QUIET_GROUPS]: 'QUIET_GROUPS',
-  [SOUND_MODES.NO_INTERNAL_CHAT]: 'NO_INTERNAL_CHAT',
-  [SOUND_MODES.NONE]: 'NONE',
-};
-
-const options = computed(() =>
-  Object.values(SOUND_MODES).map(value => ({
-    value,
-    title: t(`SOUND_MODE.OPTIONS.${OPTION_KEYS[value]}.TITLE`),
-    description: t(`SOUND_MODE.OPTIONS.${OPTION_KEYS[value]}.DESCRIPTION`),
-  }))
-);
+const options = computed(() => [
+  {
+    value: SOUND_MODES.ALL,
+    title: t('SOUND_MODE.OPTIONS.ALL.TITLE'),
+    description: t('SOUND_MODE.OPTIONS.ALL.DESCRIPTION'),
+  },
+  {
+    value: SOUND_MODES.QUIET_GROUPS,
+    title: t('SOUND_MODE.OPTIONS.QUIET_GROUPS.TITLE'),
+    description: t('SOUND_MODE.OPTIONS.QUIET_GROUPS.DESCRIPTION'),
+  },
+  {
+    value: SOUND_MODES.NO_INTERNAL_CHAT,
+    title: t('SOUND_MODE.OPTIONS.NO_INTERNAL_CHAT.TITLE'),
+    description: t('SOUND_MODE.OPTIONS.NO_INTERNAL_CHAT.DESCRIPTION'),
+  },
+  {
+    value: SOUND_MODES.NONE,
+    title: t('SOUND_MODE.OPTIONS.NONE.TITLE'),
+    description: t('SOUND_MODE.OPTIONS.NONE.DESCRIPTION'),
+  },
+]);
 const isMuted = computed(() => mode.value !== SOUND_MODES.ALL);
 const buttonLabel = computed(
   () =>
