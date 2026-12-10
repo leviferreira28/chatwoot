@@ -123,6 +123,14 @@ describe('useUISettings', () => {
     expect(isEditorHotKeyEnabled('cmd_enter')).toBe(true);
   });
 
+  it('sends with Enter when the agent never chose a key', () => {
+    getUISettingsMock.value.editor_message_key = undefined;
+    getUISettingsMock.value.enter_to_send_enabled = undefined;
+    const { isEditorHotKeyEnabled } = useUISettings();
+    expect(isEditorHotKeyEnabled('enter')).toBe(true);
+    expect(isEditorHotKeyEnabled('cmd_enter')).toBe(false);
+  });
+
   it('handles non-existent keys', () => {
     const {
       isContactSidebarItemOpen,

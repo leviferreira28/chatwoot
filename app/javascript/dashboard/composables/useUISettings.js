@@ -114,8 +114,10 @@ const isEditorHotKeyEnabled = (key, uiSettings) => {
     editor_message_key: editorMessageKey,
     enter_to_send_enabled: enterToSendEnabled,
   } = uiSettings.value || {};
+  // Agents who never chose send with Enter (KzNet default); only an explicit
+  // enter_to_send_enabled: false from the old setting keeps Cmd/Ctrl+Enter
   if (!editorMessageKey) {
-    return key === (enterToSendEnabled ? 'enter' : 'cmd_enter');
+    return key === (enterToSendEnabled === false ? 'cmd_enter' : 'enter');
   }
   return editorMessageKey === key;
 };
