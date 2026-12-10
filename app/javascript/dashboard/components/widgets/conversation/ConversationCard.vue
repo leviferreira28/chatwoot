@@ -4,7 +4,6 @@ import { getLastMessage } from 'dashboard/helper/conversationHelper';
 import Avatar from 'next/avatar/Avatar.vue';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
 import MessagePreview from './MessagePreview.vue';
-import InboxName from '../InboxName.vue';
 import TimeAgo from 'dashboard/components/ui/TimeAgo.vue';
 import CardLabels from './conversationCardComponents/CardLabels.vue';
 import CardPriorityIcon from 'dashboard/components-next/Conversation/ConversationCard/CardPriorityIcon.vue';
@@ -12,6 +11,8 @@ import UnreadBadge from 'dashboard/components-next/Conversation/ConversationCard
 import SLACardLabel from './components/SLACardLabel.vue';
 import VoiceCallStatus from './VoiceCallStatus.vue';
 import Checkbox from 'dashboard/components-next/checkbox/Checkbox.vue';
+import ChannelIcon from 'dashboard/components-next/icon/ChannelIcon.vue';
+import { useConversationMarks } from 'dashboard/composables/useConversationMarks';
 
 const props = defineProps({
   chat: { type: Object, required: true },
@@ -34,6 +35,11 @@ const emit = defineEmits([
 ]);
 
 const hovered = ref(false);
+const { isPinned, isStarred, toggleStar } = useConversationMarks();
+
+const pinned = computed(() => isPinned(props.chat.id));
+const starred = computed(() => isStarred(props.chat.id));
+const teamName = computed(() => props.chat.meta?.team?.name);
 
 const unreadCount = computed(() => props.chat.unread_count);
 const hasUnread = computed(() => unreadCount.value > 0);
@@ -53,6 +59,7 @@ const voiceCallData = computed(() => {
 const showMetaSection = computed(() => {
   return (
     props.showInboxName ||
+    teamName.value ||
     (props.showAssignee && props.assignee.name) ||
     props.chat.priority
   );
@@ -111,7 +118,7 @@ watch(
   <div
     class="relative flex items-start flex-grow-0 flex-shrink-0 w-auto max-w-full py-0 cursor-pointer conversation border-b border-n-slate-3 hover:border-n-surface-1 hover:bg-n-alpha-1 dark:hover:bg-n-alpha-3 group hover:z-[1] before:content-[none] before:absolute before:-top-px before:inset-x-0 before:h-px before:bg-n-surface-1 before:pointer-events-none hover:before:content-['']"
     :class="{
-      'active animate-card-select bg-n-background !border-n-surface-1':
+      'active animate-card-select bg-n-brand/10 !border-n-surface-1 shadow-[inset_0.1875rem_0_0_0] shadow-n-brand':
         isActiveChat,
       'selected bg-n-slate-2 !border-n-surface-1': selected,
       'px-0': compact,
@@ -129,9 +136,9 @@ watch(
         v-if="!hideThumbnail"
         :name="currentContact.name"
         :src="currentContact.thumbnail"
-        :size="32"
+        :size="40"
         :status="currentContact.availability_status"
-        :class="!showInboxName ? 'mt-4' : 'mt-8'"
+        :class="!showMetaSection ? 'mt-3' : 'mt-7'"
         hide-offline-status
       >
         <template #overlay="{ size }">
@@ -155,11 +162,28 @@ watch(
           'mx-2': compact,
         }"
       >
-        <InboxName v-if="showInboxName" :inbox="inbox" class="flex-1 min-w-0" />
+        <div class="flex items-center flex-1 min-w-0 gap-1">
+          <span
+            v-if="showInboxName"
+            :title="inbox.name"
+            class="inline-flex items-center min-w-0 gap-0.5 px-1.5 py-px rounded-md bg-n-blue-3 text-n-blue-11 text-xxs font-medium"
+          >
+            <ChannelIcon :inbox="inbox" class="size-3 flex-shrink-0" />
+            <span class="truncate">{{ inbox.name }}</span>
+          </span>
+          <span
+            v-if="teamName"
+            :title="teamName"
+            class="inline-flex items-center min-w-0 gap-0.5 px-1.5 py-px rounded-md bg-n-teal-3 text-n-teal-11 text-xxs font-medium"
+          >
+            <Icon icon="i-lucide-users" class="size-3 flex-shrink-0" />
+            <span class="truncate">{{ teamName }}</span>
+          </span>
+        </div>
         <div
           class="flex items-baseline gap-2 flex-shrink-0"
           :class="{
-            'flex-1 justify-between': !showInboxName,
+            'flex-1 justify-end': !showInboxName && !teamName,
           }"
         >
           <span
@@ -217,7 +241,31 @@ watch(
         class="absolute flex flex-col ltr:right-3 rtl:left-3"
         :class="showMetaSection ? 'top-8' : 'top-4'"
       >
-        <span class="ml-auto font-normal leading-4 text-xxs">
+        <span
+          class="flex items-center gap-1 ml-auto font-normal leading-4 text-xxs"
+        >
+          <Icon
+            v-if="pinned"
+            icon="i-ri-pushpin-2-fill"
+            class="size-3 text-n-slate-10"
+          />
+          <button
+            type="button"
+            class="flex items-center"
+            :class="starred ? '' : 'opacity-0 group-hover:opacity-100'"
+            :title="
+              starred
+                ? $t('CONVERSATION.CARD_CONTEXT_MENU.UNSTAR')
+                : $t('CONVERSATION.CARD_CONTEXT_MENU.STAR')
+            "
+            @click.stop="toggleStar(chat.id)"
+          >
+            <Icon
+              :icon="starred ? 'i-ri-star-fill' : 'i-ri-star-line'"
+              class="size-3.5"
+              :class="starred ? 'text-n-amber-9' : 'text-n-slate-10'"
+            />
+          </button>
           <TimeAgo
             :last-activity-timestamp="chat.timestamp"
             :created-at-timestamp="chat.created_at"

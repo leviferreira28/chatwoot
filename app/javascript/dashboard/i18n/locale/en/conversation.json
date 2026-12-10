@@ -316,7 +316,12 @@
           "SUCCESFUL": "Assigned team \"{team}\" to conversation id {conversationId}",
           "FAILED": "Couldn't assign team. Please try again."
         }
-      }
+      },
+      "PIN": "Pin to top",
+      "UNPIN": "Unpin",
+      "STAR": "Add to favorites",
+      "UNSTAR": "Remove from favorites",
+      "PIN_LIMIT": "You can pin up to {count} conversations"
     },
     "FOOTER": {
       "MESSAGE_SIGN_TOOLTIP": "Message signature",
@@ -567,6 +572,14 @@
         "RESTOCKED": "Restocked",
         "UNFULFILLED": "Unfulfilled"
       }
+    },
+    "SUMMARY": {
+      "TITLE": "Conversation",
+      "STARTED": "Started",
+      "CHANNEL": "Channel",
+      "AGENT": "Agent",
+      "TEAM": "Team",
+      "NONE": "Unassigned"
     }
   },
   "CONVERSATION_CUSTOM_ATTRIBUTES": {

@@ -18,6 +18,7 @@ import ContactInfo from './contact/ContactInfo.vue';
 import UnverifiedVisitorBadge from 'dashboard/components-next/Conversation/UnverifiedVisitorBadge.vue';
 import ContactNotes from './contact/ContactNotes.vue';
 import ConversationInfo from './ConversationInfo.vue';
+import ConversationSummaryCard from './ConversationSummaryCard.vue';
 import CustomAttributes from './customAttributes/CustomAttributes.vue';
 import SharedFiles from './SharedFiles.vue';
 import Draggable from 'vuedraggable';
@@ -153,11 +154,19 @@ onMounted(() => {
       :title="$t('CONVERSATION.SIDEBAR.CONTACT')"
       @close="closeContactPanel"
     />
-    <ContactInfo :contact="contact" :channel-type="channelType">
-      <template v-if="isUnverifiedSession" #verification>
-        <UnverifiedVisitorBadge align="end" />
-      </template>
-    </ContactInfo>
+    <div
+      class="mx-2 mb-3 rounded-xl outline outline-1 outline-n-weak bg-n-solid-2 overflow-hidden"
+    >
+      <ContactInfo :contact="contact" :channel-type="channelType">
+        <template v-if="isUnverifiedSession" #verification>
+          <UnverifiedVisitorBadge align="end" />
+        </template>
+      </ContactInfo>
+    </div>
+    <ConversationSummaryCard
+      v-if="currentChat.id"
+      :conversation="currentChat"
+    />
     <div class="px-2 pb-8 list-group">
       <Draggable
         :list="conversationSidebarItems"
@@ -165,7 +174,7 @@ onMounted(() => {
         ghost-class="ghost"
         handle=".drag-handle"
         item-key="name"
-        class="flex flex-col gap-3"
+        class="flex flex-col gap-3 [&>*]:rounded-xl [&>*]:outline [&>*]:outline-1 [&>*]:outline-n-weak [&>*]:bg-n-solid-2 [&>*]:overflow-hidden"
         @start="dragging = true"
         @end="onDragEnd"
       >

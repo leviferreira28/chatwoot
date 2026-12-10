@@ -18,6 +18,7 @@ import { openCommandBar } from 'dashboard/modules/command-bar/openCommandBar';
 import { SNOOZE_CONVERSATION_PAGE } from 'dashboard/modules/command-bar/commands';
 
 const MENU = {
+  MARKS: 'marks',
   MARK_AS_READ: 'mark-as-read',
   MARK_AS_UNREAD: 'mark-as-unread',
   PRIORITY: 'priority',
@@ -72,8 +73,18 @@ export default {
       type: Array,
       default: () => [],
     },
+    isPinned: {
+      type: Boolean,
+      default: false,
+    },
+    isStarred: {
+      type: Boolean,
+      default: false,
+    },
   },
   emits: [
+    'togglePin',
+    'toggleStar',
     'updateConversation',
     'assignPriority',
     'markAsUnread',
@@ -99,6 +110,22 @@ export default {
       readOption: {
         label: this.$t('CONVERSATION.CARD_CONTEXT_MENU.MARK_AS_READ'),
         icon: 'mail',
+      },
+      pinOption: {
+        label: this.$t('CONVERSATION.CARD_CONTEXT_MENU.PIN'),
+        iconClass: 'i-ri-pushpin-2-line',
+      },
+      unpinOption: {
+        label: this.$t('CONVERSATION.CARD_CONTEXT_MENU.UNPIN'),
+        iconClass: 'i-ri-unpin-line',
+      },
+      starOption: {
+        label: this.$t('CONVERSATION.CARD_CONTEXT_MENU.STAR'),
+        iconClass: 'i-ri-star-line',
+      },
+      unstarOption: {
+        label: this.$t('CONVERSATION.CARD_CONTEXT_MENU.UNSTAR'),
+        iconClass: 'i-ri-star-fill',
       },
       unreadOption: {
         label: this.$t('CONVERSATION.CARD_CONTEXT_MENU.MARK_AS_UNREAD'),
@@ -298,6 +325,19 @@ export default {
   <div
     class="p-1 rounded-md shadow-xl bg-n-alpha-3/50 backdrop-blur-[100px] outline-1 outline outline-n-weak/50"
   >
+    <template v-if="isAllowed([MENU.MARKS])">
+      <MenuItem
+        :option="isPinned ? unpinOption : pinOption"
+        variant="icon"
+        @click.stop="$emit('togglePin')"
+      />
+      <MenuItem
+        :option="isStarred ? unstarOption : starOption"
+        variant="icon"
+        @click.stop="$emit('toggleStar')"
+      />
+      <hr class="m-1 rounded border-b border-n-weak dark:border-n-weak" />
+    </template>
     <template v-if="isAllowed([MENU.MARK_AS_READ, MENU.MARK_AS_UNREAD])">
       <MenuItem
         v-if="!hasUnreadMessages"

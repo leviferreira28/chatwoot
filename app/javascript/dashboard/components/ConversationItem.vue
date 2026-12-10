@@ -7,6 +7,12 @@ import ConversationCard from './widgets/conversation/ConversationCard.vue';
 import ConversationCardExpanded from 'dashboard/components-next/Conversation/ConversationCard/ConversationCardExpanded.vue';
 import ContextMenu from 'dashboard/components/ui/ContextMenu.vue';
 import ConversationContextMenu from './widgets/conversation/contextMenu/Index.vue';
+import { useI18n } from 'vue-i18n';
+import { useAlert } from 'dashboard/composables';
+import {
+  useConversationMarks,
+  MAX_PINNED_CONVERSATIONS,
+} from 'dashboard/composables/useConversationMarks';
 
 const props = defineProps({
   source: { type: Object, required: true },
@@ -134,6 +140,25 @@ const closeContextMenu = () => {
   contextMenu.value.y = null;
 };
 
+const { t } = useI18n();
+const { isPinned, isStarred, togglePin, toggleStar } = useConversationMarks();
+
+const onTogglePin = () => {
+  if (!togglePin(props.source.id)) {
+    useAlert(
+      t('CONVERSATION.CARD_CONTEXT_MENU.PIN_LIMIT', {
+        count: MAX_PINNED_CONVERSATIONS,
+      })
+    );
+  }
+  closeContextMenu();
+};
+
+const onToggleStar = () => {
+  toggleStar(props.source.id);
+  closeContextMenu();
+};
+
 const onUpdateConversation = (status, snoozedUntil) => {
   closeContextMenu();
   updateConversationStatus(props.source.id, status, snoozedUntil);
@@ -229,6 +254,10 @@ const onDeleteConversation = () => {
       :has-unread-messages="source.unread_count > 0"
       :conversation-labels="source.labels"
       :conversation-url="conversationPath"
+      :is-pinned="isPinned(source.id)"
+      :is-starred="isStarred(source.id)"
+      @toggle-pin="onTogglePin"
+      @toggle-star="onToggleStar"
       @update-conversation="onUpdateConversation"
       @assign-agent="onAssignAgent"
       @assign-label="onAssignLabel"

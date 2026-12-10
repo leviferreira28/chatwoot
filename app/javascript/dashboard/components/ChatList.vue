@@ -57,6 +57,11 @@ import {
 } from '../store/modules/conversations/helpers';
 import { CONVERSATION_EVENTS } from '../helper/AnalyticsHelper/events';
 import { ASSIGNEE_TYPE_TAB_PERMISSIONS } from 'dashboard/constants/permissions.js';
+import Icon from 'dashboard/components-next/icon/Icon.vue';
+import {
+  useConversationMarks,
+  sortPinnedFirst,
+} from 'dashboard/composables/useConversationMarks';
 
 const props = defineProps({
   conversationInbox: { type: [String, Number], default: 0 },
@@ -74,6 +79,8 @@ const { t } = useI18n();
 const router = useRouter();
 const route = useRoute();
 const store = useStore();
+const { pinnedIds, starredIds } = useConversationMarks();
+const showOnlyStarred = ref(false);
 const { buildConversationPath, buildConversationListPath } =
   useConversationRoutePath();
 
@@ -394,7 +401,13 @@ const conversationList = computed(() => {
     );
   }
 
-  return localConversationList;
+  if (showOnlyStarred.value) {
+    localConversationList = localConversationList.filter(conversation =>
+      starredIds.value.includes(conversation.id)
+    );
+  }
+
+  return sortPinnedFirst(localConversationList, pinnedIds.value);
 });
 
 const showEndOfListMessage = computed(() => {
@@ -1030,6 +1043,24 @@ watch(appliedFilters, () => resetBulkActions());
       is-compact
       @chat-tab-change="onChatTypeTabChange"
     />
+    <div class="flex px-3 pt-2">
+      <button
+        type="button"
+        class="inline-flex items-center gap-1 px-2 py-0.5 text-xs rounded-full outline outline-1 transition-colors"
+        :class="
+          showOnlyStarred
+            ? 'bg-n-amber-3 text-n-amber-11 outline-n-amber-6'
+            : 'text-n-slate-11 outline-n-weak hover:bg-n-alpha-2'
+        "
+        @click="showOnlyStarred = !showOnlyStarred"
+      >
+        <Icon
+          :icon="showOnlyStarred ? 'i-ri-star-fill' : 'i-ri-star-line'"
+          class="size-3.5"
+        />
+        {{ $t('CHAT_LIST.FAVORITES_FILTER') }}
+      </button>
+    </div>
 
     <p
       v-if="!chatListLoading && !conversationList.length"

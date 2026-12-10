@@ -302,7 +302,12 @@
           "SUCCESFUL": "Time {team} atribuído para o id de conversa {conversationId}",
           "FAILED": "Não foi possível atribuir time. Por favor, tente novamente."
         }
-      }
+      },
+      "PIN": "Fixar no topo",
+      "UNPIN": "Desafixar",
+      "STAR": "Favoritar",
+      "UNSTAR": "Remover dos favoritos",
+      "PIN_LIMIT": "Você pode fixar até {count} conversas"
     },
     "FOOTER": {
       "MESSAGE_SIGN_TOOLTIP": "Assinatura de mensagem",
@@ -553,6 +558,14 @@
         "RESTOCKED": "Estoque reposto",
         "UNFULFILLED": "Não concluído"
       }
+    },
+    "SUMMARY": {
+      "TITLE": "Atendimento",
+      "STARTED": "Início",
+      "CHANNEL": "Canal",
+      "AGENT": "Atendente",
+      "TEAM": "Equipe",
+      "NONE": "Sem atendente"
     }
   },
   "CONVERSATION_CUSTOM_ATTRIBUTES": {

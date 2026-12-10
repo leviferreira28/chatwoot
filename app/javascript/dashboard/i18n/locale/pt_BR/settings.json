@@ -434,7 +434,13 @@
     "SECURITY": "Segurança",
     "CAPTAIN_AI": "Captain",
     "CONVERSATION_WORKFLOW": "Fluxo de Conversa",
-    "COPILOT": "Copilot"
+    "COPILOT": "Copilot",
+    "QUICK_TOGGLES": {
+      "DARK_MODE": "Modo escuro",
+      "LIGHT_MODE": "Modo claro",
+      "SOUND_OFF": "Silenciar alertas",
+      "SOUND_ON": "Ativar som dos alertas"
+    }
   },
   "DATA_IMPORTS": {
     "HEADER": "Dados",
