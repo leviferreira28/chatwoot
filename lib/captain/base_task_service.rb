@@ -43,7 +43,7 @@ class Captain::BaseTaskService
     return { error: I18n.t('captain.disabled'), error_code: 403 } unless captain_tasks_enabled?
     return { error: I18n.t('captain.api_key_missing'), error_code: 401 } unless api_key_configured?
 
-    model = resolved_model(model: model, feature: feature)
+    model = copilot_engine&.model || resolved_model(model: model, feature: feature)
     instrumentation_params = build_instrumentation_params(model, messages, feature: feature)
     instrumentation_method = tools.any? ? :instrument_tool_session : :instrument_llm_call
 
@@ -68,7 +68,7 @@ class Captain::BaseTaskService
   def execute_ruby_llm_request(model:, messages:, schema: nil, tools: [], feature: nil)
     credential = llm_credential
 
-    Llm::Config.with_api_key(credential[:api_key], api_base: api_base) do |context|
+    with_llm_context(credential) do |context|
       chat = build_chat(context, model: model, messages: messages, schema: schema, tools: tools, feature: feature)
 
       conversation_messages = messages.reject { |m| m[:role] == 'system' }
@@ -82,11 +82,15 @@ class Captain::BaseTaskService
     { error: e.message, request_messages: messages }
   end
 
+  def with_llm_context(credential, &)
+    return copilot_engine.with_context(&) if copilot_engine
+
+    Llm::Config.with_api_key(credential[:api_key], api_base: api_base, &)
+  end
+
   def build_chat(context, model:, messages:, **request)
     tools = request.fetch(:tools, [])
-    options = Captain::ResponsesConfig.options(model: model, temperature: nil, feature: request[:feature])
-    chat = context.chat(model: model, **options.slice(:protocol))
-    chat.with_thinking(**options[:thinking]) if options[:thinking]
+    chat = copilot_engine ? build_engine_chat(context) : build_stock_chat(context, model, request[:feature])
     system_msg = messages.find { |m| m[:role] == 'system' }
     chat.with_instructions(system_msg[:content]) if system_msg
     chat.with_schema(request[:schema]) if request[:schema]
@@ -96,6 +100,19 @@ class Captain::BaseTaskService
       chat.after_message { |message| record_generation(chat, message, model) }
     end
 
+    chat
+  end
+
+  def build_stock_chat(context, model, feature)
+    options = Captain::ResponsesConfig.options(model: model, temperature: nil, feature: feature)
+    chat = context.chat(model: model, **options.slice(:protocol))
+    chat.with_thinking(**options[:thinking]) if options[:thinking]
+    chat
+  end
+
+  def build_engine_chat(context)
+    chat = context.chat(**copilot_engine.chat_options)
+    chat.with_max_output_tokens(copilot_engine.max_tokens) if copilot_engine.max_tokens
     chat
   end
 
@@ -195,6 +212,14 @@ class Captain::BaseTaskService
 
   def system_llm_credential
     { api_key: system_api_key, source: :system } if system_api_key.present?
+  end
+
+  # The provider, address and model the account chose for its copilot; nil keeps the stock OpenAI path
+  def copilot_engine
+    return @copilot_engine if defined?(@copilot_engine)
+
+    engine = Llm::CopilotEngine.from_settings(openai_hook&.settings) if llm_credential&.dig(:source) == :hook
+    @copilot_engine = engine unless engine.nil? || engine.stock_openai?
   end
 
   def openai_hook

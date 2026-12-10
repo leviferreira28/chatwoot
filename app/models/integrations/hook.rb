@@ -170,7 +170,12 @@ class Integrations::Hook < ApplicationRecord
   end
 
   def validate_openai_api_key?
-    openai? && enabled? && (new_record? || openai_api_key_changed? || will_save_change_to_status?)
+    openai? && enabled? && (new_record? || openai_api_key_changed? || copilot_engine_changed? || will_save_change_to_status?)
+  end
+
+  # The same key is checked again when the copilot moves to another provider or address
+  def copilot_engine_changed?
+    %w[provider api_base].any? { |key| settings_value(settings, key) != settings_value(settings_in_database, key) }
   end
 
   def validate_cloudflare_realtimekit_credentials?
@@ -198,7 +203,7 @@ class Integrations::Hook < ApplicationRecord
   end
 
   def validate_openai_api_key
-    return if Integrations::Openai::KeyValidator.valid?(settings_api_key(settings))
+    return if Llm::CopilotEngine.valid_key?(settings)
 
     errors.add(:base, I18n.t('errors.openai.invalid_api_key'))
   end

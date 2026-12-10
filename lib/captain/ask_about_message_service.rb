@@ -32,4 +32,7 @@ class Captain::AskAboutMessageService < Captain::BaseTaskService
   def formatted_conversation
     LlmFormatter::ConversationLlmFormatter.new(conversation).format(token_limit: CONTEXT_LIMIT)
   end
+  def use_account_openai_hook?
+    true
+  end
 end

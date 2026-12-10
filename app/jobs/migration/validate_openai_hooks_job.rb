@@ -9,7 +9,7 @@ class Migration::ValidateOpenaiHooksJob < ApplicationJob
 
     scope.find_each do |hook|
       stats[:checked] += 1
-      next if Integrations::Openai::KeyValidator.valid?(hook.settings&.dig('api_key'))
+      next if Llm::CopilotEngine.valid_key?(hook.settings)
 
       AdministratorNotifications::IntegrationsNotificationMailer.with(account: hook.account).openai_disconnect.deliver_later
       hook.destroy!

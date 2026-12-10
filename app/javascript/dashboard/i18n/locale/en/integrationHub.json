@@ -122,9 +122,9 @@
     "COPILOT": {
       "TITLE": "AI copilot",
       "DESCRIPTION": "Reply suggestions and rewrite with AI next to the reply box.",
-      "PAGE_DESCRIPTION": "OpenAI key of the company. Agents get a suggested reply when the customer writes, and the ✨ button rewrites, fixes and summarizes with the same key.",
+      "PAGE_DESCRIPTION": "The company's AI provider and key. Agents get a suggested reply when the customer writes, and the ✨ button rewrites, fixes and summarizes with the same provider.",
       "ENABLED": "Copilot on",
-      "API_KEY": "OpenAI API key",
+      "API_KEY": "API key",
       "API_KEY_KEEP": "Saved — leave blank to keep it",
       "API_KEY_PLACEHOLDER": "sk-…",
       "AUTO_SUGGESTIONS": "Automatic suggestions",
@@ -134,7 +134,17 @@
       "SAVE": "Save",
       "SAVED": "Copilot saved",
       "SAVE_ERROR": "Could not save the copilot",
-      "USAGE_HINT": "The key is checked when saved and is never shown again."
+      "USAGE_HINT": "The key is checked when saved and is never shown again.",
+      "PROVIDER": "AI provider",
+      "PROVIDER_HINT": "OpenAI, xAI, Groq and DeepSeek share the OpenAI format; Claude uses the Anthropic API and Gemini uses Google's.",
+      "KEY_REQUIRED": "After changing the provider or address, type the key again.",
+      "API_BASE": "API base URL (optional)",
+      "API_BASE_HINT": "Leave blank for the provider's official address. Fill it for proxies or compatible servers (LiteLLM, Ollama, LocalAI), including /v1 when OpenAI-compatible.",
+      "MODEL": "Model (optional)",
+      "MODEL_HINT": "Blank uses the suggested model. Check the names in the provider's docs.",
+      "MAX_TOKENS": "Reply token limit (optional)",
+      "MAX_TOKENS_PLACEHOLDER": "E.g. 1024, 2048, 4096",
+      "MAX_TOKENS_HINT": "Blank uses the provider's limit (4096 on Claude)."
     },
     "WHATSAPP_QR": {
       "TITLE": "WhatsApp QR code (servers)",

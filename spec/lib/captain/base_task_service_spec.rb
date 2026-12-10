@@ -441,4 +441,43 @@ RSpec.describe Captain::BaseTaskService do
       expect(result).to eq('Single question')
     end
   end
+
+  describe 'with a copilot provider chosen by the account' do
+    let(:hook_service_class) do
+      Class.new(described_class) do
+        def event_name
+          'test_event'
+        end
+
+        def use_account_openai_hook?
+          true
+        end
+      end
+    end
+    let(:hook_service) { hook_service_class.new(account: account, conversation_display_id: conversation.display_id) }
+    let(:mock_chat) { instance_double(RubyLLM::Chat) }
+    let(:mock_context) { instance_double(RubyLLM::Context) }
+    let(:mock_response) { instance_double(RubyLLM::Message, content: 'Oi', tokens: RubyLLM::Tokens.new(input: 1, output: 1)) }
+
+    before do
+      stub_request(:get, 'https://api.anthropic.com/v1/models').to_return(status: 200)
+      create(:integrations_hook, account: account, app_id: 'openai',
+                                 settings: { 'api_key' => 'sk-ant-kznet', 'provider' => 'anthropic', 'model' => 'claude-haiku-4-5' })
+      allow(RubyLLM).to receive(:context).and_return(mock_context)
+      allow(mock_chat).to receive(:with_instructions)
+      allow(mock_chat).to receive(:with_max_output_tokens).and_return(mock_chat)
+      allow(mock_chat).to receive(:ask).and_return(mock_response)
+    end
+
+    it 'talks to that provider with its model' do
+      expect(mock_context).to receive(:chat).with(model: 'claude-haiku-4-5', provider: :anthropic, assume_model_exists: true)
+                                            .and_return(mock_chat)
+      expect(Llm::Config).not_to receive(:with_api_key)
+
+      result = hook_service.send(:make_api_call, messages: [{ role: 'system', content: 'Seja breve' }, { role: 'user', content: 'Oi' }])
+
+      expect(result[:message]).to eq('Oi')
+      expect(mock_chat).to have_received(:with_max_output_tokens).with(4096)
+    end
+  end
 end

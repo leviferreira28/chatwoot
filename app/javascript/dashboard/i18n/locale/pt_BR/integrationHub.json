@@ -122,9 +122,9 @@
     "COPILOT": {
       "TITLE": "Copiloto de IA",
       "DESCRIPTION": "Sugestões de resposta e reescrita com IA junto ao campo de mensagem.",
-      "PAGE_DESCRIPTION": "Chave da OpenAI da empresa. O atendente recebe uma resposta sugerida quando o cliente escreve, e o botão ✨ reescreve, corrige e resume com a mesma chave.",
+      "PAGE_DESCRIPTION": "Provedor de IA e chave da empresa. O atendente recebe uma resposta sugerida quando o cliente escreve, e o botão ✨ reescreve, corrige e resume com o mesmo provedor.",
       "ENABLED": "Copiloto ligado",
-      "API_KEY": "Chave da API da OpenAI",
+      "API_KEY": "Chave da API",
       "API_KEY_KEEP": "Salva — deixe em branco para manter",
       "API_KEY_PLACEHOLDER": "sk-…",
       "AUTO_SUGGESTIONS": "Sugestões automáticas",
@@ -134,7 +134,17 @@
       "SAVE": "Salvar",
       "SAVED": "Copiloto salvo",
       "SAVE_ERROR": "Não foi possível salvar o copiloto",
-      "USAGE_HINT": "A chave é conferida ao salvar e nunca é mostrada de novo."
+      "USAGE_HINT": "A chave é conferida ao salvar e nunca é mostrada de novo.",
+      "PROVIDER": "Provedor de IA",
+      "PROVIDER_HINT": "OpenAI, xAI, Groq e DeepSeek usam o mesmo formato da OpenAI; Claude usa a API da Anthropic e Gemini a do Google.",
+      "KEY_REQUIRED": "Ao trocar o provedor ou o endereço, digite a chave de novo.",
+      "API_BASE": "URL base da API (opcional)",
+      "API_BASE_HINT": "Deixe em branco para usar o endereço oficial do provedor. Preencha para proxies ou servidores compatíveis (LiteLLM, Ollama, LocalAI), incluindo /v1 quando for compatível com OpenAI.",
+      "MODEL": "Modelo (opcional)",
+      "MODEL_HINT": "Em branco usa o modelo indicado. Confira os nomes na documentação do provedor.",
+      "MAX_TOKENS": "Limite de tokens da resposta (opcional)",
+      "MAX_TOKENS_PLACEHOLDER": "Ex.: 1024, 2048, 4096",
+      "MAX_TOKENS_HINT": "Em branco usa o limite do provedor (no Claude, 4096)."
     },
     "WHATSAPP_QR": {
       "TITLE": "WhatsApp QR Code (servidores)",

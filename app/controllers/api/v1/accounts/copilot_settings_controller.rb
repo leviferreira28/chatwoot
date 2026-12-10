@@ -1,8 +1,10 @@
 # The account's copilot (reply suggestions and rewrite with AI). It lives in Chatwoot's
 # OpenAI integration, so every Captain task of the account uses the same key. Agents
 # read whether it is ready and whether suggestions appear by themselves; admins change
-# the key, that toggle and the extra instructions for the suggestions.
+# the provider, key, address, model, that toggle and the extra instructions.
 class Api::V1::Accounts::CopilotSettingsController < Api::V1::Accounts::BaseController
+  ENGINE_KEYS = %w[provider api_base].freeze
+
   before_action :check_admin_authorization?, only: [:update]
   before_action :fetch_hook
 
@@ -12,7 +14,10 @@ class Api::V1::Accounts::CopilotSettingsController < Api::V1::Accounts::BaseCont
 
   def update
     @hook ||= Current.account.hooks.build(app_id: 'openai')
-    @hook.assign_attributes(status: enabled? ? :enabled : :disabled, settings: merged_settings)
+    settings = merged_settings
+    return render_could_not_create_error(I18n.t('copilot_settings.key_required')) if engine_changed_without_key?(settings)
+
+    @hook.assign_attributes(status: enabled? ? :enabled : :disabled, settings: settings)
     @hook.save!
     render json: present_setting
   end
@@ -24,7 +29,7 @@ class Api::V1::Accounts::CopilotSettingsController < Api::V1::Accounts::BaseCont
   end
 
   def copilot_params
-    params.require(:copilot_setting).permit(:enabled, :api_key, :auto_suggestions, :custom_prompt)
+    params.require(:copilot_setting).permit(:enabled, :api_key, :auto_suggestions, :custom_prompt, :provider, :api_base, :model, :max_tokens)
   end
 
   def enabled?
@@ -37,7 +42,24 @@ class Api::V1::Accounts::CopilotSettingsController < Api::V1::Accounts::BaseCont
     settings['api_key'] = copilot_params[:api_key].strip if copilot_params[:api_key].present?
     settings['auto_suggestions'] = ActiveModel::Type::Boolean.new.cast(copilot_params[:auto_suggestions]) || false
     settings['custom_prompt'] = copilot_params[:custom_prompt].to_s.strip
+    settings['provider'] = copilot_params[:provider].presence || settings['provider'] || 'openai'
+    settings['api_base'] = copilot_params[:api_base].to_s.strip
+    settings['model'] = copilot_params[:model].to_s.strip
+    settings['max_tokens'] = copilot_params[:max_tokens].presence&.to_i
     settings
+  end
+
+  # A key belongs to one provider and address, so changing them asks for the new key
+  def engine_changed_without_key?(settings)
+    return false if copilot_params[:api_key].present? || @hook.new_record?
+
+    saved = @hook.settings || {}
+    ENGINE_KEYS.any? { |key| saved[key].to_s.presence != settings[key].to_s.presence && !default_provider_change?(key, saved, settings) }
+  end
+
+  # Old hooks have no provider saved, which means OpenAI
+  def default_provider_change?(key, saved, settings)
+    key == 'provider' && saved[key].blank? && settings[key] == 'openai'
   end
 
   def present_setting
@@ -49,6 +71,13 @@ class Api::V1::Accounts::CopilotSettingsController < Api::V1::Accounts::BaseCont
     }
     return payload unless Current.account_user.administrator?
 
-    payload.merge(has_api_key: settings['api_key'].present?, custom_prompt: settings['custom_prompt'].to_s)
+    payload.merge(
+      has_api_key: settings['api_key'].present?,
+      custom_prompt: settings['custom_prompt'].to_s,
+      provider: settings['provider'].presence || 'openai',
+      api_base: settings['api_base'].to_s,
+      model: settings['model'].to_s,
+      max_tokens: settings['max_tokens']
+    )
   end
 end
