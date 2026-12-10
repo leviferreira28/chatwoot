@@ -24,6 +24,58 @@
     "REPLY_NEEDS_TAKE_OVER": "Assuma o atendimento para responder ao cliente",
     "PRIVATE_PLACEHOLDER": "Nota privada, só os atendentes veem",
     "REPLY_PLACEHOLDER": "Mensagem para o cliente",
-    "SEND_ERROR": "Não foi possível enviar a mensagem"
+    "SEND_ERROR": "Não foi possível enviar a mensagem",
+    "TABS": {
+      "CONVERSATIONS": "Atendimentos",
+      "AGENTS": "Atendentes"
+    },
+    "AGENTS": {
+      "STATES": {
+        "PAUSED": "Em pausa",
+        "ONLINE": "Online",
+        "BUSY": "Ocupado",
+        "OFFLINE": "Offline"
+      },
+      "STATE_COUNT": "{count} {state}",
+      "EXCEEDED_COUNT": "{count} pausa(s) estourada(s)",
+      "COLUMNS": {
+        "AGENT": "Atendente",
+        "STATUS": "Status",
+        "OPEN": "Abertos",
+        "WAITING": "Aguardando",
+        "LONGEST_WAIT": "Maior espera",
+        "RESOLVED_TODAY": "Resolvidos hoje",
+        "FIRST_RESPONSE": "1ª resposta (média hoje)",
+        "LAST_ACTIVITY": "Última atividade",
+        "ACTIONS": "Ações"
+      },
+      "PAUSE_INFO": "{reason} há {minutes} min",
+      "PAUSE_LIMIT": "(limite {limit} min)",
+      "MINUTES": "{minutes} min",
+      "END_PAUSE": "Encerrar pausa",
+      "TAKE_OVER_ALL": "Assumir todos os atendimentos",
+      "TRANSFER_ALL": "Transferir todos os atendimentos",
+      "TAKE_OVER": "Assumir",
+      "TRANSFER": "Transferir",
+      "NO_CONVERSATIONS": "Nenhum atendimento aberto com este atendente",
+      "TAKEN_OVER": "{count} atendimento(s) agora com você",
+      "PAUSE_ENDED": "Pausa de {name} encerrada",
+      "PAUSE_END_ERROR": "Não foi possível encerrar a pausa",
+      "NONE": "—",
+      "CONVERSATION_NUMBER": "#{id}"
+    },
+    "TRANSFER": {
+      "TITLE": "Transferir {count} atendimento(s)",
+      "CONFIRM": "Transferir",
+      "TO_AGENT": "Para atendente",
+      "TO_TEAM": "Para time",
+      "TO_QUEUE": "Voltar para a fila",
+      "PICK_AGENT": "Escolha o atendente",
+      "PICK_TEAM": "Escolha o time",
+      "AGENT_OPTION": "{name} · {state} · {open} aberto(s)",
+      "QUEUE_HINT": "Os atendimentos ficam sem atendente, no time em que já estão, e a distribuição automática entrega para quem estiver livre.",
+      "DONE": "{count} atendimento(s) transferido(s)",
+      "ERROR": "Não foi possível transferir"
+    }
   }
 }

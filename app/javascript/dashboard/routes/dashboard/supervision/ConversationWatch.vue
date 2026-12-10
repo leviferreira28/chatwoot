@@ -24,7 +24,7 @@ const props = defineProps({
   },
 });
 
-const emit = defineEmits(['assigned', 'close']);
+const emit = defineEmits(['assigned', 'close', 'transfer']);
 
 const MESSAGES_REFRESH_MS = 3000;
 const TIME_FORMAT = 'dd/MM HH:mm';
@@ -74,7 +74,8 @@ const loadMessages = async () => {
   const latest = response.data.payload;
   const changed =
     latest.length !== messages.value.length ||
-    latest[latest.length - 1]?.id !== messages.value[messages.value.length - 1]?.id;
+    latest[latest.length - 1]?.id !==
+      messages.value[messages.value.length - 1]?.id;
   messages.value = latest;
   if (changed) scrollToBottom();
 };
@@ -169,6 +170,14 @@ useIntervalFn(() => {
           sm
           @click="takeOver"
         />
+        <Button
+          :label="$t('SUPERVISION.AGENTS.TRANSFER')"
+          icon="i-lucide-arrow-right-left"
+          slate
+          faded
+          sm
+          @click="emit('transfer', conversation)"
+        />
         <router-link :to="conversationRoute">
           <Button
             v-tooltip.top="$t('SUPERVISION.OPEN_CONVERSATION')"
@@ -178,13 +187,7 @@ useIntervalFn(() => {
             sm
           />
         </router-link>
-        <Button
-          icon="i-lucide-x"
-          slate
-          ghost
-          sm
-          @click="emit('close')"
-        />
+        <Button icon="i-lucide-x" slate ghost sm @click="emit('close')" />
       </div>
     </header>
 
@@ -241,7 +244,9 @@ useIntervalFn(() => {
           @click="isPrivate = true"
         />
         <Button
-          v-tooltip.top="isMine ? null : $t('SUPERVISION.REPLY_NEEDS_TAKE_OVER')"
+          v-tooltip.top="
+            isMine ? null : $t('SUPERVISION.REPLY_NEEDS_TAKE_OVER')
+          "
           :label="$t('SUPERVISION.MODE_REPLY')"
           :disabled="!isMine"
           :faded="isPrivate"

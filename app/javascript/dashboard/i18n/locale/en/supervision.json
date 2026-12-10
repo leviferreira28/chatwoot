@@ -24,6 +24,58 @@
     "REPLY_NEEDS_TAKE_OVER": "Take the conversation over to reply to the customer",
     "PRIVATE_PLACEHOLDER": "Private note, only agents see it",
     "REPLY_PLACEHOLDER": "Message to the customer",
-    "SEND_ERROR": "Could not send the message"
+    "SEND_ERROR": "Could not send the message",
+    "TABS": {
+      "CONVERSATIONS": "Conversations",
+      "AGENTS": "Agents"
+    },
+    "AGENTS": {
+      "STATES": {
+        "PAUSED": "On break",
+        "ONLINE": "Online",
+        "BUSY": "Busy",
+        "OFFLINE": "Offline"
+      },
+      "STATE_COUNT": "{count} {state}",
+      "EXCEEDED_COUNT": "{count} break(s) over the limit",
+      "COLUMNS": {
+        "AGENT": "Agent",
+        "STATUS": "Status",
+        "OPEN": "Open",
+        "WAITING": "Waiting",
+        "LONGEST_WAIT": "Longest wait",
+        "RESOLVED_TODAY": "Resolved today",
+        "FIRST_RESPONSE": "First response (today's average)",
+        "LAST_ACTIVITY": "Last activity",
+        "ACTIONS": "Actions"
+      },
+      "PAUSE_INFO": "{reason} for {minutes} min",
+      "PAUSE_LIMIT": "(limit {limit} min)",
+      "MINUTES": "{minutes} min",
+      "END_PAUSE": "End break",
+      "TAKE_OVER_ALL": "Take over all conversations",
+      "TRANSFER_ALL": "Transfer all conversations",
+      "TAKE_OVER": "Take over",
+      "TRANSFER": "Transfer",
+      "NO_CONVERSATIONS": "No open conversations with this agent",
+      "TAKEN_OVER": "{count} conversation(s) now yours",
+      "PAUSE_ENDED": "{name}'s break ended",
+      "PAUSE_END_ERROR": "Could not end the break",
+      "NONE": "—",
+      "CONVERSATION_NUMBER": "#{id}"
+    },
+    "TRANSFER": {
+      "TITLE": "Transfer {count} conversation(s)",
+      "CONFIRM": "Transfer",
+      "TO_AGENT": "To an agent",
+      "TO_TEAM": "To a team",
+      "TO_QUEUE": "Back to the queue",
+      "PICK_AGENT": "Choose the agent",
+      "PICK_TEAM": "Choose the team",
+      "AGENT_OPTION": "{name} · {state} · {open} open",
+      "QUEUE_HINT": "The conversations lose their agent, stay in their team, and automatic assignment hands them to whoever is free.",
+      "DONE": "{count} conversation(s) transferred",
+      "ERROR": "Could not transfer"
+    }
   }
 }

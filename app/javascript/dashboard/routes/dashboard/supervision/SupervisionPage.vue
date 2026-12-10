@@ -5,10 +5,12 @@ import { useIntervalFn } from '@vueuse/core';
 import { useRoute, useRouter } from 'vue-router';
 import { useStore, useMapGetter } from 'dashboard/composables/store';
 import ConversationAPI from 'dashboard/api/inbox/conversation';
+import TeamsAPI from 'dashboard/api/teams';
 import { useAbortableRequest } from 'dashboard/composables/useAbortableRequest';
 import {
   LONG_WAIT_MINUTES,
   UNASSIGNED,
+  buildAgentRows,
   buildSupervisionFilter,
   summarizeByAgent,
   waitingMinutes,
@@ -16,6 +18,8 @@ import {
 import Select from 'dashboard/components-next/select/Select.vue';
 import Avatar from 'dashboard/components-next/avatar/Avatar.vue';
 import ConversationWatch from './ConversationWatch.vue';
+import SupervisionAgents from './SupervisionAgents.vue';
+import TransferDialog from './TransferDialog.vue';
 
 // Every open conversation of the account, refreshed every few seconds, for supervisors
 const LIST_REFRESH_MS = 5000;
@@ -24,6 +28,9 @@ const ALL = '';
 // The filter API pages by 25; a few pages cover a supervisor's live queue
 const PAGE_SIZE = 25;
 const MAX_PAGES = 8;
+// A bulk move runs in the background; the list refreshes once it has had time to finish
+const AFTER_BULK_REFRESH_MS = 1500;
+const TABS = { CONVERSATIONS: 'conversations', AGENTS: 'agents' };
 
 const { t } = useI18n();
 const route = useRoute();
@@ -40,6 +47,9 @@ const assigneeId = ref(ALL);
 const inboxId = ref(ALL);
 const teamId = ref(ALL);
 const { run: runRequest } = useAbortableRequest();
+const activeTab = ref(TABS.CONVERSATIONS);
+const teamMemberIds = ref(null);
+const transferDialogRef = ref(null);
 
 const selectedId = computed(() =>
   route.params.conversationId ? Number(route.params.conversationId) : null
@@ -48,7 +58,8 @@ const selectedConversation = computed(() =>
   conversations.value.find(item => item.id === selectedId.value)
 );
 
-const inboxName = id => inboxes.value.find(inbox => inbox.id === id)?.name || '';
+const inboxName = id =>
+  inboxes.value.find(inbox => inbox.id === id)?.name || '';
 
 const agentOptions = computed(() => [
   { value: ALL, label: t('SUPERVISION.ALL_AGENTS') },
@@ -80,6 +91,19 @@ const stats = computed(() => ({
 }));
 
 const agentSummary = computed(() => summarizeByAgent(conversations.value));
+
+const agentRows = computed(() =>
+  buildAgentRows({
+    agents: agents.value,
+    conversations: conversations.value,
+    nowMs: now.value,
+  })
+);
+
+const tabLabels = computed(() => ({
+  [TABS.CONVERSATIONS]: t('SUPERVISION.TABS.CONVERSATIONS'),
+  [TABS.AGENTS]: t('SUPERVISION.TABS.AGENTS'),
+}));
 
 const fetchConversations = async () => {
   try {
@@ -122,10 +146,41 @@ const filterByAgent = id => {
   assigneeId.value = assigneeId.value === id ? ALL : id;
 };
 
+const refreshAfterBulk = () => {
+  setTimeout(fetchConversations, AFTER_BULK_REFRESH_MS);
+};
+
+const openTransfer = conversation => {
+  transferDialogRef.value.open({
+    ids: [conversation.id],
+    fromAgentId: conversation.meta?.assignee?.id || null,
+  });
+};
+
+// The agents tab looks at everyone's load, so it drops the agent filter
+const selectTab = tab => {
+  activeTab.value = tab;
+  if (tab === TABS.AGENTS) assigneeId.value = ALL;
+};
+
+const loadTeamMembers = async () => {
+  if (!teamId.value) {
+    teamMemberIds.value = null;
+    return;
+  }
+  try {
+    const response = await TeamsAPI.getAgents({ teamId: teamId.value });
+    teamMemberIds.value = response.data.map(member => member.id);
+  } catch (error) {
+    teamMemberIds.value = null;
+  }
+};
+
 watch([assigneeId, inboxId, teamId], () => {
   isLoading.value = true;
   fetchConversations();
 });
+watch(teamId, loadTeamMembers);
 
 useIntervalFn(fetchConversations, LIST_REFRESH_MS);
 useIntervalFn(() => {
@@ -152,7 +207,27 @@ onMounted(() => {
           </p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <Select v-model="assigneeId" :options="agentOptions" />
+          <div class="flex gap-1 p-0.5 rounded-lg bg-n-alpha-2">
+            <button
+              v-for="tab in Object.values(TABS)"
+              :key="tab"
+              type="button"
+              class="px-3 py-1 rounded-md text-label-small"
+              :class="
+                activeTab === tab
+                  ? 'bg-n-surface-1 text-n-slate-12 shadow-sm'
+                  : 'text-n-slate-11 hover:text-n-slate-12'
+              "
+              @click="selectTab(tab)"
+            >
+              {{ tabLabels[tab] }}
+            </button>
+          </div>
+          <Select
+            v-if="activeTab === TABS.CONVERSATIONS"
+            v-model="assigneeId"
+            :options="agentOptions"
+          />
           <Select v-model="inboxId" :options="inboxOptions" />
           <Select v-model="teamId" :options="teamOptions" />
         </div>
@@ -178,25 +253,36 @@ onMounted(() => {
             })
           }}
         </span>
-        <button
-          v-for="agent in agentSummary"
-          :key="agent.id"
-          type="button"
-          class="px-2.5 py-1 rounded-lg text-label-small outline outline-1 -outline-offset-1"
-          :class="
-            assigneeId === agent.id
-              ? 'outline-n-brand text-n-brand'
-              : 'outline-n-weak text-n-slate-11 hover:text-n-slate-12'
-          "
-          @click="filterByAgent(agent.id)"
-        >
-          {{ agent.name }} · {{ agent.count }}
-        </button>
+        <template v-if="activeTab === TABS.CONVERSATIONS">
+          <button
+            v-for="agent in agentSummary"
+            :key="agent.id"
+            type="button"
+            class="px-2.5 py-1 rounded-lg text-label-small outline outline-1 -outline-offset-1"
+            :class="
+              assigneeId === agent.id
+                ? 'outline-n-brand text-n-brand'
+                : 'outline-n-weak text-n-slate-11 hover:text-n-slate-12'
+            "
+            @click="filterByAgent(agent.id)"
+          >
+            {{ agent.name }} · {{ agent.count }}
+          </button>
+        </template>
       </div>
     </header>
 
     <div class="flex flex-1 min-h-0">
+      <SupervisionAgents
+        v-if="activeTab === TABS.AGENTS"
+        :conversations="conversations"
+        :now="now"
+        :team-member-ids="teamMemberIds"
+        @select-conversation="selectConversation"
+        @changed="refreshAfterBulk"
+      />
       <ul
+        v-else
         class="flex flex-col overflow-y-auto min-h-0"
         :class="selectedConversation ? 'w-96 flex-shrink-0' : 'flex-1'"
       >
@@ -266,8 +352,16 @@ onMounted(() => {
         :conversation="selectedConversation"
         :inbox-name="inboxName(selectedConversation.inbox_id)"
         @assigned="fetchConversations"
+        @transfer="openTransfer"
         @close="selectConversation(null)"
       />
     </div>
+
+    <TransferDialog
+      ref="transferDialogRef"
+      :agents="agentRows"
+      :teams="teams"
+      @transferred="refreshAfterBulk"
+    />
   </div>
 </template>

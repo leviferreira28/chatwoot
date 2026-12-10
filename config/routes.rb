@@ -209,6 +209,7 @@ Rails.application.routes.draw do
               resources :messages, only: [:index, :create]
             end
           end
+          resources :supervision_agents, only: [:index]
           resources :agent_pauses, only: [:index, :create] do
             collection do
               get :current
