@@ -458,6 +458,20 @@
       "HOLD_FAILED": "Não foi possível alterar o estado de espera da chamada. Por favor, tente novamente.",
       "VIEW_CHAT_HISTORY": "Ver histórico da conversa",
       "GO_TO_CONVERSATION": "Ir para a conversa"
+    },
+    "CLOSE_DIALOG": {
+      "BUTTON": "Encerrar atendimento",
+      "TITLE": "Encerrar o atendimento #{id} {name}",
+      "CONFIRM": "Encerrar",
+      "DEFAULT": "Encerrar",
+      "DEFAULT_HINT": "Envia a pesquisa de satisfação quando a caixa tem ela ligada.",
+      "FAREWELL": "Encerrar com mensagem de despedida",
+      "FAREWELL_HINT": "Envia a mensagem abaixo ao cliente e depois encerra.",
+      "FAREWELL_DEFAULT": "Seu atendimento foi encerrado. Obrigado por falar com a KzNet!",
+      "DIRECT": "Encerrar direto",
+      "DIRECT_HINT": "Sem avaliação e sem mensagem para o cliente.",
+      "DONE": "Atendimento encerrado",
+      "ERROR": "Não foi possível encerrar o atendimento"
     }
   },
   "EMAIL_TRANSCRIPT": {

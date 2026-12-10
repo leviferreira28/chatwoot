@@ -2,6 +2,11 @@ import { shallowMount } from '@vue/test-utils';
 import ConversationCard from '../ConversationCard.vue';
 
 const marks = { pinned: [], starred: [] };
+const role = { isAdmin: false };
+vi.mock('dashboard/composables/useAdmin', async () => {
+  const { computed } = await import('vue');
+  return { useAdmin: () => ({ isAdmin: computed(() => role.isAdmin) }) };
+});
 vi.mock('dashboard/composables/useConversationMarks', () => ({
   useConversationMarks: () => ({
     isPinned: id => marks.pinned.includes(id),
@@ -92,5 +97,27 @@ describe('ConversationCard', () => {
     expect(icons).toContain('i-ri-star-fill');
     marks.pinned = [];
     marks.starred = [];
+  });
+
+  it('shows the close button to administrators and emits it', async () => {
+    role.isAdmin = true;
+    const wrapper = mountComponent({ status: 'open' }, {}, { canClose: true });
+    const closeIcon = wrapper
+      .findAllComponents({ name: 'Icon' })
+      .find(icon => icon.props('icon') === 'i-lucide-circle-x');
+
+    await closeIcon.element.parentElement.click();
+
+    expect(wrapper.emitted('closeConversation')).toHaveLength(1);
+    role.isAdmin = false;
+  });
+
+  it('hides the close button from agents', () => {
+    const wrapper = mountComponent({ status: 'open' }, {}, { canClose: true });
+    const icons = wrapper
+      .findAllComponents({ name: 'Icon' })
+      .map(icon => icon.props('icon'));
+
+    expect(icons).not.toContain('i-lucide-circle-x');
   });
 });

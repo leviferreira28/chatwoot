@@ -174,8 +174,16 @@ class Api::V1::Accounts::ConversationsController < Api::V1::Accounts::BaseContro
   end
 
   def set_conversation_status
+    apply_close_options if params[:status] == 'resolved' && Current.user.is_a?(User)
     @conversation.status = params[:status]
     @conversation.snoozed_until = parse_date_time(params[:snoozed_until].to_s) if params[:snoozed_until]
+  end
+
+  def apply_close_options
+    Conversations::CloseOptionsService.new(
+      conversation: @conversation, user: Current.user,
+      mode: params[:close_mode].presence || 'default', farewell_message: params[:farewell_message]
+    ).perform
   end
 
   def handle_human_open

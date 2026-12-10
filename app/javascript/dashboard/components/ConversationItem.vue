@@ -40,6 +40,7 @@ const markAsRead = inject('markAsRead');
 const assignPriority = inject('assignPriority');
 const isConversationSelected = inject('isConversationSelected');
 const deleteConversation = inject('deleteConversation');
+const openCloseConversation = inject('openCloseConversation', null);
 
 // --- Context menu state (shared by both layouts) ---
 const showContextMenu = ref(false);
@@ -154,6 +155,18 @@ const onTogglePin = () => {
   closeContextMenu();
 };
 
+const onToggleRead = () => {
+  if (props.source.unread_count > 0) {
+    markAsRead(props.source.id);
+  } else {
+    markAsUnread(props.source.id);
+  }
+};
+
+const onCloseConversation = () => {
+  openCloseConversation?.(props.source);
+};
+
 const onToggleStar = () => {
   toggleStar(props.source.id);
   closeContextMenu();
@@ -233,8 +246,12 @@ const onDeleteConversation = () => {
     :is-active-chat="isActiveChat"
     :show-assignee="showAssignee"
     :show-inbox-name="showInboxName"
+    :can-close="!!openCloseConversation"
     @click="onCardClick"
     @contextmenu="openContextMenu"
+    @toggle-pin="onTogglePin"
+    @toggle-read="onToggleRead"
+    @close-conversation="onCloseConversation"
     @select-conversation="selectConversation"
     @de-select-conversation="deSelectConversation"
   />

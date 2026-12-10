@@ -13,6 +13,7 @@ import VoiceCallStatus from './VoiceCallStatus.vue';
 import Checkbox from 'dashboard/components-next/checkbox/Checkbox.vue';
 import ChannelIcon from 'dashboard/components-next/icon/ChannelIcon.vue';
 import { useConversationMarks } from 'dashboard/composables/useConversationMarks';
+import { useAdmin } from 'dashboard/composables/useAdmin';
 
 const props = defineProps({
   chat: { type: Object, required: true },
@@ -25,6 +26,7 @@ const props = defineProps({
   showInboxName: { type: Boolean, default: false },
   hideThumbnail: { type: Boolean, default: false },
   compact: { type: Boolean, default: false },
+  canClose: { type: Boolean, default: false },
 });
 
 const emit = defineEmits([
@@ -32,10 +34,17 @@ const emit = defineEmits([
   'contextmenu',
   'selectConversation',
   'deSelectConversation',
+  'togglePin',
+  'toggleRead',
+  'closeConversation',
 ]);
 
 const hovered = ref(false);
 const { isPinned, isStarred, toggleStar } = useConversationMarks();
+const { isAdmin } = useAdmin();
+const showCloseButton = computed(
+  () => props.canClose && isAdmin.value && props.chat.status !== 'resolved'
+);
 
 const pinned = computed(() => isPinned(props.chat.id));
 const starred = computed(() => isStarred(props.chat.id));
@@ -244,10 +253,51 @@ watch(
         <span
           class="flex items-center gap-1 ml-auto font-normal leading-4 text-xxs"
         >
+          <span class="hidden items-center gap-1 group-hover:flex">
+            <button
+              type="button"
+              class="flex items-center text-n-slate-10 hover:text-n-slate-12"
+              :title="
+                pinned
+                  ? $t('CONVERSATION.CARD_CONTEXT_MENU.UNPIN')
+                  : $t('CONVERSATION.CARD_CONTEXT_MENU.PIN')
+              "
+              @click.stop="emit('togglePin')"
+            >
+              <Icon
+                :icon="pinned ? 'i-ri-unpin-line' : 'i-ri-pushpin-2-line'"
+                class="size-3.5"
+              />
+            </button>
+            <button
+              type="button"
+              class="flex items-center text-n-slate-10 hover:text-n-slate-12"
+              :title="
+                hasUnread
+                  ? $t('CONVERSATION.CARD_CONTEXT_MENU.MARK_AS_READ')
+                  : $t('CONVERSATION.CARD_CONTEXT_MENU.MARK_AS_UNREAD')
+              "
+              @click.stop="emit('toggleRead')"
+            >
+              <Icon
+                :icon="hasUnread ? 'i-lucide-mail-open' : 'i-lucide-mail'"
+                class="size-3.5"
+              />
+            </button>
+            <button
+              v-if="showCloseButton"
+              type="button"
+              class="flex items-center text-n-ruby-9 hover:text-n-ruby-11"
+              :title="$t('CONVERSATION.CLOSE_DIALOG.BUTTON')"
+              @click.stop="emit('closeConversation')"
+            >
+              <Icon icon="i-lucide-circle-x" class="size-3.5" />
+            </button>
+          </span>
           <Icon
             v-if="pinned"
             icon="i-ri-pushpin-2-fill"
-            class="size-3 text-n-slate-10"
+            class="size-3 text-n-slate-10 group-hover:hidden"
           />
           <button
             type="button"

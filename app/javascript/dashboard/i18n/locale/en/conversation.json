@@ -472,6 +472,20 @@
       "HOLD_FAILED": "Couldn't update the hold. Please try again.",
       "VIEW_CHAT_HISTORY": "View chat history",
       "GO_TO_CONVERSATION": "Go to conversation thread"
+    },
+    "CLOSE_DIALOG": {
+      "BUTTON": "Close conversation",
+      "TITLE": "Close conversation #{id} {name}",
+      "CONFIRM": "Close",
+      "DEFAULT": "Close",
+      "DEFAULT_HINT": "Sends the satisfaction survey when the inbox has it turned on.",
+      "FAREWELL": "Close with a farewell message",
+      "FAREWELL_HINT": "Sends the message below to the customer, then closes.",
+      "FAREWELL_DEFAULT": "Your conversation has been closed. Thank you for contacting us!",
+      "DIRECT": "Close directly",
+      "DIRECT_HINT": "No survey and no message to the customer.",
+      "DONE": "Conversation closed",
+      "ERROR": "Could not close the conversation"
     }
   },
   "EMAIL_TRANSCRIPT": {

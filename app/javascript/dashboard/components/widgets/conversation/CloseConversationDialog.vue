@@ -1,0 +1,130 @@
+<script setup>
+import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useAlert } from 'dashboard/composables';
+import { useAdmin } from 'dashboard/composables/useAdmin';
+import ConversationApi from 'dashboard/api/inbox/conversation';
+import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
+import Icon from 'dashboard/components-next/icon/Icon.vue';
+
+// Closes a conversation from the list: the usual way (with the satisfaction survey
+// when the inbox has it), with a farewell message, or directly (administrators)
+const { t } = useI18n();
+const { isAdmin } = useAdmin();
+
+const dialogRef = ref(null);
+const conversation = ref(null);
+const mode = ref('default');
+const farewellMessage = ref('');
+const isSaving = ref(false);
+
+const options = computed(() => [
+  {
+    key: 'default',
+    icon: 'i-lucide-check-check',
+    title: t('CONVERSATION.CLOSE_DIALOG.DEFAULT'),
+    hint: t('CONVERSATION.CLOSE_DIALOG.DEFAULT_HINT'),
+  },
+  {
+    key: 'farewell',
+    icon: 'i-lucide-hand',
+    title: t('CONVERSATION.CLOSE_DIALOG.FAREWELL'),
+    hint: t('CONVERSATION.CLOSE_DIALOG.FAREWELL_HINT'),
+  },
+  ...(isAdmin.value
+    ? [
+        {
+          key: 'direct',
+          icon: 'i-lucide-circle-x',
+          title: t('CONVERSATION.CLOSE_DIALOG.DIRECT'),
+          hint: t('CONVERSATION.CLOSE_DIALOG.DIRECT_HINT'),
+        },
+      ]
+    : []),
+]);
+
+const isReady = computed(
+  () => mode.value !== 'farewell' || farewellMessage.value.trim().length > 0
+);
+
+const open = chat => {
+  conversation.value = chat;
+  mode.value = 'default';
+  farewellMessage.value = t('CONVERSATION.CLOSE_DIALOG.FAREWELL_DEFAULT');
+  dialogRef.value.open();
+};
+
+const close = async () => {
+  if (!isReady.value) return;
+  isSaving.value = true;
+  try {
+    await ConversationApi.toggleStatus({
+      conversationId: conversation.value.id,
+      status: 'resolved',
+      closeMode: mode.value,
+      farewellMessage:
+        mode.value === 'farewell' ? farewellMessage.value : undefined,
+    });
+    useAlert(t('CONVERSATION.CLOSE_DIALOG.DONE'));
+    dialogRef.value.close();
+  } catch (error) {
+    useAlert(t('CONVERSATION.CLOSE_DIALOG.ERROR'));
+  } finally {
+    isSaving.value = false;
+  }
+};
+
+defineExpose({ open });
+</script>
+
+<template>
+  <Dialog
+    ref="dialogRef"
+    :title="
+      $t('CONVERSATION.CLOSE_DIALOG.TITLE', {
+        id: conversation?.id,
+        name: conversation?.meta?.sender?.name || '',
+      })
+    "
+    :confirm-button-label="$t('CONVERSATION.CLOSE_DIALOG.CONFIRM')"
+    :disable-confirm-button="!isReady"
+    :is-loading="isSaving"
+    width="md"
+    @confirm="close"
+  >
+    <div class="flex flex-col gap-2">
+      <button
+        v-for="option in options"
+        :key="option.key"
+        type="button"
+        class="flex items-start gap-3 p-3 text-start rounded-xl outline outline-1 transition-colors"
+        :class="
+          mode === option.key
+            ? 'outline-n-brand bg-n-brand/10'
+            : 'outline-n-weak hover:bg-n-alpha-1'
+        "
+        @click="mode = option.key"
+      >
+        <Icon
+          :icon="option.icon"
+          class="size-5 mt-0.5 flex-shrink-0"
+          :class="mode === option.key ? 'text-n-brand' : 'text-n-slate-11'"
+        />
+        <span class="flex flex-col">
+          <span class="text-body-main font-medium text-n-slate-12">
+            {{ option.title }}
+          </span>
+          <span class="text-label-small text-n-slate-11">
+            {{ option.hint }}
+          </span>
+        </span>
+      </button>
+      <textarea
+        v-if="mode === 'farewell'"
+        v-model="farewellMessage"
+        rows="3"
+        class="!mb-0 mt-1"
+      />
+    </div>
+  </Dialog>
+</template>

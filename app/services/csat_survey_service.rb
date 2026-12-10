@@ -23,8 +23,9 @@ class CsatSurveyService
     conversation_allows_csat? && csat_enabled? && !csat_already_sent? && csat_allowed_by_survey_rules?
   end
 
+  # Closed directly by an administrator: no survey
   def conversation_allows_csat?
-    conversation.resolved? && !conversation.tweet?
+    conversation.resolved? && !conversation.tweet? && !conversation.additional_attributes&.dig('skip_csat')
   end
 
   def csat_enabled?

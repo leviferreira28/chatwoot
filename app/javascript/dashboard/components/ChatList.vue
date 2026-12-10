@@ -58,6 +58,7 @@ import {
 import { CONVERSATION_EVENTS } from '../helper/AnalyticsHelper/events';
 import { ASSIGNEE_TYPE_TAB_PERMISSIONS } from 'dashboard/constants/permissions.js';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
+import CloseConversationDialog from './widgets/conversation/CloseConversationDialog.vue';
 import {
   useConversationMarks,
   sortPinnedFirst,
@@ -959,6 +960,10 @@ provide('markAsRead', markAsRead);
 provide('assignPriority', assignPriority);
 provide('isConversationSelected', isConversationSelected);
 provide('deleteConversation', handleDelete);
+const closeConversationDialog = ref(null);
+provide('openCloseConversation', chat =>
+  closeConversationDialog.value.open(chat)
+);
 
 watch(activeTeam, () => resetAndFetchData());
 
@@ -1036,6 +1041,7 @@ watch(appliedFilters, () => resetBulkActions());
       @close="onCloseDeleteFoldersModal"
     />
 
+    <CloseConversationDialog ref="closeConversationDialog" />
     <ChatTypeTabs
       v-if="!hasAppliedFiltersOrActiveFolders"
       :items="chatTypeTabItems"

@@ -56,6 +56,14 @@ describe CsatSurveyService do
         expect(Conversations::ActivityMessageJob).not_to have_received(:perform_later)
       end
 
+      it 'does nothing when an administrator closed the conversation directly' do
+        conversation.update!(additional_attributes: { 'skip_csat' => true })
+
+        service.perform
+
+        expect(MessageTemplates::Template::CsatSurvey).not_to have_received(:new)
+      end
+
       it 'does nothing when CSAT survey is not enabled' do
         inbox.update(csat_survey_enabled: false)
 
