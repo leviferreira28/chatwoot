@@ -250,6 +250,7 @@ en:
       phone_info_fetch_failed: 'Failed to fetch phone number information. Please try again.'
       phone_number_already_exists: 'Channel already exists for this phone number: %{phone_number}, please contact support if the error persists'
       message_outside_messaging_window: 'Message not sent because the WhatsApp 24-hour customer service window is closed and no template parameters were provided. Send an approved template message instead.'
+      hybrid_unavailable: 'Message not sent: the unofficial WhatsApp of hybrid mode failed (%{error}) and the 24-hour window of the official API is closed. Send an approved template message or reconnect the QR code.'
       authentication_template_requires_phone: 'Authentication templates require a WhatsApp phone number and cannot be sent to a BSUID-only contact.'
       template_category_required_for_bsuid: 'Template category could not be verified for this BSUID-only contact.'
       contact_info_request:
@@ -807,6 +808,11 @@ en:
       conversation_not_found: 'Conversation not found in this account'
       too_many_files: 'Send at most %{count} files per message'
       invalid_room_type: 'Room type must be direct or group'
+  evolution_go:
+    errors:
+      not_configured: 'The unofficial WhatsApp server (Evolution Go) is not set up on this installation'
+      unreachable: 'Could not reach the unofficial WhatsApp server: %{error}'
+      http: 'The unofficial WhatsApp server answered with error %{code}'
   hubsoft:
     errors:
       base_url: 'Use the HubSoft API address starting with https://'

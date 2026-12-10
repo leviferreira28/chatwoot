@@ -11,6 +11,7 @@ class Whatsapp::SendOnWhatsappService < Base::SendOnChannelService
       return send_template_message
     end
     return send_contact_info_request if contact_info_request?
+    return Whatsapp::HybridSendService.new(message: message).perform if channel.hybrid?
 
     return send_session_message if message.conversation.can_reply?
 

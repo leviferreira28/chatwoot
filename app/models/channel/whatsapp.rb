@@ -15,9 +15,11 @@
 #  created_at                     :datetime         not null
 #  updated_at                     :datetime         not null
 #  account_id                     :integer          not null
+#  hybrid_transport_inbox_id      :bigint
 #
 # Indexes
 #
+#  index_channel_whatsapp_on_hybrid_transport_inbox_id       (hybrid_transport_inbox_id)
 #  index_channel_whatsapp_on_phone_number                    (phone_number) UNIQUE
 #  index_channel_whatsapp_on_phone_number_health_checked_at  (phone_number_health_checked_at)
 #
@@ -29,6 +31,10 @@ class Channel::Whatsapp < ApplicationRecord
   self.table_name = 'channel_whatsapp'
   EDITABLE_ATTRS = [:phone_number, :provider, { provider_config: {} }].freeze
   encrypts :business_management_token if Chatwoot.encryption_configured?
+
+  # Hybrid mode: an unofficial WhatsApp inbox on the same number carries this inbox's
+  # outgoing messages (see Whatsapp::HybridSendService)
+  belongs_to :hybrid_transport_inbox, class_name: 'Inbox', optional: true
 
   # default at the moment is 360dialog lets change later.
   PROVIDERS = %w[default whatsapp_cloud].freeze
@@ -130,6 +136,21 @@ class Channel::Whatsapp < ApplicationRecord
     manual_cloud_setup? && provider_config['app_secret'].blank?
   end
 
+  def hybrid?
+    hybrid_transport_inbox_id.present?
+  end
+
+  # Turns hybrid mode on with the given unofficial inbox, or off with nil. Saved without the
+  # other validations, which re-check the Meta credentials remotely and have nothing to do
+  # with this setting.
+  def assign_hybrid_transport!(transport_inbox)
+    self.hybrid_transport_inbox = transport_inbox
+    validate_hybrid_transport
+    raise ActiveRecord::RecordInvalid, self if errors.any?
+
+    save!(validate: false)
+  end
+
   def mark_message_templates_updated
     # rubocop:disable Rails/SkipsModelValidations
     update_column(:message_templates_last_updated, Time.zone.now)
@@ -170,6 +191,15 @@ class Channel::Whatsapp < ApplicationRecord
                                          else
                                            OpenSSL::HMAC.hexdigest('SHA256', Rails.application.secret_key_base, "whatsapp_webhook_token:#{id}")
                                          end
+  end
+
+  def validate_hybrid_transport
+    return if hybrid_transport_inbox.nil?
+
+    errors.add(:hybrid_transport_inbox, 'requires a WhatsApp Cloud inbox') unless provider == 'whatsapp_cloud'
+    return if hybrid_transport_inbox.account_id == account_id && hybrid_transport_inbox.evolution_go_connection.present?
+
+    errors.add(:hybrid_transport_inbox, 'must be an unofficial WhatsApp inbox of the same account')
   end
 
   def validate_provider_config

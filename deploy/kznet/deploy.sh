@@ -18,7 +18,9 @@ CHATWOOT_DOMAIN="$(read_env CHATWOOT_DOMAIN)"
 # Postgres and redis get only their passwords, so other edits to ENV_FILE don't restart them
 POSTGRES_PASSWORD="$(read_env POSTGRES_PASSWORD)"
 REDIS_PASSWORD="$(read_env REDIS_PASSWORD)"
-export IMAGE ENV_FILE CHATWOOT_DOMAIN POSTGRES_PASSWORD REDIS_PASSWORD
+# Evolution Go (unofficial WhatsApp) shares the server key with rails/sidekiq
+EVOLUTION_GO_API_KEY="$(read_env EVOLUTION_GO_API_KEY)"
+export IMAGE ENV_FILE CHATWOOT_DOMAIN POSTGRES_PASSWORD REDIS_PASSWORD EVOLUTION_GO_API_KEY
 
 if ! docker service inspect "${STACK}_postgres" >/dev/null 2>&1; then
   echo "Primeira implantação: subindo só postgres e redis."

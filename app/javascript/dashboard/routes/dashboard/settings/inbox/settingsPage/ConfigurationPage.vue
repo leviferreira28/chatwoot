@@ -17,6 +17,8 @@ import TextArea from 'next/textarea/TextArea.vue';
 import { sanitizeAllowedDomains } from 'dashboard/helper/URLHelper';
 import WhatsappBusinessManagementToken from './WhatsappBusinessManagementToken.vue';
 import HmacSecretKey from './components/HmacSecretKey.vue';
+import EvolutionGoConnection from 'dashboard/components-next/evolutionGo/EvolutionGoConnection.vue';
+import HybridModeSettings from 'dashboard/components-next/evolutionGo/HybridModeSettings.vue';
 
 export default {
   components: {
@@ -30,6 +32,8 @@ export default {
     TextArea,
     WhatsappBusinessManagementToken,
     HmacSecretKey,
+    EvolutionGoConnection,
+    HybridModeSettings,
   },
   mixins: [inboxMixin],
   props: {
@@ -359,6 +363,7 @@ export default {
     </SettingsAccordion>
   </div>
   <div v-else-if="isAPIInbox">
+    <EvolutionGoConnection :inbox-id="inbox.id" />
     <SettingsFieldSection
       :label="$t('INBOX_MGMT.SETTINGS_POPUP.INBOX_IDENTIFIER')"
       :help-text="$t('INBOX_MGMT.SETTINGS_POPUP.INBOX_IDENTIFIER_SUB_TEXT')"
@@ -417,6 +422,10 @@ export default {
     <SmtpSettings :inbox="inbox" />
   </div>
   <div v-else-if="isAWhatsAppChannel && !isATwilioChannel">
+    <HybridModeSettings
+      v-if="inbox.provider === 'whatsapp_cloud'"
+      :inbox-id="inbox.id"
+    />
     <div v-if="inbox.provider_config">
       <!-- Embedded Signup Section -->
       <template v-if="isEmbeddedSignupWhatsApp">

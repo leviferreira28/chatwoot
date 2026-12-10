@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_09_213507) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_10_003924) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -889,6 +889,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_09_213507) do
     t.jsonb "phone_number_health", default: {}, null: false
     t.datetime "phone_number_health_checked_at"
     t.string "phone_number_health_error", limit: 500
+    t.bigint "hybrid_transport_inbox_id"
+    t.index ["hybrid_transport_inbox_id"], name: "index_channel_whatsapp_on_hybrid_transport_inbox_id"
     t.index ["phone_number_health_checked_at"], name: "index_channel_whatsapp_on_phone_number_health_checked_at"
     t.index ["phone_number"], name: "index_channel_whatsapp_on_phone_number", unique: true
   end
@@ -1474,6 +1476,22 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_09_213507) do
     t.index ["inbox_id", "name", "template_type", "locale"], name: "index_email_templates_on_inbox_scope", unique: true, where: "(inbox_id IS NOT NULL)"
     t.index ["inbox_id"], name: "index_email_templates_on_inbox_id"
     t.index ["name", "template_type", "locale"], name: "index_email_templates_on_installation_scope", unique: true, where: "(account_id IS NULL) AND (inbox_id IS NULL)"
+  end
+
+  create_table "evolution_go_connections", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "inbox_id", null: false
+    t.string "instance_id"
+    t.text "instance_token", null: false
+    t.string "webhook_token", null: false
+    t.string "status", default: "disconnected", null: false
+    t.string "phone_number"
+    t.datetime "connected_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_evolution_go_connections_on_account_id"
+    t.index ["inbox_id"], name: "index_evolution_go_connections_on_inbox_id", unique: true
+    t.index ["webhook_token"], name: "index_evolution_go_connections_on_webhook_token", unique: true
   end
 
   create_table "folders", force: :cascade do |t|

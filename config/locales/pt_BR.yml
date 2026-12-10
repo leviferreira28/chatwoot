@@ -223,6 +223,7 @@ pt_BR:
       phone_info_fetch_failed: 'Falha ao obter a informação do número de telefone. Por favor, tente novamente.'
       phone_number_already_exists: 'Já existe um canal para este número de telefone: %{phone_number}. Entre em contato com o suporte se o erro persistir'
       message_outside_messaging_window: 'A mensagem não foi enviada porque a janela de atendimento de 24 horas do WhatsApp foi encerrada e nenhum parâmetro de modelo foi fornecido. Envie uma mensagem de modelo aprovada.'
+      hybrid_unavailable: 'Mensagem não enviada: o WhatsApp não oficial do modo híbrido falhou (%{error}) e a janela de 24 horas da API oficial está encerrada. Envie um modelo aprovado ou reconecte o QR Code.'
       authentication_template_requires_phone: 'Os modelos de autenticação exigem um número de telefone do WhatsApp e não podem ser enviados a um contato que tenha apenas BSUID.'
       template_category_required_for_bsuid: 'Não foi possível verificar a categoria do modelo para este contato que tem apenas BSUID.'
       contact_info_request:
@@ -800,6 +801,11 @@ pt_BR:
     errors:
       image_too_big: 'As imagens devem ter até 1 MB'
       image_type: 'Use uma imagem PNG, JPEG ou WebP'
+  evolution_go:
+    errors:
+      not_configured: 'O servidor do WhatsApp não oficial (Evolution Go) não está configurado nesta instalação'
+      unreachable: 'Não foi possível falar com o servidor do WhatsApp não oficial: %{error}'
+      http: 'O servidor do WhatsApp não oficial respondeu com erro %{code}'
   hubsoft:
     errors:
       base_url: 'Use o endereço da API do HubSoft começando com https://'

@@ -65,6 +65,20 @@ git pull
 ./deploy.sh kznet/chatwoot:<novo-sha>   # migra com a imagem nova antes de trocar rails e sidekiq
 ```
 
+## WhatsApp não oficial (Evolution Go)
+
+A stack sobe o serviço `evolution-go` (imagem fixada em `evoapicloud/evolution-go:0.7.3`;
+troque com `EVOLUTION_GO_IMAGE`). Ele usa o mesmo postgres, nos bancos `evogo_auth` e
+`evogo_users`, que cria sozinho. Num servidor instalado antes disso, acrescente ao
+`/etc/kzchat/kzchat.env` (num terminal à parte):
+
+```
+EVOLUTION_GO_URL=http://evolution-go:8080
+EVOLUTION_GO_API_KEY=<saída de: openssl rand -hex 32>
+```
+
+Depois é só o `./deploy.sh` de sempre.
+
 ## Voltar uma versão
 
 ```sh

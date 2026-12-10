@@ -44,8 +44,22 @@ class Whatsapp::IncomingMessageBaseService
 
     ActiveRecord::Base.transaction do
       set_conversation
+      next if hybrid_echo_claimed?
+
       create_messages
     end
+  end
+
+  # In hybrid mode the echo of a message sent through the unofficial session is that same
+  # message, which is already in the conversation
+  def hybrid_echo_claimed?
+    return false unless outgoing_echo && @inbox.channel.hybrid?
+
+    echo = messages_data.first
+    Whatsapp::HybridEchoMatcher.new(
+      conversation: @conversation, source_id: echo[:id].to_s, content: message_content(echo),
+      media: %w[image audio video document sticker].include?(message_type)
+    ).claim
   end
 
   def process_statuses

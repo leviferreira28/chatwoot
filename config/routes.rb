@@ -196,6 +196,7 @@ Rails.application.routes.draw do
             end
           end
           resource :copilot_setting, only: [:show, :update]
+          resources :evolution_go_inboxes, only: [:create]
           resource :voip_setting, only: [:show, :update] do
             post :regenerate_webhook_token
           end
@@ -424,6 +425,12 @@ Rails.application.routes.draw do
               resource :call_routing, only: [:update], controller: 'inboxes/call_routings'
               resource :whatsapp_call_hours, only: [:show, :update], controller: 'inboxes/whatsapp_call_hours'
             end
+
+            resource :evolution_go_connection, only: [:show], controller: 'inboxes/evolution_go_connections' do
+              post :connect
+              delete :logout
+            end
+            resource :hybrid_mode, only: [:show, :update], controller: 'inboxes/hybrid_modes'
 
             resource :csat_template, only: [:show, :create], controller: 'inbox_csat_templates' do
               post :analyze, on: :collection
@@ -808,6 +815,7 @@ Rails.application.routes.draw do
   post 'webhooks/telegram/:bot_token', to: 'webhooks/telegram#process_payload'
   post 'webhooks/sms/:phone_number', to: 'webhooks/sms#process_payload'
   post 'webhooks/voip', to: 'webhooks/voip#process_payload'
+  post 'webhooks/evolution_go', to: 'webhooks/evolution_go#process_payload'
   get 'webhooks/whatsapp/:phone_number', to: 'webhooks/whatsapp#verify'
   post 'webhooks/whatsapp/:phone_number', to: 'webhooks/whatsapp#process_payload'
   get 'webhooks/instagram', to: 'webhooks/instagram#verify'

@@ -84,10 +84,41 @@ services:
         limits:
           memory: 256M
 
+  # Unofficial WhatsApp (QR code) sessions, reached only by rails/sidekiq on the internal
+  # network. It keeps its data in two extra databases of the same postgres, which it
+  # creates on its first start. Chatwoot shows in the channel settings that it uses
+  # Evolution Go, as its license asks.
+  evolution-go:
+    image: ${EVOLUTION_GO_IMAGE:-evoapicloud/evolution-go:0.7.3}
+    environment:
+      SERVER_PORT: '8080'
+      CLIENT_NAME: kzchat
+      OS_NAME: KzChat
+      GLOBAL_API_KEY: ${EVOLUTION_GO_API_KEY:?defina EVOLUTION_GO_API_KEY}
+      POSTGRES_AUTH_DB: postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/evogo_auth?sslmode=disable
+      POSTGRES_USERS_DB: postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/evogo_users?sslmode=disable
+      DATABASE_SAVE_MESSAGES: 'false'
+      CONNECT_ON_STARTUP: 'true'
+      EVENT_IGNORE_GROUP: 'true'
+      EVENT_IGNORE_STATUS: 'true'
+      WADEBUG: INFO
+      LOGTYPE: console
+    volumes:
+      - evolution_go_data:/app/dbdata
+    networks:
+      - internal
+    deploy:
+      placement:
+        constraints: [node.role == manager]
+      resources:
+        limits:
+          memory: 512M
+
 volumes:
   storage:
   postgres_data:
   redis_data:
+  evolution_go_data:
 
 networks:
   internal:
