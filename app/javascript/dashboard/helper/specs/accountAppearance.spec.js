@@ -16,6 +16,13 @@ describe('accountAppearance helper', () => {
       '--slate-10': '231 244 236',
       '--slate-11': '231 244 236',
       '--slate-12': '231 244 236',
+      '--button-color': '41 66 54',
+    });
+  });
+
+  it('keeps the default buttons when only the background is set', () => {
+    expect(sidebarStyle({ sidebar_background: '#0F2A1D' })).toEqual({
+      '--sidebar-background': '15 42 29',
     });
   });
 });

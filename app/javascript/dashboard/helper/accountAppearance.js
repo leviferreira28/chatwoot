@@ -61,6 +61,20 @@ export const hexToRgbChannels = hex => {
 // Sidebar text shades used by its items, links and icons
 const SIDEBAR_TEXT_VARIABLES = ['--slate-10', '--slate-11', '--slate-12'];
 
+// How much of the text color goes into the search box and buttons on a custom
+// sidebar, so they stand out a little from it
+const SIDEBAR_BUTTON_TEXT_SHARE = 0.12;
+
+const mixChannels = (base, overlay, share) => {
+  const baseValues = base.split(' ').map(Number);
+  const overlayValues = overlay.split(' ').map(Number);
+  return baseValues
+    .map((value, index) =>
+      Math.round(value + (overlayValues[index] - value) * share)
+    )
+    .join(' ');
+};
+
 export const sidebarStyle = appearance => {
   const style = {};
   const background = hexToRgbChannels(appearance?.sidebar_background);
@@ -70,6 +84,14 @@ export const sidebarStyle = appearance => {
     SIDEBAR_TEXT_VARIABLES.forEach(variable => {
       style[variable] = text;
     });
+  }
+  // The search box and buttons are white by default, which hides light text
+  if (background && text) {
+    style['--button-color'] = mixChannels(
+      background,
+      text,
+      SIDEBAR_BUTTON_TEXT_SHARE
+    );
   }
   return style;
 };
