@@ -40,4 +40,10 @@ RSpec.describe Whatsapp::InteractiveMessage do
     expect(described_class.new(buttons).text).to eq("Escolha\n\n1. Financeiro\n2. Suporte")
     expect(described_class.new(buttons)).to be_interactive
   end
+
+  it 'turns the agent name signature into WhatsApp bold for QR code sessions' do
+    signed = build(:message, conversation: conversation, account: account, inbox: inbox, content: "**Ângelo:**\nPor nada!")
+
+    expect(described_class.new(signed).text).to eq("*Ângelo:*\nPor nada!")
+  end
 end

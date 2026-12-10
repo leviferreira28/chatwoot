@@ -11,7 +11,7 @@ class WhatsappQr::MessageSender
     attachments.each_with_index.map do |attachment, index|
       client.send_media(
         number: number, url: attachment.download_url, file_type: attachment.file_type,
-        caption: (message.outgoing_content if index.zero?), filename: attachment.file.filename.to_s
+        caption: (Whatsapp::InteractiveMessage.new(message).whatsapp_content if index.zero?), filename: attachment.file.filename.to_s
       )
     end.last
   end

@@ -106,7 +106,10 @@ describe('useUISettings', () => {
 
   it('fetches signature flag from UI settings correctly', () => {
     const { fetchSignatureFlagFromUISettings } = useUISettings();
-    expect(fetchSignatureFlagFromUISettings('email')).toBe(undefined);
+    expect(fetchSignatureFlagFromUISettings('email')).toBe(true);
+    getUISettingsMock.value.email_signature_enabled = false;
+    expect(fetchSignatureFlagFromUISettings('email')).toBe(false);
+    delete getUISettingsMock.value.email_signature_enabled;
   });
 
   it('returns correct value for isEditorHotKeyEnabled when editor_message_key is configured', () => {
@@ -138,9 +141,7 @@ describe('useUISettings', () => {
       isEditorHotKeyEnabled,
     } = useUISettings();
     expect(isContactSidebarItemOpen('non_existent_key')).toBe(false);
-    expect(fetchSignatureFlagFromUISettings('non_existent_key')).toBe(
-      undefined
-    );
+    expect(fetchSignatureFlagFromUISettings('non_existent_key')).toBe(true);
     expect(isEditorHotKeyEnabled('non_existent_key')).toBe(false);
   });
 });

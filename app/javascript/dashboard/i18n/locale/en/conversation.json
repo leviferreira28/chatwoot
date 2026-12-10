@@ -325,8 +325,8 @@
     },
     "FOOTER": {
       "MESSAGE_SIGN_TOOLTIP": "Message signature",
-      "ENABLE_SIGN_TOOLTIP": "Enable signature",
-      "DISABLE_SIGN_TOOLTIP": "Disable signature",
+      "ENABLE_SIGN_TOOLTIP": "Sign with my name (off)",
+      "DISABLE_SIGN_TOOLTIP": "Sign with my name (on)",
       "MSG_INPUT": "Shift + enter for new line. Start with '/' to select a Canned Response.",
       "PRIVATE_MSG_INPUT": "Shift + enter for new line. This will be visible only to Agents",
       "MESSAGING_RESTRICTED": "You cannot reply to this conversation",

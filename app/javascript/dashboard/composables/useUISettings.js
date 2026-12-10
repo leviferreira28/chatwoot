@@ -100,7 +100,8 @@ const fetchSignatureFlagFromUISettings = (channelType, uiSettings) => {
   if (!channelType) return false;
 
   const slugifiedChannel = slugifyChannel(channelType);
-  return uiSettings.value[`${slugifiedChannel}_signature_enabled`];
+  // KzNet: agents sign with their name unless they turned it off for the channel
+  return uiSettings.value[`${slugifiedChannel}_signature_enabled`] !== false;
 };
 
 /**

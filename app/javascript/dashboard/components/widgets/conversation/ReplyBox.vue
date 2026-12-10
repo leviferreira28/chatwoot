@@ -212,7 +212,6 @@ export default {
   computed: {
     ...mapGetters({
       currentChat: 'getSelectedChat',
-      messageSignature: 'getMessageSignature',
       currentUser: 'getCurrentUser',
       lastEmail: 'getLastEmailInSelectedChat',
       globalConfig: 'globalConfig/get',
@@ -484,8 +483,18 @@ export default {
     isSignatureEnabledForInbox() {
       return !this.isPrivate && this.sendWithSignature;
     },
+    // KzNet signs like ZPRO: the agent's display name in bold on top of the message,
+    // added when it is sent, instead of Chatwoot's signature at the end
+    messageSignature() {
+      return '';
+    },
     isSignatureAvailable() {
-      return !!this.messageSignature;
+      return true;
+    },
+    nameSignature() {
+      const user = this.currentUser || {};
+      const name = (user.display_name || user.name || '').trim();
+      return name ? `**${name}:**` : '';
     },
     sendWithSignature() {
       return this.fetchSignatureFlagFromUISettings(this.channelType);
@@ -923,13 +932,14 @@ export default {
         // To handle both cases, text and attachments are always sent as separate messages.
         const isOnInstagram = this.isAnInstagramChannel;
         const isOnTiktok = this.isATiktokChannel;
+        const outgoingMessage = this.withNameSignature(this.message);
         if ((isOnWhatsApp || isOnInstagram || isOnTiktok) && !this.isPrivate) {
           this.sendMessageAsMultipleMessages(
-            this.message,
+            outgoingMessage,
             copilotAcceptedMessage
           );
         } else {
-          const messagePayload = this.getMessagePayload(this.message);
+          const messagePayload = this.getMessagePayload(outgoingMessage);
           this.sendMessage(
             messagePayload,
             this.message,
@@ -945,6 +955,12 @@ export default {
         this.clearMessage();
         this.hideEmojiPicker();
       }
+    },
+    withNameSignature(message) {
+      if (this.isPrivate || !this.sendWithSignature) return message;
+      if (this.isAnEmailChannel) return message;
+      if (!this.nameSignature || !message?.trim()) return message;
+      return `${this.nameSignature}\n${message}`;
     },
     sendMessageAsMultipleMessages(message, copilotAcceptedMessage = null) {
       const messages = this.getMultipleMessagesPayload(message);

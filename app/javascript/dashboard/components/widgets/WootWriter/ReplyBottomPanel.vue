@@ -330,6 +330,7 @@ export default {
         slate
         faded
         sm
+        :class="{ '!text-n-brand !bg-n-brand/10': sendWithSignature }"
         @click="toggleMessageSignature"
       />
       <NextButton

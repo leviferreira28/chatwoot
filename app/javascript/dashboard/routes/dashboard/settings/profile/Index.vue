@@ -10,7 +10,6 @@ import { parseAPIErrorResponse } from 'dashboard/store/utils/api';
 import { parseBoolean } from '@chatwoot/utils';
 import UserProfilePicture from './UserProfilePicture.vue';
 import UserBasicDetails from './UserBasicDetails.vue';
-import MessageSignature from './MessageSignature.vue';
 import FontSize from './FontSize.vue';
 import UserLanguageSelect from './UserLanguageSelect.vue';
 import ChangePassword from './ChangePassword.vue';
@@ -31,7 +30,6 @@ import {
 
 export default {
   components: {
-    MessageSignature,
     SectionLayout,
     FontSize,
     UserLanguageSelect,
@@ -68,7 +66,6 @@ export default {
       name: '',
       displayName: '',
       email: '',
-      messageSignature: '',
       hotKeys: [
         {
           key: 'enter',
@@ -136,7 +133,6 @@ export default {
       this.email = this.currentUser.email;
       this.avatarUrl = this.currentUser.avatar_url;
       this.displayName = this.currentUser.display_name;
-      this.messageSignature = this.currentUser.message_signature;
     },
     async dispatchUpdate(payload, successMessage, errorMessage) {
       let alertMessage = '';
@@ -176,17 +172,6 @@ export default {
       );
 
       if (hasEmailChanged && success) clearCookiesOnLogout();
-    },
-    async updateSignature(signature) {
-      const payload = { message_signature: signature };
-      let successMessage = this.$t(
-        'PROFILE_SETTINGS.FORM.MESSAGE_SIGNATURE_SECTION.API_SUCCESS'
-      );
-      let errorMessage = this.$t(
-        'PROFILE_SETTINGS.FORM.MESSAGE_SIGNATURE_SECTION.API_ERROR'
-      );
-
-      await this.dispatchUpdate(payload, successMessage, errorMessage);
     },
     updateProfilePicture({ file, url }) {
       this.avatarFile = file;
@@ -280,10 +265,15 @@ export default {
       :title="$t('PROFILE_SETTINGS.FORM.MESSAGE_SIGNATURE_SECTION.TITLE')"
       :description="$t('PROFILE_SETTINGS.FORM.MESSAGE_SIGNATURE_SECTION.NOTE')"
     >
-      <MessageSignature
-        :message-signature="messageSignature"
-        @update-signature="updateSignature"
-      />
+      <p
+        class="mb-0 px-3 py-2 rounded-lg bg-n-alpha-1 text-body-main text-n-slate-12 whitespace-pre-line"
+      >
+        {{
+          $t('PROFILE_SETTINGS.FORM.MESSAGE_SIGNATURE_SECTION.PREVIEW', {
+            name: displayName || name,
+          })
+        }}
+      </p>
     </SectionLayout>
     <SectionLayout
       with-border

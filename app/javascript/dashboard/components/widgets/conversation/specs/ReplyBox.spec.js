@@ -6,7 +6,6 @@ import ReplyBox from '../ReplyBox.vue';
 import WhatsappTemplates from '../WhatsappTemplates/Modal.vue';
 import { emitter } from 'shared/helpers/mitt';
 import { BUS_EVENTS } from 'shared/constants/busEvents';
-import { appendSignature } from 'dashboard/helper/editorHelper';
 
 const CHANNELS = [
   { name: 'WhatsApp Cloud', inbox: { channel_type: 'Channel::Whatsapp' } },
@@ -502,35 +501,6 @@ describe('ReplyBox', () => {
       wrapper.unmount();
     });
 
-    it('keeps the signature after the inserted text', async () => {
-      const signature = 'Regards, Agent';
-      const { wrapper } = mountWith({
-        chat: REPLIABLE,
-        inbox: { channel_type: 'Channel::WebWidget' },
-        uiSettings: { channel_webwidget_signature_enabled: true },
-        signature,
-      });
-      await flushPromises();
-      wrapper.vm.message = appendSignature(
-        'Hello',
-        signature,
-        'Channel::WebWidget'
-      );
-      wrapper.vm.copilot.showEditor.value = true;
-
-      emitter.emit(BUS_EVENTS.INSERT_INTO_RICH_EDITOR, 'Thanks for writing');
-      await nextTick();
-
-      expect(wrapper.vm.message).toBe(
-        appendSignature(
-          'Hello\nThanks for writing',
-          signature,
-          'Channel::WebWidget'
-        )
-      );
-      wrapper.unmount();
-    });
-
     it('strips formatting the channel cannot carry', async () => {
       const { wrapper } = mountWith({
         chat: REPLIABLE,
@@ -694,6 +664,33 @@ describe('ReplyBox', () => {
       expect(wrapper.vm.getMessagePayload('Hello').files).toEqual([
         'signed-pdf',
       ]);
+      wrapper.unmount();
+    });
+  });
+
+  describe('name signature', () => {
+    it('signs public replies with the agent name on top, like ZPRO', async () => {
+      const { wrapper } = mountWith({
+        chat: REPLIABLE,
+        inbox: { channel_type: 'Channel::Api' },
+      });
+      await flushPromises();
+
+      expect(wrapper.vm.withNameSignature('Por nada!')).toBe(
+        '**Agent:**\nPor nada!'
+      );
+      wrapper.unmount();
+    });
+
+    it('does not sign when the agent turned it off for the channel', async () => {
+      const { wrapper } = mountWith({
+        chat: REPLIABLE,
+        inbox: { channel_type: 'Channel::Api' },
+        uiSettings: { channel_api_signature_enabled: false },
+      });
+      await flushPromises();
+
+      expect(wrapper.vm.withNameSignature('Por nada!')).toBe('Por nada!');
       wrapper.unmount();
     });
   });

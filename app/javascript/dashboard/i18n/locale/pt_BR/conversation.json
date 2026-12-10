@@ -311,8 +311,8 @@
     },
     "FOOTER": {
       "MESSAGE_SIGN_TOOLTIP": "Assinatura de mensagem",
-      "ENABLE_SIGN_TOOLTIP": "Ativar assinatura",
-      "DISABLE_SIGN_TOOLTIP": "Desativar assinatura",
+      "ENABLE_SIGN_TOOLTIP": "Assinar com meu nome (desligado)",
+      "DISABLE_SIGN_TOOLTIP": "Assinar com meu nome (ligado)",
       "MSG_INPUT": "Shift + enter para nova linha. Digite '/' para selecionar uma Resposta Pronta.",
       "PRIVATE_MSG_INPUT": "A mensagem será visível apenas para agentes",
       "MESSAGING_RESTRICTED": "Você não pode responder esta conversa",

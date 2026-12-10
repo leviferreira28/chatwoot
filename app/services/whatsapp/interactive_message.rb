@@ -24,8 +24,17 @@ class Whatsapp::InteractiveMessage
     case data['type']
     when 'cta_url' then [body, "#{data['label']}: #{data['url']}"].compact_blank.join("\n\n")
     when 'location' then [location_title, maps_url].compact_blank.join("\n")
-    else message.outgoing_content
+    else whatsapp_content
     end
+  end
+
+  # Text in WhatsApp formatting (**bold** -> *bold*). Official WhatsApp inboxes already
+  # render it; QR code inboxes are API inboxes, whose content goes out as typed.
+  def whatsapp_content
+    content = message.outgoing_content
+    return content if content.blank? || message.inbox.channel_type == 'Channel::Whatsapp'
+
+    Messages::MarkdownRendererService.new(content, 'Channel::Whatsapp', nil).render
   end
 
   private
@@ -35,7 +44,7 @@ class Whatsapp::InteractiveMessage
   end
 
   def body
-    message.outgoing_content
+    whatsapp_content
   end
 
   def interactive(type, action:)
