@@ -93,6 +93,16 @@ pt_BR:
     sessions:
       cannot_revoke_current: Você não pode revogar a sessão atual.
   errors:
+    scheduled_messages:
+      past: precisa ser no futuro
+    ai_logs:
+      details_too_large: estão grandes demais (no máximo 20 KB)
+    conversation_tools:
+      inbox_not_allowed: Você não tem acesso a esta caixa
+      same_inbox: O atendimento já está nesta caixa
+      no_phone: O contato não tem telefone para esta caixa
+      invalid_phone: Digite o número com DDI e DDD, por exemplo +5577999999999
+      no_messages: Escolha as mensagens para encaminhar
     installation_config:
       invalid_dpa_signing_url: 'A URL para assinar o DPA deve ser um link HTTPS para %{host}.'
     bandwidth:
@@ -417,6 +427,7 @@ pt_BR:
       delivery_status:
         error_code: 'Código de erro: %{error_code}'
     activity:
+      inbox_transfer: '%{user} transferiu o atendimento de %{from} para %{to}'
       captain:
         resolved: 'A conversa foi marcada como resolvida por %{user_name} por inatividade'
         resolved_with_reason: 'A conversa foi marcada como resolvida por %{user_name} (%{reason})'

@@ -200,6 +200,7 @@ Rails.application.routes.draw do
           end
           resource :copilot_setting, only: [:show, :update]
           resource :transcription_setting, only: [:show, :update]
+          resources :quick_conversations, only: [:create]
           resources :whatsapp_qr_inboxes, only: [:create]
           resource :voip_setting, only: [:show, :update] do
             post :regenerate_webhook_token
@@ -269,6 +270,12 @@ Rails.application.routes.draw do
               resource :participants, only: [:show, :create, :update, :destroy]
               resource :direct_uploads, only: [:create]
               resource :draft_messages, only: [:show, :update, :destroy]
+              resource :inbox_transfer, only: [:create]
+              resources :scheduled_messages, only: [:index, :create, :destroy]
+              resource :forward, only: [:create]
+              resources :ai_logs, only: [:index, :create]
+              resource :message_marks, only: [:create]
+              resource :ask_ai, only: [:create], controller: 'ask_ai'
               resource :suggestions, only: [] do
                 get :labels
                 get :priority

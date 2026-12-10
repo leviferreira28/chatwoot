@@ -11,13 +11,19 @@ class Whatsapp::SendOnWhatsappService < Base::SendOnChannelService
       return send_template_message
     end
     return send_contact_info_request if contact_info_request?
-    return Whatsapp::HybridSendService.new(message: message).perform if channel.hybrid?
+    return Whatsapp::HybridSendService.new(message: message).perform if channel.hybrid? && !official_interactive?
 
     return send_session_message if message.conversation.can_reply?
 
     message.update!(status: :failed, external_error: I18n.t('errors.whatsapp.message_outside_messaging_window'))
   rescue CustomExceptions::WhatsappContactInfoRequestError => e
     message.update!(status: :failed, external_error: e.message)
+  end
+
+  # Buttons, lists, link buttons and locations only exist on the official API, so in
+  # hybrid mode they go through it while the 24 hour window is open
+  def official_interactive?
+    message.conversation.can_reply? && Whatsapp::InteractiveMessage.new(message).interactive?
   end
 
   def send_contact_info_request

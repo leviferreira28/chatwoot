@@ -1,0 +1,149 @@
+require 'rails_helper'
+
+RSpec.describe 'Conversation tools', type: :request do
+  let(:account) { create(:account) }
+  let(:admin) { create(:user, account: account, role: :administrator) }
+  let(:agent) { create(:user, account: account, role: :agent) }
+  let(:inbox) { create(:inbox, account: account, channel: build(:channel_api, account: account), name: 'Comercial') }
+  let(:other_inbox) { create(:inbox, account: account, channel: build(:channel_api, account: account), name: 'Suporte') }
+  let(:contact) { create(:contact, :with_phone_number, account: account) }
+  let(:contact_inbox) { create(:contact_inbox, contact: contact, inbox: inbox) }
+  let(:conversation) { create(:conversation, account: account, inbox: inbox, contact: contact, contact_inbox: contact_inbox) }
+  let(:base_url) { "/api/v1/accounts/#{account.id}/conversations/#{conversation.display_id}" }
+
+  before { create(:inbox_member, user: agent, inbox: inbox) }
+
+  describe 'inbox transfer' do
+    it 'moves the conversation and its history to the other inbox' do
+      message = create(:message, conversation: conversation, account: account, inbox: inbox)
+
+      post "#{base_url}/inbox_transfer", params: { inbox_id: other_inbox.id }, headers: admin.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:ok)
+      expect(conversation.reload.inbox).to eq(other_inbox)
+      expect(conversation.contact_inbox.inbox).to eq(other_inbox)
+      expect(message.reload.inbox_id).to eq(other_inbox.id)
+      expect(conversation.messages.activity.last.content).to include('Comercial', 'Suporte')
+    end
+
+    it 'refuses an inbox the agent does not belong to' do
+      post "#{base_url}/inbox_transfer", params: { inbox_id: other_inbox.id }, headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(conversation.reload.inbox).to eq(inbox)
+    end
+  end
+
+  describe 'scheduled messages' do
+    it 'schedules, lists and cancels a message' do
+      post "#{base_url}/scheduled_messages", params: { content: 'Bom dia!', send_at: 1.hour.from_now.iso8601 },
+                                             headers: agent.create_new_auth_token, as: :json
+      expect(response).to have_http_status(:ok)
+      scheduled_id = response.parsed_body['id']
+
+      get "#{base_url}/scheduled_messages", headers: agent.create_new_auth_token, as: :json
+      expect(response.parsed_body.pluck('content')).to eq(['Bom dia!'])
+
+      delete "#{base_url}/scheduled_messages/#{scheduled_id}", headers: agent.create_new_auth_token, as: :json
+      expect(ScheduledMessage.find(scheduled_id)).to be_cancelled
+    end
+
+    it 'rejects a time in the past' do
+      post "#{base_url}/scheduled_messages", params: { content: 'Oi', send_at: 1.minute.ago.iso8601 },
+                                             headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:unprocessable_entity)
+    end
+  end
+
+  describe 'forward' do
+    it 'copies the chosen messages to the other contact' do
+      message = create(:message, conversation: conversation, account: account, inbox: inbox, content: 'Segue o boleto')
+      other_contact = create(:contact, :with_phone_number, account: account)
+
+      post "#{base_url}/forward", params: { message_ids: [message.id], contact_ids: [other_contact.id] },
+                                  headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:ok)
+      target = account.conversations.find_by(display_id: response.parsed_body['conversation_ids'].first)
+      expect(target.contact).to eq(other_contact)
+      expect(target.messages.outgoing.last.content).to eq('Segue o boleto')
+    end
+  end
+
+  describe 'AI log' do
+    it 'stores the steps the flow sends and lists them' do
+      post "#{base_url}/ai_logs", params: { kind: 'tool', title: 'Consultou fatura', details: { cpf: '***' } },
+                                  headers: admin.create_new_auth_token, as: :json
+      expect(response).to have_http_status(:ok)
+
+      get "#{base_url}/ai_logs", headers: agent.create_new_auth_token, as: :json
+      expect(response.parsed_body.first).to include('kind' => 'tool', 'title' => 'Consultou fatura', 'details' => { 'cpf' => '***' })
+    end
+  end
+
+  describe 'quick conversation' do
+    let(:url) { "/api/v1/accounts/#{account.id}/quick_conversations" }
+
+    it 'creates the contact and opens a conversation from the number' do
+      post url, params: { inbox_id: inbox.id, phone_number: '+55 (77) 99999-1234', name: 'Maria' },
+                headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:ok)
+      created = account.conversations.find_by(display_id: response.parsed_body['id'])
+      expect(created.contact).to have_attributes(name: 'Maria', phone_number: '+5577999991234')
+      expect(created.assignee).to eq(agent)
+    end
+
+    it 'reuses the open conversation of a known number' do
+      conversation
+
+      post url, params: { inbox_id: inbox.id, phone_number: contact.phone_number }, headers: agent.create_new_auth_token, as: :json
+
+      expect(response.parsed_body['id']).to eq(conversation.display_id)
+    end
+
+    it 'rejects a short number' do
+      post url, params: { inbox_id: inbox.id, phone_number: '1234' }, headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:unprocessable_entity)
+    end
+  end
+
+  describe 'message marks' do
+    let(:message) { create(:message, conversation: conversation, account: account, inbox: inbox) }
+
+    it 'pins a message at the top and stars it for everyone' do
+      post "#{base_url}/message_marks", params: { message_id: message.id, kind: 'pin' }, headers: agent.create_new_auth_token, as: :json
+      post "#{base_url}/message_marks", params: { message_id: message.id, kind: 'star' }, headers: agent.create_new_auth_token, as: :json
+
+      expect(conversation.reload.additional_attributes).to include('pinned_message_id' => message.id,
+                                                                   'starred_message_ids' => [message.id])
+    end
+
+    it 'unpins and unstars' do
+      conversation.update!(additional_attributes: { 'pinned_message_id' => message.id, 'starred_message_ids' => [message.id] })
+
+      post "#{base_url}/message_marks", params: { message_id: message.id, kind: 'pin', active: false },
+                                        headers: agent.create_new_auth_token, as: :json
+      post "#{base_url}/message_marks", params: { message_id: message.id, kind: 'star', active: false },
+                                        headers: agent.create_new_auth_token, as: :json
+
+      expect(conversation.reload.additional_attributes).to include('pinned_message_id' => nil, 'starred_message_ids' => [])
+    end
+  end
+
+  describe 'ask the AI about a message' do
+    let(:message) { create(:message, conversation: conversation, account: account, inbox: inbox, content: 'Qual o valor?') }
+
+    it 'returns the copilot answer' do
+      service = instance_double(Captain::AskAboutMessageService, perform: { message: 'O cliente quer saber o valor da fatura.' })
+      allow(Captain::AskAboutMessageService).to receive(:new).and_return(service)
+
+      post "#{base_url}/ask_ai", params: { message_id: message.id, question: 'O que ele quer?' }, headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:ok)
+      expect(response.parsed_body['message']).to eq('O cliente quer saber o valor da fatura.')
+    end
+  end
+end

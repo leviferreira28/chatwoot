@@ -141,7 +141,7 @@ const props = defineProps({
   sender: { type: Object, default: null },
   senderId: { type: Number, default: null },
   senderType: { type: String, default: null },
-  sourceId: { type: String, default: '' }, // eslint-disable-line vue/no-unused-properties
+  sourceId: { type: String, default: '' },
 });
 
 const emit = defineEmits(['retry']);
@@ -415,6 +415,7 @@ const payloadForContextMenu = computed(() => {
     content_attributes: props.contentAttributes,
     content: displayedContent.value,
     conversation_id: props.conversationId,
+    source_id: props.sourceId,
   };
 });
 
@@ -448,6 +449,17 @@ const contextMenuEnabledOptions = computed(() => {
       props.isEmailInbox &&
       !props.private &&
       !isFailedOrProcessing &&
+      !isMessageDeleted.value,
+    conversationTools:
+      [MESSAGE_TYPES.INCOMING, MESSAGE_TYPES.OUTGOING].includes(
+        props.messageType
+      ) &&
+      !props.private &&
+      !isFailedOrProcessing &&
+      !isMessageDeleted.value,
+    react:
+      props.messageType === MESSAGE_TYPES.INCOMING &&
+      !!props.sourceId &&
       !isMessageDeleted.value,
     report:
       isOnChatwootCloud.value &&

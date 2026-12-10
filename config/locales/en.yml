@@ -115,6 +115,16 @@ en:
       cannot_revoke_current: You cannot revoke the current session.
 
   errors:
+    scheduled_messages:
+      past: must be in the future
+    ai_logs:
+      details_too_large: are too large (20 KB at most)
+    conversation_tools:
+      inbox_not_allowed: You cannot use this inbox
+      same_inbox: The conversation is already in this inbox
+      no_phone: The contact has no phone number for this inbox
+      invalid_phone: Type the number with country and area code, for example +5577999999999
+      no_messages: Choose the messages to forward
     installation_config:
       invalid_dpa_signing_url: 'DPA Signing URL must be an HTTPS link to %{host}.'
       invalid_billing_help: 'Billing Help must be a JSON object of markdown by locale, e.g. {"en": "..."}.'
@@ -444,6 +454,7 @@ en:
       delivery_status:
         error_code: 'Error code: %{error_code}'
     activity:
+      inbox_transfer: '%{user} moved the conversation from %{from} to %{to}'
       captain:
         resolved: 'Conversation was marked resolved by %{user_name} due to inactivity'
         resolved_with_reason: 'Conversation was marked resolved by %{user_name} (%{reason})'

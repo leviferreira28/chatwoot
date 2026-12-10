@@ -12,7 +12,7 @@ module RequestExceptionHandler
     rescue_from CustomExceptions::Inbox::LimitExceeded,
                 CustomExceptions::Account::EmailLimitExceeded,
                 with: :render_error_response
-    rescue_from Conversations::CloseOptionsService::InvalidOptions do |error|
+    rescue_from Conversations::CloseOptionsService::InvalidOptions, ConversationTools::Error do |error|
       render_could_not_create_error(error.message)
     end
   end

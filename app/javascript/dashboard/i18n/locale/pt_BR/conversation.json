@@ -655,5 +655,114 @@
   },
   "GALLERY_VIEW": {
     "ERROR_DOWNLOADING": "Não foi possível baixar o anexo. Por favor, tente novamente"
+  },
+  "CONVERSATION_TOOLS": {
+    "CLOSE": "Fechar",
+    "MENU": {
+      "RETURN_TO_QUEUE": "Retornar à fila",
+      "RETURNED_TO_QUEUE": "Atendimento devolvido para a fila",
+      "TO_BOT": "Transferir p/ Chatbot",
+      "HANDED_TO_BOT": "Atendimento devolvido para o robô",
+      "INBOX_TRANSFER": "Transferir canal",
+      "SCHEDULE": "Agendar mensagem",
+      "INTERACTIVE": "Mensagem interativa",
+      "FORWARD": "Encaminhar mensagens",
+      "STARRED": "Mensagens favoritas",
+      "AI_LOG": "Registro do agente de IA"
+    },
+    "INBOX_TRANSFER": {
+      "TITLE": "Transferir canal",
+      "DESCRIPTION": "O atendimento vai para a caixa escolhida com o mesmo contato e o histórico. As próximas mensagens saem por ela.",
+      "PICK": "Escolha a caixa",
+      "CONFIRM": "Transferir",
+      "DONE": "Atendimento transferido",
+      "ERROR": "Não foi possível transferir"
+    },
+    "SCHEDULE": {
+      "TITLE": "Agendar mensagem",
+      "PLACEHOLDER": "Mensagem a enviar",
+      "SEND_AT": "Enviar em",
+      "CONFIRM": "Agendar",
+      "DONE": "Mensagem agendada",
+      "ERROR": "Não foi possível agendar. Confira a data e a hora.",
+      "PENDING": "Agendadas",
+      "ITEM": "{date} · por {name}",
+      "CANCEL": "Cancelar"
+    },
+    "INTERACTIVE": {
+      "TITLE": "Mensagem interativa",
+      "DESCRIPTION": "No WhatsApp oficial o cliente recebe os botões de verdade; nas caixas QR Code o mesmo conteúdo vai como texto.",
+      "SEND": "Enviar",
+      "ERROR": "Não foi possível enviar a mensagem",
+      "BODY": "Texto da mensagem",
+      "OPTION": "Opção {number}",
+      "OPTION_HINT": "Descrição (opcional)",
+      "ADD_OPTION": "Adicionar opção",
+      "LABEL": "Texto do botão",
+      "URL": "https://...",
+      "LATITUDE": "Latitude",
+      "LONGITUDE": "Longitude",
+      "PLACE_NAME": "Nome do local",
+      "ADDRESS": "Endereço",
+      "TYPES": {
+        "BUTTONS": "Botões",
+        "LIST": "Lista",
+        "CTA_URL": "Botão com link",
+        "LOCATION": "Localização",
+        "LOCATION_REQUEST": "Pedir localização"
+      }
+    },
+    "FORWARD": {
+      "TITLE": "Encaminhar mensagens",
+      "CONFIRM": "Encaminhar",
+      "DONE": "Mensagens encaminhadas",
+      "ERROR": "Não foi possível encaminhar",
+      "TO_CONTACTS": "Para contatos",
+      "TO_PRIVATE_CHAT": "Para o chat privado",
+      "MESSAGES": "Mensagens",
+      "ATTACHMENT": "{count} arquivo(s)",
+      "INBOX": "Enviar pela caixa",
+      "SEARCH_CONTACT": "Buscar contato por nome ou número",
+      "REMOVE": "Remover",
+      "COLLEAGUE": "Colega",
+      "PICK_COLLEAGUE": "Escolha o colega"
+    },
+    "AI_LOG": {
+      "TITLE": "Registro do agente de IA",
+      "EMPTY": "O agente de IA ainda não registrou nada neste atendimento."
+    },
+    "ASK_AI": {
+      "TITLE": "Perguntar à IA",
+      "ASK": "Perguntar",
+      "DEFAULT_QUESTION": "O que o cliente quer dizer e como devo responder?",
+      "ERROR": "Não foi possível responder. Confira o Copiloto de IA nas integrações."
+    },
+    "STARRED": {
+      "TITLE": "Mensagens favoritas",
+      "EMPTY": "Nenhuma mensagem favorita neste atendimento.",
+      "NOT_LOADED": "Mensagem #{id} (role para cima para carregar)"
+    },
+    "MESSAGE": {
+      "FORWARD": "Encaminhar",
+      "PIN": "Fixar mensagem",
+      "UNPIN": "Desafixar mensagem",
+      "PINNED": "Mensagem fixada",
+      "STAR": "Favoritar",
+      "UNSTAR": "Remover dos favoritos",
+      "ASK_AI": "Perguntar à IA",
+      "MARK_ERROR": "Não foi possível atualizar a mensagem",
+      "REACT_ERROR": "Não foi possível enviar a reação"
+    },
+    "QUICK_START": {
+      "BUTTON": "Novo por número",
+      "TITLE": "Novo atendimento por número",
+      "DESCRIPTION": "Digite o número; o contato é criado se ainda não existir.",
+      "CONFIRM": "Iniciar",
+      "INBOX": "Caixa",
+      "PHONE": "Número com DDI e DDD",
+      "NAME": "Nome (opcional)",
+      "HINT": "No WhatsApp oficial, a primeira mensagem fora da janela de 24h precisa ser um template.",
+      "ERROR": "Não foi possível iniciar o atendimento"
+    }
   }
 }

@@ -25,6 +25,10 @@ vi.mock('dashboard/composables', () => ({
   useAlert: vi.fn(),
 }));
 
+vi.mock('dashboard/composables/useAdmin', () => ({
+  useAdmin: () => ({ isAdmin: { value: false } }),
+}));
+
 const DropdownMenuStub = {
   props: { menuItems: { type: Array, default: () => [] } },
   emits: ['action'],
@@ -43,10 +47,16 @@ const DropdownMenuStub = {
   `,
 };
 
-const mountMoreActions = ({ autoTranslate, setAutoTranslate = vi.fn() }) => {
+const mountMoreActions = ({
+  autoTranslate,
+  setAutoTranslate = vi.fn(),
+  chat = {},
+  actions = {},
+}) => {
   const store = createStore({
     getters: {
-      getSelectedChat: () => ({ id: 1, status: 'open', muted: false }),
+      getSelectedChat: () => ({ id: 1, status: 'open', muted: false, ...chat }),
+      'inboxes/getInbox': () => () => null,
       getAutoTranslate: () => ({
         enabled: true,
         language: 'Turkish',
@@ -54,7 +64,7 @@ const mountMoreActions = ({ autoTranslate, setAutoTranslate = vi.fn() }) => {
         ...autoTranslate,
       }),
     },
-    actions: { setConversationAutoTranslate: setAutoTranslate },
+    actions: { setConversationAutoTranslate: setAutoTranslate, ...actions },
   });
 
   return mount(MoreActions, {
@@ -65,6 +75,7 @@ const mountMoreActions = ({ autoTranslate, setAutoTranslate = vi.fn() }) => {
       stubs: {
         ResolveAction: true,
         EmailTranscriptModal: true,
+        ConversationToolsHost: true,
         ButtonV4: { template: '<button data-more />' },
         DropdownMenu: DropdownMenuStub,
       },
@@ -150,5 +161,38 @@ describe('MoreActions auto-translate switch', () => {
     await openMenu(wrapper);
 
     expect(wrapper.find('[data-action="auto_translate"]').exists()).toBe(false);
+  });
+});
+
+describe('MoreActions queue and bot', () => {
+  it('hands the conversation to the bot without an agent', async () => {
+    const assignAgent = vi.fn();
+    const toggleStatus = vi.fn();
+    const wrapper = mountMoreActions({
+      chat: { meta: { assignee: { id: 3 } } },
+      actions: { assignAgent, toggleStatus },
+    });
+    await openMenu(wrapper);
+
+    await wrapper.find('[data-action="to_bot"]').trigger('click');
+    await flushPromises();
+
+    expect(assignAgent).toHaveBeenCalledWith(expect.anything(), {
+      conversationId: 1,
+      agentId: null,
+    });
+    expect(toggleStatus).toHaveBeenCalledWith(expect.anything(), {
+      conversationId: 1,
+      status: 'pending',
+    });
+  });
+
+  it('only offers to return to the queue when someone is assigned', async () => {
+    const wrapper = mountMoreActions({});
+    await openMenu(wrapper);
+
+    expect(wrapper.find('[data-action="return_to_queue"]').exists()).toBe(
+      false
+    );
   });
 });

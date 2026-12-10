@@ -16,6 +16,14 @@ import MenuItem from '../../../components/widgets/conversation/contextMenu/menuI
 import { useTrack } from 'dashboard/composables';
 import NextButton from 'dashboard/components-next/button/Button.vue';
 import ReportCaptainMessageDialog from './ReportCaptainMessageDialog.vue';
+import ConversationToolsAPI from 'dashboard/api/conversationTools';
+import { emitter } from 'shared/helpers/mitt';
+import {
+  CONVERSATION_TOOL_EVENT,
+  CONVERSATION_TOOLS,
+} from 'dashboard/components/widgets/conversation/tools/events';
+
+const REACTIONS = ['👍', '❤️', '😂', '😮', '🙏', '✅'];
 
 export default {
   components: {
@@ -59,6 +67,8 @@ export default {
     return {
       isCannedResponseModalOpen: false,
       showDeleteModal: false,
+      REACTIONS,
+      CONVERSATION_TOOLS,
     };
   },
   computed: {
@@ -66,7 +76,19 @@ export default {
       getAccount: 'accounts/getAccount',
       currentAccountId: 'getCurrentAccountId',
       getUISettings: 'getUISettings',
+      currentChat: 'getSelectedChat',
     }),
+    conversationMarks() {
+      return this.currentChat?.additional_attributes || {};
+    },
+    isPinnedMessage() {
+      return this.conversationMarks.pinned_message_id === this.messageId;
+    },
+    isStarredMessage() {
+      return (this.conversationMarks.starred_message_ids || []).includes(
+        this.messageId
+      );
+    },
     plainTextContent() {
       return this.getPlainText(this.messageContent);
     },
@@ -86,6 +108,39 @@ export default {
     },
   },
   methods: {
+    openTool(tool) {
+      emitter.emit(CONVERSATION_TOOL_EVENT, { tool, message: this.message });
+      this.handleClose();
+    },
+    async markMessage(kind, active) {
+      try {
+        await ConversationToolsAPI.markMessage(this.conversationId, {
+          messageId: this.messageId,
+          kind,
+          active,
+        });
+      } catch (error) {
+        useAlert(this.$t('CONVERSATION_TOOLS.MESSAGE.MARK_ERROR'));
+      }
+      this.handleClose();
+    },
+    async react(emoji) {
+      try {
+        await ConversationToolsAPI.sendInteractive(this.conversationId, {
+          content: emoji,
+          contentType: 'text',
+          contentAttributes: {
+            kz_interactive: {
+              type: 'reaction',
+              message_id: this.message.source_id,
+            },
+          },
+        });
+      } catch (error) {
+        useAlert(this.$t('CONVERSATION_TOOLS.MESSAGE.REACT_ERROR'));
+      }
+      this.handleClose();
+    },
     async copyLinkToMessage() {
       const fullConversationURL =
         window.chatwootConfig.hostURL +
@@ -207,6 +262,20 @@ export default {
       @close="handleClose"
     >
       <div class="menu-container">
+        <div
+          v-if="enabledOptions['react']"
+          class="flex justify-between gap-0.5 px-1 pb-1 mb-1 border-b border-n-weak"
+        >
+          <button
+            v-for="emoji in REACTIONS"
+            :key="emoji"
+            type="button"
+            class="grid size-7 place-content-center rounded-md text-base hover:bg-n-alpha-2"
+            @click.stop="react(emoji)"
+          >
+            {{ emoji }}
+          </button>
+        </div>
         <MenuItem
           v-if="enabledOptions['forwardEmail']"
           :option="{
@@ -243,6 +312,48 @@ export default {
           variant="icon"
           @click.stop="handleTranslate"
         />
+        <template v-if="enabledOptions['conversationTools']">
+          <hr />
+          <MenuItem
+            :option="{
+              iconClass: 'i-lucide-forward',
+              label: $t('CONVERSATION_TOOLS.MESSAGE.FORWARD'),
+            }"
+            variant="icon"
+            @click.stop="openTool(CONVERSATION_TOOLS.FORWARD)"
+          />
+          <MenuItem
+            :option="{
+              iconClass: isPinnedMessage
+                ? 'i-ri-unpin-line'
+                : 'i-ri-pushpin-2-line',
+              label: isPinnedMessage
+                ? $t('CONVERSATION_TOOLS.MESSAGE.UNPIN')
+                : $t('CONVERSATION_TOOLS.MESSAGE.PIN'),
+            }"
+            variant="icon"
+            @click.stop="markMessage('pin', !isPinnedMessage)"
+          />
+          <MenuItem
+            :option="{
+              iconClass: isStarredMessage ? 'i-ri-star-fill' : 'i-ri-star-line',
+              label: isStarredMessage
+                ? $t('CONVERSATION_TOOLS.MESSAGE.UNSTAR')
+                : $t('CONVERSATION_TOOLS.MESSAGE.STAR'),
+            }"
+            variant="icon"
+            @click.stop="markMessage('star', !isStarredMessage)"
+          />
+          <MenuItem
+            v-if="messageContent"
+            :option="{
+              iconClass: 'i-ph-sparkle',
+              label: $t('CONVERSATION_TOOLS.MESSAGE.ASK_AI'),
+            }"
+            variant="icon"
+            @click.stop="openTool(CONVERSATION_TOOLS.ASK_AI)"
+          />
+        </template>
         <hr />
         <MenuItem
           v-if="enabledOptions['copyLink']"

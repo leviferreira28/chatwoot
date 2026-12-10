@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_10_124305) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_10_131100) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1139,6 +1139,17 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_10_124305) do
     t.index ["user_id"], name: "index_conversation_participants_on_user_id"
   end
 
+  create_table "conversation_ai_logs", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "conversation_id", null: false
+    t.string "kind", default: "step", null: false
+    t.string "title", null: false
+    t.jsonb "details", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.index ["account_id"], name: "index_conversation_ai_logs_on_account_id"
+    t.index ["conversation_id", "created_at"], name: "index_conversation_ai_logs_on_conversation_id_and_created_at"
+  end
+
   create_table "conversations", id: :serial, force: :cascade do |t|
     t.integer "account_id", null: false
     t.integer "inbox_id", null: false
@@ -1885,6 +1896,23 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_10_124305) do
     t.index ["account_id", "date", "dimension_type", "dimension_id", "metric"], name: "index_rollup_unique_key", unique: true
     t.index ["account_id", "dimension_type", "date"], name: "index_rollup_summary"
     t.index ["account_id", "metric", "date"], name: "index_rollup_timeseries"
+  end
+
+  create_table "scheduled_messages", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "conversation_id", null: false
+    t.bigint "user_id", null: false
+    t.text "content", null: false
+    t.datetime "send_at", null: false
+    t.integer "status", default: 0, null: false
+    t.bigint "message_id"
+    t.string "error"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_scheduled_messages_on_account_id"
+    t.index ["conversation_id"], name: "index_scheduled_messages_on_conversation_id"
+    t.index ["status", "send_at"], name: "index_scheduled_messages_on_status_and_send_at"
+    t.index ["user_id"], name: "index_scheduled_messages_on_user_id"
   end
 
   create_table "shopify_custom_apps", force: :cascade do |t|

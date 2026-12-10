@@ -59,6 +59,7 @@ import { CONVERSATION_EVENTS } from '../helper/AnalyticsHelper/events';
 import { ASSIGNEE_TYPE_TAB_PERMISSIONS } from 'dashboard/constants/permissions.js';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
 import CloseConversationDialog from './widgets/conversation/CloseConversationDialog.vue';
+import QuickConversationDialog from './widgets/conversation/tools/QuickConversationDialog.vue';
 import {
   useConversationMarks,
   sortPinnedFirst,
@@ -961,6 +962,7 @@ provide('assignPriority', assignPriority);
 provide('isConversationSelected', isConversationSelected);
 provide('deleteConversation', handleDelete);
 const closeConversationDialog = ref(null);
+const quickConversationDialog = ref(null);
 provide('openCloseConversation', chat =>
   closeConversationDialog.value.open(chat)
 );
@@ -1049,7 +1051,8 @@ watch(appliedFilters, () => resetBulkActions());
       is-compact
       @chat-tab-change="onChatTypeTabChange"
     />
-    <div class="flex px-3 pt-2">
+    <QuickConversationDialog ref="quickConversationDialog" />
+    <div class="flex items-center justify-between gap-2 px-3 pt-2">
       <button
         type="button"
         class="inline-flex items-center gap-1 px-2 py-0.5 text-xs rounded-full outline outline-1 transition-colors"
@@ -1065,6 +1068,14 @@ watch(appliedFilters, () => resetBulkActions());
           class="size-3.5"
         />
         {{ $t('CHAT_LIST.FAVORITES_FILTER') }}
+      </button>
+      <button
+        type="button"
+        class="inline-flex items-center gap-1 px-2 py-0.5 text-xs rounded-full text-n-slate-11 outline outline-1 outline-n-weak hover:bg-n-alpha-2"
+        @click="quickConversationDialog.open()"
+      >
+        <Icon icon="i-lucide-message-circle-plus" class="size-3.5" />
+        {{ $t('CONVERSATION_TOOLS.QUICK_START.BUTTON') }}
       </button>
     </div>
 

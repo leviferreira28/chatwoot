@@ -24,6 +24,7 @@ import { CONTACT_CONVERSATION_NAVIGATION } from 'dashboard/composables/useContac
 // components
 import ReplyBox from './ReplyBox.vue';
 import MessageList from 'next/message/MessageList.vue';
+import PinnedMessageBanner from './tools/PinnedMessageBanner.vue';
 import ContactConversationLink from './ContactConversationLink.vue';
 import Banner from 'dashboard/components/ui/Banner.vue';
 import Spinner from 'dashboard/components-next/spinner/Spinner.vue';
@@ -76,6 +77,7 @@ const FOLD_TRANSITION = {
 export default {
   components: {
     MessageList,
+    PinnedMessageBanner,
     ReplyBox,
     Banner,
     ContactConversationLink,
@@ -571,6 +573,7 @@ export default {
         :banner-message="$t('CONVERSATION.OLD_INSTAGRAM_INBOX_REPLY_BANNER')"
       />
     </div>
+    <PinnedMessageBanner />
     <MessageList
       ref="conversationPanelRef"
       class="conversation-panel flex-shrink flex-grow basis-px flex flex-col overflow-y-auto relative h-full m-0 transition-[padding] bg-[url('/kznet/chat-doodle.svg')] dark:bg-[url('/kznet/chat-doodle-dark.svg')] bg-[length:10.625rem]"

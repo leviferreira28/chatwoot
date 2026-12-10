@@ -6,7 +6,7 @@ class WhatsappQr::MessageSender
 
   def perform
     attachments = message.attachments.to_a
-    return client.send_text(number: number, text: message.outgoing_content) if attachments.empty?
+    return client.send_text(number: number, text: Whatsapp::InteractiveMessage.new(message).text) if attachments.empty?
 
     attachments.each_with_index.map do |attachment, index|
       client.send_media(

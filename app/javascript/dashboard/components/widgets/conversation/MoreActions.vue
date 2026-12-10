@@ -9,6 +9,9 @@ import EmailTranscriptModal from './EmailTranscriptModal.vue';
 import ResolveAction from '../../buttons/ResolveAction.vue';
 import ButtonV4 from 'dashboard/components-next/button/Button.vue';
 import DropdownMenu from 'dashboard/components-next/dropdown-menu/DropdownMenu.vue';
+import ConversationToolsHost from './tools/ConversationToolsHost.vue';
+import { CONVERSATION_TOOL_EVENT, CONVERSATION_TOOLS } from './tools/events';
+import { useAdmin } from 'dashboard/composables/useAdmin';
 
 import {
   CMD_MUTE_CONVERSATION,
@@ -24,6 +27,110 @@ const [showEmailActionsModal, toggleEmailModal] = useToggle(false);
 const [showActionsDropdown, toggleDropdown] = useToggle(false);
 
 const currentChat = computed(() => store.getters.getSelectedChat);
+const { isAdmin } = useAdmin();
+
+// WhatsApp (official) and API inboxes, where the QR code WhatsApp inboxes live
+const INTERACTIVE_CHANNELS = ['Channel::Whatsapp', 'Channel::Api'];
+const currentInbox = computed(() =>
+  store.getters['inboxes/getInbox'](currentChat.value.inbox_id)
+);
+
+const toolMenuItems = computed(() => {
+  const isOpen = currentChat.value.status !== 'resolved';
+  const items = [];
+  if (isOpen && currentChat.value.meta?.assignee) {
+    items.push({
+      icon: 'i-lucide-undo-2',
+      label: t('CONVERSATION_TOOLS.MENU.RETURN_TO_QUEUE'),
+      action: 'return_to_queue',
+      value: 'return_to_queue',
+    });
+  }
+  if (isOpen && currentChat.value.status !== 'pending') {
+    items.push({
+      icon: 'i-lucide-bot',
+      label: t('CONVERSATION_TOOLS.MENU.TO_BOT'),
+      action: 'to_bot',
+      value: 'to_bot',
+    });
+  }
+  items.push(
+    {
+      icon: 'i-lucide-arrow-left-right',
+      label: t('CONVERSATION_TOOLS.MENU.INBOX_TRANSFER'),
+      action: CONVERSATION_TOOLS.INBOX_TRANSFER,
+      value: CONVERSATION_TOOLS.INBOX_TRANSFER,
+    },
+    {
+      icon: 'i-lucide-clock',
+      label: t('CONVERSATION_TOOLS.MENU.SCHEDULE'),
+      action: CONVERSATION_TOOLS.SCHEDULE,
+      value: CONVERSATION_TOOLS.SCHEDULE,
+    }
+  );
+  if (INTERACTIVE_CHANNELS.includes(currentInbox.value?.channel_type)) {
+    items.push({
+      icon: 'i-lucide-list-checks',
+      label: t('CONVERSATION_TOOLS.MENU.INTERACTIVE'),
+      action: CONVERSATION_TOOLS.INTERACTIVE,
+      value: CONVERSATION_TOOLS.INTERACTIVE,
+    });
+  }
+  items.push(
+    {
+      icon: 'i-lucide-forward',
+      label: t('CONVERSATION_TOOLS.MENU.FORWARD'),
+      action: CONVERSATION_TOOLS.FORWARD,
+      value: CONVERSATION_TOOLS.FORWARD,
+    },
+    {
+      icon: 'i-lucide-star',
+      label: t('CONVERSATION_TOOLS.MENU.STARRED'),
+      action: CONVERSATION_TOOLS.STARRED,
+      value: CONVERSATION_TOOLS.STARRED,
+    },
+    {
+      icon: 'i-lucide-scroll-text',
+      label: t('CONVERSATION_TOOLS.MENU.AI_LOG'),
+      action: CONVERSATION_TOOLS.AI_LOG,
+      value: CONVERSATION_TOOLS.AI_LOG,
+    }
+  );
+  if (isOpen && isAdmin.value) {
+    items.push({
+      icon: 'i-lucide-circle-x',
+      label: t('CONVERSATION.CLOSE_DIALOG.BUTTON'),
+      action: CONVERSATION_TOOLS.CLOSE,
+      value: CONVERSATION_TOOLS.CLOSE,
+    });
+  }
+  return items;
+});
+
+const returnToQueue = async () => {
+  await store.dispatch('assignAgent', {
+    conversationId: currentChat.value.id,
+    agentId: null,
+  });
+  useAlert(t('CONVERSATION_TOOLS.MENU.RETURNED_TO_QUEUE'));
+};
+
+// The bot (n8n/AI) answers the pending conversations, like the Automação tab
+const handToBot = async () => {
+  if (currentChat.value.meta?.assignee) {
+    await store.dispatch('assignAgent', {
+      conversationId: currentChat.value.id,
+      agentId: null,
+    });
+  }
+  await store.dispatch('toggleStatus', {
+    conversationId: currentChat.value.id,
+    status: 'pending',
+  });
+  useAlert(t('CONVERSATION_TOOLS.MENU.HANDED_TO_BOT'));
+};
+
+const TOOL_ACTIONS = Object.values(CONVERSATION_TOOLS);
 const autoTranslate = computed(() => store.getters.getAutoTranslate);
 
 const actionMenuItems = computed(() => {
@@ -65,7 +172,7 @@ const actionMenuItems = computed(() => {
     });
   }
 
-  return items;
+  return [...items, ...toolMenuItems.value];
 });
 
 const toggleAutoTranslate = async () => {
@@ -98,6 +205,12 @@ const handleActionClick = ({ action }) => {
     toggleEmailModal();
   } else if (action === 'auto_translate') {
     toggleAutoTranslate();
+  } else if (action === 'return_to_queue') {
+    returnToQueue();
+  } else if (action === 'to_bot') {
+    handToBot();
+  } else if (TOOL_ACTIONS.includes(action)) {
+    emitter.emit(CONVERSATION_TOOL_EVENT, { tool: action });
   }
 };
 
@@ -160,6 +273,7 @@ onUnmounted(() => {
         </template>
       </DropdownMenu>
     </div>
+    <ConversationToolsHost />
     <EmailTranscriptModal
       v-if="showEmailActionsModal"
       :show="showEmailActionsModal"

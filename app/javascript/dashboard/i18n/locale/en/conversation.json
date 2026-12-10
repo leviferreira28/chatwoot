@@ -669,5 +669,114 @@
   },
   "GALLERY_VIEW": {
     "ERROR_DOWNLOADING": "Unable to download attachment. Please try again"
+  },
+  "CONVERSATION_TOOLS": {
+    "CLOSE": "Close",
+    "MENU": {
+      "RETURN_TO_QUEUE": "Return to queue",
+      "RETURNED_TO_QUEUE": "Conversation returned to the queue",
+      "TO_BOT": "Hand to the bot",
+      "HANDED_TO_BOT": "Conversation handed to the bot",
+      "INBOX_TRANSFER": "Move to another channel",
+      "SCHEDULE": "Schedule message",
+      "INTERACTIVE": "Interactive message",
+      "FORWARD": "Forward messages",
+      "STARRED": "Starred messages",
+      "AI_LOG": "AI agent log"
+    },
+    "INBOX_TRANSFER": {
+      "TITLE": "Move to another channel",
+      "DESCRIPTION": "The conversation moves to the chosen inbox with the same contact and its history. New messages go out through it.",
+      "PICK": "Choose the inbox",
+      "CONFIRM": "Move",
+      "DONE": "Conversation moved",
+      "ERROR": "Could not move the conversation"
+    },
+    "SCHEDULE": {
+      "TITLE": "Schedule message",
+      "PLACEHOLDER": "Message to send",
+      "SEND_AT": "Send at",
+      "CONFIRM": "Schedule",
+      "DONE": "Message scheduled",
+      "ERROR": "Could not schedule. Check the date and time.",
+      "PENDING": "Scheduled",
+      "ITEM": "{date} · by {name}",
+      "CANCEL": "Cancel"
+    },
+    "INTERACTIVE": {
+      "TITLE": "Interactive message",
+      "DESCRIPTION": "On the official WhatsApp the customer gets real buttons; on QR code inboxes the same content goes as text.",
+      "SEND": "Send",
+      "ERROR": "Could not send the message",
+      "BODY": "Message text",
+      "OPTION": "Option {number}",
+      "OPTION_HINT": "Description (optional)",
+      "ADD_OPTION": "Add option",
+      "LABEL": "Button text",
+      "URL": "https://...",
+      "LATITUDE": "Latitude",
+      "LONGITUDE": "Longitude",
+      "PLACE_NAME": "Place name",
+      "ADDRESS": "Address",
+      "TYPES": {
+        "BUTTONS": "Buttons",
+        "LIST": "List",
+        "CTA_URL": "Link button",
+        "LOCATION": "Location",
+        "LOCATION_REQUEST": "Ask for location"
+      }
+    },
+    "FORWARD": {
+      "TITLE": "Forward messages",
+      "CONFIRM": "Forward",
+      "DONE": "Messages forwarded",
+      "ERROR": "Could not forward the messages",
+      "TO_CONTACTS": "To contacts",
+      "TO_PRIVATE_CHAT": "To private chat",
+      "MESSAGES": "Messages",
+      "ATTACHMENT": "{count} file(s)",
+      "INBOX": "Send through",
+      "SEARCH_CONTACT": "Search contact by name or number",
+      "REMOVE": "Remove",
+      "COLLEAGUE": "Colleague",
+      "PICK_COLLEAGUE": "Choose the colleague"
+    },
+    "AI_LOG": {
+      "TITLE": "AI agent log",
+      "EMPTY": "The AI agent has not logged anything in this conversation."
+    },
+    "ASK_AI": {
+      "TITLE": "Ask the AI",
+      "ASK": "Ask",
+      "DEFAULT_QUESTION": "What does the customer mean and how should I answer?",
+      "ERROR": "Could not get an answer. Check the Copilot settings."
+    },
+    "STARRED": {
+      "TITLE": "Starred messages",
+      "EMPTY": "No starred messages in this conversation.",
+      "NOT_LOADED": "Message #{id} (scroll up to load it)"
+    },
+    "MESSAGE": {
+      "FORWARD": "Forward",
+      "PIN": "Pin message",
+      "UNPIN": "Unpin message",
+      "PINNED": "Pinned message",
+      "STAR": "Star message",
+      "UNSTAR": "Remove star",
+      "ASK_AI": "Ask the AI",
+      "MARK_ERROR": "Could not update the message",
+      "REACT_ERROR": "Could not send the reaction"
+    },
+    "QUICK_START": {
+      "BUTTON": "New by number",
+      "TITLE": "New conversation by number",
+      "DESCRIPTION": "Type the number; the contact is created if it does not exist.",
+      "CONFIRM": "Start",
+      "INBOX": "Inbox",
+      "PHONE": "Number with country and area code",
+      "NAME": "Name (optional)",
+      "HINT": "On the official WhatsApp, the first message outside the 24 hour window must be a template.",
+      "ERROR": "Could not start the conversation"
+    }
   }
 }

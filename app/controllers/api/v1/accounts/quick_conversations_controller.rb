@@ -1,0 +1,10 @@
+# Starts a conversation from a phone number typed by the agent
+class Api::V1::Accounts::QuickConversationsController < Api::V1::Accounts::BaseController
+  def create
+    inbox = Current.account.inboxes.find(params.require(:inbox_id))
+    conversation = ConversationTools::QuickStartService.new(
+      account: Current.account, inbox: inbox, user: Current.user, phone: params.require(:phone_number), name: params[:name]
+    ).perform
+    render json: { id: conversation.display_id }
+  end
+end

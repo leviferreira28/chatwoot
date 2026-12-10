@@ -6,6 +6,8 @@ class Whatsapp::Providers::WhatsappCloudService < Whatsapp::Providers::BaseServi
       send_attachment_message(phone_number, message)
     elsif message.content_type == 'input_select'
       send_interactive_text_message(phone_number, message)
+    elsif (agent_interactive = Whatsapp::InteractiveMessage.new(message).cloud_body)
+      send_agent_interactive_message(phone_number, message, agent_interactive)
     else
       send_text_message(phone_number, message)
     end
@@ -252,6 +254,17 @@ class Whatsapp::Providers::WhatsappCloudService < Whatsapp::Providers::BaseServi
         interactive: payload,
         type: 'interactive'
       }.to_json
+    )
+
+    process_response(response, message)
+  end
+
+  # Link button, location or location request written by an agent (Whatsapp::InteractiveMessage)
+  def send_agent_interactive_message(phone_number, message, payload)
+    response = HTTParty.post(
+      "#{phone_id_path}/messages",
+      headers: api_headers,
+      body: { messaging_product: 'whatsapp', **recipient_params(phone_number), **payload }.to_json
     )
 
     process_response(response, message)
