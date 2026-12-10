@@ -82,6 +82,18 @@
       "LOAD_ERROR": "Não foi possível carregar as ligações",
       "TRANSCRIPTION": "Transcrição"
     },
-    "CALL_BUTTON": "Ligar"
+    "CALL_BUTTON": "Ligar",
+    "TABS": {
+      "KEYPAD": "Teclado",
+      "HISTORY": "Histórico"
+    },
+    "HISTORY": {
+      "EMPTY": "Nenhuma ligação ainda",
+      "MISSED": "Perdida",
+      "WHEN": "{time} · {detail}",
+      "RECORDING": "Ouvir a gravação",
+      "OPEN_CONVERSATION": "Abrir a conversa",
+      "CALL_BACK": "Ligar de volta"
+    }
   }
 }

@@ -5,6 +5,7 @@ class Api::V1::Accounts::CallLogsController < Api::V1::Accounts::BaseController
   # The browser reports the call after it ends, so its start can't be in the future
   # or older than a long call
   MAX_CALL_AGE = 1.day
+  RECENT_CALLS_LIMIT = 30
 
   before_action :check_authorization, only: [:index]
   before_action :validate_report_range, only: [:index]
@@ -16,6 +17,13 @@ class Api::V1::Accounts::CallLogsController < Api::V1::Accounts::BaseController
     @call_logs = @call_logs.where(direction: params[:direction]) if params[:direction].present?
     @call_logs = @call_logs.where(status: params[:status]) if params[:status].present?
     @call_logs = @call_logs.includes(:user, :contact, :conversation).order(started_at: :desc).limit(MAX_REPORT_ROWS)
+  end
+
+  # The agent's own latest calls, for the softphone history
+  def recent
+    @call_logs = call_logs_scope.where(user: Current.user).includes(:user, :contact, :conversation)
+                                .order(started_at: :desc).limit(RECENT_CALLS_LIMIT)
+    render :index
   end
 
   def create

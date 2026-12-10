@@ -16,6 +16,10 @@ class CallLogsAPI extends ApiClient {
     });
   }
 
+  recent() {
+    return axios.get(`${this.url}/recent`);
+  }
+
   getReport({ since, until, userId, direction, status }) {
     return axios.get(this.url, {
       params: {

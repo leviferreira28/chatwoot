@@ -82,6 +82,18 @@
       "LOAD_ERROR": "Could not load the calls",
       "TRANSCRIPTION": "Transcription"
     },
-    "CALL_BUTTON": "Call"
+    "CALL_BUTTON": "Call",
+    "TABS": {
+      "KEYPAD": "Keypad",
+      "HISTORY": "History"
+    },
+    "HISTORY": {
+      "EMPTY": "No calls yet",
+      "MISSED": "Missed",
+      "WHEN": "{time} · {detail}",
+      "RECORDING": "Listen to the recording",
+      "OPEN_CONVERSATION": "Open the conversation",
+      "CALL_BACK": "Call back"
+    }
   }
 }

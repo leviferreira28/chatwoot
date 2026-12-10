@@ -178,7 +178,9 @@ Rails.application.routes.draw do
           resources :canned_responses, only: [:index, :create, :update, :destroy]
           resources :pause_reasons, only: [:index, :create, :update]
           resource :sip_credential, only: [:show, :update, :destroy]
-          resources :call_logs, only: [:index, :create]
+          resources :call_logs, only: [:index, :create] do
+            get :recent, on: :collection
+          end
           resources :team_holidays, only: [:index, :create, :update, :destroy]
           resource :appearance, only: [:show, :update]
           resource :hubsoft_setting, only: [:show, :update] do

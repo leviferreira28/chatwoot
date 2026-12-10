@@ -66,4 +66,20 @@ RSpec.describe 'Call Logs API', type: :request do
       expect(response).to have_http_status(:unprocessable_entity)
     end
   end
+
+  describe 'GET /call_logs/recent' do
+    it "lists only the agent's own calls, newest first" do
+      older = CallLog.create!(account: account, user: agent, phone: '75999318329', direction: :inbound, status: :missed,
+                              duration_seconds: 0, started_at: 2.hours.ago)
+      newer = CallLog.create!(account: account, user: agent, phone: '75988887777', direction: :outbound, status: :answered,
+                              duration_seconds: 42, started_at: 10.minutes.ago)
+      CallLog.create!(account: account, user: admin, phone: '75911112222', direction: :inbound, status: :answered,
+                      duration_seconds: 5, started_at: 5.minutes.ago)
+
+      get "#{url}/recent", headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:success)
+      expect(response.parsed_body['payload'].pluck('id')).to eq([newer.id, older.id])
+    end
+  end
 end

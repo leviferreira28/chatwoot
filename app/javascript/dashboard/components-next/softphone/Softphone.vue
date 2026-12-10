@@ -1,6 +1,7 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import { useIntervalFn } from '@vueuse/core';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { useIntervalFn, useStorage } from '@vueuse/core';
+import CallLogsAPI from 'dashboard/api/callLogs';
 import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import { useMapGetter } from 'dashboard/composables/store';
@@ -15,9 +16,13 @@ import {
 import { frontendURL } from 'dashboard/helper/URLHelper';
 import Button from 'dashboard/components-next/button/Button.vue';
 import FloatingWindow from 'dashboard/components-next/floatingWindow/FloatingWindow.vue';
+import SoftphoneHistory from './SoftphoneHistory.vue';
 
 const CLOCK_TICK_MS = 1000;
 const WINDOW_WIDTH_REM = 18;
+// The call is logged by the browser right after it ends, so the list waits a moment
+const HISTORY_RELOAD_DELAY_MS = 2000;
+const TABS = { KEYPAD: 'keypad', HISTORY: 'history' };
 
 const { t } = useI18n();
 const router = useRouter();
@@ -52,6 +57,42 @@ const dialNumber = ref('');
 const transferTarget = ref('');
 const isTransferOpen = ref(false);
 const now = ref(Date.now());
+const activeTab = ref(TABS.KEYPAD);
+const history = ref([]);
+const isLoadingHistory = ref(false);
+// Missed calls newer than the last look at the history get a badge on its tab
+const historySeenAt = useStorage('kzchat-softphone-history-seen', 0);
+
+const unseenMissed = computed(
+  () =>
+    history.value.filter(
+      item => item.status === 'missed' && item.started_at > historySeenAt.value
+    ).length
+);
+
+const loadHistory = async () => {
+  isLoadingHistory.value = true;
+  try {
+    const response = await CallLogsAPI.recent();
+    history.value = response.data.payload;
+  } catch (error) {
+    // The list keeps what it had; the next call or opening reloads it
+  } finally {
+    isLoadingHistory.value = false;
+  }
+};
+
+const markHistorySeen = () => {
+  historySeenAt.value = Math.floor(Date.now() / 1000);
+};
+
+const selectTab = tab => {
+  activeTab.value = tab;
+  if (tab === TABS.HISTORY) {
+    loadHistory();
+    markHistorySeen();
+  }
+};
 
 const isIdle = computed(() => callState.value === CALL_STATES.IDLE);
 const isIncoming = computed(() => callState.value === CALL_STATES.INCOMING);
@@ -114,6 +155,19 @@ const placeCall = () => {
   dialNumber.value = '';
 };
 
+const callBack = phone => {
+  activeTab.value = TABS.KEYPAD;
+  call(phone);
+};
+
+watch(callState, state => {
+  if (state !== CALL_STATES.IDLE) return;
+  setTimeout(() => {
+    loadHistory();
+    if (activeTab.value === TABS.HISTORY) markHistorySeen();
+  }, HISTORY_RELOAD_DELAY_MS);
+});
+
 const isConsulting = computed(() => consultState.value !== CONSULT_STATES.NONE);
 const isConsultTalking = computed(
   () => consultState.value === CONSULT_STATES.TALKING
@@ -142,6 +196,7 @@ const openContact = () => {
 
 onMounted(() => {
   start().catch(() => {});
+  loadHistory();
 });
 
 onBeforeUnmount(stop);
@@ -307,8 +362,43 @@ onBeforeUnmount(stop);
           </template>
         </template>
 
+        <div v-if="isIdle" class="flex gap-1 p-0.5 rounded-lg bg-n-alpha-2">
+          <button
+            v-for="tab in Object.values(TABS)"
+            :key="tab"
+            type="button"
+            class="flex flex-1 items-center justify-center gap-1 py-1 rounded-md text-label-small"
+            :class="
+              activeTab === tab
+                ? 'bg-n-surface-1 text-n-slate-12 shadow-sm'
+                : 'text-n-slate-11 hover:text-n-slate-12'
+            "
+            @click="selectTab(tab)"
+          >
+            {{
+              tab === TABS.KEYPAD
+                ? $t('SOFTPHONE.TABS.KEYPAD')
+                : $t('SOFTPHONE.TABS.HISTORY')
+            }}
+            <span
+              v-if="tab === TABS.HISTORY && unseenMissed"
+              class="min-w-4 h-4 px-1 grid place-content-center rounded-full bg-n-ruby-9 text-white text-xxs leading-none"
+            >
+              {{ unseenMissed }}
+            </span>
+          </button>
+        </div>
+
+        <SoftphoneHistory
+          v-if="isIdle && activeTab === TABS.HISTORY"
+          :calls="history"
+          :is-loading="isLoadingHistory"
+          :can-call="connectionState === CONNECTION_STATES.REGISTERED"
+          @call="callBack"
+        />
+
         <input
-          v-if="isIdle"
+          v-if="isIdle && activeTab === TABS.KEYPAD"
           v-model="dialNumber"
           type="tel"
           class="!mb-0 text-center text-heading-2"
@@ -316,7 +406,10 @@ onBeforeUnmount(stop);
           @keyup.enter="placeCall"
         />
 
-        <div v-if="isIdle || isInCall" class="grid grid-cols-3 gap-2">
+        <div
+          v-if="(isIdle && activeTab === TABS.KEYPAD) || isInCall"
+          class="grid grid-cols-3 gap-2"
+        >
           <Button
             v-for="key in DTMF_KEYS"
             :key="key"
@@ -329,7 +422,7 @@ onBeforeUnmount(stop);
         </div>
 
         <Button
-          v-if="isIdle"
+          v-if="isIdle && activeTab === TABS.KEYPAD"
           :label="$t('SOFTPHONE.CALL.DIAL')"
           icon="i-lucide-phone"
           :disabled="
