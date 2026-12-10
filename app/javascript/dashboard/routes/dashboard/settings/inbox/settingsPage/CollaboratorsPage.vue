@@ -6,8 +6,6 @@ import { vOnClickOutside } from '@vueuse/components';
 import { useVuelidate } from '@vuelidate/core';
 import { minValue } from '@vuelidate/validators';
 import { useAlert } from 'dashboard/composables';
-import { useConfig } from 'dashboard/composables/useConfig';
-import { useAccount } from 'dashboard/composables/useAccount';
 import SettingsFieldSection from 'dashboard/components-next/Settings/SettingsFieldSection.vue';
 import SettingsAccordion from 'dashboard/components-next/Settings/SettingsAccordion.vue';
 import NextButton from 'dashboard/components-next/button/Button.vue';
@@ -35,15 +33,6 @@ const store = useStore();
 const route = useRoute();
 const router = useRouter();
 const { t } = useI18n();
-const { isEnterprise, enterprisePlanName } = useConfig();
-const { isOnChatwootCloud } = useAccount();
-
-const isLicensedSelfHosted = computed(
-  () =>
-    !isOnChatwootCloud.value &&
-    isEnterprise &&
-    enterprisePlanName !== 'community'
-);
 
 const selectedAgentIds = ref([]);
 const isAgentListUpdating = ref(false);
@@ -366,23 +355,6 @@ const navigateToAssignmentPolicyEdit = () => {
   });
 };
 
-const handleUpgrade = () => {
-  if (!isOnChatwootCloud.value) {
-    window.open(
-      'https://www.chatwoot.com/pricing/self-hosted-plans',
-      '_blank',
-      'noopener,noreferrer'
-    );
-    return;
-  }
-
-  const accountId = route.params.accountId;
-  router.push({
-    name: 'billing_settings_index',
-    params: { accountId },
-  });
-};
-
 const confirmDeletePolicy = () => {
   showDeleteConfirmModal.value = true;
 };
@@ -640,78 +612,6 @@ onMounted(() => {
                         </span>
                       </li>
                     </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Default Rules Card - Feature not enabled (no advanced_assignment) -->
-            <div
-              v-else-if="!showAdvancedAssignmentUI"
-              class="ltr:pr-0 rtl:pl-0 ltr:pl-4 rtl:pr-4 py-4"
-            >
-              <div class="flex items-start gap-4">
-                <div
-                  class="flex-shrink-0 size-10 rounded-xl bg-n-slate-3 dark:bg-n-slate-4 flex items-center justify-center"
-                >
-                  <Icon icon="i-lucide-zap" class="text-xl text-n-slate-11" />
-                </div>
-                <div class="flex-grow">
-                  <h4 class="text-heading-3 text-n-slate-12 mb-0.5">
-                    {{ $t('INBOX_MGMT.ASSIGNMENT.DEFAULT_RULES_TITLE') }}
-                  </h4>
-                  <p class="text-body-main text-n-slate-11 mb-4">
-                    {{ $t('INBOX_MGMT.ASSIGNMENT.DEFAULT_RULES_DESCRIPTION') }}
-                  </p>
-
-                  <ul class="space-y-2 mb-6">
-                    <li class="flex items-center gap-2">
-                      <span
-                        class="w-1.5 h-1.5 rounded-full bg-n-slate-11 flex-shrink-0"
-                      />
-                      <span class="text-body-main text-n-slate-12">
-                        {{ $t('INBOX_MGMT.ASSIGNMENT.DEFAULT_RULE_1') }}
-                      </span>
-                    </li>
-                    <li class="flex items-center gap-2">
-                      <span
-                        class="w-1.5 h-1.5 rounded-full bg-n-slate-11 flex-shrink-0"
-                      />
-                      <span class="text-body-main text-n-slate-12">
-                        {{ $t('INBOX_MGMT.ASSIGNMENT.DEFAULT_RULE_2') }}
-                      </span>
-                    </li>
-                  </ul>
-
-                  <div class="w-full h-px bg-n-weak my-4" />
-
-                  <!-- Enablement guidance when advanced_assignment is not enabled -->
-                  <div v-if="!hasAdvancedAssignment">
-                    <p
-                      v-if="isLicensedSelfHosted"
-                      class="text-body-main text-n-slate-11 mb-1"
-                    >
-                      {{ $t('INBOX_MGMT.ASSIGNMENT.FEATURE_DISABLED_PROMPT') }}
-                    </p>
-                    <p v-else class="text-body-main text-n-slate-11 mb-1">
-                      {{
-                        isOnChatwootCloud
-                          ? $t('INBOX_MGMT.ASSIGNMENT.UPGRADE_PROMPT')
-                          : $t('INBOX_MGMT.ASSIGNMENT.SELF_HOSTED_PROMPT')
-                      }}
-                    </p>
-                    <NextButton
-                      v-if="!isLicensedSelfHosted"
-                      :label="
-                        isOnChatwootCloud
-                          ? $t('INBOX_MGMT.ASSIGNMENT.UPGRADE_TO_BUSINESS')
-                          : $t('INBOX_MGMT.ASSIGNMENT.UPGRADE_TO_PREMIUM')
-                      "
-                      icon="i-lucide-arrow-right"
-                      trailing-icon
-                      link
-                      @click="handleUpgrade"
-                    />
                   </div>
                 </div>
               </div>
