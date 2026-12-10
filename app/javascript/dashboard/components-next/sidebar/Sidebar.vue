@@ -1071,9 +1071,6 @@ const menuItems = computed(() => {
         }"
       >
         <template v-if="isEffectivelyCollapsed">
-          <div class="grid place-content-center size-10">
-            <Logo class="size-7" />
-          </div>
           <SidebarAccountSwitcher
             is-collapsed
             @show-create-account-modal="emit('showCreateAccountModal')"
