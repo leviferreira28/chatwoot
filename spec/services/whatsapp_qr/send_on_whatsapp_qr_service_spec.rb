@@ -24,12 +24,24 @@ describe WhatsappQr::SendOnWhatsappQrService do
     expect(message.reload.source_id).to eq('3EB0CC')
   end
 
-  it 'marks the message failed when the session is down' do
-    stub_request(:post, 'http://evo.test/send/text').to_return(status: 500, body: { error: 'client not connected' }.to_json, headers: json)
+  it 'sends again later while the session is reconnecting, then gives up' do
+    stub_request(:post, 'http://evo.test/send/text').to_return(status: 500, body: { error: 'Error: Connection Closed' }.to_json, headers: json)
+
+    expect { described_class.new(message: message).perform }.to have_enqueued_job(SendReplyJob).with(message.id)
+    expect(message.reload.status).not_to eq('failed')
 
     described_class.new(message: message).perform
+    described_class.new(message: message).perform
 
-    expect(message.reload).to have_attributes(status: 'failed', external_error: 'client not connected')
+    expect(message.reload).to have_attributes(status: 'failed', external_error: 'Error: Connection Closed')
+    expect(message.content_attributes['whatsapp_qr_send_attempt']).to eq(2)
+  end
+
+  it 'does not send again after a timeout, which may have delivered it' do
+    stub_request(:post, 'http://evo.test/send/text').to_timeout
+
+    expect { described_class.new(message: message).perform }.not_to have_enqueued_job(SendReplyJob)
+    expect(message.reload.status).to eq('failed')
   end
 
   it 'is what SendReplyJob uses for these inboxes' do
