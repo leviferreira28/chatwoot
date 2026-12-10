@@ -1,6 +1,7 @@
-# Starts a pause for the agent and marks them busy so auto assignment skips them.
+# Starts a pause for the agent. A pause for every team marks them busy so auto assignment
+# skips them; a pause for some teams keeps them online and only those teams skip them.
 class AgentPauses::StartService
-  pattr_initialize [:account_user!, :pause_reason!]
+  pattr_initialize [:account_user!, :pause_reason!, { team_ids: [] }]
 
   def perform
     AgentPause.transaction do
@@ -12,9 +13,10 @@ class AgentPauses::StartService
         pause_reason: pause_reason,
         reason_name: pause_reason.name,
         max_duration_minutes: pause_reason.max_duration_minutes,
-        started_at: Time.current
+        started_at: Time.current,
+        team_ids: team_ids
       )
-      account_user.update!(availability: :busy)
+      account_user.update!(availability: :busy) if pause.all_teams?
       pause
     end
   end

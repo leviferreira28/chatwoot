@@ -44,6 +44,43 @@ export const PALETTES = [
     sidebarBackground: '#151A3D',
     sidebarText: '#E9EBFC',
   },
+  // Soft palettes: light sidebars with gentle colors
+  {
+    key: 'MINT',
+    primary: '#2F9E77',
+    sidebarBackground: '#EAF6F1',
+    sidebarText: '#1E3A30',
+  },
+  {
+    key: 'SKY',
+    primary: '#3B82C4',
+    sidebarBackground: '#EAF2FB',
+    sidebarText: '#1C3450',
+  },
+  {
+    key: 'LAVENDER',
+    primary: '#7C6BC4',
+    sidebarBackground: '#F1EEFB',
+    sidebarText: '#2E2650',
+  },
+  {
+    key: 'SAND',
+    primary: '#C0843D',
+    sidebarBackground: '#F7F0E6',
+    sidebarText: '#4A3520',
+  },
+  {
+    key: 'CORAL',
+    primary: '#E26D5C',
+    sidebarBackground: '#FCEEEB',
+    sidebarText: '#4D211B',
+  },
+  {
+    key: 'TEAL',
+    primary: '#0F9C8E',
+    sidebarBackground: '#0D2B29',
+    sidebarText: '#E3F5F3',
+  },
 ];
 
 const HEX_COLOR = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i;

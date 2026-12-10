@@ -13,6 +13,9 @@ export function useAgentPause() {
   const store = useStore();
 
   const isPaused = computed(() => !!currentPause.value);
+  // A pause for some teams keeps the agent working on the others, so it doesn't block the screen
+  const isTeamPause = computed(() => !!currentPause.value?.team_ids?.length);
+  const isFullPause = computed(() => isPaused.value && !isTeamPause.value);
 
   const syncAvailability = availability => {
     const userId = store.getters.getCurrentUserID;
@@ -32,19 +35,20 @@ export function useAgentPause() {
   const openStartDialog = () => {
     isStartDialogOpen.value = true;
     fetchPauseReasons();
+    store.dispatch('teams/get');
   };
 
   const closeStartDialog = () => {
     isStartDialogOpen.value = false;
   };
 
-  const startPause = async pauseReasonId => {
+  const startPause = async (pauseReasonId, teamIds = []) => {
     isSubmitting.value = true;
     try {
-      const response = await AgentPausesAPI.start(pauseReasonId);
+      const response = await AgentPausesAPI.start(pauseReasonId, teamIds);
       currentPause.value = response.data;
       isStartDialogOpen.value = false;
-      syncAvailability('busy');
+      if (!teamIds.length) syncAvailability('busy');
     } finally {
       isSubmitting.value = false;
     }
@@ -54,9 +58,10 @@ export function useAgentPause() {
     if (!currentPause.value) return;
     isSubmitting.value = true;
     try {
+      const wasFullPause = isFullPause.value;
       await AgentPausesAPI.finish(currentPause.value.id);
       currentPause.value = null;
-      syncAvailability('online');
+      if (wasFullPause) syncAvailability('online');
     } finally {
       isSubmitting.value = false;
     }
@@ -66,6 +71,8 @@ export function useAgentPause() {
     currentPause,
     pauseReasons,
     isPaused,
+    isTeamPause,
+    isFullPause,
     isStartDialogOpen,
     isSubmitting,
     fetchCurrentPause,

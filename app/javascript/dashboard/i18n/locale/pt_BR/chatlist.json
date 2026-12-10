@@ -19,7 +19,8 @@
       "me": "Andamento",
       "unassigned": "Espera",
       "all": "Todos",
-      "automation": "Automação"
+      "automation": "Automação",
+      "closed": "Fechados"
     },
     "CHAT_STATUS_FILTER_ITEMS": {
       "open": {

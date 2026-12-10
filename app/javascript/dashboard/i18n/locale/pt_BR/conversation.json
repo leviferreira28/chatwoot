@@ -472,6 +472,11 @@
       "DIRECT_HINT": "Sem avaliação e sem mensagem para o cliente.",
       "DONE": "Atendimento encerrado",
       "ERROR": "Não foi possível encerrar o atendimento"
+    },
+    "RESOLVE_CONFIRM": {
+      "TITLE": "Resolver o atendimento?",
+      "DESCRIPTION": "A conversa sai de Andamento e vai para Fechados.",
+      "CONFIRM": "Resolver"
     }
   },
   "EMAIL_TRANSCRIPT": {
@@ -764,5 +769,55 @@
       "HINT": "No WhatsApp oficial, a primeira mensagem fora da janela de 24h precisa ser um template.",
       "ERROR": "Não foi possível iniciar o atendimento"
     }
+  },
+  "CLOSED_CONVERSATIONS": {
+    "TITLE": "Atendimentos fechados na lista",
+    "NOTE": "Quantos atendimentos resolvidos a aba Fechados carrega, dos mais recentes para os mais antigos. Um número menor deixa o sistema mais leve (de 10 a 500, padrão 50).",
+    "SAVE": "Salvar",
+    "SAVED": "Limite salvo",
+    "ERROR": "Não foi possível salvar o limite"
+  },
+  "CONVERSATION_QUEUE": {
+    "WAITING": "Atendimento na fila de espera. Assuma ou encaminhe para responder.",
+    "AUTOMATION": "Atendimento com o robô (automação). Assuma ou encaminhe para responder.",
+    "TAKE": "Assumir",
+    "FORWARD": "Encaminhar",
+    "FORWARD_TITLE": "Encaminhar atendimento",
+    "TO_AGENT": "Para usuário",
+    "TO_TEAM": "Para time",
+    "PICK_AGENT": "Escolha o usuário",
+    "PICK_TEAM": "Escolha o time",
+    "TAKEN": "Atendimento assumido",
+    "FORWARDED": "Atendimento encaminhado",
+    "ERROR": "Não foi possível concluir"
+  },
+  "CONVERSATION_HOLD": {
+    "BUTTON": "Pausar este atendimento",
+    "TITLE": "Pausar atendimento",
+    "DESCRIPTION": "O atendimento continua com você, mas deixa de contar no seu limite e você pode receber outras conversas. Volta ao normal quando o cliente responder.",
+    "CONFIRM": "Pausar",
+    "OTHER_PLACEHOLDER": "Descreva o motivo",
+    "STARTED": "Atendimento em espera",
+    "RESUMED": "Atendimento retomado",
+    "RESUME_HINT": "Em espera. Clique para retomar",
+    "ERROR": "Não foi possível alterar a espera",
+    "REASONS": {
+      "CUSTOMER_REPLY": "Aguardando resposta do cliente",
+      "EXTERNAL_RETURN": "Aguardando retorno externo",
+      "TECHNICIAN": "Aguardando visita técnica",
+      "OTHER_TEAM": "Aguardando outro setor",
+      "PAYMENT": "Aguardando comprovante de pagamento",
+      "OTHER": "Outro motivo"
+    },
+    "CARD": "Em espera: {reason}"
+  },
+  "ADD_COLLEAGUE": {
+    "BUTTON": "Adicionar colega no atendimento",
+    "TITLE": "Adicionar colega no atendimento",
+    "DESCRIPTION": "Os colegas selecionados acompanham a conversa e podem ajudar, sem assumir o atendimento.",
+    "CONFIRM": "Salvar",
+    "SEARCH": "Buscar atendente",
+    "DONE": "Participantes atualizados",
+    "ERROR": "Não foi possível atualizar os participantes"
   }
 }

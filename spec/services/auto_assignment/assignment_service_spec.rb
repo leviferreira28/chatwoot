@@ -546,6 +546,15 @@ RSpec.describe AutoAssignment::AssignmentService do
 
         expect(conversation_with_team.reload.assignee).to be_nil
       end
+
+      it 'skips a team member who paused only for that team' do
+        create(:agent_pause, account: account, user: team_member, team_ids: [team.id])
+        conversation_with_team = create(:conversation, inbox: inbox, team: team, assignee: nil)
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(conversation_with_team.reload.assignee).to be_nil
+      end
     end
   end
 end

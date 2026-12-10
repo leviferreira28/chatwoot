@@ -59,6 +59,10 @@ import { CONVERSATION_EVENTS } from '../helper/AnalyticsHelper/events';
 import { ASSIGNEE_TYPE_TAB_PERMISSIONS } from 'dashboard/constants/permissions.js';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
 import CloseConversationDialog from './widgets/conversation/CloseConversationDialog.vue';
+import {
+  CLOSED_TAB,
+  closedConversationsLimit,
+} from 'dashboard/helper/closedConversations';
 import QuickConversationDialog from './widgets/conversation/tools/QuickConversationDialog.vue';
 import {
   useConversationMarks,
@@ -129,6 +133,10 @@ const inboxesList = useMapGetter('inboxes/getInboxes');
 const campaigns = useMapGetter('campaigns/getAllCampaigns');
 const labels = useMapGetter('labels/getLabels');
 const currentAccountId = useMapGetter('getCurrentAccountId');
+const getAccount = useMapGetter('accounts/getAccount');
+const closedLimit = computed(() =>
+  closedConversationsLimit(getAccount.value(currentAccountId.value))
+);
 // We can't useFunctionGetter here since it needs to be called on setup?
 const getTeamFn = useMapGetter('teams/getTeam');
 const getConversationById = useMapGetter('getConversationById');
@@ -203,6 +211,13 @@ const isAutomationTabActive = computed(
     activeAssigneeTab.value === wootConstants.ASSIGNEE_TYPE.ALL
 );
 
+// "Fechados": the latest resolved conversations of everyone, up to the account limit
+const isClosedTabActive = computed(
+  () =>
+    activeStatus.value === wootConstants.STATUS_TYPE.RESOLVED &&
+    activeAssigneeTab.value === wootConstants.ASSIGNEE_TYPE.ALL
+);
+
 const assigneeTabItems = computed(() => {
   return filterItemsByPermission(
     ASSIGNEE_TYPE_TAB_PERMISSIONS,
@@ -215,33 +230,39 @@ const assigneeTabItems = computed(() => {
   }));
 });
 
-// Assignee tabs plus "Automation": every pending conversation, the ones still with
-// the bot. Pending is a status filter, so its count only shows while it is open.
+// Assignee tabs, with "Automação" (every pending conversation, the ones still with the
+// bot) and "Fechados" (latest resolved) in place of "Todos". Their counts only show while
+// they are open, as they are status filters.
 const chatTypeTabItems = computed(() => {
   const items = assigneeTabItems.value;
   if (!items.some(item => item.key === wootConstants.ASSIGNEE_TYPE.ALL)) {
     return items;
   }
-  const automationTab = {
-    key: AUTOMATION_TAB,
-    name: t('CHAT_LIST.ASSIGNEE_TYPE_TABS.automation'),
-    count: isAutomationTabActive.value
-      ? conversationStats.value.allCount
-      : null,
-  };
-  const allTabIndex = items.findIndex(
-    item => item.key === wootConstants.ASSIGNEE_TYPE.ALL
-  );
+  const statusTabs = [
+    {
+      key: AUTOMATION_TAB,
+      name: t('CHAT_LIST.ASSIGNEE_TYPE_TABS.automation'),
+      count: isAutomationTabActive.value
+        ? conversationStats.value.allCount
+        : null,
+    },
+    {
+      key: CLOSED_TAB,
+      name: t('CHAT_LIST.ASSIGNEE_TYPE_TABS.closed'),
+      count: null,
+    },
+  ];
   return [
-    ...items.slice(0, allTabIndex),
-    automationTab,
-    ...items.slice(allTabIndex),
+    ...items.filter(item => item.key !== wootConstants.ASSIGNEE_TYPE.ALL),
+    ...statusTabs,
   ];
 });
 
-const activeChatTypeTab = computed(() =>
-  isAutomationTabActive.value ? AUTOMATION_TAB : activeAssigneeTab.value
-);
+const activeChatTypeTab = computed(() => {
+  if (isAutomationTabActive.value) return AUTOMATION_TAB;
+  if (isClosedTabActive.value) return CLOSED_TAB;
+  return activeAssigneeTab.value;
+});
 
 const showAssigneeInConversationCard = computed(() => {
   return (
@@ -407,6 +428,10 @@ const conversationList = computed(() => {
     localConversationList = localConversationList.filter(conversation =>
       starredIds.value.includes(conversation.id)
     );
+  }
+
+  if (isClosedTabActive.value) {
+    localConversationList = localConversationList.slice(0, closedLimit.value);
   }
 
   return sortPinnedFirst(localConversationList, pinnedIds.value);
@@ -678,6 +703,12 @@ function loadMoreConversations() {
   if (hasCurrentPageEndReached.value || chatListLoading.value) {
     return;
   }
+  if (
+    isClosedTabActive.value &&
+    chatsOnView.value.length >= closedLimit.value
+  ) {
+    return;
+  }
 
   if (!hasAppliedFiltersOrActiveFolders.value) {
     fetchConversations();
@@ -703,14 +734,19 @@ function updateAssigneeTab(selectedTab) {
   }
 }
 
+const STATUS_TABS = {
+  [AUTOMATION_TAB]: wootConstants.STATUS_TYPE.PENDING,
+  [CLOSED_TAB]: wootConstants.STATUS_TYPE.RESOLVED,
+};
+
 function onChatTypeTabChange(selectedTab) {
-  if (selectedTab === AUTOMATION_TAB) {
+  if (STATUS_TABS[selectedTab]) {
     activeAssigneeTab.value = wootConstants.ASSIGNEE_TYPE.ALL;
-    activeStatus.value = wootConstants.STATUS_TYPE.PENDING;
+    activeStatus.value = STATUS_TABS[selectedTab];
     resetAndFetchData();
     return;
   }
-  if (isAutomationTabActive.value) {
+  if (isAutomationTabActive.value || isClosedTabActive.value) {
     activeAssigneeTab.value = selectedTab;
     activeStatus.value = wootConstants.STATUS_TYPE.OPEN;
     resetAndFetchData();

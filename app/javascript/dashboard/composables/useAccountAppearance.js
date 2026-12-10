@@ -1,6 +1,7 @@
 import { computed, ref } from 'vue';
 import { useStore } from 'dashboard/composables/store';
 import AccountAppearanceAPI from 'dashboard/api/accountAppearance';
+import { useDarkMode } from 'dashboard/composables/useDarkMode';
 import { setCustomFavicon } from 'dashboard/helper/AudioAlerts/faviconHelper';
 import {
   hexToRgbChannels,
@@ -13,6 +14,7 @@ let installationTitle = null;
 
 export function useAccountAppearance() {
   const store = useStore();
+  const { isDark } = useDarkMode();
 
   const apply = value => {
     appearance.value = value || {};
@@ -50,7 +52,10 @@ export function useAccountAppearance() {
 
   return {
     appearance,
-    sidebarStyle: computed(() => sidebarStyle(appearance.value)),
+    // In dark mode the sidebar keeps the dark theme instead of the account colors
+    sidebarStyle: computed(() =>
+      isDark.value ? {} : sidebarStyle(appearance.value)
+    ),
     apply,
     load,
     save,

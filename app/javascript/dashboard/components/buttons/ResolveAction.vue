@@ -19,6 +19,7 @@ import {
 import ButtonGroup from 'dashboard/components-next/buttonGroup/ButtonGroup.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import ConversationResolveAttributesModal from 'dashboard/components-next/ConversationWorkflow/ConversationResolveAttributesModal.vue';
+import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import { openCommandBar } from 'dashboard/modules/command-bar/openCommandBar';
 import { SNOOZE_CONVERSATION_PAGE } from 'dashboard/modules/command-bar/commands';
 
@@ -30,6 +31,7 @@ const { checkMissingAttributes } = useConversationRequiredAttributes();
 const arrowDownButtonRef = ref(null);
 const isLoading = ref(false);
 const resolveAttributesModalRef = ref(null);
+const confirmResolveRef = ref(null);
 
 const [showActionsDropdown, toggleDropdown] = useToggle();
 const closeDropdown = () => toggleDropdown(false);
@@ -138,6 +140,16 @@ const onCmdResolveConversation = () => {
   }
 };
 
+// A click on Resolver asks first, so a stray click does not close the conversation
+const askToResolve = () => {
+  confirmResolveRef.value?.open();
+};
+
+const confirmResolve = () => {
+  confirmResolveRef.value?.close();
+  onCmdResolveConversation();
+};
+
 const keyboardEvents = {
   'Alt+KeyM': {
     action: () => arrowDownButtonRef.value?.$el.click(),
@@ -189,7 +201,7 @@ useEmitter(CMD_RESOLVE_CONVERSATION, onCmdResolveConversation);
         no-animation
         class="ltr:rounded-r-none rtl:rounded-l-none !outline-0"
         :is-loading="isLoading"
-        @click="onCmdResolveConversation"
+        @click="askToResolve"
       />
       <Button
         v-else-if="isResolved"
@@ -241,20 +253,16 @@ useEmitter(CMD_RESOLVE_CONVERSATION, onCmdResolveConversation);
             @click="() => openSnoozeModal()"
           />
         </WootDropdownItem>
-        <WootDropdownItem v-if="!isPending">
-          <Button
-            :label="t('CONVERSATION.RESOLVE_DROPDOWN.MARK_PENDING')"
-            ghost
-            slate
-            sm
-            start
-            icon="i-lucide-circle-dot-dashed"
-            class="w-full"
-            @click="() => toggleStatus(wootConstants.STATUS_TYPE.PENDING)"
-          />
-        </WootDropdownItem>
       </WootDropdownMenu>
     </div>
+    <Dialog
+      ref="confirmResolveRef"
+      :title="t('CONVERSATION.RESOLVE_CONFIRM.TITLE')"
+      :description="t('CONVERSATION.RESOLVE_CONFIRM.DESCRIPTION')"
+      :confirm-button-label="t('CONVERSATION.RESOLVE_CONFIRM.CONFIRM')"
+      width="sm"
+      @confirm="confirmResolve"
+    />
     <ConversationResolveAttributesModal
       ref="resolveAttributesModalRef"
       @submit="handleResolveWithAttributes"

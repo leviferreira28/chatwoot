@@ -406,6 +406,9 @@ pt_BR:
     attachment: 'Anexo'
     no_content: 'Sem conteúdo'
   conversations:
+    hold:
+      invalid_reason: 'Escolha um motivo de até 120 caracteres'
+      not_open: 'Só atendimentos abertos e com atendente podem ficar em espera'
     captain:
       handoff: 'Transferindo para que outro agente dê assistência.'
     messages:
@@ -863,6 +866,7 @@ pt_BR:
   agent_pauses:
     errors:
       already_paused: 'Este atendente já está em pausa'
+      invalid_teams: 'Você só pode pausar times dos quais faz parte'
       immutable: 'Registros de pausa não podem ser alterados depois de encerrados nem excluídos'
       invalid_range: 'O período do relatório deve ter no máximo 92 dias'
   auto_assignment:

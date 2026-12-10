@@ -29,7 +29,13 @@
       "VIOLET": "Violet",
       "ROSE": "Rose",
       "GRAPHITE": "Graphite",
-      "INDIGO": "Indigo"
+      "INDIGO": "Indigo",
+      "MINT": "Soft mint",
+      "SKY": "Soft sky",
+      "LAVENDER": "Soft lavender",
+      "SAND": "Soft sand",
+      "CORAL": "Soft coral",
+      "TEAL": "Teal"
     },
     "PREVIEW_BUTTON": "Button",
     "PREVIEW_LINK": "Link and highlights",

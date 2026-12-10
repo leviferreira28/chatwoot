@@ -20,6 +20,7 @@ class AutoAssignment::ResponseTimeout
   def release_if_unanswered(agent_id:, assigned_at:)
     released = conversation.with_lock do
       next false unless conversation.open? && conversation.assignee_id == agent_id
+      next false if conversation.on_hold?
       next false if agent_replied_since?(agent_id, assigned_at)
 
       unassign

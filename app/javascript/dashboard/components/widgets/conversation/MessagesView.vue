@@ -25,6 +25,8 @@ import { CONTACT_CONVERSATION_NAVIGATION } from 'dashboard/composables/useContac
 import ReplyBox from './ReplyBox.vue';
 import MessageList from 'next/message/MessageList.vue';
 import PinnedMessageBanner from './tools/PinnedMessageBanner.vue';
+import QueueActionBar from './QueueActionBar.vue';
+import { queueState } from 'dashboard/helper/conversationQueue';
 import ContactConversationLink from './ContactConversationLink.vue';
 import Banner from 'dashboard/components/ui/Banner.vue';
 import Spinner from 'dashboard/components-next/spinner/Spinner.vue';
@@ -78,6 +80,7 @@ export default {
   components: {
     MessageList,
     PinnedMessageBanner,
+    QueueActionBar,
     ReplyBox,
     Banner,
     ContactConversationLink,
@@ -201,6 +204,10 @@ export default {
   },
 
   computed: {
+    // Espera and Automação conversations are read-only until someone takes them
+    conversationQueueState() {
+      return queueState(this.currentChat);
+    },
     ...mapGetters({
       currentChat: 'getSelectedChat',
       currentUserId: 'getCurrentUserID',
@@ -643,7 +650,12 @@ export default {
         />
       </template>
     </MessageList>
-    <div class="flex relative flex-col bg-n-surface-1">
+    <QueueActionBar
+      v-if="conversationQueueState"
+      :conversation="currentChat"
+      :state="conversationQueueState"
+    />
+    <div v-else class="flex relative flex-col bg-n-surface-1">
       <div
         v-if="isAnyoneTyping"
         class="absolute flex items-center w-full h-0"

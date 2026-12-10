@@ -29,7 +29,13 @@
       "VIOLET": "Violeta",
       "ROSE": "Rosa",
       "GRAPHITE": "Grafite",
-      "INDIGO": "Índigo"
+      "INDIGO": "Índigo",
+      "MINT": "Menta suave",
+      "SKY": "Céu suave",
+      "LAVENDER": "Lavanda suave",
+      "SAND": "Areia suave",
+      "CORAL": "Coral suave",
+      "TEAL": "Verde-azulado"
     },
     "PREVIEW_BUTTON": "Botão",
     "PREVIEW_LINK": "Links e destaques",

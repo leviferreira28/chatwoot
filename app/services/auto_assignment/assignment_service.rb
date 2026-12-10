@@ -78,6 +78,7 @@ class AutoAssignment::AssignmentService
     agents = filter_agents_by_team(inbox.available_agents, conversation)
     return nil if agents.nil?
 
+    agents = skip_agents_paused_for_team(agents, conversation)
     agents = filter_agents_by_rate_limit(agents)
     agents = filter_agents_by_assignment_limit(agents)
     agents = skip_agent_who_timed_out(agents, conversation)
@@ -95,6 +96,15 @@ class AutoAssignment::AssignmentService
 
     team_member_ids = team.members.ids
     agents.where(user_id: team_member_ids)
+  end
+
+  def skip_agents_paused_for_team(agents, conversation)
+    return agents if conversation&.team_id.blank?
+
+    paused_user_ids = AgentPause.paused_user_ids_for_team(inbox.account_id, conversation.team_id)
+    return agents if paused_user_ids.empty?
+
+    agents.where.not(user_id: paused_user_ids)
   end
 
   def filter_agents_by_rate_limit(agents)

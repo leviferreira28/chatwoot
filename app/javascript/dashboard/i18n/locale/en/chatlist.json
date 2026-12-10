@@ -19,7 +19,8 @@
       "me": "Mine",
       "unassigned": "Unassigned",
       "all": "All",
-      "automation": "Automation"
+      "automation": "Automation",
+      "closed": "Closed"
     },
     "CHAT_STATUS_FILTER_ITEMS": {
       "open": {

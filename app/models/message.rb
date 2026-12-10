@@ -395,11 +395,17 @@ class Message < ApplicationRecord
   def execute_after_create_commit_callbacks
     # rails issue with order of active record callbacks being executed https://github.com/rails/rails/issues/20911
     reopen_conversation
+    release_conversation_hold
     mark_pending_conversation_as_open_for_human_response
     dispatch_create_events
     send_reply
     execute_message_template_hooks
     update_contact_activity
+  end
+
+  # The customer answered, so whatever the agent was waiting on is back in their hands
+  def release_conversation_hold
+    conversation.release_hold! if incoming? && conversation.on_hold?
   end
 
   def update_contact_activity

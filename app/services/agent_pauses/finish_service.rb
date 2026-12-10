@@ -8,8 +8,14 @@ class AgentPauses::FinishService
       next agent_pause if agent_pause.ended_at.present?
 
       agent_pause.update!(ended_at: Time.current, ended_by: ended_by)
-      AccountUser.find_by(account_id: agent_pause.account_id, user_id: agent_pause.user_id)&.update!(availability: :online)
+      put_agent_back_online if agent_pause.all_teams?
       agent_pause
     end
+  end
+
+  private
+
+  def put_agent_back_online
+    AccountUser.find_by(account_id: agent_pause.account_id, user_id: agent_pause.user_id)&.update!(availability: :online)
   end
 end

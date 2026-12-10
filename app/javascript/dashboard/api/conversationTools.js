@@ -73,6 +73,14 @@ class ConversationToolsAPI extends ApiClient {
       name,
     });
   }
+
+  hold(conversationId, reason) {
+    return axios.post(`${this.url}/${conversationId}/hold`, { reason });
+  }
+
+  releaseHold(conversationId) {
+    return axios.delete(`${this.url}/${conversationId}/hold`);
+  }
 }
 
 export default new ConversationToolsAPI();

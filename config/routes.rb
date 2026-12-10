@@ -273,6 +273,7 @@ Rails.application.routes.draw do
               resource :inbox_transfer, only: [:create]
               resources :scheduled_messages, only: [:index, :create, :destroy]
               resource :forward, only: [:create]
+              resource :hold, only: [:create, :destroy]
               resources :ai_logs, only: [:index, :create]
               resource :message_marks, only: [:create]
               resource :ask_ai, only: [:create], controller: 'ask_ai'

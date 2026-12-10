@@ -433,6 +433,9 @@ en:
     attachment: 'Attachment'
     no_content: 'No content'
   conversations:
+    hold:
+      invalid_reason: 'Choose a reason of up to 120 characters'
+      not_open: 'Only open conversations with an agent can be put on hold'
     captain:
       handoff: 'Transferring to another agent for further assistance.'
     messages:
@@ -891,6 +894,7 @@ en:
   agent_pauses:
     errors:
       already_paused: 'This agent is already on a pause'
+      invalid_teams: 'You can only pause for teams you belong to'
       immutable: 'Pause records cannot be changed after they end or be deleted'
       invalid_range: 'The report range must be at most 92 days'
   auto_assignment:

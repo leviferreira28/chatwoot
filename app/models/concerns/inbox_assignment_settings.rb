@@ -32,7 +32,9 @@ module InboxAssignmentSettings
   def agent_ids_over_assignment_limit
     return [] if max_assignment_limit.blank?
 
+    # Conversations on hold don't take a slot
     conversations.open
+                 .not_on_hold
                  .where.not(assignee_id: nil)
                  .group(:assignee_id)
                  .having(Arel.star.count.gteq(max_assignment_limit))

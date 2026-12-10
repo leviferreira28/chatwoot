@@ -7,6 +7,7 @@
 #  max_duration_minutes :integer
 #  reason_name          :string           not null
 #  started_at           :datetime         not null
+#  team_ids             :bigint           default([]), not null, is an Array
 #  created_at           :datetime         not null
 #  updated_at           :datetime         not null
 #  account_id           :bigint           not null
@@ -39,6 +40,16 @@ class AgentPause < ApplicationRecord
   before_destroy :prevent_destroy
 
   scope :open, -> { where(ended_at: nil) }
+
+  # Agents on an open pause that covers this team, so distribution skips them for it.
+  # A pause without teams covers every team, but it already marks the agent busy.
+  def self.paused_user_ids_for_team(account_id, team_id)
+    open.where(account_id: account_id).where(arel_table[:team_ids].contains([team_id])).pluck(:user_id)
+  end
+
+  def all_teams?
+    team_ids.empty?
+  end
 
   def duration_seconds(now = Time.current)
     ((ended_at || now) - started_at).to_i

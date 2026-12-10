@@ -34,4 +34,19 @@ RSpec.describe AgentPause do
       expect(agent_pause.exceeded?).to be(true)
     end
   end
+
+  describe '.paused_user_ids_for_team' do
+    it 'returns agents with an open pause for that team only' do
+      account = create(:account)
+      team = create(:team, account: account)
+      other_team = create(:team, account: account)
+      reason = create(:pause_reason, account: account)
+      team_paused = create(:user, account: account, role: :agent)
+      other_paused = create(:user, account: account, role: :agent)
+      create(:agent_pause, account: account, user: team_paused, pause_reason: reason, team_ids: [team.id])
+      create(:agent_pause, account: account, user: other_paused, pause_reason: reason, team_ids: [other_team.id])
+
+      expect(described_class.paused_user_ids_for_team(account.id, team.id)).to eq([team_paused.id])
+    end
+  end
 end

@@ -486,6 +486,11 @@
       "DIRECT_HINT": "No survey and no message to the customer.",
       "DONE": "Conversation closed",
       "ERROR": "Could not close the conversation"
+    },
+    "RESOLVE_CONFIRM": {
+      "TITLE": "Resolve this conversation?",
+      "DESCRIPTION": "The conversation leaves In progress and goes to Closed.",
+      "CONFIRM": "Resolve"
     }
   },
   "EMAIL_TRANSCRIPT": {
@@ -778,5 +783,55 @@
       "HINT": "On the official WhatsApp, the first message outside the 24 hour window must be a template.",
       "ERROR": "Could not start the conversation"
     }
+  },
+  "CLOSED_CONVERSATIONS": {
+    "TITLE": "Closed conversations in the list",
+    "NOTE": "How many resolved conversations the Closed tab loads, newest first. A smaller number keeps the dashboard lighter (10 to 500, default 50).",
+    "SAVE": "Save",
+    "SAVED": "Limit saved",
+    "ERROR": "Could not save the limit"
+  },
+  "CONVERSATION_QUEUE": {
+    "WAITING": "This conversation is waiting in the queue. Take it or forward it to reply.",
+    "AUTOMATION": "This conversation is with the bot. Take it or forward it to reply.",
+    "TAKE": "Take",
+    "FORWARD": "Forward",
+    "FORWARD_TITLE": "Forward conversation",
+    "TO_AGENT": "To a user",
+    "TO_TEAM": "To a team",
+    "PICK_AGENT": "Choose the user",
+    "PICK_TEAM": "Choose the team",
+    "TAKEN": "Conversation taken",
+    "FORWARDED": "Conversation forwarded",
+    "ERROR": "Could not complete it"
+  },
+  "CONVERSATION_HOLD": {
+    "BUTTON": "Put this conversation on hold",
+    "TITLE": "Put conversation on hold",
+    "DESCRIPTION": "The conversation stays with you but stops counting toward your limit, so you can receive others. It's back to normal when the customer replies.",
+    "CONFIRM": "Hold",
+    "OTHER_PLACEHOLDER": "Describe the reason",
+    "STARTED": "Conversation on hold",
+    "RESUMED": "Conversation resumed",
+    "RESUME_HINT": "On hold. Click to resume",
+    "ERROR": "Could not change the hold",
+    "REASONS": {
+      "CUSTOMER_REPLY": "Waiting for the customer's reply",
+      "EXTERNAL_RETURN": "Waiting for an external return",
+      "TECHNICIAN": "Waiting for a technician visit",
+      "OTHER_TEAM": "Waiting for another department",
+      "PAYMENT": "Waiting for the payment receipt",
+      "OTHER": "Other reason"
+    },
+    "CARD": "On hold: {reason}"
+  },
+  "ADD_COLLEAGUE": {
+    "BUTTON": "Add a colleague to the conversation",
+    "TITLE": "Add a colleague to the conversation",
+    "DESCRIPTION": "Selected colleagues follow the conversation and can help without taking it over.",
+    "CONFIRM": "Save",
+    "SEARCH": "Search agents",
+    "DONE": "Participants updated",
+    "ERROR": "Could not update the participants"
   }
 }

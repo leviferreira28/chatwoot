@@ -61,6 +61,8 @@ class Account < ApplicationRecord
   store_accessor :settings, :reporting_timezone
   store_accessor :settings, :keep_pending_on_bot_failure, :copilot_classic_layout
   store_accessor :settings, :enforce_mfa
+  # How many resolved conversations the Fechados tab of the list loads (KzNet)
+  store_accessor :settings, :closed_conversations_limit
   include AccountCaptainAutoResolve
 
   has_many :account_users, dependent: :destroy_async

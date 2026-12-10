@@ -19,4 +19,14 @@ RSpec.describe AgentPauses::StartService do
     expect { described_class.new(account_user: account_user, pause_reason: pause_reason).perform }
       .to raise_error(ActiveRecord::RecordInvalid)
   end
+
+  it 'keeps the agent online when the pause covers only some teams' do
+    team = create(:team, account: account)
+    account_user.update!(availability: :online)
+
+    pause = described_class.new(account_user: account_user, pause_reason: pause_reason, team_ids: [team.id]).perform
+
+    expect(pause.team_ids).to eq([team.id])
+    expect(account_user.reload.availability).to eq('online')
+  end
 end

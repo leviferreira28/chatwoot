@@ -23,6 +23,25 @@ RSpec.describe 'Agent Pauses API', type: :request do
 
       expect(response).to have_http_status(:not_found)
     end
+
+    it 'pauses only the teams the agent picked' do
+      team = create(:team, account: account)
+      create(:team_member, team: team, user: agent)
+
+      post base_url, params: { pause_reason_id: pause_reason.id, team_ids: [team.id] }, headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:success)
+      expect(response.parsed_body['team_ids']).to eq([team.id])
+    end
+
+    it 'rejects a team the agent does not belong to' do
+      team = create(:team, account: account)
+
+      post base_url, params: { pause_reason_id: pause_reason.id, team_ids: [team.id] }, headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(AgentPause.open.where(user: agent)).to be_empty
+    end
   end
 
   describe 'GET /agent_pauses/current' do

@@ -8,7 +8,11 @@
       "NO_REASONS": "Ainda não há motivos de pausa cadastrados. Peça a um administrador para criar em Configurações → Motivos de pausa.",
       "LIMIT": "até {minutes} min",
       "ERROR": "Não foi possível iniciar a pausa",
-      "PICK_REASON": "Selecione o motivo"
+      "PICK_REASON": "Selecione o motivo",
+      "TEAMS": "Pausar para",
+      "ALL_TEAMS": "Todos os times",
+      "SOME_TEAMS": "Times específicos",
+      "SINGLE_TEAM": "Pausa para o time {team}"
     },
     "ACTIVE": {
       "TITLE": "Você está em pausa",
@@ -16,7 +20,8 @@
       "LIMIT": "Limite: {minutes} min",
       "EXCEEDED": "Tempo limite ultrapassado",
       "END": "Encerrar pausa",
-      "END_ERROR": "Não foi possível encerrar a pausa"
+      "END_ERROR": "Não foi possível encerrar a pausa",
+      "TEAM_PAUSE": "Pausa em {teams} · {reason}"
     },
     "REASONS": {
       "SIDEBAR": "Motivos de pausa",

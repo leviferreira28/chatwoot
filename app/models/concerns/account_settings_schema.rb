@@ -18,6 +18,7 @@ module AccountSettingsSchema
         'enforce_mfa': { 'type': %w[boolean null] },
         'keep_pending_on_bot_failure': { 'type': %w[boolean null] },
         'copilot_classic_layout': { 'type': %w[boolean null] },
+        'closed_conversations_limit': { 'type': %w[integer null], 'minimum': 10, 'maximum': 500 },
         'captain_auto_resolve_mode': { 'type': %w[string null], 'enum': ['evaluated', 'legacy', 'disabled', nil] },
         'conversation_required_attributes': {
           'type': %w[array null],

@@ -28,7 +28,11 @@ class Api::V1::Accounts::AgentPausesController < Api::V1::Accounts::BaseControll
 
   def create
     pause_reason = PauseReason.active.where(account: Current.account).find(params.require(:pause_reason_id))
-    @agent_pause = AgentPauses::StartService.new(account_user: Current.account_user, pause_reason: pause_reason).perform
+    return render_could_not_create_error(I18n.t('agent_pauses.errors.invalid_teams')) unless valid_pause_teams?
+
+    @agent_pause = AgentPauses::StartService.new(
+      account_user: Current.account_user, pause_reason: pause_reason, team_ids: pause_team_ids
+    ).perform
     render :show
   end
 
@@ -39,6 +43,17 @@ class Api::V1::Accounts::AgentPausesController < Api::V1::Accounts::BaseControll
   end
 
   private
+
+  # None selected means a pause for every team
+  def pause_team_ids
+    @pause_team_ids ||= Array(params[:team_ids]).compact_blank.map(&:to_i).uniq
+  end
+
+  # An agent can only pause for teams they belong to
+  def valid_pause_teams?
+    own_team_ids = Current.account.teams.joins(:team_members).where(team_members: { user_id: Current.user.id }).ids
+    (pause_team_ids - own_team_ids).empty?
+  end
 
   def agent_pauses_scope
     AgentPause.where(account: Current.account)

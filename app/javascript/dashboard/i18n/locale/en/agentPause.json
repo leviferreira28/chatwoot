@@ -8,7 +8,11 @@
       "NO_REASONS": "No break reasons are set up yet. Ask an administrator to create them under Settings → Break reasons.",
       "LIMIT": "up to {minutes} min",
       "ERROR": "Could not start the break",
-      "PICK_REASON": "Choose the reason"
+      "PICK_REASON": "Choose the reason",
+      "TEAMS": "Pause for",
+      "ALL_TEAMS": "All teams",
+      "SOME_TEAMS": "Specific teams",
+      "SINGLE_TEAM": "Pause for the {team} team"
     },
     "ACTIVE": {
       "TITLE": "You are on a break",
@@ -16,7 +20,8 @@
       "LIMIT": "Limit: {minutes} min",
       "EXCEEDED": "Time limit exceeded",
       "END": "End break",
-      "END_ERROR": "Could not end the break"
+      "END_ERROR": "Could not end the break",
+      "TEAM_PAUSE": "Paused for {teams} · {reason}"
     },
     "REASONS": {
       "SIDEBAR": "Break reasons",

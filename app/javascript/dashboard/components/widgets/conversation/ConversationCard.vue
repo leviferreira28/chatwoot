@@ -14,6 +14,7 @@ import Checkbox from 'dashboard/components-next/checkbox/Checkbox.vue';
 import ChannelIcon from 'dashboard/components-next/icon/ChannelIcon.vue';
 import { useConversationMarks } from 'dashboard/composables/useConversationMarks';
 import { useAdmin } from 'dashboard/composables/useAdmin';
+import { conversationHold } from 'dashboard/helper/conversationHold';
 
 const props = defineProps({
   chat: { type: Object, required: true },
@@ -47,6 +48,7 @@ const showCloseButton = computed(
 );
 
 const pinned = computed(() => isPinned(props.chat.id));
+const hold = computed(() => conversationHold(props.chat));
 const starred = computed(() => isStarred(props.chat.id));
 const teamName = computed(() => props.chat.meta?.team?.name);
 
@@ -293,6 +295,13 @@ watch(
             >
               <Icon icon="i-lucide-circle-x" class="size-3.5" />
             </button>
+          </span>
+          <span
+            v-if="hold"
+            class="flex items-center text-n-amber-11"
+            :title="$t('CONVERSATION_HOLD.CARD', { reason: hold.reason })"
+          >
+            <Icon icon="i-lucide-circle-pause" class="size-3.5" />
           </span>
           <Icon
             v-if="pinned"
