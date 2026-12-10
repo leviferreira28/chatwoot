@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe AudioTranscriptions::TranscribeJob do
+  include_context 'with WhatsApp QR encryption'
+
   let(:account) { create(:account) }
   let(:message) { create(:message, account: account) }
 

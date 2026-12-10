@@ -9,7 +9,9 @@ describe Whatsapp::HybridSendService do
   end
   let(:contact) { create(:contact, account: official.account, phone_number: '+5575999990000') }
   let(:contact_inbox) { create(:contact_inbox, inbox: official.inbox, contact: contact, source_id: '5575999990000') }
-  let(:conversation) { create(:conversation, inbox: official.inbox, contact: contact, contact_inbox: contact_inbox) }
+  let(:conversation) do
+    create(:conversation, account: official.account, inbox: official.inbox, contact: contact, contact_inbox: contact_inbox)
+  end
   let(:message) do
     create(:message, conversation: conversation, account: official.account, inbox: official.inbox,
                      message_type: :outgoing, content: 'Seu boleto está em dia')

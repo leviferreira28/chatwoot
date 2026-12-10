@@ -1,6 +1,8 @@
 require 'rails_helper'
 
 RSpec.describe 'Transcription settings API', type: :request do
+  include_context 'with WhatsApp QR encryption'
+
   let(:account) { create(:account) }
   let(:admin) { create(:user, account: account, role: :administrator) }
   let(:agent) { create(:user, account: account, role: :agent) }

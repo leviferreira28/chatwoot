@@ -1,7 +1,13 @@
 require 'rails_helper'
 
 RSpec.describe Whatsapp::InteractiveMessage do
-  let(:message) { build(:message, content: 'Veja sua fatura', content_attributes: { 'kz_interactive' => interactive }) }
+  let(:account) { create(:account) }
+  let(:inbox) { create(:inbox, account: account, channel: build(:channel_api, account: account)) }
+  let(:conversation) { create(:conversation, account: inbox.account, inbox: inbox) }
+  let(:message) do
+    build(:message, conversation: conversation, account: inbox.account, inbox: inbox, content: 'Veja sua fatura',
+                    content_attributes: { 'kz_interactive' => interactive })
+  end
   let(:interactive) { { 'type' => 'cta_url', 'label' => 'Abrir fatura', 'url' => 'https://kznet.com.br/fatura' } }
 
   it 'builds the link button for the official API' do
@@ -28,7 +34,8 @@ RSpec.describe Whatsapp::InteractiveMessage do
 
   it 'lists the options of buttons as text' do
     items = [{ 'title' => 'Financeiro', 'value' => 'fin' }, { 'title' => 'Suporte', 'value' => 'sup' }]
-    buttons = build(:message, content: 'Escolha', content_type: 'input_select', content_attributes: { 'items' => items })
+    buttons = build(:message, conversation: conversation, account: inbox.account, inbox: inbox, content: 'Escolha',
+                              content_type: 'input_select', content_attributes: { 'items' => items })
 
     expect(described_class.new(buttons).text).to eq("Escolha\n\n1. Financeiro\n2. Suporte")
     expect(described_class.new(buttons)).to be_interactive

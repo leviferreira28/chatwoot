@@ -2,8 +2,8 @@ require 'rails_helper'
 
 RSpec.describe 'SIP extensions API', type: :request do
   let(:account) { create(:account) }
-  let(:agent) { create(:user, account: account, role: :agent, name: 'Ana') }
-  let(:colleague) { create(:user, account: account, role: :agent, name: 'Bruno') }
+  let(:agent) { create(:user, account: account, role: :agent, name: 'Ana', display_name: 'Ana') }
+  let(:colleague) { create(:user, account: account, role: :agent, name: 'Bruno', display_name: 'Bruno') }
 
   around do |example|
     key_provider = ActiveRecord::Encryption::KeyProvider.new([ActiveRecord::Encryption::Key.new('sip-credential-test-key-32-bytes')])
