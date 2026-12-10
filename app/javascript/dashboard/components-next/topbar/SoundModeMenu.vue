@@ -46,20 +46,22 @@ const choose = value => {
     <button
       v-tooltip.bottom="buttonLabel"
       type="button"
-      class="relative grid place-content-center size-8 rounded-lg"
+      class="relative grid place-content-center h-8 w-9 rounded-xl transition-colors"
       :class="
         isMuted
           ? 'text-n-amber-11 bg-n-amber-9/10 hover:bg-n-amber-9/20'
-          : 'text-n-slate-11 hover:text-n-slate-12 hover:bg-n-alpha-2'
+          : 'text-n-slate-11 bg-n-alpha-1 hover:bg-n-alpha-2'
       "
       :aria-label="buttonLabel"
       :aria-expanded="isOpen"
       @click="isOpen = !isOpen"
     >
       <span
-        class="size-4"
+        class="size-[1.125rem]"
         :class="
-          mode === SOUND_MODES.NONE ? 'i-lucide-volume-x' : 'i-lucide-volume-2'
+          mode === SOUND_MODES.NONE
+            ? 'i-ph-speaker-x-duotone'
+            : 'i-ph-speaker-high-duotone'
         "
       />
       <span
@@ -93,7 +95,9 @@ const choose = value => {
           />
           <span class="flex flex-col">
             <span class="text-sm text-n-slate-12">{{ option.title }}</span>
-            <span class="text-xs text-n-slate-11">{{ option.description }}</span>
+            <span class="text-xs text-n-slate-11">{{
+              option.description
+            }}</span>
           </span>
         </button>
       </div>

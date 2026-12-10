@@ -12,7 +12,7 @@
     "LOAD_OLDER": "Carregar mensagens anteriores",
     "TYPING_ONE": "{name} está digitando…",
     "TYPING_MANY": "{names} estão digitando…",
-    "PLACEHOLDER": "Escreva uma mensagem (Enter envia, Shift+Enter quebra a linha)",
+    "PLACEHOLDER": "Escreva uma mensagem",
     "SEND": "Enviar",
     "ATTACH": "Anexar arquivos",
     "SHARE_TICKET": "Compartilhar conversa",
@@ -36,6 +36,7 @@
     "OPEN_FULL_PAGE": "Abrir em tela cheia",
     "BACK_TO_ROOMS": "Voltar para as conversas",
     "SHORT_BUTTON": "Chat",
-    "CLOSE": "Fechar"
+    "CLOSE": "Fechar",
+    "ENTER_HINT": "Enter envia, Shift+Enter quebra a linha"
   }
 }

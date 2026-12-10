@@ -45,6 +45,8 @@ const props = defineProps({
 const emit = defineEmits(['close']);
 
 const REM_PX = 16;
+// Below this width (Tailwind md) the window becomes a sheet across the bottom
+const PHONE_MAX_WIDTH_PX = 768;
 const EDGE_GAP_PX = 16;
 const DEFAULT_TOP_PX = 64;
 
@@ -87,11 +89,18 @@ const clamp = (value, max) => Math.min(Math.max(value, 0), Math.max(max, 0));
 
 // Keeps the window on screen when the browser is resized or a saved position
 // came from a larger screen
-const positionStyle = computed(() => ({
-  left: `${clamp(x.value, viewportWidth.value - windowWidth.value)}px`,
-  top: `${clamp(y.value, viewportHeight.value - windowHeight.value)}px`,
-  width: `${props.width}rem`,
-}));
+const isPhone = computed(() => viewportWidth.value < PHONE_MAX_WIDTH_PX);
+
+const positionStyle = computed(() => {
+  if (isPhone.value) {
+    return { left: '0px', bottom: '0px', width: '100%', maxHeight: '100%' };
+  }
+  return {
+    left: `${clamp(x.value, viewportWidth.value - windowWidth.value)}px`,
+    top: `${clamp(y.value, viewportHeight.value - windowHeight.value)}px`,
+    width: `${props.width}rem`,
+  };
+});
 
 const bodyStyle = computed(() =>
   props.height ? { height: `${props.height}rem` } : undefined
@@ -101,7 +110,7 @@ const bodyStyle = computed(() =>
 <template>
   <div
     ref="windowRef"
-    class="fixed z-50 flex flex-col overflow-hidden rounded-2xl bg-n-surface-1 outline outline-1 -outline-offset-1 outline-n-weak shadow-xl"
+    class="fixed z-50 flex flex-col overflow-hidden rounded-t-2xl md:rounded-2xl bg-n-surface-1 outline outline-1 -outline-offset-1 outline-n-weak shadow-xl"
     :style="positionStyle"
   >
     <header

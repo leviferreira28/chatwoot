@@ -8,6 +8,7 @@ import { useInternalChat } from 'dashboard/composables/useInternalChat';
 import RoomList from './components/RoomList.vue';
 import RoomConversation from './components/RoomConversation.vue';
 import NewRoomDialog from './components/NewRoomDialog.vue';
+import Button from 'dashboard/components-next/button/Button.vue';
 
 const { t } = useI18n();
 const route = useRoute();
@@ -75,14 +76,28 @@ onBeforeUnmount(() => {
     <RoomList
       :rooms="rooms"
       :active-room-id="activeRoomId"
+      class="max-md:!w-full max-md:border-e-0"
+      :class="{ 'max-md:hidden': activeRoom }"
       @select="selectRoom"
       @new-direct="newRoomDialogRef.open('direct')"
       @new-group="newRoomDialogRef.open('group')"
     />
 
-    <RoomConversation v-if="activeRoom" />
+    <RoomConversation v-if="activeRoom">
+      <template #start>
+        <Button
+          icon="i-lucide-arrow-left"
+          ghost
+          slate
+          xs
+          class="md:hidden"
+          :aria-label="$t('INTERNAL_CHAT.BACK_TO_ROOMS')"
+          @click="selectRoom(null)"
+        />
+      </template>
+    </RoomConversation>
 
-    <p v-else class="m-auto text-body-main text-n-slate-11">
+    <p v-else class="m-auto text-body-main text-n-slate-11 max-md:hidden">
       {{ $t('INTERNAL_CHAT.SELECT_ROOM') }}
     </p>
 

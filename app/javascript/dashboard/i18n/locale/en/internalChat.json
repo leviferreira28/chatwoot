@@ -12,7 +12,7 @@
     "LOAD_OLDER": "Load older messages",
     "TYPING_ONE": "{name} is typing…",
     "TYPING_MANY": "{names} are typing…",
-    "PLACEHOLDER": "Write a message (Enter sends, Shift+Enter breaks the line)",
+    "PLACEHOLDER": "Write a message",
     "SEND": "Send",
     "ATTACH": "Attach files",
     "SHARE_TICKET": "Share a conversation",
@@ -36,6 +36,7 @@
     "OPEN_FULL_PAGE": "Open full page",
     "BACK_TO_ROOMS": "Back to chats",
     "SHORT_BUTTON": "Chat",
-    "CLOSE": "Close"
+    "CLOSE": "Close",
+    "ENTER_HINT": "Enter sends, Shift+Enter breaks the line"
   }
 }

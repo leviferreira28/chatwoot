@@ -66,7 +66,9 @@ const toggleChat = () => {
       @click="openStartDialog"
     >
       <span class="i-lucide-coffee size-4" />
-      <span class="text-label-small">{{ $t('AGENT_PAUSE.SHORT_BUTTON') }}</span>
+      <span class="text-label-small max-sm:hidden">
+        {{ $t('AGENT_PAUSE.SHORT_BUTTON') }}
+      </span>
     </button>
 
     <SoundModeMenu />
@@ -75,19 +77,24 @@ const toggleChat = () => {
       v-if="isConfigured"
       v-tooltip.bottom="$t('SOFTPHONE.TITLE')"
       type="button"
-      class="relative grid place-content-center size-8 rounded-lg"
+      class="relative grid place-content-center h-8 w-9 rounded-xl transition-colors"
       :class="
         isOnCall
-          ? 'text-white bg-n-teal-9 hover:bg-n-teal-10'
-          : 'text-n-slate-11 hover:text-n-slate-12 hover:bg-n-alpha-2'
+          ? 'text-white bg-n-teal-9 hover:bg-n-teal-10 shadow-sm'
+          : isPanelOpen
+            ? 'text-n-teal-11 bg-n-teal-9/20'
+            : 'text-n-teal-11 bg-n-teal-9/10 hover:bg-n-teal-9/20'
       "
       :aria-label="$t('SOFTPHONE.TITLE')"
       @click="togglePhone"
     >
-      <span class="i-lucide-phone size-4" />
+      <span
+        class="size-[1.125rem]"
+        :class="isOnCall ? 'i-ph-phone-call-duotone' : 'i-ph-phone-duotone'"
+      />
       <span
         v-if="!isOnCall"
-        class="absolute top-1.5 end-1.5 size-2 rounded-full outline outline-2 outline-n-surface-1"
+        class="absolute top-1 end-1 size-2 rounded-full outline outline-2 outline-n-surface-1"
         :class="phoneDotClass"
       />
     </button>
@@ -95,24 +102,24 @@ const toggleChat = () => {
     <button
       v-tooltip.bottom="$t('INTERNAL_CHAT.TITLE')"
       type="button"
-      class="relative grid place-content-center size-8 rounded-lg"
+      class="relative grid place-content-center h-8 w-9 rounded-xl transition-colors"
       :class="
         isWindowOpen
-          ? 'text-n-brand bg-n-brand/10'
-          : 'text-n-slate-11 hover:text-n-slate-12 hover:bg-n-alpha-2'
+          ? 'text-n-blue-11 bg-n-blue-9/20'
+          : 'text-n-blue-11 bg-n-blue-9/10 hover:bg-n-blue-9/20'
       "
       :aria-label="$t('INTERNAL_CHAT.TITLE')"
       data-internal-chat-toggle
       @click="toggleChat"
     >
-      <span class="i-lucide-message-circle size-4" />
+      <span class="i-ph-chats-circle-duotone size-[1.125rem]" />
       <span
         v-if="isChatPulsing"
-        class="absolute top-0.5 end-0.5 size-4 rounded-full bg-n-ruby-9 animate-ping"
+        class="absolute -top-1 -end-1 size-4 rounded-full bg-n-ruby-9 animate-ping"
       />
       <span
         v-if="totalUnread"
-        class="absolute top-0.5 end-0.5 min-w-4 h-4 px-1 grid place-content-center rounded-full bg-n-ruby-9 text-white text-xxs leading-none"
+        class="absolute -top-1 -end-1 min-w-4 h-4 px-1 grid place-content-center rounded-full bg-n-ruby-9 text-white text-xxs leading-none outline outline-2 outline-n-surface-1"
       >
         {{ totalUnread }}
       </span>

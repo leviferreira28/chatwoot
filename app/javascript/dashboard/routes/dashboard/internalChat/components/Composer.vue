@@ -101,46 +101,55 @@ const onKeydown = event => {
       v-model="ticketNumber"
       type="text"
       inputmode="numeric"
-      class="!mb-0 w-48"
+      class="!mb-0 w-full max-w-48"
       :placeholder="$t('INTERNAL_CHAT.SHARE_TICKET_PLACEHOLDER')"
     />
     <div class="flex items-end gap-2">
+      <div
+        class="flex items-end flex-1 min-w-0 gap-0.5 px-1 py-1 rounded-2xl bg-n-alpha-1 outline outline-1 -outline-offset-1 outline-n-weak focus-within:outline-n-brand"
+      >
+        <Button
+          v-tooltip.top="$t('INTERNAL_CHAT.ATTACH')"
+          icon="i-lucide-paperclip"
+          slate
+          ghost
+          xs
+          class="flex-shrink-0"
+          @click="fileInput.click()"
+        />
+        <Button
+          v-tooltip.top="$t('INTERNAL_CHAT.SHARE_TICKET')"
+          icon="i-lucide-message-square-share"
+          slate
+          ghost
+          xs
+          class="flex-shrink-0"
+          @click="isTicketOpen = !isTicketOpen"
+        />
+        <input
+          ref="fileInput"
+          type="file"
+          multiple
+          class="hidden"
+          @change="onFilesPicked"
+        />
+        <textarea
+          v-model="content"
+          v-tooltip.top="$t('INTERNAL_CHAT.ENTER_HINT')"
+          rows="1"
+          class="!mb-0 !py-1 !px-1 !min-h-0 flex-1 min-w-0 max-h-32 resize-none !border-0 !bg-transparent !shadow-none !outline-none text-sm [field-sizing:content]"
+          :placeholder="$t('INTERNAL_CHAT.PLACEHOLDER')"
+          @input="onInput"
+          @keydown="onKeydown"
+        />
+      </div>
       <Button
-        v-tooltip.top="$t('INTERNAL_CHAT.ATTACH')"
-        icon="i-lucide-paperclip"
-        slate
-        faded
-        sm
-        @click="fileInput.click()"
-      />
-      <Button
-        v-tooltip.top="$t('INTERNAL_CHAT.SHARE_TICKET')"
-        icon="i-lucide-message-square-share"
-        slate
-        faded
-        sm
-        @click="isTicketOpen = !isTicketOpen"
-      />
-      <input
-        ref="fileInput"
-        type="file"
-        multiple
-        class="hidden"
-        @change="onFilesPicked"
-      />
-      <textarea
-        v-model="content"
-        rows="2"
-        class="!mb-0 flex-1 resize-none"
-        :placeholder="$t('INTERNAL_CHAT.PLACEHOLDER')"
-        @input="onInput"
-        @keydown="onKeydown"
-      />
-      <Button
-        :label="$t('INTERNAL_CHAT.SEND')"
+        v-tooltip.top="$t('INTERNAL_CHAT.SEND')"
         icon="i-lucide-send"
         :is-loading="isSending"
         sm
+        class="flex-shrink-0 !rounded-full"
+        :aria-label="$t('INTERNAL_CHAT.SEND')"
         @click="send"
       />
     </div>

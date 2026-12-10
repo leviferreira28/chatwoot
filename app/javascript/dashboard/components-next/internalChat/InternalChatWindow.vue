@@ -114,7 +114,7 @@ onMounted(() => {
         closeOnOutsideClick,
         { ignore: OUTSIDE_CLICK_IGNORE },
       ]"
-      class="fixed top-12 end-3 z-50 flex flex-col w-[22rem] h-[30rem] max-h-[calc(100vh-4rem)] overflow-hidden rounded-xl bg-n-surface-1 outline outline-1 -outline-offset-1 outline-n-weak shadow-xl"
+      class="fixed z-50 flex flex-col overflow-hidden bg-n-surface-1 inset-0 md:inset-auto md:top-12 md:end-3 md:w-[22rem] md:h-[30rem] md:max-h-[calc(100vh-4rem)] md:rounded-xl md:outline md:outline-1 md:-outline-offset-1 md:outline-n-weak md:shadow-xl"
       :aria-label="$t('INTERNAL_CHAT.TITLE')"
     >
       <header
