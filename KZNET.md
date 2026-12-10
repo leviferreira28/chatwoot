@@ -47,7 +47,7 @@ Leia junto com o CLAUDE.md. Este arquivo descreve as personalizações da KzNet 
     - Mensagens favoritas e Registro do agente de IA (`conversation_ai_logs`; o n8n grava com `POST conversations/:id/ai_logs {kind: step|tool|handoff|error, title, details}`).
     - Encerrar (administrador): normal, com mensagem de despedida ou direto sem avaliação (`skip_csat`).
     No card da lista: fixar, lida/não lida e encerrar (administrador) ao passar o mouse. Botão "Novo por número" na lista (`POST quick_conversations`). No menu da mensagem: reagir (só mensagens do cliente com id do WhatsApp), encaminhar, fixar no topo (faixa acima das mensagens), favoritar e perguntar à IA (copiloto; `POST conversations/:id/ask_ai`).
-15. Pendentes: aparência da tela de login (nível instalação), reiniciar ONU, CRM.
+15. Pendentes: aparência da tela de login (nível instalação), reiniciar ONU, CRM; ramais e filas do PABX na aba Ramais do softphone (a VMix tem `/api/extensions`, `/api/extensions/status` e `/api/queues`, mas só com o login do painel; aguardando a VMix liberar com token de API).
 
 ## Chat interno (branch `feat/chat-interno`)
 - Canal geral da conta, grupos e conversas privadas; anexos, lido/não lido, compartilhar conversa pelo número, digitando…, online pelo status do atendente, botão de ligar pro ramal do colega (usa o softphone).
