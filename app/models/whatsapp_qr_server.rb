@@ -16,12 +16,13 @@
 
 # Server of each unofficial WhatsApp engine, set by a super admin in the dashboard.
 # Without one, the engine's variables apply, which the KzNet stack fills for its own
-# evolution-go and evolution-api services.
+# evolution-go, evolution-api and zapo-gateway services.
 class WhatsappQrServer < ApplicationRecord
-  PROVIDERS = %w[evolution_go evolution_api].freeze
+  PROVIDERS = %w[evolution_go evolution_api zapo].freeze
   ENVIRONMENT = {
     'evolution_go' => %w[EVOLUTION_GO_URL EVOLUTION_GO_API_KEY],
-    'evolution_api' => %w[EVOLUTION_API_URL EVOLUTION_API_KEY]
+    'evolution_api' => %w[EVOLUTION_API_URL EVOLUTION_API_KEY],
+    'zapo' => %w[ZAPO_URL ZAPO_API_KEY]
   }.freeze
 
   encrypts :api_key

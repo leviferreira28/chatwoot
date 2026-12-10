@@ -142,7 +142,8 @@
       "PAGE_DESCRIPTION": "Address and server key of each unofficial WhatsApp engine, used by every WhatsApp (QR code) inbox of the installation.",
       "PROVIDERS": {
         "EVOLUTION_GO": "Evolution Go",
-        "EVOLUTION_API": "Evolution API v2"
+        "EVOLUTION_API": "Evolution API v2",
+        "ZAPO": "Zapo (KzNet gateway)"
       },
       "USING_STACK": "In use now: the stack's own server ({url}). Fill in below only to use another server.",
       "URL": "Server address",

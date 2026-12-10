@@ -90,6 +90,7 @@ const showLicenseResult = () => {
 const providerLabels = computed(() => ({
   evolution_go: t('INTEGRATION_HUB.WHATSAPP_QR.PROVIDERS.EVOLUTION_GO'),
   evolution_api: t('INTEGRATION_HUB.WHATSAPP_QR.PROVIDERS.EVOLUTION_API'),
+  zapo: t('INTEGRATION_HUB.WHATSAPP_QR.PROVIDERS.ZAPO'),
 }));
 
 const applyServer = server => {

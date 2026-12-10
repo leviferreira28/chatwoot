@@ -21,6 +21,7 @@ const provider = ref(WHATSAPP_QR_PROVIDERS[0]);
 const providerLabels = computed(() => ({
   evolution_go: t('WHATSAPP_QR.PROVIDERS.EVOLUTION_GO'),
   evolution_api: t('WHATSAPP_QR.PROVIDERS.EVOLUTION_API'),
+  zapo: t('WHATSAPP_QR.PROVIDERS.ZAPO'),
 }));
 const inboxId = ref(null);
 const isCreating = ref(false);

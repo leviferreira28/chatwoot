@@ -17,7 +17,10 @@ class WhatsappQr::Client
   end
 
   def self.client_class(provider)
-    { 'evolution_go' => WhatsappQr::EvolutionGoClient, 'evolution_api' => WhatsappQr::EvolutionApiClient }.fetch(provider)
+    {
+      'evolution_go' => WhatsappQr::EvolutionGoClient, 'evolution_api' => WhatsappQr::EvolutionApiClient,
+      'zapo' => WhatsappQr::ZapoClient
+    }.fetch(provider)
   end
 
   # Number of instances on the provider's server, which proves its address and key

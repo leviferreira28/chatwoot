@@ -4,7 +4,7 @@
 # e spec/enterprise/ e marca CW_EDITION="ce". O repositório local não é alterado.
 #
 # Uso: ./build.sh [ref]   (padrão: HEAD)
-# Gera: kznet/chatwoot:<sha curto>
+# Gera: kznet/chatwoot:<sha curto> e kznet/zapo-gateway:<sha curto>
 set -eu
 
 REF="${1:-HEAD}"
@@ -23,3 +23,8 @@ printf '\nENV CW_EDITION="ce"' >> "$BUILD_DIR/docker/Dockerfile"
 
 docker build -f "$BUILD_DIR/docker/Dockerfile" -t "$IMAGE" "$BUILD_DIR"
 echo "Imagem pronta: $IMAGE"
+
+# Motor Zapo do WhatsApp QR Code: gateway HTTP em volta da biblioteca zapo-js
+ZAPO_IMAGE="kznet/zapo-gateway:$SHA"
+docker build -t "$ZAPO_IMAGE" "$BUILD_DIR/deploy/kznet/zapo-gateway"
+echo "Imagem pronta: $ZAPO_IMAGE"

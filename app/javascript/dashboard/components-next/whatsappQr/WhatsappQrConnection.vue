@@ -31,11 +31,15 @@ const isBusy = ref(false);
 let pollTimer = null;
 
 const status = computed(() => state.value?.status || 'disconnected');
-const poweredBy = computed(() =>
-  state.value?.provider === 'evolution_api'
-    ? t('WHATSAPP_QR.POWERED_BY.EVOLUTION_API')
-    : t('WHATSAPP_QR.POWERED_BY.EVOLUTION_GO')
-);
+const poweredBy = computed(() => {
+  const labels = {
+    evolution_api: t('WHATSAPP_QR.POWERED_BY.EVOLUTION_API'),
+    zapo: t('WHATSAPP_QR.POWERED_BY.ZAPO'),
+  };
+  return (
+    labels[state.value?.provider] || t('WHATSAPP_QR.POWERED_BY.EVOLUTION_GO')
+  );
+});
 const statusLabels = computed(() => ({
   connected: t('WHATSAPP_QR.STATUS.CONNECTED'),
   connecting: t('WHATSAPP_QR.STATUS.CONNECTING'),

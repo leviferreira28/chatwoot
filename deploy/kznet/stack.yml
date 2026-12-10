@@ -154,6 +154,24 @@ services:
         limits:
           memory: 768M
 
+
+  # Third engine: KzNet gateway around the zapo-js library (deploy/kznet/zapo-gateway).
+  # Sessions are stored in postgres, in zapo_* tables of the default database.
+  zapo-gateway:
+    image: ${ZAPO_IMAGE:?defina ZAPO_IMAGE}
+    environment:
+      PORT: '8080'
+      API_KEY: ${ZAPO_API_KEY:?defina ZAPO_API_KEY}
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/postgres
+    networks:
+      - internal
+    deploy:
+      placement:
+        constraints: [node.role == manager]
+      resources:
+        limits:
+          memory: 512M
+
 volumes:
   storage:
   postgres_data:

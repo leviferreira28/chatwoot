@@ -1,0 +1,21 @@
+{
+  "name": "kznet-zapo-gateway",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HTTP gateway that exposes zapo-js WhatsApp sessions to KzChat",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {
+    "@zapo-js/store-postgres": "1.2.0",
+    "pg": "8.23.1",
+    "qrcode": "1.5.4",
+    "zapo-js": "1.12.2"
+  }
+}

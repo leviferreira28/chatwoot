@@ -24,6 +24,7 @@ ensure_engine_env() {
 }
 ensure_engine_env EVOLUTION_GO_URL EVOLUTION_GO_API_KEY http://evolution-go:8080
 ensure_engine_env EVOLUTION_API_URL EVOLUTION_API_KEY http://evolution-api:8080
+ensure_engine_env ZAPO_URL ZAPO_API_KEY http://zapo-gateway:8080
 
 CHATWOOT_DOMAIN="$(read_env CHATWOOT_DOMAIN)"
 # Postgres and redis get only their passwords, so other edits to ENV_FILE don't restart them
@@ -32,7 +33,10 @@ REDIS_PASSWORD="$(read_env REDIS_PASSWORD)"
 # The unofficial WhatsApp engines share their server keys with rails/sidekiq
 EVOLUTION_GO_API_KEY="$(read_env EVOLUTION_GO_API_KEY)"
 EVOLUTION_API_KEY="$(read_env EVOLUTION_API_KEY)"
-export IMAGE ENV_FILE CHATWOOT_DOMAIN POSTGRES_PASSWORD REDIS_PASSWORD EVOLUTION_GO_API_KEY EVOLUTION_API_KEY
+ZAPO_API_KEY="$(read_env ZAPO_API_KEY)"
+# build.sh gera o gateway do Zapo com o mesmo sha da imagem do Chatwoot
+ZAPO_IMAGE="${ZAPO_IMAGE:-$(printf '%s' "$IMAGE" | sed 's#/chatwoot:#/zapo-gateway:#')}"
+export IMAGE ENV_FILE CHATWOOT_DOMAIN POSTGRES_PASSWORD REDIS_PASSWORD EVOLUTION_GO_API_KEY EVOLUTION_API_KEY ZAPO_API_KEY ZAPO_IMAGE
 
 if ! docker service inspect "${STACK}_postgres" >/dev/null 2>&1; then
   echo "Primeira implantação: subindo só postgres e redis."

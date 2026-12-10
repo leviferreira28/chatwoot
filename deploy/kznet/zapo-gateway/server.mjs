@@ -1,0 +1,349 @@
+// KzChat gateway for zapo-js: one WhatsApp Web session per instance, managed over HTTP
+// with the server key and reporting messages and connection changes to each instance's
+// webhook. Sessions live in postgres (zapo's store plus a small instance table) and are
+// resumed when the gateway starts.
+import http from 'node:http';
+import { randomUUID, timingSafeEqual } from 'node:crypto';
+import pg from 'pg';
+import QRCode from 'qrcode';
+import { createStore, downloadMediaMessage, WaClient } from 'zapo-js';
+import { createPostgresStore } from '@zapo-js/store-postgres';
+import { describeIncoming, fileName, jidFromPhone, phoneFromJid } from './message.mjs';
+
+const PORT = Number(process.env.PORT || 8080);
+const API_KEY = process.env.API_KEY;
+const DATABASE_URL = process.env.DATABASE_URL;
+const TABLE_PREFIX = 'zapo_';
+const MAX_BODY_BYTES = 1024 * 1024;
+const MAX_MEDIA_BYTES = 64 * 1024 * 1024;
+const WEBHOOK_TIMEOUT_MS = 15000;
+const RECONNECT_DELAYS_MS = [2000, 5000, 15000, 30000];
+
+if (!API_KEY || !DATABASE_URL) {
+  console.error('API_KEY and DATABASE_URL are required');
+  process.exit(1);
+}
+
+const pool = new pg.Pool({ connectionString: DATABASE_URL });
+const pgStore = createPostgresStore({ pool, tablePrefix: TABLE_PREFIX });
+const store = createStore({
+  backends: { pg: pgStore },
+  providers: {
+    auth: 'pg',
+    signal: 'pg',
+    preKey: 'pg',
+    session: 'pg',
+    identity: 'pg',
+    senderKey: 'pg',
+    appState: 'pg',
+    privacyToken: 'pg',
+    messages: 'none',
+    threads: 'none',
+    contacts: 'none',
+  },
+});
+
+// id -> { client, status: 'connecting'|'qr'|'open'|'logged_out', qr, phone, attempt, cleanup }
+const sessions = new Map();
+
+const log = (message, extra = {}) => {
+  console.log(JSON.stringify({ at: new Date().toISOString(), message, ...extra }));
+};
+
+// ---------- instance table ----------
+
+const migrate = () =>
+  pool.query(`create table if not exists ${TABLE_PREFIX}gateway_instances (
+    id text primary key,
+    name text not null,
+    webhook_url text,
+    created_at timestamptz not null default now()
+  )`);
+
+const findInstance = async id => {
+  const { rows } = await pool.query(`select * from ${TABLE_PREFIX}gateway_instances where id = $1`, [id]);
+  return rows[0] || null;
+};
+
+// ---------- webhook ----------
+
+const notify = async (id, event, data = {}) => {
+  const instance = await findInstance(id);
+  if (!instance?.webhook_url) return;
+  try {
+    const response = await fetch(instance.webhook_url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ event, instance: id, data }),
+      signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
+    });
+    if (!response.ok) log('webhook refused', { id, event, status: response.status });
+  } catch (error) {
+    log('webhook failed', { id, event, error: error.message });
+  }
+};
+
+const streamToBase64 = async stream => {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of stream) {
+    size += chunk.length;
+    if (size > MAX_MEDIA_BYTES) {
+      stream.destroy();
+      return null;
+    }
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks).toString('base64');
+};
+
+const incomingPayload = async event => {
+  const incoming = describeIncoming(event);
+  if (!incoming) return null;
+  const { media, ...message } = incoming;
+  if (!media) return { ...message, media: null };
+
+  let base64 = null;
+  try {
+    base64 = await streamToBase64(await downloadMediaMessage(event, { maxBytes: MAX_MEDIA_BYTES }));
+  } catch (error) {
+    log('media download failed', { id: incoming.id, error: error.message });
+  }
+  return {
+    ...message,
+    media: base64 && {
+      file_type: media.kind,
+      base64,
+      mime_type: (media.content?.mimetype || 'application/octet-stream').split(';')[0],
+      filename: fileName(media, incoming.id),
+    },
+  };
+};
+
+// ---------- sessions ----------
+
+const ownPhone = client => phoneFromJid(client.getCredentials()?.meJid);
+
+const scheduleReconnect = (id, session) => {
+  const delay = RECONNECT_DELAYS_MS[Math.min(session.attempt, RECONNECT_DELAYS_MS.length - 1)];
+  session.attempt += 1;
+  session.status = 'connecting';
+  setTimeout(() => {
+    if (sessions.get(id) !== session) return;
+    session.client.connect().catch(error => {
+      log('reconnect failed', { id, error: error.message });
+      scheduleReconnect(id, session);
+    });
+  }, delay);
+};
+
+const startSession = async id => {
+  if (sessions.has(id)) return sessions.get(id);
+
+  const client = new WaClient({ store, sessionId: id });
+  const session = { client, status: 'connecting', qr: null, phone: null, attempt: 0 };
+  session.cleanup = pgStore.startCleanup(id);
+  sessions.set(id, session);
+
+  client.on('auth_qr', async ({ qr }) => {
+    session.status = 'qr';
+    session.qr = await QRCode.toDataURL(qr, { margin: 1, width: 300 });
+  });
+
+  client.on('connection', event => {
+    if (event.status === 'open') {
+      session.status = 'open';
+      session.qr = null;
+      session.attempt = 0;
+      session.phone = ownPhone(client);
+      notify(id, 'connected', { phone: session.phone });
+      return;
+    }
+    if (event.isLogout) {
+      session.status = 'logged_out';
+      session.qr = null;
+      session.phone = null;
+      notify(id, 'disconnected');
+      return;
+    }
+    log('session closed, reconnecting', { id, reason: event.reason });
+    scheduleReconnect(id, session);
+  });
+
+  client.on('message', async event => {
+    const payload = await incomingPayload(event);
+    if (payload) await notify(id, 'message', payload);
+  });
+
+  client.connect().catch(error => {
+    log('connect failed', { id, error: error.message });
+    scheduleReconnect(id, session);
+  });
+  return session;
+};
+
+const stopSession = async id => {
+  const session = sessions.get(id);
+  if (!session) return;
+  sessions.delete(id);
+  session.cleanup?.stop();
+  await session.client.disconnect().catch(() => undefined);
+};
+
+const requireOpenSession = id => {
+  const session = sessions.get(id);
+  if (!session || session.status !== 'open') {
+    const error = new Error('Connection Closed: the WhatsApp session is not connected');
+    error.status = 409;
+    throw error;
+  }
+  return session;
+};
+
+// ---------- media to send ----------
+
+const SEND_TYPES = { image: 'image', video: 'video', audio: 'audio', file: 'document' };
+
+const downloadToSend = async url => {
+  const response = await fetch(url, { signal: AbortSignal.timeout(60000) });
+  if (!response.ok) throw Object.assign(new Error(`could not download the file (${response.status})`), { status: 422 });
+  const bytes = Buffer.from(await response.arrayBuffer());
+  if (bytes.length > MAX_MEDIA_BYTES) throw Object.assign(new Error('file too large'), { status: 422 });
+  const mimetype = (response.headers.get('content-type') || 'application/octet-stream').split(';')[0];
+  return { bytes, mimetype };
+};
+
+// ---------- http ----------
+
+const sameKey = given => {
+  const expected = Buffer.from(API_KEY);
+  const actual = Buffer.from(String(given || ''));
+  return actual.length === expected.length && timingSafeEqual(actual, expected);
+};
+
+const readJson = request =>
+  new Promise((resolve, reject) => {
+    let size = 0;
+    const chunks = [];
+    request.on('data', chunk => {
+      size += chunk.length;
+      if (size > MAX_BODY_BYTES) {
+        reject(Object.assign(new Error('body too large'), { status: 413 }));
+        request.destroy();
+        return;
+      }
+      chunks.push(chunk);
+    });
+    request.on('end', () => {
+      if (!chunks.length) return resolve({});
+      try {
+        resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')));
+      } catch {
+        reject(Object.assign(new Error('invalid JSON'), { status: 400 }));
+      }
+    });
+    request.on('error', reject);
+  });
+
+const send = (response, status, body) => {
+  response.writeHead(status, { 'Content-Type': 'application/json' });
+  response.end(JSON.stringify(body));
+};
+
+const routes = [
+  ['GET', /^\/health$/, async () => ({ ok: true }), { public: true }],
+
+  ['GET', /^\/instances$/, async () => {
+    const { rows } = await pool.query(`select id, name from ${TABLE_PREFIX}gateway_instances order by created_at`);
+    return { instances: rows.map(row => ({ ...row, status: sessions.get(row.id)?.status || 'stopped' })) };
+  }],
+
+  ['POST', /^\/instances$/, async ({ body }) => {
+    const id = randomUUID();
+    await pool.query(`insert into ${TABLE_PREFIX}gateway_instances (id, name) values ($1, $2)`, [id, String(body.name || id)]);
+    return { id };
+  }],
+
+  ['DELETE', /^\/instances\/([\w-]+)$/, async ({ params: [id] }) => {
+    const session = sessions.get(id);
+    if (session?.status === 'open') await session.client.logout().catch(() => undefined);
+    await stopSession(id);
+    await pool.query(`delete from ${TABLE_PREFIX}gateway_instances where id = $1`, [id]);
+    return { ok: true };
+  }],
+
+  ['POST', /^\/instances\/([\w-]+)\/connect$/, async ({ params: [id], body }) => {
+    if (!(await findInstance(id))) throw Object.assign(new Error('instance not found'), { status: 404 });
+    await pool.query(`update ${TABLE_PREFIX}gateway_instances set webhook_url = $2 where id = $1`, [id, body.webhook_url || null]);
+    const current = sessions.get(id);
+    if (current?.status === 'logged_out') await stopSession(id);
+    await startSession(id);
+    return { ok: true };
+  }],
+
+  ['GET', /^\/instances\/([\w-]+)\/state$/, async ({ params: [id] }) => {
+    const session = sessions.get(id);
+    if (!session) return { status: 'stopped', qr: null, phone: null };
+    return { status: session.status, qr: session.qr, phone: session.phone };
+  }],
+
+  ['POST', /^\/instances\/([\w-]+)\/logout$/, async ({ params: [id] }) => {
+    const session = sessions.get(id);
+    if (session?.status === 'open') await session.client.logout();
+    await stopSession(id);
+    return { ok: true };
+  }],
+
+  ['POST', /^\/instances\/([\w-]+)\/send\/text$/, async ({ params: [id], body }) => {
+    const session = requireOpenSession(id);
+    const result = await session.client.message.send(jidFromPhone(body.number), { type: 'text', text: String(body.text || '') });
+    return { id: result.id };
+  }],
+
+  ['POST', /^\/instances\/([\w-]+)\/send\/media$/, async ({ params: [id], body }) => {
+    const session = requireOpenSession(id);
+    const { bytes, mimetype } = await downloadToSend(body.url);
+    const type = SEND_TYPES[body.file_type] || 'document';
+    const content = { type, media: bytes, mimetype };
+    if (body.caption && type !== 'audio') content.caption = body.caption;
+    if (type === 'document') content.fileName = body.filename || 'arquivo';
+    const result = await session.client.message.send(jidFromPhone(body.number), content);
+    return { id: result.id };
+  }],
+];
+
+const server = http.createServer(async (request, response) => {
+  const url = new URL(request.url, 'http://gateway');
+  const route = routes.find(([method, pattern]) => method === request.method && pattern.test(url.pathname));
+  if (!route) return send(response, 404, { error: 'not found' });
+
+  const [, pattern, handler, options = {}] = route;
+  if (!options.public && !sameKey(request.headers.apikey)) return send(response, 401, { error: 'invalid api key' });
+
+  try {
+    const body = request.method === 'GET' ? {} : await readJson(request);
+    const params = pattern.exec(url.pathname).slice(1);
+    send(response, 200, await handler({ params, body }));
+  } catch (error) {
+    log('request failed', { path: url.pathname, error: error.message });
+    send(response, error.status || 500, { error: error.message });
+  }
+});
+
+const resumeSessions = async () => {
+  const { rows } = await pool.query(`select id from ${TABLE_PREFIX}gateway_instances where webhook_url is not null`);
+  rows.forEach(({ id }) => startSession(id).catch(error => log('resume failed', { id, error: error.message })));
+};
+
+const shutdown = async () => {
+  server.close();
+  await Promise.all([...sessions.keys()].map(stopSession));
+  await pgStore.destroy();
+  process.exit(0);
+};
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);
+
+await migrate();
+server.listen(PORT, () => log('zapo gateway listening', { port: PORT }));
+await resumeSessions();

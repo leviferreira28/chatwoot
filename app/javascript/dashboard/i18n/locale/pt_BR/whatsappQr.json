@@ -12,12 +12,13 @@
       "SUBMIT": "Criar e mostrar o QR Code",
       "NEXT": "Próximo: escolher os agentes",
       "ENGINE": "Motor",
-      "ENGINE_HINT": "O Evolution Go é mais leve; a Evolution API (Baileys) é uma segunda opção caso um deles tenha problema com o WhatsApp."
+      "ENGINE_HINT": "O Evolution Go é mais leve; a Evolution API (Baileys) e o Zapo são outras opções caso um deles tenha problema com o WhatsApp."
     },
     "TITLE": "Conexão do WhatsApp",
     "POWERED_BY": {
       "EVOLUTION_GO": "Esta caixa usa o Evolution Go (evolutionfoundation.com.br)",
-      "EVOLUTION_API": "Esta caixa usa a Evolution API (evolutionfoundation.com.br)"
+      "EVOLUTION_API": "Esta caixa usa a Evolution API (evolutionfoundation.com.br)",
+      "ZAPO": "Esta caixa usa o Zapo (zapo.to), pelo gateway da KzNet"
     },
     "STATUS": {
       "CONNECTED": "Conectado",
@@ -36,7 +37,8 @@
     "CONNECTED_AS": "Conectado · +{phone}",
     "PROVIDERS": {
       "EVOLUTION_GO": "Evolution Go (recomendado)",
-      "EVOLUTION_API": "Evolution API v2"
+      "EVOLUTION_API": "Evolution API v2",
+      "ZAPO": "Zapo (gateway KzNet)"
     }
   },
   "HYBRID_MODE": {
