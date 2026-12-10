@@ -385,6 +385,20 @@ const reportRoutes = computed(() => newReportRoutes());
 const menuItems = computed(() => {
   return [
     {
+      name: 'Home',
+      label: t('HOME.SIDEBAR'),
+      icon: 'i-lucide-house',
+      to: accountScopedRoute('kz_home'),
+      activeOn: ['kz_home'],
+    },
+    {
+      name: 'Painel',
+      label: t('PAINEL.SIDEBAR'),
+      icon: 'i-lucide-chart-column',
+      to: accountScopedRoute('kz_painel'),
+      activeOn: ['kz_painel'],
+    },
+    {
       name: 'Inbox',
       label: t('SIDEBAR.INBOX'),
       icon: 'i-lucide-inbox',

@@ -1,0 +1,152 @@
+<script setup>
+import { computed, nextTick, ref, watch } from 'vue';
+import { useEventListener } from '@vueuse/core';
+import { useMapGetter } from 'dashboard/composables/store';
+import { TOUR_STEPS, useGuidedTour } from 'dashboard/composables/useGuidedTour';
+import Button from 'dashboard/components-next/button/Button.vue';
+
+// First-access tour: dims the page, highlights one part of the screen and explains it.
+// It starts by itself once per user and can be replayed from the home page.
+const POPOVER_WIDTH_REM = 20;
+const GAP_PX = 12;
+
+const {
+  isOpen,
+  step,
+  stepIndex,
+  isFirstStep,
+  isLastStep,
+  hasSeenTour,
+  startTour,
+  finishTour,
+  next,
+  back,
+} = useGuidedTour();
+const currentUser = useMapGetter('getCurrentUser');
+
+const targetRect = ref(null);
+
+const measure = () => {
+  const element = step.value.target && document.querySelector(step.value.target);
+  const rect = element?.getBoundingClientRect();
+  targetRect.value = rect && rect.width > 0 && rect.height > 0 ? rect : null;
+};
+
+const highlightStyle = computed(() => {
+  const rect = targetRect.value;
+  if (!rect) return null;
+  return {
+    top: `${rect.top - 4}px`,
+    left: `${rect.left - 4}px`,
+    width: `${rect.width + 8}px`,
+    height: `${rect.height + 8}px`,
+  };
+});
+
+// Beside the target when there is room on the right, otherwise below it
+const popoverStyle = computed(() => {
+  const rect = targetRect.value;
+  if (!rect) return null;
+  const width = POPOVER_WIDTH_REM * 16;
+  const fitsRight = rect.right + GAP_PX + width < window.innerWidth;
+  if (fitsRight) {
+    return {
+      top: `${Math.max(GAP_PX, Math.min(rect.top, window.innerHeight - 220))}px`,
+      left: `${rect.right + GAP_PX}px`,
+    };
+  }
+  return {
+    top: `${rect.bottom + GAP_PX}px`,
+    left: `${Math.max(GAP_PX, Math.min(rect.left, window.innerWidth - width - GAP_PX))}px`,
+  };
+});
+
+watch([isOpen, stepIndex], async () => {
+  if (!isOpen.value) return;
+  await nextTick();
+  measure();
+});
+useEventListener(window, 'resize', () => isOpen.value && measure());
+
+// Waits for the user's settings before deciding whether this is the first access
+let hasChecked = false;
+watch(
+  () => currentUser.value?.ui_settings,
+  settings => {
+    if (hasChecked || !settings) return;
+    hasChecked = true;
+    if (!hasSeenTour.value) startTour();
+  },
+  { immediate: true }
+);
+</script>
+
+<template>
+  <div v-if="isOpen" class="fixed inset-0 z-[60]">
+    <div
+      v-if="highlightStyle"
+      class="fixed rounded-xl ring-2 ring-n-brand shadow-[0_0_0_9999px_rgba(0,0,0,0.55)] transition-all duration-200 pointer-events-none"
+      :style="highlightStyle"
+    />
+    <div v-else class="fixed inset-0 bg-black/55" />
+
+    <div
+      class="fixed flex flex-col gap-3 p-5 rounded-2xl bg-n-solid-2 outline outline-1 -outline-offset-1 outline-n-weak shadow-xl w-[20rem] max-w-[calc(100vw-1.5rem)]"
+      :class="
+        popoverStyle ? '' : 'top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2'
+      "
+      :style="popoverStyle"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs text-n-slate-11">
+          {{
+            $t('TOUR.PROGRESS', {
+              current: stepIndex + 1,
+              total: TOUR_STEPS.length,
+            })
+          }}
+        </span>
+        <button
+          type="button"
+          class="text-xs text-n-slate-11 hover:text-n-slate-12"
+          @click="finishTour"
+        >
+          {{ $t('TOUR.SKIP') }}
+        </button>
+      </div>
+      <h3 class="text-heading-3 text-n-slate-12">
+        {{ $t(`TOUR.STEPS.${step.key}.TITLE`, { name: currentUser.name }) }}
+      </h3>
+      <p class="mb-0 text-body-main text-n-slate-11">
+        {{ $t(`TOUR.STEPS.${step.key}.DESCRIPTION`) }}
+      </p>
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex gap-1">
+          <span
+            v-for="(item, index) in TOUR_STEPS"
+            :key="item.key"
+            class="size-1.5 rounded-full"
+            :class="index === stepIndex ? 'bg-n-brand' : 'bg-n-slate-6'"
+          />
+        </div>
+        <div class="flex gap-2">
+          <Button
+            v-if="!isFirstStep"
+            :label="$t('TOUR.BACK')"
+            slate
+            faded
+            sm
+            @click="back"
+          />
+          <Button
+            :label="isLastStep ? $t('TOUR.FINISH') : $t('TOUR.NEXT')"
+            sm
+            @click="next"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

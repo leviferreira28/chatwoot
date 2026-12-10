@@ -215,6 +215,9 @@ Rails.application.routes.draw do
             end
           end
           resources :supervision_agents, only: [:index]
+          resource :painel, only: [:show], controller: 'painel' do
+            get :home
+          end
           resources :agent_pauses, only: [:index, :create] do
             collection do
               get :current

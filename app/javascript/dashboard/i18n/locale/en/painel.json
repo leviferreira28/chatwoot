@@ -1,0 +1,190 @@
+{
+  "HOME": {
+    "SIDEBAR": "Home",
+    "GREETING": "Hello, {name}!",
+    "WELCOME": "Welcome to the KzChat control panel",
+    "ROLE_ADMIN": "Administrator",
+    "ROLE_AGENT": "Agent",
+    "CARDS": {
+      "CONVERSATIONS": {
+        "TITLE": "Conversations",
+        "DESCRIPTION": "Manage your conversations"
+      },
+      "PAINEL": {
+        "TITLE": "Dashboard",
+        "DESCRIPTION": "Metrics and statistics for the period"
+      },
+      "SETTINGS": {
+        "TITLE": "Settings",
+        "DESCRIPTION": "Configure the system and preferences"
+      },
+      "INTERNAL_CHAT": {
+        "TITLE": "Internal chat",
+        "DESCRIPTION": "Talk to your team"
+      }
+    },
+    "NOW": {
+      "TITLE": "Right now",
+      "MY_OPEN": "My conversations",
+      "MY_ON_HOLD": "Mine on hold",
+      "WAITING": "Waiting in queue",
+      "AUTOMATION": "With the bot",
+      "RESOLVED_TODAY": "Resolved by me today",
+      "OPEN_TOTAL": "Open in the company",
+      "ONLINE_AGENTS": "Agents online",
+      "PAUSED_AGENTS": "Agents on pause"
+    },
+    "RECENT": "Recent pages",
+    "TIPS": {
+      "TITLE": "Quick tips",
+      "PAINEL": "The Dashboard shows volume, times and team performance per period.",
+      "PAUSE": "Use the Pause button at the top before leaving; pause all teams or just some.",
+      "HOLD": "Waiting on the customer or another department? Use ⏸ in the conversation header: it won't count toward your limit.",
+      "INTERNAL_CHAT": "The internal chat is at the top of the screen on every page.",
+      "SHORTCUTS": "Ctrl + K opens the command bar; Ctrl + / shows the keyboard shortcuts."
+    },
+    "QUICK": {
+      "TITLE": "Quick access",
+      "CONVERSATIONS": {
+        "TITLE": "Conversations",
+        "DESCRIPTION": "Your conversations"
+      },
+      "INTERNAL_CHAT": {
+        "TITLE": "Internal chat",
+        "DESCRIPTION": "Talk to the team"
+      },
+      "CONTACTS": {
+        "TITLE": "Contacts",
+        "DESCRIPTION": "Customers and history"
+      },
+      "PAINEL": {
+        "TITLE": "Dashboard",
+        "DESCRIPTION": "Metrics and charts"
+      },
+      "SUPERVISION": {
+        "TITLE": "Supervision",
+        "DESCRIPTION": "Live team and conversations"
+      },
+      "REPORTS": {
+        "TITLE": "Reports",
+        "DESCRIPTION": "Reports and exports"
+      },
+      "TEAMS": {
+        "TITLE": "Teams",
+        "DESCRIPTION": "Service queues"
+      },
+      "AGENTS": {
+        "TITLE": "Users",
+        "DESCRIPTION": "Manage agents"
+      }
+    },
+    "PAGES": {
+      "home": "Conversations",
+      "kz_painel": "Dashboard",
+      "internal_chat_index": "Internal chat",
+      "supervision_index": "Supervision",
+      "contacts_dashboard_index": "Contacts",
+      "account_overview_reports": "Reports",
+      "settings_teams_list": "Teams",
+      "agent_list": "Users",
+      "general_settings_index": "General settings",
+      "settings_home": "Settings"
+    }
+  },
+  "PAINEL": {
+    "SIDEBAR": "Dashboard",
+    "GREETING": "Hello, {name}!",
+    "SUBTITLE": "Control panel",
+    "PRESETS": {
+      "TODAY": "Today",
+      "DAYS_7": "7 days",
+      "DAYS_30": "30 days",
+      "DAYS_90": "90 days"
+    },
+    "FROM": "From",
+    "TO": "To",
+    "APPLY": "Apply",
+    "REFRESH": "Refresh",
+    "INVALID_RANGE": "Choose a period of up to 92 days",
+    "LOAD_ERROR": "Could not load the dashboard",
+    "NO_DATA": "No data in the period",
+    "NO_TEAM": "No team",
+    "NO_COMPARISON": "No comparison with the previous period",
+    "VS_PREVIOUS": "{percent}% vs. previous period",
+    "KPI": {
+      "TOTAL": "Total conversations",
+      "INBOUND": "Inbound demand",
+      "OUTBOUND": "Outbound demand",
+      "NEW_CONTACTS": "New contacts",
+      "FIRST_RESPONSE_SECONDS": "First response",
+      "REPLY_SECONDS": "Reply time",
+      "RESOLUTION_SECONDS": "Resolution time",
+      "RESOLVED": "Resolved"
+    },
+    "KPI_HINT": {
+      "FIRST_RESPONSE_SECONDS": "Average first response time",
+      "REPLY_SECONDS": "Average reply time",
+      "RESOLUTION_SECONDS": "Average resolution time",
+      "CSAT": "Average rating {rating}"
+    },
+    "BY_TEAM": "By team",
+    "BY_STATUS": "By status",
+    "BY_INBOX": "By channel",
+    "TIMELINE": "Conversations per day",
+    "STATUS": {
+      "OPEN": "Open",
+      "RESOLVED": "Resolved",
+      "PENDING": "Bot",
+      "SNOOZED": "Snoozed"
+    },
+    "AGENTS": {
+      "TITLE": "Performance per user",
+      "AGENT": "User",
+      "OPEN_NOW": "Open now",
+      "ASSIGNED": "Received",
+      "RESOLVED": "Resolved",
+      "CSAT": "Rating",
+      "FIRST_RESPONSE": "First response",
+      "RESOLUTION": "Resolution",
+      "TOTAL": "Totals"
+    }
+  },
+  "TOUR": {
+    "PROGRESS": "{current} of {total}",
+    "SKIP": "Skip tour",
+    "BACK": "Back",
+    "NEXT": "Next",
+    "FINISH": "Get started",
+    "REPLAY": "Take the tour",
+    "STEPS": {
+      "WELCOME": {
+        "TITLE": "Welcome to KzChat, {name}!",
+        "DESCRIPTION": "In a minute we'll show where to find what you'll use every day."
+      },
+      "HOME": {
+        "TITLE": "Home",
+        "DESCRIPTION": "Your summary: your conversations, the queue, the bot, what you resolved today and shortcuts."
+      },
+      "CONVERSATIONS": {
+        "TITLE": "Conversations",
+        "DESCRIPTION": "Your conversations live here, split into In progress, Waiting, Bot and Closed."
+      },
+      "PAUSE": {
+        "TITLE": "Pause",
+        "DESCRIPTION": "Pause before leaving. Pick a reason and whether it covers every team or just some."
+      },
+      "INTERNAL_CHAT": {
+        "TITLE": "Internal chat",
+        "DESCRIPTION": "Talk to colleagues and share conversations without leaving the screen."
+      },
+      "PAINEL": {
+        "TITLE": "Dashboard",
+        "DESCRIPTION": "Volume, response times and performance per period, compared with the previous period."
+      },
+      "DONE": {
+        "TITLE": "All set!",
+        "DESCRIPTION": "You can take this tour again any time from the Take the tour button on Home."
+      }
+    }
+  }
+}

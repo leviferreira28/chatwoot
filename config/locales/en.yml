@@ -891,6 +891,9 @@ en:
       outbound_answered: '📞 %{agent} called %{phone} (%{duration})'
       outbound_missed: '📞 %{agent} called %{phone}, no answer'
     recording_note: "🎙️ Call transcription (%{agent} ↔ %{phone}):\n%{transcription}"
+  painel:
+    errors:
+      invalid_range: 'The period must have up to 92 days'
   copilot_settings:
     key_required: 'Type the API key again after changing the provider or address'
   agent_pauses:

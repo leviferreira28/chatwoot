@@ -63,6 +63,7 @@ const toggleChat = () => {
       type="button"
       class="flex items-center gap-1.5 h-8 px-2.5 rounded-lg text-n-amber-11 bg-n-amber-9/10 hover:bg-n-amber-9/20"
       :aria-label="$t('AGENT_PAUSE.MENU_ITEM')"
+      data-tour="pause"
       @click="openStartDialog"
     >
       <span class="i-lucide-coffee size-4" />

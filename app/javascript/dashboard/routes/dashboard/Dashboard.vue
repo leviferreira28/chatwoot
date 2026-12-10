@@ -1,5 +1,6 @@
 <script>
 import { defineAsyncComponent, ref, computed, watch } from 'vue';
+import { useRoute } from 'vue-router';
 
 import NextSidebar from 'next/sidebar/Sidebar.vue';
 import WootKeyShortcutModal from 'dashboard/components/widgets/modal/WootKeyShortcutModal.vue';
@@ -32,6 +33,8 @@ import AgentPauseOverlay from 'dashboard/components-next/agentPause/AgentPauseOv
 import Softphone from 'dashboard/components-next/softphone/Softphone.vue';
 import InternalChatWindow from 'dashboard/components-next/internalChat/InternalChatWindow.vue';
 import AgentTopBar from 'dashboard/components-next/topbar/AgentTopBar.vue';
+import GuidedTour from 'dashboard/components-next/tour/GuidedTour.vue';
+import { useRecentPages } from 'dashboard/composables/useRecentPages';
 
 import MobileSidebarLauncher from 'dashboard/components-next/sidebar/MobileSidebarLauncher.vue';
 import { useCallsStore } from 'dashboard/stores/calls';
@@ -50,6 +53,7 @@ export default {
     Softphone,
     InternalChatWindow,
     AgentTopBar,
+    GuidedTour,
     FloatingCallWidget,
     MobileSidebarLauncher,
   },
@@ -61,6 +65,9 @@ export default {
     const callsStore = useCallsStore();
     useRingingCallsOnLoad();
     const { load: loadAppearance } = useAccountAppearance();
+    const route = useRoute();
+    const { trackRoute } = useRecentPages();
+    watch(() => route.fullPath, () => trackRoute(route), { immediate: true });
     watch(
       accountId,
       id => {
@@ -189,6 +196,7 @@ export default {
           />
           <CopilotContainer />
           <AgentPauseOverlay />
+          <GuidedTour />
           <Softphone />
           <InternalChatWindow />
           <FloatingCallWidget v-if="hasActiveCall || hasIncomingCall" />

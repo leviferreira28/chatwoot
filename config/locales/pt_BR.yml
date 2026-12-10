@@ -863,6 +863,9 @@ pt_BR:
   voip_settings:
     errors:
       websocket_url: 'Use o endereço WebSocket do PABX, começando com wss://'
+  painel:
+    errors:
+      invalid_range: 'O período deve ter até 92 dias'
   copilot_settings:
     key_required: 'Digite a chave de novo ao trocar o provedor ou o endereço'
   agent_pauses:

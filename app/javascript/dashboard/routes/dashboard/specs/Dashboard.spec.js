@@ -117,6 +117,7 @@ describe('Dashboard', () => {
           WootKeyShortcutModal: true,
           AgentTopBar: true,
           AgentPauseOverlay: true,
+          GuidedTour: true,
           Softphone: true,
           InternalChatWindow: true,
         },

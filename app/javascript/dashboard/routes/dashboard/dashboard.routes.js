@@ -4,6 +4,7 @@ import { routes as searchRoutes } from '../../modules/search/search.routes';
 import { routes as callRoutes } from './calls/routes';
 import { routes as internalChatRoutes } from './internalChat/routes';
 import { routes as supervisionRoutes } from './supervision/routes';
+import { routes as painelRoutes } from './painel/routes';
 import { routes as contactRoutes } from './contacts/routes';
 import { routes as companyRoutes } from './companies/routes';
 import { routes as inboxRoutes } from './inbox/routes';
@@ -38,6 +39,7 @@ export default {
         ...callRoutes,
         ...internalChatRoutes,
         ...supervisionRoutes,
+        ...painelRoutes,
         ...contactRoutes,
         ...companyRoutes,
         ...searchRoutes,

@@ -1,0 +1,190 @@
+{
+  "HOME": {
+    "SIDEBAR": "Início",
+    "GREETING": "Olá, {name}!",
+    "WELCOME": "Bem-vindo ao painel de controle do KzChat",
+    "ROLE_ADMIN": "Administrador",
+    "ROLE_AGENT": "Atendente",
+    "CARDS": {
+      "CONVERSATIONS": {
+        "TITLE": "Atendimento",
+        "DESCRIPTION": "Gerencie seus atendimentos e conversas"
+      },
+      "PAINEL": {
+        "TITLE": "Painel",
+        "DESCRIPTION": "Métricas e estatísticas do período"
+      },
+      "SETTINGS": {
+        "TITLE": "Configurações",
+        "DESCRIPTION": "Configure o sistema e as preferências"
+      },
+      "INTERNAL_CHAT": {
+        "TITLE": "Chat interno",
+        "DESCRIPTION": "Converse com a sua equipe"
+      }
+    },
+    "NOW": {
+      "TITLE": "Agora",
+      "MY_OPEN": "Meus atendimentos",
+      "MY_ON_HOLD": "Meus em espera",
+      "WAITING": "Na fila de espera",
+      "AUTOMATION": "Com o robô",
+      "RESOLVED_TODAY": "Resolvidos por mim hoje",
+      "OPEN_TOTAL": "Abertos na empresa",
+      "ONLINE_AGENTS": "Atendentes online",
+      "PAUSED_AGENTS": "Atendentes em pausa"
+    },
+    "RECENT": "Páginas recentes",
+    "TIPS": {
+      "TITLE": "Informações rápidas",
+      "PAINEL": "No Painel você vê volume, tempos e desempenho da equipe por período.",
+      "PAUSE": "Use o botão Pausa no topo antes de sair; dá para pausar todos os times ou só alguns.",
+      "HOLD": "Aguardando o cliente ou outro setor? Use o ⏸ no cabeçalho da conversa: ela não conta no seu limite.",
+      "INTERNAL_CHAT": "O chat interno fica no topo da tela, em qualquer página.",
+      "SHORTCUTS": "Ctrl + K abre a busca de comandos; Ctrl + / mostra os atalhos de teclado."
+    },
+    "QUICK": {
+      "TITLE": "Acesso rápido",
+      "CONVERSATIONS": {
+        "TITLE": "Conversas",
+        "DESCRIPTION": "Seus atendimentos"
+      },
+      "INTERNAL_CHAT": {
+        "TITLE": "Chat interno",
+        "DESCRIPTION": "Converse com a equipe"
+      },
+      "CONTACTS": {
+        "TITLE": "Contatos",
+        "DESCRIPTION": "Clientes e histórico"
+      },
+      "PAINEL": {
+        "TITLE": "Painel",
+        "DESCRIPTION": "Métricas e gráficos"
+      },
+      "SUPERVISION": {
+        "TITLE": "Supervisão",
+        "DESCRIPTION": "Equipe e conversas ao vivo"
+      },
+      "REPORTS": {
+        "TITLE": "Relatórios",
+        "DESCRIPTION": "Relatórios e exportações"
+      },
+      "TEAMS": {
+        "TITLE": "Times",
+        "DESCRIPTION": "Filas de atendimento"
+      },
+      "AGENTS": {
+        "TITLE": "Usuários",
+        "DESCRIPTION": "Gerenciar atendentes"
+      }
+    },
+    "PAGES": {
+      "home": "Conversas",
+      "kz_painel": "Painel",
+      "internal_chat_index": "Chat interno",
+      "supervision_index": "Supervisão",
+      "contacts_dashboard_index": "Contatos",
+      "account_overview_reports": "Relatórios",
+      "settings_teams_list": "Times",
+      "agent_list": "Usuários",
+      "general_settings_index": "Configurações gerais",
+      "settings_home": "Configurações"
+    }
+  },
+  "PAINEL": {
+    "SIDEBAR": "Painel",
+    "GREETING": "Olá, {name}!",
+    "SUBTITLE": "Painel de controle",
+    "PRESETS": {
+      "TODAY": "Hoje",
+      "DAYS_7": "7 dias",
+      "DAYS_30": "30 dias",
+      "DAYS_90": "90 dias"
+    },
+    "FROM": "De",
+    "TO": "Até",
+    "APPLY": "Gerar",
+    "REFRESH": "Atualizar",
+    "INVALID_RANGE": "Escolha um período de até 92 dias",
+    "LOAD_ERROR": "Não foi possível carregar o painel",
+    "NO_DATA": "Sem dados no período",
+    "NO_TEAM": "Sem time",
+    "NO_COMPARISON": "Sem comparação com o período anterior",
+    "VS_PREVIOUS": "{percent}% vs. período anterior",
+    "KPI": {
+      "TOTAL": "Total de atendimentos",
+      "INBOUND": "Demanda receptiva",
+      "OUTBOUND": "Demanda ativa",
+      "NEW_CONTACTS": "Novos contatos",
+      "FIRST_RESPONSE_SECONDS": "TPR",
+      "REPLY_SECONDS": "TMR",
+      "RESOLUTION_SECONDS": "TMA",
+      "RESOLVED": "Resolvidos"
+    },
+    "KPI_HINT": {
+      "FIRST_RESPONSE_SECONDS": "Tempo de primeira resposta",
+      "REPLY_SECONDS": "Tempo médio de resposta",
+      "RESOLUTION_SECONDS": "Tempo médio de atendimento",
+      "CSAT": "Avaliação média {rating}"
+    },
+    "BY_TEAM": "Por time",
+    "BY_STATUS": "Por status",
+    "BY_INBOX": "Por canal",
+    "TIMELINE": "Evolução por período",
+    "STATUS": {
+      "OPEN": "Aberto",
+      "RESOLVED": "Resolvido",
+      "PENDING": "Automação",
+      "SNOOZED": "Adiado"
+    },
+    "AGENTS": {
+      "TITLE": "Desempenho por usuário",
+      "AGENT": "Usuário",
+      "OPEN_NOW": "Atendendo agora",
+      "ASSIGNED": "Recebidos",
+      "RESOLVED": "Resolvidos",
+      "CSAT": "Avaliação",
+      "FIRST_RESPONSE": "TPR",
+      "RESOLUTION": "TMA",
+      "TOTAL": "Totais"
+    }
+  },
+  "TOUR": {
+    "PROGRESS": "{current} de {total}",
+    "SKIP": "Pular tour",
+    "BACK": "Voltar",
+    "NEXT": "Próximo",
+    "FINISH": "Começar",
+    "REPLAY": "Ver tour",
+    "STEPS": {
+      "WELCOME": {
+        "TITLE": "Bem-vindo ao KzChat, {name}!",
+        "DESCRIPTION": "Em um minuto mostramos onde fica o que você mais vai usar no dia a dia."
+      },
+      "HOME": {
+        "TITLE": "Início",
+        "DESCRIPTION": "Seu resumo: atendimentos seus, fila de espera, robô, o que você resolveu hoje e atalhos."
+      },
+      "CONVERSATIONS": {
+        "TITLE": "Conversas",
+        "DESCRIPTION": "Aqui ficam os atendimentos, separados em Andamento, Espera, Automação e Fechados."
+      },
+      "PAUSE": {
+        "TITLE": "Pausa",
+        "DESCRIPTION": "Antes de sair, pause. Você escolhe o motivo e se a pausa vale para todos os times ou só alguns."
+      },
+      "INTERNAL_CHAT": {
+        "TITLE": "Chat interno",
+        "DESCRIPTION": "Converse com os colegas e compartilhe atendimentos sem sair da tela."
+      },
+      "PAINEL": {
+        "TITLE": "Painel",
+        "DESCRIPTION": "Volume, tempos de resposta e desempenho por período, com comparação com o período anterior."
+      },
+      "DONE": {
+        "TITLE": "Tudo pronto!",
+        "DESCRIPTION": "Você pode rever este tour quando quiser pelo botão Ver tour, no Início."
+      }
+    }
+  }
+}
