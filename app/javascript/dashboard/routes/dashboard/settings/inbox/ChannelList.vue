@@ -43,8 +43,8 @@ const channelList = computed(() => {
     },
     {
       key: 'whatsapp_qr',
-      title: t('EVOLUTION_GO.CHANNEL.TITLE'),
-      description: t('EVOLUTION_GO.CHANNEL.DESCRIPTION'),
+      title: t('WHATSAPP_QR.CHANNEL.TITLE'),
+      description: t('WHATSAPP_QR.CHANNEL.DESCRIPTION'),
       icon: 'i-woot-whatsapp',
     },
     {

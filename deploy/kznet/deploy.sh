@@ -14,20 +14,25 @@ read_env() {
   sed -n "s/^$1=//p" "$ENV_FILE"
 }
 
-# The stack's Evolution Go (unofficial WhatsApp) gets its server key once, here, so an
-# older env file needs no manual edit. Rails reads the same variables.
-if ! grep -q '^EVOLUTION_GO_API_KEY=' "$ENV_FILE"; then
-  printf '\nEVOLUTION_GO_URL=http://evolution-go:8080\nEVOLUTION_GO_API_KEY=%s\n' "$(openssl rand -hex 32)" >> "$ENV_FILE"
-  echo "Chave do Evolution Go criada em $ENV_FILE."
-fi
+# The stack's unofficial WhatsApp engines get their server keys once, here, so an older
+# env file needs no manual edit. Rails reads the same variables.
+ensure_engine_env() {
+  if ! grep -q "^$2=" "$ENV_FILE"; then
+    printf '\n%s=%s\n%s=%s\n' "$1" "$3" "$2" "$(openssl rand -hex 32)" >> "$ENV_FILE"
+    echo "Chave $2 criada em $ENV_FILE."
+  fi
+}
+ensure_engine_env EVOLUTION_GO_URL EVOLUTION_GO_API_KEY http://evolution-go:8080
+ensure_engine_env EVOLUTION_API_URL EVOLUTION_API_KEY http://evolution-api:8080
 
 CHATWOOT_DOMAIN="$(read_env CHATWOOT_DOMAIN)"
 # Postgres and redis get only their passwords, so other edits to ENV_FILE don't restart them
 POSTGRES_PASSWORD="$(read_env POSTGRES_PASSWORD)"
 REDIS_PASSWORD="$(read_env REDIS_PASSWORD)"
-# Evolution Go (unofficial WhatsApp) shares the server key with rails/sidekiq
+# The unofficial WhatsApp engines share their server keys with rails/sidekiq
 EVOLUTION_GO_API_KEY="$(read_env EVOLUTION_GO_API_KEY)"
-export IMAGE ENV_FILE CHATWOOT_DOMAIN POSTGRES_PASSWORD REDIS_PASSWORD EVOLUTION_GO_API_KEY
+EVOLUTION_API_KEY="$(read_env EVOLUTION_API_KEY)"
+export IMAGE ENV_FILE CHATWOOT_DOMAIN POSTGRES_PASSWORD REDIS_PASSWORD EVOLUTION_GO_API_KEY EVOLUTION_API_KEY
 
 if ! docker service inspect "${STACK}_postgres" >/dev/null 2>&1; then
   echo "Primeira implantação: subindo só postgres e redis."

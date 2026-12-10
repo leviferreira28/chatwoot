@@ -801,14 +801,14 @@ pt_BR:
     errors:
       image_too_big: 'As imagens devem ter até 1 MB'
       image_type: 'Use uma imagem PNG, JPEG ou WebP'
-  evolution_go:
+  whatsapp_qr:
     errors:
-      not_configured: 'O servidor do WhatsApp não oficial (Evolution Go) não está configurado: o super admin cadastra em Configurações > Integração > Evolution Go'
+      not_configured: 'O servidor deste motor de WhatsApp não oficial não está configurado: o super admin cadastra em Configurações > Integração > WhatsApp QR Code'
       unreachable: 'Não foi possível falar com o servidor do WhatsApp não oficial: %{error}'
       http: 'O servidor do WhatsApp não oficial respondeu com erro %{code}'
     test:
-      success: 'O Evolution Go respondeu: %{count} instância(s) de WhatsApp no servidor'
-      failed: 'O Evolution Go não respondeu: %{error}'
+      success: 'O servidor respondeu: %{count} instância(s) de WhatsApp'
+      failed: 'O servidor não respondeu: %{error}'
   hubsoft:
     errors:
       base_url: 'Use o endereço da API do HubSoft começando com https://'

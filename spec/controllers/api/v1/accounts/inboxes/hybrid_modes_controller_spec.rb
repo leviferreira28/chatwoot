@@ -1,9 +1,9 @@
 require 'rails_helper'
 
 RSpec.describe 'Hybrid mode API', type: :request do
-  include_context 'with Evolution Go encryption'
+  include_context 'with WhatsApp QR encryption'
 
-  let(:transport) { create(:evolution_go_connection) }
+  let(:transport) { create(:whatsapp_qr_connection) }
   let(:account) { transport.account }
   let(:official) do
     create(:channel_whatsapp, provider: 'whatsapp_cloud', sync_templates: false, validate_provider_config: false, account: account)

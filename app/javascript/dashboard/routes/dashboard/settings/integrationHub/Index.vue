@@ -15,7 +15,7 @@ const isPhoneConfigured = ref(false);
 const isHubsoftConfigured = ref(false);
 const isCopilotConfigured = ref(false);
 const currentUser = useMapGetter('getCurrentUser');
-// The mail server, Evolution Go and backups are installation-wide, so only super admins manage them
+// The mail server, the WhatsApp QR servers and backups are installation-wide, so only super admins manage them
 const isSuperAdmin = computed(() => currentUser.value?.type === 'SuperAdmin');
 
 const cards = computed(() => [
@@ -42,13 +42,13 @@ const cards = computed(() => [
           to: { name: 'settings_integration_email' },
         },
         {
-          key: 'evolution_go',
+          key: 'whatsapp_qr',
           icon: 'i-lucide-qr-code',
-          title: t('INTEGRATION_HUB.EVOLUTION_GO.TITLE'),
-          description: t('INTEGRATION_HUB.EVOLUTION_GO.DESCRIPTION'),
+          title: t('INTEGRATION_HUB.WHATSAPP_QR.TITLE'),
+          description: t('INTEGRATION_HUB.WHATSAPP_QR.DESCRIPTION'),
           status: '',
           isConnected: false,
-          to: { name: 'settings_integration_evolution_go' },
+          to: { name: 'settings_integration_whatsapp_qr' },
         },
         {
           key: 'backup',

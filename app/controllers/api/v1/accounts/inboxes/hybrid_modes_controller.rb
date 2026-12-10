@@ -23,7 +23,7 @@ class Api::V1::Accounts::Inboxes::HybridModesController < Api::V1::Accounts::Bas
   end
 
   def present
-    connections = EvolutionGoConnection.where(account_id: Current.account.id).includes(:inbox).order(:id)
+    connections = WhatsappQrConnection.where(account_id: Current.account.id).includes(:inbox).order(:id)
     {
       transport_inbox_id: @channel.hybrid_transport_inbox_id,
       options: connections.map { |connection| { id: connection.inbox_id, name: connection.inbox.name, status: connection.status } }

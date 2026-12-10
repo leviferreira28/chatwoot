@@ -65,14 +65,19 @@ git pull
 ./deploy.sh kznet/chatwoot:<novo-sha>   # migra com a imagem nova antes de trocar rails e sidekiq
 ```
 
-## WhatsApp não oficial (Evolution Go)
+## WhatsApp não oficial (QR Code)
 
-A stack sobe o serviço `evolution-go` (imagem fixada em `evoapicloud/evolution-go:0.7.3`;
-troque com `EVOLUTION_GO_IMAGE`). Ele usa o mesmo postgres, nos bancos `evogo_auth` e
-`evogo_users`, que cria sozinho. Na primeira vez, o `deploy.sh` acrescenta ao arquivo de
-ambiente `EVOLUTION_GO_URL` e uma `EVOLUTION_GO_API_KEY` aleatória; não é preciso editar
-nada. Para usar outro servidor Evolution Go, o super admin cadastra em Configurações →
-Integração → Evolution Go, que tem prioridade sobre essas variáveis.
+A stack sobe dois motores, só na rede interna:
+
+- `evolution-go` (imagem `evoapicloud/evolution-go:0.7.3`; troque com `EVOLUTION_GO_IMAGE`),
+  que cria sozinho os bancos `evogo_auth` e `evogo_users` no mesmo postgres;
+- `evolution-api` (imagem `evoapicloud/evolution-api:v2.3.8`; troque com
+  `EVOLUTION_API_IMAGE`), com as tabelas no schema `evolution_api` do banco `postgres`.
+
+Na primeira vez, o `deploy.sh` acrescenta ao arquivo de ambiente as URLs e chaves
+aleatórias dos dois; não é preciso editar nada. Para usar outro servidor, o super admin
+cadastra em Configurações → Integração → WhatsApp QR Code (servidores), que tem
+prioridade sobre essas variáveis.
 
 ## Voltar uma versão
 

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_10_010031) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_10_090436) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1478,29 +1478,6 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_10_010031) do
     t.index ["name", "template_type", "locale"], name: "index_email_templates_on_installation_scope", unique: true, where: "(account_id IS NULL) AND (inbox_id IS NULL)"
   end
 
-  create_table "evolution_go_connections", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.bigint "inbox_id", null: false
-    t.string "instance_id"
-    t.text "instance_token", null: false
-    t.string "webhook_token", null: false
-    t.string "status", default: "disconnected", null: false
-    t.string "phone_number"
-    t.datetime "connected_at"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_evolution_go_connections_on_account_id"
-    t.index ["inbox_id"], name: "index_evolution_go_connections_on_inbox_id", unique: true
-    t.index ["webhook_token"], name: "index_evolution_go_connections_on_webhook_token", unique: true
-  end
-
-  create_table "evolution_go_settings", force: :cascade do |t|
-    t.string "base_url", null: false
-    t.text "api_key", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
   create_table "folders", force: :cascade do |t|
     t.integer "account_id", null: false
     t.integer "category_id", null: false
@@ -2095,6 +2072,32 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_10_010031) do
     t.string "name"
     t.string "secret"
     t.index ["account_id", "url"], name: "index_webhooks_on_account_id_and_url", unique: true
+  end
+
+  create_table "whatsapp_qr_connections", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "inbox_id", null: false
+    t.string "instance_id"
+    t.text "instance_token", null: false
+    t.string "webhook_token", null: false
+    t.string "status", default: "disconnected", null: false
+    t.string "phone_number"
+    t.datetime "connected_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "provider", default: "evolution_go", null: false
+    t.index ["account_id"], name: "index_whatsapp_qr_connections_on_account_id"
+    t.index ["inbox_id"], name: "index_whatsapp_qr_connections_on_inbox_id", unique: true
+    t.index ["webhook_token"], name: "index_whatsapp_qr_connections_on_webhook_token", unique: true
+  end
+
+  create_table "whatsapp_qr_servers", force: :cascade do |t|
+    t.string "base_url", null: false
+    t.text "api_key", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "provider", default: "evolution_go", null: false
+    t.index ["provider"], name: "index_whatsapp_qr_servers_on_provider", unique: true
   end
 
   create_table "working_hours", force: :cascade do |t|

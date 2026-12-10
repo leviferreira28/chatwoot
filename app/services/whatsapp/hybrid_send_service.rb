@@ -10,9 +10,9 @@ class Whatsapp::HybridSendService
   pattr_initialize [:message!]
 
   def perform
-    transport_id = EvolutionGo::MessageSender.new(connection: transport_connection, phone: phone, message: message).perform
+    transport_id = WhatsappQr::MessageSender.new(connection: transport_connection, phone: phone, message: message).perform
     mark(AWAITING_ECHO, hybrid_transport_id: transport_id)
-  rescue EvolutionGo::Client::Error => e
+  rescue WhatsappQr::Error => e
     Rails.logger.warn "[WhatsApp hybrid] inbox=#{inbox.id} message=#{message.id} unofficial send failed: #{e.message}"
     send_officially(e.message)
   end
@@ -22,7 +22,7 @@ class Whatsapp::HybridSendService
   delegate :conversation, :inbox, to: :message
 
   def transport_connection
-    inbox.channel.hybrid_transport_inbox.evolution_go_connection
+    inbox.channel.hybrid_transport_inbox.whatsapp_qr_connection
   end
 
   def phone

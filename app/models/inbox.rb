@@ -78,7 +78,7 @@ class Inbox < ApplicationRecord
   has_one :inbox_assignment_policy, dependent: :destroy
   has_one :assignment_policy, through: :inbox_assignment_policy
   has_one :agent_bot_inbox, dependent: :destroy_async
-  has_one :evolution_go_connection, dependent: :destroy
+  has_one :whatsapp_qr_connection, dependent: :destroy
   # Official WhatsApp inboxes that send through this one in hybrid mode; they fall back to
   # sending on their own when it is deleted
   has_many :hybrid_whatsapp_channels, class_name: 'Channel::Whatsapp', foreign_key: :hybrid_transport_inbox_id,

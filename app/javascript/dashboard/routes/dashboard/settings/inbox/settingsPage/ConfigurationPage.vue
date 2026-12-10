@@ -17,8 +17,8 @@ import TextArea from 'next/textarea/TextArea.vue';
 import { sanitizeAllowedDomains } from 'dashboard/helper/URLHelper';
 import WhatsappBusinessManagementToken from './WhatsappBusinessManagementToken.vue';
 import HmacSecretKey from './components/HmacSecretKey.vue';
-import EvolutionGoConnection from 'dashboard/components-next/evolutionGo/EvolutionGoConnection.vue';
-import HybridModeSettings from 'dashboard/components-next/evolutionGo/HybridModeSettings.vue';
+import WhatsappQrConnection from 'dashboard/components-next/whatsappQr/WhatsappQrConnection.vue';
+import HybridModeSettings from 'dashboard/components-next/whatsappQr/HybridModeSettings.vue';
 
 export default {
   components: {
@@ -32,7 +32,7 @@ export default {
     TextArea,
     WhatsappBusinessManagementToken,
     HmacSecretKey,
-    EvolutionGoConnection,
+    WhatsappQrConnection,
     HybridModeSettings,
   },
   mixins: [inboxMixin],
@@ -363,7 +363,7 @@ export default {
     </SettingsAccordion>
   </div>
   <div v-else-if="isAPIInbox">
-    <EvolutionGoConnection :inbox-id="inbox.id" />
+    <WhatsappQrConnection :inbox-id="inbox.id" />
     <SettingsFieldSection
       :label="$t('INBOX_MGMT.SETTINGS_POPUP.INBOX_IDENTIFIER')"
       :help-text="$t('INBOX_MGMT.SETTINGS_POPUP.INBOX_IDENTIFIER_SUB_TEXT')"

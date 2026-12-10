@@ -1,0 +1,76 @@
+# Turns a message of an unofficial WhatsApp session (see WhatsappQr::Event) into a Chatwoot
+# message. Messages the customer sends become incoming; messages sent from the phone itself
+# (or WhatsApp Web) become outgoing, so the conversation shows everything that was said.
+class WhatsappQr::IncomingMessageService
+  pattr_initialize [:inbox!, :message!]
+
+  def perform
+    return if phone.blank? || source_id.blank? || inbox.messages.exists?(source_id: source_id)
+    return if message[:text].blank? && message[:media].nil?
+
+    ActiveRecord::Base.transaction do
+      contact_inbox = ContactInboxWithContactBuilder.new(
+        inbox: inbox, source_id: phone, contact_attributes: { name: contact_name, phone_number: "+#{phone}" }
+      ).perform
+      create_message(conversation_for(contact_inbox), contact_inbox.contact)
+    end
+  end
+
+  private
+
+  def phone
+    message[:phone]
+  end
+
+  def source_id
+    message[:id]
+  end
+
+  def from_me?
+    message[:from_me]
+  end
+
+  def contact_name
+    from_me? || message[:push_name].blank? ? "+#{phone}" : message[:push_name]
+  end
+
+  def conversation_for(contact_inbox)
+    conversations = contact_inbox.conversations
+    existing = inbox.lock_to_single_conversation ? conversations.last : conversations.where.not(status: :resolved).last
+    existing || Conversation.create!(
+      account_id: inbox.account_id, inbox_id: inbox.id, contact_id: contact_inbox.contact_id, contact_inbox_id: contact_inbox.id
+    )
+  end
+
+  def create_message(conversation, contact)
+    record = conversation.messages.build(
+      account_id: inbox.account_id, inbox_id: inbox.id, content: message[:text], source_id: source_id,
+      message_type: from_me? ? :outgoing : :incoming, status: from_me? ? :delivered : :sent,
+      sender: from_me? ? nil : contact, content_attributes: from_me? ? { external_echo: true } : {}
+    )
+    attach_media(record) if message[:media]
+    record.save!
+  end
+
+  def attach_media(record)
+    media = message[:media]
+    file = media_file(media)
+    return if file.nil?
+
+    record.attachments.new(
+      account_id: inbox.account_id, file_type: media[:file_type],
+      file: { io: file, filename: media[:filename], content_type: media[:mime_type] }
+    )
+  end
+
+  def media_file(media)
+    if media[:base64].present?
+      StringIO.new(Base64.decode64(media[:base64]))
+    elsif media[:url].present?
+      Down.download(media[:url])
+    end
+  rescue Down::Error => e
+    Rails.logger.warn "[WhatsApp QR] media download failed for #{source_id}: #{e.message}"
+    nil
+  end
+end

@@ -136,22 +136,26 @@
       "SAVE_ERROR": "Não foi possível salvar o copiloto",
       "USAGE_HINT": "A chave é conferida ao salvar e nunca é mostrada de novo."
     },
-    "EVOLUTION_GO": {
-      "TITLE": "Evolution Go (WhatsApp QR Code)",
-      "DESCRIPTION": "Servidor das sessões de WhatsApp não oficial de todas as empresas.",
-      "PAGE_DESCRIPTION": "Endereço e chave do servidor Evolution Go, usado por todas as caixas WhatsApp (QR Code) da instalação.",
-      "USING_STACK": "Em uso agora: o servidor da própria stack ({url}). Preencha abaixo só para usar outro servidor Evolution Go.",
+    "WHATSAPP_QR": {
+      "TITLE": "WhatsApp QR Code (servidores)",
+      "DESCRIPTION": "Servidores das sessões de WhatsApp não oficial (Evolution Go, Evolution API).",
+      "PAGE_DESCRIPTION": "Endereço e chave do servidor de cada motor de WhatsApp não oficial, usados por todas as caixas WhatsApp (QR Code) da instalação.",
+      "PROVIDERS": {
+        "EVOLUTION_GO": "Evolution Go",
+        "EVOLUTION_API": "Evolution API v2"
+      },
+      "USING_STACK": "Em uso agora: o servidor da própria stack ({url}). Preencha abaixo só para usar outro servidor.",
       "URL": "Endereço do servidor",
       "URL_PLACEHOLDER": "https://evolution.seudominio.com.br",
-      "API_KEY": "Chave do servidor (GLOBAL_API_KEY)",
+      "API_KEY": "Chave do servidor",
       "API_KEY_KEEP": "Salva — deixe em branco para manter",
       "API_KEY_HINT": "A chave não é mostrada de novo depois de salva.",
       "SAVE": "Salvar",
       "TEST": "Testar conexão",
-      "SAVED": "Evolution Go salvo",
-      "SAVE_ERROR": "Não foi possível salvar o Evolution Go",
-      "TEST_ERROR": "O Evolution Go não respondeu",
-      "POWERED_BY": "As caixas WhatsApp (QR Code) usam o Evolution Go (evolutionfoundation.com.br)."
+      "SAVED": "Servidor salvo",
+      "SAVE_ERROR": "Não foi possível salvar o servidor",
+      "TEST_ERROR": "O servidor não respondeu",
+      "POWERED_BY": "As caixas WhatsApp (QR Code) usam o Evolution Go e a Evolution API (evolutionfoundation.com.br)."
     }
   }
 }

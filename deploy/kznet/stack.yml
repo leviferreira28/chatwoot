@@ -84,10 +84,10 @@ services:
         limits:
           memory: 256M
 
-  # Unofficial WhatsApp (QR code) sessions, reached only by rails/sidekiq on the internal
-  # network. It keeps its data in two extra databases of the same postgres, which it
-  # creates on its first start. Chatwoot shows in the channel settings that it uses
-  # Evolution Go, as its license asks.
+  # Unofficial WhatsApp (QR code) engines, reached only by rails/sidekiq on the internal
+  # network. Chatwoot shows in the inbox settings which one an inbox uses, as their
+  # licenses ask. Evolution Go keeps its data in two extra databases of the same postgres,
+  # which it creates on its first start.
   evolution-go:
     image: ${EVOLUTION_GO_IMAGE:-evoapicloud/evolution-go:0.7.3}
     environment:
@@ -114,11 +114,52 @@ services:
         limits:
           memory: 512M
 
+  # Second engine (Baileys). Its tables live in their own schema of the postgres default
+  # database, created by its migrations on start; it keeps sessions in its own cache.
+  evolution-api:
+    image: ${EVOLUTION_API_IMAGE:-evoapicloud/evolution-api:v2.3.8}
+    environment:
+      SERVER_TYPE: http
+      SERVER_PORT: '8080'
+      SERVER_URL: http://evolution-api:8080
+      AUTHENTICATION_API_KEY: ${EVOLUTION_API_KEY:?defina EVOLUTION_API_KEY}
+      AUTHENTICATION_EXPOSE_IN_FETCH_INSTANCES: 'false'
+      DATABASE_PROVIDER: postgresql
+      DATABASE_CONNECTION_URI: postgresql://postgres:${POSTGRES_PASSWORD}@postgres:5432/postgres?schema=evolution_api
+      DATABASE_CONNECTION_CLIENT_NAME: kzchat
+      DATABASE_SAVE_DATA_INSTANCE: 'true'
+      DATABASE_SAVE_DATA_NEW_MESSAGE: 'false'
+      DATABASE_SAVE_MESSAGE_UPDATE: 'false'
+      DATABASE_SAVE_DATA_CONTACTS: 'false'
+      DATABASE_SAVE_DATA_CHATS: 'false'
+      DATABASE_SAVE_DATA_LABELS: 'false'
+      DATABASE_SAVE_DATA_HISTORIC: 'false'
+      CACHE_REDIS_ENABLED: 'false'
+      CACHE_LOCAL_ENABLED: 'true'
+      CONFIG_SESSION_PHONE_CLIENT: KzChat
+      CONFIG_SESSION_PHONE_NAME: Chrome
+      DEL_INSTANCE: 'false'
+      CHATWOOT_ENABLED: 'false'
+      WEBHOOK_GLOBAL_ENABLED: 'false'
+      LOG_LEVEL: ERROR,WARN,INFO
+      LANGUAGE: pt-BR
+    volumes:
+      - evolution_api_instances:/evolution/instances
+    networks:
+      - internal
+    deploy:
+      placement:
+        constraints: [node.role == manager]
+      resources:
+        limits:
+          memory: 768M
+
 volumes:
   storage:
   postgres_data:
   redis_data:
   evolution_go_data:
+  evolution_api_instances:
 
 networks:
   internal:

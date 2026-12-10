@@ -808,14 +808,14 @@ en:
       conversation_not_found: 'Conversation not found in this account'
       too_many_files: 'Send at most %{count} files per message'
       invalid_room_type: 'Room type must be direct or group'
-  evolution_go:
+  whatsapp_qr:
     errors:
-      not_configured: 'The unofficial WhatsApp server (Evolution Go) is not set up: a super admin sets it in Settings > Integration > Evolution Go'
+      not_configured: 'The server of this unofficial WhatsApp engine is not set up: a super admin sets it in Settings > Integration > WhatsApp QR code'
       unreachable: 'Could not reach the unofficial WhatsApp server: %{error}'
       http: 'The unofficial WhatsApp server answered with error %{code}'
     test:
-      success: 'Evolution Go answered: %{count} WhatsApp instance(s) on the server'
-      failed: 'Evolution Go did not answer: %{error}'
+      success: 'The server answered: %{count} WhatsApp instance(s)'
+      failed: 'The server did not answer: %{error}'
   hubsoft:
     errors:
       base_url: 'Use the HubSoft API address starting with https://'

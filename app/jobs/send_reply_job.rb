@@ -22,7 +22,7 @@ class SendReplyJob < ApplicationJob
     Captain::Conversation::AgentMessageTranslationService.new(message: message).perform if message.content_attributes['translation_pending']
 
     return send_on_facebook_page(message) if channel_name == 'Channel::FacebookPage'
-    return ::EvolutionGo::SendOnEvolutionGoService.new(message: message).perform if evolution_go_inbox?(message.inbox)
+    return ::WhatsappQr::SendOnWhatsappQrService.new(message: message).perform if whatsapp_qr_inbox?(message.inbox)
 
     service_class = CHANNEL_SERVICES[channel_name]
     return unless service_class
@@ -32,9 +32,9 @@ class SendReplyJob < ApplicationJob
 
   private
 
-  # An API inbox with an unofficial WhatsApp session sends through Evolution Go
-  def evolution_go_inbox?(inbox)
-    inbox.channel_type == 'Channel::Api' && inbox.evolution_go_connection.present?
+  # An API inbox with an unofficial WhatsApp session sends through its engine
+  def whatsapp_qr_inbox?(inbox)
+    inbox.channel_type == 'Channel::Api' && inbox.whatsapp_qr_connection.present?
   end
 
   def send_on_facebook_page(message)

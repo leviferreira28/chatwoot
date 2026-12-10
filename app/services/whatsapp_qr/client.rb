@@ -1,0 +1,88 @@
+# Common ground of the engine clients: HTTP with the engine's server address, error
+# handling and the WhatsApp message keys both engines share (Baileys and whatsmeow use
+# the same protobuf names). Each engine client implements:
+#   create_instance -> instance id, delete_instance, connect(webhook_url:), logged_in?,
+#   qr_code -> image data URL or nil, logout, send_text(number:, text:) -> message id,
+#   send_media(number:, url:, file_type:, caption:, filename:) -> message id,
+#   parse_event(payload) -> WhatsappQr::Event; and, per server, instance_count.
+class WhatsappQr::Client
+  TIMEOUT_SECONDS = 30
+  MEDIA_MESSAGES = {
+    'imageMessage' => :image, 'stickerMessage' => :image, 'videoMessage' => :video,
+    'audioMessage' => :audio, 'documentMessage' => :file
+  }.freeze
+
+  def self.for(connection)
+    client_class(connection.provider).new(connection)
+  end
+
+  def self.client_class(provider)
+    { 'evolution_go' => WhatsappQr::EvolutionGoClient, 'evolution_api' => WhatsappQr::EvolutionApiClient }.fetch(provider)
+  end
+
+  # Number of instances on the provider's server, which proves its address and key
+  def self.instance_count(provider)
+    client_class(provider).new(nil, provider: provider).instance_count
+  end
+
+  attr_reader :connection
+
+  def initialize(connection, provider: connection&.provider)
+    @connection = connection
+    @provider = provider
+  end
+
+  private
+
+  def request(method, path, body = nil, key:)
+    response = HTTParty.public_send(
+      method, "#{base_url}#{path}",
+      headers: { 'apikey' => key, 'Content-Type' => 'application/json' }, body: body&.to_json, timeout: TIMEOUT_SECONDS
+    )
+    parse_response(response)
+  rescue HTTParty::Error, SocketError, SystemCallError, Timeout::Error, OpenSSL::SSL::SSLError => e
+    raise WhatsappQr::Error, I18n.t('whatsapp_qr.errors.unreachable', error: e.message.truncate(150))
+  end
+
+  def parse_response(response)
+    body = response.parsed_response
+    return body if response.success?
+
+    raise WhatsappQr::Error, error_message(body).presence || I18n.t('whatsapp_qr.errors.http', code: response.code)
+  end
+
+  def error_message(body)
+    return unless body.is_a?(Hash)
+
+    Array(body.dig('response', 'message')).join(', ').presence || body['error'].presence || body['message'].presence
+  end
+
+  def base_url
+    required(WhatsappQrServer.base_url(@provider)).delete_suffix('/')
+  end
+
+  def server_key
+    required(WhatsappQrServer.api_key(@provider))
+  end
+
+  def required(value)
+    value.presence || raise(WhatsappQr::Error, I18n.t('whatsapp_qr.errors.not_configured'))
+  end
+
+  # Text and media of a WhatsApp message as both engines send it; the file itself comes
+  # inline (base64) or as a link, depending on the engine's storage
+  def parse_message_content(message, id:)
+    media_key = MEDIA_MESSAGES.keys.find { |key| message[key].present? }
+    media = message[media_key] || {}
+    text = message['conversation'].presence || message.dig('extendedTextMessage', 'text').presence || media['caption'].presence
+    { text: text, media: media_key && parsed_media(message, media, MEDIA_MESSAGES[media_key], id) }
+  end
+
+  def parsed_media(message, media, file_type, id)
+    mime_type = (media['mimetype'].presence || message['mimetype'].presence || 'application/octet-stream').split(';').first
+    {
+      file_type: file_type, base64: message['base64'].presence, url: message['mediaUrl'].presence, mime_type: mime_type,
+      filename: media['fileName'].presence || "#{id}#{Rack::Mime::MIME_TYPES.invert[mime_type]}"
+    }
+  end
+end

@@ -1,0 +1,75 @@
+require 'rails_helper'
+
+describe WhatsappQr::EvolutionApiClient do
+  include_context 'with WhatsApp QR encryption'
+
+  let(:connection) { create(:whatsapp_qr_connection, provider: 'evolution_api') }
+  let(:client) { described_class.new(connection) }
+  let(:name) { connection.instance_name }
+  let(:json) { { 'Content-Type' => 'application/json' } }
+
+  around do |example|
+    with_modified_env(EVOLUTION_API_URL: 'http://evo-api.test', EVOLUTION_API_KEY: 'api-server-key') { example.run }
+  end
+
+  it 'reads a 1:1 message with its media' do
+    event = client.parse_event(
+      'event' => 'messages.upsert',
+      'data' => { 'key' => { 'id' => 'BAE5', 'remoteJid' => '5575999990000@s.whatsapp.net', 'fromMe' => false }, 'pushName' => 'Maria',
+                  'message' => { 'imageMessage' => { 'caption' => 'Roteador', 'mimetype' => 'image/jpeg' }, 'base64' => 'anBn' } }
+    )
+
+    expect(event.message).to include(id: 'BAE5', phone: '5575999990000', from_me: false, push_name: 'Maria', text: 'Roteador')
+    expect(event.message[:media]).to include(file_type: :image, base64: 'anBn', mime_type: 'image/jpeg', filename: start_with('BAE5.'))
+  end
+
+  it 'ignores groups and follows the connection state' do
+    group = client.parse_event('event' => 'messages.upsert', 'data' => { 'key' => { 'remoteJid' => '1203@g.us' } })
+    expect(group.kind).to eq(:ignored)
+
+    open = client.parse_event('event' => 'connection.update', 'data' => { 'state' => 'open', 'wuid' => '5575988887777@s.whatsapp.net' })
+    expect(open).to have_attributes(kind: :connected, phone_number: '5575988887777')
+    expect(client.parse_event('event' => 'connection.update', 'data' => { 'state' => 'close' }).kind).to eq(:disconnected)
+  end
+
+  it 'sets the webhook and asks for the QR code when connecting' do
+    webhook = stub_request(:post, "http://evo-api.test/webhook/set/#{name}")
+              .with(body: { webhook: { enabled: true, url: 'https://chat.test/hook', byEvents: false, base64: true,
+                                       events: %w[MESSAGES_UPSERT CONNECTION_UPDATE] } }.to_json,
+                    headers: { 'apikey' => 'api-server-key' })
+              .to_return(status: 200, body: {}.to_json, headers: json)
+    stub_request(:get, "http://evo-api.test/instance/connect/#{name}")
+      .to_return(status: 200, body: { base64: 'data:image/png;base64,QR' }.to_json, headers: json)
+
+    client.connect(webhook_url: 'https://chat.test/hook')
+
+    expect(webhook).to have_been_requested
+    expect(client.qr_code).to eq('data:image/png;base64,QR')
+  end
+
+  it 'knows when the session is open' do
+    stub_request(:get, "http://evo-api.test/instance/connectionState/#{name}")
+      .to_return(status: 200, body: { instance: { state: 'open' } }.to_json, headers: json)
+
+    expect(client.logged_in?).to be(true)
+  end
+
+  it 'sends text and voice notes' do
+    stub_request(:post, "http://evo-api.test/message/sendText/#{name}")
+      .with(body: { number: '5575999990000', text: 'Olá' }.to_json)
+      .to_return(status: 201, body: { key: { id: 'BAE6' } }.to_json, headers: json)
+    stub_request(:post, "http://evo-api.test/message/sendWhatsAppAudio/#{name}")
+      .with(body: { number: '5575999990000', audio: 'https://chat.test/a.ogg' }.to_json)
+      .to_return(status: 201, body: { key: { id: 'BAE7' } }.to_json, headers: json)
+
+    expect(client.send_text(number: '5575999990000', text: 'Olá')).to eq('BAE6')
+    expect(client.send_media(number: '5575999990000', url: 'https://chat.test/a.ogg', file_type: 'audio')).to eq('BAE7')
+  end
+
+  it 'shows the error the server gives' do
+    stub_request(:post, "http://evo-api.test/message/sendText/#{name}")
+      .to_return(status: 400, body: { status: 400, error: 'Bad Request', response: { message: ['Connection Closed'] } }.to_json, headers: json)
+
+    expect { client.send_text(number: '5575999990000', text: 'Olá') }.to raise_error(WhatsappQr::Error, 'Connection Closed')
+  end
+end

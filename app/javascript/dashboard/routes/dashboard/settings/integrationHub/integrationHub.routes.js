@@ -6,7 +6,7 @@ import EmailIntegration from './EmailIntegration.vue';
 import BackupIntegration from './BackupIntegration.vue';
 import HubsoftIntegration from './HubsoftIntegration.vue';
 import CopilotIntegration from './CopilotIntegration.vue';
-import EvolutionGoIntegration from './EvolutionGoIntegration.vue';
+import WhatsappQrIntegration from './WhatsappQrIntegration.vue';
 
 export default {
   routes: [
@@ -55,12 +55,12 @@ export default {
           component: EmailIntegration,
         },
         {
-          path: 'evolution-go',
-          name: 'settings_integration_evolution_go',
+          path: 'whatsapp-qr',
+          name: 'settings_integration_whatsapp_qr',
           meta: {
             permissions: ['administrator'],
           },
-          component: EvolutionGoIntegration,
+          component: WhatsappQrIntegration,
         },
         {
           path: 'backup',

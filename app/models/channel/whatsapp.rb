@@ -197,7 +197,7 @@ class Channel::Whatsapp < ApplicationRecord
     return if hybrid_transport_inbox.nil?
 
     errors.add(:hybrid_transport_inbox, 'requires a WhatsApp Cloud inbox') unless provider == 'whatsapp_cloud'
-    return if hybrid_transport_inbox.account_id == account_id && hybrid_transport_inbox.evolution_go_connection.present?
+    return if hybrid_transport_inbox.account_id == account_id && hybrid_transport_inbox.whatsapp_qr_connection.present?
 
     errors.add(:hybrid_transport_inbox, 'must be an unofficial WhatsApp inbox of the same account')
   end
