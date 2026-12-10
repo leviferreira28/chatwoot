@@ -5,7 +5,7 @@ RSpec.describe 'Painel API', type: :request do
   let(:admin) { create(:user, account: account, role: :administrator) }
   let(:agent) { create(:user, account: account, role: :agent) }
   let(:inbox) { create(:inbox, account: account) }
-  let(:team) { create(:team, account: account, name: 'Suporte') }
+  let(:team) { create(:team, account: account, name: 'suporte') }
   let(:base_url) { "/api/v1/accounts/#{account.id}/painel" }
   let(:period) { { since: 1.day.ago.to_i, until: 1.minute.from_now.to_i, timezone: 'America/Bahia' } }
 
@@ -28,7 +28,7 @@ RSpec.describe 'Painel API', type: :request do
       body = response.parsed_body
       expect(body['summary']).to include('total' => 2, 'outbound' => 1, 'inbound' => 1, 'first_response_seconds' => 120)
       expect(body['previous']['total']).to eq(0)
-      expect(body['by_team']).to include(include('name' => 'Suporte', 'count' => 1))
+      expect(body['by_team']).to include(include('name' => 'suporte', 'count' => 1))
       expect(body['agents'].pluck('id')).to include(agent.id, admin.id)
     end
 
