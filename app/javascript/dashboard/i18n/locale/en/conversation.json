@@ -491,7 +491,8 @@
       "TITLE": "Resolve this conversation?",
       "DESCRIPTION": "The conversation leaves In progress and goes to Closed.",
       "CONFIRM": "Resolve"
-    }
+    },
+    "MESSAGE_OPTIONS": "Message options"
   },
   "EMAIL_TRANSCRIPT": {
     "TITLE": "Send conversation transcript",

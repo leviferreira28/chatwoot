@@ -511,6 +511,13 @@ function openContextMenu(e) {
   showContextMenu.value = true;
 }
 
+// The little arrow on the bubble (as in WhatsApp) opens the same menu as the right click
+function openContextMenuFromButton(event) {
+  const rect = event.currentTarget.getBoundingClientRect();
+  contextMenuPosition.value = { x: rect.left, y: rect.bottom };
+  showContextMenu.value = true;
+}
+
 function closeContextMenu() {
   showContextMenu.value = false;
   contextMenuPosition.value = { x: null, y: null };
@@ -659,7 +666,19 @@ provideMessageContext({
           :referral="contentAttributes.referral"
         />
         <ForwardedEmailBanner v-if="isForwardedEmail" />
-        <Component :is="componentToRender" />
+        <div class="relative flex min-w-0 max-w-full group/bubble">
+          <Component :is="componentToRender" />
+          <button
+            v-if="shouldShowContextMenu && isBubble"
+            type="button"
+            class="absolute top-1 end-1 z-10 grid place-content-center size-6 rounded-full bg-n-solid-3/90 text-n-slate-11 shadow-sm opacity-0 transition-opacity group-hover/bubble:opacity-100 focus-visible:opacity-100 hover:text-n-slate-12"
+            :class="{ '!opacity-100': showContextMenu }"
+            :aria-label="$t('CONVERSATION.MESSAGE_OPTIONS')"
+            @click.stop="openContextMenuFromButton"
+          >
+            <span class="i-lucide-chevron-down size-4" />
+          </button>
+        </div>
       </div>
       <MessageError
         v-if="contentAttributes.externalError"

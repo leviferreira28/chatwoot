@@ -477,7 +477,8 @@
       "TITLE": "Resolver o atendimento?",
       "DESCRIPTION": "A conversa sai de Andamento e vai para Fechados.",
       "CONFIRM": "Resolver"
-    }
+    },
+    "MESSAGE_OPTIONS": "Opções da mensagem"
   },
   "EMAIL_TRANSCRIPT": {
     "TITLE": "Enviar transcrição de conversa",
