@@ -261,14 +261,20 @@ watch(
           :is="linkTo ? 'router-link' : 'button'"
           :to="linkTo"
           type="button"
-          class="flex items-center justify-center size-10 rounded-lg"
+          class="flex flex-col items-center justify-center gap-1 w-16 py-2 rounded-xl"
           :class="{
-            'text-n-slate-12 bg-n-alpha-2': isActive || hasActiveChild,
-            'text-n-slate-11 hover:bg-n-alpha-2': !isActive && !hasActiveChild,
+            'text-white bg-n-brand shadow-sm': isActive || hasActiveChild,
+            'text-n-slate-11 hover:bg-n-alpha-2 hover:text-n-slate-12':
+              !isActive && !hasActiveChild,
           }"
           :title="label"
         >
-          <Icon v-if="icon" :icon="icon" class="size-4" />
+          <Icon v-if="icon" :icon="icon" class="size-5" />
+          <span
+            class="w-full px-0.5 text-xxs leading-tight text-center truncate"
+          >
+            {{ label }}
+          </span>
         </component>
         <SidebarCollapsedPopover
           v-if="hasChildren && isPopoverOpen"

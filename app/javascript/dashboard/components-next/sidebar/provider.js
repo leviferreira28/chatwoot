@@ -6,7 +6,9 @@ import { useUISettings } from 'dashboard/composables/useUISettings';
 const SidebarControl = Symbol('SidebarControl');
 
 const DEFAULT_WIDTH = 200;
-const MIN_WIDTH = 56;
+// Collapsed, the sidebar is a rail of icons with their names under them (wide enough
+// for a short label), and that is how it starts until the agent widens it
+const MIN_WIDTH = 76;
 const COLLAPSED_THRESHOLD = 160;
 const MAX_WIDTH = 320;
 
@@ -17,7 +19,11 @@ let globalCloseTimeout = null;
 export function useSidebarResize() {
   const { uiSettings, updateUISettings } = useUISettings();
 
-  const sidebarWidth = ref(uiSettings.value.sidebar_width || DEFAULT_WIDTH);
+  const savedWidth = uiSettings.value.sidebar_width;
+  // Widths saved by the older, narrower rail open as the current rail
+  const sidebarWidth = ref(
+    !savedWidth || savedWidth < COLLAPSED_THRESHOLD ? MIN_WIDTH : savedWidth
+  );
   const isCollapsed = computed(() => sidebarWidth.value < COLLAPSED_THRESHOLD);
 
   const setSidebarWidth = width => {
