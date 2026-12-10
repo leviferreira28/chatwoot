@@ -813,6 +813,8 @@ pt_BR:
       image_too_big: 'As imagens devem ter até 1 MB'
       image_type: 'Use uma imagem PNG, JPEG ou WebP'
   whatsapp_qr:
+    license:
+      already_active: 'Este motor já está ativado'
     errors:
       not_configured: 'O servidor deste motor de WhatsApp não oficial não está configurado: o super admin cadastra em Configurações > Integração > WhatsApp QR Code'
       unreachable: 'Não foi possível falar com o servidor do WhatsApp não oficial: %{error}'

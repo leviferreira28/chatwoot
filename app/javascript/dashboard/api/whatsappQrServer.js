@@ -16,6 +16,16 @@ class WhatsappQrServerAPI extends ApiClient {
   test(provider) {
     return axios.post(`${this.url}/${provider}/test`);
   }
+
+  license(provider) {
+    return axios.get(`${this.url}/${provider}/license`);
+  }
+
+  registerLicense(provider, accountId) {
+    return axios.post(`${this.url}/${provider}/license_register`, {
+      account_id: accountId,
+    });
+  }
 }
 
 export default new WhatsappQrServerAPI();

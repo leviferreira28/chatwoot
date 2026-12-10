@@ -620,7 +620,11 @@ Rails.application.routes.draw do
       end
 
       resources :whatsapp_qr_servers, only: [:index, :update] do
-        post :test, on: :member
+        member do
+          post :test
+          get :license
+          post :license_register
+        end
       end
 
       resource :profile, only: [:show, :update] do
@@ -832,6 +836,7 @@ Rails.application.routes.draw do
   post 'webhooks/sms/:phone_number', to: 'webhooks/sms#process_payload'
   post 'webhooks/voip', to: 'webhooks/voip#process_payload'
   post 'webhooks/whatsapp_qr', to: 'webhooks/whatsapp_qr#process_payload'
+  get 'webhooks/whatsapp_qr/license/:state', to: 'webhooks/whatsapp_qr_licenses#show', as: :webhooks_whatsapp_qr_license
   get 'webhooks/whatsapp/:phone_number', to: 'webhooks/whatsapp#verify'
   post 'webhooks/whatsapp/:phone_number', to: 'webhooks/whatsapp#process_payload'
   get 'webhooks/instagram', to: 'webhooks/instagram#verify'

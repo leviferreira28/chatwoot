@@ -2,7 +2,7 @@
 # admins only. One per engine; without one, the engine's variables apply.
 class Api::V1::WhatsappQrServersController < Api::BaseController
   before_action :ensure_super_admin
-  before_action :fetch_server, only: [:update, :test]
+  before_action :fetch_server, only: [:update, :test, :license, :license_register]
 
   def index
     @servers = WhatsappQrServer::PROVIDERS.map { |provider| WhatsappQrServer.find_or_initialize_by(provider: provider) }
@@ -22,6 +22,22 @@ class Api::V1::WhatsappQrServersController < Api::BaseController
     render json: { message: I18n.t('whatsapp_qr.test.success', count: count) }
   rescue WhatsappQr::Error => e
     render_could_not_create_error(I18n.t('whatsapp_qr.test.failed', error: e.message.truncate(200)))
+  end
+
+  def license
+    render json: WhatsappQr::License.new(@server.provider).status
+  rescue WhatsappQr::Error => e
+    render json: { status: 'unknown', error: e.message }
+  end
+
+  # Starts the free activation: the browser goes to the licensing server and comes back
+  # to the callback, which finishes it. The signed state ties the callback to this request.
+  def license_register
+    state = WhatsappQr::LicenseState.generate(provider: @server.provider, account_id: params.require(:account_id))
+    url = WhatsappQr::License.new(@server.provider).register_url(webhooks_whatsapp_qr_license_url(state: state))
+    render json: { register_url: url }
+  rescue WhatsappQr::Error => e
+    render_could_not_create_error(e.message)
   end
 
   private

@@ -155,7 +155,18 @@
       "SAVED": "Server saved",
       "SAVE_ERROR": "Could not save the server",
       "TEST_ERROR": "The server did not answer",
-      "POWERED_BY": "WhatsApp (QR code) inboxes use Evolution Go and Evolution API (evolutionfoundation.com.br)."
+      "POWERED_BY": "WhatsApp (QR code) inboxes use Evolution Go and Evolution API (evolutionfoundation.com.br).",
+      "LICENSE": {
+        "ACTIVE": "License active",
+        "INACTIVE": "Not activated",
+        "NOT_REQUIRED": "No activation needed",
+        "UNKNOWN": "License not checked",
+        "EXPLAIN": "This engine only works after a free activation with the Evolution Foundation. Clicking the button opens their registration page; when you finish, you come back here with the engine activated.",
+        "ACTIVATE": "Activate license (free)",
+        "START_ERROR": "Could not start the activation",
+        "DONE": "Engine activated",
+        "FAILED": "The activation was not completed. Try again."
+      }
     },
     "TRANSCRIPTION": {
       "TITLE": "Audio transcription (GroqCloud)",

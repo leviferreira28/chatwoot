@@ -820,6 +820,8 @@ en:
       too_many_files: 'Send at most %{count} files per message'
       invalid_room_type: 'Room type must be direct or group'
   whatsapp_qr:
+    license:
+      already_active: 'This engine is already activated'
     errors:
       not_configured: 'The server of this unofficial WhatsApp engine is not set up: a super admin sets it in Settings > Integration > WhatsApp QR code'
       unreachable: 'Could not reach the unofficial WhatsApp server: %{error}'

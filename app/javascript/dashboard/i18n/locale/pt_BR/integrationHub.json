@@ -155,7 +155,18 @@
       "SAVED": "Servidor salvo",
       "SAVE_ERROR": "Não foi possível salvar o servidor",
       "TEST_ERROR": "O servidor não respondeu",
-      "POWERED_BY": "As caixas WhatsApp (QR Code) usam o Evolution Go e a Evolution API (evolutionfoundation.com.br)."
+      "POWERED_BY": "As caixas WhatsApp (QR Code) usam o Evolution Go e a Evolution API (evolutionfoundation.com.br).",
+      "LICENSE": {
+        "ACTIVE": "Licença ativa",
+        "INACTIVE": "Não ativado",
+        "NOT_REQUIRED": "Não precisa de ativação",
+        "UNKNOWN": "Licença não verificada",
+        "EXPLAIN": "Este motor só funciona depois de uma ativação gratuita na Evolution Foundation. O botão abre a página de cadastro deles; ao terminar, você volta para cá com o motor ativado.",
+        "ACTIVATE": "Ativar licença (grátis)",
+        "START_ERROR": "Não foi possível iniciar a ativação",
+        "DONE": "Motor ativado",
+        "FAILED": "A ativação não foi concluída. Tente de novo."
+      }
     },
     "TRANSCRIPTION": {
       "TITLE": "Transcrição de áudio (GroqCloud)",
