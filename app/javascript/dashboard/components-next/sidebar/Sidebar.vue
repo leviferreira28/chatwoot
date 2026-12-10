@@ -1162,7 +1162,7 @@ const menuItems = computed(() => {
         <ComposeConversation align="start">
           <template #trigger="{ isOpen }">
             <Button
-              icon="i-lucide-pen-line"
+              icon="i-lucide-message-square-plus"
               color="slate"
               size="sm"
               class="dark:hover:!bg-n-slate-9/30"

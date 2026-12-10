@@ -7,7 +7,8 @@
       "CONFIRM": "Iniciar pausa",
       "NO_REASONS": "Ainda não há motivos de pausa cadastrados. Peça a um administrador para criar em Configurações → Motivos de pausa.",
       "LIMIT": "até {minutes} min",
-      "ERROR": "Não foi possível iniciar a pausa"
+      "ERROR": "Não foi possível iniciar a pausa",
+      "PICK_REASON": "Selecione o motivo"
     },
     "ACTIVE": {
       "TITLE": "Você está em pausa",

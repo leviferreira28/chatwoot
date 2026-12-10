@@ -7,7 +7,8 @@
       "CONFIRM": "Start break",
       "NO_REASONS": "No break reasons are set up yet. Ask an administrator to create them under Settings → Break reasons.",
       "LIMIT": "up to {minutes} min",
-      "ERROR": "Could not start the break"
+      "ERROR": "Could not start the break",
+      "PICK_REASON": "Choose the reason"
     },
     "ACTIVE": {
       "TITLE": "You are on a break",

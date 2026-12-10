@@ -29,7 +29,17 @@ const {
 
 const startDialogRef = ref(null);
 const selectedReasonId = ref(null);
+const isReasonListOpen = ref(false);
 const now = ref(Date.now());
+
+const selectedReason = computed(() =>
+  pauseReasons.value.find(reason => reason.id === selectedReasonId.value)
+);
+
+const chooseReason = reason => {
+  selectedReasonId.value = reason.id;
+  isReasonListOpen.value = false;
+};
 
 const elapsedLabel = computed(() =>
   currentPause.value
@@ -52,6 +62,7 @@ useIntervalFn(() => {
 watch(isStartDialogOpen, isOpen => {
   if (isOpen) {
     selectedReasonId.value = null;
+    isReasonListOpen.value = false;
     startDialogRef.value?.open();
   } else {
     startDialogRef.value?.close();
@@ -95,31 +106,53 @@ onMounted(() => {
       <p v-if="!pauseReasons.length" class="text-body-main text-n-slate-11">
         {{ $t('AGENT_PAUSE.START.NO_REASONS') }}
       </p>
-      <div v-else class="grid gap-2">
+      <div v-else class="flex flex-col gap-1">
         <button
-          v-for="reason in pauseReasons"
-          :key="reason.id"
           type="button"
-          class="flex justify-between items-center px-3 py-2.5 rounded-lg outline outline-1 -outline-offset-1 text-start"
-          :class="
-            selectedReasonId === reason.id
-              ? 'outline-n-blue-9 bg-n-blue-2'
-              : 'outline-n-weak hover:outline-n-strong'
-          "
-          @click="selectedReasonId = reason.id"
+          class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg outline outline-1 -outline-offset-1 outline-n-weak hover:outline-n-strong text-start"
+          :aria-expanded="isReasonListOpen"
+          @click="isReasonListOpen = !isReasonListOpen"
         >
-          <span class="text-body-main text-n-slate-12">{{ reason.name }}</span>
           <span
-            v-if="reason.max_duration_minutes"
-            class="text-label-small text-n-slate-11"
+            class="text-body-main"
+            :class="selectedReason ? 'text-n-slate-12' : 'text-n-slate-10'"
           >
-            {{
-              $t('AGENT_PAUSE.START.LIMIT', {
-                minutes: reason.max_duration_minutes,
-              })
-            }}
+            {{ selectedReason?.name || $t('AGENT_PAUSE.START.PICK_REASON') }}
           </span>
+          <span
+            class="i-lucide-chevron-down size-4 text-n-slate-11 transition-transform"
+            :class="{ 'rotate-180': isReasonListOpen }"
+          />
         </button>
+        <ul
+          v-if="isReasonListOpen"
+          class="flex flex-col m-0 p-1 list-none max-h-60 overflow-y-auto rounded-lg outline outline-1 -outline-offset-1 outline-n-weak"
+        >
+          <li v-for="reason in pauseReasons" :key="reason.id">
+            <button
+              type="button"
+              class="flex justify-between items-center w-full px-3 py-2 rounded-md text-start"
+              :class="
+                selectedReasonId === reason.id
+                  ? 'bg-n-blue-2 text-n-blue-11'
+                  : 'hover:bg-n-alpha-1 text-n-slate-12'
+              "
+              @click="chooseReason(reason)"
+            >
+              <span class="text-body-main">{{ reason.name }}</span>
+              <span
+                v-if="reason.max_duration_minutes"
+                class="text-label-small text-n-slate-11"
+              >
+                {{
+                  $t('AGENT_PAUSE.START.LIMIT', {
+                    minutes: reason.max_duration_minutes,
+                  })
+                }}
+              </span>
+            </button>
+          </li>
+        </ul>
       </div>
     </Dialog>
 
