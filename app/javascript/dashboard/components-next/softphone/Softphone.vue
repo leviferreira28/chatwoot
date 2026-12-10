@@ -1,9 +1,9 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useIntervalFn, useStorage } from '@vueuse/core';
-import CallLogsAPI from 'dashboard/api/callLogs';
 import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
+import CallLogsAPI from 'dashboard/api/callLogs';
 import { useMapGetter } from 'dashboard/composables/store';
 import { useSoftphone } from 'dashboard/composables/useSoftphone';
 import {
@@ -17,17 +17,27 @@ import { frontendURL } from 'dashboard/helper/URLHelper';
 import Button from 'dashboard/components-next/button/Button.vue';
 import FloatingWindow from 'dashboard/components-next/floatingWindow/FloatingWindow.vue';
 import SoftphoneHistory from './SoftphoneHistory.vue';
+import SoftphoneExtensions from './SoftphoneExtensions.vue';
+import SoftphoneAudioSettings from './SoftphoneAudioSettings.vue';
 
+// The phone window: connect/disconnect the extension, the number field, one row with the
+// call actions, and tabs for the keypad, the colleagues' extensions and the call history.
 const CLOCK_TICK_MS = 1000;
-const WINDOW_WIDTH_REM = 18;
+const WINDOW_WIDTH_REM = 19;
 // The call is logged by the browser right after it ends, so the list waits a moment
 const HISTORY_RELOAD_DELAY_MS = 2000;
-const TABS = { KEYPAD: 'keypad', HISTORY: 'history' };
+const TABS = { KEYPAD: 'keypad', EXTENSIONS: 'extensions', HISTORY: 'history' };
+const TAB_ICONS = {
+  keypad: 'i-lucide-grid-3x3',
+  extensions: 'i-lucide-users',
+  history: 'i-lucide-history',
+};
 
 const { t } = useI18n();
 const router = useRouter();
 const accountId = useMapGetter('getCurrentAccountId');
 const {
+  settings,
   connectionState,
   callState,
   remoteNumber,
@@ -56,6 +66,7 @@ const {
 const dialNumber = ref('');
 const transferTarget = ref('');
 const isTransferOpen = ref(false);
+const isSettingsOpen = ref(false);
 const now = ref(Date.now());
 const activeTab = ref(TABS.KEYPAD);
 const history = ref([]);
@@ -63,12 +74,102 @@ const isLoadingHistory = ref(false);
 // Missed calls newer than the last look at the history get a badge on its tab
 const historySeenAt = useStorage('kzchat-softphone-history-seen', 0);
 
+const isIdle = computed(() => callState.value === CALL_STATES.IDLE);
+const isIncoming = computed(() => callState.value === CALL_STATES.INCOMING);
+const isCalling = computed(() => callState.value === CALL_STATES.CALLING);
+const isInCall = computed(() => callState.value === CALL_STATES.IN_CALL);
+const isRegistered = computed(
+  () => connectionState.value === CONNECTION_STATES.REGISTERED
+);
+const isConnectedOrConnecting = computed(() =>
+  [CONNECTION_STATES.REGISTERED, CONNECTION_STATES.CONNECTING].includes(
+    connectionState.value
+  )
+);
+const isConsulting = computed(() => consultState.value !== CONSULT_STATES.NONE);
+const isConsultTalking = computed(
+  () => consultState.value === CONSULT_STATES.TALKING
+);
+
 const unseenMissed = computed(
   () =>
     history.value.filter(
       item => item.status === 'missed' && item.started_at > historySeenAt.value
     ).length
 );
+
+const statusDotClass = computed(() => {
+  if (isRegistered.value) return 'bg-n-teal-9';
+  if (connectionState.value === CONNECTION_STATES.CONNECTING) {
+    return 'bg-n-amber-9';
+  }
+  return 'bg-n-ruby-9';
+});
+
+const connectionLabel = computed(() => {
+  const labels = {
+    [CONNECTION_STATES.NOT_CONFIGURED]: t('SOFTPHONE.STATUS.NOT_CONFIGURED'),
+    [CONNECTION_STATES.CONNECTING]: t('SOFTPHONE.STATUS.CONNECTING'),
+    [CONNECTION_STATES.REGISTERED]: t('SOFTPHONE.STATUS.REGISTERED'),
+    [CONNECTION_STATES.DISCONNECTED]: t('SOFTPHONE.STATUS.DISCONNECTED'),
+    [CONNECTION_STATES.FAILED]: t('SOFTPHONE.STATUS.FAILED'),
+  };
+  return labels[connectionState.value];
+});
+
+const callStatus = computed(() => {
+  if (isIncoming.value) {
+    return {
+      label: t('SOFTPHONE.CALL.INCOMING'),
+      icon: 'i-lucide-phone-incoming animate-pulse',
+      tone: 'text-n-teal-11',
+    };
+  }
+  if (isCalling.value) {
+    return {
+      label: t('SOFTPHONE.CALL.CALLING'),
+      icon: 'i-lucide-phone-outgoing animate-pulse',
+      tone: 'text-n-amber-11',
+    };
+  }
+  if (isInCall.value) {
+    return {
+      label: isOnHold.value
+        ? t('SOFTPHONE.CALL.ON_HOLD')
+        : t('SOFTPHONE.CALL.IN_CALL'),
+      icon: 'i-lucide-phone-call',
+      tone: 'text-n-teal-11',
+    };
+  }
+  return {
+    label: t('SOFTPHONE.CALL.READY'),
+    icon: 'i-lucide-phone',
+    tone: 'text-n-slate-11',
+  };
+});
+
+const callDurationLabel = computed(() =>
+  callStartedAt.value
+    ? formatCallDuration((now.value - callStartedAt.value) / 1000)
+    : ''
+);
+
+// During a call the field shows who is on the line; idle, it is the number to dial
+const displayNumber = computed(() =>
+  isIdle.value
+    ? dialNumber.value
+    : matchedContact.value?.name || remoteNumber.value
+);
+
+const tabLabels = computed(() => ({
+  [TABS.KEYPAD]: t('SOFTPHONE.TABS.KEYPAD'),
+  [TABS.EXTENSIONS]: t('SOFTPHONE.TABS.EXTENSIONS'),
+  [TABS.HISTORY]: t('SOFTPHONE.TABS.HISTORY'),
+}));
+
+useIntervalFn(() => {
+  now.value = Date.now();
+}, CLOCK_TICK_MS);
 
 const loadHistory = async () => {
   isLoadingHistory.value = true;
@@ -94,52 +195,13 @@ const selectTab = tab => {
   }
 };
 
-const isIdle = computed(() => callState.value === CALL_STATES.IDLE);
-const isIncoming = computed(() => callState.value === CALL_STATES.INCOMING);
-const isInCall = computed(() => callState.value === CALL_STATES.IN_CALL);
-
-const statusDotClass = computed(() => {
-  if (connectionState.value === CONNECTION_STATES.REGISTERED) {
-    return 'bg-n-teal-9';
+const toggleConnection = () => {
+  if (isConnectedOrConnecting.value) {
+    stop();
+    return;
   }
-  if (connectionState.value === CONNECTION_STATES.CONNECTING) {
-    return 'bg-n-amber-9';
-  }
-  return 'bg-n-ruby-9';
-});
-
-const callerLabel = computed(
-  () => matchedContact.value?.name || remoteNumber.value
-);
-
-const callDurationLabel = computed(() =>
-  callStartedAt.value
-    ? formatCallDuration((now.value - callStartedAt.value) / 1000)
-    : ''
-);
-
-const callStatusLabel = computed(() => {
-  if (isIncoming.value) return t('SOFTPHONE.CALL.INCOMING');
-  if (callState.value === CALL_STATES.CALLING) {
-    return t('SOFTPHONE.CALL.CALLING');
-  }
-  return t('SOFTPHONE.CALL.IN_CALL');
-});
-
-const connectionLabel = computed(() => {
-  const labels = {
-    [CONNECTION_STATES.NOT_CONFIGURED]: t('SOFTPHONE.STATUS.NOT_CONFIGURED'),
-    [CONNECTION_STATES.CONNECTING]: t('SOFTPHONE.STATUS.CONNECTING'),
-    [CONNECTION_STATES.REGISTERED]: t('SOFTPHONE.STATUS.REGISTERED'),
-    [CONNECTION_STATES.DISCONNECTED]: t('SOFTPHONE.STATUS.DISCONNECTED'),
-    [CONNECTION_STATES.FAILED]: t('SOFTPHONE.STATUS.FAILED'),
-  };
-  return labels[connectionState.value];
-});
-
-useIntervalFn(() => {
-  now.value = Date.now();
-}, CLOCK_TICK_MS);
+  start().catch(() => {});
+};
 
 const pressKey = key => {
   if (isInCall.value) {
@@ -149,38 +211,35 @@ const pressKey = key => {
   dialNumber.value += key;
 };
 
+const backspace = () => {
+  dialNumber.value = dialNumber.value.slice(0, -1);
+};
+
 const placeCall = () => {
   if (!dialNumber.value) return;
   call(dialNumber.value);
   dialNumber.value = '';
 };
 
-const callBack = phone => {
-  activeTab.value = TABS.KEYPAD;
-  call(phone);
+// The first button answers an incoming call or dials when idle
+const primaryAction = () => {
+  if (isIncoming.value) answer();
+  else if (isIdle.value) placeCall();
 };
 
-watch(callState, state => {
-  if (state !== CALL_STATES.IDLE) return;
-  setTimeout(() => {
-    loadHistory();
-    if (activeTab.value === TABS.HISTORY) markHistorySeen();
-  }, HISTORY_RELOAD_DELAY_MS);
-});
+const callNumber = number => {
+  activeTab.value = TABS.KEYPAD;
+  call(number);
+};
 
-const isConsulting = computed(() => consultState.value !== CONSULT_STATES.NONE);
-const isConsultTalking = computed(
-  () => consultState.value === CONSULT_STATES.TALKING
-);
-
-const confirmTransfer = () => {
-  transfer(transferTarget.value);
+const transferTo = target => {
+  transfer(target);
   transferTarget.value = '';
   isTransferOpen.value = false;
 };
 
-const consultFirst = () => {
-  startConsult(transferTarget.value);
+const consultWith = target => {
+  startConsult(target);
   transferTarget.value = '';
   isTransferOpen.value = false;
 };
@@ -193,6 +252,18 @@ const openContact = () => {
     )
   );
 };
+
+watch(callState, state => {
+  if (state !== CALL_STATES.IDLE) {
+    isSettingsOpen.value = false;
+    return;
+  }
+  isTransferOpen.value = false;
+  setTimeout(() => {
+    loadHistory();
+    if (activeTab.value === TABS.HISTORY) markHistorySeen();
+  }, HISTORY_RELOAD_DELAY_MS);
+});
 
 onMounted(() => {
   start().catch(() => {});
@@ -213,223 +284,293 @@ onBeforeUnmount(stop);
       @close="isPanelOpen = false"
     >
       <template #title>
-        <span
-          class="size-2 flex-shrink-0 rounded-full"
-          :class="statusDotClass"
-        />
-        <span class="text-label-small text-n-slate-12 truncate">
-          {{ connectionLabel }}
-        </span>
+        <button
+          type="button"
+          class="flex items-center gap-1 px-2.5 py-1 rounded-full text-label-small text-white"
+          :class="isConnectedOrConnecting ? 'bg-n-ruby-9' : 'bg-n-teal-9'"
+          :disabled="!isIdle"
+          @click="toggleConnection"
+        >
+          <span class="i-lucide-power size-3.5" />
+          {{
+            isConnectedOrConnecting
+              ? $t('SOFTPHONE.DISCONNECT')
+              : $t('SOFTPHONE.CONNECT')
+          }}
+        </button>
       </template>
-      <div class="p-4 flex flex-col gap-3">
-        <template v-if="!isIdle">
-          <div class="flex flex-col items-center gap-1 py-2">
-            <span class="text-label-small text-n-slate-11">
-              {{ callStatusLabel }}
-            </span>
-            <button
-              type="button"
-              class="text-heading-2 text-n-slate-12 truncate max-w-full"
-              :class="{ 'hover:underline': matchedContact }"
-              @click="openContact"
-            >
-              {{ callerLabel }}
-            </button>
+      <template #actions>
+        <Button
+          v-tooltip.top="$t('SOFTPHONE.AUDIO.TITLE')"
+          icon="i-lucide-settings"
+          :faded="isSettingsOpen"
+          :ghost="!isSettingsOpen"
+          slate
+          xs
+          @click="isSettingsOpen = !isSettingsOpen"
+        />
+      </template>
+
+      <div class="p-3 flex flex-col gap-3">
+        <div class="flex flex-col items-center gap-0.5">
+          <span class="flex items-center gap-1.5 text-label text-n-slate-12">
+            <span class="size-2 rounded-full" :class="statusDotClass" />
+            {{
+              settings?.extension
+                ? $t('SOFTPHONE.EXTENSION', { number: settings.extension })
+                : $t('SOFTPHONE.TITLE')
+            }}
+          </span>
+          <span class="text-label-small text-n-slate-11">
+            {{ connectionLabel }}
+          </span>
+        </div>
+
+        <SoftphoneAudioSettings
+          v-if="isSettingsOpen"
+          class="p-3 rounded-xl bg-n-alpha-2"
+        />
+
+        <div
+          class="flex flex-col items-center gap-1 py-1"
+          :class="callStatus.tone"
+        >
+          <span class="size-7" :class="callStatus.icon" />
+          <span class="text-label">{{ callStatus.label }}</span>
+          <span
+            v-if="isInCall"
+            class="text-label-small tabular-nums text-n-slate-12"
+          >
+            {{ callDurationLabel }}
+          </span>
+        </div>
+
+        <div
+          class="flex items-center gap-2 px-3 h-10 rounded-xl bg-n-alpha-2 outline outline-1 -outline-offset-1 outline-n-weak"
+        >
+          <input
+            v-if="isIdle"
+            v-model="dialNumber"
+            type="tel"
+            class="!mb-0 !p-0 !border-0 !bg-transparent flex-1 min-w-0 text-body-main text-n-slate-12"
+            :placeholder="$t('SOFTPHONE.DIAL_PLACEHOLDER')"
+            @keyup.enter="placeCall"
+          />
+          <button
+            v-else
+            type="button"
+            class="flex-1 min-w-0 text-start text-body-main text-n-slate-12 truncate"
+            :class="{ 'hover:underline': matchedContact }"
+            @click="openContact"
+          >
+            {{ displayNumber }}
+          </button>
+          <button
+            v-if="isIdle && dialNumber"
+            type="button"
+            class="i-lucide-delete size-5 text-n-slate-11 hover:text-n-slate-12"
+            :aria-label="$t('SOFTPHONE.BACKSPACE')"
+            @click="backspace"
+          />
+        </div>
+
+        <div class="grid grid-cols-5 gap-1.5">
+          <button
+            v-tooltip.top="
+              isIncoming
+                ? $t('SOFTPHONE.CALL.ANSWER')
+                : $t('SOFTPHONE.CALL.DIAL')
+            "
+            type="button"
+            class="flex items-center justify-center h-9 rounded-xl text-white disabled:opacity-40"
+            :class="isIncoming ? 'bg-n-blue-9' : 'bg-n-teal-9'"
+            :disabled="!(isIncoming || (isIdle && dialNumber && isRegistered))"
+            @click="primaryAction"
+          >
             <span
-              v-if="matchedContact"
-              class="text-label-small text-n-slate-11"
-            >
-              {{ remoteNumber }}
-            </span>
+              class="size-5"
+              :class="isIncoming ? 'i-lucide-check' : 'i-lucide-phone'"
+            />
+          </button>
+          <button
+            v-tooltip.top="$t('SOFTPHONE.CALL.MUTE')"
+            type="button"
+            class="flex items-center justify-center h-9 rounded-xl disabled:opacity-40"
+            :class="
+              isMuted
+                ? 'bg-n-amber-9 text-white'
+                : 'bg-n-alpha-3 text-n-slate-12'
+            "
+            :disabled="!isInCall"
+            @click="toggleMute"
+          >
             <span
-              v-if="isInCall"
-              class="text-body-main tabular-nums text-n-slate-12"
-            >
-              {{ callDurationLabel }}
-            </span>
+              class="size-5"
+              :class="isMuted ? 'i-lucide-mic-off' : 'i-lucide-mic'"
+            />
+          </button>
+          <button
+            v-tooltip.top="$t('SOFTPHONE.CALL.HOLD')"
+            type="button"
+            class="flex items-center justify-center h-9 rounded-xl disabled:opacity-40"
+            :class="
+              isOnHold
+                ? 'bg-n-amber-9 text-white'
+                : 'bg-n-alpha-3 text-n-slate-12'
+            "
+            :disabled="!isInCall || isConsulting"
+            @click="toggleHold"
+          >
+            <span
+              class="size-5"
+              :class="isOnHold ? 'i-lucide-play' : 'i-lucide-pause'"
+            />
+          </button>
+          <button
+            v-tooltip.top="$t('SOFTPHONE.CALL.TRANSFER')"
+            type="button"
+            class="flex items-center justify-center h-9 rounded-xl disabled:opacity-40"
+            :class="
+              isTransferOpen
+                ? 'bg-n-brand text-white'
+                : 'bg-n-alpha-3 text-n-slate-12'
+            "
+            :disabled="!isInCall || isConsulting"
+            @click="isTransferOpen = !isTransferOpen"
+          >
+            <span class="i-lucide-arrow-right-left size-5" />
+          </button>
+          <button
+            v-tooltip.top="
+              isIncoming
+                ? $t('SOFTPHONE.CALL.DECLINE')
+                : $t('SOFTPHONE.CALL.HANG_UP')
+            "
+            type="button"
+            class="flex items-center justify-center h-9 rounded-xl bg-n-ruby-9 text-white disabled:opacity-40"
+            :disabled="isIdle"
+            @click="hangUp"
+          >
+            <span class="i-lucide-x size-5" />
+          </button>
+        </div>
+
+        <div
+          v-if="isTransferOpen && !isConsulting"
+          class="flex flex-col gap-2 p-2 rounded-xl bg-n-alpha-2"
+        >
+          <input
+            v-model="transferTarget"
+            type="tel"
+            class="!mb-0 !py-1.5"
+            :placeholder="$t('SOFTPHONE.CALL.TRANSFER_PLACEHOLDER')"
+            @keyup.enter="consultWith(transferTarget)"
+          />
+          <div class="grid grid-cols-2 gap-2">
+            <Button
+              :label="$t('SOFTPHONE.CALL.CONSULT_FIRST')"
+              :disabled="!transferTarget"
+              sm
+              class="justify-center"
+              @click="consultWith(transferTarget)"
+            />
+            <Button
+              :label="$t('SOFTPHONE.CALL.TRANSFER_DIRECT')"
+              :disabled="!transferTarget"
+              sm
+              slate
+              faded
+              class="justify-center"
+              @click="transferTo(transferTarget)"
+            />
           </div>
+          <span class="text-label-small text-n-slate-11">
+            {{ $t('SOFTPHONE.CALL.TRANSFER_HINT') }}
+          </span>
+        </div>
 
-          <div v-if="isIncoming" class="grid grid-cols-2 gap-2">
-            <Button
-              :label="$t('SOFTPHONE.CALL.ANSWER')"
-              icon="i-lucide-phone"
-              class="justify-center"
-              @click="answer"
-            />
-            <Button
-              :label="$t('SOFTPHONE.CALL.DECLINE')"
-              icon="i-lucide-phone-off"
-              ruby
-              class="justify-center"
-              @click="hangUp"
-            />
-          </div>
+        <div
+          v-if="isConsulting"
+          class="flex flex-col gap-2 p-2 rounded-xl bg-n-amber-9/10"
+        >
+          <span class="text-label-small text-n-amber-11">
+            {{
+              isConsultTalking
+                ? $t('SOFTPHONE.CALL.CONSULT_TALKING', {
+                    target: consultTarget,
+                  })
+                : $t('SOFTPHONE.CALL.CONSULT_CALLING', {
+                    target: consultTarget,
+                  })
+            }}
+          </span>
+          <Button
+            :label="$t('SOFTPHONE.CALL.CONSULT_COMPLETE')"
+            icon="i-lucide-phone-forwarded"
+            :disabled="!isConsultTalking"
+            sm
+            class="justify-center"
+            @click="completeAttendedTransfer"
+          />
+          <Button
+            :label="$t('SOFTPHONE.CALL.CONSULT_CANCEL')"
+            slate
+            faded
+            sm
+            class="justify-center"
+            @click="cancelConsult"
+          />
+        </div>
 
-          <template v-else>
-            <div v-if="isInCall" class="grid grid-cols-3 gap-2">
-              <Button
-                v-tooltip.top="$t('SOFTPHONE.CALL.MUTE')"
-                :icon="isMuted ? 'i-lucide-mic-off' : 'i-lucide-mic'"
-                :faded="!isMuted"
-                slate
-                class="justify-center"
-                @click="toggleMute"
-              />
-              <Button
-                v-tooltip.top="$t('SOFTPHONE.CALL.HOLD')"
-                :icon="isOnHold ? 'i-lucide-play' : 'i-lucide-pause'"
-                :faded="!isOnHold"
-                slate
-                class="justify-center"
-                @click="toggleHold"
-              />
-              <Button
-                v-tooltip.top="$t('SOFTPHONE.CALL.TRANSFER')"
-                icon="i-lucide-phone-forwarded"
-                faded
-                slate
-                class="justify-center"
-                @click="isTransferOpen = !isTransferOpen"
-              />
-            </div>
-            <div
-              v-if="isTransferOpen && !isConsulting"
-              class="flex flex-col gap-2"
-            >
-              <input
-                v-model="transferTarget"
-                type="tel"
-                class="!mb-0"
-                :placeholder="$t('SOFTPHONE.CALL.TRANSFER_PLACEHOLDER')"
-                @keyup.enter="consultFirst"
-              />
-              <div class="grid grid-cols-2 gap-2">
-                <Button
-                  :label="$t('SOFTPHONE.CALL.CONSULT_FIRST')"
-                  sm
-                  class="justify-center"
-                  @click="consultFirst"
-                />
-                <Button
-                  :label="$t('SOFTPHONE.CALL.TRANSFER_DIRECT')"
-                  sm
-                  slate
-                  faded
-                  class="justify-center"
-                  @click="confirmTransfer"
-                />
-              </div>
-            </div>
-            <div
-              v-if="isConsulting"
-              class="flex flex-col gap-2 p-2 rounded-lg bg-n-amber-9/10"
-            >
-              <span class="text-label-small text-n-amber-11">
-                {{
-                  isConsultTalking
-                    ? $t('SOFTPHONE.CALL.CONSULT_TALKING', {
-                        target: consultTarget,
-                      })
-                    : $t('SOFTPHONE.CALL.CONSULT_CALLING', {
-                        target: consultTarget,
-                      })
-                }}
-              </span>
-              <Button
-                :label="$t('SOFTPHONE.CALL.CONSULT_COMPLETE')"
-                icon="i-lucide-phone-forwarded"
-                :disabled="!isConsultTalking"
-                sm
-                class="justify-center"
-                @click="completeAttendedTransfer"
-              />
-              <Button
-                :label="$t('SOFTPHONE.CALL.CONSULT_CANCEL')"
-                slate
-                faded
-                sm
-                class="justify-center"
-                @click="cancelConsult"
-              />
-            </div>
-            <Button
-              :label="$t('SOFTPHONE.CALL.HANG_UP')"
-              icon="i-lucide-phone-off"
-              ruby
-              class="justify-center"
-              @click="hangUp"
-            />
-          </template>
-        </template>
-
-        <div v-if="isIdle" class="flex gap-1 p-0.5 rounded-lg bg-n-alpha-2">
+        <div class="grid grid-cols-3 border-b border-n-weak">
           <button
             v-for="tab in Object.values(TABS)"
             :key="tab"
             type="button"
-            class="flex flex-1 items-center justify-center gap-1 py-1 rounded-md text-label-small"
+            class="relative flex flex-col items-center gap-0.5 pb-1.5 text-label-small border-b-2 -mb-px"
             :class="
               activeTab === tab
-                ? 'bg-n-surface-1 text-n-slate-12 shadow-sm'
-                : 'text-n-slate-11 hover:text-n-slate-12'
+                ? 'border-n-brand text-n-brand'
+                : 'border-transparent text-n-slate-11 hover:text-n-slate-12'
             "
             @click="selectTab(tab)"
           >
-            {{
-              tab === TABS.KEYPAD
-                ? $t('SOFTPHONE.TABS.KEYPAD')
-                : $t('SOFTPHONE.TABS.HISTORY')
-            }}
+            <span class="size-4" :class="TAB_ICONS[tab]" />
+            {{ tabLabels[tab] }}
             <span
               v-if="tab === TABS.HISTORY && unseenMissed"
-              class="min-w-4 h-4 px-1 grid place-content-center rounded-full bg-n-ruby-9 text-white text-xxs leading-none"
+              class="absolute top-0 end-3 min-w-4 h-4 px-1 grid place-content-center rounded-full bg-n-ruby-9 text-white text-xxs leading-none"
             >
               {{ unseenMissed }}
             </span>
           </button>
         </div>
 
-        <SoftphoneHistory
-          v-if="isIdle && activeTab === TABS.HISTORY"
-          :calls="history"
-          :is-loading="isLoadingHistory"
-          :can-call="connectionState === CONNECTION_STATES.REGISTERED"
-          @call="callBack"
-        />
-
-        <input
-          v-if="isIdle && activeTab === TABS.KEYPAD"
-          v-model="dialNumber"
-          type="tel"
-          class="!mb-0 text-center text-heading-2"
-          :placeholder="$t('SOFTPHONE.DIAL_PLACEHOLDER')"
-          @keyup.enter="placeCall"
-        />
-
-        <div
-          v-if="(isIdle && activeTab === TABS.KEYPAD) || isInCall"
-          class="grid grid-cols-3 gap-2"
-        >
-          <Button
+        <div v-if="activeTab === TABS.KEYPAD" class="grid grid-cols-3 gap-2">
+          <button
             v-for="key in DTMF_KEYS"
             :key="key"
-            :label="key"
-            faded
-            slate
-            class="justify-center"
+            type="button"
+            class="h-10 rounded-xl bg-n-alpha-3 text-heading-3 text-n-slate-12 hover:bg-n-alpha-2 active:scale-95 transition-transform"
             @click="pressKey(key)"
-          />
+          >
+            {{ key }}
+          </button>
         </div>
-
-        <Button
-          v-if="isIdle && activeTab === TABS.KEYPAD"
-          :label="$t('SOFTPHONE.CALL.DIAL')"
-          icon="i-lucide-phone"
-          :disabled="
-            !dialNumber || connectionState !== CONNECTION_STATES.REGISTERED
-          "
-          class="justify-center"
-          @click="placeCall"
+        <SoftphoneExtensions
+          v-else-if="activeTab === TABS.EXTENSIONS"
+          :is-in-call="isInCall"
+          :can-call="isIdle && isRegistered"
+          @call="callNumber"
+          @consult="consultWith"
+          @transfer="transferTo"
+        />
+        <SoftphoneHistory
+          v-else
+          :calls="history"
+          :is-loading="isLoadingHistory"
+          :can-call="isIdle && isRegistered"
+          @call="callNumber"
         />
       </div>
     </FloatingWindow>

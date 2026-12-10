@@ -27,7 +27,10 @@
       "CONSULT_CALLING": "Calling {target}… the customer is on hold",
       "CONSULT_TALKING": "Talking to {target}. The customer is on hold",
       "CONSULT_COMPLETE": "Complete transfer",
-      "CONSULT_CANCEL": "Cancel and return to the customer"
+      "CONSULT_CANCEL": "Cancel and return to the customer",
+      "READY": "Ready to call",
+      "ON_HOLD": "On hold",
+      "TRANSFER_HINT": "Or pick an extension in the Extensions tab."
     },
     "SETTINGS": {
       "TITLE": "Phone extension",
@@ -85,7 +88,8 @@
     "CALL_BUTTON": "Call",
     "TABS": {
       "KEYPAD": "Keypad",
-      "HISTORY": "History"
+      "HISTORY": "History",
+      "EXTENSIONS": "Extensions"
     },
     "HISTORY": {
       "EMPTY": "No calls yet",
@@ -94,6 +98,23 @@
       "RECORDING": "Listen to the recording",
       "OPEN_CONVERSATION": "Open the conversation",
       "CALL_BACK": "Call back"
+    },
+    "CONNECT": "Connect",
+    "DISCONNECT": "Disconnect",
+    "EXTENSION": "Extension {number}",
+    "BACKSPACE": "Delete",
+    "EXTENSIONS": {
+      "SEARCH": "Search name or extension",
+      "EMPTY": "No extensions set up",
+      "NUMBER": "Extension {number}"
+    },
+    "AUDIO": {
+      "TITLE": "Audio",
+      "MICROPHONE": "Microphone",
+      "SPEAKER": "Speaker",
+      "RINGTONE_VOLUME": "Ringtone volume",
+      "SYSTEM_DEFAULT": "System default",
+      "DEVICE": "Device {number}"
     }
   }
 }

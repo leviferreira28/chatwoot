@@ -178,6 +178,7 @@ Rails.application.routes.draw do
           resources :canned_responses, only: [:index, :create, :update, :destroy]
           resources :pause_reasons, only: [:index, :create, :update]
           resource :sip_credential, only: [:show, :update, :destroy]
+          resources :sip_extensions, only: [:index]
           resources :call_logs, only: [:index, :create] do
             get :recent, on: :collection
           end

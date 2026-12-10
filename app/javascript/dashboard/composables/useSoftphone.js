@@ -1,4 +1,5 @@
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
+import { useStorage } from '@vueuse/core';
 import JsSIP from 'jssip';
 import SipCredentialAPI from 'dashboard/api/sipCredential';
 import CallLogsAPI from 'dashboard/api/callLogs';
@@ -13,7 +14,6 @@ import {
 
 const RINGTONE_URL = '/audio/dashboard/ringtone.mp3';
 const STUN_SERVERS = [{ urls: 'stun:stun.l.google.com:19302' }];
-const MEDIA_CONSTRAINTS = { audio: true, video: false };
 
 // One phone per browser tab, shared by the widget, the contact panel and the profile page
 const settings = ref(null);
@@ -38,6 +38,36 @@ const remoteAudio = new Audio();
 remoteAudio.autoplay = true;
 const ringtone = new Audio(RINGTONE_URL);
 ringtone.loop = true;
+
+// Microphone, speaker and ringtone volume picked in the phone settings, kept per browser
+const audioInputId = useStorage('kzchat-softphone-microphone', '');
+const audioOutputId = useStorage('kzchat-softphone-speaker', '');
+const ringtoneVolume = useStorage('kzchat-softphone-ringtone-volume', 1);
+
+const mediaConstraints = () => ({
+  audio: audioInputId.value
+    ? { deviceId: { exact: audioInputId.value } }
+    : true,
+  video: false,
+});
+
+// Browsers without output selection (setSinkId) keep the system speaker
+const applyAudioOutput = () => {
+  [remoteAudio, ringtone].forEach(audio => {
+    if (typeof audio.setSinkId === 'function') {
+      audio.setSinkId(audioOutputId.value || '').catch(() => {});
+    }
+  });
+};
+applyAudioOutput();
+watch(audioOutputId, applyAudioOutput);
+watch(
+  ringtoneVolume,
+  volume => {
+    ringtone.volume = Math.min(1, Math.max(0, Number(volume)));
+  },
+  { immediate: true }
+);
 
 const stopRingtone = () => {
   ringtone.pause();
@@ -217,7 +247,7 @@ export function useSoftphone() {
     const session = userAgent.call(
       `sip:${number}@${settings.value.sip_domain}`,
       {
-        mediaConstraints: MEDIA_CONSTRAINTS,
+        mediaConstraints: mediaConstraints(),
         pcConfig: { iceServers: STUN_SERVERS },
       }
     );
@@ -230,7 +260,7 @@ export function useSoftphone() {
     if (!currentSession || callState.value !== CALL_STATES.INCOMING) return;
     stopRingtone();
     currentSession.answer({
-      mediaConstraints: MEDIA_CONSTRAINTS,
+      mediaConstraints: mediaConstraints(),
       pcConfig: { iceServers: STUN_SERVERS },
     });
   };
@@ -291,7 +321,7 @@ export function useSoftphone() {
     consultSession = userAgent.call(
       `sip:${target}@${settings.value.sip_domain}`,
       {
-        mediaConstraints: MEDIA_CONSTRAINTS,
+        mediaConstraints: mediaConstraints(),
         pcConfig: { iceServers: STUN_SERVERS },
       }
     );
@@ -340,7 +370,24 @@ export function useSoftphone() {
     });
   };
 
+  // Asking for the microphone once is what lets the browser name the devices
+  const listAudioDevices = async () => {
+    if (!navigator.mediaDevices?.enumerateDevices) return [];
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      stream.getTracks().forEach(track => track.stop());
+    } catch (error) {
+      // Without permission the list still comes, only without names
+    }
+    return navigator.mediaDevices.enumerateDevices();
+  };
+
   return {
+    audioInputId,
+    audioOutputId,
+    ringtoneVolume,
+    listAudioDevices,
+    connect: start,
     consultState,
     consultTarget,
     startConsult,

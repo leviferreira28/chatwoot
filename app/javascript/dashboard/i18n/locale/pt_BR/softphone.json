@@ -27,7 +27,10 @@
       "CONSULT_CALLING": "Chamando {target}… o cliente está em espera",
       "CONSULT_TALKING": "Falando com {target}. O cliente está em espera",
       "CONSULT_COMPLETE": "Concluir transferência",
-      "CONSULT_CANCEL": "Cancelar e voltar ao cliente"
+      "CONSULT_CANCEL": "Cancelar e voltar ao cliente",
+      "READY": "Pronto para ligar",
+      "ON_HOLD": "Em espera",
+      "TRANSFER_HINT": "Ou escolha um ramal na aba Ramais."
     },
     "SETTINGS": {
       "TITLE": "Ramal telefônico",
@@ -85,7 +88,8 @@
     "CALL_BUTTON": "Ligar",
     "TABS": {
       "KEYPAD": "Teclado",
-      "HISTORY": "Histórico"
+      "HISTORY": "Histórico",
+      "EXTENSIONS": "Ramais"
     },
     "HISTORY": {
       "EMPTY": "Nenhuma ligação ainda",
@@ -94,6 +98,23 @@
       "RECORDING": "Ouvir a gravação",
       "OPEN_CONVERSATION": "Abrir a conversa",
       "CALL_BACK": "Ligar de volta"
+    },
+    "CONNECT": "Conectar",
+    "DISCONNECT": "Desconectar",
+    "EXTENSION": "Ramal {number}",
+    "BACKSPACE": "Apagar",
+    "EXTENSIONS": {
+      "SEARCH": "Buscar nome ou ramal",
+      "EMPTY": "Nenhum ramal cadastrado",
+      "NUMBER": "Ramal {number}"
+    },
+    "AUDIO": {
+      "TITLE": "Áudio",
+      "MICROPHONE": "Microfone",
+      "SPEAKER": "Alto-falante",
+      "RINGTONE_VOLUME": "Volume do toque",
+      "SYSTEM_DEFAULT": "Padrão do sistema",
+      "DEVICE": "Dispositivo {number}"
     }
   }
 }

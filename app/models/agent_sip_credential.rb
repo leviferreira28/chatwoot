@@ -26,4 +26,10 @@ class AgentSipCredential < ApplicationRecord
   validates :sip_username, presence: true, length: { maximum: 120 }
   validates :sip_password, presence: true, length: { maximum: 255 }
   validates :user_id, uniqueness: { scope: :account_id }
+
+  # The number colleagues dial. PBX logins often wrap it ("605967f5_100_wss" is
+  # extension 100); a plain login is the extension itself.
+  def extension
+    sip_username[/(?:\A|_)(\d{2,6})(?:_|\z)/, 1] || sip_username
+  end
 end
