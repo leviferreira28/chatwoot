@@ -11,6 +11,8 @@ RSpec.describe 'Painel API', type: :request do
 
   before do
     create(:inbox_member, inbox: inbox, user: agent)
+    # An assignee outside the conversation's team is dropped on save
+    create(:team_member, team: team, user: agent)
     received = create(:conversation, account: account, inbox: inbox, assignee: agent, team: team)
     create(:message, conversation: received, account: account, inbox: inbox, message_type: :incoming)
     started = create(:conversation, account: account, inbox: inbox, assignee: admin)
