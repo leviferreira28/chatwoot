@@ -176,6 +176,34 @@ RSpec.describe 'Conversation tools', type: :request do
     end
   end
 
+  describe 'customer recurrence' do
+    let(:url) { "#{base_url}/recurrence" }
+
+    it 'counts the other conversations of the same number, saved with or without the ninth digit' do
+      contact.update!(phone_number: '+5575992511474')
+      without_ninth = create(:contact, account: account, phone_number: '+557592511474')
+      create(:conversation, account: account, inbox: other_inbox, contact: contact, created_at: 3.days.ago)
+      create(:conversation, account: account, inbox: inbox, contact: without_ninth, created_at: 10.days.ago)
+      create(:conversation, account: account, inbox: inbox, contact: contact, created_at: 40.days.ago)
+      create(:conversation, account: account, inbox: inbox)
+
+      get url, headers: agent.create_new_auth_token, as: :json
+
+      expect(response.parsed_body['count']).to eq(2)
+      expect(response.parsed_body['payload'].first['inbox_name']).to eq('Suporte')
+
+      get url, params: { days: 8 }, headers: agent.create_new_auth_token
+
+      expect(response.parsed_body['count']).to eq(1)
+    end
+
+    it 'accepts only the offered periods' do
+      get url, params: { days: 7 }, headers: agent.create_new_auth_token
+
+      expect(response).to have_http_status(:unprocessable_entity)
+    end
+  end
+
   describe 'hand to the bot' do
     let(:url) { "#{base_url}/toggle_status" }
 

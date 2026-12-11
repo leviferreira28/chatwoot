@@ -123,6 +123,7 @@ en:
       hand_to_bot_not_allowed: Only administrators can hand conversations to the bot in this account
       inbox_not_allowed: You cannot use this inbox
       search_too_short: Type at least %{min} characters to search
+      recurrence_days: 'Choose one of these periods: %{periods} days'
       same_inbox: The conversation is already in this inbox
       no_phone: The contact has no phone number for this inbox
       invalid_phone: Type the number with country and area code, for example +5577999999999

@@ -115,5 +115,24 @@
     "LABEL": "PBX WhatsApp call route",
     "PLACEHOLDER": "e.g. 5149",
     "HELP": "Dialed before the area code and number when calling this inbox's customers on WhatsApp: 5149 + 75992511474. Empty: calls only through the phone line."
+  },
+  "RECURRENCE": {
+    "TITLE": "Recurrence",
+    "PERIODS": {
+      "8": "8d",
+      "15": "15d",
+      "30": "30d",
+      "90": "3m"
+    },
+    "LEVELS": {
+      "NONE": "No recurrence",
+      "LOW": "Low",
+      "ATTENTION": "Attention",
+      "HIGH": "High",
+      "CRITICAL": "Critical"
+    },
+    "COUNT": "no other conversation | 1 other conversation | {count} other conversations",
+    "ERROR": "Could not load the recurrence",
+    "ITEM": "#{id} · {inbox}"
   }
 }

@@ -115,5 +115,24 @@
     "LABEL": "Rota de ligação WhatsApp do PABX",
     "PLACEHOLDER": "ex.: 5149",
     "HELP": "Discado antes do DDD e do número ao ligar no WhatsApp dos clientes deste canal: 5149 + 75992511474. Vazio: só liga pelo telefone."
+  },
+  "RECURRENCE": {
+    "TITLE": "Recorrência",
+    "PERIODS": {
+      "8": "8d",
+      "15": "15d",
+      "30": "30d",
+      "90": "3m"
+    },
+    "LEVELS": {
+      "NONE": "Sem recorrência",
+      "LOW": "Baixa",
+      "ATTENTION": "Atenção",
+      "HIGH": "Alta",
+      "CRITICAL": "Crítica"
+    },
+    "COUNT": "nenhum outro atendimento | 1 outro atendimento | {count} outros atendimentos",
+    "ERROR": "Não foi possível carregar a recorrência",
+    "ITEM": "#{id} · {inbox}"
   }
 }

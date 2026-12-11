@@ -81,6 +81,13 @@ class ConversationToolsAPI extends ApiClient {
     });
   }
 
+  // Other conversations of the same phone number in the last days
+  recurrence(conversationId, days) {
+    return axios.get(`${this.url}/${conversationId}/recurrence`, {
+      params: { days },
+    });
+  }
+
   // Back to the queue (Espera) of the team the conversation first came to
   returnToQueue(conversationId) {
     return axios.post(`${this.url}/${conversationId}/queue_return`);

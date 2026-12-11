@@ -285,6 +285,7 @@ Rails.application.routes.draw do
               resources :ai_logs, only: [:index, :create]
               resource :message_marks, only: [:create]
               resource :message_search, only: [:show]
+              resource :recurrence, only: [:show]
               resource :ask_ai, only: [:create], controller: 'ask_ai'
               resource :suggestions, only: [] do
                 get :labels
