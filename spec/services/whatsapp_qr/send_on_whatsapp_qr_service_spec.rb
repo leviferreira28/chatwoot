@@ -7,7 +7,8 @@ describe WhatsappQr::SendOnWhatsappQrService do
   let(:inbox) { connection.inbox }
   let(:contact) { create(:contact, account: inbox.account, phone_number: '+5575999990000') }
   let(:conversation) { create(:conversation, inbox: inbox, contact: contact) }
-  let(:message) { create(:message, conversation: conversation, inbox: inbox, account: inbox.account, message_type: :outgoing, content: 'Olá!') }
+  # Created up front: creating an outgoing message already enqueues a SendReplyJob
+  let!(:message) { create(:message, conversation: conversation, inbox: inbox, account: inbox.account, message_type: :outgoing, content: 'Olá!') }
   let(:json) { { 'Content-Type' => 'application/json' } }
 
   around do |example|
