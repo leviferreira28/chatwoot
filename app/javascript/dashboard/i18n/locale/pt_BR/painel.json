@@ -159,19 +159,51 @@
     "STEPS": {
       "WELCOME": {
         "TITLE": "Bem-vindo ao KzChat, {name}!",
-        "DESCRIPTION": "Em um minuto mostramos onde fica o que você mais vai usar no dia a dia."
+        "DESCRIPTION": "Vamos mostrar rapidinho as principais funções da tela. Dica: com uma conversa aberta, o tour mostra também as ferramentas do atendimento."
       },
       "HOME": {
         "TITLE": "Início",
-        "DESCRIPTION": "Seu resumo: atendimentos seus, fila de espera, robô, o que você resolveu hoje e atalhos."
+        "DESCRIPTION": "Seu resumo do dia: seus atendimentos, a fila de espera, o robô e atalhos."
       },
       "CONVERSATIONS": {
         "TITLE": "Conversas",
-        "DESCRIPTION": "Aqui ficam os atendimentos, separados em Andamento, Espera, Automação e Fechados."
+        "DESCRIPTION": "Abre a tela de atendimento, onde você conversa com os clientes."
+      },
+      "QUEUE_TABS": {
+        "TITLE": "Filas",
+        "DESCRIPTION": "Andamento são os seus atendimentos, Espera é a fila para pegar, Automação está com o robô e Fechados são os resolvidos."
+      },
+      "NEW_BY_NUMBER": {
+        "TITLE": "Novo por número",
+        "DESCRIPTION": "Inicie um atendimento digitando o número do cliente, mesmo que ele ainda não seja contato."
+      },
+      "CONVERSATION_CARD": {
+        "TITLE": "Card da conversa",
+        "DESCRIPTION": "Cliente, canal, atendente e a última mensagem. Clique para abrir; o botão direito traz mais opções."
+      },
+      "HEADER_ACTIONS": {
+        "TITLE": "Atalhos do atendimento",
+        "DESCRIPTION": "Buscar texto na conversa, ligar para o cliente, devolver para a fila, transferir, enviar para o robô e agendar mensagem."
+      },
+      "RESOLVE": {
+        "TITLE": "Resolver",
+        "DESCRIPTION": "Encerra o atendimento quando o cliente estiver atendido."
+      },
+      "REPLY_BOX": {
+        "TITLE": "Resposta",
+        "DESCRIPTION": "Escreva para o cliente ou deixe uma nota privada para a equipe. Aqui também vão anexos, áudios, respostas prontas e mensagens interativas."
+      },
+      "SIDE_RAIL": {
+        "TITLE": "Painel do cliente",
+        "DESCRIPTION": "Dados do contato e, pelo HubSoft, cadastro do cliente, faturas e PIX, suporte e chamados, e a conexão do serviço."
       },
       "PAUSE": {
         "TITLE": "Pausa",
-        "DESCRIPTION": "Antes de sair, pause. Você escolhe o motivo e se a pausa vale para todos os times ou só alguns."
+        "DESCRIPTION": "Antes de sair, pause e escolha o motivo. Você não recebe atendimentos enquanto estiver pausado."
+      },
+      "PHONE": {
+        "TITLE": "Telefone",
+        "DESCRIPTION": "Seu ramal: faça e receba ligações sem sair do KzChat."
       },
       "INTERNAL_CHAT": {
         "TITLE": "Chat interno",
@@ -179,12 +211,14 @@
       },
       "PAINEL": {
         "TITLE": "Painel",
-        "DESCRIPTION": "Volume, tempos de resposta e desempenho por período, com comparação com o período anterior."
+        "DESCRIPTION": "Volume, tempos de resposta e desempenho por período."
       },
       "DONE": {
         "TITLE": "Tudo pronto!",
-        "DESCRIPTION": "Você pode rever este tour quando quiser pelo botão Ver tour, no Início."
+        "DESCRIPTION": "Para rever este tour, clique no ponto de interrogação no topo da tela."
       }
-    }
+    },
+    "VOICE_ON": "Ligar a voz",
+    "VOICE_OFF": "Silenciar a voz"
   }
 }

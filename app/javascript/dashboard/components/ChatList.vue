@@ -1109,6 +1109,7 @@ watch(appliedFilters, () => resetBulkActions());
     <CloseConversationDialog ref="closeConversationDialog" />
     <ChatTypeTabs
       v-if="!hasAppliedFiltersOrActiveFolders"
+      data-tour="queue-tabs"
       :items="chatTypeTabItems"
       :active-tab="activeChatTypeTab"
       is-compact
@@ -1135,6 +1136,7 @@ watch(appliedFilters, () => resetBulkActions());
       <button
         type="button"
         class="inline-flex items-center gap-1 px-2 py-0.5 text-xs rounded-full text-n-slate-11 outline outline-1 outline-n-weak hover:bg-n-alpha-2"
+        data-tour="new-by-number"
         @click="quickConversationDialog.open()"
       >
         <Icon icon="i-lucide-message-circle-plus" class="size-3.5" />

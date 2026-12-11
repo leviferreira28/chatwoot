@@ -750,7 +750,7 @@ export default {
           v-show="!isReplyFolded"
           class="grid grid-rows-[var(--fold-rows,1fr)]"
         >
-          <div class="min-h-0 min-w-0">
+          <div class="min-h-0 min-w-0" data-tour="reply-box">
             <ResizableEditorWrapper
               ref="resizableEditorWrapperRef"
               :container-height="Math.max(0, containerHeight - topBannerHeight)"

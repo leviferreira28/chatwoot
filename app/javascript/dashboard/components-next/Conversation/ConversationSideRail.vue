@@ -7,6 +7,7 @@ const { tabs, activeTab, isPanelOpen, selectTab } = useConversationSideTabs();
 
 <template>
   <nav
+    data-tour="side-rail"
     class="hidden md:flex flex-col items-center gap-1 w-14 flex-shrink-0 py-2 bg-n-surface-1 ltr:border-l rtl:border-r border-n-weak"
   >
     <button

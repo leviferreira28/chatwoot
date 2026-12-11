@@ -1,17 +1,21 @@
 <script setup>
-import { computed, nextTick, ref, watch } from 'vue';
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { useEventListener } from '@vueuse/core';
 import { useMapGetter } from 'dashboard/composables/store';
-import { TOUR_STEPS, useGuidedTour } from 'dashboard/composables/useGuidedTour';
+import { useGuidedTour } from 'dashboard/composables/useGuidedTour';
+import { useTourVoice } from 'dashboard/composables/useTourVoice';
 import Button from 'dashboard/components-next/button/Button.vue';
 
-// First-access tour: dims the page, highlights one part of the screen and explains it.
-// It starts by itself once per user and can be replayed from the home page.
+// Tour of the main functions: dims the page, highlights one part of the screen and
+// explains it, also out loud unless the agent mutes the voice. It starts by itself once
+// per user and can be replayed from the top bar and the home page.
 const POPOVER_WIDTH_REM = 20;
 const GAP_PX = 12;
 
 const {
   isOpen,
+  steps,
   step,
   stepIndex,
   isFirstStep,
@@ -23,11 +27,21 @@ const {
   back,
 } = useGuidedTour();
 const currentUser = useMapGetter('getCurrentUser');
+const { t } = useI18n();
+const voice = useTourVoice();
+
+const stepTitle = computed(() =>
+  t(`TOUR.STEPS.${step.value.key}.TITLE`, { name: currentUser.value.name })
+);
+const stepDescription = computed(() =>
+  t(`TOUR.STEPS.${step.value.key}.DESCRIPTION`)
+);
 
 const targetRect = ref(null);
 
 const measure = () => {
-  const element = step.value.target && document.querySelector(step.value.target);
+  const element =
+    step.value.target && document.querySelector(step.value.target);
   const rect = element?.getBoundingClientRect();
   targetRect.value = rect && rect.width > 0 && rect.height > 0 ? rect : null;
 };
@@ -62,10 +76,21 @@ const popoverStyle = computed(() => {
 });
 
 watch([isOpen, stepIndex], async () => {
-  if (!isOpen.value) return;
+  if (!isOpen.value) {
+    voice.stop();
+    return;
+  }
   await nextTick();
   measure();
+  voice.speak(`${stepTitle.value}. ${stepDescription.value}`);
 });
+onBeforeUnmount(voice.stop);
+
+const toggleVoice = () => {
+  const wasMuted = voice.isMuted.value;
+  voice.toggleMute();
+  if (wasMuted) voice.speak(`${stepTitle.value}. ${stepDescription.value}`);
+};
 useEventListener(window, 'resize', () => isOpen.value && measure());
 
 // Waits for the user's settings before deciding whether this is the first access
@@ -104,28 +129,45 @@ watch(
           {{
             $t('TOUR.PROGRESS', {
               current: stepIndex + 1,
-              total: TOUR_STEPS.length,
+              total: steps.length,
             })
           }}
         </span>
-        <button
-          type="button"
-          class="text-xs text-n-slate-11 hover:text-n-slate-12"
-          @click="finishTour"
-        >
-          {{ $t('TOUR.SKIP') }}
-        </button>
+        <div class="flex items-center gap-3">
+          <button
+            v-if="voice.isSupported"
+            v-tooltip.top="
+              voice.isMuted.value ? $t('TOUR.VOICE_ON') : $t('TOUR.VOICE_OFF')
+            "
+            type="button"
+            class="size-4 text-n-slate-11 hover:text-n-slate-12"
+            :class="
+              voice.isMuted.value ? 'i-lucide-volume-x' : 'i-lucide-volume-2'
+            "
+            :aria-label="
+              voice.isMuted.value ? $t('TOUR.VOICE_ON') : $t('TOUR.VOICE_OFF')
+            "
+            @click="toggleVoice"
+          />
+          <button
+            type="button"
+            class="text-xs text-n-slate-11 hover:text-n-slate-12"
+            @click="finishTour"
+          >
+            {{ $t('TOUR.SKIP') }}
+          </button>
+        </div>
       </div>
       <h3 class="text-heading-3 text-n-slate-12">
-        {{ $t(`TOUR.STEPS.${step.key}.TITLE`, { name: currentUser.name }) }}
+        {{ stepTitle }}
       </h3>
       <p class="mb-0 text-body-main text-n-slate-11">
-        {{ $t(`TOUR.STEPS.${step.key}.DESCRIPTION`) }}
+        {{ stepDescription }}
       </p>
       <div class="flex items-center justify-between gap-2">
         <div class="flex gap-1">
           <span
-            v-for="(item, index) in TOUR_STEPS"
+            v-for="(item, index) in steps"
             :key="item.key"
             class="size-1.5 rounded-full"
             :class="index === stepIndex ? 'bg-n-brand' : 'bg-n-slate-6'"

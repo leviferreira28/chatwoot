@@ -136,6 +136,7 @@ watch(
       'px-0': compact,
       'px-3': !compact,
     }"
+    data-tour="conversation-card"
     @click="$emit('click', $event)"
     @contextmenu="$emit('contextmenu', $event)"
   >

@@ -66,7 +66,7 @@ const actions = computed(() =>
 </script>
 
 <template>
-  <div class="relative flex items-center gap-0.5">
+  <div class="relative flex items-center gap-0.5" data-tour="header-actions">
     <button
       v-tooltip.bottom="$t('HEADER_QUICK_ACTIONS.SEARCH')"
       type="button"

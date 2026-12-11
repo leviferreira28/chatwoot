@@ -159,32 +159,66 @@
     "STEPS": {
       "WELCOME": {
         "TITLE": "Welcome to KzChat, {name}!",
-        "DESCRIPTION": "In a minute we'll show where to find what you'll use every day."
+        "DESCRIPTION": "A quick look at the main functions of the screen. Tip: with a conversation open, the tour also shows the conversation tools."
       },
       "HOME": {
         "TITLE": "Home",
-        "DESCRIPTION": "Your summary: your conversations, the queue, the bot, what you resolved today and shortcuts."
+        "DESCRIPTION": "Your day at a glance: your conversations, the waiting queue, the bot and shortcuts."
       },
       "CONVERSATIONS": {
         "TITLE": "Conversations",
-        "DESCRIPTION": "Your conversations live here, split into In progress, Waiting, Bot and Closed."
+        "DESCRIPTION": "Opens the screen where you talk to customers."
+      },
+      "QUEUE_TABS": {
+        "TITLE": "Queues",
+        "DESCRIPTION": "Ongoing are yours, Waiting is the queue to pick from, Automation is with the bot and Closed are the resolved ones."
+      },
+      "NEW_BY_NUMBER": {
+        "TITLE": "New by number",
+        "DESCRIPTION": "Start a conversation by typing the customer's number, even if they are not a contact yet."
+      },
+      "CONVERSATION_CARD": {
+        "TITLE": "Conversation card",
+        "DESCRIPTION": "Customer, channel, agent and the last message. Click to open; right-click for more options."
+      },
+      "HEADER_ACTIONS": {
+        "TITLE": "Conversation shortcuts",
+        "DESCRIPTION": "Search the conversation, call the customer, return to the queue, transfer, hand to the bot and schedule a message."
+      },
+      "RESOLVE": {
+        "TITLE": "Resolve",
+        "DESCRIPTION": "Closes the conversation once the customer is served."
+      },
+      "REPLY_BOX": {
+        "TITLE": "Reply",
+        "DESCRIPTION": "Write to the customer or leave a private note for the team. Attachments, audio, canned responses and interactive messages go here too."
+      },
+      "SIDE_RAIL": {
+        "TITLE": "Customer panel",
+        "DESCRIPTION": "Contact details and, from HubSoft, the customer's record, invoices and PIX, support tickets and the service connection."
       },
       "PAUSE": {
         "TITLE": "Pause",
-        "DESCRIPTION": "Pause before leaving. Pick a reason and whether it covers every team or just some."
+        "DESCRIPTION": "Before stepping away, pause and pick the reason. You get no conversations while paused."
+      },
+      "PHONE": {
+        "TITLE": "Phone",
+        "DESCRIPTION": "Your extension: make and take calls without leaving KzChat."
       },
       "INTERNAL_CHAT": {
         "TITLE": "Internal chat",
-        "DESCRIPTION": "Talk to colleagues and share conversations without leaving the screen."
+        "DESCRIPTION": "Talk to your colleagues and share conversations without leaving the screen."
       },
       "PAINEL": {
         "TITLE": "Dashboard",
-        "DESCRIPTION": "Volume, response times and performance per period, compared with the previous period."
+        "DESCRIPTION": "Volume, response times and performance by period."
       },
       "DONE": {
         "TITLE": "All set!",
-        "DESCRIPTION": "You can take this tour again any time from the Take the tour button on Home."
+        "DESCRIPTION": "To see this tour again, click the question mark at the top of the screen."
       }
-    }
+    },
+    "VOICE_ON": "Turn voice on",
+    "VOICE_OFF": "Mute voice"
   }
 }

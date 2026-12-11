@@ -7,9 +7,11 @@ import { CALL_STATES, CONNECTION_STATES } from 'dashboard/helper/softphone';
 import { useSoundMode } from 'dashboard/composables/useSoundMode';
 import SoundModeMenu from './SoundModeMenu.vue';
 import NotificationBell from './NotificationBell.vue';
+import { useGuidedTour } from 'dashboard/composables/useGuidedTour';
 
 // Bar above every dashboard page with the agent's shortcuts: pause, phone and chat
 const { openStartDialog } = useAgentPause();
+const { startTour } = useGuidedTour();
 const { connectionState, callState, isPanelOpen, isConfigured } =
   useSoftphone();
 const { totalUnread, isWindowOpen, openRoom, lastIncoming } = useInternalChat();
@@ -73,6 +75,16 @@ const toggleChat = () => {
       </span>
     </button>
 
+    <button
+      v-tooltip.bottom="$t('TOUR.REPLAY')"
+      type="button"
+      class="grid place-content-center h-8 w-9 rounded-xl text-n-slate-11 hover:bg-n-alpha-2 hover:text-n-slate-12"
+      :aria-label="$t('TOUR.REPLAY')"
+      @click="startTour"
+    >
+      <span class="i-lucide-circle-help size-[1.125rem]" />
+    </button>
+
     <NotificationBell />
 
     <SoundModeMenu />
@@ -90,6 +102,7 @@ const toggleChat = () => {
             : 'text-n-teal-11 bg-n-teal-9/10 hover:bg-n-teal-9/20'
       "
       :aria-label="$t('SOFTPHONE.TITLE')"
+      data-tour="phone"
       @click="togglePhone"
     >
       <span

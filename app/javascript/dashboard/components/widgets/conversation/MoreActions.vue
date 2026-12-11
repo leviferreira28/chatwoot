@@ -221,6 +221,7 @@ onUnmounted(() => {
 <template>
   <div class="relative flex items-center gap-2 actions--container">
     <ResolveAction
+      data-tour="resolve"
       :conversation-id="currentChat.id"
       :status="currentChat.status"
     />
