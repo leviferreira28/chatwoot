@@ -25,6 +25,16 @@ RSpec.describe AudioTranscriptions::TranscribeService do
     expect(a_request(:post, groq_url).with(headers: { 'Authorization' => 'Bearer gsk_test' })).to have_been_made
   end
 
+  # Regression: HTTParty 0.24 left out the blank line after each text field header and
+  # Groq answered 400 "malformed MIME header: missing colon"
+  it 'sends each form field with a blank line between its header and its value' do
+    described_class.new(attachment: attachment).perform
+
+    expect(a_request(:post, groq_url).with do |request|
+      request.body.include?(%(name="model"\r\n\r\nwhisper-large-v3\r\n)) && request.body.include?(%(filename="))
+    end).to have_been_made
+  end
+
   context 'when the audio is from an agent' do
     let(:message_type) { :outgoing }
 
