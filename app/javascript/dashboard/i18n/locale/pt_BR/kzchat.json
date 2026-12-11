@@ -97,5 +97,14 @@
     "EMPTY": "Nenhum canal nesta visualização",
     "SUBTITLE": "#{id} · {kind}",
     "GROUP": "{name} ({count})"
+  },
+  "INTERACTIVE_BUBBLE": {
+    "PAY_WITH": "Pagar com",
+    "PIX_REQUEST": "Solicitação de pagamento PIX",
+    "COPY_PIX": "Copiar código Pix",
+    "PIX_COPIED": "Código PIX copiado",
+    "OPEN_MAP": "Abrir mapa",
+    "SEND_LOCATION": "Enviar localização",
+    "LIST_OPTIONS": "Ver opções ({count})"
   }
 }

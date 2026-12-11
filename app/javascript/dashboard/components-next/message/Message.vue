@@ -43,6 +43,8 @@ import CSATBubble from './bubbles/CSAT.vue';
 import FormBubble from './bubbles/Form.vue';
 import VoiceCallBubble from './bubbles/VoiceCall.vue';
 import WhatsappFlowResponseBubble from './bubbles/WhatsappFlowResponse.vue';
+import InteractiveBubble from './bubbles/Interactive.vue';
+import { buildInteractiveView } from './helpers/interactiveMessage.js';
 import WhatsappReferral from './bubbles/Text/WhatsappReferral.vue';
 
 import MessageError from './MessageError.vue';
@@ -331,6 +333,17 @@ const componentToRender = computed(() => {
 
   if (props.contentAttributes?.whatsappFlowResponse) {
     return WhatsappFlowResponseBubble;
+  }
+
+  // Agent's interactive WhatsApp message drawn as the customer sees it (KzNet)
+  const interactiveView = buildInteractiveView({
+    content: props.content,
+    contentType: props.contentType,
+    contentAttributes: props.contentAttributes,
+    isOutgoing: props.messageType === MESSAGE_TYPES.OUTGOING,
+  });
+  if (interactiveView && !props.private) {
+    return InteractiveBubble;
   }
 
   if (props.contentType === CONTENT_TYPES.INPUT_CSAT) {

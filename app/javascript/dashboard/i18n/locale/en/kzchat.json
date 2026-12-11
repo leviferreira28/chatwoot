@@ -97,5 +97,14 @@
     "EMPTY": "No channel in this view",
     "SUBTITLE": "#{id} · {kind}",
     "GROUP": "{name} ({count})"
+  },
+  "INTERACTIVE_BUBBLE": {
+    "PAY_WITH": "Pay with",
+    "PIX_REQUEST": "PIX payment request",
+    "COPY_PIX": "Copy PIX code",
+    "PIX_COPIED": "PIX code copied",
+    "OPEN_MAP": "Open map",
+    "SEND_LOCATION": "Send location",
+    "LIST_OPTIONS": "View options ({count})"
   }
 }
