@@ -110,6 +110,18 @@ RSpec.describe 'Conversation tools', type: :request do
       expect(response.parsed_body['id']).to eq(conversation.display_id)
     end
 
+    it 'tells who is serving a number another agent has' do
+      colleague = create(:user, account: account, role: :agent, name: 'Ana')
+      conversation.update!(assignee: colleague)
+
+      post url, params: { inbox_id: inbox.id, phone_number: contact.phone_number }, headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:conflict)
+      expect(response.parsed_body).to include('conversation_id' => conversation.display_id)
+      expect(response.parsed_body['assignee']).to include('id' => colleague.id)
+      expect(response.parsed_body['error']).to include(colleague.available_name)
+    end
+
     it 'rejects a short number' do
       post url, params: { inbox_id: inbox.id, phone_number: '1234' }, headers: agent.create_new_auth_token, as: :json
 

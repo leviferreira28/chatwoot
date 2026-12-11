@@ -7,5 +7,14 @@ class Api::V1::Accounts::QuickConversationsController < Api::V1::Accounts::BaseC
       resolved: ActiveModel::Type::Boolean.new.cast(params[:resolved]) || false
     ).perform
     render json: { id: conversation.display_id }
+  rescue ConversationTools::TakenError => e
+    render json: taken_payload(e), status: :conflict
+  end
+
+  private
+
+  def taken_payload(error)
+    assignee = error.conversation.assignee
+    { error: error.message, conversation_id: error.conversation.display_id, assignee: { id: assignee.id, name: assignee.available_name } }
   end
 end

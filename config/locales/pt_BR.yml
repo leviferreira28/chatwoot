@@ -102,6 +102,7 @@ pt_BR:
       inbox_not_allowed: Você não tem acesso a esta caixa
       search_too_short: Digite pelo menos %{min} caracteres para buscar
       recurrence_days: 'Escolha um destes períodos: %{periods} dias'
+      taken: 'Este cliente já está sendo atendido por %{agent} (atendimento #%{id})'
       same_inbox: O atendimento já está nesta caixa
       no_phone: O contato não tem telefone para esta caixa
       invalid_phone: Digite o número com DDI e DDD, por exemplo +5577999999999

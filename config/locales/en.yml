@@ -124,6 +124,7 @@ en:
       inbox_not_allowed: You cannot use this inbox
       search_too_short: Type at least %{min} characters to search
       recurrence_days: 'Choose one of these periods: %{periods} days'
+      taken: 'This customer is already being served by %{agent} (conversation #%{id})'
       same_inbox: The conversation is already in this inbox
       no_phone: The contact has no phone number for this inbox
       invalid_phone: Type the number with country and area code, for example +5577999999999
