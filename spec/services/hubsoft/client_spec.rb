@@ -9,6 +9,12 @@ describe Hubsoft::Client do
   let(:client) { described_class.new(setting) }
   let(:json) { { 'Content-Type' => 'application/json' } }
 
+  # The client secret and password are encrypted at rest
+  around do |example|
+    key_provider = ActiveRecord::Encryption::KeyProvider.new([ActiveRecord::Encryption::Key.new('hubsoft-setting-test-key-32-byte')])
+    ActiveRecord::Encryption.with_encryption_context(key_provider: key_provider) { example.run }
+  end
+
   before do
     stub_request(:post, 'https://api.kz.hubsoft.com.br/oauth/token')
       .to_return(status: 200, body: { access_token: 'tok', expires_in: 2_592_000 }.to_json, headers: json)

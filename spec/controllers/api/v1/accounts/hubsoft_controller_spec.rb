@@ -96,7 +96,7 @@ RSpec.describe 'HubSoft API', type: :request do
     post "#{url}/trust_unlock", params: { service_id: 11_000, days: 3 }, headers: agent.create_new_auth_token, as: :json
 
     expect(response).to have_http_status(:unprocessable_entity)
-    expect(response.parsed_body['message']).to eq('Dias acima do permitido')
+    expect(response.parsed_body['error']).to eq('Dias acima do permitido')
   end
 
   it 'limits trust unlock days' do
