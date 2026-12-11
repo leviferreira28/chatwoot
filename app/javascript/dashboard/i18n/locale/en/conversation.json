@@ -784,9 +784,9 @@
     "QUICK_START": {
       "BUTTON": "New by number",
       "TALK_TO_AGENT": "Talk to {name} in the internal chat",
-      "SHORT_BUTTON": "New conversation",
+      "SHORT_BUTTON": "Start conversation",
       "PHONE_PLACEHOLDER": "+55 77 99999-9999",
-      "TITLE": "New conversation by number",
+      "TITLE": "Start a conversation by number",
       "DESCRIPTION": "Type the number; the contact is created if it does not exist.",
       "CONFIRM": "Start",
       "INBOX": "Inbox",

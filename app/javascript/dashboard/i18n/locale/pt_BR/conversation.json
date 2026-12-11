@@ -770,9 +770,9 @@
     "QUICK_START": {
       "BUTTON": "Novo por número",
       "TALK_TO_AGENT": "Falar com {name} no chat interno",
-      "SHORT_BUTTON": "Novo atendimento",
+      "SHORT_BUTTON": "Iniciar conversa",
       "PHONE_PLACEHOLDER": "+55 77 99999-9999",
-      "TITLE": "Novo atendimento por número",
+      "TITLE": "Iniciar conversa por número",
       "DESCRIPTION": "Digite o número; o contato é criado se ainda não existir.",
       "CONFIRM": "Iniciar",
       "INBOX": "Caixa",

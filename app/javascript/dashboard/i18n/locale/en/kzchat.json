@@ -139,7 +139,7 @@
     "LABEL": "Help",
     "QUEUES": {
       "TITLE": "Conversation list",
-      "TEXT": "Ongoing: your conversations.\nWaiting: the queue to pick from.\nAutomation: with the bot.\nClosed: already resolved.\nFavorites shows only starred conversations. To start a conversation by typing the number, use New conversation at the top of the screen."
+      "TEXT": "Ongoing: your conversations.\nWaiting: the queue to pick from.\nAutomation: with the bot.\nClosed: already resolved.\nFavorites shows only starred conversations. To start a conversation by typing the number, use Start conversation at the top of the screen."
     },
     "HEADER": {
       "TITLE": "Conversation shortcuts",
