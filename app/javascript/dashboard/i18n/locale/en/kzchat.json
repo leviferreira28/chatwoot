@@ -134,5 +134,34 @@
     "COUNT": "no other conversation | 1 other conversation | {count} other conversations",
     "ERROR": "Could not load the recurrence",
     "ITEM": "#{id} · {inbox}"
+  },
+  "HELP_TIP": {
+    "LABEL": "Help",
+    "QUEUES": {
+      "TITLE": "Conversation list",
+      "TEXT": "Ongoing: your conversations.\nWaiting: the queue to pick from.\nAutomation: with the bot.\nClosed: already resolved.\nFavorites shows only starred conversations. New by number starts a conversation by typing the customer's number."
+    },
+    "HEADER": {
+      "TITLE": "Conversation shortcuts",
+      "TEXT": "Magnifier: search the conversation.\nPhone: call the customer (phone line or WhatsApp, when there is a route).\nCurved arrow: return to the queue.\nSide arrows: transfer to another agent, team or inbox.\nBot: hand to the automation.\nCalendar: schedule a message."
+    },
+    "SIDE_RAIL": {
+      "TITLE": "Customer panel",
+      "TEXT": "Contact: contact details and history.\nCustomer: HubSoft record and service choice.\nFinance: invoices, boleto, PIX and payment promise.\nSupport: recurrence, connection, CPE restart and tickets.\nNetwork: the customer's connection status."
+    },
+    "RECURRENCE": "How many other conversations this number had in the chosen period, in any inbox. The color goes from green to red as the customer keeps coming back. Click the total to see the list.",
+    "CUSTOMER": "Customer found in HubSoft by phone or document. When they have more than one service, pick the address in question and click Select service: the Finance, Support and Network tabs then use that service.",
+    "INVOICES": {
+      "TITLE": "How to send",
+      "TEXT": "Each open invoice can go to the customer as PIX (with a copy button), QR code, boleto code or PDF file. Payment promise only shows with the service suspended and unlocks the internet for a few days."
+    },
+    "SUPPORT": {
+      "TITLE": "Support",
+      "TEXT": "Restart CPE restarts the customer's equipment (the internet drops for a few minutes).\nNew ticket opens a HubSoft ticket; Summarize with AI fills the description with the conversation summary.\nHistory shows the service's previous tickets."
+    },
+    "REPLY": {
+      "TITLE": "Reply",
+      "TEXT": "Reply: the message goes to the customer.\nPrivate note: only for the team, the customer doesn't see it.\nType / for a canned response. The icons below send attachments, audio and interactive messages (buttons, list, link, location)."
+    }
   }
 }

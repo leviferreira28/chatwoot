@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue';
 import { useMapGetter } from 'dashboard/composables/store';
 import ConversationToolsAPI from 'dashboard/api/conversationTools';
+import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import { frontendURL } from 'dashboard/helper/URLHelper';
 import { messageStamp } from 'shared/helpers/timeHelper';
 import {
@@ -58,8 +59,9 @@ watch([() => props.conversationId, days], load, { immediate: true });
     class="flex flex-col gap-2 p-2.5 rounded-lg border border-n-weak bg-n-alpha-1"
   >
     <div class="flex items-center justify-between gap-2">
-      <span class="text-label-small text-n-slate-11">
+      <span class="flex items-center gap-1 text-label-small text-n-slate-11">
         {{ $t('RECURRENCE.TITLE') }}
+        <HelpTip :text="$t('HELP_TIP.RECURRENCE')" />
       </span>
       <div class="flex gap-0.5">
         <button

@@ -12,6 +12,7 @@ import {
 } from 'dashboard/helper/hubsoft';
 import Button from 'dashboard/components-next/button/Button.vue';
 import HubsoftInvoices from './HubsoftInvoices.vue';
+import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import HubsoftSupport from './HubsoftSupport.vue';
 import HubsoftConnection from './HubsoftConnection.vue';
 
@@ -186,8 +187,11 @@ watch(
         class="flex flex-col gap-2 p-2.5 rounded-lg border border-n-weak bg-n-alpha-1"
       >
         <div class="flex items-center justify-between gap-2">
-          <span class="text-label-small text-n-slate-11">
+          <span
+            class="flex items-center gap-1 text-label-small text-n-slate-11"
+          >
             {{ $t('HUBSOFT.IDENTIFIED_CUSTOMER') }}
+            <HelpTip :text="$t('HELP_TIP.CUSTOMER')" />
           </span>
           <span
             v-if="isServiceSaved"

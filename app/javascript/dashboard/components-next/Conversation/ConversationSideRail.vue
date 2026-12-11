@@ -1,5 +1,6 @@
 <script setup>
 import { useConversationSideTabs } from 'dashboard/composables/useConversationSideTabs';
+import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 
 // Icon rail between the messages and the side panel, one icon per panel tab
 const { tabs, activeTab, isPanelOpen, selectTab } = useConversationSideTabs();
@@ -26,5 +27,10 @@ const { tabs, activeTab, isPanelOpen, selectTab } = useConversationSideTabs();
       <span class="size-5" :class="tab.icon" />
       {{ tab.label }}
     </button>
+    <HelpTip
+      class="mt-auto"
+      :title="$t('HELP_TIP.SIDE_RAIL.TITLE')"
+      :text="$t('HELP_TIP.SIDE_RAIL.TEXT')"
+    />
   </nav>
 </template>

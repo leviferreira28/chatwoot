@@ -134,5 +134,34 @@
     "COUNT": "nenhum outro atendimento | 1 outro atendimento | {count} outros atendimentos",
     "ERROR": "Não foi possível carregar a recorrência",
     "ITEM": "#{id} · {inbox}"
+  },
+  "HELP_TIP": {
+    "LABEL": "Ajuda",
+    "QUEUES": {
+      "TITLE": "Lista de atendimentos",
+      "TEXT": "Andamento: seus atendimentos.\nEspera: fila para pegar.\nAutomação: com o robô.\nFechados: já resolvidos.\nFavoritas mostra só as conversas com estrela. Novo por número inicia um atendimento digitando o número do cliente."
+    },
+    "HEADER": {
+      "TITLE": "Atalhos do atendimento",
+      "TEXT": "Lupa: busca texto na conversa.\nTelefone: liga para o cliente (pelo telefone ou WhatsApp, se houver rota).\nSeta curva: devolve para a fila.\nSetas para os lados: transfere para outro atendente, time ou canal.\nRobô: envia para a automação.\nCalendário: agenda uma mensagem."
+    },
+    "SIDE_RAIL": {
+      "TITLE": "Painel do cliente",
+      "TEXT": "Contato: dados e histórico do contato.\nCliente: cadastro no HubSoft e escolha do serviço.\nFinanceiro: faturas, boleto, PIX e promessa de pagamento.\nSuporte: recorrência, conexão, reinício da CPE e chamados.\nRede: situação da conexão do cliente."
+    },
+    "RECURRENCE": "Quantos outros atendimentos este número teve no período escolhido, em qualquer canal. A cor sobe de verde para vermelho conforme o cliente volta mais vezes. Clique no total para ver a lista.",
+    "CUSTOMER": "Cliente encontrado no HubSoft pelo telefone ou documento. Quando ele tem mais de um serviço, escolha o endereço do atendimento e clique em Selecionar serviço: as abas Financeiro, Suporte e Rede passam a usar esse serviço.",
+    "INVOICES": {
+      "TITLE": "Como enviar",
+      "TEXT": "Cada fatura em aberto pode ir para o cliente como PIX (com botão de copiar), QR Code, código do boleto ou arquivo PDF. Promessa de pagamento só aparece com o serviço suspenso e libera a internet por alguns dias."
+    },
+    "SUPPORT": {
+      "TITLE": "Suporte",
+      "TEXT": "Reiniciar CPE reinicia o equipamento do cliente (a internet cai por alguns minutos).\nNovo chamado abre um atendimento no HubSoft; Resumo com IA preenche a descrição com o resumo da conversa.\nHistórico mostra os chamados anteriores do serviço."
+    },
+    "REPLY": {
+      "TITLE": "Responder",
+      "TEXT": "Responder: a mensagem vai para o cliente.\nMensagem privada: nota só para a equipe, o cliente não vê.\nDigite / para usar uma resposta pronta. Pelos ícones de baixo você envia anexos, áudio e mensagens interativas (botões, lista, link, localização)."
+    }
   }
 }

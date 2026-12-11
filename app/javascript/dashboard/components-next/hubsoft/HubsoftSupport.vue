@@ -7,6 +7,7 @@ import TasksAPI from 'dashboard/api/captain/tasks';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import HubsoftConnection from './HubsoftConnection.vue';
+import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import CustomerRecurrence from 'dashboard/components-next/Conversation/recurrence/CustomerRecurrence.vue';
 
 // Support for the service: its connection at a glance, a CPE restart, a form that opens
@@ -156,15 +157,21 @@ watch(activeTab, tab => {
   <div class="flex flex-col gap-3">
     <CustomerRecurrence :conversation-id="conversationId" />
     <HubsoftConnection :service="service" />
-    <Button
-      :label="$t('HUBSOFT.REBOOT_CPE')"
-      icon="i-lucide-refresh-ccw"
-      slate
-      faded
-      sm
-      class="w-full"
-      @click="rebootDialogRef.open()"
-    />
+    <div class="flex items-center gap-2">
+      <Button
+        :label="$t('HUBSOFT.REBOOT_CPE')"
+        icon="i-lucide-refresh-ccw"
+        slate
+        faded
+        sm
+        class="flex-1"
+        @click="rebootDialogRef.open()"
+      />
+      <HelpTip
+        :title="$t('HELP_TIP.SUPPORT.TITLE')"
+        :text="$t('HELP_TIP.SUPPORT.TEXT')"
+      />
+    </div>
     <Dialog
       ref="rebootDialogRef"
       :title="$t('HUBSOFT.REBOOT_CPE')"

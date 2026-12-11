@@ -9,6 +9,7 @@ import { CAPTAIN_EVENTS } from 'dashboard/helper/AnalyticsHelper/events';
 import NextButton from 'dashboard/components-next/button/Button.vue';
 import EditorModeToggle from './EditorModeToggle.vue';
 import CopilotMenuBar from './CopilotMenuBar.vue';
+import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 
 export default {
   name: 'ReplyTopPanel',
@@ -16,6 +17,7 @@ export default {
     NextButton,
     EditorModeToggle,
     CopilotMenuBar,
+    HelpTip,
   },
   directives: {
     OnClickOutside: vOnClickOutside,
@@ -154,12 +156,18 @@ export default {
   <div
     class="flex justify-between gap-2 h-[3.25rem] items-center ltr:pl-3 ltr:pr-2 rtl:pr-3 rtl:pl-2"
   >
-    <EditorModeToggle
-      :mode="mode"
-      :disabled="disabled"
-      :is-reply-restricted="isReplyRestricted"
-      @toggle-mode="handleModeToggle"
-    />
+    <div class="flex items-center gap-1.5">
+      <EditorModeToggle
+        :mode="mode"
+        :disabled="disabled"
+        :is-reply-restricted="isReplyRestricted"
+        @toggle-mode="handleModeToggle"
+      />
+      <HelpTip
+        :title="$t('HELP_TIP.REPLY.TITLE')"
+        :text="$t('HELP_TIP.REPLY.TEXT')"
+      />
+    </div>
     <div class="flex items-center mx-4 my-0">
       <div v-if="isMessageLengthReachingThreshold" class="text-xs">
         <span :class="charLengthClass">

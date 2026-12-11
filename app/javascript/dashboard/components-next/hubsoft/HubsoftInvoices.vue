@@ -14,6 +14,7 @@ import {
   isSuspended,
 } from 'dashboard/helper/hubsoft';
 import Button from 'dashboard/components-next/button/Button.vue';
+import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 
 // Open invoices of the service with everything the agent sends or copies for the
 // customer (boleto, PIX with a copy button, QR code, the PDF file), plus the payment
@@ -190,6 +191,12 @@ watch(
 
 <template>
   <div class="flex flex-col gap-3">
+    <div
+      class="flex items-center justify-end gap-1 text-label-small text-n-slate-11"
+    >
+      {{ $t('HELP_TIP.INVOICES.TITLE') }}
+      <HelpTip :text="$t('HELP_TIP.INVOICES.TEXT')" />
+    </div>
     <Button
       v-if="isSuspended(service)"
       :label="$t('HUBSOFT.PAYMENT_PROMISE')"

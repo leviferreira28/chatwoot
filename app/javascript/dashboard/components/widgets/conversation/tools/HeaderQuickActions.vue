@@ -7,6 +7,7 @@ import SoftphoneCallButton from 'dashboard/components-next/softphone/SoftphoneCa
 import { CONVERSATION_TOOL_EVENT, CONVERSATION_TOOLS } from './events';
 import TransferConversationDialog from '../TransferConversationDialog.vue';
 import ConversationMessageSearch from './ConversationMessageSearch.vue';
+import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 
 // Shortcuts in the conversation header, like ZPRO's: search the messages, call the
 // customer, return to the queue, transfer, hand to the bot and schedule a message
@@ -93,6 +94,11 @@ const actions = computed(() =>
     >
       <span class="size-4" :class="action.icon" />
     </button>
+    <HelpTip
+      class="mx-1"
+      :title="$t('HELP_TIP.HEADER.TITLE')"
+      :text="$t('HELP_TIP.HEADER.TEXT')"
+    />
     <ConversationMessageSearch
       v-if="showSearch"
       :conversation-id="conversation.id"
