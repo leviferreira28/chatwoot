@@ -454,5 +454,32 @@ describe Whatsapp::WebhookSetupService do
         end
       end
     end
+
+    # KzNet: a coexistence number accepted the app subscription but Meta refused the
+    # phone-level callback URL, which marked the inbox as disconnected
+    context 'when Meta refuses the phone-level callback override' do
+      before do
+        allow(api_client).to receive(:phone_number_verified?).and_return(true)
+      end
+
+      def refuse_override(meta_error)
+        allow(api_client).to receive(:subscribe_phone_number_webhook).and_raise(
+          Whatsapp::FacebookApiClient::CallbackOverrideError, "Phone number webhook callback override failed: #{meta_error}"
+        )
+      end
+
+      it 'keeps going with the app callback URL when the refusal is a permission error' do
+        refuse_override('{"error":{"message":"(#200) Permissions error"}}')
+
+        expect { service.perform }.not_to raise_error
+      end
+
+      it 'still fails on any other override error' do
+        refuse_override('{"error":{"message":"(#100) Invalid parameter"}}')
+
+        expect { service.perform }.to raise_error(/Webhook setup failed/)
+      end
+    end
   end
 end
+

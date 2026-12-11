@@ -1,4 +1,7 @@
 class Whatsapp::WebhookSetupService
+  # Graph API "(#200) Permissions error"
+  PERMISSION_ERROR = '(#200)'.freeze
+
   attr_reader :registration_error
 
   def initialize(channel, waba_id = nil, access_token = nil, is_coexistence: nil)
@@ -76,6 +79,13 @@ class Whatsapp::WebhookSetupService
     phone_number_id = @channel.provider_config['phone_number_id']
 
     @api_client.subscribe_phone_number_webhook(@waba_id, phone_number_id, callback_url, verify_token, subscribed_fields: subscribed_fields)
+  rescue Whatsapp::FacebookApiClient::CallbackOverrideError => e
+    raise "Webhook setup failed: #{e.message}" unless e.message.include?(PERMISSION_ERROR)
+
+    # The app is subscribed to the WABA already; without the phone-level override Meta sends
+    # the messages to the callback URL set on the app (App Dashboard > WhatsApp > Configuration),
+    # so a refused override must not mark the inbox as disconnected (KzNet coexistence number)
+    Rails.logger.warn("[WHATSAPP] Phone webhook override refused, using the app callback URL: #{e.message}")
   rescue StandardError => e
     Rails.logger.error("[WHATSAPP] Webhook setup failed: #{e.message}")
     raise "Webhook setup failed: #{e.message}"

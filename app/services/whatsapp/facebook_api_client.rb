@@ -1,5 +1,7 @@
 class Whatsapp::FacebookApiClient
   BASE_URI = 'https://graph.facebook.com'.freeze
+  # Meta refused the phone-level callback URL; the app's own callback URL still applies
+  class CallbackOverrideError < StandardError; end
   # Base webhook fields resent on every subscribe so Meta won't reset to defaults. `calls` is added by callers only when voice is enabled.
   WEBHOOK_DEFAULT_FIELDS = %w[messages smb_message_echoes].freeze
 
@@ -172,7 +174,9 @@ class Whatsapp::FacebookApiClient
       }.to_json
     )
 
-    handle_response(response, 'Phone number webhook callback override failed')
+    raise CallbackOverrideError, "Phone number webhook callback override failed: #{response.body}" unless response.success?
+
+    response.parsed_response
   end
 
   def clear_phone_number_callback_override(phone_number_id)
