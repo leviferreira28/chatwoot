@@ -8,7 +8,7 @@ import ConversationToolsAPI from 'dashboard/api/conversationTools';
 
 // Return to the queue (of the team the conversation first came to) and hand to the bot,
 // from the header shortcuts and from the "..." menu. Handing to the bot is a permission of
-// the account (Configurações → Atendimento): administrators always can, agents unless the
+// the account (Configurações → Fluxo de Conversa): administrators always can, agents unless the
 // account turned it off.
 export function useConversationQueueActions() {
   const { t } = useI18n();

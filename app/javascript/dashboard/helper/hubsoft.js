@@ -15,9 +15,10 @@ export const HUBSOFT_SECTIONS = Object.freeze({
 // Conversation attribute with the HubSoft service (id_cliente_servico) in question
 export const SELECTED_SERVICE_ATTRIBUTE = 'hubsoft_servico_id';
 
-// "Rua A, 161 - Centro · Fibra 500", to tell a customer's services apart
+// "Rua A, 161 - Centro": services are told apart by their address; the plan name only
+// when HubSoft has no address for the service
 export const serviceOptionLabel = service =>
-  [service.address_short, service.plan].filter(Boolean).join(' · ');
+  service.address_short || service.address || service.plan || '';
 
 const currency = new Intl.NumberFormat('pt-BR', {
   style: 'currency',

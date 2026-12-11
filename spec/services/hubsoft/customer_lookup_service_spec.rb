@@ -24,4 +24,19 @@ describe Hubsoft::CustomerLookupService do
 
     expect(described_class.new(client: client, conversation: conversation).perform).to eq([])
   end
+
+  it 'names a service by its short installation address, or the registration one without it' do
+    services = [
+      { 'id_cliente_servico' => 1, 'nome' => 'Fibra 60Mb',
+        'endereco_instalacao' => { 'endereco' => 'Rua A', 'numero' => '161', 'bairro' => 'Centro', 'completo' => 'Rua A, 161 - Centro, Feira' } },
+      { 'id_cliente_servico' => 2, 'nome' => 'Fibra 100Mb', 'endereco_instalacao' => nil,
+        'endereco_cadastral' => { 'logradouro' => 'Av. B', 'numero' => '20', 'bairro' => 'Kalilândia' } }
+    ]
+    allow(client).to receive(:get).and_return('clientes' => [customer.merge('servicos' => services)])
+
+    result = described_class.new(client: client, conversation: conversation).perform
+
+    expect(result.first[:services].pluck(:address_short)).to eq(['Rua A, 161 - Centro', 'Av. B, 20 - Kalilândia'])
+  end
 end
+

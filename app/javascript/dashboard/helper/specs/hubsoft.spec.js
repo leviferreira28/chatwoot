@@ -13,13 +13,13 @@ describe('hubsoft helper', () => {
     expect(formatDueDate('')).toBe('');
   });
 
-  it('labels services by address and plan', () => {
+  it('labels services by their short address, the plan only without one', () => {
     expect(
       serviceOptionLabel({
         address_short: 'Rua A, 161 - Centro',
         plan: 'Fibra 500',
       })
-    ).toBe('Rua A, 161 - Centro · Fibra 500');
+    ).toBe('Rua A, 161 - Centro');
     expect(serviceOptionLabel({ plan: 'Fibra 500' })).toBe('Fibra 500');
   });
 

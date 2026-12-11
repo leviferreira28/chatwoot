@@ -86,6 +86,11 @@ class Hubsoft::CustomerLookupService
     [street, address['bairro']].compact_blank.join(' - ').presence || address['completo']
   end
 
+  # Installation address, or the registration one when the service has none
+  def service_address(service)
+    [service['endereco_instalacao'], service['endereco_cadastral']].find { |address| address.is_a?(Hash) && address.present? }
+  end
+
   def alert_text(messages)
     Array.wrap(messages).map { |message| message.is_a?(Hash) ? message.values.compact.join(' ') : message.to_s }.compact_blank.join(' • ').presence
   end
@@ -95,7 +100,7 @@ class Hubsoft::CustomerLookupService
     {
       id: service['id_cliente_servico'], plan: service['nome'], price: service['valor'],
       status: service['status'], status_key: service['status_prefixo'], login: service['login'],
-      address: service.dig('endereco_instalacao', 'completo'), address_short: short_address(service['endereco_instalacao']),
+      address: service_address(service)&.dig('completo'), address_short: short_address(service_address(service)),
       connected: connection['conectado'], connection_text: connection['status_txt_resumido'],
       last_ip: connection['ultimo_ipv4']
     }
