@@ -174,7 +174,7 @@
         "DESCRIPTION": "Ongoing are yours, Waiting is the queue to pick from, Automation is with the bot and Closed are the resolved ones."
       },
       "NEW_BY_NUMBER": {
-        "TITLE": "New by number",
+        "TITLE": "New conversation",
         "DESCRIPTION": "Start a conversation by typing the customer's number, even if they are not a contact yet."
       },
       "CONVERSATION_CARD": {

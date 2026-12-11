@@ -139,7 +139,7 @@
     "LABEL": "Ajuda",
     "QUEUES": {
       "TITLE": "Lista de atendimentos",
-      "TEXT": "Andamento: seus atendimentos.\nEspera: fila para pegar.\nAutomação: com o robô.\nFechados: já resolvidos.\nFavoritas mostra só as conversas com estrela. Novo por número inicia um atendimento digitando o número do cliente."
+      "TEXT": "Andamento: seus atendimentos.\nEspera: fila para pegar.\nAutomação: com o robô.\nFechados: já resolvidos.\nFavoritas mostra só as conversas com estrela. Para iniciar um atendimento digitando o número, use Novo atendimento, no topo da tela."
     },
     "HEADER": {
       "TITLE": "Atalhos do atendimento",

@@ -66,7 +66,6 @@ import {
   CLOSED_TAB,
   closedConversationsLimit,
 } from 'dashboard/helper/closedConversations';
-import QuickConversationDialog from './widgets/conversation/tools/QuickConversationDialog.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import {
   useConversationMarks,
@@ -1021,7 +1020,6 @@ provide('assignPriority', assignPriority);
 provide('isConversationSelected', isConversationSelected);
 provide('deleteConversation', handleDelete);
 const closeConversationDialog = ref(null);
-const quickConversationDialog = ref(null);
 provide('openCloseConversation', chat =>
   closeConversationDialog.value.open(chat)
 );
@@ -1116,7 +1114,6 @@ watch(appliedFilters, () => resetBulkActions());
       is-compact
       @chat-tab-change="onChatTypeTabChange"
     />
-    <QuickConversationDialog ref="quickConversationDialog" />
     <div class="flex items-center justify-between gap-2 px-3 pt-2">
       <button
         type="button"
@@ -1134,21 +1131,10 @@ watch(appliedFilters, () => resetBulkActions());
         />
         {{ $t('CHAT_LIST.FAVORITES_FILTER') }}
       </button>
-      <span class="inline-flex items-center gap-1.5">
-        <button
-          type="button"
-          class="inline-flex items-center gap-1 px-2 py-0.5 text-xs rounded-full text-n-slate-11 outline outline-1 outline-n-weak hover:bg-n-alpha-2"
-          data-tour="new-by-number"
-          @click="quickConversationDialog.open()"
-        >
-          <Icon icon="i-lucide-message-circle-plus" class="size-3.5" />
-          {{ $t('CONVERSATION_TOOLS.QUICK_START.BUTTON') }}
-        </button>
-        <HelpTip
-          :title="$t('HELP_TIP.QUEUES.TITLE')"
-          :text="$t('HELP_TIP.QUEUES.TEXT')"
-        />
-      </span>
+      <HelpTip
+        :title="$t('HELP_TIP.QUEUES.TITLE')"
+        :text="$t('HELP_TIP.QUEUES.TEXT')"
+      />
     </div>
 
     <p

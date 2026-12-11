@@ -8,10 +8,13 @@ import { useSoundMode } from 'dashboard/composables/useSoundMode';
 import SoundModeMenu from './SoundModeMenu.vue';
 import NotificationBell from './NotificationBell.vue';
 import { useGuidedTour } from 'dashboard/composables/useGuidedTour';
+import QuickConversationDialog from 'dashboard/components/widgets/conversation/tools/QuickConversationDialog.vue';
 
-// Bar above every dashboard page with the agent's shortcuts: pause, phone and chat
+// Bar above every dashboard page with the agent's shortcuts: a new conversation by number
+// on the left; pause, phone and chat on the right
 const { openStartDialog } = useAgentPause();
 const { startTour } = useGuidedTour();
+const quickConversationDialog = ref(null);
 const { connectionState, callState, isPanelOpen, isConfigured } =
   useSoftphone();
 const { totalUnread, isWindowOpen, openRoom, lastIncoming } = useInternalChat();
@@ -61,6 +64,21 @@ const toggleChat = () => {
   <header
     class="flex flex-shrink-0 items-center justify-end gap-1 h-11 px-3 border-b border-n-weak bg-n-surface-1"
   >
+    <button
+      v-tooltip.bottom="$t('CONVERSATION_TOOLS.QUICK_START.TITLE')"
+      type="button"
+      class="flex items-center gap-1.5 h-8 px-2.5 me-auto rounded-lg text-n-brand bg-n-brand/10 hover:bg-n-brand/20"
+      :aria-label="$t('CONVERSATION_TOOLS.QUICK_START.TITLE')"
+      data-tour="new-by-number"
+      @click="quickConversationDialog.open()"
+    >
+      <span class="i-lucide-message-circle-plus size-4" />
+      <span class="text-label-small max-sm:hidden">
+        {{ $t('CONVERSATION_TOOLS.QUICK_START.SHORT_BUTTON') }}
+      </span>
+    </button>
+    <QuickConversationDialog ref="quickConversationDialog" />
+
     <button
       v-tooltip.bottom="$t('AGENT_PAUSE.MENU_ITEM')"
       type="button"
