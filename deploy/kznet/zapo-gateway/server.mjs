@@ -68,9 +68,13 @@ const findInstance = async id => {
 
 // ---------- webhook ----------
 
-const notify = async (id, event, data = {}) => {
+// KzChat may be restarting (a deploy): an undelivered event is tried again a few times
+const WEBHOOK_RETRY_DELAYS_MS = [5000, 15000, 45000];
+
+const notify = async (id, event, data = {}, attempt = 0) => {
   const instance = await findInstance(id);
   if (!instance?.webhook_url) return;
+  let delivered = false;
   try {
     const response = await fetch(instance.webhook_url, {
       method: 'POST',
@@ -78,9 +82,13 @@ const notify = async (id, event, data = {}) => {
       body: JSON.stringify({ event, instance: id, data }),
       signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
     });
-    if (!response.ok) log('webhook refused', { id, event, status: response.status });
+    delivered = response.ok;
+    if (!delivered) log('webhook refused', { id, event, status: response.status, attempt });
   } catch (error) {
-    log('webhook failed', { id, event, error: error.message });
+    log('webhook failed', { id, event, error: error.message, attempt });
+  }
+  if (!delivered && attempt < WEBHOOK_RETRY_DELAYS_MS.length) {
+    setTimeout(() => notify(id, event, data, attempt + 1), WEBHOOK_RETRY_DELAYS_MS[attempt]);
   }
 };
 

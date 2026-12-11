@@ -32,5 +32,12 @@
     "AGENT": "Agent",
     "NOTE": "private note",
     "ERROR": "Could not export the conversation"
+  },
+  "HEADER_QUICK_ACTIONS": {
+    "RETURN_TO_QUEUE": "Return to the queue",
+    "TRANSFER": "Transfer to a user or team",
+    "TO_BOT": "Hand to the bot",
+    "FORWARD": "Forward messages",
+    "SCHEDULE": "Schedule a message"
   }
 }

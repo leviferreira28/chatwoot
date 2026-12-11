@@ -15,6 +15,7 @@ import ConversationHoldButton from './tools/ConversationHoldButton.vue';
 import AddColleagueButton from './tools/AddColleagueButton.vue';
 import AdReferralBadge from './tools/AdReferralBadge.vue';
 import ParticipantChips from './tools/ParticipantChips.vue';
+import HeaderQuickActions from './tools/HeaderQuickActions.vue';
 import wootConstants from 'dashboard/constants/globals';
 import { conversationListPageURL } from 'dashboard/helper/URLHelper';
 import { snoozedReopenTime } from 'dashboard/helper/snoozeHelpers';
@@ -179,6 +180,7 @@ const copyConversationId = async () => {
     >
       <ConversationTimer :chat="chat" />
       <ConversationHoldButton :conversation="currentChat" />
+      <HeaderQuickActions :conversation="currentChat" />
       <AddColleagueButton :conversation="currentChat" />
       <SLACardLabel
         v-if="hasSlaPolicyId"

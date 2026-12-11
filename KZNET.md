@@ -81,7 +81,8 @@ Leia junto com o CLAUDE.md. Este arquivo descreve as personalizações da KzNet 
     - Mensagens apagadas: o atendente apagar não some mais com o conteúdo — fica riscada no estilo de nota privada, com "Apagada por Nome" (`MessageSoftDelete`); nos canais QR também apaga para todos no WhatsApp (`WhatsappQr::RevokeMessageJob`, Zapo e Evolution API). Apagada pelo cliente no WhatsApp (Zapo e Evolution API) também aparece riscada ("Apagada pelo cliente").
     - Cards: ícone do canal sobre a foto e ícone de modo híbrido (`hybrid_mode` no JSON da inbox).
     - Painel do contato: prioridade e participantes voltaram a abrir a lista (os cards cortavam o menu).
-24. Pendentes: aparência da tela de login (nível instalação), reiniciar ONU, CRM; ramais e filas do PABX na aba Ramais do softphone (a VMix tem `/api/extensions`, `/api/extensions/status` e `/api/queues`, mas só com o login do painel; aguardando a VMix liberar com token de API).
+24. Atalhos no cabeçalho da conversa (estilo ZPRO): retornar à fila, transferir (usuário ou time, `TransferConversationDialog` compartilhado com a barra da Espera), enviar ao robô, encaminhar e agendar. O zapo-gateway tenta reenviar o webhook (5 s, 15 s, 45 s) quando o KzChat está reiniciando.
+25. Pendentes: aparência da tela de login (nível instalação), reiniciar ONU, CRM; ramais e filas do PABX na aba Ramais do softphone (a VMix tem `/api/extensions`, `/api/extensions/status` e `/api/queues`, mas só com o login do painel; aguardando a VMix liberar com token de API).
 
 ## Chat interno (branch `feat/chat-interno`)
 - Canal geral da conta, grupos e conversas privadas; anexos, lido/não lido, compartilhar conversa pelo número, digitando…, online pelo status do atendente, botão de ligar pro ramal do colega (usa o softphone).

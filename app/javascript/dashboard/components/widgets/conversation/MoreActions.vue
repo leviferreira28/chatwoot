@@ -12,7 +12,7 @@ import DropdownMenu from 'dashboard/components-next/dropdown-menu/DropdownMenu.v
 import ConversationToolsHost from './tools/ConversationToolsHost.vue';
 import { CONVERSATION_TOOL_EVENT, CONVERSATION_TOOLS } from './tools/events';
 import { useAdmin } from 'dashboard/composables/useAdmin';
-import ConversationToolsAPI from 'dashboard/api/conversationTools';
+import { useConversationQueueActions } from 'dashboard/composables/useConversationQueueActions';
 
 import {
   CMD_MUTE_CONVERSATION,
@@ -108,30 +108,7 @@ const toolMenuItems = computed(() => {
   return items;
 });
 
-// Back to the queue of the team the conversation first came to
-const returnToQueue = async () => {
-  try {
-    await ConversationToolsAPI.returnToQueue(currentChat.value.id);
-    useAlert(t('CONVERSATION_TOOLS.MENU.RETURNED_TO_QUEUE'));
-  } catch (error) {
-    useAlert(t('CONVERSATION_TOOLS.MENU.RETURN_TO_QUEUE_ERROR'));
-  }
-};
-
-// The bot (n8n/AI) answers the pending conversations, like the Automação tab
-const handToBot = async () => {
-  if (currentChat.value.meta?.assignee) {
-    await store.dispatch('assignAgent', {
-      conversationId: currentChat.value.id,
-      agentId: null,
-    });
-  }
-  await store.dispatch('toggleStatus', {
-    conversationId: currentChat.value.id,
-    status: 'pending',
-  });
-  useAlert(t('CONVERSATION_TOOLS.MENU.HANDED_TO_BOT'));
-};
+const { returnToQueue, handToBot } = useConversationQueueActions();
 
 const TOOL_ACTIONS = Object.values(CONVERSATION_TOOLS);
 const autoTranslate = computed(() => store.getters.getAutoTranslate);
@@ -209,9 +186,9 @@ const handleActionClick = ({ action }) => {
   } else if (action === 'auto_translate') {
     toggleAutoTranslate();
   } else if (action === 'return_to_queue') {
-    returnToQueue();
+    returnToQueue(currentChat.value);
   } else if (action === 'to_bot') {
-    handToBot();
+    handToBot(currentChat.value);
   } else if (TOOL_ACTIONS.includes(action)) {
     emitter.emit(CONVERSATION_TOOL_EVENT, { tool: action });
   }

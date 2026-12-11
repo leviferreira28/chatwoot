@@ -32,5 +32,12 @@
     "AGENT": "Atendente",
     "NOTE": "nota privada",
     "ERROR": "Não foi possível exportar a conversa"
+  },
+  "HEADER_QUICK_ACTIONS": {
+    "RETURN_TO_QUEUE": "Retornar à fila",
+    "TRANSFER": "Transferir para usuário ou time",
+    "TO_BOT": "Enviar para o robô",
+    "FORWARD": "Encaminhar mensagens",
+    "SCHEDULE": "Agendar mensagem"
   }
 }
