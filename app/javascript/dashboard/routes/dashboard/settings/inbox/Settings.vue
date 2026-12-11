@@ -111,6 +111,7 @@ export default {
       emailCollectEnabled: false,
       senderNameType: 'friendly',
       businessName: '',
+      whatsappCallRoute: '',
       locktoSingleConversation: false,
       allowMessagesAfterResolved: true,
       continuityViaEmail: true,
@@ -576,6 +577,7 @@ export default {
       this.emailCollectEnabled = this.inbox.enable_email_collect;
       this.senderNameType = this.inbox.sender_name_type;
       this.businessName = this.inbox.business_name;
+      this.whatsappCallRoute = this.inbox.whatsapp_call_route || '';
       this.allowMessagesAfterResolved =
         this.inbox.allow_messages_after_resolved;
       this.continuityViaEmail = this.inbox.continuity_via_email;
@@ -732,6 +734,7 @@ export default {
           lock_to_single_conversation: this.locktoSingleConversation,
           sender_name_type: this.senderNameType,
           business_name: this.businessName || null,
+          whatsapp_call_route: this.whatsappCallRoute || null,
           channel: {
             widget_color: this.inbox.widget_color,
             website_url: this.channelWebsiteUrl,
@@ -1058,6 +1061,21 @@ export default {
                 type="text"
                 disabled
                 class="!mb-0"
+              />
+            </SettingsFieldSection>
+
+            <SettingsFieldSection
+              v-if="isAWhatsAppChannel || inbox.whatsapp_qr_provider"
+              :label="$t('WHATSAPP_CALL_ROUTE.LABEL')"
+              :help-text="$t('WHATSAPP_CALL_ROUTE.HELP')"
+            >
+              <input
+                v-model.trim="whatsappCallRoute"
+                type="text"
+                inputmode="numeric"
+                maxlength="10"
+                class="!mb-0 font-mono"
+                :placeholder="$t('WHATSAPP_CALL_ROUTE.PLACEHOLDER')"
               />
             </SettingsFieldSection>
 

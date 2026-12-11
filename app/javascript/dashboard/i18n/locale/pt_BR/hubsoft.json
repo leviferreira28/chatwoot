@@ -82,6 +82,8 @@
     "REBOOT_CPE": "Reiniciar CPE",
     "REBOOT_CPE_CONFIRM": "Reiniciar a CPE do cliente agora? A conexão cai por alguns minutos.",
     "REBOOT_CPE_YES": "Reiniciar",
-    "REBOOT_CPE_ERROR": "Não foi possível reiniciar a CPE"
+    "REBOOT_CPE_ERROR": "Não foi possível reiniciar a CPE",
+    "SUMMARIZE_CONVERSATION": "Resumo com IA",
+    "SUMMARY_ERROR": "Não foi possível resumir o atendimento"
   }
 }

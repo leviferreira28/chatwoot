@@ -9,6 +9,7 @@ import ContextMenu from 'dashboard/components/ui/ContextMenu.vue';
 import ConversationContextMenu from './widgets/conversation/contextMenu/Index.vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
+import { useUISettings } from 'dashboard/composables/useUISettings';
 import {
   useConversationMarks,
   MAX_PINNED_CONVERSATIONS,
@@ -25,6 +26,7 @@ const props = defineProps({
 });
 
 const router = useRouter();
+const { uiSettings, updateUISettings } = useUISettings();
 const store = useStore();
 
 const selectConversation = inject('selectConversation');
@@ -114,6 +116,10 @@ const onCardClick = e => {
     return;
   }
 
+  // Clicking a card, the open conversation included, closes the contact panel (KzNet)
+  if (uiSettings.value.is_contact_sidebar_open) {
+    updateUISettings({ is_contact_sidebar_open: false });
+  }
   if (isActiveChat.value) return;
   router.push({ path });
 };

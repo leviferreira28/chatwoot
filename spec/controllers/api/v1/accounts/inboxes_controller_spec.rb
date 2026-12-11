@@ -723,6 +723,17 @@ RSpec.describe 'Inboxes API', type: :request do
       let!(:portal) { create(:portal, account_id: account.id) }
       let(:valid_params) { { name: 'new test inbox', enable_auto_assignment: false, portal_id: portal.id } }
 
+      it 'saves the PBX route that calls the customers on WhatsApp' do
+        path = "/api/v1/accounts/#{account.id}/inboxes/#{inbox.id}"
+        patch path, headers: admin.create_new_auth_token, params: { whatsapp_call_route: '5149' }, as: :json
+
+        expect(response.parsed_body['whatsapp_call_route']).to eq('5149')
+
+        patch path, headers: admin.create_new_auth_token, params: { whatsapp_call_route: '51a9' }, as: :json
+
+        expect(response).to have_http_status(:unprocessable_entity)
+      end
+
       it 'will not update inbox for agent' do
         agent = create(:user, account: account, role: :agent)
 

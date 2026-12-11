@@ -6,7 +6,7 @@ import { customerCallOptions } from 'dashboard/helper/softphone';
 import Button from 'dashboard/components-next/button/Button.vue';
 
 // Calls a customer through the agent's PBX extension. When the PBX has the route to the
-// customers' WhatsApp, the agent picks the phone line or WhatsApp; otherwise it dials the
+// customers' WhatsApp and the conversation's number has its route, the agent picks the phone line or WhatsApp; otherwise it dials the
 // phone line right away. Shown to agents with an extension, disabled while it is offline.
 const props = defineProps({
   phone: {
@@ -14,6 +14,11 @@ const props = defineProps({
     default: '',
   },
   label: {
+    type: String,
+    default: '',
+  },
+  // PBX route of the conversation's WhatsApp number, set in the inbox settings
+  whatsappRoute: {
     type: String,
     default: '',
   },
@@ -33,9 +38,10 @@ const routeLabels = computed(() => ({
   WHATSAPP: t('SOFTPHONE.CALL_ROUTES.WHATSAPP'),
 }));
 const options = computed(() =>
-  customerCallOptions(props.phone, settings.value?.whatsapp_route_prefix).map(
-    option => ({ ...option, label: routeLabels.value[option.key] })
-  )
+  customerCallOptions(
+    props.phone,
+    settings.value?.whatsapp_route_enabled ? props.whatsappRoute : ''
+  ).map(option => ({ ...option, label: routeLabels.value[option.key] }))
 );
 const tooltip = computed(() =>
   isRegistered.value

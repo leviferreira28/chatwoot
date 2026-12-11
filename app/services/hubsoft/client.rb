@@ -53,12 +53,20 @@ class Hubsoft::Client
   end
 
   def parse(response)
-    body = response.parsed_response
-    body = {} unless body.is_a?(Hash)
+    body = parsed_body(response)
     return body if response.success? && body['status'] != 'error'
     raise EmptyResult, body['msg'].presence || body['message'].to_s if response.success?
 
     raise Error, body['msg'].presence || body['message'].presence || I18n.t('hubsoft.errors.http', code: response.code)
+  end
+
+  # Some routes (the CPE restart) answer with a body that is not JSON
+  def parsed_body(response)
+    body = response.parsed_response
+    body.is_a?(Hash) ? body : {}
+  rescue JSON::ParserError
+    Rails.logger.info "[HubSoft] #{response.request.path} answered #{response.code} without JSON: #{response.body.to_s.truncate(300)}"
+    {}
   end
 
   def token

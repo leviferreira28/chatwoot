@@ -106,5 +106,14 @@
     "OPEN_MAP": "Open map",
     "SEND_LOCATION": "Send location",
     "LIST_OPTIONS": "View options ({count})"
+  },
+  "HYBRID_TAG": {
+    "LABEL": "Linked",
+    "TOOLTIP": "Sent through the linked WhatsApp connection (hybrid mode)"
+  },
+  "WHATSAPP_CALL_ROUTE": {
+    "LABEL": "PBX WhatsApp call route",
+    "PLACEHOLDER": "e.g. 5149",
+    "HELP": "Dialed before the area code and number when calling this inbox's customers on WhatsApp: 5149 + 75992511474. Empty: calls only through the phone line."
   }
 }

@@ -35,6 +35,12 @@ const {
   contentAttributes,
 } = useMessageContext();
 
+// Hybrid mode: the message went out through the linked unofficial connection (KzNet)
+const HYBRID_TRANSPORT_STATES = ['awaiting_echo', 'sent'];
+const sentByHybridTransport = computed(() =>
+  HYBRID_TRANSPORT_STATES.includes(contentAttributes.value?.hybridState)
+);
+
 const readableTime = computed(() =>
   messageTimestamp(createdAt.value, 'LLL d, h:mm a')
 );
@@ -138,6 +144,14 @@ const statusToShow = computed(() => {
 
 <template>
   <div class="text-xs flex items-center gap-1.5">
+    <span
+      v-if="sentByHybridTransport"
+      v-tooltip.top="$t('HYBRID_TAG.TOOLTIP')"
+      class="inline-flex items-center gap-0.5 px-1 rounded bg-n-iris-9/15 text-n-iris-11 text-xxs font-medium"
+    >
+      <Icon icon="i-lucide-shuffle" class="size-2.5" />
+      {{ $t('HYBRID_TAG.LABEL') }}
+    </span>
     <div class="inline">
       <time
         v-tooltip.top="{

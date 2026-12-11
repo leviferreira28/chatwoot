@@ -88,7 +88,8 @@ class Hubsoft::CustomerLookupService
 
   # Installation address, or the registration one when the service has none
   def service_address(service)
-    [service['endereco_instalacao'], service['endereco_cadastral']].find { |address| address.is_a?(Hash) && address.present? }
+    addresses = [service['endereco_instalacao'], service['endereco_cadastral']].map { |address| Array.wrap(address).first }
+    addresses.find { |address| address.is_a?(Hash) && address.present? }
   end
 
   def alert_text(messages)

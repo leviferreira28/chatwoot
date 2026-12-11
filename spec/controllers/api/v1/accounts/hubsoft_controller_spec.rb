@@ -182,6 +182,21 @@ RSpec.describe 'HubSoft API', type: :request do
     expect(conversation.messages.activity.last.content).to include('11000')
   end
 
+  it 'reports the restart when HubSoft answers without JSON' do
+    service_with_cpe = customer[:servicos].first.merge(phy_addr: '485754437D38A19E')
+    stub_request(:get, "#{base}/api/v1/integracao/cliente")
+      .with(query: hash_including(busca: 'id_cliente_servico', termo_busca: '11000'))
+      .to_return(status: 200, body: { clientes: [customer.merge(servicos: [service_with_cpe])] }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+    stub_request(:post, "#{base}/api/v1/integracao/rede/reiniciar_cpe/485754437D38A19E")
+      .to_return(status: 200, body: 'Comando enviado', headers: { 'Content-Type' => 'application/json' })
+
+    post "#{url}/reboot_cpe", params: { service_id: 11_000 }, headers: agent.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:ok)
+    expect(response.parsed_body['message']).to eq(I18n.t('hubsoft.reboot_cpe.done'))
+  end
+
   it 'does not restart a service without a CPE serial' do
     stub_request(:get, "#{base}/api/v1/integracao/cliente")
       .with(query: hash_including(busca: 'id_cliente_servico', termo_busca: '11000'))

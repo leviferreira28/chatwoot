@@ -33,16 +33,11 @@ RSpec.describe 'Account VoIP settings API', type: :request do
     expect(response.parsed_body).to include('websocket_url' => 'wss://pabx.example.com:8089/ws', 'sip_domain' => 'pabx.example.com')
   end
 
-  it 'saves the route to the customers WhatsApp, which needs its identifier' do
-    patch url, params: { voip_setting: pbx_params[:voip_setting].merge(whatsapp_route_enabled: true, whatsapp_route_prefix: '5149') },
+  it 'turns on the route to the customers WhatsApp' do
+    patch url, params: { voip_setting: pbx_params[:voip_setting].merge(whatsapp_route_enabled: true) },
                headers: admin.create_new_auth_token, as: :json
 
-    expect(response.parsed_body).to include('whatsapp_route_enabled' => true, 'whatsapp_route_prefix' => '5149')
-
-    patch url, params: { voip_setting: { whatsapp_route_enabled: true, whatsapp_route_prefix: '' } }, headers: admin.create_new_auth_token,
-               as: :json
-
-    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response.parsed_body).to include('whatsapp_route_enabled' => true)
   end
 
   it 'rejects an address that is not wss' do

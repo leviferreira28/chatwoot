@@ -106,5 +106,14 @@
     "OPEN_MAP": "Abrir mapa",
     "SEND_LOCATION": "Enviar localização",
     "LIST_OPTIONS": "Ver opções ({count})"
+  },
+  "HYBRID_TAG": {
+    "LABEL": "Vinculada",
+    "TOOLTIP": "Enviada pela conexão WhatsApp vinculada (modo híbrido)"
+  },
+  "WHATSAPP_CALL_ROUTE": {
+    "LABEL": "Rota de ligação WhatsApp do PABX",
+    "PLACEHOLDER": "ex.: 5149",
+    "HELP": "Discado antes do DDD e do número ao ligar no WhatsApp dos clientes deste canal: 5149 + 75992511474. Vazio: só liga pelo telefone."
   }
 }

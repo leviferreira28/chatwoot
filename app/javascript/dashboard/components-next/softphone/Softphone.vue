@@ -359,11 +359,19 @@ onBeforeUnmount(stop);
           <button
             v-else
             type="button"
-            class="flex-1 min-w-0 text-start text-body-main text-n-slate-12 truncate"
+            class="flex flex-col flex-1 min-w-0 text-start"
             :class="{ 'hover:underline': matchedContact }"
             @click="openContact"
           >
-            {{ displayNumber }}
+            <span class="text-body-main text-n-slate-12 truncate">
+              {{ displayNumber }}
+            </span>
+            <span
+              v-if="matchedContact"
+              class="text-label-small text-n-slate-11 truncate"
+            >
+              {{ matchedContact.phone_number || remoteNumber }}
+            </span>
           </button>
           <button
             v-if="isIdle && dialNumber"

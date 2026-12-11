@@ -5,7 +5,7 @@ class Hubsoft::RebootCpeService
 
   def perform
     response = client.post("rede/reiniciar_cpe/#{ERB::Util.url_encode(serial)}")
-    message = response['msg'].presence || I18n.t('hubsoft.reboot_cpe.done')
+    message = response['msg'].presence&.to_s || I18n.t('hubsoft.reboot_cpe.done')
     record_activity(message) if conversation
     message
   end

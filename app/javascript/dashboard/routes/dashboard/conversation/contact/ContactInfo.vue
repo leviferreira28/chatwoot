@@ -67,8 +67,16 @@ export default {
     ...mapGetters({
       uiFlags: 'contacts/getUIFlags',
       currentChat: 'getSelectedChat',
+      inboxGetter: 'inboxes/getInbox',
       isFeatureEnabledOnAccount: 'accounts/isFeatureEnabledonAccount',
     }),
+    // PBX route of the open conversation's WhatsApp number (KzNet)
+    whatsappCallRoute() {
+      if (!this.currentChat?.inbox_id) return '';
+      return (
+        this.inboxGetter(this.currentChat.inbox_id)?.whatsapp_call_route || ''
+      );
+    },
     hasCompaniesFeature() {
       return this.isFeatureEnabledOnAccount(
         Number(this.$route.params.accountId),
@@ -290,7 +298,11 @@ export default {
             editable
             @update="value => onFieldUpdate('phone_number', value)"
           >
-            <SoftphoneCallButton :phone="contact.phone_number" class="-ms-1" />
+            <SoftphoneCallButton
+              :phone="contact.phone_number"
+              :whatsapp-route="whatsappCallRoute"
+              class="-ms-1"
+            />
           </ContactInfoRow>
           <ContactInfoRow
             v-if="formattedWhatsappUsername"

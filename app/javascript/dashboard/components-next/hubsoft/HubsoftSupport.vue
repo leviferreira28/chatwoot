@@ -3,6 +3,7 @@ import { ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import HubsoftAPI from 'dashboard/api/hubsoft';
+import TasksAPI from 'dashboard/api/captain/tasks';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import HubsoftConnection from './HubsoftConnection.vue';
@@ -34,6 +35,28 @@ const tickets = ref([]);
 const isLoadingTickets = ref(false);
 const rebootDialogRef = ref(null);
 const isRebooting = ref(false);
+const isSummarizing = ref(false);
+
+// HubSoft keeps the description as plain text: drop the summary's markdown marks
+const plainText = text =>
+  text
+    .replace(/\*\*/g, '')
+    .replace(/^#+\s*/gm, '')
+    .trim();
+
+// The AI summary of the conversation fills the ticket description, for the agent to review
+const summarizeIntoDescription = async () => {
+  isSummarizing.value = true;
+  try {
+    const response = await TasksAPI.summarize(props.conversationId);
+    const summary = plainText(response.data.message || '');
+    if (summary) description.value = summary;
+  } catch (error) {
+    useAlert(error?.response?.data?.error || t('HUBSOFT.SUMMARY_ERROR'));
+  } finally {
+    isSummarizing.value = false;
+  }
+};
 
 const rebootCpe = async () => {
   isRebooting.value = true;
@@ -192,7 +215,18 @@ watch(activeTab, tab => {
           </select>
         </label>
         <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
-          {{ $t('HUBSOFT.TICKET_DESCRIPTION') }}
+          <span class="flex items-center justify-between gap-2">
+            {{ $t('HUBSOFT.TICKET_DESCRIPTION') }}
+            <Button
+              type="button"
+              :label="$t('HUBSOFT.SUMMARIZE_CONVERSATION')"
+              icon="i-lucide-sparkles"
+              :is-loading="isSummarizing"
+              ghost
+              xs
+              @click="summarizeIntoDescription"
+            />
+          </span>
           <textarea
             v-model="description"
             rows="3"

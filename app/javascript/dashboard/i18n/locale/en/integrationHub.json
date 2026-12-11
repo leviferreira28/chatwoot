@@ -31,10 +31,7 @@
       "WEBSOCKET_URL_PLACEHOLDER": "wss://pbx.yourcompany.com:8089/ws",
       "SIP_DOMAIN_PLACEHOLDER": "pbx.yourcompany.com",
       "WHATSAPP_ROUTE": "The PBX has a route to call the customers' WhatsApp",
-      "WHATSAPP_ROUTE_HINT": "When calling a customer, the agent chooses between the phone line and WhatsApp. Turned off, the call goes straight to the phone line.",
-      "WHATSAPP_ROUTE_PREFIX": "Route identifier",
-      "WHATSAPP_ROUTE_PREFIX_PLACEHOLDER": "e.g. 5149",
-      "WHATSAPP_ROUTE_PREFIX_HINT": "Dialed before the area code and number: 5149 + 75992511474."
+      "WHATSAPP_ROUTE_HINT": "When calling a customer, the agent picks the phone line or WhatsApp. Set each WhatsApp inbox's route identifier in the inbox settings. Off, calls go straight to the phone line."
     },
     "HUBSOFT": {
       "TITLE": "Hubsoft",

@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { emitter } from 'shared/helpers/mitt';
+import { useMapGetter } from 'dashboard/composables/store';
 import { useConversationQueueActions } from 'dashboard/composables/useConversationQueueActions';
 import SoftphoneCallButton from 'dashboard/components-next/softphone/SoftphoneCallButton.vue';
 import { CONVERSATION_TOOL_EVENT, CONVERSATION_TOOLS } from './events';
@@ -21,6 +22,11 @@ const showSearch = ref(false);
 const isOpen = computed(() => props.conversation.status !== 'resolved');
 const customerPhone = computed(
   () => props.conversation.meta?.sender?.phone_number || ''
+);
+const inboxGetter = useMapGetter('inboxes/getInbox');
+const whatsappCallRoute = computed(
+  () =>
+    inboxGetter.value(props.conversation.inbox_id)?.whatsapp_call_route || ''
 );
 
 const actions = computed(() =>
@@ -71,7 +77,11 @@ const actions = computed(() =>
     >
       <span class="size-4 i-lucide-search" />
     </button>
-    <SoftphoneCallButton :phone="customerPhone" header />
+    <SoftphoneCallButton
+      :phone="customerPhone"
+      :whatsapp-route="whatsappCallRoute"
+      header
+    />
     <button
       v-for="action in actions"
       :key="action.key"

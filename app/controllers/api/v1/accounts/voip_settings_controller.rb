@@ -23,7 +23,7 @@ class Api::V1::Accounts::VoipSettingsController < Api::V1::Accounts::BaseControl
 
   def voip_setting_params
     params.require(:voip_setting).permit(
-      :provider_name, :websocket_url, :sip_domain, :dial_strip_prefix, :whatsapp_route_enabled, :whatsapp_route_prefix
+      :provider_name, :websocket_url, :sip_domain, :dial_strip_prefix, :whatsapp_route_enabled
     )
   end
 end

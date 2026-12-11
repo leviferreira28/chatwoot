@@ -23,7 +23,6 @@ const form = ref({
   sip_domain: '',
   dial_strip_prefix: DEFAULT_DIAL_STRIP_PREFIX,
   whatsapp_route_enabled: false,
-  whatsapp_route_prefix: '',
 });
 
 const fillForm = data => {
@@ -35,7 +34,6 @@ const fillForm = data => {
       ? data.dial_strip_prefix
       : DEFAULT_DIAL_STRIP_PREFIX,
     whatsapp_route_enabled: !!data.whatsapp_route_enabled,
-    whatsapp_route_prefix: data.whatsapp_route_prefix || '',
   };
   webhookUrl.value = data.webhook_url || '';
 };
@@ -155,25 +153,6 @@ onMounted(async () => {
                   {{ $t('INTEGRATION_HUB.PHONE.WHATSAPP_ROUTE_HINT') }}
                 </span>
               </span>
-            </label>
-            <label
-              v-if="form.whatsapp_route_enabled"
-              class="flex flex-col gap-1 max-w-xs text-label-small text-n-slate-11"
-            >
-              {{ $t('INTEGRATION_HUB.PHONE.WHATSAPP_ROUTE_PREFIX') }}
-              <input
-                v-model.trim="form.whatsapp_route_prefix"
-                type="text"
-                inputmode="numeric"
-                maxlength="10"
-                class="!mb-0 font-mono"
-                :placeholder="
-                  $t('INTEGRATION_HUB.PHONE.WHATSAPP_ROUTE_PREFIX_PLACEHOLDER')
-                "
-              />
-              <span>{{
-                $t('INTEGRATION_HUB.PHONE.WHATSAPP_ROUTE_PREFIX_HINT')
-              }}</span>
             </label>
           </div>
           <Button
