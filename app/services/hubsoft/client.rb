@@ -14,11 +14,11 @@ class Hubsoft::Client
   end
 
   def get(path, query = {})
-    request(:get, path, query: query)
+    request(:get, path, { query: query })
   end
 
   def post(path, body = {})
-    request(:post, path, body: body.to_json)
+    request(:post, path, { body: body.to_json })
   end
 
   def fetch_token!
