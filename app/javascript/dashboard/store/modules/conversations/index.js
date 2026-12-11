@@ -202,6 +202,22 @@ export const mutations = {
     chat.priority = priority;
   },
 
+  // Pin and star marks change additional attributes; the list shows them right away
+  [types.MERGE_CONVERSATION_ADDITIONAL_ATTRIBUTES](
+    _state,
+    { conversationId, attributes }
+  ) {
+    const conversation = _state.allConversations.find(
+      c => c.id === conversationId
+    );
+    if (conversation) {
+      conversation.additional_attributes = {
+        ...conversation.additional_attributes,
+        ...attributes,
+      };
+    }
+  },
+
   [types.UPDATE_CONVERSATION_CUSTOM_ATTRIBUTES](
     _state,
     { conversationId, customAttributes }

@@ -177,6 +177,13 @@ const startSession = async id => {
     scheduleReconnect(id, session);
   });
 
+  // "Delete for everyone": the chat marks the message as deleted
+  client.on('message_protocol', event => {
+    const { protocolMessage } = event;
+    const revoked = protocolMessage?.type === 0 || protocolMessage?.type === 'REVOKE';
+    if (revoked && protocolMessage.key?.id) notify(id, 'revoked', { id: protocolMessage.key.id });
+  });
+
   client.on('message', async event => {
     const payload = await incomingPayload(event);
     if (payload) await notify(id, 'message', payload);
@@ -343,6 +350,16 @@ const routes = [
       type: 'reaction',
       emoji: String(body.emoji || ''),
       target: { remoteJid: jid, id: String(body.message_id), fromMe: body.from_me === true },
+    });
+    return { id: result.id };
+  }],
+
+  ['POST', /^\/instances\/([\w-]+)\/send\/revoke$/, async ({ params: [id], body }) => {
+    const session = requireOpenSession(id);
+    const jid = jidFromPhone(body.number);
+    const result = await session.client.message.send(jid, {
+      type: 'revoke',
+      target: { remoteJid: jid, id: String(body.message_id), fromMe: true },
     });
     return { id: result.id };
   }],

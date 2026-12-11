@@ -206,3 +206,6 @@ if resource.sms? && Current.account_user&.administrator?
   json.callback_auth_password resource.channel.secret
   json.callback_auth_enforced resource.channel.callback_auth_enforced
 end
+
+## Official WhatsApp sending through an unofficial (QR code) session: the conversation cards show it
+json.hybrid_mode resource.channel.hybrid? if resource.channel_type == 'Channel::Whatsapp' && resource.channel.respond_to?(:hybrid?)

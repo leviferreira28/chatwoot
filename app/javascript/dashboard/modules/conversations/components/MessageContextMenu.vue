@@ -114,10 +114,13 @@ export default {
     },
     async markMessage(kind, active) {
       try {
-        await ConversationToolsAPI.markMessage(this.conversationId, {
-          messageId: this.messageId,
-          kind,
-          active,
+        const { data } = await ConversationToolsAPI.markMessage(
+          this.conversationId,
+          { messageId: this.messageId, kind, active }
+        );
+        this.$store.dispatch('mergeConversationAdditionalAttributes', {
+          conversationId: this.conversationId,
+          attributes: data,
         });
       } catch (error) {
         useAlert(this.$t('CONVERSATION_TOOLS.MESSAGE.MARK_ERROR'));

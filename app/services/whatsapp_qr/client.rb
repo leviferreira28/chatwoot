@@ -32,7 +32,12 @@ class WhatsappQr::Client
 
   attr_reader :connection
 
-  def pairing_code(phone:)
+  # Evolution Go has no documented route to delete a sent message for everyone
+  def revoke(**)
+    raise WhatsappQr::Error, I18n.t('whatsapp_qr.errors.revoke_unsupported')
+  end
+
+  def pairing_code(**)
     raise WhatsappQr::Error, I18n.t('whatsapp_qr.errors.pairing_unsupported')
   end
 
@@ -76,6 +81,14 @@ class WhatsappQr::Client
 
   def required(value)
     value.presence || raise(WhatsappQr::Error, I18n.t('whatsapp_qr.errors.not_configured'))
+  end
+
+  # "Delete for everyone" arrives as a protocol message naming the deleted one
+  def revoked_event(message)
+    protocol = message.to_h['protocolMessage'] || {}
+    return unless ['REVOKE', 0].include?(protocol['type']) && protocol.dig('key', 'id').present?
+
+    WhatsappQr::Event.new(kind: :revoked, message: { id: protocol.dig('key', 'id') })
   end
 
   # Text and media of a WhatsApp message as both engines send it; the file itself comes

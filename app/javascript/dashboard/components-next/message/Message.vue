@@ -190,7 +190,10 @@ const isCaptainMessage = computed(() => {
  * @type {import('vue').ComputedRef<'user'|'agent'|'activity'|'private'|'bot'|'template'>}
  */
 const variant = computed(() => {
-  if (props.private) return MESSAGE_VARIANTS.PRIVATE;
+  // A deleted message stays for the team in the private note style, crossed out
+  if (props.private || props.contentAttributes?.deleted) {
+    return MESSAGE_VARIANTS.PRIVATE;
+  }
 
   if (props.isEmailInbox) {
     const emailInboxTypes = [MESSAGE_TYPES.INCOMING, MESSAGE_TYPES.OUTGOING];
@@ -397,6 +400,15 @@ const isBubble = computed(() => {
 
 const isMessageDeleted = computed(() => {
   return props.contentAttributes?.deleted;
+});
+
+const deletedLabel = computed(() => {
+  if (!isMessageDeleted.value) return null;
+  const { deletedBy } = props.contentAttributes;
+  if (!deletedBy) return t('CONVERSATION.DELETED_MESSAGE.UNKNOWN');
+  return deletedBy === 'contact'
+    ? t('CONVERSATION.DELETED_MESSAGE.BY_CONTACT')
+    : t('CONVERSATION.DELETED_MESSAGE.BY_AGENT', { name: deletedBy });
 });
 
 const isForwardedEmail = computed(
@@ -666,7 +678,11 @@ provideMessageContext({
           :referral="contentAttributes.referral"
         />
         <ForwardedEmailBanner v-if="isForwardedEmail" />
-        <div class="relative flex min-w-0 max-w-full group/bubble">
+        <div
+          v-tooltip.top="deletedLabel"
+          class="relative flex min-w-0 max-w-full group/bubble"
+          :class="{ 'line-through decoration-n-slate-11': isMessageDeleted }"
+        >
           <Component :is="componentToRender" />
           <button
             v-if="shouldShowContextMenu && isBubble"

@@ -480,7 +480,12 @@
     },
     "MESSAGE_OPTIONS": "Opções da mensagem",
     "JUMP_TO_START": "Ir para o início",
-    "JUMP_TO_END": "Ir para o final"
+    "JUMP_TO_END": "Ir para o final",
+    "DELETED_MESSAGE": {
+      "UNKNOWN": "Mensagem apagada",
+      "BY_CONTACT": "Apagada pelo cliente no WhatsApp",
+      "BY_AGENT": "Apagada por {name}"
+    }
   },
   "EMAIL_TRANSCRIPT": {
     "TITLE": "Enviar transcrição de conversa",

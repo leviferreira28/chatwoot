@@ -162,6 +162,20 @@ watch(
           >
             <Checkbox v-model="selectedModel" />
           </label>
+          <span
+            v-if="inbox.channel_type"
+            v-tooltip.top="inbox.name"
+            class="absolute -top-1 -start-1 z-[5] grid place-content-center size-[1.125rem] rounded-full bg-n-solid-1 ring-1 ring-n-weak"
+          >
+            <ChannelIcon :inbox="inbox" use-brand-icon class="size-3" />
+          </span>
+          <span
+            v-if="inbox.hybrid_mode"
+            v-tooltip.top="$t('CHAT_LIST.HYBRID_MODE')"
+            class="absolute -bottom-1 -start-1 z-[5] grid place-content-center size-[1.125rem] rounded-full bg-n-iris-9 text-white ring-1 ring-n-solid-1"
+          >
+            <span class="i-lucide-shuffle size-2.5" />
+          </span>
         </template>
       </Avatar>
     </div>

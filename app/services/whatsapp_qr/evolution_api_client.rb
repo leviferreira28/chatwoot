@@ -65,6 +65,11 @@ class WhatsappQr::EvolutionApiClient < WhatsappQr::Client
     request(:post, "/message/sendReaction/#{name}", payload, key: server_key).dig('key', 'id')
   end
 
+  def revoke(number:, message_id:)
+    request(:delete, "/chat/deleteMessageForEveryone/#{name}",
+            { id: message_id, remoteJid: WhatsappQr::Jid.from_phone(number), fromMe: true }, key: server_key)
+  end
+
   def profile_picture_url(number:)
     request(:post, "/chat/fetchProfilePictureUrl/#{name}", { number: number }, key: server_key)['profilePictureUrl'].presence
   end
@@ -93,6 +98,8 @@ class WhatsappQr::EvolutionApiClient < WhatsappQr::Client
   def parse_message(data)
     key = data['key'] || {}
     return WhatsappQr::Event.ignored if key['remoteJid'].to_s.end_with?('@g.us')
+    revoked = revoked_event(data['message'])
+    return revoked if revoked
 
     message = {
       id: key['id'], phone: WhatsappQr::Jid.first_phone(key.values_at('remoteJid', 'remoteJidAlt', 'senderPn')),

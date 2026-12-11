@@ -462,15 +462,16 @@ RSpec.describe 'Conversation Messages API', type: :request do
         create(:inbox_member, inbox: conversation.inbox, user: agent)
       end
 
-      it 'deletes the message' do
+      it 'marks the message deleted and keeps it for the team, crossed out' do
+        original = message.content
         delete "/api/v1/accounts/#{account.id}/conversations/#{conversation.display_id}/messages/#{message.id}",
                headers: agent.create_new_auth_token,
                as: :json
 
         expect(response).to have_http_status(:success)
-        expect(message.reload.content).to eq 'This message was deleted'
-        expect(message.reload.deleted).to be true
-        expect(message.reload.content_attributes['bcc_emails']).to be_nil
+        expect(message.reload.content).to eq original
+        expect(message.deleted).to be true
+        expect(message.content_attributes['deleted_by']).to eq agent.available_name
       end
 
       it 'keeps the forward marker on a deleted forwarded email' do
@@ -480,7 +481,7 @@ RSpec.describe 'Conversation Messages API', type: :request do
                headers: agent.create_new_auth_token,
                as: :json
 
-        expect(message.reload.content_attributes).to eq('forwarded_message_id' => 1, 'deleted' => true)
+        expect(message.reload.content_attributes).to include('forwarded_message_id' => 1, 'deleted' => true)
       end
 
       it 'deletes interactive messages' do

@@ -152,6 +152,7 @@
     "MESSAGE_READ": "Read",
     "SENDING": "Sending",
     "UNREAD_COUNT_OVERFLOW": "9+",
-    "FAVORITES_FILTER": "Favorites"
+    "FAVORITES_FILTER": "Favorites",
+    "HYBRID_MODE": "Hybrid mode: the official number sends through the QR code session"
   }
 }

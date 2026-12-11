@@ -494,7 +494,12 @@
     },
     "MESSAGE_OPTIONS": "Message options",
     "JUMP_TO_START": "Go to the start",
-    "JUMP_TO_END": "Go to the end"
+    "JUMP_TO_END": "Go to the end",
+    "DELETED_MESSAGE": {
+      "UNKNOWN": "Message deleted",
+      "BY_CONTACT": "Deleted by the customer on WhatsApp",
+      "BY_AGENT": "Deleted by {name}"
+    }
   },
   "EMAIL_TRANSCRIPT": {
     "TITLE": "Send conversation transcript",

@@ -19,10 +19,11 @@ Variáveis: `API_KEY` (chave do servidor, enviada no cabeçalho `apikey`), `DATA
 | POST | `/instances/:id/send/text` `{number, text, quoted?}` | Envia texto, devolve `{id}`; `quoted: {id, from_me}` responde citando |
 | POST | `/instances/:id/send/media` `{number, url, file_type, caption, filename, quoted?}` | Baixa o arquivo da URL e envia |
 | POST | `/instances/:id/send/reaction` `{number, message_id, from_me, emoji}` | Reage a uma mensagem (emoji vazio remove) |
+| POST | `/instances/:id/send/revoke` `{number, message_id}` | Apaga para todos uma mensagem enviada |
 | GET | `/instances/:id/profile-picture?number=` | `{url}` da foto do perfil, ou `null` se oculta |
 | POST | `/instances/:id/pairing-code` `{phone}` | Código de 8 letras para conectar sem QR (Aparelhos conectados > Conectar com número) |
 
-Webhook (POST no `webhook_url`): `{event: "message"|"connected"|"disconnected", instance, data}`.
+Webhook (POST no `webhook_url`): `{event: "message"|"revoked"|"connected"|"disconnected", instance, data}`; `revoked` traz `{id}` da mensagem apagada para todos.
 Mensagens trazem `{id, phone, from_me, push_name, text, media: {file_type, base64, mime_type, filename}}`.
 Grupos, status e canais são ignorados.
 

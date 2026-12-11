@@ -553,6 +553,10 @@ const actions = {
     }
   },
 
+  mergeConversationAdditionalAttributes({ commit }, payload) {
+    commit(types.MERGE_CONVERSATION_ADDITIONAL_ATTRIBUTES, payload);
+  },
+
   updateConversation({ commit, dispatch, rootGetters }, conversation) {
     const sender = conversation.meta?.sender;
 

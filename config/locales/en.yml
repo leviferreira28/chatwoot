@@ -826,6 +826,7 @@ en:
     license:
       already_active: 'This engine is already activated'
     errors:
+      revoke_unsupported: 'This engine cannot delete messages on WhatsApp'
       pairing_unsupported: 'Linking with a code is only available on the Zapo engine; use the QR code'
       pairing_phone: 'Type the WhatsApp number with country and area code, digits only'
       not_configured: 'The server of this unofficial WhatsApp engine is not set up: a super admin sets it in Settings > Integration > WhatsApp QR code'

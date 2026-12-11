@@ -43,6 +43,10 @@ class WhatsappQr::ZapoClient < WhatsappQr::Client
     request(:post, "#{instance_path}/send/reaction", payload, key: server_key)['id']
   end
 
+  def revoke(number:, message_id:)
+    request(:post, "#{instance_path}/send/revoke", { number: number, message_id: message_id }, key: server_key)
+  end
+
   def profile_picture_url(number:)
     request(:get, "#{instance_path}/profile-picture?number=#{number}", key: server_key)['url'].presence
   end
@@ -58,6 +62,7 @@ class WhatsappQr::ZapoClient < WhatsappQr::Client
     when 'message' then WhatsappQr::Event.new(kind: :message, message: parse_message(data))
     when 'connected' then WhatsappQr::Event.new(kind: :connected, phone_number: data['phone'])
     when 'disconnected' then WhatsappQr::Event.new(kind: :disconnected)
+    when 'revoked' then WhatsappQr::Event.new(kind: :revoked, message: { id: data['id'] })
     else WhatsappQr::Event.ignored
     end
   end

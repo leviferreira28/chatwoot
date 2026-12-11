@@ -181,7 +181,7 @@ onMounted(() => {
         ghost-class="ghost"
         handle=".drag-handle"
         item-key="name"
-        class="flex flex-col gap-3 [&>*]:rounded-xl [&>*]:outline [&>*]:outline-1 [&>*]:outline-n-weak [&>*]:bg-n-solid-2 [&>*]:overflow-hidden"
+        class="flex flex-col gap-3 [&>*]:rounded-xl [&>*]:outline [&>*]:outline-1 [&>*]:outline-n-weak [&>*]:bg-n-solid-2"
         @start="dragging = true"
         @end="onDragEnd"
       >
