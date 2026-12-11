@@ -116,6 +116,10 @@
       "RINGTONE_VOLUME": "Volume do toque",
       "SYSTEM_DEFAULT": "Padrão do sistema",
       "DEVICE": "Dispositivo {number}"
+    },
+    "CALL_ROUTES": {
+      "PHONE": "Ligar pelo telefone",
+      "WHATSAPP": "Ligar pelo WhatsApp"
     }
   }
 }

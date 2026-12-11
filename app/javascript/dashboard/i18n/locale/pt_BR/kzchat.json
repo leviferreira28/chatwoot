@@ -38,10 +38,7 @@
     "TRANSFER": "Transferir para usuário ou time",
     "TO_BOT": "Enviar para o robô",
     "SCHEDULE": "Agendar mensagem",
-    "SEARCH": "Buscar na conversa",
-    "CALL": "Ligar para o cliente",
-    "CALL_PHONE": "Ligar pelo telefone",
-    "CALL_WHATSAPP": "Ligar pelo WhatsApp"
+    "SEARCH": "Buscar na conversa"
   },
   "CONVERSATION_SEARCH": {
     "PLACEHOLDER": "Buscar texto nas mensagens",

@@ -116,6 +116,10 @@
       "RINGTONE_VOLUME": "Ringtone volume",
       "SYSTEM_DEFAULT": "System default",
       "DEVICE": "Device {number}"
+    },
+    "CALL_ROUTES": {
+      "PHONE": "Call by phone",
+      "WHATSAPP": "Call on WhatsApp"
     }
   }
 }

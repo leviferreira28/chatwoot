@@ -4,6 +4,7 @@ import {
   formatCallDuration,
   sipDialNumber,
   whatsappDialNumber,
+  customerCallOptions,
 } from '../softphone';
 
 describe('softphone helper', () => {
@@ -35,10 +36,23 @@ describe('call numbers for the KzNet PBX', () => {
     expect(sipDialNumber('')).toBe('');
   });
 
-  it('dials WhatsApp with the last four digits of the channel first', () => {
-    expect(whatsappDialNumber('+5575992511474', '+55 75 98112-5149')).toBe(
-      '514975992511474'
-    );
+  it('puts back the ninth digit of mobile numbers saved without it', () => {
+    expect(sipDialNumber('+557592511474')).toBe('075992511474');
+    // Landlines keep their eight digits
+    expect(sipDialNumber('+557532211474')).toBe('07532211474');
+  });
+
+  it('dials WhatsApp with the route identifier first', () => {
+    expect(whatsappDialNumber('+557592511474', '5149')).toBe('514975992511474');
     expect(whatsappDialNumber('+5575992511474', '')).toBe('');
+  });
+
+  it('offers WhatsApp only when the PBX has the route', () => {
+    expect(customerCallOptions('+5575992511474', '').map(o => o.key)).toEqual([
+      'PHONE',
+    ]);
+    expect(
+      customerCallOptions('+5575992511474', '5149').map(o => o.number)
+    ).toEqual(['075992511474', '514975992511474']);
   });
 });

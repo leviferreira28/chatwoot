@@ -65,16 +65,25 @@ export const formatCallDuration = totalSeconds => {
 };
 
 const BRAZIL_CODE = '55';
-// The KzNet PBX reaches the customer's WhatsApp through a route chosen by the last
-// four digits of the WhatsApp channel number, typed before the customer's number
-export const WHATSAPP_ROUTE_DIGITS = 4;
+const NATIONAL_WITHOUT_NINTH_DIGIT = 10;
+// Brazilian mobile numbers start with 6 to 9 after the area code
+const MOBILE_FIRST_DIGIT = /^[6-9]$/;
 
-// +55 75 99251-1474 → 75992511474 (area code and number)
+// +55 75 99251-1474 → 75992511474 (area code and number). Mobile numbers saved before
+// the ninth digit (+55 75 9251-1474, as WhatsApp often keeps them) get it back.
 export const nationalNumber = rawNumber => {
   const digits = String(rawNumber || '').replace(/\D/g, '');
-  return digits.startsWith(BRAZIL_CODE) && digits.length > 11
-    ? digits.slice(BRAZIL_CODE.length)
-    : digits;
+  const national =
+    digits.startsWith(BRAZIL_CODE) && digits.length > 11
+      ? digits.slice(BRAZIL_CODE.length)
+      : digits;
+  if (
+    national.length === NATIONAL_WITHOUT_NINTH_DIGIT &&
+    MOBILE_FIRST_DIGIT.test(national[2])
+  ) {
+    return `${national.slice(0, 2)}9${national.slice(2)}`;
+  }
+  return national;
 };
 
 // Ordinary call through the PBX trunk: 0 + area code + number (075992511474)
@@ -83,11 +92,21 @@ export const sipDialNumber = rawNumber => {
   return national ? `0${national}` : '';
 };
 
-// Call to the customer's WhatsApp: last four digits of the channel + area code + number
-// (channel ending in 5149 → 514975992511474)
-export const whatsappDialNumber = (rawNumber, channelNumber) => {
+// Call to the customer's WhatsApp through the PBX route: the route identifier set in the
+// phone integration + area code + number (5149 → 514975992511474)
+export const whatsappDialNumber = (rawNumber, routePrefix) => {
   const national = nationalNumber(rawNumber);
-  const channelDigits = String(channelNumber || '').replace(/\D/g, '');
-  if (!national || channelDigits.length < WHATSAPP_ROUTE_DIGITS) return '';
-  return `${channelDigits.slice(-WHATSAPP_ROUTE_DIGITS)}${national}`;
+  const prefix = String(routePrefix || '').replace(/\D/g, '');
+  return national && prefix ? `${prefix}${national}` : '';
 };
+
+// The ways to call a customer: the phone line, and WhatsApp when the PBX has the route
+export const customerCallOptions = (rawNumber, routePrefix) =>
+  [
+    { key: 'PHONE', icon: 'i-lucide-phone', number: sipDialNumber(rawNumber) },
+    {
+      key: 'WHATSAPP',
+      icon: 'i-ri-whatsapp-line',
+      number: whatsappDialNumber(rawNumber, routePrefix),
+    },
+  ].filter(option => option.number);
