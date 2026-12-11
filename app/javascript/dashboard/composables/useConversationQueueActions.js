@@ -1,13 +1,26 @@
+import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import { useStore } from 'dashboard/composables/store';
+import { useAdmin } from 'dashboard/composables/useAdmin';
+import { useAccount } from 'dashboard/composables/useAccount';
 import ConversationToolsAPI from 'dashboard/api/conversationTools';
 
 // Return to the queue (of the team the conversation first came to) and hand to the bot,
-// from the header shortcuts and from the "..." menu
+// from the header shortcuts and from the "..." menu. Handing to the bot is a permission of
+// the account (Configurações → Atendimento): administrators always can, agents unless the
+// account turned it off.
 export function useConversationQueueActions() {
   const { t } = useI18n();
   const store = useStore();
+  const { isAdmin } = useAdmin();
+  const { currentAccount } = useAccount();
+
+  const canHandToBot = computed(
+    () =>
+      isAdmin.value ||
+      currentAccount.value?.settings?.agents_hand_to_bot !== false
+  );
 
   const returnToQueue = async conversation => {
     try {
@@ -33,5 +46,5 @@ export function useConversationQueueActions() {
     useAlert(t('CONVERSATION_TOOLS.MENU.HANDED_TO_BOT'));
   };
 
-  return { returnToQueue, handToBot };
+  return { returnToQueue, handToBot, canHandToBot };
 }

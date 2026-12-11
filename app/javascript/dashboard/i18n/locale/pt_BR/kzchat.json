@@ -58,5 +58,11 @@
     "SEND_LINKED": "Enviar pela conexão vinculada",
     "SEND_TEMPLATE": "Enviar Template",
     "LINKED_PLACEHOLDER": "Janela de 24h encerrada — sua mensagem sairá pela conexão vinculada"
+  },
+  "HAND_TO_BOT_PERMISSION": {
+    "TITLE": "Atendentes podem enviar atendimentos para o robô",
+    "NOTE": "Mostra \"Enviar para o robô\" no cabeçalho e no menu do atendimento para os atendentes. Administradores sempre têm a opção.",
+    "SAVED": "Permissão salva",
+    "ERROR": "Não foi possível salvar a permissão"
   }
 }

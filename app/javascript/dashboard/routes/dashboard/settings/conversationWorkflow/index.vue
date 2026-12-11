@@ -10,6 +10,7 @@ import ConversationRequiredAttributes from 'dashboard/components-next/Conversati
 import AutoResolve from 'dashboard/routes/dashboard/settings/account/components/AutoResolve.vue';
 import Translation from 'dashboard/routes/dashboard/settings/account/components/Translation.vue';
 import ClosedConversationsLimit from './ClosedConversationsLimit.vue';
+import HandToBotPermission from './HandToBotPermission.vue';
 
 const { accountId } = useAccount();
 const isFeatureEnabledonAccount = useMapGetter(
@@ -47,6 +48,7 @@ const showRequiredAttributes = computed(() => {
     <template #body>
       <div class="flex flex-col gap-6 mt-4">
         <ClosedConversationsLimit />
+        <HandToBotPermission />
         <AutoResolve v-if="showAutoResolutionConfig" />
         <Translation v-if="showTranslation" />
         <ConversationRequiredAttributes :is-enabled="showRequiredAttributes" />

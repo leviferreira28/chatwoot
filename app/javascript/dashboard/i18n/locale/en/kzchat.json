@@ -58,5 +58,11 @@
     "SEND_LINKED": "Send through linked connection",
     "SEND_TEMPLATE": "Send template",
     "LINKED_PLACEHOLDER": "24h window closed — your message goes out through the linked connection"
+  },
+  "HAND_TO_BOT_PERMISSION": {
+    "TITLE": "Agents can hand conversations to the bot",
+    "NOTE": "Shows \"Send to the bot\" in the conversation header and menu for agents. Administrators always have it.",
+    "SAVED": "Permission saved",
+    "ERROR": "Could not save the permission"
   }
 }

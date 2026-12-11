@@ -120,6 +120,7 @@ en:
     ai_logs:
       details_too_large: are too large (20 KB at most)
     conversation_tools:
+      hand_to_bot_not_allowed: Only administrators can hand conversations to the bot in this account
       inbox_not_allowed: You cannot use this inbox
       search_too_short: Type at least %{min} characters to search
       same_inbox: The conversation is already in this inbox

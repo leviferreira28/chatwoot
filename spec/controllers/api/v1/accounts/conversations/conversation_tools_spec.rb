@@ -175,5 +175,28 @@ RSpec.describe 'Conversation tools', type: :request do
       expect(response).to have_http_status(:unprocessable_entity)
     end
   end
+
+  describe 'hand to the bot' do
+    let(:url) { "#{base_url}/toggle_status" }
+
+    it 'lets agents hand the conversation to the bot by default' do
+      post url, params: { status: 'pending' }, headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:ok)
+      expect(conversation.reload).to be_pending
+    end
+
+    it 'keeps it to administrators once the account turns it off for agents' do
+      account.update!(agents_hand_to_bot: false)
+
+      post url, params: { status: 'pending' }, headers: agent.create_new_auth_token, as: :json
+      expect(response).to have_http_status(:forbidden)
+      expect(conversation.reload).to be_open
+
+      create(:inbox_member, user: admin, inbox: inbox)
+      post url, params: { status: 'pending' }, headers: admin.create_new_auth_token, as: :json
+      expect(conversation.reload).to be_pending
+    end
+  end
 end
 

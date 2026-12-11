@@ -29,6 +29,14 @@ vi.mock('dashboard/composables/useAdmin', () => ({
   useAdmin: () => ({ isAdmin: { value: false } }),
 }));
 
+// Account settings; agents_hand_to_bot is the permission to hand conversations to the bot
+const accountSettings = ref({});
+vi.mock('dashboard/composables/useAccount', () => ({
+  useAccount: () => ({
+    currentAccount: { value: { settings: accountSettings.value } },
+  }),
+}));
+
 const DropdownMenuStub = {
   props: { menuItems: { type: Array, default: () => [] } },
   emits: ['action'],
@@ -185,6 +193,15 @@ describe('MoreActions queue and bot', () => {
       conversationId: 1,
       status: 'pending',
     });
+  });
+
+  it('hides "send to the bot" when the account keeps it to administrators', async () => {
+    accountSettings.value = { agents_hand_to_bot: false };
+    const wrapper = mountMoreActions({});
+    await openMenu(wrapper);
+
+    expect(wrapper.find('[data-action="to_bot"]').exists()).toBe(false);
+    accountSettings.value = {};
   });
 
   it('only offers to return to the queue when someone is assigned', async () => {

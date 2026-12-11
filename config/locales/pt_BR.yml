@@ -98,6 +98,7 @@ pt_BR:
     ai_logs:
       details_too_large: estão grandes demais (no máximo 20 KB)
     conversation_tools:
+      hand_to_bot_not_allowed: Nesta conta, só administradores podem enviar atendimentos para o robô
       inbox_not_allowed: Você não tem acesso a esta caixa
       search_too_short: Digite pelo menos %{min} caracteres para buscar
       same_inbox: O atendimento já está nesta caixa

@@ -29,6 +29,8 @@ const [showActionsDropdown, toggleDropdown] = useToggle(false);
 
 const currentChat = computed(() => store.getters.getSelectedChat);
 const { isAdmin } = useAdmin();
+const { returnToQueue, handToBot, canHandToBot } =
+  useConversationQueueActions();
 
 // WhatsApp (official) and API inboxes, where the QR code WhatsApp inboxes live
 const INTERACTIVE_CHANNELS = ['Channel::Whatsapp', 'Channel::Api'];
@@ -47,7 +49,7 @@ const toolMenuItems = computed(() => {
       value: 'return_to_queue',
     });
   }
-  if (isOpen && currentChat.value.status !== 'pending') {
+  if (canHandToBot.value && isOpen && currentChat.value.status !== 'pending') {
     items.push({
       icon: 'i-lucide-bot',
       label: t('CONVERSATION_TOOLS.MENU.TO_BOT'),
@@ -107,8 +109,6 @@ const toolMenuItems = computed(() => {
   }
   return items;
 });
-
-const { returnToQueue, handToBot } = useConversationQueueActions();
 
 const TOOL_ACTIONS = Object.values(CONVERSATION_TOOLS);
 const autoTranslate = computed(() => store.getters.getAutoTranslate);

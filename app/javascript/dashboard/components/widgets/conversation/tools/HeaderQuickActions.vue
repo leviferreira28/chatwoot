@@ -13,7 +13,8 @@ const props = defineProps({
   conversation: { type: Object, required: true },
 });
 
-const { returnToQueue, handToBot } = useConversationQueueActions();
+const { returnToQueue, handToBot, canHandToBot } =
+  useConversationQueueActions();
 const transferRef = ref(null);
 const showSearch = ref(false);
 
@@ -39,7 +40,10 @@ const actions = computed(() =>
     {
       key: 'TO_BOT',
       icon: 'i-lucide-bot',
-      visible: isOpen.value && props.conversation.status !== 'pending',
+      visible:
+        canHandToBot.value &&
+        isOpen.value &&
+        props.conversation.status !== 'pending',
       run: () => handToBot(props.conversation),
     },
     {
