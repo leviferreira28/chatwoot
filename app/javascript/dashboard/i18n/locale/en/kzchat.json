@@ -52,5 +52,14 @@
     "TOO_OLD": "The message is too far back to show; scroll up to reach it",
     "CUSTOMER": "Customer",
     "AGENT": "Agent"
+  },
+  "WHATSAPP_WINDOW": {
+    "WABA_NOTE": "WABA channel: use templates to start conversations outside the 24h window.",
+    "CLOSED": "24 hour window closed.",
+    "HYBRID_HINT": "The contact has not replied in the last 24h. Type a message to send it through the linked connection, or send an approved template.",
+    "TEMPLATE_HINT": "The contact has not replied in the last 24h. Send an approved template to talk again.",
+    "SEND_LINKED": "Send through linked connection",
+    "SEND_TEMPLATE": "Send template",
+    "LINKED_PLACEHOLDER": "24h window closed — your message goes out through the linked connection"
   }
 }

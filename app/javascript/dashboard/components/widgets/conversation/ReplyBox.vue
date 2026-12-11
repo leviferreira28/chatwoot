@@ -6,12 +6,14 @@ import {
   useTemplateRef,
 } from 'vue';
 import { mapGetters } from 'vuex';
+import { INBOX_TYPES } from 'dashboard/helper/inbox';
 import { useAlert } from 'dashboard/composables';
 import { useUISettings } from 'dashboard/composables/useUISettings';
 import { useTrack } from 'dashboard/composables';
 import { useKeyboardEvents } from 'dashboard/composables/useKeyboardEvents';
 
 import ReplyToMessage from './ReplyToMessage.vue';
+import WhatsappWindowBanner from './WhatsappWindowBanner.vue';
 import AttachmentPreview from 'dashboard/components/widgets/AttachmentsPreview.vue';
 import ReplyTopPanel from 'dashboard/components/widgets/WootWriter/ReplyTopPanel.vue';
 import ReplyEmailHead from './ReplyEmailHead.vue';
@@ -85,6 +87,7 @@ export default {
     ReplyBottomPanel,
     ReplyEmailHead,
     ReplyToMessage,
+    WhatsappWindowBanner,
     ReplyTopPanel,
     ContentTemplates,
     WhatsappTemplates,
@@ -321,6 +324,9 @@ export default {
       return this.$store.getters['inboxes/getInbox'](this.inboxId);
     },
     messagePlaceHolder() {
+      if (this.showWhatsappWindowBanner && this.isHybridWhatsApp) {
+        return this.$t('WHATSAPP_WINDOW.LINKED_PLACEHOLDER');
+      }
       if (this.isEditorDisabled) {
         if (this.isAWhatsAppChannel) {
           return this.$t('CONVERSATION.FOOTER.MESSAGING_RESTRICTED_WHATSAPP');
@@ -566,11 +572,26 @@ export default {
     isDefaultEditorMode() {
       return !this.showAudioRecorderEditor && !this.copilot.isActive.value;
     },
+    // Hybrid mode: official WhatsApp inbox whose session messages go out through a linked
+    // unofficial connection, which is not bound to the 24 hour window
+    isHybridWhatsApp() {
+      return (
+        this.channelType === INBOX_TYPES.WHATSAPP && !!this.inbox.hybrid_mode
+      );
+    },
+    showWhatsappWindowBanner() {
+      return (
+        this.channelType === INBOX_TYPES.WHATSAPP &&
+        !this.isOnPrivateNote &&
+        !this.currentChat.can_reply
+      );
+    },
     isEditorDisabled() {
       return (
         (this.isAWhatsAppChannel || this.isAPIInbox) &&
         !this.isOnPrivateNote &&
-        !this.currentChat.can_reply
+        !this.currentChat.can_reply &&
+        !this.isHybridWhatsApp
       );
     },
   },
@@ -1494,6 +1515,14 @@ export default {
       leave-to-class="opacity-0 translate-y-2 scale-[0.98]"
     >
       <div :key="copilot.editorTransitionKey.value" class="reply-box__top">
+        <WhatsappWindowBanner
+          v-if="showWhatsappWindowBanner"
+          :hybrid="isHybridWhatsApp"
+          :can-send-linked="!isReplyButtonDisabled"
+          :has-templates="showWhatsappTemplates"
+          @send-linked="onSendReply"
+          @send-template="openWhatsappTemplateModal"
+        />
         <ReplyToMessage
           v-if="shouldShowReplyToMessage"
           :message="inReplyTo"

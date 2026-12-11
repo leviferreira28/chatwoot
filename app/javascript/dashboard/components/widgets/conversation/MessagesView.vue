@@ -298,6 +298,10 @@ export default {
     instagramRestrictionStatusUrl() {
       return META_RESTRICTION_STATUS_URL;
     },
+    // The reply box explains the 24 hour window of official WhatsApp inboxes itself
+    isOfficialWhatsApp() {
+      return this.inbox?.channel_type === INBOX_TYPES.WHATSAPP;
+    },
     replyWindowBannerMessage() {
       if (this.isAWhatsAppChannel) {
         return this.$t('CONVERSATION.TWILIO_WHATSAPP_CAN_REPLY');
@@ -589,7 +593,7 @@ export default {
         :banner-message="$t('CONVERSATION.ANONYMOUS_CALLER_CANNOT_REPLY')"
       />
       <Banner
-        v-else-if="!currentChat.can_reply"
+        v-else-if="!currentChat.can_reply && !isOfficialWhatsApp"
         color-scheme="alert"
         class="mx-2 mt-2 overflow-hidden rounded-lg"
         :banner-message="replyWindowBannerMessage"

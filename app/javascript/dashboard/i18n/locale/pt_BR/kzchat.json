@@ -52,5 +52,14 @@
     "TOO_OLD": "A mensagem é muito antiga para mostrar; role para cima até ela",
     "CUSTOMER": "Cliente",
     "AGENT": "Atendente"
+  },
+  "WHATSAPP_WINDOW": {
+    "WABA_NOTE": "Canal WABA: use templates para iniciar conversas fora da janela de 24h.",
+    "CLOSED": "Janela de 24 horas encerrada.",
+    "HYBRID_HINT": "O contato não respondeu nas últimas 24h. Digite uma mensagem para enviá-la pela conexão vinculada, ou envie um template aprovado.",
+    "TEMPLATE_HINT": "O contato não respondeu nas últimas 24h. Envie um template aprovado para voltar a falar com ele.",
+    "SEND_LINKED": "Enviar pela conexão vinculada",
+    "SEND_TEMPLATE": "Enviar Template",
+    "LINKED_PLACEHOLDER": "Janela de 24h encerrada — sua mensagem sairá pela conexão vinculada"
   }
 }
