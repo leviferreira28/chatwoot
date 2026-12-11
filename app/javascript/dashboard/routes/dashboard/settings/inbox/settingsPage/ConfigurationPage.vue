@@ -187,6 +187,7 @@ export default {
         };
 
         await this.$store.dispatch('inboxes/updateInbox', payload);
+        this.whatsAppInboxAPIKey = '';
         useAlert(this.$t('INBOX_MGMT.EDIT.API.SUCCESS_MESSAGE'));
       } catch (error) {
         useAlert(this.$t('INBOX_MGMT.EDIT.API.ERROR_MESSAGE'));
@@ -440,7 +441,8 @@ export default {
         >
           <woot-input
             v-model="whatsAppInboxAPIKey"
-            type="text"
+            type="password"
+            autocomplete="off"
             class="flex-1 mr-2 [&>input]:!mb-0"
             :placeholder="
               $t(
