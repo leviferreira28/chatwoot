@@ -70,10 +70,11 @@ class Conversation < ApplicationRecord
   include PushDataHelper
   include ConversationMuteHelpers
   include ConversationHold
+  include ConversationOriginTeam
 
   UNREAD_INCOMING_MESSAGES_LIMIT = 10
   CONVERSATION_UPDATED_ADDITIONAL_ATTRIBUTE_KEYS = %w[
-    conversation_language auto_translate_disabled pinned_message_id starred_message_ids on_hold
+    conversation_language auto_translate_disabled pinned_message_id starred_message_ids on_hold ad_referral
   ].freeze
   FILTERED_UNREAD_COUNT_ADDITIONAL_ATTRIBUTE_KEYS = %w[browser_language conversation_language mail_subject referer].freeze
   FILTERED_UNREAD_COUNT_UPDATE_KEYS = %w[

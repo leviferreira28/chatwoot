@@ -16,15 +16,29 @@ class Hubsoft::CustomerLookupService
     digits.start_with?('55') && digits.length > 11 ? digits.delete_prefix('55') : digits
   end
 
+  # Mobile numbers registered before the ninth digit: 75992511474 -> 7592511474
+  def self.without_ninth_digit(phone)
+    phone.length == 11 && phone[2] == '9' ? phone[0, 2] + phone[3..] : nil
+  end
+
   def perform
     search_type, term = search
     return [] if term.blank?
 
-    response = client.get('cliente', busca: search_type, termo_busca: term, limit: RESULT_LIMIT, ultima_conexao: 'sim')
-    Array(response['clientes']).map { |customer| present_customer(customer) }
+    customers = find(search_type, term)
+    if customers.empty? && search_type == 'telefone' && (older_phone = self.class.without_ninth_digit(term))
+      customers = find(search_type, older_phone)
+    end
+    customers.map { |customer| present_customer(customer) }
   end
 
   private
+
+  def find(search_type, term)
+    Array(client.get('cliente', busca: search_type, termo_busca: term, limit: RESULT_LIMIT, ultima_conexao: 'sim')['clientes'])
+  rescue Hubsoft::Client::EmptyResult
+    []
+  end
 
   def search
     return [busca, termo.to_s.strip] if busca.present?

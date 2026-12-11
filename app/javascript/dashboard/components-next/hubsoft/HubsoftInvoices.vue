@@ -49,7 +49,11 @@ const loadInvoices = async () => {
     invoices.value = response.data.payload;
   } catch (error) {
     invoices.value = [];
-    useAlert(error?.response?.data?.message || t('HUBSOFT.LOAD_ERROR'));
+    useAlert(
+      error?.response?.data?.error ||
+        error?.response?.data?.message ||
+        t('HUBSOFT.LOAD_ERROR')
+    );
   } finally {
     isLoadingInvoices.value = false;
   }
@@ -135,7 +139,11 @@ const trustUnlock = async () => {
     showUnlock.value = false;
     useAlert(response.data.message);
   } catch (error) {
-    useAlert(error?.response?.data?.message || t('HUBSOFT.UNLOCK_ERROR'));
+    useAlert(
+      error?.response?.data?.error ||
+        error?.response?.data?.message ||
+        t('HUBSOFT.UNLOCK_ERROR')
+    );
   } finally {
     isUnlocking.value = false;
   }

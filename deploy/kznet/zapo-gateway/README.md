@@ -16,8 +16,11 @@ Variáveis: `API_KEY` (chave do servidor, enviada no cabeçalho `apikey`), `DATA
 | POST | `/instances/:id/connect` `{webhook_url}` | Liga a sessão (gera QR se ainda não pareada) |
 | GET | `/instances/:id/state` | `{status: connecting/qr/open/logged_out/stopped, qr, phone}` |
 | POST | `/instances/:id/logout` | Sai do WhatsApp |
-| POST | `/instances/:id/send/text` `{number, text}` | Envia texto, devolve `{id}` |
-| POST | `/instances/:id/send/media` `{number, url, file_type, caption, filename}` | Baixa o arquivo da URL e envia |
+| POST | `/instances/:id/send/text` `{number, text, quoted?}` | Envia texto, devolve `{id}`; `quoted: {id, from_me}` responde citando |
+| POST | `/instances/:id/send/media` `{number, url, file_type, caption, filename, quoted?}` | Baixa o arquivo da URL e envia |
+| POST | `/instances/:id/send/reaction` `{number, message_id, from_me, emoji}` | Reage a uma mensagem (emoji vazio remove) |
+| GET | `/instances/:id/profile-picture?number=` | `{url}` da foto do perfil, ou `null` se oculta |
+| POST | `/instances/:id/pairing-code` `{phone}` | Código de 8 letras para conectar sem QR (Aparelhos conectados > Conectar com número) |
 
 Webhook (POST no `webhook_url`): `{event: "message"|"connected"|"disconnected", instance, data}`.
 Mensagens trazem `{id, phone, from_me, push_name, text, media: {file_type, base64, mime_type, filename}}`.

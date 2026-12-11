@@ -25,6 +25,13 @@ class WhatsappQrAPI extends ApiClient {
     );
   }
 
+  pairingCode(inboxId, phone) {
+    return axios.post(
+      `${this.inboxUrl(inboxId)}/whatsapp_qr_connection/pairing_code`,
+      { phone }
+    );
+  }
+
   logout(inboxId) {
     return axios.delete(
       `${this.inboxUrl(inboxId)}/whatsapp_qr_connection/logout`

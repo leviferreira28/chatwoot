@@ -39,6 +39,12 @@
       "EVOLUTION_GO": "Evolution Go (recommended)",
       "EVOLUTION_API": "Evolution API v2",
       "ZAPO": "Zapo (KzNet gateway)"
+    },
+    "PAIRING": {
+      "TITLE": "Or link with a code (no QR)",
+      "PHONE_PLACEHOLDER": "Number with country and area code",
+      "REQUEST": "Get code",
+      "HINT": "On the phone: WhatsApp > Linked devices > Link a device > Link with phone number instead, and type this code."
     }
   },
   "HYBRID_MODE": {

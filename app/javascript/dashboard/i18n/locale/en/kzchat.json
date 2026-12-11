@@ -1,0 +1,36 @@
+{
+  "AD_REFERRAL": {
+    "BADGE": "Ad",
+    "BANNER_TITLE": "Conversation started from an ad:",
+    "BANNER_DEADLINE": "templates free of charge until {deadline}"
+  },
+  "PARTICIPANTS": {
+    "GUEST": "Guest: {name}",
+    "LEAVE": "Leave the conversation",
+    "END": "End invitation",
+    "LEFT": "You left the conversation",
+    "ENDED": "Invitation of {name} ended",
+    "ERROR": "Could not update the guests"
+  },
+  "NOTIFICATION_BELL": {
+    "TITLE": "Notifications",
+    "READ_ALL": "Mark all as read",
+    "EMPTY": "No notifications",
+    "SEE_ALL": "See all notifications",
+    "META": "#{id} · {time}"
+  },
+  "LIST_QUICK_ACTIONS": {
+    "SEARCH": "Search messages in every conversation",
+    "CONNECTED": "{count} WhatsApp connected",
+    "OFFLINE": "Disconnected: {names}",
+    "REFRESH": "Refresh list",
+    "ON_HOLD": "Show only conversations on hold"
+  },
+  "CONVERSATION_PDF": {
+    "BUTTON": "Export conversation as PDF",
+    "TITLE": "Conversation #{id}",
+    "AGENT": "Agent",
+    "NOTE": "private note",
+    "ERROR": "Could not export the conversation"
+  }
+}

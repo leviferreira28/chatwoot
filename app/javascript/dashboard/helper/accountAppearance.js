@@ -112,6 +112,9 @@ const mixChannels = (base, overlay, share) => {
     .join(' ');
 };
 
+const SIDEBAR_HOVER_ALPHA = 0.1;
+const SIDEBAR_ACTIVE_ALPHA = 0.16;
+
 export const sidebarStyle = appearance => {
   const style = {};
   const background = hexToRgbChannels(appearance?.sidebar_background);
@@ -121,6 +124,13 @@ export const sidebarStyle = appearance => {
     SIDEBAR_TEXT_VARIABLES.forEach(variable => {
       style[variable] = text;
     });
+  }
+  // Hover and the active item use the text color, so they stand out on any background
+  // (the default light gray was almost invisible on light green)
+  if (background && text) {
+    const textRgba = text.split(' ').join(', ');
+    style['--alpha-1'] = `${textRgba}, ${SIDEBAR_HOVER_ALPHA}`;
+    style['--alpha-2'] = `${textRgba}, ${SIDEBAR_ACTIVE_ALPHA}`;
   }
   // The search box and buttons are white by default, which hides light text
   if (background && text) {

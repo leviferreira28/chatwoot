@@ -41,18 +41,32 @@ class WhatsappQr::EvolutionApiClient < WhatsappQr::Client
     request(:delete, "/instance/logout/#{name}", key: server_key)
   end
 
-  def send_text(number:, text:)
-    request(:post, "/message/sendText/#{name}", { number: number, text: text }, key: server_key).dig('key', 'id')
+  def send_text(number:, text:, quoted: nil)
+    payload = { number: number, text: text, quoted: quote(number, quoted) }.compact
+    request(:post, "/message/sendText/#{name}", payload, key: server_key).dig('key', 'id')
   end
 
   # Voice notes have their own route; the rest go as media of their type
-  def send_media(number:, url:, file_type:, caption: nil, filename: nil)
+  def send_media(number:, url:, file_type:, caption: nil, filename: nil, quoted: nil)
     if file_type.to_sym == :audio
-      return request(:post, "/message/sendWhatsAppAudio/#{name}", { number: number, audio: url }, key: server_key).dig('key', 'id')
+      payload = { number: number, audio: url, quoted: quote(number, quoted) }.compact
+      return request(:post, "/message/sendWhatsAppAudio/#{name}", payload, key: server_key).dig('key', 'id')
     end
 
-    payload = { number: number, media: url, mediatype: MEDIA_TYPES.fetch(file_type.to_sym, 'document'), caption: caption, fileName: filename }
+    payload = {
+      number: number, media: url, mediatype: MEDIA_TYPES.fetch(file_type.to_sym, 'document'), caption: caption,
+      fileName: filename, quoted: quote(number, quoted)
+    }
     request(:post, "/message/sendMedia/#{name}", payload.compact, key: server_key).dig('key', 'id')
+  end
+
+  def send_reaction(number:, message_id:, from_me:, emoji:)
+    payload = { key: { remoteJid: WhatsappQr::Jid.from_phone(number), fromMe: from_me, id: message_id }, reaction: emoji }
+    request(:post, "/message/sendReaction/#{name}", payload, key: server_key).dig('key', 'id')
+  end
+
+  def profile_picture_url(number:)
+    request(:post, "/chat/fetchProfilePictureUrl/#{name}", { number: number }, key: server_key)['profilePictureUrl'].presence
   end
 
   def parse_event(payload)
@@ -68,6 +82,12 @@ class WhatsappQr::EvolutionApiClient < WhatsappQr::Client
 
   def name
     connection.instance_name
+  end
+
+  def quote(number, quoted)
+    return if quoted.blank?
+
+    { key: { id: quoted[:id], fromMe: quoted[:from_me], remoteJid: WhatsappQr::Jid.from_phone(number) } }
   end
 
   def parse_message(data)

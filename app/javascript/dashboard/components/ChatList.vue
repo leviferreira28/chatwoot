@@ -13,6 +13,9 @@ import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import ConversationFilter from 'next/filter/ConversationFilter.vue';
 import SaveCustomView from 'next/filter/SaveCustomView.vue';
 import ChatTypeTabs from './widgets/ChatTypeTabs.vue';
+import ListQuickActions from './widgets/ListQuickActions.vue';
+import ConversationToolsAPI from 'dashboard/api/conversationTools';
+import { conversationHold } from 'dashboard/helper/conversationHold';
 import DeleteCustomViews from 'dashboard/routes/dashboard/customviews/DeleteCustomViews.vue';
 import ConversationBulkActions from './widgets/conversation/conversationBulkActions/Index.vue';
 import TeleportWithDirection from 'dashboard/components-next/TeleportWithDirection.vue';
@@ -264,12 +267,8 @@ const activeChatTypeTab = computed(() => {
   return activeAssigneeTab.value;
 });
 
-const showAssigneeInConversationCard = computed(() => {
-  return (
-    hasAppliedFiltersOrActiveFolders.value ||
-    activeAssigneeTab.value === wootConstants.ASSIGNEE_TYPE.ALL
-  );
-});
+// Like ZPRO, every card shows who took the conversation
+const showAssigneeInConversationCard = computed(() => true);
 
 const currentPageFilterKey = computed(() => {
   return hasAppliedFiltersOrActiveFolders.value
@@ -385,6 +384,9 @@ function filterByAssigneeTab(conversations) {
   return [...conversations];
 }
 
+// "Atendimentos em espera" shortcut above the list
+const showOnlyOnHold = ref(false);
+
 const conversationList = computed(() => {
   let localConversationList = [];
 
@@ -421,6 +423,12 @@ const conversationList = computed(() => {
   ) {
     localConversationList.sort((a, b) =>
       sortComparator(a, b, activeSortBy.value)
+    );
+  }
+
+  if (showOnlyOnHold.value) {
+    localConversationList = localConversationList.filter(conversation =>
+      conversationHold(conversation)
     );
   }
 
@@ -877,7 +885,21 @@ function toggleConversationStatus(
   });
 }
 
+// "Deixar pendente" returns the conversation to the queue of its original team
+async function returnToQueue(conversationId) {
+  try {
+    await ConversationToolsAPI.returnToQueue(conversationId);
+    useAlert(t('CONVERSATION_TOOLS.MENU.RETURNED_TO_QUEUE'));
+  } catch (error) {
+    useAlert(t('CONVERSATION_TOOLS.MENU.RETURN_TO_QUEUE_ERROR'));
+  }
+}
+
 function handleResolveConversation(conversationId, status, snoozedUntil) {
+  if (status === wootConstants.STATUS_TYPE.PENDING) {
+    returnToQueue(conversationId);
+    return;
+  }
   if (status !== wootConstants.STATUS_TYPE.RESOLVED) {
     toggleConversationStatus(conversationId, status, snoozedUntil);
     return;
@@ -1056,6 +1078,11 @@ watch(appliedFilters, () => resetBulkActions());
       @filters-modal="onToggleAdvanceFiltersModal"
       @reset-filters="resetFilters"
       @basic-filter-change="onBasicFilterChange"
+    />
+    <ListQuickActions
+      v-model:on-hold-only="showOnlyOnHold"
+      :is-refreshing="chatListLoading"
+      @refresh="resetAndFetchData"
     />
 
     <TeleportWithDirection

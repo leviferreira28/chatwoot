@@ -1,0 +1,36 @@
+{
+  "AD_REFERRAL": {
+    "BADGE": "Anúncio",
+    "BANNER_TITLE": "Conversa iniciada por anúncio:",
+    "BANNER_DEADLINE": "templates sem custo até {deadline}"
+  },
+  "PARTICIPANTS": {
+    "GUEST": "Convidado: {name}",
+    "LEAVE": "Sair da conversa",
+    "END": "Encerrar convite",
+    "LEFT": "Você saiu da conversa",
+    "ENDED": "Convite de {name} encerrado",
+    "ERROR": "Não foi possível atualizar os convidados"
+  },
+  "NOTIFICATION_BELL": {
+    "TITLE": "Notificações",
+    "READ_ALL": "Marcar todas como lidas",
+    "EMPTY": "Nenhuma notificação",
+    "SEE_ALL": "Ver todas as notificações",
+    "META": "#{id} · {time}"
+  },
+  "LIST_QUICK_ACTIONS": {
+    "SEARCH": "Buscar mensagem em todas as conversas",
+    "CONNECTED": "{count} WhatsApp conectado(s)",
+    "OFFLINE": "Desconectados: {names}",
+    "REFRESH": "Atualizar lista",
+    "ON_HOLD": "Mostrar só atendimentos em espera"
+  },
+  "CONVERSATION_PDF": {
+    "BUTTON": "Exportar conversa em PDF",
+    "TITLE": "Conversa #{id}",
+    "AGENT": "Atendente",
+    "NOTE": "nota privada",
+    "ERROR": "Não foi possível exportar a conversa"
+  }
+}

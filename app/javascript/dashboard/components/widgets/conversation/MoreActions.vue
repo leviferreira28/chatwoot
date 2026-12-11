@@ -12,6 +12,7 @@ import DropdownMenu from 'dashboard/components-next/dropdown-menu/DropdownMenu.v
 import ConversationToolsHost from './tools/ConversationToolsHost.vue';
 import { CONVERSATION_TOOL_EVENT, CONVERSATION_TOOLS } from './tools/events';
 import { useAdmin } from 'dashboard/composables/useAdmin';
+import ConversationToolsAPI from 'dashboard/api/conversationTools';
 
 import {
   CMD_MUTE_CONVERSATION,
@@ -107,12 +108,14 @@ const toolMenuItems = computed(() => {
   return items;
 });
 
+// Back to the queue of the team the conversation first came to
 const returnToQueue = async () => {
-  await store.dispatch('assignAgent', {
-    conversationId: currentChat.value.id,
-    agentId: null,
-  });
-  useAlert(t('CONVERSATION_TOOLS.MENU.RETURNED_TO_QUEUE'));
+  try {
+    await ConversationToolsAPI.returnToQueue(currentChat.value.id);
+    useAlert(t('CONVERSATION_TOOLS.MENU.RETURNED_TO_QUEUE'));
+  } catch (error) {
+    useAlert(t('CONVERSATION_TOOLS.MENU.RETURN_TO_QUEUE_ERROR'));
+  }
 };
 
 // The bot (n8n/AI) answers the pending conversations, like the Automação tab

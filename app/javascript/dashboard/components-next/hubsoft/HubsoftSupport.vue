@@ -38,7 +38,11 @@ const loadTicketTypes = async () => {
     const response = await HubsoftAPI.ticketTypes();
     ticketTypes.value = response.data.payload;
   } catch (error) {
-    useAlert(error?.response?.data?.message || t('HUBSOFT.LOAD_ERROR'));
+    useAlert(
+      error?.response?.data?.error ||
+        error?.response?.data?.message ||
+        t('HUBSOFT.LOAD_ERROR')
+    );
   }
 };
 
@@ -49,7 +53,11 @@ const loadTickets = async () => {
     tickets.value = response.data.payload;
   } catch (error) {
     tickets.value = [];
-    useAlert(error?.response?.data?.message || t('HUBSOFT.LOAD_ERROR'));
+    useAlert(
+      error?.response?.data?.error ||
+        error?.response?.data?.message ||
+        t('HUBSOFT.LOAD_ERROR')
+    );
   } finally {
     isLoadingTickets.value = false;
   }
@@ -72,7 +80,11 @@ const createTicket = async () => {
     activeTab.value = TABS.HISTORY;
     loadTickets();
   } catch (error) {
-    useAlert(error?.response?.data?.message || t('HUBSOFT.TICKET_ERROR'));
+    useAlert(
+      error?.response?.data?.error ||
+        error?.response?.data?.message ||
+        t('HUBSOFT.TICKET_ERROR')
+    );
   } finally {
     isCreating.value = false;
   }

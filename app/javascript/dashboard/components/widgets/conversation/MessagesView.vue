@@ -26,6 +26,7 @@ import ReplyBox from './ReplyBox.vue';
 import MessageList from 'next/message/MessageList.vue';
 import PinnedMessageBanner from './tools/PinnedMessageBanner.vue';
 import QueueActionBar from './QueueActionBar.vue';
+import AdReferralBanner from './tools/AdReferralBanner.vue';
 import { queueState } from 'dashboard/helper/conversationQueue';
 import ContactConversationLink from './ContactConversationLink.vue';
 import Banner from 'dashboard/components/ui/Banner.vue';
@@ -75,12 +76,15 @@ const FOLD_TRANSITION = {
   enterFromClass: FOLD_HIDDEN_CLASS,
   leaveToClass: FOLD_HIDDEN_CLASS,
 };
+// Distance from the start or the end of the conversation that brings the jump buttons
+const JUMP_BUTTON_THRESHOLD = 400;
 
 export default {
   components: {
     MessageList,
     PinnedMessageBanner,
     QueueActionBar,
+    AdReferralBanner,
     ReplyBox,
     Banner,
     ContactConversationLink,
@@ -198,6 +202,8 @@ export default {
       isLoadingPrevious: true,
       heightBeforeLoad: null,
       conversationPanel: null,
+      canJumpToStart: false,
+      canJumpToEnd: false,
       hasUserScrolled: false,
       isProgrammaticScroll: false,
     };
@@ -524,7 +530,24 @@ export default {
         this.hasUserScrolled = true;
       }
       emitter.emit(BUS_EVENTS.ON_MESSAGE_LIST_SCROLL);
+      this.updateJumpButtons(e.target);
       this.fetchPreviousMessages(e.target.scrollTop);
+    },
+
+    // Shortcuts to the start and the end of the conversation, as in ZPRO
+    updateJumpButtons({ scrollTop, scrollHeight, clientHeight }) {
+      this.canJumpToStart = scrollTop > JUMP_BUTTON_THRESHOLD;
+      this.canJumpToEnd =
+        scrollHeight - scrollTop - clientHeight > JUMP_BUTTON_THRESHOLD;
+    },
+    jumpToStart() {
+      this.conversationPanel.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    jumpToEnd() {
+      this.conversationPanel.scrollTo({
+        top: this.conversationPanel.scrollHeight,
+        behavior: 'smooth',
+      });
     },
 
     makeMessagesRead() {
@@ -650,6 +673,31 @@ export default {
         />
       </template>
     </MessageList>
+    <div class="relative h-0">
+      <div class="absolute bottom-3 end-5 z-10 flex flex-col gap-2">
+        <button
+          v-if="canJumpToStart"
+          v-tooltip.left="$t('CONVERSATION.JUMP_TO_START')"
+          type="button"
+          class="grid place-content-center size-8 rounded-full bg-n-brand text-white shadow-md hover:opacity-90"
+          :aria-label="$t('CONVERSATION.JUMP_TO_START')"
+          @click="jumpToStart"
+        >
+          <span class="i-lucide-chevrons-up size-4" />
+        </button>
+        <button
+          v-if="canJumpToEnd"
+          v-tooltip.left="$t('CONVERSATION.JUMP_TO_END')"
+          type="button"
+          class="grid place-content-center size-8 rounded-full bg-n-brand text-white shadow-md hover:opacity-90"
+          :aria-label="$t('CONVERSATION.JUMP_TO_END')"
+          @click="jumpToEnd"
+        >
+          <span class="i-lucide-chevrons-down size-4" />
+        </button>
+      </div>
+    </div>
+    <AdReferralBanner :conversation="currentChat" />
     <QueueActionBar
       v-if="conversationQueueState"
       :conversation="currentChat"

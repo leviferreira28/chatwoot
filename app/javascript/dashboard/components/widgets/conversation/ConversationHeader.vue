@@ -13,6 +13,8 @@ import ConversationCallButton from './ConversationCallButton.vue';
 import ConversationTimer from 'dashboard/components-next/Conversation/ConversationTimer.vue';
 import ConversationHoldButton from './tools/ConversationHoldButton.vue';
 import AddColleagueButton from './tools/AddColleagueButton.vue';
+import AdReferralBadge from './tools/AdReferralBadge.vue';
+import ParticipantChips from './tools/ParticipantChips.vue';
 import wootConstants from 'dashboard/constants/globals';
 import { conversationListPageURL } from 'dashboard/helper/URLHelper';
 import { snoozedReopenTime } from 'dashboard/helper/snoozeHelpers';
@@ -138,6 +140,8 @@ const copyConversationId = async () => {
             {{ currentContact.name }}
           </span>
           <UnverifiedVisitorBadge v-if="isUnverifiedSession" />
+          <AdReferralBadge :conversation="chat" />
+          <ParticipantChips :conversation="chat" />
         </div>
 
         <div

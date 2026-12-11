@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, onBeforeUnmount, watch } from 'vue';
 import ContactPanel from 'dashboard/routes/dashboard/conversation/ContactPanel.vue';
 import HubsoftPanel from 'dashboard/components-next/hubsoft/HubsoftPanel.vue';
 import {
@@ -11,7 +11,7 @@ import { useWindowSize } from '@vueuse/core';
 import { vOnClickOutside } from '@vueuse/components';
 import wootConstants from 'dashboard/constants/globals';
 
-defineProps({
+const props = defineProps({
   currentChat: {
     required: true,
     type: Object,
@@ -43,6 +43,11 @@ const closeContactPanel = () => {
     });
   }
 };
+
+// On small screens the panel covers the conversation, so it starts closed whenever a
+// conversation opens and closes when the agent leaves it, as in ZPRO
+watch(() => props.currentChat?.id, closeContactPanel, { immediate: true });
+onBeforeUnmount(closeContactPanel);
 </script>
 
 <template>

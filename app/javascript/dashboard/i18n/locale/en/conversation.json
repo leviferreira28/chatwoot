@@ -492,7 +492,9 @@
       "DESCRIPTION": "The conversation leaves In progress and goes to Closed.",
       "CONFIRM": "Resolve"
     },
-    "MESSAGE_OPTIONS": "Message options"
+    "MESSAGE_OPTIONS": "Message options",
+    "JUMP_TO_START": "Go to the start",
+    "JUMP_TO_END": "Go to the end"
   },
   "EMAIL_TRANSCRIPT": {
     "TITLE": "Send conversation transcript",
@@ -688,7 +690,8 @@
       "INTERACTIVE": "Interactive message",
       "FORWARD": "Forward messages",
       "STARRED": "Starred messages",
-      "AI_LOG": "AI agent log"
+      "AI_LOG": "AI agent log",
+      "RETURN_TO_QUEUE_ERROR": "Could not return to the queue"
     },
     "INBOX_TRANSFER": {
       "TITLE": "Move to another channel",

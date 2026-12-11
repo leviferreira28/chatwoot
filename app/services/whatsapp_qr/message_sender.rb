@@ -1,22 +1,45 @@
-# Sends a Chatwoot message through an unofficial WhatsApp session: the text, or each
-# attachment with the text as the caption of the first one. Returns the WhatsApp id of the
-# last message sent.
+# Sends a Chatwoot message through an unofficial WhatsApp session: a reaction, the text,
+# or each attachment with the text as the caption of the first one. A reply quotes the
+# message it answers, as in WhatsApp. Returns the WhatsApp id of the last message sent.
 class WhatsappQr::MessageSender
   pattr_initialize [:connection!, :phone!, :message!]
 
   def perform
+    return send_reaction if interactive.reaction_target
+
     attachments = message.attachments.to_a
-    return client.send_text(number: number, text: Whatsapp::InteractiveMessage.new(message).text) if attachments.empty?
+    return client.send_text(number: number, text: interactive.text, quoted: quoted) if attachments.empty?
 
     attachments.each_with_index.map do |attachment, index|
       client.send_media(
         number: number, url: attachment.download_url, file_type: attachment.file_type,
-        caption: (Whatsapp::InteractiveMessage.new(message).whatsapp_content if index.zero?), filename: attachment.file.filename.to_s
+        caption: (interactive.whatsapp_content if index.zero?), filename: attachment.file.filename.to_s,
+        quoted: (quoted if index.zero?)
       )
     end.last
   end
 
   private
+
+  def interactive
+    @interactive ||= Whatsapp::InteractiveMessage.new(message)
+  end
+
+  def send_reaction
+    target = interactive.reaction_target
+    client.send_reaction(number: number, message_id: target, from_me: sent_by_us?(target), emoji: message.content.to_s)
+  end
+
+  def quoted
+    reply_to = message.content_attributes['in_reply_to_external_id']
+    return if reply_to.blank?
+
+    { id: reply_to, from_me: sent_by_us?(reply_to) }
+  end
+
+  def sent_by_us?(source_id)
+    message.conversation.messages.where(source_id: source_id).where.not(message_type: :incoming).exists?
+  end
 
   def client
     @client ||= connection.client

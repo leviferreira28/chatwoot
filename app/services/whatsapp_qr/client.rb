@@ -4,7 +4,9 @@
 #   create_instance -> instance id, delete_instance, connect(webhook_url:), logged_in?,
 #   qr_code -> image data URL or nil, logout, send_text(number:, text:) -> message id,
 #   send_media(number:, url:, file_type:, caption:, filename:) -> message id,
-#   parse_event(payload) -> WhatsappQr::Event; and, per server, instance_count.
+#   send_reaction(number:, message_id:, from_me:, emoji:), profile_picture_url(number:) -> URL or data URL,
+#   parse_event(payload) -> WhatsappQr::Event; and, per server, instance_count. Text and media
+#   take quoted: { id:, from_me: } to reply to a message. Only Zapo links with a pairing code.
 class WhatsappQr::Client
   TIMEOUT_SECONDS = 30
   MEDIA_MESSAGES = {
@@ -29,6 +31,10 @@ class WhatsappQr::Client
   end
 
   attr_reader :connection
+
+  def pairing_code(phone:)
+    raise WhatsappQr::Error, I18n.t('whatsapp_qr.errors.pairing_unsupported')
+  end
 
   def initialize(connection, provider: connection&.provider)
     @connection = connection

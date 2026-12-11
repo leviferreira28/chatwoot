@@ -38,13 +38,27 @@ class WhatsappQr::EvolutionGoClient < WhatsappQr::Client
     request(:delete, '/instance/logout', key: token)
   end
 
-  def send_text(number:, text:)
-    request(:post, '/send/text', { number: number, text: text }, key: token).dig('data', 'Info', 'ID')
+  def send_text(number:, text:, quoted: nil)
+    payload = { number: number, text: text, quoted: quote(quoted) }.compact
+    request(:post, '/send/text', payload, key: token).dig('data', 'Info', 'ID')
   end
 
-  def send_media(number:, url:, file_type:, caption: nil, filename: nil)
-    payload = { number: number, url: url, type: MEDIA_TYPES.fetch(file_type.to_sym, 'document'), caption: caption, filename: filename }
+  def send_media(number:, url:, file_type:, caption: nil, filename: nil, quoted: nil)
+    payload = {
+      number: number, url: url, type: MEDIA_TYPES.fetch(file_type.to_sym, 'document'), caption: caption, filename: filename,
+      quoted: quote(quoted)
+    }
     request(:post, '/send/media', payload.compact, key: token).dig('data', 'Info', 'ID')
+  end
+
+  def send_reaction(number:, message_id:, emoji:, **)
+    request(:post, '/message/react', { number: number, id: message_id, reaction: emoji }, key: token).dig('data', 'Info', 'ID')
+  end
+
+  # The engine answers with the picture itself, as base64
+  def profile_picture_url(number:)
+    avatar = request(:post, '/user/avatar', { number: number, preview: false }, key: token)['avatar'].presence
+    avatar && "data:image/jpeg;base64,#{avatar}"
   end
 
   def parse_event(payload)
@@ -61,6 +75,10 @@ class WhatsappQr::EvolutionGoClient < WhatsappQr::Client
 
   def token
     connection.instance_token
+  end
+
+  def quote(quoted)
+    quoted.present? ? { messageId: quoted[:id] } : nil
   end
 
   def parse_message(data)

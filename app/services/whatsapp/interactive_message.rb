@@ -9,6 +9,11 @@ class Whatsapp::InteractiveMessage
     data.present? || message.content_type == 'input_select'
   end
 
+  # The WhatsApp id of the message an agent reacted to, for engines with a reaction call
+  def reaction_target
+    data['message_id'].presence if data['type'] == 'reaction'
+  end
+
   def cloud_body
     case data['type']
     when 'cta_url' then interactive('cta_url', action: { name: 'cta_url', parameters: { display_text: data['label'], url: data['url'] } })

@@ -6,7 +6,8 @@ import WhatsappQrAPI from 'dashboard/api/whatsappQr';
 import Button from 'dashboard/components-next/button/Button.vue';
 
 // WhatsApp session of an unofficial inbox: connect shows the QR code to read with the
-// phone (WhatsApp > Linked devices) and refreshes it until the session is connected.
+// phone (WhatsApp > Linked devices) and refreshes it until the session is connected. On
+// Zapo the phone can link with an eight-letter code instead (Link with phone number).
 const props = defineProps({
   inboxId: {
     type: [Number, String],
@@ -28,7 +29,14 @@ const { t } = useI18n();
 const state = ref(null);
 const isNotUnofficial = ref(false);
 const isBusy = ref(false);
+const pairingPhone = ref('');
+const pairingCode = ref('');
 let pollTimer = null;
+
+const canPairWithCode = computed(() => state.value?.provider === 'zapo');
+const formattedPairingCode = computed(() =>
+  pairingCode.value.replace(/(.{4})(?=.)/g, '$1-')
+);
 
 const status = computed(() => state.value?.status || 'disconnected');
 const poweredBy = computed(() => {
@@ -87,6 +95,22 @@ const run = async request => {
 };
 
 const connect = () => run(id => WhatsappQrAPI.connect(id));
+
+const requestPairingCode = async () => {
+  isBusy.value = true;
+  try {
+    const response = await WhatsappQrAPI.pairingCode(
+      props.inboxId,
+      pairingPhone.value.replace(/\D/g, '')
+    );
+    pairingCode.value = response.data.code;
+    poll();
+  } catch (error) {
+    useAlert(error?.response?.data?.message || t('WHATSAPP_QR.ERROR'));
+  } finally {
+    isBusy.value = false;
+  }
+};
 const logout = () => run(id => WhatsappQrAPI.logout(id));
 
 onMounted(poll);
@@ -143,6 +167,43 @@ onBeforeUnmount(stopPolling);
         <span class="text-label-small text-n-slate-11 text-center">
           {{ $t('WHATSAPP_QR.SCAN_HINT') }}
         </span>
+      </div>
+
+      <div
+        v-if="canPairWithCode && status !== 'connected'"
+        class="flex flex-col gap-2 p-3 rounded-lg outline outline-1 -outline-offset-1 outline-n-weak"
+      >
+        <span class="text-label-small text-n-slate-12">
+          {{ $t('WHATSAPP_QR.PAIRING.TITLE') }}
+        </span>
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            v-model="pairingPhone"
+            type="tel"
+            class="!mb-0 max-w-56"
+            :placeholder="$t('WHATSAPP_QR.PAIRING.PHONE_PLACEHOLDER')"
+          />
+          <Button
+            :label="$t('WHATSAPP_QR.PAIRING.REQUEST')"
+            icon="i-lucide-key-round"
+            :is-loading="isBusy"
+            :disabled="!pairingPhone"
+            slate
+            faded
+            sm
+            @click="requestPairingCode"
+          />
+        </div>
+        <div v-if="pairingCode" class="flex flex-col gap-1">
+          <span
+            class="text-2xl font-semibold tracking-[0.3em] text-n-slate-12 tabular-nums"
+          >
+            {{ formattedPairingCode }}
+          </span>
+          <span class="text-label-small text-n-slate-11">
+            {{ $t('WHATSAPP_QR.PAIRING.HINT') }}
+          </span>
+        </div>
       </div>
 
       <div class="flex flex-wrap gap-2">

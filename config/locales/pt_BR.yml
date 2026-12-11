@@ -819,6 +819,8 @@ pt_BR:
     license:
       already_active: 'Este motor já está ativado'
     errors:
+      pairing_unsupported: 'Conectar com código só existe no motor Zapo; use o QR code'
+      pairing_phone: 'Digite o número do WhatsApp com DDI e DDD, só números'
       not_configured: 'O servidor deste motor de WhatsApp não oficial não está configurado: o super admin cadastra em Configurações > Integração > WhatsApp QR Code'
       unreachable: 'Não foi possível falar com o servidor do WhatsApp não oficial: %{error}'
       http: 'O servidor do WhatsApp não oficial respondeu com erro %{code}'

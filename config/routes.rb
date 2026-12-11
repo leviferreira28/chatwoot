@@ -215,6 +215,7 @@ Rails.application.routes.draw do
             end
           end
           resources :supervision_agents, only: [:index]
+          resources :whatsapp_connections, only: [:index]
           resource :painel, only: [:show], controller: 'painel' do
             get :home
           end
@@ -277,6 +278,7 @@ Rails.application.routes.draw do
               resources :scheduled_messages, only: [:index, :create, :destroy]
               resource :forward, only: [:create]
               resource :hold, only: [:create, :destroy]
+              resource :queue_return, only: [:create]
               resources :ai_logs, only: [:index, :create]
               resource :message_marks, only: [:create]
               resource :ask_ai, only: [:create], controller: 'ask_ai'
@@ -444,6 +446,7 @@ Rails.application.routes.draw do
 
             resource :whatsapp_qr_connection, only: [:show], controller: 'inboxes/whatsapp_qr_connections' do
               post :connect
+              post :pairing_code
               delete :logout
             end
             resource :hybrid_mode, only: [:show, :update], controller: 'inboxes/hybrid_modes'

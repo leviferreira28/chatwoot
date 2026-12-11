@@ -3,6 +3,8 @@
 # HubSoft answers 401.
 class Hubsoft::Client
   class Error < StandardError; end
+  # HubSoft answers 200 with status "error" when a search finds nothing
+  class EmptyResult < Error; end
 
   TIMEOUT_SECONDS = 15
   TOKEN_SAFETY_MARGIN = 1.hour
@@ -47,6 +49,7 @@ class Hubsoft::Client
     body = response.parsed_response
     body = {} unless body.is_a?(Hash)
     return body if response.success? && body['status'] != 'error'
+    raise EmptyResult, body['msg'].presence || body['message'].to_s if response.success?
 
     raise Error, body['msg'].presence || body['message'].presence || I18n.t('hubsoft.errors.http', code: response.code)
   end

@@ -65,7 +65,18 @@ Leia junto com o CLAUDE.md. Este arquivo descreve as personalizações da KzNet 
     - **Tour guiado** no primeiro acesso de cada usuário (`ui_settings.kz_tour_done`), com botão "Ver tour" no Início.
 21. Deploy no kzchat2 em 2026-12-11 (00:19): imagem `b7e4886` com o serviço novo `kzchat_zapo-gateway`, migration 20261210140000 aplicada, 299 specs verdes. Backup antes: `/root/backups/kzchat-2026-12-11-0013-before-b7e4886e0.dump` (os backups ficam com chmod 600). A chave ZAPO_API_KEY foi criada pelo deploy.sh no kzchat.env.
     - A fazer: incluir no backup o banco `postgres` usado pelo zapo-gateway para as sessões, quando houver sessões do Zapo.
-22. Pendentes: aparência da tela de login (nível instalação), reiniciar ONU, CRM; ramais e filas do PABX na aba Ramais do softphone (a VMix tem `/api/extensions`, `/api/extensions/status` e `/api/queues`, mas só com o login do painel; aguardando a VMix liberar com token de API).
+22. Lote de 11/12 (estilo ZPRO):
+    - **Anúncio**: a primeira mensagem do cliente com `referral` (Click-to-WhatsApp) marca `additional_attributes.ad_referral`; selo "Anúncio" no cabeçalho, ícone no card e faixa "templates sem custo até" (72 h).
+    - **Atalhos acima da lista**: buscar mensagens, indicador de WhatsApp conectados (`GET whatsapp_connections`, atualiza a cada 60 s), atualizar lista e "só em espera".
+    - **Exportar conversa em PDF** no painel do contato (página de impressão; "Salvar como PDF").
+    - **Resposta citada e reação** nos motores QR (Zapo, Evolution API, Evolution Go): `quoted` no envio e rota de reação; antes a reação ia como texto.
+    - **Deixar pendente / Retornar à fila**: `POST conversations/:id/queue_return` volta para a Espera do time de origem (`additional_attributes.origin_team_id`, o primeiro time da conversa).
+    - **Convidados**: selo "Convidado: Nome" no cabeçalho; dono da conversa/admin encerra o convite e o convidado pode sair.
+    - **HubSoft**: "nenhum cliente" não é mais erro; busca por telefone tenta também sem o nono dígito; o painel mostra a mensagem real do erro.
+    - **Zapo**: conectar com código de pareamento (`POST whatsapp_qr_connection/pairing_code`), além do QR.
+    - **Foto do contato**: contato sem foto ganha a do WhatsApp via sessão QR (a própria ou qualquer conectada da conta, para coexistência), no máximo 1 vez por dia (`WhatsappQr::ContactAvatarService`).
+    - Nome do atendente em todos os cards; painel do contato fecha sozinho em tela pequena ao trocar/sair da conversa; botões ir ao início/fim da conversa; sino de notificações no topo (abre a conversa em Conversas, assim como a página Notificações); hover do menu visível em fundo claro.
+23. Pendentes: aparência da tela de login (nível instalação), reiniciar ONU, CRM; ramais e filas do PABX na aba Ramais do softphone (a VMix tem `/api/extensions`, `/api/extensions/status` e `/api/queues`, mas só com o login do painel; aguardando a VMix liberar com token de API).
 
 ## Chat interno (branch `feat/chat-interno`)
 - Canal geral da conta, grupos e conversas privadas; anexos, lido/não lido, compartilhar conversa pelo número, digitando…, online pelo status do atendente, botão de ligar pro ramal do colega (usa o softphone).

@@ -14,4 +14,8 @@ module WhatsappQr::Jid
   def self.first_phone(*jids)
     jids.flatten.filter_map { |jid| phone(jid) }.first
   end
+
+  def self.from_phone(number)
+    "#{number.to_s.gsub(/\D/, '')}#{PERSONAL_SUFFIX}"
+  end
 end

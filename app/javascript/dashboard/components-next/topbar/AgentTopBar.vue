@@ -6,6 +6,7 @@ import { useInternalChat } from 'dashboard/composables/useInternalChat';
 import { CALL_STATES, CONNECTION_STATES } from 'dashboard/helper/softphone';
 import { useSoundMode } from 'dashboard/composables/useSoundMode';
 import SoundModeMenu from './SoundModeMenu.vue';
+import NotificationBell from './NotificationBell.vue';
 
 // Bar above every dashboard page with the agent's shortcuts: pause, phone and chat
 const { openStartDialog } = useAgentPause();
@@ -71,6 +72,8 @@ const toggleChat = () => {
         {{ $t('AGENT_PAUSE.SHORT_BUTTON') }}
       </span>
     </button>
+
+    <NotificationBell />
 
     <SoundModeMenu />
 

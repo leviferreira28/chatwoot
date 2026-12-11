@@ -1,0 +1,27 @@
+require 'rails_helper'
+
+describe Hubsoft::CustomerLookupService do
+  let(:client) { instance_double(Hubsoft::Client) }
+  let(:contact) { create(:contact, phone_number: '+5575992511474') }
+  let(:conversation) { create(:conversation, account: contact.account, contact: contact) }
+  let(:customer) { { 'id_cliente' => 9, 'nome_razaosocial' => 'Levi', 'servicos' => [] } }
+
+  def search_for(phone)
+    hash_including(busca: 'telefone', termo_busca: phone)
+  end
+
+  it 'tries the number without the ninth digit when HubSoft finds nothing' do
+    allow(client).to receive(:get).with('cliente', search_for('75992511474')).and_raise(Hubsoft::Client::EmptyResult, 'Nenhum cliente')
+    allow(client).to receive(:get).with('cliente', search_for('7592511474')).and_return('clientes' => [customer])
+
+    result = described_class.new(client: client, conversation: conversation).perform
+
+    expect(result.pluck(:name)).to eq(['Levi'])
+  end
+
+  it 'shows an empty list, not an error, when nobody matches' do
+    allow(client).to receive(:get).and_raise(Hubsoft::Client::EmptyResult, 'Nenhum cliente')
+
+    expect(described_class.new(client: client, conversation: conversation).perform).to eq([])
+  end
+end

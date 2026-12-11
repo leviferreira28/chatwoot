@@ -478,7 +478,9 @@
       "DESCRIPTION": "A conversa sai de Andamento e vai para Fechados.",
       "CONFIRM": "Resolver"
     },
-    "MESSAGE_OPTIONS": "Opções da mensagem"
+    "MESSAGE_OPTIONS": "Opções da mensagem",
+    "JUMP_TO_START": "Ir para o início",
+    "JUMP_TO_END": "Ir para o final"
   },
   "EMAIL_TRANSCRIPT": {
     "TITLE": "Enviar transcrição de conversa",
@@ -674,7 +676,8 @@
       "INTERACTIVE": "Mensagem interativa",
       "FORWARD": "Encaminhar mensagens",
       "STARRED": "Mensagens favoritas",
-      "AI_LOG": "Registro do agente de IA"
+      "AI_LOG": "Registro do agente de IA",
+      "RETURN_TO_QUEUE_ERROR": "Não foi possível retornar à fila"
     },
     "INBOX_TRANSFER": {
       "TITLE": "Transferir canal",

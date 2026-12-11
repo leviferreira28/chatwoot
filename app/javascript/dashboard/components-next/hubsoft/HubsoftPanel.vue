@@ -90,7 +90,9 @@ const load = async (search = {}) => {
   } catch (error) {
     customers.value = [];
     errorMessage.value =
-      error?.response?.data?.message || t('HUBSOFT.LOAD_ERROR');
+      error?.response?.data?.error ||
+      error?.response?.data?.message ||
+      t('HUBSOFT.LOAD_ERROR');
   } finally {
     isLoading.value = false;
   }

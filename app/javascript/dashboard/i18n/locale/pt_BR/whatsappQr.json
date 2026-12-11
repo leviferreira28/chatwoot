@@ -39,6 +39,12 @@
       "EVOLUTION_GO": "Evolution Go (recomendado)",
       "EVOLUTION_API": "Evolution API v2",
       "ZAPO": "Zapo (gateway KzNet)"
+    },
+    "PAIRING": {
+      "TITLE": "Ou conecte com código (sem ler QR)",
+      "PHONE_PLACEHOLDER": "Número com DDI e DDD",
+      "REQUEST": "Gerar código",
+      "HINT": "No celular: WhatsApp > Aparelhos conectados > Conectar um aparelho > Conectar com número de telefone, e digite este código."
     }
   },
   "HYBRID_MODE": {

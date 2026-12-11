@@ -29,13 +29,27 @@ class WhatsappQr::ZapoClient < WhatsappQr::Client
     request(:post, "#{instance_path}/logout", key: server_key)
   end
 
-  def send_text(number:, text:)
-    request(:post, "#{instance_path}/send/text", { number: number, text: text }, key: server_key)['id']
+  def send_text(number:, text:, quoted: nil)
+    request(:post, "#{instance_path}/send/text", { number: number, text: text, quoted: quoted }.compact, key: server_key)['id']
   end
 
-  def send_media(number:, url:, file_type:, caption: nil, filename: nil)
-    payload = { number: number, url: url, file_type: file_type.to_s, caption: caption, filename: filename }
+  def send_media(number:, url:, file_type:, caption: nil, filename: nil, quoted: nil)
+    payload = { number: number, url: url, file_type: file_type.to_s, caption: caption, filename: filename, quoted: quoted }
     request(:post, "#{instance_path}/send/media", payload.compact, key: server_key)['id']
+  end
+
+  def send_reaction(number:, message_id:, from_me:, emoji:)
+    payload = { number: number, message_id: message_id, from_me: from_me, emoji: emoji }
+    request(:post, "#{instance_path}/send/reaction", payload, key: server_key)['id']
+  end
+
+  def profile_picture_url(number:)
+    request(:get, "#{instance_path}/profile-picture?number=#{number}", key: server_key)['url'].presence
+  end
+
+  # Eight-letter code the user types in WhatsApp > Linked devices > Link with phone number
+  def pairing_code(phone:)
+    request(:post, "#{instance_path}/pairing-code", { phone: phone }, key: server_key)['code']
   end
 
   def parse_event(payload)

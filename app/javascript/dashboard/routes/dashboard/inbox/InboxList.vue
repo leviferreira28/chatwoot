@@ -170,7 +170,7 @@ const openConversation = async notificationItem => {
     id,
     primaryActorId,
     primaryActorType,
-    primaryActor: { inboxId, id: conversationId },
+    primaryActor: { id: conversationId },
     notificationType,
   } = notificationItem;
 
@@ -191,9 +191,13 @@ const openConversation = async notificationItem => {
     // to update the unread count in the store realtime
     store.dispatch('notifications/unReadCount');
 
+    // Opens the conversation in Conversas, where the agent works on it
     router.push({
-      name: 'inbox_view_conversation',
-      params: { inboxId, type: 'conversation', id: conversationId },
+      name: 'inbox_conversation',
+      params: {
+        accountId: route.params.accountId,
+        conversation_id: conversationId,
+      },
     });
   } catch {
     // error

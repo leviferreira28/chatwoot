@@ -18,6 +18,7 @@ const MAX_BODY_BYTES = 1024 * 1024;
 const MAX_MEDIA_BYTES = 64 * 1024 * 1024;
 const WEBHOOK_TIMEOUT_MS = 15000;
 const RECONNECT_DELAYS_MS = [2000, 5000, 15000, 30000];
+const PAIRING_READY_TIMEOUT_MS = 20000;
 
 if (!API_KEY || !DATABASE_URL) {
   console.error('API_KEY and DATABASE_URL are required');
@@ -43,7 +44,7 @@ const store = createStore({
   },
 });
 
-// id -> { client, status: 'connecting'|'qr'|'open'|'logged_out', qr, phone, attempt, cleanup }
+// id -> { client, status: 'connecting'|'qr'|'open'|'logged_out', qr, phone, attempt, cleanup, pairingReady }
 const sessions = new Map();
 
 const log = (message, extra = {}) => {
@@ -147,12 +148,18 @@ const startSession = async id => {
 
   client.on('auth_qr', async ({ qr }) => {
     session.status = 'qr';
+    session.pairingReady = true;
     session.qr = await QRCode.toDataURL(qr, { margin: 1, width: 300 });
+  });
+
+  client.on('auth_pairing_required', () => {
+    session.pairingReady = true;
   });
 
   client.on('connection', event => {
     if (event.status === 'open') {
       session.status = 'open';
+      session.pairingReady = false;
       session.qr = null;
       session.attempt = 0;
       session.phone = ownPhone(client);
@@ -199,6 +206,20 @@ const requireOpenSession = id => {
   }
   return session;
 };
+
+// The pairing screen is ready once WhatsApp offers a QR code or asks for pairing
+const waitForPairing = async session => {
+  const deadline = Date.now() + PAIRING_READY_TIMEOUT_MS;
+  while (!session.pairingReady) {
+    if (session.status === 'open') throw Object.assign(new Error('WhatsApp is already connected'), { status: 409 });
+    if (Date.now() > deadline) throw Object.assign(new Error('WhatsApp did not offer pairing yet, try again'), { status: 409 });
+    await new Promise(resolve => setTimeout(resolve, 500));
+  }
+};
+
+// A reply to a message: { id, from_me } of the quoted one
+const quoteOption = (number, quoted) =>
+  quoted?.id ? { quote: { key: { id: String(quoted.id), remoteJid: jidFromPhone(number), fromMe: quoted.from_me === true } } } : {};
 
 // ---------- media to send ----------
 
@@ -296,7 +317,11 @@ const routes = [
 
   ['POST', /^\/instances\/([\w-]+)\/send\/text$/, async ({ params: [id], body }) => {
     const session = requireOpenSession(id);
-    const result = await session.client.message.send(jidFromPhone(body.number), { type: 'text', text: String(body.text || '') });
+    const result = await session.client.message.send(
+      jidFromPhone(body.number),
+      { type: 'text', text: String(body.text || '') },
+      quoteOption(body.number, body.quoted)
+    );
     return { id: result.id };
   }],
 
@@ -307,8 +332,37 @@ const routes = [
     const content = { type, media: bytes, mimetype };
     if (body.caption && type !== 'audio') content.caption = body.caption;
     if (type === 'document') content.fileName = body.filename || 'arquivo';
-    const result = await session.client.message.send(jidFromPhone(body.number), content);
+    const result = await session.client.message.send(jidFromPhone(body.number), content, quoteOption(body.number, body.quoted));
     return { id: result.id };
+  }],
+
+  ['POST', /^\/instances\/([\w-]+)\/send\/reaction$/, async ({ params: [id], body }) => {
+    const session = requireOpenSession(id);
+    const jid = jidFromPhone(body.number);
+    const result = await session.client.message.send(jid, {
+      type: 'reaction',
+      emoji: String(body.emoji || ''),
+      target: { remoteJid: jid, id: String(body.message_id), fromMe: body.from_me === true },
+    });
+    return { id: result.id };
+  }],
+
+  ['GET', /^\/instances\/([\w-]+)\/profile-picture$/, async ({ params: [id], query }) => {
+    const session = requireOpenSession(id);
+    try {
+      const picture = await session.client.profile.getProfilePicture(jidFromPhone(query.get('number')), 'image');
+      return { url: picture?.url || null };
+    } catch (error) {
+      // Hidden pictures and numbers without WhatsApp simply have none
+      return { url: null };
+    }
+  }],
+
+  ['POST', /^\/instances\/([\w-]+)\/pairing-code$/, async ({ params: [id], body }) => {
+    const session = sessions.get(id) || (await startSession(id));
+    await waitForPairing(session);
+    const code = await session.client.auth.requestPairingCode(String(body.phone || '').replace(/\D/g, ''));
+    return { code };
   }],
 ];
 
@@ -323,7 +377,7 @@ const server = http.createServer(async (request, response) => {
   try {
     const body = request.method === 'GET' ? {} : await readJson(request);
     const params = pattern.exec(url.pathname).slice(1);
-    send(response, 200, await handler({ params, body }));
+    send(response, 200, await handler({ params, body, query: url.searchParams }));
   } catch (error) {
     log('request failed', { path: url.pathname, error: error.message });
     send(response, error.status || 500, { error: error.message });

@@ -19,6 +19,7 @@ import UnverifiedVisitorBadge from 'dashboard/components-next/Conversation/Unver
 import ContactNotes from './contact/ContactNotes.vue';
 import ConversationInfo from './ConversationInfo.vue';
 import ConversationSummaryCard from './ConversationSummaryCard.vue';
+import ExportConversationButton from './ExportConversationButton.vue';
 import CustomAttributes from './customAttributes/CustomAttributes.vue';
 import SharedFiles from './SharedFiles.vue';
 import Draggable from 'vuedraggable';
@@ -167,6 +168,12 @@ onMounted(() => {
       v-if="currentChat.id"
       :conversation="currentChat"
     />
+    <div v-if="currentChat.id" class="mx-2 mb-3">
+      <ExportConversationButton
+        :conversation="currentChat"
+        :contact-name="contact.name"
+      />
+    </div>
     <div class="px-2 pb-8 list-group">
       <Draggable
         :list="conversationSidebarItems"

@@ -15,6 +15,7 @@ import ChannelIcon from 'dashboard/components-next/icon/ChannelIcon.vue';
 import { useConversationMarks } from 'dashboard/composables/useConversationMarks';
 import { useAdmin } from 'dashboard/composables/useAdmin';
 import { conversationHold } from 'dashboard/helper/conversationHold';
+import AdReferralBadge from './tools/AdReferralBadge.vue';
 
 const props = defineProps({
   chat: { type: Object, required: true },
@@ -199,11 +200,12 @@ watch(
         >
           <span
             v-if="showAssignee && assignee.name"
-            class="text-n-slate-11 text-xs font-medium leading-3 py-0.5 px-0 inline-flex items-center gap-px truncate"
+            :title="assignee.name"
+            class="inline-flex items-center min-w-0 max-w-[8rem] gap-0.5 px-1.5 py-px rounded-md bg-n-slate-4 text-n-slate-12 text-xxs font-medium"
           >
             <Icon
               :icon="isAIAssignee ? 'i-lucide-bot' : 'i-lucide-user-round'"
-              class="size-3 text-n-slate-11 flex-shrink-0"
+              class="size-3 flex-shrink-0"
             />
             <span class="truncate">{{ assignee.name }}</span>
           </span>
@@ -296,6 +298,7 @@ watch(
               <Icon icon="i-lucide-circle-x" class="size-3.5" />
             </button>
           </span>
+          <AdReferralBadge :conversation="chat" icon-only />
           <span
             v-if="hold"
             class="flex items-center text-n-amber-11"

@@ -55,6 +55,21 @@ RSpec.describe 'WhatsApp QR connections API', type: :request do
     expect(response.parsed_body['message']).to eq('boom')
   end
 
+  it 'gives the code to link a Zapo number without the QR code' do
+    connection.update!(provider: 'zapo')
+    base = "http://zapo.test/instances/#{connection.instance_id}"
+    stub_request(:post, "#{base}/connect").to_return(status: 200, body: { ok: true }.to_json, headers: json)
+    stub_request(:get, "#{base}/state").to_return(status: 200, body: { status: 'qr', qr: nil }.to_json, headers: json)
+    stub_request(:post, "#{base}/pairing-code").with(body: { phone: '5575999990000' }.to_json)
+                                              .to_return(status: 200, body: { code: 'ABCD1234' }.to_json, headers: json)
+
+    with_modified_env(ZAPO_URL: 'http://zapo.test', ZAPO_API_KEY: 'zapo-key') do
+      post "#{url}/pairing_code", params: { phone: '+55 (75) 99999-0000' }, headers: admin.create_new_auth_token, as: :json
+    end
+
+    expect(response.parsed_body).to eq('code' => 'ABCD1234')
+  end
+
   it 'is only for administrators' do
     get url, headers: agent.create_new_auth_token, as: :json
 
