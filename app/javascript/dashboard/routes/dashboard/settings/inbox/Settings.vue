@@ -959,7 +959,12 @@ export default {
               'max-w-4xl': !isAWebWidgetInbox,
             }"
           >
-            <div class="flex flex-col gap-1 items-start mb-4">
+            <!-- Only the website widget shows a logo to customers; every other inbox
+                 is shown by its channel icon -->
+            <div
+              v-if="isAWebWidgetInbox"
+              class="flex flex-col gap-1 items-start mb-4"
+            >
               <label class="text-heading-3 text-n-slate-12">
                 {{ $t('INBOX_MGMT.ADD.WEBSITE_CHANNEL.CHANNEL_AVATAR.LABEL') }}
               </label>

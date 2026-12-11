@@ -44,13 +44,25 @@ const providerBrandIconMap = {
   google: 'i-logos-google-gmail',
 };
 
+// Unofficial WhatsApp (QR code) inboxes are API inboxes; their icon shows the engine
+// behind them, in the engine's color, instead of the generic API glyph
+export const WHATSAPP_QR_ENGINE_ICONS = {
+  zapo: { icon: 'i-ph-lightning-fill', color: 'text-n-amber-10' },
+  evolution_api: { icon: 'i-ph-dna-fill', color: 'text-n-iris-10' },
+  evolution_go: { icon: 'i-ph-dna-fill', color: 'text-n-teal-10' },
+};
+
 const resolveInbox = inbox => inbox?.value ?? inbox;
+
+export const whatsappQrEngineIcon = inbox =>
+  WHATSAPP_QR_ENGINE_ICONS[resolveInbox(inbox)?.whatsapp_qr_provider] || null;
 
 export function useChannelIcon(inbox) {
   const channelIcon = computed(() => {
     const inboxDetails = resolveInbox(inbox);
     const type = inboxDetails.channel_type;
-    let icon = channelTypeIconMap[type];
+    let icon =
+      whatsappQrEngineIcon(inboxDetails)?.icon || channelTypeIconMap[type];
 
     if (type === INBOX_TYPES.EMAIL && inboxDetails.provider) {
       if (Object.keys(providerIconMap).includes(inboxDetails.provider)) {
@@ -81,7 +93,8 @@ export function useChannelBrandIcon(inbox) {
   return computed(() => {
     const inboxDetails = resolveInbox(inbox);
     const type = inboxDetails.channel_type;
-    let icon = channelTypeBrandIconMap[type];
+    let icon =
+      whatsappQrEngineIcon(inboxDetails)?.icon || channelTypeBrandIconMap[type];
 
     if (type === INBOX_TYPES.EMAIL && inboxDetails.provider) {
       if (Object.keys(providerBrandIconMap).includes(inboxDetails.provider)) {

@@ -1,4 +1,4 @@
-import { useChannelIcon } from '../provider';
+import { useChannelBrandIcon, useChannelIcon } from '../provider';
 
 describe('useChannelIcon', () => {
   it('returns correct icon for API channel', () => {
@@ -160,5 +160,14 @@ describe('useChannelIcon', () => {
     const inbox = {};
     const { value: icon } = useChannelIcon(inbox);
     expect(icon).toBe('i-ri-global-fill');
+  });
+
+  it('shows the engine of an unofficial WhatsApp (QR code) inbox', () => {
+    const inbox = {
+      channel_type: 'Channel::Api',
+      whatsapp_qr_provider: 'zapo',
+    };
+    expect(useChannelIcon(inbox).value).toBe('i-ph-lightning-fill');
+    expect(useChannelBrandIcon(inbox).value).toBe('i-ph-lightning-fill');
   });
 });

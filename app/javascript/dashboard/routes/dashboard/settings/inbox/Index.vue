@@ -14,7 +14,11 @@ import {
 import ChannelName from './components/ChannelName.vue';
 import ChannelIcon from 'next/icon/ChannelIcon.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
-import { getInboxIdentifier, searchInboxes } from 'dashboard/helper/inbox';
+import {
+  INBOX_TYPES,
+  getInboxIdentifier,
+  searchInboxes,
+} from 'dashboard/helper/inbox';
 
 const IDENTIFIER_SEPARATOR = '·';
 
@@ -133,7 +137,7 @@ const openDelete = inbox => {
         >
           <div class="flex items-center gap-4 min-w-0 flex-1">
             <div
-              v-if="inbox.avatar_url"
+              v-if="inbox.avatar_url && inbox.channel_type === INBOX_TYPES.WEB"
               class="bg-n-alpha-3 rounded-xl size-10 ring ring-n-solid-1 border border-n-strong shadow-sm grid place-items-center"
             >
               <Avatar
@@ -147,7 +151,11 @@ const openDelete = inbox => {
               v-else
               class="size-10 justify-center bg-n-alpha-3 rounded-xl ring ring-n-solid-1 border border-n-strong shadow-sm grid place-items-center"
             >
-              <ChannelIcon class="size-6 text-n-slate-10" :inbox="inbox" />
+              <ChannelIcon
+                class="size-6 text-n-slate-10"
+                :inbox="inbox"
+                use-brand-icon
+              />
             </div>
             <div class="flex flex-col items-start gap-1 min-w-0">
               <span
