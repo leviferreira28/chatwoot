@@ -427,6 +427,35 @@ export default {
       :inbox-id="inbox.id"
     />
     <div v-if="inbox.provider_config">
+      <!-- Any Cloud inbox, embedded signup included: a permanent system user token can
+           replace the one from the signup when Meta refuses it (KzNet) -->
+      <SettingsFieldSection
+        :label="$t('INBOX_MGMT.SETTINGS_POPUP.WHATSAPP_SECTION_UPDATE_TITLE')"
+        :help-text="
+          $t('INBOX_MGMT.SETTINGS_POPUP.WHATSAPP_SECTION_UPDATE_SUBHEADER')
+        "
+      >
+        <div
+          class="flex flex-1 justify-between items-center whatsapp-settings--content"
+        >
+          <woot-input
+            v-model="whatsAppInboxAPIKey"
+            type="text"
+            class="flex-1 mr-2 [&>input]:!mb-0"
+            :placeholder="
+              $t(
+                'INBOX_MGMT.SETTINGS_POPUP.WHATSAPP_SECTION_UPDATE_PLACEHOLDER'
+              )
+            "
+          />
+          <NextButton
+            :disabled="v$.whatsAppInboxAPIKey.$invalid"
+            @click="updateWhatsAppInboxAPIKey"
+          >
+            {{ $t('INBOX_MGMT.SETTINGS_POPUP.WHATSAPP_SECTION_UPDATE_BUTTON') }}
+          </NextButton>
+        </div>
+      </SettingsFieldSection>
       <!-- Embedded Signup Section -->
       <template v-if="isEmbeddedSignupWhatsApp">
         <SettingsFieldSection
@@ -473,35 +502,6 @@ export default {
           "
         >
           <woot-code :script="inbox.provider_config.api_key" />
-        </SettingsFieldSection>
-        <SettingsFieldSection
-          :label="$t('INBOX_MGMT.SETTINGS_POPUP.WHATSAPP_SECTION_UPDATE_TITLE')"
-          :help-text="
-            $t('INBOX_MGMT.SETTINGS_POPUP.WHATSAPP_SECTION_UPDATE_SUBHEADER')
-          "
-        >
-          <div
-            class="flex flex-1 justify-between items-center whatsapp-settings--content"
-          >
-            <woot-input
-              v-model="whatsAppInboxAPIKey"
-              type="text"
-              class="flex-1 mr-2 [&>input]:!mb-0"
-              :placeholder="
-                $t(
-                  'INBOX_MGMT.SETTINGS_POPUP.WHATSAPP_SECTION_UPDATE_PLACEHOLDER'
-                )
-              "
-            />
-            <NextButton
-              :disabled="v$.whatsAppInboxAPIKey.$invalid"
-              @click="updateWhatsAppInboxAPIKey"
-            >
-              {{
-                $t('INBOX_MGMT.SETTINGS_POPUP.WHATSAPP_SECTION_UPDATE_BUTTON')
-              }}
-            </NextButton>
-          </div>
         </SettingsFieldSection>
         <SettingsFieldSection
           v-if="isManualWhatsAppCloud"
