@@ -48,7 +48,12 @@
       "SAVE_ERROR": "Não foi possível salvar o HubSoft",
       "TEST": "Testar conexão",
       "TEST_ERROR": "Não foi possível conectar ao HubSoft",
-      "USAGE_HINT": "O secret e a senha ficam guardados criptografados e não aparecem de novo."
+      "USAGE_HINT": "O secret e a senha ficam guardados criptografados e não aparecem de novo.",
+      "PIX_TITLE": "Chave PIX das faturas",
+      "PIX_NOTE": "A API oficial do WhatsApp só mostra o PIX com o botão \"Copiar código Pix\" se você informar a chave que recebe os pagamentos. Sem ela, o código vai como texto.",
+      "PIX_KEY_TYPE": "Tipo da chave",
+      "PIX_KEY": "Chave PIX",
+      "PIX_KEY_NONE": "Sem chave"
     },
     "APPS": {
       "TITLE": "Outros aplicativos",

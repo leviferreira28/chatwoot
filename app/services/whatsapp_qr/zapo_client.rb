@@ -43,6 +43,10 @@ class WhatsappQr::ZapoClient < WhatsappQr::Client
     request(:post, "#{instance_path}/send/reaction", payload, key: server_key)['id']
   end
 
+  def send_copy_button(number:, text:, label:, code:)
+    request(:post, "#{instance_path}/send/copy", { number: number, text: text, label: label, code: code }, key: server_key)['id']
+  end
+
   def revoke(number:, message_id:)
     request(:post, "#{instance_path}/send/revoke", { number: number, message_id: message_id }, key: server_key)
   end

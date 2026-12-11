@@ -76,6 +76,8 @@ json.line_channel_id resource.channel.try(:line_channel_id) if resource.channel_
 ## Twilio Attributes
 json.messaging_service_sid resource.channel.try(:messaging_service_sid)
 json.phone_number resource.channel.try(:phone_number)
+# Number of the unofficial WhatsApp session of an API inbox, for the call-by-WhatsApp route
+json.whatsapp_qr_phone_number resource.whatsapp_qr_connection&.phone_number if resource.api?
 if resource.sms? && Current.account_user&.administrator?
   json.provider_config resource.channel.provider_config.to_h.slice('account_id', 'application_id', 'client_id')
   json.bandwidth_oauth_enabled resource.channel.oauth?

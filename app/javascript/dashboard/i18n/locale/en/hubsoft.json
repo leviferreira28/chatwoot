@@ -61,7 +61,6 @@
     "SEND_PDF": "Send PDF",
     "COPY_PIX": "Copy PIX",
     "OPEN_PDF": "Open PDF",
-    "PDF_MESSAGE": "Here is your invoice due {date} ({amount}) in PDF:\n{link}",
     "QR_MESSAGE": "PIX QR code for your invoice due {date} ({amount})",
     "NO_CONNECTION_DATA": "No data",
     "TICKETS": "Support tickets",
@@ -77,6 +76,11 @@
     "NO_TICKETS": "No tickets for this service",
     "TICKET_OPENED": "Opened {date} · {user}",
     "SERVICE_ORDER": "Service order {number} · {status}",
-    "PLAN_PRICE": "{plan} · {price}"
+    "PLAN_PRICE": "{plan} · {price}",
+    "PDF_CAPTION": "Here is your invoice due {date} ({amount}).",
+    "REBOOT_CPE": "Restart CPE",
+    "REBOOT_CPE_CONFIRM": "Restart the customer's CPE now? The connection drops for a few minutes.",
+    "REBOOT_CPE_YES": "Restart",
+    "REBOOT_CPE_ERROR": "Could not restart the CPE"
   }
 }

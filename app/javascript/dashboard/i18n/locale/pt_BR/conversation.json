@@ -754,7 +754,7 @@
     "STARRED": {
       "TITLE": "Mensagens favoritas",
       "EMPTY": "Nenhuma mensagem favorita neste atendimento.",
-      "NOT_LOADED": "Mensagem #{id} (role para cima para carregar)"
+      "NOT_LOADED": "Mensagem #{id} (clique para ir até ela)"
     },
     "MESSAGE": {
       "FORWARD": "Encaminhar",
@@ -775,6 +775,8 @@
       "INBOX": "Caixa",
       "PHONE": "Número com DDI e DDD",
       "NAME": "Nome (opcional)",
+      "RESOLVED": "Abrir como resolvido",
+      "RESOLVED_HINT": "Para uma mensagem que não precisa de acompanhamento: o atendimento não fica aberto na lista de ninguém.",
       "HINT": "No WhatsApp oficial, a primeira mensagem fora da janela de 24h precisa ser um template.",
       "ERROR": "Não foi possível iniciar o atendimento"
     }

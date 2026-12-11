@@ -8,6 +8,8 @@
 #  client_secret :text             not null
 #  enabled       :boolean          default(TRUE), not null
 #  password      :text             not null
+#  pix_key       :string
+#  pix_key_type  :string
 #  username      :string           not null
 #  created_at    :datetime         not null
 #  updated_at    :datetime         not null
@@ -19,8 +21,11 @@
 #
 
 # API access to the account's HubSoft ERP (customers, invoices, connection, trust
-# unlock), created by the provider's HubSoft administrator.
+# unlock), created by the provider's HubSoft administrator. The PIX key is the one that
+# receives the invoices, which the official WhatsApp API shows with the PIX code.
 class AccountHubsoftSetting < ApplicationRecord
+  PIX_KEY_TYPES = %w[CNPJ CPF EMAIL PHONE EVP].freeze
+
   belongs_to :account
 
   encrypts :client_secret, :password
@@ -28,6 +33,8 @@ class AccountHubsoftSetting < ApplicationRecord
   validates :account_id, uniqueness: true
   validates :client_id, :client_secret, :username, :password, presence: true
   validate :base_url_uses_https
+  validates :pix_key_type, inclusion: { in: PIX_KEY_TYPES }, allow_blank: true
+  validates :pix_key_type, presence: true, if: -> { pix_key.present? }
 
   def api_url
     base_url.delete_suffix('/')

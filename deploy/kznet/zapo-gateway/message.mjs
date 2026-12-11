@@ -77,3 +77,31 @@ export const fileName = (media, id) => {
   const extension = (media.content?.mimetype || '').split('/')[1]?.split(';')[0];
   return extension ? `${id}.${extension}` : id;
 };
+
+// Text with a button that copies a code (the PIX copy-and-paste), built like Evolution Go
+// builds it so it renders on Android, iPhone and WhatsApp Web: the interactive message
+// inside documentWithCaptionMessage and a random message secret, which iPhones require.
+export const copyButtonMessage = ({ text, label, code, secret, sentAt = Date.now() }) => ({
+  documentWithCaptionMessage: {
+    message: {
+      interactiveMessage: {
+        body: { text: String(text || code) },
+        nativeFlowMessage: {
+          buttons: [
+            {
+              name: 'cta_copy',
+              buttonParamsJson: JSON.stringify({
+                display_text: String(label),
+                id: `copy_${sentAt}`,
+                copy_code: String(code),
+              }),
+            },
+          ],
+          messageParamsJson: JSON.stringify({ from: 'api', templateId: sentAt }),
+          messageVersion: 1,
+        },
+      },
+    },
+  },
+  messageContextInfo: { messageSecret: secret },
+});

@@ -1,8 +1,14 @@
 # Interactive WhatsApp messages written by agents: a link button (cta_url), a location,
-# a request for the customer's location and a reaction to a message, kept in content_attributes['kz_interactive'].
+# a request for the customer's location, a reaction to a message and a PIX code with a
+# copy button, kept in content_attributes['kz_interactive'].
 # Buttons and lists are Chatwoot's own input_select. The official API sends the real
-# interactive message; QR code sessions send the same information as text.
+# interactive message; QR code sessions send the same information as text, except the PIX
+# copy button, which the engines can send.
 class Whatsapp::InteractiveMessage
+  PIX_REFERENCE_PREFIX = 'kzchat-'.freeze
+  # EMV field of the PIX code with the receiver's name
+  PIX_MERCHANT_NAME_FIELD = '59'.freeze
+
   pattr_initialize :message
 
   def interactive?
@@ -14,8 +20,16 @@ class Whatsapp::InteractiveMessage
     data['message_id'].presence if data['type'] == 'reaction'
   end
 
+  # Text and code of a PIX message, for engines that send a copy button
+  def pix_copy
+    return unless data['type'] == 'pix' && data['code'].present?
+
+    { text: body.presence || data['code'], code: data['code'].to_s }
+  end
+
   def cloud_body
     case data['type']
+    when 'pix' then pix_order_details
     when 'cta_url' then interactive('cta_url', action: { name: 'cta_url', parameters: { display_text: data['label'], url: data['url'] } })
     when 'location_request' then interactive('location_request_message', action: { name: 'send_location' })
     when 'location' then { type: 'location', location: location_payload }
@@ -54,6 +68,42 @@ class Whatsapp::InteractiveMessage
 
   def interactive(type, action:)
     { type: 'interactive', interactive: { type: type, body: { text: body.presence || data['label'].to_s }, action: action } }
+  end
+
+  # Simplified order_details with the dynamic PIX code: WhatsApp shows the amount and a
+  # "Copy Pix code" button. It needs the receiver's PIX key; without one the code goes as text.
+  def pix_order_details
+    setting = message.account.hubsoft_setting
+    return if setting&.pix_key.blank? || data['code'].blank?
+
+    interactive('order_details', action: {
+                  name: 'review_and_pay',
+                  parameters: {
+                    reference_id: "#{PIX_REFERENCE_PREFIX}#{message.id}", type: 'digital-goods', payment_type: 'br', currency: 'BRL',
+                    total_amount: { value: (data['amount'].to_f * 100).round, offset: 100 },
+                    payment_settings: [{ type: 'pix_dynamic_code', pix_dynamic_code: pix_dynamic_code(setting) }]
+                  }
+                })
+  end
+
+  def pix_dynamic_code(setting)
+    {
+      code: data['code'], merchant_name: pix_merchant_name.presence || message.account.name,
+      key: setting.pix_key, key_type: setting.pix_key_type
+    }
+  end
+
+  # The PIX code is a list of EMV fields: two-digit id, two-digit length, value
+  def pix_merchant_name
+    code = data['code'].to_s
+    index = 0
+    while index + 4 <= code.length
+      id = code[index, 2]
+      length = code[index + 2, 2].to_i
+      return code[index + 4, length] if id == PIX_MERCHANT_NAME_FIELD
+
+      index += 4 + length
+    end
   end
 
   def location_payload

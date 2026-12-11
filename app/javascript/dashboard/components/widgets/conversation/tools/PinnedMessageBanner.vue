@@ -3,8 +3,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import { useMapGetter, useStore } from 'dashboard/composables/store';
-import { emitter } from 'shared/helpers/mitt';
-import { BUS_EVENTS } from 'shared/constants/busEvents';
+import { useJumpToMessage } from 'dashboard/composables/useJumpToMessage';
 import ConversationToolsAPI from 'dashboard/api/conversationTools';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
 
@@ -12,6 +11,7 @@ import Icon from 'dashboard/components-next/icon/Icon.vue';
 const { t } = useI18n();
 const store = useStore();
 const currentChat = useMapGetter('getSelectedChat');
+const { jumpToMessage } = useJumpToMessage();
 
 const pinnedId = computed(
   () => currentChat.value?.additional_attributes?.pinned_message_id
@@ -23,12 +23,7 @@ const pinnedMessage = computed(() =>
 );
 
 // Scrolls to the pinned message and highlights it, like WhatsApp
-const jump = () => {
-  emitter.emit(BUS_EVENTS.SCROLL_TO_MESSAGE, { messageId: pinnedId.value });
-  const element = document.getElementById(`message${pinnedId.value}`);
-  element?.classList.add('bg-n-alpha-2');
-  setTimeout(() => element?.classList.remove('bg-n-alpha-2'), 2000);
-};
+const jump = () => jumpToMessage(currentChat.value.id, pinnedId.value);
 
 const unpin = async () => {
   const conversationId = currentChat.value.id;

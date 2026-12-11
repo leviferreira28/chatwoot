@@ -121,6 +121,7 @@ en:
       details_too_large: are too large (20 KB at most)
     conversation_tools:
       inbox_not_allowed: You cannot use this inbox
+      search_too_short: Type at least %{min} characters to search
       same_inbox: The conversation is already in this inbox
       no_phone: The contact has no phone number for this inbox
       invalid_phone: Type the number with country and area code, for example +5577999999999
@@ -823,6 +824,7 @@ en:
       too_many_files: 'Send at most %{count} files per message'
       invalid_room_type: 'Room type must be direct or group'
   whatsapp_qr:
+    pix_copy_label: 'Copy PIX code'
     license:
       already_active: 'This engine is already activated'
     errors:
@@ -844,11 +846,18 @@ en:
       http: 'HubSoft answered with error %{code}'
       search: 'Choose a search type (CPF/CNPJ, phone, name or customer code) and type what to look for'
       days: 'Trust unlock must be between 1 and %{max} days'
+      no_cpe: 'This service has no CPE serial (phy_addr) in HubSoft'
+      invoice_not_found: 'The invoice is no longer open in HubSoft'
+      no_pdf: 'HubSoft has no PDF for this invoice'
+      pdf_download: 'Could not download the invoice PDF from HubSoft'
     test:
       success: 'Connected to HubSoft'
     trust_unlock:
       done: 'Trust unlock done'
       activity: '🔓 %{agent} unlocked HubSoft service %{service} in trust for %{days} day(s): %{result}'
+    reboot_cpe:
+      done: 'CPE restart requested'
+      activity: '🔄 %{agent} restarted the CPE of HubSoft service %{service}: %{result}'
     ticket:
       done: 'Ticket opened, protocol %{protocol}'
       activity: '🎫 %{agent} opened HubSoft ticket %{protocol} (%{type}) for service %{service}'

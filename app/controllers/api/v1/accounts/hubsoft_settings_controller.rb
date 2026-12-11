@@ -30,6 +30,6 @@ class Api::V1::Accounts::HubsoftSettingsController < Api::V1::Accounts::BaseCont
   end
 
   def setting_params
-    params.require(:hubsoft_setting).permit(:enabled, :base_url, :client_id, :client_secret, :username, :password)
+    params.require(:hubsoft_setting).permit(:enabled, :base_url, :client_id, :client_secret, :username, :password, :pix_key, :pix_key_type)
   end
 end

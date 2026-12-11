@@ -768,7 +768,7 @@
     "STARRED": {
       "TITLE": "Starred messages",
       "EMPTY": "No starred messages in this conversation.",
-      "NOT_LOADED": "Message #{id} (scroll up to load it)"
+      "NOT_LOADED": "Message #{id} (click to go to it)"
     },
     "MESSAGE": {
       "FORWARD": "Forward",
@@ -789,6 +789,8 @@
       "INBOX": "Inbox",
       "PHONE": "Number with country and area code",
       "NAME": "Name (optional)",
+      "RESOLVED": "Open as resolved",
+      "RESOLVED_HINT": "For a message that needs no follow-up: the conversation does not stay open in anyone's list.",
       "HINT": "On the official WhatsApp, the first message outside the 24 hour window must be a template.",
       "ERROR": "Could not start the conversation"
     }

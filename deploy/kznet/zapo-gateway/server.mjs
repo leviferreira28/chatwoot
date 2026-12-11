@@ -3,12 +3,12 @@
 // webhook. Sessions live in postgres (zapo's store plus a small instance table) and are
 // resumed when the gateway starts.
 import http from 'node:http';
-import { randomUUID, timingSafeEqual } from 'node:crypto';
+import { randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import pg from 'pg';
 import QRCode from 'qrcode';
 import { createStore, downloadMediaMessage, WaClient } from 'zapo-js';
 import { createPostgresStore } from '@zapo-js/store-postgres';
-import { describeIncoming, fileName, jidFromPhone, phoneFromJid } from './message.mjs';
+import { copyButtonMessage, describeIncoming, fileName, jidFromPhone, phoneFromJid } from './message.mjs';
 
 const PORT = Number(process.env.PORT || 8080);
 const API_KEY = process.env.API_KEY;
@@ -359,6 +359,18 @@ const routes = [
       emoji: String(body.emoji || ''),
       target: { remoteJid: jid, id: String(body.message_id), fromMe: body.from_me === true },
     });
+    return { id: result.id };
+  }],
+
+  ['POST', /^\/instances\/([\w-]+)\/send\/copy$/, async ({ params: [id], body }) => {
+    const session = requireOpenSession(id);
+    const content = copyButtonMessage({
+      text: body.text,
+      label: body.label,
+      code: body.code,
+      secret: randomBytes(32),
+    });
+    const result = await session.client.message.send(jidFromPhone(body.number), content);
     return { id: result.id };
   }],
 

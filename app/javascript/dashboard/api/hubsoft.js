@@ -48,6 +48,22 @@ class HubsoftAPI extends ApiClient {
     });
   }
 
+  sendInvoicePdf({ serviceId, invoiceId, conversationId, caption }) {
+    return axios.post(`${this.url}/send_invoice_pdf`, {
+      service_id: serviceId,
+      invoice_id: invoiceId,
+      conversation_id: conversationId,
+      caption,
+    });
+  }
+
+  rebootCpe({ serviceId, conversationId }) {
+    return axios.post(`${this.url}/reboot_cpe`, {
+      service_id: serviceId,
+      conversation_id: conversationId,
+    });
+  }
+
   trustUnlock({ serviceId, days, conversationId }) {
     return axios.post(`${this.url}/trust_unlock`, {
       service_id: serviceId,

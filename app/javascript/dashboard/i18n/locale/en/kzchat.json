@@ -37,7 +37,20 @@
     "RETURN_TO_QUEUE": "Return to the queue",
     "TRANSFER": "Transfer to a user or team",
     "TO_BOT": "Hand to the bot",
-    "FORWARD": "Forward messages",
-    "SCHEDULE": "Schedule a message"
+    "SCHEDULE": "Schedule a message",
+    "SEARCH": "Search the conversation",
+    "CALL": "Call the customer",
+    "CALL_PHONE": "Call by phone",
+    "CALL_WHATSAPP": "Call on WhatsApp"
+  },
+  "CONVERSATION_SEARCH": {
+    "PLACEHOLDER": "Search text in the messages",
+    "CLOSE": "Close search",
+    "SEARCHING": "Searching…",
+    "EMPTY": "No message with this text",
+    "ERROR": "Could not search the messages",
+    "TOO_OLD": "The message is too far back to show; scroll up to reach it",
+    "CUSTOMER": "Customer",
+    "AGENT": "Agent"
   }
 }

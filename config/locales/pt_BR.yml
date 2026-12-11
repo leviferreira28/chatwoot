@@ -99,6 +99,7 @@ pt_BR:
       details_too_large: estão grandes demais (no máximo 20 KB)
     conversation_tools:
       inbox_not_allowed: Você não tem acesso a esta caixa
+      search_too_short: Digite pelo menos %{min} caracteres para buscar
       same_inbox: O atendimento já está nesta caixa
       no_phone: O contato não tem telefone para esta caixa
       invalid_phone: Digite o número com DDI e DDD, por exemplo +5577999999999
@@ -816,6 +817,7 @@ pt_BR:
       image_too_big: 'As imagens devem ter até 1 MB'
       image_type: 'Use uma imagem PNG, JPEG ou WebP'
   whatsapp_qr:
+    pix_copy_label: 'Copiar código PIX'
     license:
       already_active: 'Este motor já está ativado'
     errors:
@@ -837,11 +839,18 @@ pt_BR:
       http: 'O HubSoft respondeu com erro %{code}'
       search: 'Escolha o tipo de busca (CPF/CNPJ, telefone, nome ou código do cliente) e digite o que procurar'
       days: 'O desbloqueio em confiança deve ser de 1 a %{max} dias'
+      no_cpe: 'Este serviço não tem o serial da CPE (phy_addr) no HubSoft'
+      invoice_not_found: 'A fatura não está mais em aberto no HubSoft'
+      no_pdf: 'O HubSoft não tem PDF para esta fatura'
+      pdf_download: 'Não foi possível baixar o PDF da fatura no HubSoft'
     test:
       success: 'Conectado ao HubSoft'
     trust_unlock:
       done: 'Desbloqueio em confiança realizado'
       activity: '🔓 %{agent} fez desbloqueio em confiança do serviço %{service} do HubSoft por %{days} dia(s): %{result}'
+    reboot_cpe:
+      done: 'Reinício da CPE solicitado'
+      activity: '🔄 %{agent} reiniciou a CPE do serviço %{service} do HubSoft: %{result}'
     ticket:
       done: 'Atendimento aberto, protocolo %{protocol}'
       activity: '🎫 %{agent} abriu o atendimento %{protocol} (%{type}) no HubSoft para o serviço %{service}'

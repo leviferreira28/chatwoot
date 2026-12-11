@@ -37,7 +37,20 @@
     "RETURN_TO_QUEUE": "Retornar à fila",
     "TRANSFER": "Transferir para usuário ou time",
     "TO_BOT": "Enviar para o robô",
-    "FORWARD": "Encaminhar mensagens",
-    "SCHEDULE": "Agendar mensagem"
+    "SCHEDULE": "Agendar mensagem",
+    "SEARCH": "Buscar na conversa",
+    "CALL": "Ligar para o cliente",
+    "CALL_PHONE": "Ligar pelo telefone",
+    "CALL_WHATSAPP": "Ligar pelo WhatsApp"
+  },
+  "CONVERSATION_SEARCH": {
+    "PLACEHOLDER": "Buscar texto nas mensagens",
+    "CLOSE": "Fechar busca",
+    "SEARCHING": "Buscando…",
+    "EMPTY": "Nenhuma mensagem com esse texto",
+    "ERROR": "Não foi possível buscar nas mensagens",
+    "TOO_OLD": "A mensagem é muito antiga para mostrar; role para cima até ela",
+    "CUSTOMER": "Cliente",
+    "AGENT": "Atendente"
   }
 }

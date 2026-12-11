@@ -3,7 +3,8 @@ class Api::V1::Accounts::QuickConversationsController < Api::V1::Accounts::BaseC
   def create
     inbox = Current.account.inboxes.find(params.require(:inbox_id))
     conversation = ConversationTools::QuickStartService.new(
-      account: Current.account, inbox: inbox, user: Current.user, phone: params.require(:phone_number), name: params[:name]
+      account: Current.account, inbox: inbox, user: Current.user, phone: params.require(:phone_number), name: params[:name],
+      resolved: ActiveModel::Type::Boolean.new.cast(params[:resolved]) || false
     ).perform
     render json: { id: conversation.display_id }
   end

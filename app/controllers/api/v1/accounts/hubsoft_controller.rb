@@ -1,14 +1,13 @@
 # HubSoft data for the conversation panel: the contact's customers and services,
-# invoices of a service, trust unlock and support tickets (atendimentos). Available to
-# every agent of the account.
+# invoices of a service (sent as text, PIX or PDF), trust unlock, CPE restart and support
+# tickets (atendimentos). Available to every agent of the account.
 class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
   MAX_TRUST_UNLOCK_DAYS = 7
-  INVOICE_LIMIT = 12
   TICKET_LIMIT = 10
   TICKET_TYPES_CACHE_TTL = 10.minutes
 
   before_action :fetch_setting, except: [:status]
-  before_action :fetch_conversation, only: [:customers, :trust_unlock, :create_ticket]
+  before_action :fetch_conversation, only: [:customers, :trust_unlock, :create_ticket, :reboot_cpe, :send_invoice_pdf]
   before_action :validate_search, only: [:customers]
 
   def customers
@@ -19,9 +18,23 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
   end
 
   def invoices
-    response = client.get('cliente/financeiro', busca: 'id_cliente_servico', termo_busca: params.require(:service_id).to_i,
-                                                apenas_pendente: 'sim', limit: INVOICE_LIMIT)
-    render json: { payload: Array(response['faturas']).map { |invoice| present_invoice(invoice) } }
+    render json: { payload: client.open_invoices(params.require(:service_id)).map { |invoice| present_invoice(invoice) } }
+  end
+
+  def send_invoice_pdf
+    params.require(:conversation_id)
+    Hubsoft::SendInvoicePdfService.new(
+      client: client, user: Current.user, conversation: @conversation, service_id: params.require(:service_id).to_i,
+      invoice_id: params.require(:invoice_id).to_i, caption: params[:caption]
+    ).perform
+    head :ok
+  end
+
+  def reboot_cpe
+    message = Hubsoft::RebootCpeService.new(
+      client: client, user: Current.user, service_id: params.require(:service_id).to_i, conversation: @conversation
+    ).perform
+    render json: { message: message }
   end
 
   def trust_unlock

@@ -61,7 +61,6 @@
     "SEND_PDF": "Enviar PDF",
     "COPY_PIX": "Copiar PIX",
     "OPEN_PDF": "Abrir PDF",
-    "PDF_MESSAGE": "Segue sua fatura com vencimento em {date} ({amount}) em PDF:\n{link}",
     "QR_MESSAGE": "QR Code PIX da sua fatura com vencimento em {date} ({amount})",
     "NO_CONNECTION_DATA": "Sem dados",
     "TICKETS": "Chamados de suporte",
@@ -77,6 +76,11 @@
     "NO_TICKETS": "Nenhum chamado para este serviço",
     "TICKET_OPENED": "Aberto em {date} · {user}",
     "SERVICE_ORDER": "OS {number} · {status}",
-    "PLAN_PRICE": "{plan} · {price}"
+    "PLAN_PRICE": "{plan} · {price}",
+    "PDF_CAPTION": "Segue sua fatura com vencimento em {date} ({amount}).",
+    "REBOOT_CPE": "Reiniciar CPE",
+    "REBOOT_CPE_CONFIRM": "Reiniciar a CPE do cliente agora? A conexão cai por alguns minutos.",
+    "REBOOT_CPE_YES": "Reiniciar",
+    "REBOOT_CPE_ERROR": "Não foi possível reiniciar a CPE"
   }
 }

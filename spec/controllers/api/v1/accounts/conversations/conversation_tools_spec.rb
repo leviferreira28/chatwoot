@@ -95,6 +95,13 @@ RSpec.describe 'Conversation tools', type: :request do
       expect(created.assignee).to eq(agent)
     end
 
+    it 'opens the new conversation already resolved when asked' do
+      post url, params: { inbox_id: inbox.id, phone_number: '+5577999991234', resolved: true }, headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:ok)
+      expect(account.conversations.find_by(display_id: response.parsed_body['id'])).to be_resolved
+    end
+
     it 'reuses the open conversation of a known number' do
       conversation
 
@@ -146,4 +153,27 @@ RSpec.describe 'Conversation tools', type: :request do
       expect(response.parsed_body['message']).to eq('O cliente quer saber o valor da fatura.')
     end
   end
+
+  describe 'message search' do
+    it 'finds the customer and agent messages with the text, latest first' do
+      older = create(:message, conversation: conversation, account: account, inbox: inbox, message_type: :incoming,
+                               content: 'Minha internet caiu', created_at: 2.hours.ago)
+      newer = create(:message, conversation: conversation, account: account, inbox: inbox, message_type: :outgoing,
+                               content: 'Vou verificar sua INTERNET', created_at: 1.hour.ago)
+      create(:message, conversation: conversation, account: account, inbox: inbox, message_type: :activity, content: 'internet')
+      create(:message, account: account, inbox: inbox, message_type: :incoming, content: 'internet de outro atendimento')
+
+      get "#{base_url}/message_search", params: { q: 'internet' }, headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:ok)
+      expect(response.parsed_body['payload'].pluck('id')).to eq([newer.id, older.id])
+    end
+
+    it 'asks for at least two characters' do
+      get "#{base_url}/message_search", params: { q: 'a' }, headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:unprocessable_entity)
+    end
+  end
 end
+

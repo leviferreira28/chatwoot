@@ -18,6 +18,7 @@ const dialogRef = ref(null);
 const inboxId = ref(null);
 const phoneNumber = ref('');
 const name = ref('');
+const startResolved = ref(false);
 const isSaving = ref(false);
 
 const digits = computed(() => phoneNumber.value.replace(/\D/g, ''));
@@ -27,6 +28,7 @@ const open = () => {
   inboxId.value = inboxes.value[0]?.id || null;
   phoneNumber.value = '';
   name.value = '';
+  startResolved.value = false;
   dialogRef.value.open();
 };
 
@@ -37,6 +39,7 @@ const start = async () => {
       inboxId: inboxId.value,
       phoneNumber: `+${digits.value}`,
       name: name.value.trim(),
+      resolved: startResolved.value,
     });
     dialogRef.value.close();
     router.push(
@@ -86,6 +89,15 @@ defineExpose({ open });
       <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
         {{ $t('CONVERSATION_TOOLS.QUICK_START.NAME') }}
         <input v-model="name" class="!mb-0" />
+      </label>
+      <label class="flex items-start gap-2 text-label-small text-n-slate-12">
+        <input v-model="startResolved" type="checkbox" class="!mb-0 mt-0.5" />
+        <span class="flex flex-col">
+          {{ $t('CONVERSATION_TOOLS.QUICK_START.RESOLVED') }}
+          <span class="text-n-slate-11">
+            {{ $t('CONVERSATION_TOOLS.QUICK_START.RESOLVED_HINT') }}
+          </span>
+        </span>
       </label>
       <p class="mb-0 text-label-small text-n-slate-11">
         {{ $t('CONVERSATION_TOOLS.QUICK_START.HINT') }}

@@ -48,7 +48,12 @@
       "SAVE_ERROR": "Could not save HubSoft",
       "TEST": "Test connection",
       "TEST_ERROR": "Could not connect to HubSoft",
-      "USAGE_HINT": "The secret and password are stored encrypted and never shown again."
+      "USAGE_HINT": "The secret and password are stored encrypted and never shown again.",
+      "PIX_TITLE": "PIX key for invoices",
+      "PIX_NOTE": "The official WhatsApp API shows the PIX code with a \"Copy Pix code\" button only with the key that receives the payments. Without it, the code goes as text.",
+      "PIX_KEY_TYPE": "Key type",
+      "PIX_KEY": "PIX key",
+      "PIX_KEY_NONE": "No key"
     },
     "APPS": {
       "TITLE": "Other apps",

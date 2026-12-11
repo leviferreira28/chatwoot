@@ -196,6 +196,8 @@ Rails.application.routes.draw do
               get :tickets
               get :ticket_types
               post :create_ticket
+              post :reboot_cpe
+              post :send_invoice_pdf
             end
           end
           resource :copilot_setting, only: [:show, :update]
@@ -281,6 +283,7 @@ Rails.application.routes.draw do
               resource :queue_return, only: [:create]
               resources :ai_logs, only: [:index, :create]
               resource :message_marks, only: [:create]
+              resource :message_search, only: [:show]
               resource :ask_ai, only: [:create], controller: 'ask_ai'
               resource :suggestions, only: [] do
                 get :labels

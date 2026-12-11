@@ -1,11 +1,12 @@
-# Sends a Chatwoot message through an unofficial WhatsApp session: a reaction, the text,
-# or each attachment with the text as the caption of the first one. A reply quotes the
+# Sends a Chatwoot message through an unofficial WhatsApp session: a reaction, a PIX code
+# with a copy button, the text, or each attachment with the text as the caption of the first one. A reply quotes the
 # message it answers, as in WhatsApp. Returns the WhatsApp id of the last message sent.
 class WhatsappQr::MessageSender
   pattr_initialize [:connection!, :phone!, :message!]
 
   def perform
     return send_reaction if interactive.reaction_target
+    return send_pix_copy if interactive.pix_copy
 
     attachments = message.attachments.to_a
     return client.send_text(number: number, text: interactive.text, quoted: quoted) if attachments.empty?
@@ -28,6 +29,11 @@ class WhatsappQr::MessageSender
   def send_reaction
     target = interactive.reaction_target
     client.send_reaction(number: number, message_id: target, from_me: sent_by_us?(target), emoji: message.content.to_s)
+  end
+
+  def send_pix_copy
+    pix = interactive.pix_copy
+    client.send_copy_button(number: number, text: pix[:text], label: I18n.t('whatsapp_qr.pix_copy_label'), code: pix[:code])
   end
 
   def quoted

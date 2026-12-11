@@ -46,3 +46,8 @@ export const isOverdue = invoice =>
   String(invoice?.status || '')
     .toLowerCase()
     .startsWith('vencid');
+
+// Suspended services (suspenso_debito, suspenso_parcialmente, suspenso_pedido_cliente)
+// are the ones the trust unlock releases
+export const isSuspended = service =>
+  String(service?.status_key || '').includes('suspen');

@@ -65,6 +65,11 @@ class WhatsappQr::EvolutionApiClient < WhatsappQr::Client
     request(:post, "/message/sendReaction/#{name}", payload, key: server_key).dig('key', 'id')
   end
 
+  def send_copy_button(number:, text:, label:, code:)
+    payload = { number: number, title: label, description: text, buttons: [{ type: 'copy', displayText: label, copyCode: code }] }
+    request(:post, "/message/sendButtons/#{name}", payload, key: server_key).dig('key', 'id')
+  end
+
   def revoke(number:, message_id:)
     request(:delete, "/chat/deleteMessageForEveryone/#{name}",
             { id: message_id, remoteJid: WhatsappQr::Jid.from_phone(number), fromMe: true }, key: server_key)

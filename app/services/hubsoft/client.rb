@@ -7,6 +7,7 @@ class Hubsoft::Client
   class EmptyResult < Error; end
 
   TIMEOUT_SECONDS = 15
+  INVOICE_LIMIT = 12
   TOKEN_SAFETY_MARGIN = 1.hour
 
   def initialize(setting)
@@ -19,6 +20,12 @@ class Hubsoft::Client
 
   def post(path, body = {})
     request(:post, path, { body: body.to_json })
+  end
+
+  # Unpaid invoices of one service, newest HubSoft order
+  def open_invoices(service_id)
+    Array(get('cliente/financeiro', busca: 'id_cliente_servico', termo_busca: service_id.to_i, apenas_pendente: 'sim',
+                                    limit: INVOICE_LIMIT)['faturas'])
   end
 
   def fetch_token!

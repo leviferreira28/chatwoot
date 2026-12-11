@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_10_140000) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_11_150352) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -49,6 +49,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_10_140000) do
     t.text "password", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "pix_key"
+    t.string "pix_key_type"
     t.index ["account_id"], name: "index_account_hubsoft_settings_on_account_id", unique: true
   end
 

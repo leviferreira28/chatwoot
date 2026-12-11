@@ -11,11 +11,13 @@ import {
   formatCurrency,
   formatDueDate,
   isOverdue,
+  isSuspended,
 } from 'dashboard/helper/hubsoft';
 import Button from 'dashboard/components-next/button/Button.vue';
 
 // Open invoices of the service with everything the agent sends or copies for the
-// customer (boleto, PIX, QR code, PDF), plus the payment promise (trust unlock).
+// customer (boleto, PIX with a copy button, QR code, the PDF file), plus the payment
+// promise (trust unlock) while the service is suspended.
 const props = defineProps({
   service: {
     type: Object,
@@ -35,6 +37,7 @@ const { copy } = useClipboard();
 const invoices = ref([]);
 const isLoadingInvoices = ref(false);
 const isUnlocking = ref(false);
+const sendingPdfId = ref(null);
 const unlockDays = ref(TRUST_UNLOCK_DAYS[0]);
 const showUnlock = ref(false);
 
@@ -64,12 +67,13 @@ const invoiceDetails = invoice => ({
   amount: formatCurrency(invoice.amount),
 });
 
-const sendToCustomer = async ({ message, files }) => {
+const sendToCustomer = async ({ message, files, contentAttributes }) => {
   try {
     await MessageAPI.create({
       conversationId: props.conversationId,
       message,
       files,
+      contentAttributes,
       private: false,
     });
     useAlert(t('HUBSOFT.SENT'));
@@ -87,21 +91,45 @@ const sendBoleto = invoice =>
     }),
   });
 
+// WhatsApp shows the code with a "copy" button (order details on the official API,
+// a copy button on the QR code engines); other channels get the text
 const sendPix = invoice =>
   sendToCustomer({
     message: t('HUBSOFT.PIX_MESSAGE', {
       ...invoiceDetails(invoice),
       pix: invoice.pix,
     }),
+    contentAttributes: {
+      kz_interactive: {
+        type: 'pix',
+        code: invoice.pix,
+        amount: Number(invoice.amount) || 0,
+        invoice_id: invoice.id,
+      },
+    },
   });
 
-const sendPdf = invoice =>
-  sendToCustomer({
-    message: t('HUBSOFT.PDF_MESSAGE', {
-      ...invoiceDetails(invoice),
-      link: invoice.link,
-    }),
-  });
+// The server downloads the PDF from HubSoft and sends it as a file
+const sendPdf = async invoice => {
+  sendingPdfId.value = invoice.id;
+  try {
+    await HubsoftAPI.sendInvoicePdf({
+      serviceId: props.service.id,
+      invoiceId: invoice.id,
+      conversationId: props.conversationId,
+      caption: t('HUBSOFT.PDF_CAPTION', invoiceDetails(invoice)),
+    });
+    useAlert(t('HUBSOFT.SENT'));
+  } catch (error) {
+    useAlert(
+      error?.response?.data?.error ||
+        error?.response?.data?.message ||
+        t('HUBSOFT.SEND_ERROR')
+    );
+  } finally {
+    sendingPdfId.value = null;
+  }
+};
 
 // The QR code goes as an image so the customer can pay from another phone
 const sendPixQrCode = async invoice => {
@@ -162,6 +190,7 @@ watch(
 <template>
   <div class="flex flex-col gap-3">
     <Button
+      v-if="isSuspended(service)"
       :label="$t('HUBSOFT.PAYMENT_PROMISE')"
       icon="i-lucide-handshake"
       :variant="showUnlock ? 'faded' : 'solid'"
@@ -170,7 +199,7 @@ watch(
       @click="showUnlock = !showUnlock"
     />
     <div
-      v-if="showUnlock"
+      v-if="showUnlock && isSuspended(service)"
       class="flex flex-col gap-2 p-2 rounded-md bg-n-amber-9/10"
     >
       <span class="text-label-small text-n-amber-11">
@@ -273,6 +302,7 @@ watch(
           v-if="invoice.link"
           :label="$t('HUBSOFT.SEND_PDF')"
           icon="i-lucide-file-text"
+          :is-loading="sendingPdfId === invoice.id"
           xs
           @click="sendPdf(invoice)"
         />

@@ -46,4 +46,35 @@ RSpec.describe Whatsapp::InteractiveMessage do
 
     expect(described_class.new(signed).text).to eq("*Ângelo:*\nPor nada!")
   end
+
+  context 'with a PIX code' do
+    let(:pix_code) { '00020101021226180014br.gov.bcb.pix53039865802BR5918KZNET_TELECOM_LTDA6015Feira_de_Santan6304ABCD' }
+    let(:interactive) { { 'type' => 'pix', 'code' => pix_code, 'amount' => 50.5, 'invoice_id' => 5 } }
+
+    around do |example|
+      key_provider = ActiveRecord::Encryption::KeyProvider.new([ActiveRecord::Encryption::Key.new('hubsoft-setting-test-key-32-byte')])
+      ActiveRecord::Encryption.with_encryption_context(key_provider: key_provider) { example.run }
+    end
+
+    it 'gives the engines the text and the code for a copy button' do
+      expect(described_class.new(message).pix_copy).to eq(text: 'Veja sua fatura', code: pix_code)
+    end
+
+    it 'goes as text on the official API while the account has no PIX key' do
+      expect(described_class.new(message).cloud_body).to be_nil
+    end
+
+    it 'sends order details with the copy-and-paste code once the PIX key is set' do
+      account.create_hubsoft_setting!(base_url: 'https://api.kz.hubsoft.com.br', client_id: '89', client_secret: 'secret',
+                                      username: 'api@kz', password: 'pass', pix_key: '12345678000199', pix_key_type: 'CNPJ')
+      message.save!
+
+      parameters = described_class.new(message).cloud_body.dig(:interactive, :action, :parameters)
+      expect(parameters).to include(reference_id: "kzchat-#{message.id}", currency: 'BRL', total_amount: { value: 5050, offset: 100 })
+      expect(parameters[:payment_settings].first[:pix_dynamic_code]).to eq(
+        code: pix_code, merchant_name: 'KZNET_TELECOM_LTDA', key: '12345678000199', key_type: 'CNPJ'
+      )
+    end
+  end
 end
+

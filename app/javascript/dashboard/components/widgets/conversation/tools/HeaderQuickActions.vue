@@ -1,18 +1,62 @@
 <script setup>
 import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { emitter } from 'shared/helpers/mitt';
+import { useMapGetter } from 'dashboard/composables/store';
 import { useConversationQueueActions } from 'dashboard/composables/useConversationQueueActions';
+import { useSoftphone } from 'dashboard/composables/useSoftphone';
+import { sipDialNumber, whatsappDialNumber } from 'dashboard/helper/softphone';
 import { CONVERSATION_TOOL_EVENT, CONVERSATION_TOOLS } from './events';
 import TransferConversationDialog from '../TransferConversationDialog.vue';
+import ConversationMessageSearch from './ConversationMessageSearch.vue';
 
-// Shortcuts in the conversation header, like ZPRO's: return to the queue, transfer,
-// hand to the bot, forward and schedule a message
+// Shortcuts in the conversation header, like ZPRO's: search the messages, call the
+// customer, return to the queue, transfer, hand to the bot and schedule a message
 const props = defineProps({
   conversation: { type: Object, required: true },
 });
 
+const { t } = useI18n();
 const { returnToQueue, handToBot } = useConversationQueueActions();
+const { isRegistered, call } = useSoftphone();
+const getInbox = useMapGetter('inboxes/getInbox');
 const transferRef = ref(null);
+const showSearch = ref(false);
+const showCallMenu = ref(false);
+
+const customerPhone = computed(
+  () => props.conversation.meta?.sender?.phone_number || ''
+);
+const channelNumber = computed(() => {
+  const inbox = getInbox.value(props.conversation.inbox_id) || {};
+  return inbox.phone_number || inbox.whatsapp_qr_phone_number || '';
+});
+// Ways to call the customer through the agent's extension: the phone line, and the
+// customer's WhatsApp through the PBX route of this conversation's channel
+const callOptions = computed(() =>
+  [
+    {
+      key: 'CALL_PHONE',
+      label: t('HEADER_QUICK_ACTIONS.CALL_PHONE'),
+      icon: 'i-lucide-phone',
+      number: sipDialNumber(customerPhone.value),
+    },
+    {
+      key: 'CALL_WHATSAPP',
+      label: t('HEADER_QUICK_ACTIONS.CALL_WHATSAPP'),
+      icon: 'i-ri-whatsapp-line',
+      number: whatsappDialNumber(customerPhone.value, channelNumber.value),
+    },
+  ].filter(option => option.number)
+);
+const canCall = computed(
+  () => isRegistered.value && callOptions.value.length > 0
+);
+
+const dial = number => {
+  showCallMenu.value = false;
+  call(number);
+};
 
 const isOpen = computed(() => props.conversation.status !== 'resolved');
 
@@ -37,15 +81,6 @@ const actions = computed(() =>
       run: () => handToBot(props.conversation),
     },
     {
-      key: 'FORWARD',
-      icon: 'i-lucide-share-2',
-      visible: true,
-      run: () =>
-        emitter.emit(CONVERSATION_TOOL_EVENT, {
-          tool: CONVERSATION_TOOLS.FORWARD,
-        }),
-    },
-    {
       key: 'SCHEDULE',
       icon: 'i-lucide-calendar-clock',
       visible: isOpen.value,
@@ -59,7 +94,52 @@ const actions = computed(() =>
 </script>
 
 <template>
-  <div class="flex items-center gap-0.5">
+  <div class="relative flex items-center gap-0.5">
+    <button
+      v-tooltip.bottom="$t('HEADER_QUICK_ACTIONS.SEARCH')"
+      type="button"
+      class="grid place-content-center size-8 rounded-lg text-n-slate-11 hover:text-n-slate-12 hover:bg-n-alpha-2"
+      :class="{ 'bg-n-alpha-2 text-n-slate-12': showSearch }"
+      :aria-label="$t('HEADER_QUICK_ACTIONS.SEARCH')"
+      @click="showSearch = !showSearch"
+    >
+      <span class="size-4 i-lucide-search" />
+    </button>
+    <div
+      v-if="canCall"
+      v-on-clickaway="() => (showCallMenu = false)"
+      class="relative"
+    >
+      <button
+        v-tooltip.bottom="$t('HEADER_QUICK_ACTIONS.CALL')"
+        type="button"
+        class="grid place-content-center size-8 rounded-lg text-n-teal-11 hover:bg-n-alpha-2"
+        :aria-label="$t('HEADER_QUICK_ACTIONS.CALL')"
+        @click="showCallMenu = !showCallMenu"
+      >
+        <span class="size-4 i-lucide-phone-outgoing" />
+      </button>
+      <div
+        v-if="showCallMenu"
+        class="absolute z-20 top-full mt-1 end-0 flex flex-col gap-0.5 p-1 min-w-56 rounded-xl border border-n-weak bg-n-solid-2 shadow-lg"
+      >
+        <button
+          v-for="option in callOptions"
+          :key="option.key"
+          type="button"
+          class="flex items-center gap-2 px-2 py-1.5 rounded-lg text-sm text-start text-n-slate-12 hover:bg-n-alpha-2"
+          @click="dial(option.number)"
+        >
+          <span class="size-4 flex-shrink-0" :class="option.icon" />
+          <span class="flex flex-col">
+            {{ option.label }}
+            <span class="text-label-small text-n-slate-11 tabular-nums">
+              {{ option.number }}
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
     <button
       v-for="action in actions"
       :key="action.key"
@@ -71,6 +151,11 @@ const actions = computed(() =>
     >
       <span class="size-4" :class="action.icon" />
     </button>
+    <ConversationMessageSearch
+      v-if="showSearch"
+      :conversation-id="conversation.id"
+      @close="showSearch = false"
+    />
     <TransferConversationDialog
       ref="transferRef"
       :conversation="conversation"

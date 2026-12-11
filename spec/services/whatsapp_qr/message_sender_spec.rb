@@ -43,4 +43,16 @@ describe WhatsappQr::MessageSender do
 
     expect(request).to have_been_requested
   end
+
+  it 'sends a PIX code with a copy button' do
+    pix = create(:message, conversation: conversation, inbox: inbox, account: inbox.account, message_type: :outgoing,
+                           content: 'PIX da sua fatura', content_attributes: { kz_interactive: { type: 'pix', code: '000201', amount: 50 } })
+    request = stub_request(:post, "#{base}/send/copy")
+              .with(body: { number: '5575999990000', text: 'PIX da sua fatura', label: I18n.t('whatsapp_qr.pix_copy_label'), code: '000201' }.to_json)
+              .to_return(status: 200, body: { id: '3EB0PIX' }.to_json, headers: json)
+
+    expect(send_message(pix)).to eq('3EB0PIX')
+    expect(request).to have_been_requested
+  end
 end
+

@@ -22,7 +22,12 @@ const form = ref({
   client_secret: '',
   username: '',
   password: '',
+  pix_key: '',
+  pix_key_type: '',
 });
+
+// Types of PIX key the official WhatsApp API accepts
+const PIX_KEY_TYPES = ['CNPJ', 'CPF', 'EMAIL', 'PHONE', 'EVP'];
 
 const fillForm = data => {
   isConfigured.value = data.configured;
@@ -34,6 +39,8 @@ const fillForm = data => {
     client_secret: '',
     username: data.username || '',
     password: '',
+    pix_key: data.pix_key || '',
+    pix_key_type: data.pix_key_type || '',
   };
 };
 
@@ -145,6 +152,37 @@ onMounted(async () => {
               "
             />
           </label>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span class="text-label text-n-slate-12">
+            {{ $t('INTEGRATION_HUB.HUBSOFT.PIX_TITLE') }}
+          </span>
+          <p class="mb-0 text-label-small text-n-slate-11">
+            {{ $t('INTEGRATION_HUB.HUBSOFT.PIX_NOTE') }}
+          </p>
+          <div class="grid gap-4 sm:grid-cols-[10rem_1fr]">
+            <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+              {{ $t('INTEGRATION_HUB.HUBSOFT.PIX_KEY_TYPE') }}
+              <select v-model="form.pix_key_type" class="!mb-0">
+                <option value="">
+                  {{ $t('INTEGRATION_HUB.HUBSOFT.PIX_KEY_NONE') }}
+                </option>
+                <option v-for="type in PIX_KEY_TYPES" :key="type" :value="type">
+                  {{ type }}
+                </option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+              {{ $t('INTEGRATION_HUB.HUBSOFT.PIX_KEY') }}
+              <input
+                v-model.trim="form.pix_key"
+                type="text"
+                autocomplete="off"
+                class="!mb-0"
+              />
+            </label>
+          </div>
         </div>
 
         <div class="flex flex-wrap gap-3">

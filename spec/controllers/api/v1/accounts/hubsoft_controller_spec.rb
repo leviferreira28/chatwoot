@@ -163,4 +163,65 @@ RSpec.describe 'HubSoft API', type: :request do
 
     expect(response).not_to have_http_status(:ok)
   end
+
+  it 'restarts the CPE of the service by its serial and records it in the conversation' do
+    stub_request(:get, "#{base}/api/v1/integracao/cliente")
+      .with(query: hash_including(busca: 'id_cliente_servico', termo_busca: '11000'))
+      .to_return(status: 200, body: { clientes: [customer.deep_merge(servicos: [customer[:servicos].first.merge(phy_addr: 'ZTEG C8A1')])] }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+    reboot = stub_request(:post, "#{base}/api/v1/integracao/rede/reiniciar_cpe/ZTEG%20C8A1")
+             .to_return(status: 200, body: { status: 'success', msg: 'Comando de reinicialização executado com sucesso!' }.to_json,
+                        headers: { 'Content-Type' => 'application/json' })
+
+    post "#{url}/reboot_cpe", params: { service_id: 11_000, conversation_id: conversation.display_id }, headers: agent.create_new_auth_token,
+                              as: :json
+
+    expect(reboot).to have_been_requested
+    expect(response.parsed_body['message']).to eq('Comando de reinicialização executado com sucesso!')
+    expect(conversation.messages.activity.last.content).to include('11000')
+  end
+
+  it 'does not restart a service without a CPE serial' do
+    stub_request(:get, "#{base}/api/v1/integracao/cliente")
+      .to_return(status: 200, body: { clientes: [customer] }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+    post "#{url}/reboot_cpe", params: { service_id: 11_000 }, headers: agent.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response.parsed_body['error']).to eq(I18n.t('hubsoft.errors.no_cpe'))
+  end
+
+  describe 'sending an invoice PDF' do
+    let(:invoice_link) { 'https://api.kznet.hubsoft.com.br/pdf/fatura/abc' }
+
+    before do
+      stub_request(:get, "#{base}/api/v1/integracao/cliente/financeiro")
+        .with(query: hash_including(busca: 'id_cliente_servico', termo_busca: '11000', apenas_pendente: 'sim'))
+        .to_return(status: 200, body: { faturas: [{ id_fatura: 5, valor: 50, data_vencimento: '2026-12-11', link: invoice_link }] }.to_json,
+                   headers: { 'Content-Type' => 'application/json' })
+    end
+
+    it 'attaches the PDF downloaded from HubSoft to a message for the customer' do
+      stub_request(:get, invoice_link).to_return(status: 200, body: "%PDF-1.4\nfatura", headers: { 'Content-Type' => 'application/pdf' })
+
+      post "#{url}/send_invoice_pdf", params: { service_id: 11_000, invoice_id: 5, conversation_id: conversation.display_id, caption: 'Sua fatura' },
+                                      headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:ok)
+      message = conversation.messages.outgoing.last
+      expect(message.content).to eq('Sua fatura')
+      expect(message.attachments.first.file.filename.to_s).to eq('fatura-2026-12-11.pdf')
+      expect(message.attachments.first.file.content_type).to eq('application/pdf')
+    end
+
+    it 'refuses a link that does not return a PDF' do
+      stub_request(:get, invoice_link).to_return(status: 200, body: '<html>Fatura expirada</html>')
+
+      post "#{url}/send_invoice_pdf", params: { service_id: 11_000, invoice_id: 5, conversation_id: conversation.display_id },
+                                      headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(conversation.messages.outgoing).to be_empty
+    end
+  end
 end

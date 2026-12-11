@@ -3,12 +3,12 @@
 class ConversationTools::QuickStartService
   PHONE_FORMAT = /\A\+[1-9]\d{7,14}\z/
 
-  pattr_initialize [:account!, :inbox!, :user!, :phone!, :name]
+  pattr_initialize [:account!, :inbox!, :user!, :phone!, :name, { resolved: false }]
 
   def perform
     raise ConversationTools::Error, I18n.t('errors.conversation_tools.invalid_phone') unless PHONE_FORMAT.match?(e164)
 
-    ConversationTools::StartService.new(contact: contact, inbox: inbox, user: user).perform
+    ConversationTools::StartService.new(contact: contact, inbox: inbox, user: user, resolved: resolved).perform
   end
 
   private

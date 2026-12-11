@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { describeIncoming, jidFromPhone, phoneFromJid, fileName } from '../message.mjs';
+import { copyButtonMessage, describeIncoming, jidFromPhone, phoneFromJid, fileName } from '../message.mjs';
 
 const key = overrides => ({
   remoteJid: '5575999990000@s.whatsapp.net',
@@ -46,4 +46,15 @@ test('finds media inside a document with caption', () => {
 test('converts between phones and WhatsApp addresses', () => {
   assert.equal(jidFromPhone('+55 75 99999-0000'), '5575999990000@s.whatsapp.net');
   assert.equal(phoneFromJid('5575999990000:12@s.whatsapp.net'), '5575999990000');
+});
+
+test('builds a PIX copy button the way the WhatsApp apps render it', () => {
+  const secret = Buffer.alloc(32, 1);
+  const content = copyButtonMessage({ text: 'Sua fatura', label: 'Copiar código PIX', code: '000201', secret, sentAt: 42 });
+  const interactive = content.documentWithCaptionMessage.message.interactiveMessage;
+  assert.equal(interactive.body.text, 'Sua fatura');
+  assert.deepEqual(interactive.nativeFlowMessage.buttons, [
+    { name: 'cta_copy', buttonParamsJson: '{"display_text":"Copiar código PIX","id":"copy_42","copy_code":"000201"}' },
+  ]);
+  assert.equal(content.messageContextInfo.messageSecret, secret);
 });

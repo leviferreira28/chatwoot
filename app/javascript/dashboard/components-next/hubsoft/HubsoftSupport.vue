@@ -4,10 +4,11 @@ import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import HubsoftAPI from 'dashboard/api/hubsoft';
 import Button from 'dashboard/components-next/button/Button.vue';
+import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import HubsoftConnection from './HubsoftConnection.vue';
 
-// Support for the service: its connection at a glance, a form that opens a HubSoft
-// atendimento (with an optional service order) and the service's ticket history.
+// Support for the service: its connection at a glance, a CPE restart, a form that opens
+// a HubSoft atendimento (with an optional service order) and the service's ticket history.
 const props = defineProps({
   service: {
     type: Object,
@@ -31,6 +32,28 @@ const openOrder = ref(false);
 const isCreating = ref(false);
 const tickets = ref([]);
 const isLoadingTickets = ref(false);
+const rebootDialogRef = ref(null);
+const isRebooting = ref(false);
+
+const rebootCpe = async () => {
+  isRebooting.value = true;
+  try {
+    const response = await HubsoftAPI.rebootCpe({
+      serviceId: props.service.id,
+      conversationId: props.conversationId,
+    });
+    rebootDialogRef.value.close();
+    useAlert(response.data.message);
+  } catch (error) {
+    useAlert(
+      error?.response?.data?.error ||
+        error?.response?.data?.message ||
+        t('HUBSOFT.REBOOT_CPE_ERROR')
+    );
+  } finally {
+    isRebooting.value = false;
+  }
+};
 
 const loadTicketTypes = async () => {
   if (ticketTypes.value.length) return;
@@ -108,6 +131,24 @@ watch(activeTab, tab => {
 <template>
   <div class="flex flex-col gap-3">
     <HubsoftConnection :service="service" />
+    <Button
+      :label="$t('HUBSOFT.REBOOT_CPE')"
+      icon="i-lucide-refresh-ccw"
+      slate
+      faded
+      sm
+      class="w-full"
+      @click="rebootDialogRef.open()"
+    />
+    <Dialog
+      ref="rebootDialogRef"
+      :title="$t('HUBSOFT.REBOOT_CPE')"
+      :description="$t('HUBSOFT.REBOOT_CPE_CONFIRM')"
+      :confirm-button-label="$t('HUBSOFT.REBOOT_CPE_YES')"
+      :is-loading="isRebooting"
+      width="sm"
+      @confirm="rebootCpe"
+    />
 
     <div class="flex flex-col gap-2 pt-3 border-t border-n-weak">
       <span class="text-label text-n-slate-12">

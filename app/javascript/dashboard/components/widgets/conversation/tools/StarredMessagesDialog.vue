@@ -1,17 +1,17 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { useRouter, useRoute } from 'vue-router';
+import { useJumpToMessage } from 'dashboard/composables/useJumpToMessage';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 
 // The starred messages of the conversation; clicking one jumps to it
-const router = useRouter();
-const route = useRoute();
+const { jumpToMessage } = useJumpToMessage();
 
 const dialogRef = ref(null);
 const conversation = ref(null);
 
 const starred = computed(() => {
-  const ids = conversation.value?.additional_attributes?.starred_message_ids || [];
+  const ids =
+    conversation.value?.additional_attributes?.starred_message_ids || [];
   const messages = conversation.value?.messages || [];
   return ids.map(id => ({
     id,
@@ -26,7 +26,7 @@ const open = chat => {
 
 const jump = id => {
   dialogRef.value.close();
-  router.replace({ ...route, query: { ...route.query, messageId: id } });
+  jumpToMessage(conversation.value.id, id);
 };
 
 defineExpose({ open });
