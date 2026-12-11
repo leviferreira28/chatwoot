@@ -39,8 +39,8 @@ class WhatsappQr::Client
   end
 
   # Engines without a copy button send the text, which already carries the code
-  def send_copy_button(number:, text:, **)
-    send_text(number: number, text: text)
+  def send_copy_button(number:, text:, code:, **)
+    send_text(number: number, text: "#{text}\n\n#{code}")
   end
 
   def pairing_code(**)

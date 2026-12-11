@@ -20,6 +20,7 @@
     "SEND_ERROR": "Could not send the message",
     "BOLETO_MESSAGE": "Here is your invoice due {date}, amount {amount}:\n{link}\n\nBarcode: {barcode}",
     "PIX_MESSAGE": "PIX copy-and-paste for your invoice due {date} ({amount}):\n\n{pix}",
+    "PIX_BUTTON_MESSAGE": "Your invoice due {date} ({amount}). Use the button below to pay with PIX.",
     "TRUST_UNLOCK_DAYS": "Unlock for (days):",
     "TRUST_UNLOCK_CONFIRM": "Unlock",
     "UNLOCK_ERROR": "Could not unlock the service",

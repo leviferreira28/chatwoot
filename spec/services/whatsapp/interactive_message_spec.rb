@@ -75,6 +75,17 @@ RSpec.describe Whatsapp::InteractiveMessage do
         code: pix_code, merchant_name: 'KZNET_TELECOM_LTDA', key: '12345678000199', key_type: 'CNPJ'
       )
     end
+
+    it 'puts the text without the code next to the button when the agent sent one' do
+      account.create_hubsoft_setting!(base_url: 'https://api.kz.hubsoft.com.br', client_id: '89', client_secret: 'secret',
+                                      username: 'api@kz', password: 'pass', pix_key: '12345678000199', pix_key_type: 'CNPJ')
+      with_body = interactive.merge('body' => 'Use o botão abaixo')
+      message.update!(content: "Fatura\n\n#{pix_code}", content_attributes: { 'kz_interactive' => with_body })
+      pix = described_class.new(message)
+
+      expect(pix.cloud_body.dig(:interactive, :body, :text)).to eq('Use o botão abaixo')
+      expect(pix.pix_copy).to eq(text: 'Use o botão abaixo', code: pix_code)
+    end
   end
 end
 

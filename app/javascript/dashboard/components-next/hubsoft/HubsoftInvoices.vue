@@ -103,6 +103,7 @@ const sendPix = invoice =>
       kz_interactive: {
         type: 'pix',
         code: invoice.pix,
+        body: t('HUBSOFT.PIX_BUTTON_MESSAGE', invoiceDetails(invoice)),
         amount: Number(invoice.amount) || 0,
         invoice_id: invoice.id,
       },

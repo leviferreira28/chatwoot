@@ -24,7 +24,7 @@ class Whatsapp::InteractiveMessage
   def pix_copy
     return unless data['type'] == 'pix' && data['code'].present?
 
-    { text: body.presence || data['code'], code: data['code'].to_s }
+    { text: pix_text.presence || data['code'], code: data['code'].to_s }
   end
 
   def cloud_body
@@ -66,8 +66,14 @@ class Whatsapp::InteractiveMessage
     whatsapp_content
   end
 
-  def interactive(type, action:)
-    { type: 'interactive', interactive: { type: type, body: { text: body.presence || data['label'].to_s }, action: action } }
+  def interactive(type, action:, text: body.presence || data['label'].to_s)
+    { type: 'interactive', interactive: { type: type, body: { text: text }, action: action } }
+  end
+
+  # Text next to the PIX button, without the code: the button carries it. The message
+  # content keeps the code for the agent and for plain-text sends.
+  def pix_text
+    data['body'].presence || body
   end
 
   # Simplified order_details with the dynamic PIX code: WhatsApp shows the amount and a
@@ -76,7 +82,7 @@ class Whatsapp::InteractiveMessage
     setting = message.account.hubsoft_setting
     return if setting&.pix_key.blank? || data['code'].blank?
 
-    interactive('order_details', action: {
+    interactive('order_details', text: pix_text.presence || data['code'], action: {
                   name: 'review_and_pay',
                   parameters: {
                     reference_id: "#{PIX_REFERENCE_PREFIX}#{message.id}", type: 'digital-goods', payment_type: 'br', currency: 'BRL',
