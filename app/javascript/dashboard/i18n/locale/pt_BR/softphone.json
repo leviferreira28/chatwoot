@@ -1,6 +1,7 @@
 {
   "SOFTPHONE": {
     "TITLE": "Telefone",
+    "SIDEBAR": "Telefone",
     "DIAL_PLACEHOLDER": "Número ou ramal",
     "CALL_CONTACT": "Ligar pelo telefone do Chatwoot",
     "STATUS": {

@@ -16,6 +16,8 @@ import { useWindowSize, useEventListener } from '@vueuse/core';
 
 import Button from 'dashboard/components-next/button/Button.vue';
 import SidebarGroup from './SidebarGroup.vue';
+import SidebarPhoneShortcut from './SidebarPhoneShortcut.vue';
+import { useSoftphone } from 'dashboard/composables/useSoftphone';
 import SidebarProfileMenu from './SidebarProfileMenu.vue';
 import SidebarChangelogCard from './SidebarChangelogCard.vue';
 import SidebarQuickToggles from './SidebarQuickToggles.vue';
@@ -61,6 +63,7 @@ const isCallsAvailable = computed(
 const searchShortcut = useKbd([`$mod`, 'k']);
 const commandBar = useCommandBar();
 const { t } = useI18n();
+const { isConfigured: hasSoftphone } = useSoftphone();
 
 const isACustomBrandedInstance = useMapGetter(
   'globalConfig/isACustomBrandedInstance'
@@ -1200,6 +1203,10 @@ const menuItems = computed(() => {
           v-for="item in menuItems"
           :key="item.name"
           v-bind="item"
+        />
+        <SidebarPhoneShortcut
+          v-if="hasSoftphone"
+          :collapsed="isEffectivelyCollapsed"
         />
       </ul>
     </nav>

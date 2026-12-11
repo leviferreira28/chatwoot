@@ -1,6 +1,7 @@
 {
   "SOFTPHONE": {
     "TITLE": "Phone",
+    "SIDEBAR": "Phone",
     "DIAL_PLACEHOLDER": "Number or extension",
     "CALL_CONTACT": "Call with the dashboard phone",
     "STATUS": {
