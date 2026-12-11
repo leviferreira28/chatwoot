@@ -64,5 +64,38 @@
     "NOTE": "Mostra \"Enviar para o robô\" no cabeçalho e no menu do atendimento para os atendentes. Administradores sempre têm a opção.",
     "SAVED": "Permissão salva",
     "ERROR": "Não foi possível salvar a permissão"
+  },
+  "CHANNEL_SESSIONS": {
+    "TITLE": "Canais / Sessões",
+    "DESCRIPTION": "Todos os canais da conta com a conexão de cada um. As sessões QR Code podem ser desconectadas aqui; para conectar, abra o canal.",
+    "VIEW": "Visualizar:",
+    "VIEWS": {
+      "DEFAULT": "Padrão",
+      "AZ": "A–Z",
+      "TYPE": "Por tipo",
+      "STATUS": "Por status",
+      "HYBRID": "Híbrido"
+    },
+    "STATUS": {
+      "CONNECTED": "Conectado",
+      "CONNECTING": "Conectando",
+      "DISCONNECTED": "Desconectado"
+    },
+    "UPDATED_AT": "Atualizado: {date}",
+    "HYBRID": "Híbrido",
+    "HYBRID_HINT": "Número oficial cujas mensagens saem por uma sessão QR Code vinculada",
+    "TRANSPORT": "Transporte",
+    "TRANSPORT_HINT": "Leva as mensagens de {name} (modo híbrido)",
+    "CONNECT": "Conectar",
+    "SETTINGS": "Configurações",
+    "DISCONNECT": "Desconectar",
+    "DISCONNECT_TITLE": "Desconectar a sessão?",
+    "DISCONNECT_DESCRIPTION": "{name} para de enviar e receber até o QR Code ser lido de novo.",
+    "DISCONNECTED": "Sessão desconectada",
+    "DISCONNECT_ERROR": "Não foi possível desconectar a sessão",
+    "LOAD_ERROR": "Não foi possível carregar o status dos canais",
+    "EMPTY": "Nenhum canal nesta visualização",
+    "SUBTITLE": "#{id} · {kind}",
+    "GROUP": "{name} ({count})"
   }
 }

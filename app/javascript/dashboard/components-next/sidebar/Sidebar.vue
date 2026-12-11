@@ -937,6 +937,12 @@ const menuItems = computed(() => {
           to: accountScopedRoute('settings_inbox_list'),
         },
         {
+          name: 'Settings Channel Sessions',
+          label: t('SIDEBAR.CHANNEL_SESSIONS'),
+          icon: 'i-lucide-radio-tower',
+          to: accountScopedRoute('channel_sessions_index'),
+        },
+        {
           name: 'Settings Templates',
           label: t('SIDEBAR.WHATSAPP_TEMPLATES'),
           icon: 'i-lucide-layout-template',

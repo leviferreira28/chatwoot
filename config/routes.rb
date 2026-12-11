@@ -218,6 +218,7 @@ Rails.application.routes.draw do
           end
           resources :supervision_agents, only: [:index]
           resources :whatsapp_connections, only: [:index]
+          resources :channel_sessions, only: [:index]
           resource :painel, only: [:show], controller: 'painel' do
             get :home
           end

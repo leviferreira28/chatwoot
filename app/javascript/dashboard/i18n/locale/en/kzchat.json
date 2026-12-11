@@ -64,5 +64,38 @@
     "NOTE": "Shows \"Send to the bot\" in the conversation header and menu for agents. Administrators always have it.",
     "SAVED": "Permission saved",
     "ERROR": "Could not save the permission"
+  },
+  "CHANNEL_SESSIONS": {
+    "TITLE": "Channels / Sessions",
+    "DESCRIPTION": "Every channel of the account with its connection. QR code sessions can be disconnected here; to connect, open the channel.",
+    "VIEW": "View:",
+    "VIEWS": {
+      "DEFAULT": "Default",
+      "AZ": "A–Z",
+      "TYPE": "By type",
+      "STATUS": "By status",
+      "HYBRID": "Hybrid"
+    },
+    "STATUS": {
+      "CONNECTED": "Connected",
+      "CONNECTING": "Connecting",
+      "DISCONNECTED": "Disconnected"
+    },
+    "UPDATED_AT": "Updated: {date}",
+    "HYBRID": "Hybrid",
+    "HYBRID_HINT": "Official number whose messages go out through a linked QR code session",
+    "TRANSPORT": "Transport",
+    "TRANSPORT_HINT": "Carries the messages of {name} (hybrid mode)",
+    "CONNECT": "Connect",
+    "SETTINGS": "Settings",
+    "DISCONNECT": "Disconnect",
+    "DISCONNECT_TITLE": "Disconnect the session?",
+    "DISCONNECT_DESCRIPTION": "{name} stops sending and receiving until the QR code is read again.",
+    "DISCONNECTED": "Session disconnected",
+    "DISCONNECT_ERROR": "Could not disconnect the session",
+    "LOAD_ERROR": "Could not load the channel status",
+    "EMPTY": "No channel in this view",
+    "SUBTITLE": "#{id} · {kind}",
+    "GROUP": "{name} ({count})"
   }
 }
