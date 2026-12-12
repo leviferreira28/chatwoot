@@ -239,5 +239,30 @@
       "PHONE": "Telefone com DDD",
       "SEND": "Enviar"
     }
+  },
+  "AGENT_IMPORT": {
+    "BUTTON": "Importar planilha",
+    "TITLE": "Importar agentes de uma planilha",
+    "DESCRIPTION": "Baixe o modelo, preencha no Excel ou no Google Planilhas e salve como CSV. Cada agente recebe o convite por e-mail.",
+    "TEMPLATE": "Baixar modelo",
+    "PICK_FILE": "Escolher arquivo CSV",
+    "COLUMNS": "Colunas: Nome*, E-mail*, Perfil* (agente ou administrador) e Times (opcional, nomes separados por | ). * obrigatório.",
+    "TOO_MANY": "A planilha passa de {max} linhas. Divida em arquivos menores.",
+    "LINE": "Linha",
+    "NAME": "Nome",
+    "EMAIL": "E-mail",
+    "ROLE": "Perfil",
+    "TEAMS": "Times",
+    "CONFIRM": "Importar {count} agentes",
+    "DONE": "{count} agentes importados",
+    "ERRORS": {
+      "NAME_MISSING": "Falta o nome",
+      "EMAIL_MISSING": "Falta o e-mail",
+      "EMAIL_INVALID": "E-mail inválido",
+      "EMAIL_EXISTS": "Já existe um agente com esse e-mail",
+      "EMAIL_REPEATED": "E-mail repetido na planilha",
+      "ROLE_INVALID": "Perfil deve ser agente ou administrador",
+      "TEAM_UNKNOWN": "Time não encontrado: {teams}"
+    }
   }
 }

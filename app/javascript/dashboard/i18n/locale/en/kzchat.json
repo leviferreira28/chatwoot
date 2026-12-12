@@ -239,5 +239,30 @@
       "PHONE": "Phone with area code",
       "SEND": "Send"
     }
+  },
+  "AGENT_IMPORT": {
+    "BUTTON": "Import spreadsheet",
+    "TITLE": "Import agents from a spreadsheet",
+    "DESCRIPTION": "Download the template, fill it in Excel or Google Sheets and save as CSV. Every agent gets the e-mail invitation.",
+    "TEMPLATE": "Download template",
+    "PICK_FILE": "Choose CSV file",
+    "COLUMNS": "Columns: Name*, E-mail*, Role* (agent or administrator) and Teams (optional, names split by | ). * required.",
+    "TOO_MANY": "The sheet has more than {max} rows. Split it into smaller files.",
+    "LINE": "Line",
+    "NAME": "Name",
+    "EMAIL": "E-mail",
+    "ROLE": "Role",
+    "TEAMS": "Teams",
+    "CONFIRM": "Import {count} agents",
+    "DONE": "{count} agents imported",
+    "ERRORS": {
+      "NAME_MISSING": "Name is missing",
+      "EMAIL_MISSING": "E-mail is missing",
+      "EMAIL_INVALID": "Invalid e-mail",
+      "EMAIL_EXISTS": "An agent already has this e-mail",
+      "EMAIL_REPEATED": "E-mail repeated in the sheet",
+      "ROLE_INVALID": "Role must be agent or administrator",
+      "TEAM_UNKNOWN": "Team not found: {teams}"
+    }
   }
 }

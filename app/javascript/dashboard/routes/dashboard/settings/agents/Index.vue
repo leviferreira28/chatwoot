@@ -15,6 +15,7 @@ import {
 } from 'dashboard/composables/store';
 
 import AddAgent from './AddAgent.vue';
+import ImportAgentsDialog from './ImportAgentsDialog.vue';
 import EditAgent from './EditAgent.vue';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
@@ -31,6 +32,7 @@ const showEditPopup = ref(false);
 const agentAPI = ref({ message: '' });
 const currentAgent = ref({});
 const searchQuery = ref('');
+const importDialogRef = ref(null);
 
 const deleteConfirmText = computed(
   () => `${t('AGENT_MGMT.DELETE.CONFIRM.YES')} ${currentAgent.value.name}`
@@ -192,10 +194,19 @@ usePageCommands(() => [
         </template>
         <template #actions>
           <Button
+            :label="$t('AGENT_IMPORT.BUTTON')"
+            icon="i-lucide-file-spreadsheet"
+            variant="faded"
+            color="slate"
+            size="sm"
+            @click="importDialogRef.open()"
+          />
+          <Button
             :label="$t('AGENT_MGMT.HEADER_BTN_TXT')"
             size="sm"
             @click="openAddPopup"
           />
+          <ImportAgentsDialog ref="importDialogRef" />
         </template>
       </BaseSettingsHeader>
     </template>
