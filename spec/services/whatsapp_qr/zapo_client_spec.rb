@@ -13,8 +13,9 @@ describe WhatsappQr::ZapoClient do
   end
 
   it 'creates the instance and connects it with the webhook, using the server key' do
-    stub_request(:post, 'http://zapo.test/instances').with(headers: { 'apikey' => 'zapo-key' })
-                                                    .to_return(status: 200, body: { id: 'abc' }.to_json, headers: json)
+    stub_request(:post, 'http://zapo.test/instances')
+      .with(headers: { 'apikey' => 'zapo-key' })
+      .to_return(status: 200, body: { id: 'abc' }.to_json, headers: json)
     connect = stub_request(:post, "#{base}/connect").with(body: { webhook_url: 'https://kz/webhooks/whatsapp_qr?token=t' }.to_json)
                                                     .to_return(status: 200, body: { ok: true }.to_json, headers: json)
 
