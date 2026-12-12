@@ -12,6 +12,14 @@ class Conversations::MessageWindowService
     last_message_in_messaging_window?(messaging_window)
   end
 
+  # When the reply window of the official WhatsApp closes, for the agent to see the time left
+  # (KzNet); nil for other channels or without a customer message
+  def whatsapp_window_ends_at
+    return unless @conversation.inbox.channel_type == 'Channel::Whatsapp' && last_incoming_message
+
+    last_incoming_message.created_at + MESSAGING_WINDOW_24_HOURS
+  end
+
   private
 
   def messaging_window

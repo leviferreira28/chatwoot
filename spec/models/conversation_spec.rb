@@ -732,6 +732,7 @@ RSpec.describe Conversation do
         timestamp: conversation.last_activity_at.to_i,
         anonymous_caller: false,
         can_reply: true,
+        whatsapp_window_ends_at: nil,
         channel: 'Channel::WebWidget',
         snoozed_until: conversation.snoozed_until,
         custom_attributes: conversation.custom_attributes,

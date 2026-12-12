@@ -1,4 +1,8 @@
-import { conversationProtocol, formatElapsed } from '../conversationTimer';
+import {
+  conversationProtocol,
+  formatElapsed,
+  whatsappWindowState,
+} from '../conversationTimer';
 
 describe('conversationTimer helper', () => {
   it('formats the elapsed time with the largest units', () => {
@@ -25,5 +29,25 @@ describe('conversationTimer helper', () => {
       })
     ).toBe('KZ-778');
     expect(conversationProtocol({})).toBe('');
+  });
+});
+
+describe('whatsappWindowState', () => {
+  it('is null without a window', () => {
+    expect(whatsappWindowState(null, 100)).toBeNull();
+  });
+
+  it('turns amber under 4 hours and red under 1 hour', () => {
+    expect(whatsappWindowState(100 + 5 * 3600, 100).level).toBe('ok');
+    expect(whatsappWindowState(100 + 3 * 3600, 100).level).toBe('warning');
+    expect(whatsappWindowState(100 + 1800, 100).level).toBe('critical');
+  });
+
+  it('is closed once the window ends', () => {
+    expect(whatsappWindowState(100, 200)).toEqual({
+      remaining: 0,
+      level: 'critical',
+      closed: true,
+    });
   });
 });

@@ -7,13 +7,17 @@
 # The echo is found by the session's message id, which Meta's wamid carries inside it, and
 # otherwise by its text. A late echo of a message the official API already resent is only
 # swallowed, so the conversation doesn't show it twice.
+#
+# The message may sit in a conversation that was resolved right after it (a farewell sent
+# while closing), so every conversation of the contact in the inbox is searched, before any
+# new conversation would be opened for the echo.
 class Whatsapp::HybridEchoMatcher
   MATCH_WINDOW = 10.minutes
   CANDIDATE_LIMIT = 20
   WAITING_STATES = [Whatsapp::HybridSendService::AWAITING_ECHO].freeze
   RESENT_STATES = ['resending', Whatsapp::HybridSendService::OFFICIAL_RESENT].freeze
 
-  pattr_initialize [:conversation!, :source_id!, :content, :media]
+  pattr_initialize [:inbox!, :conversations!, :source_id!, :content, :media]
 
   # True when the echo belongs to a hybrid message
   def claim
@@ -38,7 +42,8 @@ class Whatsapp::HybridEchoMatcher
   end
 
   def candidates
-    conversation.messages.outgoing.where(created_at: MATCH_WINDOW.ago..).order(:id).limit(CANDIDATE_LIMIT).select do |message|
+    recent = Message.outgoing.where(conversation_id: conversations.select(:id), created_at: MATCH_WINDOW.ago..)
+    recent.order(:id).limit(CANDIDATE_LIMIT).select do |message|
       (WAITING_STATES + RESENT_STATES).include?(message.content_attributes['hybrid_state'])
     end
   end
@@ -70,7 +75,7 @@ class Whatsapp::HybridEchoMatcher
   end
 
   def record_transport_success
-    transport_inbox = conversation.inbox.channel.hybrid_transport_inbox
+    transport_inbox = inbox.channel.hybrid_transport_inbox
     Whatsapp::HybridTransportBreaker.new(inbox: transport_inbox).record_success if transport_inbox
   end
 end

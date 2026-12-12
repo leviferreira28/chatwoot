@@ -487,11 +487,6 @@
       "DONE": "Conversation closed",
       "ERROR": "Could not close the conversation"
     },
-    "RESOLVE_CONFIRM": {
-      "TITLE": "Resolve this conversation?",
-      "DESCRIPTION": "The conversation leaves In progress and goes to Closed.",
-      "CONFIRM": "Resolve"
-    },
     "MESSAGE_OPTIONS": "Message options",
     "JUMP_TO_START": "Go to the start",
     "JUMP_TO_END": "Go to the end",
@@ -696,7 +691,13 @@
       "FORWARD": "Forward messages",
       "STARRED": "Starred messages",
       "AI_LOG": "AI agent log",
-      "RETURN_TO_QUEUE_ERROR": "Could not return to the queue"
+      "RETURN_TO_QUEUE_ERROR": "Could not return to the queue",
+      "ASSIGN_TO_ME": "Assign to me",
+      "ASSIGNED_TO_ME": "Conversation assigned to you",
+      "ASSIGN_ERROR": "Could not assign",
+      "HOLD": "Put on hold",
+      "COLLEAGUES": "Add colleague",
+      "HELP": "Help"
     },
     "INBOX_TRANSFER": {
       "TITLE": "Move to another channel",

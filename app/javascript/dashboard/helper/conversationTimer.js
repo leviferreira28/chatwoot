@@ -33,3 +33,21 @@ export const conversationProtocol = chat => {
   const date = `${openedAt.getFullYear()}${pad(openedAt.getMonth() + 1)}${pad(openedAt.getDate())}`;
   return `${date}${pad(chat.id, PROTOCOL_ID_DIGITS)}`;
 };
+
+// Meta's 24 hour customer service window: how long is left and how urgent it is
+export const WINDOW_LEVELS = {
+  OK: 'ok',
+  WARNING: 'warning',
+  CRITICAL: 'critical',
+};
+const WINDOW_WARNING_SECONDS = 4 * SECONDS_PER_HOUR;
+const WINDOW_CRITICAL_SECONDS = SECONDS_PER_HOUR;
+
+export const whatsappWindowState = (endsAt, nowSeconds) => {
+  if (!endsAt) return null;
+  const remaining = Math.max(0, Math.floor(endsAt - nowSeconds));
+  let level = WINDOW_LEVELS.OK;
+  if (remaining <= WINDOW_CRITICAL_SECONDS) level = WINDOW_LEVELS.CRITICAL;
+  else if (remaining <= WINDOW_WARNING_SECONDS) level = WINDOW_LEVELS.WARNING;
+  return { remaining, level, closed: remaining === 0 };
+};

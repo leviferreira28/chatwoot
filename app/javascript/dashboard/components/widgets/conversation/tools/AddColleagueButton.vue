@@ -1,13 +1,14 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { emitter } from 'shared/helpers/mitt';
+import { CONVERSATION_TOOL_EVENT, CONVERSATION_TOOLS } from './events';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import { useMapGetter, useStore } from 'dashboard/composables/store';
-import Button from 'dashboard/components-next/button/Button.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 
-// Shortcut to bring colleagues into the conversation as participants: they follow it
-// and can help without taking it over
+// Brings colleagues into the conversation as participants: they follow it and can help
+// without taking it over. It opens from the header's ⋮ menu.
 const props = defineProps({
   conversation: { type: Object, required: true },
 });
@@ -70,18 +71,16 @@ const save = async () => {
     isSaving.value = false;
   }
 };
+
+const onTool = ({ tool }) => {
+  if (tool === CONVERSATION_TOOLS.COLLEAGUES) openDialog();
+};
+onMounted(() => emitter.on(CONVERSATION_TOOL_EVENT, onTool));
+onUnmounted(() => emitter.off(CONVERSATION_TOOL_EVENT, onTool));
 </script>
 
 <template>
   <div class="flex items-center">
-    <Button
-      v-tooltip.top="$t('ADD_COLLEAGUE.BUTTON')"
-      icon="i-lucide-user-plus"
-      slate
-      faded
-      sm
-      @click="openDialog"
-    />
     <Dialog
       ref="dialogRef"
       :title="$t('ADD_COLLEAGUE.TITLE')"

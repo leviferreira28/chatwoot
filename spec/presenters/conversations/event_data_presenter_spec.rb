@@ -25,6 +25,7 @@ RSpec.describe Conversations::EventDataPresenter do
         status: conversation.status,
         contact_inbox: conversation.contact_inbox,
         can_reply: conversation.can_reply?,
+        whatsapp_window_ends_at: nil,
         channel: conversation.inbox.channel_type,
         timestamp: conversation.last_activity_at.to_i,
         snoozed_until: conversation.snoozed_until,

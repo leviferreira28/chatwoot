@@ -11,4 +11,6 @@ export const CONVERSATION_TOOLS = {
   ASK_AI: 'ask_ai',
   STARRED: 'starred',
   CLOSE: 'close',
+  HOLD: 'hold',
+  COLLEAGUES: 'colleagues',
 };

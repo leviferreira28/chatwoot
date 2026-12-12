@@ -7,10 +7,14 @@ import { copyTextToClipboard } from 'shared/helpers/clipboard';
 import {
   conversationProtocol,
   formatElapsed,
+  whatsappWindowState,
+  WINDOW_LEVELS,
 } from 'dashboard/helper/conversationTimer';
+import { MESSAGE_TYPE } from 'shared/constants/messages';
 
 // Elapsed time since the conversation started, ticking every second, and its
-// protocol number (click to copy) for the agent to give the customer
+// protocol number (click to copy) for the agent to give the customer. On official
+// WhatsApp channels it also counts down Meta's 24 hour window.
 const props = defineProps({
   chat: {
     type: Object,
@@ -24,6 +28,26 @@ const now = useNow({ interval: 1000 });
 const elapsed = computed(() =>
   formatElapsed(now.value.getTime() / 1000 - (props.chat.created_at || 0))
 );
+const DAY_SECONDS = 86400;
+const WINDOW_CLASSES = {
+  [WINDOW_LEVELS.OK]: 'bg-n-teal-3 text-n-teal-11',
+  [WINDOW_LEVELS.WARNING]: 'bg-n-amber-3 text-n-amber-11',
+  [WINDOW_LEVELS.CRITICAL]: 'bg-n-ruby-3 text-n-ruby-11',
+};
+
+// The server sends when the window ends; a customer message received since then reopens it
+const windowEndsAt = computed(() => {
+  const endsAt = props.chat.whatsapp_window_ends_at;
+  if (!endsAt) return null;
+  const lastIncoming = (props.chat.messages || [])
+    .filter(message => message.message_type === MESSAGE_TYPE.INCOMING)
+    .reduce((latest, message) => Math.max(latest, message.created_at || 0), 0);
+  return Math.max(endsAt, lastIncoming ? lastIncoming + DAY_SECONDS : 0);
+});
+const whatsappWindow = computed(() =>
+  whatsappWindowState(windowEndsAt.value, now.value.getTime() / 1000)
+);
+
 const protocol = computed(() => conversationProtocol(props.chat));
 
 const copyProtocol = async () => {
@@ -40,6 +64,21 @@ const copyProtocol = async () => {
     >
       <span class="i-lucide-timer size-3.5 text-n-slate-11" />
       {{ elapsed }}
+    </span>
+    <span
+      v-if="whatsappWindow"
+      v-tooltip.bottom="$t('CONVERSATION_TIMER.WINDOW_HINT')"
+      class="flex items-center gap-1 px-2 py-1 rounded-md tabular-nums"
+      :class="WINDOW_CLASSES[whatsappWindow.level]"
+    >
+      <span class="i-lucide-hourglass size-3.5" />
+      {{
+        whatsappWindow.closed
+          ? $t('CONVERSATION_TIMER.WINDOW_CLOSED')
+          : $t('CONVERSATION_TIMER.WINDOW', {
+              time: formatElapsed(whatsappWindow.remaining),
+            })
+      }}
     </span>
     <button
       v-if="protocol"

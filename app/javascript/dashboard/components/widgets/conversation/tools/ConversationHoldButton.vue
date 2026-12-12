@@ -1,5 +1,7 @@
 <script setup>
-import { computed, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
+import { emitter } from 'shared/helpers/mitt';
+import { CONVERSATION_TOOL_EVENT, CONVERSATION_TOOLS } from './events';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import ConversationToolsAPI from 'dashboard/api/conversationTools';
@@ -8,11 +10,11 @@ import {
   HOLD_REASON_MAX_LENGTH,
   conversationHold,
 } from 'dashboard/helper/conversationHold';
-import Button from 'dashboard/components-next/button/Button.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 
 // Puts the conversation on hold while the agent waits on something outside the chat:
-// it stops counting toward the agent's limit until the customer writes again
+// it stops counting toward the agent's limit until the customer writes again. It starts
+// from the header's ⋮ menu; while on hold, the header shows the reason to resume it.
 const props = defineProps({
   conversation: { type: Object, required: true },
 });
@@ -39,6 +41,12 @@ const openDialog = () => {
   otherReason.value = '';
   dialogRef.value.open();
 };
+
+const onTool = ({ tool }) => {
+  if (tool === CONVERSATION_TOOLS.HOLD && canHold.value) openDialog();
+};
+onMounted(() => emitter.on(CONVERSATION_TOOL_EVENT, onTool));
+onUnmounted(() => emitter.off(CONVERSATION_TOOL_EVENT, onTool));
 
 const putOnHold = async () => {
   if (!reason.value) return;
@@ -81,15 +89,6 @@ const resume = async () => {
       <span class="truncate">{{ hold.reason }}</span>
       <span class="i-lucide-play size-3.5 flex-shrink-0" />
     </button>
-    <Button
-      v-else
-      v-tooltip.top="$t('CONVERSATION_HOLD.BUTTON')"
-      icon="i-lucide-circle-pause"
-      slate
-      faded
-      sm
-      @click="openDialog"
-    />
 
     <Dialog
       ref="dialogRef"

@@ -1,22 +1,16 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { emitter } from 'shared/helpers/mitt';
 import { useMapGetter } from 'dashboard/composables/store';
-import { useConversationQueueActions } from 'dashboard/composables/useConversationQueueActions';
 import SoftphoneCallButton from 'dashboard/components-next/softphone/SoftphoneCallButton.vue';
-import { CONVERSATION_TOOL_EVENT, CONVERSATION_TOOLS } from './events';
 import TransferConversationDialog from '../TransferConversationDialog.vue';
 import ConversationMessageSearch from './ConversationMessageSearch.vue';
-import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 
-// Shortcuts in the conversation header, like ZPRO's: search the messages, call the
-// customer, return to the queue, transfer, hand to the bot and schedule a message
+// Shortcuts of the conversation header, in the order of the conversation: search the
+// messages, call the customer and transfer. The less used ones are in the ⋮ menu
 const props = defineProps({
   conversation: { type: Object, required: true },
 });
 
-const { returnToQueue, handToBot, canHandToBot } =
-  useConversationQueueActions();
 const transferRef = ref(null);
 const showSearch = ref(false);
 
@@ -28,41 +22,6 @@ const inboxGetter = useMapGetter('inboxes/getInbox');
 const whatsappCallRoute = computed(
   () =>
     inboxGetter.value(props.conversation.inbox_id)?.whatsapp_call_route || ''
-);
-
-const actions = computed(() =>
-  [
-    {
-      key: 'RETURN_TO_QUEUE',
-      icon: 'i-lucide-undo-2',
-      visible: isOpen.value && !!props.conversation.meta?.assignee,
-      run: () => returnToQueue(props.conversation),
-    },
-    {
-      key: 'TRANSFER',
-      icon: 'i-lucide-arrow-left-right',
-      visible: isOpen.value,
-      run: () => transferRef.value.open(),
-    },
-    {
-      key: 'TO_BOT',
-      icon: 'i-lucide-bot',
-      visible:
-        canHandToBot.value &&
-        isOpen.value &&
-        props.conversation.status !== 'pending',
-      run: () => handToBot(props.conversation),
-    },
-    {
-      key: 'SCHEDULE',
-      icon: 'i-lucide-calendar-clock',
-      visible: isOpen.value,
-      run: () =>
-        emitter.emit(CONVERSATION_TOOL_EVENT, {
-          tool: CONVERSATION_TOOLS.SCHEDULE,
-        }),
-    },
-  ].filter(action => action.visible)
 );
 </script>
 
@@ -84,21 +43,15 @@ const actions = computed(() =>
       header
     />
     <button
-      v-for="action in actions"
-      :key="action.key"
-      v-tooltip.bottom="$t(`HEADER_QUICK_ACTIONS.${action.key}`)"
+      v-if="isOpen"
+      v-tooltip.bottom="$t('HEADER_QUICK_ACTIONS.TRANSFER')"
       type="button"
       class="grid place-content-center size-8 rounded-lg text-n-slate-11 hover:text-n-slate-12 hover:bg-n-alpha-2"
-      :aria-label="$t(`HEADER_QUICK_ACTIONS.${action.key}`)"
-      @click="action.run"
+      :aria-label="$t('HEADER_QUICK_ACTIONS.TRANSFER')"
+      @click="transferRef.open()"
     >
-      <span class="size-4" :class="action.icon" />
+      <span class="size-4 i-lucide-arrow-left-right" />
     </button>
-    <HelpTip
-      class="mx-1"
-      :title="$t('HELP_TIP.HEADER.TITLE')"
-      :text="$t('HELP_TIP.HEADER.TEXT')"
-    />
     <ConversationMessageSearch
       v-if="showSearch"
       :conversation-id="conversation.id"

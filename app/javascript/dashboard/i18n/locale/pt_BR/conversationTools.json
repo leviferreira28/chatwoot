@@ -10,7 +10,10 @@
     "ELAPSED": "Tempo decorrido",
     "PROTOCOL": "Protocolo",
     "COPY_PROTOCOL": "Copiar protocolo",
-    "PROTOCOL_COPIED": "Protocolo copiado"
+    "PROTOCOL_COPIED": "Protocolo copiado",
+    "WINDOW": "Janela 24h: {time}",
+    "WINDOW_CLOSED": "Janela 24h fechada",
+    "WINDOW_HINT": "Tempo restante para responder livremente pela API oficial. Depois dele, só modelos aprovados."
   },
   "COPILOT_SUGGESTION": {
     "TITLE": "Sugestão do Copiloto",

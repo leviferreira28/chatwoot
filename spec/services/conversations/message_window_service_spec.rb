@@ -625,4 +625,15 @@ RSpec.describe Conversations::MessageWindowService do
       expect(service.can_reply?).to be true
     end
   end
+
+  describe 'time left of the official WhatsApp window' do
+    it 'ends 24 hours after the last customer message' do
+      whatsapp = create(:channel_whatsapp, provider: 'whatsapp_cloud', sync_templates: false, validate_provider_config: false)
+      conversation = create(:conversation, inbox: whatsapp.inbox, account: whatsapp.account)
+      incoming = create(:message, conversation: conversation, account: whatsapp.account, inbox: whatsapp.inbox,
+                                  message_type: :incoming, created_at: 3.hours.ago)
+
+      expect(described_class.new(conversation).whatsapp_window_ends_at).to be_within(1.second).of(incoming.created_at + 24.hours)
+    end
+  end
 end

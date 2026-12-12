@@ -11,8 +11,8 @@ import ButtonV4 from 'dashboard/components-next/button/Button.vue';
 import DropdownMenu from 'dashboard/components-next/dropdown-menu/DropdownMenu.vue';
 import ConversationToolsHost from './tools/ConversationToolsHost.vue';
 import { CONVERSATION_TOOL_EVENT, CONVERSATION_TOOLS } from './tools/events';
-import { useAdmin } from 'dashboard/composables/useAdmin';
 import { useConversationQueueActions } from 'dashboard/composables/useConversationQueueActions';
+import { useGuidedTour } from 'dashboard/composables/useGuidedTour';
 
 import {
   CMD_MUTE_CONVERSATION,
@@ -28,7 +28,20 @@ const [showEmailActionsModal, toggleEmailModal] = useToggle(false);
 const [showActionsDropdown, toggleDropdown] = useToggle(false);
 
 const currentChat = computed(() => store.getters.getSelectedChat);
-const { isAdmin } = useAdmin();
+const currentUserId = computed(() => store.getters.getCurrentUserID);
+const { startTour } = useGuidedTour();
+
+const assignToMe = async () => {
+  try {
+    await store.dispatch('assignAgent', {
+      conversationId: currentChat.value.id,
+      agentId: currentUserId.value,
+    });
+    useAlert(t('CONVERSATION_TOOLS.MENU.ASSIGNED_TO_ME'));
+  } catch (error) {
+    useAlert(t('CONVERSATION_TOOLS.MENU.ASSIGN_ERROR'));
+  }
+};
 const { returnToQueue, handToBot, canHandToBot } =
   useConversationQueueActions();
 
@@ -38,75 +51,97 @@ const currentInbox = computed(() =>
   store.getters['inboxes/getInbox'](currentChat.value.inbox_id)
 );
 
+// The ⋮ menu, in the order of use: take it, hand it on (queue, bot), plan ahead
+// (schedule, hold), bring help in, then the other tools and finally the guided tour
 const toolMenuItems = computed(() => {
   const isOpen = currentChat.value.status !== 'resolved';
+  const assigneeId = currentChat.value.meta?.assignee?.id;
+  const item = (icon, label, action) => ({
+    icon,
+    label,
+    action,
+    value: action,
+  });
   const items = [];
-  if (isOpen && currentChat.value.meta?.assignee) {
-    items.push({
-      icon: 'i-lucide-undo-2',
-      label: t('CONVERSATION_TOOLS.MENU.RETURN_TO_QUEUE'),
-      action: 'return_to_queue',
-      value: 'return_to_queue',
-    });
+  if (isOpen && assigneeId !== currentUserId.value) {
+    items.push(
+      item(
+        'i-lucide-user-check',
+        t('CONVERSATION_TOOLS.MENU.ASSIGN_TO_ME'),
+        'assign_to_me'
+      )
+    );
+  }
+  if (isOpen && assigneeId) {
+    items.push(
+      item(
+        'i-lucide-undo-2',
+        t('CONVERSATION_TOOLS.MENU.RETURN_TO_QUEUE'),
+        'return_to_queue'
+      )
+    );
   }
   if (canHandToBot.value && isOpen && currentChat.value.status !== 'pending') {
-    items.push({
-      icon: 'i-lucide-bot',
-      label: t('CONVERSATION_TOOLS.MENU.TO_BOT'),
-      action: 'to_bot',
-      value: 'to_bot',
-    });
+    items.push(
+      item('i-lucide-bot', t('CONVERSATION_TOOLS.MENU.TO_BOT'), 'to_bot')
+    );
+  }
+  if (isOpen) {
+    items.push(
+      item(
+        'i-lucide-calendar-clock',
+        t('CONVERSATION_TOOLS.MENU.SCHEDULE'),
+        CONVERSATION_TOOLS.SCHEDULE
+      )
+    );
+  }
+  if (currentChat.value.status === 'open' && assigneeId) {
+    items.push(
+      item(
+        'i-lucide-circle-pause',
+        t('CONVERSATION_TOOLS.MENU.HOLD'),
+        CONVERSATION_TOOLS.HOLD
+      )
+    );
   }
   items.push(
-    {
-      icon: 'i-lucide-arrow-left-right',
-      label: t('CONVERSATION_TOOLS.MENU.INBOX_TRANSFER'),
-      action: CONVERSATION_TOOLS.INBOX_TRANSFER,
-      value: CONVERSATION_TOOLS.INBOX_TRANSFER,
-    },
-    {
-      icon: 'i-lucide-clock',
-      label: t('CONVERSATION_TOOLS.MENU.SCHEDULE'),
-      action: CONVERSATION_TOOLS.SCHEDULE,
-      value: CONVERSATION_TOOLS.SCHEDULE,
-    }
+    item(
+      'i-lucide-user-plus',
+      t('CONVERSATION_TOOLS.MENU.COLLEAGUES'),
+      CONVERSATION_TOOLS.COLLEAGUES
+    )
   );
   if (INTERACTIVE_CHANNELS.includes(currentInbox.value?.channel_type)) {
-    items.push({
-      icon: 'i-lucide-list-checks',
-      label: t('CONVERSATION_TOOLS.MENU.INTERACTIVE'),
-      action: CONVERSATION_TOOLS.INTERACTIVE,
-      value: CONVERSATION_TOOLS.INTERACTIVE,
-    });
+    items.push(
+      item(
+        'i-lucide-list-checks',
+        t('CONVERSATION_TOOLS.MENU.INTERACTIVE'),
+        CONVERSATION_TOOLS.INTERACTIVE
+      )
+    );
   }
   items.push(
-    {
-      icon: 'i-lucide-forward',
-      label: t('CONVERSATION_TOOLS.MENU.FORWARD'),
-      action: CONVERSATION_TOOLS.FORWARD,
-      value: CONVERSATION_TOOLS.FORWARD,
-    },
-    {
-      icon: 'i-lucide-star',
-      label: t('CONVERSATION_TOOLS.MENU.STARRED'),
-      action: CONVERSATION_TOOLS.STARRED,
-      value: CONVERSATION_TOOLS.STARRED,
-    },
-    {
-      icon: 'i-lucide-scroll-text',
-      label: t('CONVERSATION_TOOLS.MENU.AI_LOG'),
-      action: CONVERSATION_TOOLS.AI_LOG,
-      value: CONVERSATION_TOOLS.AI_LOG,
-    }
+    item(
+      'i-lucide-arrow-right-left',
+      t('CONVERSATION_TOOLS.MENU.INBOX_TRANSFER'),
+      CONVERSATION_TOOLS.INBOX_TRANSFER
+    ),
+    item(
+      'i-lucide-forward',
+      t('CONVERSATION_TOOLS.MENU.FORWARD'),
+      CONVERSATION_TOOLS.FORWARD
+    ),
+    item(
+      'i-lucide-star',
+      t('CONVERSATION_TOOLS.MENU.STARRED'),
+      CONVERSATION_TOOLS.STARRED
+    ),
+    item(
+      'i-lucide-scroll-text',
+      t('CONVERSATION_TOOLS.MENU.AI_LOG'),
+      CONVERSATION_TOOLS.AI_LOG
+    )
   );
-  if (isOpen && isAdmin.value) {
-    items.push({
-      icon: 'i-lucide-circle-x',
-      label: t('CONVERSATION.CLOSE_DIALOG.BUTTON'),
-      action: CONVERSATION_TOOLS.CLOSE,
-      value: CONVERSATION_TOOLS.CLOSE,
-    });
-  }
   return items;
 });
 
@@ -152,7 +187,16 @@ const actionMenuItems = computed(() => {
     });
   }
 
-  return [...items, ...toolMenuItems.value];
+  return [
+    ...toolMenuItems.value,
+    ...items,
+    {
+      icon: 'i-lucide-circle-help',
+      label: t('CONVERSATION_TOOLS.MENU.HELP'),
+      action: 'help',
+      value: 'help',
+    },
+  ];
 });
 
 const toggleAutoTranslate = async () => {
@@ -189,6 +233,10 @@ const handleActionClick = ({ action }) => {
     returnToQueue(currentChat.value);
   } else if (action === 'to_bot') {
     handToBot(currentChat.value);
+  } else if (action === 'assign_to_me') {
+    assignToMe();
+  } else if (action === 'help') {
+    startTour();
   } else if (TOOL_ACTIONS.includes(action)) {
     emitter.emit(CONVERSATION_TOOL_EVENT, { tool: action });
   }

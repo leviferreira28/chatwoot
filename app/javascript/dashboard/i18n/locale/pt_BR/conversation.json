@@ -473,11 +473,6 @@
       "DONE": "Atendimento encerrado",
       "ERROR": "Não foi possível encerrar o atendimento"
     },
-    "RESOLVE_CONFIRM": {
-      "TITLE": "Resolver o atendimento?",
-      "DESCRIPTION": "A conversa sai de Andamento e vai para Fechados.",
-      "CONFIRM": "Resolver"
-    },
     "MESSAGE_OPTIONS": "Opções da mensagem",
     "JUMP_TO_START": "Ir para o início",
     "JUMP_TO_END": "Ir para o final",
@@ -682,7 +677,13 @@
       "FORWARD": "Encaminhar mensagens",
       "STARRED": "Mensagens favoritas",
       "AI_LOG": "Registro do agente de IA",
-      "RETURN_TO_QUEUE_ERROR": "Não foi possível retornar à fila"
+      "RETURN_TO_QUEUE_ERROR": "Não foi possível retornar à fila",
+      "ASSIGN_TO_ME": "Atribuir a mim",
+      "ASSIGNED_TO_ME": "Atendimento atribuído a você",
+      "ASSIGN_ERROR": "Não foi possível atribuir",
+      "HOLD": "Adiar",
+      "COLLEAGUES": "Adicionar colega",
+      "HELP": "Ajuda"
     },
     "INBOX_TRANSFER": {
       "TITLE": "Transferir canal",

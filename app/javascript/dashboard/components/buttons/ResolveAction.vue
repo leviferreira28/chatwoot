@@ -19,7 +19,11 @@ import {
 import ButtonGroup from 'dashboard/components-next/buttonGroup/ButtonGroup.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import ConversationResolveAttributesModal from 'dashboard/components-next/ConversationWorkflow/ConversationResolveAttributesModal.vue';
-import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
+import { emitter } from 'shared/helpers/mitt';
+import {
+  CONVERSATION_TOOL_EVENT,
+  CONVERSATION_TOOLS,
+} from 'dashboard/components/widgets/conversation/tools/events';
 import { openCommandBar } from 'dashboard/modules/command-bar/openCommandBar';
 import { SNOOZE_CONVERSATION_PAGE } from 'dashboard/modules/command-bar/commands';
 
@@ -31,7 +35,6 @@ const { checkMissingAttributes } = useConversationRequiredAttributes();
 const arrowDownButtonRef = ref(null);
 const isLoading = ref(false);
 const resolveAttributesModalRef = ref(null);
-const confirmResolveRef = ref(null);
 
 const [showActionsDropdown, toggleDropdown] = useToggle();
 const closeDropdown = () => toggleDropdown(false);
@@ -140,14 +143,17 @@ const onCmdResolveConversation = () => {
   }
 };
 
-// A click on Resolver asks first, so a stray click does not close the conversation
+// A click on Resolver lists the ways to close it (survey, farewell, direct), as the card
+// does, so that choice is also the confirmation. Required attributes are asked first.
 const askToResolve = () => {
-  confirmResolveRef.value?.open();
-};
-
-const confirmResolve = () => {
-  confirmResolveRef.value?.close();
-  onCmdResolveConversation();
+  const { hasMissing } = checkMissingAttributes(
+    currentChat.value.custom_attributes || {}
+  );
+  if (hasMissing) {
+    onCmdResolveConversation();
+    return;
+  }
+  emitter.emit(CONVERSATION_TOOL_EVENT, { tool: CONVERSATION_TOOLS.CLOSE });
 };
 
 const keyboardEvents = {
@@ -195,12 +201,13 @@ useEmitter(CMD_RESOLVE_CONVERSATION, onCmdResolveConversation);
     >
       <Button
         v-if="isOpen"
-        :label="t('CONVERSATION.HEADER.RESOLVE_ACTION')"
+        v-tooltip.bottom="t('CONVERSATION.HEADER.RESOLVE_ACTION')"
+        :aria-label="t('CONVERSATION.HEADER.RESOLVE_ACTION')"
         icon="i-lucide-log-out"
         size="sm"
-        color="slate"
+        color="ruby"
         no-animation
-        class="ltr:rounded-r-none rtl:rounded-l-none !outline-0 hover:!bg-n-ruby-9 hover:!text-white"
+        class="ltr:rounded-r-none rtl:rounded-l-none !outline-0"
         :is-loading="isLoading"
         @click="askToResolve"
       />
@@ -231,7 +238,7 @@ useEmitter(CMD_RESOLVE_CONVERSATION, onCmdResolveConversation);
         size="sm"
         no-animation
         class="ltr:rounded-l-none rtl:rounded-r-none !outline-0"
-        color="slate"
+        :color="isOpen ? 'ruby' : 'slate'"
         trailing-icon
         @click="openDropdown"
       />
@@ -256,14 +263,6 @@ useEmitter(CMD_RESOLVE_CONVERSATION, onCmdResolveConversation);
         </WootDropdownItem>
       </WootDropdownMenu>
     </div>
-    <Dialog
-      ref="confirmResolveRef"
-      :title="t('CONVERSATION.RESOLVE_CONFIRM.TITLE')"
-      :description="t('CONVERSATION.RESOLVE_CONFIRM.DESCRIPTION')"
-      :confirm-button-label="t('CONVERSATION.RESOLVE_CONFIRM.CONFIRM')"
-      width="sm"
-      @confirm="confirmResolve"
-    />
     <ConversationResolveAttributesModal
       ref="resolveAttributesModalRef"
       @submit="handleResolveWithAttributes"

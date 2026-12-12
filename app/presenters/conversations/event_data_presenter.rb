@@ -50,9 +50,11 @@ class Conversations::EventDataPresenter < SimpleDelegator
   end
 
   def push_reply_state
+    message_window = Conversations::MessageWindowService.new(__getobj__)
     {
       anonymous_caller: contact_inbox&.anonymous_caller?,
-      can_reply: can_reply?
+      can_reply: message_window.can_reply?,
+      whatsapp_window_ends_at: message_window.whatsapp_window_ends_at&.to_i
     }
   end
 

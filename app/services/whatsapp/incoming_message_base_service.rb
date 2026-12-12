@@ -43,21 +43,23 @@ class Whatsapp::IncomingMessageBaseService
     return if @contact.blocked? && !outgoing_echo
 
     ActiveRecord::Base.transaction do
-      set_conversation
       next if hybrid_echo_claimed?
 
+      set_conversation
       create_messages
     end
   end
 
   # In hybrid mode the echo of a message sent through the unofficial session is that same
-  # message, which is already in the conversation
+  # message, which is already in the conversation. It is matched before a conversation is
+  # picked, as that message's conversation may already be resolved.
   def hybrid_echo_claimed?
     return false unless outgoing_echo && @inbox.channel.hybrid?
 
     echo = messages_data.first
     Whatsapp::HybridEchoMatcher.new(
-      conversation: @conversation, source_id: echo[:id].to_s, content: message_content(echo),
+      inbox: @inbox, conversations: @contact.conversations.where(inbox_id: @inbox.id),
+      source_id: echo[:id].to_s, content: message_content(echo),
       media: %w[image audio video document sticker].include?(message_type)
     ).claim
   end

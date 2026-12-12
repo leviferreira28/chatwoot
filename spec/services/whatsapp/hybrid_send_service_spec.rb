@@ -139,6 +139,18 @@ describe Whatsapp::HybridSendService do
     expect(message.content_attributes['hybrid_state']).to eq('sent')
   end
 
+  it 'matches the echo of a farewell sent while closing without opening a new conversation' do
+    message.update!(content_attributes: { 'hybrid_state' => 'awaiting_echo' })
+    conversation.update!(status: :resolved)
+
+    expect do
+      Whatsapp::IncomingMessageWhatsappCloudService.new(inbox: official.inbox, params: echo_params('wamid.farewell-echo', 'Seu boleto está em dia'),
+                                                        outgoing_echo: true).perform
+    end.not_to change(Conversation, :count)
+
+    expect(message.reload.source_id).to eq('wamid.farewell-echo')
+  end
+
   it 'is used for session messages of an official inbox in hybrid mode, outside the 24 hour window too' do
     allow(described_class).to receive(:new).and_call_original
     evolution_send.to_return(status: 200, body: { data: { Info: { ID: '3EB0BB' } } }.to_json, headers: { 'Content-Type' => 'application/json' })
