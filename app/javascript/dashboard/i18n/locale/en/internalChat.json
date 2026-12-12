@@ -37,6 +37,34 @@
     "BACK_TO_ROOMS": "Back to chats",
     "SHORT_BUTTON": "Chat",
     "CLOSE": "Close",
-    "ENTER_HINT": "Enter sends, Shift+Enter breaks the line"
+    "ENTER_HINT": "Enter sends, Shift+Enter breaks the line",
+    "DELETED": "Message deleted",
+    "EDITED": "edited",
+    "SEEN": "Seen",
+    "SENT": "Sent",
+    "REPLY": "Reply",
+    "REACT": "React",
+    "EDIT": "Edit",
+    "DELETE": "Delete",
+    "DROP_HERE": "Drop the files to attach",
+    "EDITING": "Editing message",
+    "REPLYING_TO": "Replying to {name}",
+    "RECORDING": "Recording {time}",
+    "CANCEL_RECORDING": "Discard audio",
+    "EMOJI": "Emoji",
+    "RECORD": "Record audio",
+    "SAVE_EDIT": "Save edit",
+    "MIC_ERROR": "Could not use the microphone. Allow it in the browser.",
+    "DAYS": {
+      "TODAY": "Today",
+      "YESTERDAY": "Yesterday"
+    },
+    "ACTION_ERROR": "Could not complete",
+    "NOT_LOADED": "Load older messages to see that message",
+    "SEARCH_MESSAGES": "Search messages",
+    "NO_RESULTS": "No message found",
+    "DELETE_TITLE": "Delete message?",
+    "DELETE_DESCRIPTION": "The message disappears for everyone, leaving “Message deleted” in its place.",
+    "MENTIONED": "You were mentioned"
   }
 }

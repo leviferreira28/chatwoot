@@ -66,5 +66,17 @@ RSpec.describe 'Internal chat rooms API', type: :request do
       direct = response.parsed_body['payload'].find { |data| data['id'] == room.id }
       expect(direct['unread_count']).to eq(0)
     end
+
+    it 'tells the colleague when the room was read, for the seen ticks' do
+      room = InternalChat::RoomBuilder.new(account: account, user: colleague).direct_with(agent)
+      allow(ActionCableBroadcastJob).to receive(:perform_later)
+
+      post "#{base_url}/#{room.id}/read", headers: agent.create_new_auth_token, as: :json
+
+      expect(ActionCableBroadcastJob).to have_received(:perform_later)
+        .with([colleague.pubsub_token], 'internal_chat.room.read', hash_including(room_id: room.id, user_id: agent.id))
+      get "#{base_url}/#{room.id}", headers: colleague.create_new_auth_token, as: :json
+      expect(response.parsed_body['read_receipts'][agent.id.to_s]).to be_present
+    end
   end
 end

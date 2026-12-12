@@ -51,4 +51,50 @@ RSpec.describe 'Internal chat messages API', type: :request do
 
     expect(response).to have_http_status(:not_found)
   end
+
+  it 'replies to a message of the room and notifies only mentioned members of the room' do
+    original = room.messages.create!(account: account, sender: colleague, content: 'Cliente ligou de novo')
+
+    post url, params: { content: '@Maria já vi', reply_to_id: original.id, mentioned_user_ids: [colleague.id, stranger.id] },
+              headers: agent.create_new_auth_token, as: :json
+
+    expect(response.parsed_body['reply_to']).to include('id' => original.id, 'content' => 'Cliente ligou de novo')
+    expect(response.parsed_body['mentioned_user_ids']).to eq([colleague.id])
+  end
+
+  it 'lets the sender edit and delete their message, and no one else' do
+    message = room.messages.create!(account: account, sender: agent, content: 'Reunião às 10')
+    message_url = "#{url}/#{message.id}"
+
+    patch message_url, params: { content: 'Reunião às 11' }, headers: colleague.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:forbidden)
+
+    patch message_url, params: { content: 'Reunião às 11' }, headers: agent.create_new_auth_token, as: :json
+    expect(response.parsed_body).to include('content' => 'Reunião às 11', 'edited_at' => be_present)
+
+    delete message_url, headers: agent.create_new_auth_token, as: :json
+    expect(response.parsed_body).to include('content' => nil, 'deleted' => true)
+    expect(message.reload).to be_deleted
+  end
+
+  it 'toggles a reaction of the agent and broadcasts the change' do
+    message = room.messages.create!(account: account, sender: colleague, content: 'Feito!')
+    allow(ActionCableBroadcastJob).to receive(:perform_later)
+
+    post "#{url}/#{message.id}/react", params: { emoji: '👍' }, headers: agent.create_new_auth_token, as: :json
+    expect(response.parsed_body['reactions']).to eq('👍' => [agent.id])
+    expect(ActionCableBroadcastJob).to have_received(:perform_later).with(anything, 'internal_chat.message.updated', anything)
+
+    post "#{url}/#{message.id}/react", params: { emoji: '👍' }, headers: agent.create_new_auth_token, as: :json
+    expect(response.parsed_body['reactions']).to eq({})
+  end
+
+  it 'searches the messages of the room' do
+    room.messages.create!(account: account, sender: colleague, content: 'Protocolo 2026121201 resolvido')
+    room.messages.create!(account: account, sender: colleague, content: 'Bom dia')
+
+    get url, params: { q: 'protocolo' }, headers: agent.create_new_auth_token
+
+    expect(response.parsed_body['payload'].pluck('content')).to eq(['Protocolo 2026121201 resolvido'])
+  end
 end

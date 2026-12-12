@@ -218,6 +218,10 @@
       "NOVIDADES": {
         "TITLE": "Página Novidades",
         "TEXT": "Esta página: o que mudou no KzChat, organizado por função."
+      },
+      "INTERNAL_CHAT_MODERN": {
+        "TITLE": "Chat interno moderno",
+        "TEXT": "Visto (✓✓), responder citando, @menção em grupo, áudio, reações, emojis, editar e apagar, colar imagem com Ctrl+V, arrastar arquivo, separação por dia e busca nas mensagens."
       }
     }
   }

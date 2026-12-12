@@ -826,6 +826,9 @@ en:
       other: '%{count} seconds'
   internal_chat:
     errors:
+      reply_not_found: 'The replied message is not in this room'
+      not_yours: 'Only the sender can edit or delete the message'
+      invalid_reaction: 'Invalid reaction'
       empty_message: 'Write a message, attach a file or share a conversation'
       conversation_not_found: 'Conversation not found in this account'
       too_many_files: 'Send at most %{count} files per message'

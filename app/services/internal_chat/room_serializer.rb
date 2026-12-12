@@ -1,5 +1,5 @@
 # Room data as one agent sees it: the other person's name for direct rooms, unread count,
-# last message, and each member's phone extension for the call button.
+# when the others last read it, last message, and each member's phone extension for the call button.
 class InternalChat::RoomSerializer
   # SIP users look like "<tenant>_<extension>" or "<tenant>_<extension>_wss"
   EXTENSION_PATTERN = /_(\d+)(?:_wss)?\z/
@@ -20,6 +20,7 @@ class InternalChat::RoomSerializer
       last_message_at: room.last_message_at&.to_i,
       last_message: room.messages.order(id: :desc).first&.push_event_data,
       unread_count: unread_count(room),
+      read_receipts: read_receipts(room),
       members: room.general? ? [] : room.members.map { |member| member_data(member.user, extensions) }
     }
   end
@@ -35,6 +36,14 @@ class InternalChat::RoomSerializer
 
   def member_data(user, extensions)
     { id: user.id, name: user.available_name, thumbnail: user.avatar_url, extension: extensions[user.id] }
+  end
+
+  # When each other member last read the room, for the "visto" ticks; the general room,
+  # with the whole account in it, has none
+  def read_receipts(room)
+    return {} if room.general?
+
+    room.members.reject { |member| member.user_id == viewer.id }.to_h { |member| [member.user_id, member.last_read_at&.to_i] }
   end
 
   def unread_count(room)

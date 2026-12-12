@@ -42,6 +42,7 @@ class Api::V1::Accounts::InternalChat::RoomsController < Api::V1::Accounts::Inte
   def read
     member = @room.members.find_or_create_by!(user_id: Current.user.id)
     member.update!(last_read_at: Time.current)
+    InternalChat::Broadcaster.new(room: @room).room_read(member) unless @room.general?
     head :ok
   end
 

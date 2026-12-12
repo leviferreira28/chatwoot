@@ -226,7 +226,9 @@ Rails.application.routes.draw do
                 post :read
                 post :typing
               end
-              resources :messages, only: [:index, :create]
+              resources :messages, only: [:index, :create, :update, :destroy] do
+                post :react, on: :member
+              end
             end
           end
           resources :supervision_agents, only: [:index]

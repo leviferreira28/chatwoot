@@ -34,18 +34,47 @@ class InternalChatAPI extends ApiClient {
     });
   }
 
-  getMessages(roomId, { before } = {}) {
-    return axios.get(`${this.url}/${roomId}/messages`, { params: { before } });
+  getMessages(roomId, { before, query } = {}) {
+    return axios.get(`${this.url}/${roomId}/messages`, {
+      params: { before, q: query },
+    });
   }
 
-  sendMessage(roomId, { content, sharedConversationId, files = [] }) {
+  sendMessage(
+    roomId,
+    {
+      content,
+      sharedConversationId,
+      replyToId,
+      mentionedUserIds = [],
+      files = [],
+    }
+  ) {
     const formData = new FormData();
     if (content) formData.append('content', content);
     if (sharedConversationId) {
       formData.append('shared_conversation_id', sharedConversationId);
     }
+    if (replyToId) formData.append('reply_to_id', replyToId);
+    mentionedUserIds.forEach(id => formData.append('mentioned_user_ids[]', id));
     files.forEach(file => formData.append('attachments[]', file));
     return axios.post(`${this.url}/${roomId}/messages`, formData);
+  }
+
+  editMessage(roomId, messageId, content) {
+    return axios.patch(`${this.url}/${roomId}/messages/${messageId}`, {
+      content,
+    });
+  }
+
+  deleteMessage(roomId, messageId) {
+    return axios.delete(`${this.url}/${roomId}/messages/${messageId}`);
+  }
+
+  react(roomId, messageId, emoji) {
+    return axios.post(`${this.url}/${roomId}/messages/${messageId}/react`, {
+      emoji,
+    });
   }
 
   markRead(roomId) {

@@ -799,6 +799,9 @@ pt_BR:
       other: '%{count} segundos'
   internal_chat:
     errors:
+      reply_not_found: 'A mensagem respondida não é desta conversa'
+      not_yours: 'Só quem enviou pode editar ou apagar a mensagem'
+      invalid_reaction: 'Reação inválida'
       empty_message: 'Escreva uma mensagem, anexe um arquivo ou compartilhe uma conversa'
       conversation_not_found: 'Conversa não encontrada nesta conta'
       too_many_files: 'Envie no máximo %{count} arquivos por mensagem'

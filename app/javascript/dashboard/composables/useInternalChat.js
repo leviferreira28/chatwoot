@@ -5,6 +5,8 @@ export const INTERNAL_CHAT_EVENTS = {
   MESSAGE_CREATED: 'internal_chat.message.created',
   ROOM_UPDATED: 'internal_chat.room.updated',
   TYPING: 'internal_chat.typing',
+  MESSAGE_UPDATED: 'internal_chat.message.updated',
+  ROOM_READ: 'internal_chat.room.read',
 };
 
 const TYPING_EXPIRY_MS = 6000;
@@ -47,7 +49,10 @@ const refreshRoom = async roomId => {
 
 const markRead = roomId => {
   const room = rooms.value.find(item => item.id === roomId);
-  if (room) room.unread_count = 0;
+  if (room) {
+    room.unread_count = 0;
+    room.mentioned = false;
+  }
   return InternalChatAPI.markRead(roomId);
 };
 
@@ -77,9 +82,28 @@ const onMessageCreated = message => {
       ...message,
       roomName: room.name,
       roomType: room.room_type,
+      mentionsMe: (message.mentioned_user_ids || []).includes(currentUserId),
     };
+    if (lastIncoming.value.mentionsMe) room.mentioned = true;
   }
   sortRooms();
+};
+
+// Edited, deleted or reacted to: replace it where it is shown
+const onMessageUpdated = message => {
+  const current = messagesByRoom.value[message.room_id];
+  if (current) {
+    messagesByRoom.value[message.room_id] = current.map(item =>
+      item.id === message.id ? message : item
+    );
+  }
+  const room = rooms.value.find(item => item.id === message.room_id);
+  if (room?.last_message?.id === message.id) room.last_message = message;
+};
+
+const onRoomRead = ({ room_id: roomId, user_id: userId, last_read_at: at }) => {
+  const room = rooms.value.find(item => item.id === roomId);
+  if (room) room.read_receipts = { ...room.read_receipts, [userId]: at };
 };
 
 const onTyping = ({ room_id: roomId, user, typing }) => {
@@ -99,6 +123,9 @@ export const handleInternalChatEvent = (eventName, data) => {
   if (eventName === INTERNAL_CHAT_EVENTS.ROOM_UPDATED)
     refreshRoom(data.room_id);
   if (eventName === INTERNAL_CHAT_EVENTS.TYPING) onTyping(data);
+  if (eventName === INTERNAL_CHAT_EVENTS.MESSAGE_UPDATED)
+    onMessageUpdated(data);
+  if (eventName === INTERNAL_CHAT_EVENTS.ROOM_READ) onRoomRead(data);
 };
 
 export function useInternalChat() {
@@ -139,6 +166,30 @@ export function useInternalChat() {
     onMessageCreated(response.data);
   };
 
+  const editMessage = async (roomId, messageId, content) => {
+    const response = await InternalChatAPI.editMessage(
+      roomId,
+      messageId,
+      content
+    );
+    onMessageUpdated(response.data);
+  };
+
+  const deleteMessage = async (roomId, messageId) => {
+    const response = await InternalChatAPI.deleteMessage(roomId, messageId);
+    onMessageUpdated(response.data);
+  };
+
+  const react = async (roomId, messageId, emoji) => {
+    const response = await InternalChatAPI.react(roomId, messageId, emoji);
+    onMessageUpdated(response.data);
+  };
+
+  const searchMessages = async (roomId, query) => {
+    const response = await InternalChatAPI.getMessages(roomId, { query });
+    return response.data.payload;
+  };
+
   const startDirect = async userId => {
     const response = await InternalChatAPI.createDirect(userId);
     upsertRoom(response.data);
@@ -169,6 +220,10 @@ export function useInternalChat() {
     openRoom,
     loadOlder,
     sendMessage,
+    editMessage,
+    deleteMessage,
+    react,
+    searchMessages,
     startDirect,
     createGroup,
     markRead,

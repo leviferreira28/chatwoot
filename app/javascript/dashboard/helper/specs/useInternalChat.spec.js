@@ -68,4 +68,39 @@ describe('useInternalChat realtime handling', () => {
     });
     expect(chat.typingNames(10)).toEqual([]);
   });
+
+  it('replaces an edited message and marks mentions of me', () => {
+    const chat = useInternalChat();
+    chat.setCurrentUser(1);
+    chat.rooms.value = [
+      { id: 30, name: 'Suporte', room_type: 'group', unread_count: 0 },
+    ];
+    chat.activeRoomId.value = null;
+    chat.messagesByRoom.value = { 30: [] };
+
+    handleInternalChatEvent(INTERNAL_CHAT_EVENTS.MESSAGE_CREATED, {
+      ...message(5, 30, 2),
+      mentioned_user_ids: [1],
+    });
+    expect(chat.rooms.value[0].mentioned).toBe(true);
+
+    handleInternalChatEvent(INTERNAL_CHAT_EVENTS.MESSAGE_UPDATED, {
+      ...message(5, 30, 2),
+      content: 'editada',
+    });
+    expect(chat.messagesByRoom.value[30][0].content).toBe('editada');
+  });
+
+  it('keeps when each colleague read the room', () => {
+    const chat = useInternalChat();
+    chat.rooms.value = [{ id: 40, read_receipts: { 2: 10 }, unread_count: 0 }];
+
+    handleInternalChatEvent(INTERNAL_CHAT_EVENTS.ROOM_READ, {
+      room_id: 40,
+      user_id: 2,
+      last_read_at: 99,
+    });
+
+    expect(chat.rooms.value[0].read_receipts).toEqual({ 2: 99 });
+  });
 });

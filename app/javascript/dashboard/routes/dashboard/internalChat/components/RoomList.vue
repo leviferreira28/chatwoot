@@ -30,6 +30,7 @@ const roomLabel = room =>
 const preview = room => {
   const message = room.last_message;
   if (!message) return '';
+  if (message.deleted) return t('INTERNAL_CHAT.DELETED');
   if (message.content) return message.content;
   if (message.shared_conversation) {
     return t('INTERNAL_CHAT.CONVERSATION_CARD', {
@@ -111,6 +112,13 @@ const filteredRooms = computed(() => {
             <span class="text-label-small text-n-slate-11 truncate">
               {{ preview(room) }}
             </span>
+          </span>
+          <span
+            v-if="room.mentioned"
+            v-tooltip.left="$t('INTERNAL_CHAT.MENTIONED')"
+            class="size-5 grid place-content-center rounded-full bg-n-amber-9 text-white"
+          >
+            <span class="i-lucide-at-sign size-3" />
           </span>
           <span
             v-if="room.unread_count"

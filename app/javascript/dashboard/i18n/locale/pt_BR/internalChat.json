@@ -37,6 +37,34 @@
     "BACK_TO_ROOMS": "Voltar para as conversas",
     "SHORT_BUTTON": "Chat",
     "CLOSE": "Fechar",
-    "ENTER_HINT": "Enter envia, Shift+Enter quebra a linha"
+    "ENTER_HINT": "Enter envia, Shift+Enter quebra a linha",
+    "DELETED": "Mensagem apagada",
+    "EDITED": "editada",
+    "SEEN": "Visto",
+    "SENT": "Enviado",
+    "REPLY": "Responder",
+    "REACT": "Reagir",
+    "EDIT": "Editar",
+    "DELETE": "Apagar",
+    "DROP_HERE": "Solte os arquivos para anexar",
+    "EDITING": "Editando mensagem",
+    "REPLYING_TO": "Respondendo a {name}",
+    "RECORDING": "Gravando {time}",
+    "CANCEL_RECORDING": "Descartar áudio",
+    "EMOJI": "Emoji",
+    "RECORD": "Gravar áudio",
+    "SAVE_EDIT": "Salvar edição",
+    "MIC_ERROR": "Não foi possível usar o microfone. Libere o acesso no navegador.",
+    "DAYS": {
+      "TODAY": "Hoje",
+      "YESTERDAY": "Ontem"
+    },
+    "ACTION_ERROR": "Não foi possível concluir",
+    "NOT_LOADED": "Carregue as mensagens anteriores para ver essa mensagem",
+    "SEARCH_MESSAGES": "Buscar nas mensagens",
+    "NO_RESULTS": "Nenhuma mensagem encontrada",
+    "DELETE_TITLE": "Apagar mensagem?",
+    "DELETE_DESCRIPTION": "A mensagem some para todos e fica “Mensagem apagada” no lugar.",
+    "MENTIONED": "Você foi mencionado"
   }
 }
