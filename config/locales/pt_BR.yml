@@ -854,6 +854,8 @@ pt_BR:
       activity: '🔓 %{agent} fez desbloqueio em confiança do serviço %{service} do HubSoft por %{days} dia(s): %{result}'
     reboot_cpe:
       done: 'Reinício da CPE solicitado'
+      requested: 'Reinício da CPE enviado ao HubSoft. O resultado aparece na conversa em instantes.'
+      failed: '⚠️ %{agent} pediu o reinício da CPE do serviço %{service}, mas o HubSoft não confirmou: %{result}'
       activity: '🔄 %{agent} reiniciou a CPE do serviço %{service} do HubSoft: %{result}'
     ticket:
       done: 'Atendimento aberto, protocolo %{protocol}'

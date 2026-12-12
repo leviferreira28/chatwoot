@@ -30,11 +30,12 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
     head :ok
   end
 
+  # Checks the CPE serial now and restarts it in a job; the result comes as an activity message
   def reboot_cpe
-    message = Hubsoft::RebootCpeService.new(
-      client: client, user: Current.user, service_id: params.require(:service_id).to_i, conversation: @conversation
-    ).perform
-    render json: { message: message }
+    service_id = params.require(:service_id).to_i
+    serial = Hubsoft::RebootCpeService.new(client: client, user: Current.user, service_id: service_id, conversation: @conversation).serial
+    Hubsoft::RebootCpeJob.perform_later(Current.account, Current.user, service_id, serial, @conversation)
+    render json: { message: I18n.t('hubsoft.reboot_cpe.requested') }, status: :accepted
   end
 
   def trust_unlock

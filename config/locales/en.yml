@@ -860,6 +860,8 @@ en:
       activity: '🔓 %{agent} unlocked HubSoft service %{service} in trust for %{days} day(s): %{result}'
     reboot_cpe:
       done: 'CPE restart requested'
+      requested: 'CPE restart sent to HubSoft. The result shows in the conversation shortly.'
+      failed: '⚠️ %{agent} asked to restart the CPE of service %{service}, but HubSoft did not confirm: %{result}'
       activity: '🔄 %{agent} restarted the CPE of HubSoft service %{service}: %{result}'
     ticket:
       done: 'Ticket opened, protocol %{protocol}'

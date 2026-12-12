@@ -18,8 +18,9 @@ class Hubsoft::Client
     request(:get, path, { query: query })
   end
 
-  def post(path, body = {})
-    request(:post, path, { body: body.to_json })
+  # timeout: a longer wait for slow routes run in jobs (the CPE restart)
+  def post(path, body = {}, timeout: TIMEOUT_SECONDS)
+    request(:post, path, { body: body.to_json, timeout: timeout })
   end
 
   # Unpaid invoices of one service, newest HubSoft order
@@ -40,7 +41,7 @@ class Hubsoft::Client
   def request(method, path, options, retried: false)
     response = HTTParty.public_send(
       method, "#{setting.api_url}/api/v1/integracao/#{path}",
-      options.merge(headers: { 'Authorization' => "Bearer #{token}", 'Content-Type' => 'application/json' }, timeout: TIMEOUT_SECONDS)
+      { timeout: TIMEOUT_SECONDS }.merge(options, headers: { 'Authorization' => "Bearer #{token}", 'Content-Type' => 'application/json' })
     )
     if response.code == 401 && !retried
       Rails.cache.delete(token_cache_key)
