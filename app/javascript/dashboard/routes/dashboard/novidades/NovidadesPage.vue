@@ -1,0 +1,98 @@
+<script setup>
+import { computed, onMounted, ref } from 'vue';
+import { useUISettings } from 'dashboard/composables/useUISettings';
+import {
+  CHANGELOG,
+  CHANGELOG_AREAS,
+  isNewEntry,
+  latestChangelogDate,
+} from './changelog';
+
+// "Novidades": what changed in KzChat, grouped by area, with the entries that arrived
+// since the agent's last visit marked as new
+const SEEN_SETTING = 'kz_changelog_seen';
+
+const { uiSettings, updateUISettings } = useUISettings();
+const lastSeen = ref('');
+const selectedArea = ref('');
+
+const areas = computed(() =>
+  CHANGELOG_AREAS.filter(
+    area => !selectedArea.value || area === selectedArea.value
+  )
+    .map(area => ({
+      key: area,
+      entries: CHANGELOG.filter(entry => entry.area === area).sort((a, b) =>
+        b.date.localeCompare(a.date)
+      ),
+    }))
+    .filter(area => area.entries.length)
+);
+
+const formatDate = date => date.split('-').reverse().join('/');
+
+onMounted(() => {
+  lastSeen.value = uiSettings.value[SEEN_SETTING] || '';
+  const latest = latestChangelogDate(CHANGELOG);
+  if (latest !== lastSeen.value) updateUISettings({ [SEEN_SETTING]: latest });
+});
+</script>
+
+<template>
+  <section class="flex-1 overflow-y-auto">
+    <div class="max-w-3xl px-6 py-8 mx-auto flex flex-col gap-6">
+      <header class="flex flex-col gap-1">
+        <h1 class="text-heading-1 text-n-slate-12">
+          {{ $t('NOVIDADES.TITLE') }}
+        </h1>
+        <p class="text-body-main text-n-slate-11">
+          {{ $t('NOVIDADES.DESCRIPTION') }}
+        </p>
+      </header>
+      <div class="flex flex-wrap gap-2">
+        <button
+          v-for="area in ['', ...CHANGELOG_AREAS]"
+          :key="area || 'all'"
+          type="button"
+          class="px-3 py-1 rounded-full text-label-small outline outline-1"
+          :class="
+            selectedArea === area
+              ? 'bg-n-brand/10 text-n-brand outline-n-brand'
+              : 'text-n-slate-11 outline-n-weak hover:bg-n-alpha-1'
+          "
+          @click="selectedArea = area"
+        >
+          {{ area ? $t(`NOVIDADES.AREAS.${area}`) : $t('NOVIDADES.ALL') }}
+        </button>
+      </div>
+      <div v-for="area in areas" :key="area.key" class="flex flex-col gap-3">
+        <h2 class="text-heading-3 text-n-slate-12">
+          {{ $t(`NOVIDADES.AREAS.${area.key}`) }}
+        </h2>
+        <article
+          v-for="entry in area.entries"
+          :key="entry.key"
+          class="flex flex-col gap-1 p-4 rounded-xl outline outline-1 outline-n-weak bg-n-solid-1"
+        >
+          <div class="flex items-center gap-2">
+            <h3 class="text-body-main font-medium text-n-slate-12">
+              {{ $t(`NOVIDADES.ENTRIES.${entry.key}.TITLE`) }}
+            </h3>
+            <span
+              v-if="isNewEntry(entry, lastSeen)"
+              class="px-1.5 py-px rounded-md bg-n-teal-3 text-n-teal-11 text-xxs font-medium"
+            >
+              {{ $t('NOVIDADES.NEW') }}
+            </span>
+            <span class="ms-auto text-label-small text-n-slate-10 tabular-nums">
+              {{ formatDate(entry.date) }}
+            </span>
+          </div>
+          <p class="text-body-main text-n-slate-11">
+            {{ $t(`NOVIDADES.ENTRIES.${entry.key}.TEXT`) }}
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+</template>

@@ -1,0 +1,176 @@
+{
+  "NOVIDADES": {
+    "SIDEBAR": "What’s new",
+    "TITLE": "Latest updates",
+    "DESCRIPTION": "What changed in KzChat, by area. Items marked “New” arrived since your last visit.",
+    "ALL": "All",
+    "NEW": "New",
+    "AREAS": {
+      "SERVICE": "Service",
+      "LIST": "Conversation list",
+      "WHATSAPP": "WhatsApp and channels",
+      "HUBSOFT": "HubSoft",
+      "PHONE": "Phone",
+      "TEAM": "Team and navigation",
+      "AI": "Artificial intelligence"
+    },
+    "ENTRIES": {
+      "CLOSE_OPTIONS": {
+        "TITLE": "Resolve with closing options",
+        "TEXT": "The red Resolve button lists the ways to close: with the satisfaction survey, with a farewell message or directly (administrators)."
+      },
+      "HEADER_LAYOUT": {
+        "TITLE": "Conversation header reorganized",
+        "TEXT": "Search, Call, Transfer and Resolve stay visible. Everything else is in the ⋮ menu, in order of use, with Help last."
+      },
+      "WINDOW_TIMER": {
+        "TITLE": "24 hour window countdown",
+        "TEXT": "On official channels the header shows how much of Meta's window is left: green, amber under 4h and red under 1h."
+      },
+      "QUICK_START": {
+        "TITLE": "ZPRO-style start conversation",
+        "TEXT": "Pick the channel type, session, queue, number or contact, the first message with “/” canned responses and whether it stays with you or goes to the queue."
+      },
+      "TAKEN_WARNING": {
+        "TITLE": "Number already in service",
+        "TEXT": "Starting a conversation with a number another agent is serving shows a warning and a shortcut to talk to them in the internal chat."
+      },
+      "RECURRENCE": {
+        "TITLE": "Customer recurrence",
+        "TEXT": "Shows how many times the same number contacted support in recent days."
+      },
+      "SEARCH": {
+        "TITLE": "Search inside the conversation",
+        "TEXT": "Find a word in the messages of the open conversation."
+      },
+      "TOOLS": {
+        "TITLE": "Conversation tools",
+        "TEXT": "Return to queue or bot, transfer inbox, schedule, interactive messages, forward and, on each message, pin, star, react and ask AI."
+      },
+      "HOLD": {
+        "TITLE": "Put on hold",
+        "TEXT": "Puts the conversation on hold with a reason; the card shows a pause icon until it resumes."
+      },
+      "INTERACTIVE_VIEW": {
+        "TITLE": "Interactive messages as the customer sees them",
+        "TEXT": "Buttons, lists and PIX show in the conversation as they look in the customer's WhatsApp."
+      },
+      "SIGNATURE": {
+        "TITLE": "Signature with your name",
+        "TEXT": "Replies carry your display name on top, as in ZPRO; without one, your full name."
+      },
+      "CARD": {
+        "TITLE": "New conversation card",
+        "TEXT": "Name with the conversation number, last message, queue and agent chips, channel as an icon and a red unread counter on the photo. Click the photo to enlarge it."
+      },
+      "BULK_CLOSE": {
+        "TITLE": "Selection and bulk close",
+        "TEXT": "Hover a card to check it; once one is checked all show the box, and the bar on top gets a red Close selected button."
+      },
+      "TAB_BADGE": {
+        "TITLE": "Counter on the browser tab",
+        "TEXT": "The tab shows how many conversations have unread messages, in the title and the icon."
+      },
+      "QUEUES": {
+        "TITLE": "In progress, waiting, automation and closed tabs",
+        "TEXT": "The list is split in tabs, with per-conversation waiting, team pauses and a read-only queue."
+      },
+      "PIN_STAR": {
+        "TITLE": "Pin, star and mark as read",
+        "TEXT": "Buttons on the card to pin to the top, star and mark as read or unread."
+      },
+      "HYBRID_CONFIRM": {
+        "TITLE": "Safer hybrid sending",
+        "TEXT": "A message counts as sent only when WhatsApp confirms it. Unconfirmed after 20 s (text) or 60 s (file), it is resent once through the official API. Two failures in 10 minutes pause the linked session for 5 minutes."
+      },
+      "NINTH_DIGIT": {
+        "TITLE": "Ninth digit filter",
+        "TEXT": "Turned on in account settings: new conversations drop the extra 9 from mobiles with area code 31 and up. The agent sees a warning and can keep the original."
+      },
+      "HYBRID_OFFICIAL_ONLY": {
+        "TITLE": "Only the official inbox starts hybrid conversations",
+        "TEXT": "The linked unofficial inbox no longer shows up to start conversations."
+      },
+      "CHANNELS_PAGE": {
+        "TITLE": "Channels / Sessions page",
+        "TEXT": "Cards with each channel's status, to connect, scan the QR code and configure."
+      },
+      "QR_HYBRID": {
+        "TITLE": "WhatsApp by QR code and hybrid mode",
+        "TEXT": "Unofficial QR code channels and hybrid mode, which sends through the linked session and receives on the official one."
+      },
+      "TRANSCRIPTION": {
+        "TITLE": "Audio transcription",
+        "TEXT": "Customer and agent audios are transcribed automatically."
+      },
+      "HUBSOFT_ALERTS": {
+        "TITLE": "HubSoft alerts with a close button",
+        "TEXT": "HubSoft results stay longer on screen and can be closed once read."
+      },
+      "HUBSOFT_ACCOUNTS": {
+        "TITLE": "Every account for the number",
+        "TEXT": "When the phone has more than one account, all show up, each service named by its short address."
+      },
+      "HUBSOFT_ACTIONS": {
+        "TITLE": "PIX, invoice and equipment restart",
+        "TEXT": "PIX with a copy button, invoice PDF and CPE restart from the conversation."
+      },
+      "TICKET_SUMMARY": {
+        "TITLE": "AI summary in tickets",
+        "TEXT": "When opening a ticket, AI summarizes the conversation for the technician."
+      },
+      "HUBSOFT_PANEL": {
+        "TITLE": "Customer in the conversation panel",
+        "TEXT": "Customer data, services, invoices, tickets and trust unlock next to the conversation."
+      },
+      "CALL_ROUTE": {
+        "TITLE": "Call route per channel",
+        "TEXT": "With the WhatsApp route set in the PBX, calling lets you choose between WhatsApp and phone."
+      },
+      "PHONE_SHORTCUT": {
+        "TITLE": "Phone shortcut with extension status",
+        "TEXT": "The phone icon shows whether the extension is connected."
+      },
+      "SOFTPHONE": {
+        "TITLE": "Phone in the browser",
+        "TEXT": "Extensions, call history, attended transfer and recordings with transcription in the conversation."
+      },
+      "MOBILE": {
+        "TITLE": "Menu at the top on phones",
+        "TEXT": "On phones the menu opens from ☰ on the top bar, and Back sits on its own line above the contact."
+      },
+      "HOLIDAYS": {
+        "TITLE": "Automatic holidays",
+        "TEXT": "National holidays filled in automatically, with state and city holidays per team."
+      },
+      "AGENT_PHOTO": {
+        "TITLE": "Agent photo by the administrator",
+        "TEXT": "Administrators can set each agent's profile photo."
+      },
+      "HELP": {
+        "TITLE": "Help tips and voice tour",
+        "TEXT": "“?” tips explain each feature, and the guided tour presents the service screen with narration."
+      },
+      "HOME_PANEL": {
+        "TITLE": "Home and Panel",
+        "TEXT": "Home page with shortcuts and the Panel with service metrics."
+      },
+      "SUPERVISION": {
+        "TITLE": "Live supervision",
+        "TEXT": "Administrators see each agent's presence, breaks and load, and can take over or transfer."
+      },
+      "PAUSE_SOUND": {
+        "TITLE": "Breaks and sound modes",
+        "TEXT": "Break reasons in a list and ZPRO-style sound modes on the top bar."
+      },
+      "INTERNAL_CHAT": {
+        "TITLE": "Internal chat",
+        "TEXT": "Team conversations, opened from the Chat button on the top bar."
+      },
+      "COPILOT": {
+        "TITLE": "Copilot with several providers",
+        "TEXT": "AI reply suggestions with a choice of provider."
+      }
+    }
+  }
+}

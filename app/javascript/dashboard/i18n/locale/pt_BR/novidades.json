@@ -1,0 +1,176 @@
+{
+  "NOVIDADES": {
+    "SIDEBAR": "Novidades",
+    "TITLE": "Últimas atualizações",
+    "DESCRIPTION": "O que mudou no KzChat, organizado por função. As marcadas como “Novo” chegaram desde a sua última visita.",
+    "ALL": "Todas",
+    "NEW": "Novo",
+    "AREAS": {
+      "SERVICE": "Atendimento",
+      "LIST": "Lista de conversas",
+      "WHATSAPP": "WhatsApp e canais",
+      "HUBSOFT": "HubSoft",
+      "PHONE": "Telefone",
+      "TEAM": "Equipe e navegação",
+      "AI": "Inteligência artificial"
+    },
+    "ENTRIES": {
+      "CLOSE_OPTIONS": {
+        "TITLE": "Resolver com opções de encerramento",
+        "TEXT": "O botão vermelho Resolver abre a lista: encerrar com a pesquisa de satisfação, com mensagem de despedida ou direto (administradores). A escolha já é a confirmação."
+      },
+      "HEADER_LAYOUT": {
+        "TITLE": "Cabeçalho da conversa reorganizado",
+        "TEXT": "Buscar, Ligar, Transferir e Resolver ficam à vista. O resto está no ⋮, na ordem de uso: Atribuir a mim, Devolver para a fila, Enviar para o robô, Agendar mensagem, Adiar, Adicionar colega e, por último, Ajuda."
+      },
+      "WINDOW_TIMER": {
+        "TITLE": "Contador da janela de 24h",
+        "TEXT": "Nos canais oficiais o cabeçalho mostra quanto falta da janela da Meta: verde, âmbar abaixo de 4h e vermelho abaixo de 1h. Com a janela fechada, só modelos aprovados podem ser enviados."
+      },
+      "QUICK_START": {
+        "TITLE": "Iniciar conversa no estilo ZPRO",
+        "TEXT": "Escolha o tipo de canal, a sessão, a fila, o número (ou busque o contato), a primeira mensagem com respostas rápidas pelo “/” e se a conversa fica com você ou vai para a fila."
+      },
+      "TAKEN_WARNING": {
+        "TITLE": "Aviso de número já em atendimento",
+        "TEXT": "Ao iniciar conversa com um número que já está com outro atendente, o sistema avisa e oferece falar com ele pelo chat interno."
+      },
+      "RECURRENCE": {
+        "TITLE": "Recorrência do cliente",
+        "TEXT": "Mostra quantas vezes o mesmo número procurou o atendimento nos últimos dias."
+      },
+      "SEARCH": {
+        "TITLE": "Busca dentro da conversa",
+        "TEXT": "Procure uma palavra nas mensagens da conversa aberta."
+      },
+      "TOOLS": {
+        "TITLE": "Ferramentas de atendimento",
+        "TEXT": "Devolver para a fila ou para o robô, transferir de canal, agendar mensagem, mensagem interativa, encaminhar e, em cada mensagem, fixar, favoritar, reagir e perguntar à IA."
+      },
+      "HOLD": {
+        "TITLE": "Adiar atendimento",
+        "TEXT": "Coloca a conversa em espera com um motivo. O card mostra o ícone de pausa até ela ser retomada."
+      },
+      "INTERACTIVE_VIEW": {
+        "TITLE": "Mensagens interativas como o cliente vê",
+        "TEXT": "Botões, listas e PIX aparecem na conversa no mesmo formato em que chegam ao WhatsApp do cliente."
+      },
+      "SIGNATURE": {
+        "TITLE": "Assinatura com o seu nome",
+        "TEXT": "As respostas saem com o seu nome de exibição em cima, como no ZPRO. Sem nome de exibição, vai o nome completo."
+      },
+      "CARD": {
+        "TITLE": "Card de conversa novo",
+        "TEXT": "Nome com o número da conversa, última mensagem, fila e atendente em etiquetas, canal só como ícone (o nome aparece ao passar o mouse) e contador vermelho de não lidas na foto. Clique na foto para ampliá-la."
+      },
+      "BULK_CLOSE": {
+        "TITLE": "Seleção e encerrar em massa",
+        "TEXT": "Passe o mouse no card para marcar. Com um marcado, todos mostram a caixinha, e a barra de cima ganha o botão vermelho Encerrar selecionados."
+      },
+      "TAB_BADGE": {
+        "TITLE": "Contador na aba do navegador",
+        "TEXT": "A aba mostra quantas conversas têm mensagem não lida, no título e no ícone, como o WhatsApp Web."
+      },
+      "QUEUES": {
+        "TITLE": "Abas Andamento, Espera, Automação e Fechados",
+        "TEXT": "A lista fica separada em abas, com espera por conversa, pausa por time e fila só de leitura."
+      },
+      "PIN_STAR": {
+        "TITLE": "Fixar, favoritar e marcar como lida",
+        "TEXT": "Botões no próprio card para fixar no topo, favoritar e marcar como lida ou não lida."
+      },
+      "HYBRID_CONFIRM": {
+        "TITLE": "Envio híbrido mais seguro",
+        "TEXT": "A mensagem só conta como enviada quando o WhatsApp confirma. Sem confirmação em 20 s (texto) ou 60 s (arquivo), ela é reenviada uma vez pela API oficial, com a etiqueta “Reenviada pela oficial”. Duas falhas em 10 minutos pausam a vinculada por 5 minutos."
+      },
+      "NINTH_DIGIT": {
+        "TITLE": "Filtro do 9º dígito",
+        "TEXT": "Ligado em Configurações da conta: ao iniciar conversa, celulares de DDD 31 em diante ficam sem o 9 a mais, como o WhatsApp os conhece. O atendente vê o aviso e pode manter o número original. As ligações continuam com o 9."
+      },
+      "HYBRID_OFFICIAL_ONLY": {
+        "TITLE": "No híbrido, só a oficial inicia conversas",
+        "TEXT": "A caixa vinculada (não oficial) deixa de aparecer para iniciar conversas; o envio passa sempre pela oficial."
+      },
+      "CHANNELS_PAGE": {
+        "TITLE": "Página Canais / Sessões",
+        "TEXT": "Cards com o status de cada canal, para conectar, ler o QR code e configurar."
+      },
+      "QR_HYBRID": {
+        "TITLE": "WhatsApp por QR code e modo híbrido",
+        "TEXT": "Canais não oficiais por QR code (Evolution Go, Evolution API e Zapo) e o modo híbrido, que envia pela sessão vinculada e recebe pela oficial."
+      },
+      "TRANSCRIPTION": {
+        "TITLE": "Transcrição de áudios",
+        "TEXT": "Áudios do cliente e do atendente são transcritos automaticamente."
+      },
+      "HUBSOFT_ALERTS": {
+        "TITLE": "Avisos do HubSoft com botão de fechar",
+        "TEXT": "Os retornos do HubSoft ficam mais tempo na tela e podem ser fechados quando terminar de ler."
+      },
+      "HUBSOFT_ACCOUNTS": {
+        "TITLE": "Todos os cadastros do número",
+        "TEXT": "Quando o telefone tem mais de um cadastro, todos aparecem, e cada serviço é identificado pelo endereço resumido."
+      },
+      "HUBSOFT_ACTIONS": {
+        "TITLE": "PIX, fatura e reinício do equipamento",
+        "TEXT": "PIX com botão copiar, PDF da fatura e reinício da CPE direto da conversa."
+      },
+      "TICKET_SUMMARY": {
+        "TITLE": "Resumo da IA no chamado",
+        "TEXT": "Ao abrir chamado, a IA resume a conversa para o técnico."
+      },
+      "HUBSOFT_PANEL": {
+        "TITLE": "Cliente no painel da conversa",
+        "TEXT": "Dados do cliente, serviços, faturas, chamados e desbloqueio de confiança ao lado da conversa."
+      },
+      "CALL_ROUTE": {
+        "TITLE": "Rota de ligação por canal",
+        "TEXT": "Com a rota do WhatsApp configurada no PABX, ao ligar você escolhe entre WhatsApp e telefone."
+      },
+      "PHONE_SHORTCUT": {
+        "TITLE": "Atalho Telefone com status do ramal",
+        "TEXT": "O ícone de telefone mostra se o ramal está conectado."
+      },
+      "SOFTPHONE": {
+        "TITLE": "Telefone no navegador",
+        "TEXT": "Ramais, histórico de chamadas, transferência assistida e gravações com transcrição na conversa."
+      },
+      "MOBILE": {
+        "TITLE": "Menu no topo no celular",
+        "TEXT": "No celular o menu abre pelo ☰ na barra de cima, e o Voltar fica numa linha própria acima do contato, como no ZPRO."
+      },
+      "HOLIDAYS": {
+        "TITLE": "Feriados automáticos",
+        "TEXT": "Feriados nacionais preenchidos sozinhos, com feriados estaduais e municipais por time."
+      },
+      "AGENT_PHOTO": {
+        "TITLE": "Foto do agente pelo administrador",
+        "TEXT": "O administrador pode definir a foto do perfil de cada agente."
+      },
+      "HELP": {
+        "TITLE": "Balões de ajuda e tour com voz",
+        "TEXT": "Os “?” explicam cada função, e o tour guiado apresenta a tela de atendimento com explicação falada."
+      },
+      "HOME_PANEL": {
+        "TITLE": "Início e Painel",
+        "TEXT": "Página inicial com atalhos e o Painel com as métricas do atendimento."
+      },
+      "SUPERVISION": {
+        "TITLE": "Supervisão ao vivo",
+        "TEXT": "Administradores veem presença, pausas e carga de cada agente e podem assumir ou transferir conversas."
+      },
+      "PAUSE_SOUND": {
+        "TITLE": "Pausas e modos de som",
+        "TEXT": "Motivo da pausa numa lista e modos de som estilo ZPRO na barra de cima."
+      },
+      "INTERNAL_CHAT": {
+        "TITLE": "Chat interno",
+        "TEXT": "Conversas entre a equipe, abertas pelo botão Chat da barra de cima."
+      },
+      "COPILOT": {
+        "TITLE": "Copiloto com vários provedores",
+        "TEXT": "Sugestões de resposta da IA, com escolha do provedor: OpenAI, Claude, Gemini, Grok, Groq ou DeepSeek."
+      }
+    }
+  }
+}

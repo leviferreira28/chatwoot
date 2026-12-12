@@ -1,0 +1,63 @@
+// Entries of the Novidades page, newest first within each area; the texts live in
+// novidades.json under NOVIDADES.ENTRIES.<key>
+export const CHANGELOG_AREAS = [
+  'SERVICE',
+  'LIST',
+  'WHATSAPP',
+  'HUBSOFT',
+  'PHONE',
+  'TEAM',
+  'AI',
+];
+
+export const CHANGELOG = [
+  { key: 'CLOSE_OPTIONS', area: 'SERVICE', date: '2026-12-12' },
+  { key: 'HEADER_LAYOUT', area: 'SERVICE', date: '2026-12-12' },
+  { key: 'WINDOW_TIMER', area: 'SERVICE', date: '2026-12-12' },
+  { key: 'QUICK_START', area: 'SERVICE', date: '2026-12-12' },
+  { key: 'TAKEN_WARNING', area: 'SERVICE', date: '2026-12-11' },
+  { key: 'RECURRENCE', area: 'SERVICE', date: '2026-12-11' },
+  { key: 'SEARCH', area: 'SERVICE', date: '2026-12-11' },
+  { key: 'TOOLS', area: 'SERVICE', date: '2026-12-10' },
+  { key: 'HOLD', area: 'SERVICE', date: '2026-12-10' },
+  { key: 'INTERACTIVE_VIEW', area: 'SERVICE', date: '2026-12-11' },
+  { key: 'SIGNATURE', area: 'SERVICE', date: '2026-12-10' },
+  { key: 'CARD', area: 'LIST', date: '2026-12-12' },
+  { key: 'BULK_CLOSE', area: 'LIST', date: '2026-12-12' },
+  { key: 'TAB_BADGE', area: 'LIST', date: '2026-12-12' },
+  { key: 'QUEUES', area: 'LIST', date: '2026-12-10' },
+  { key: 'PIN_STAR', area: 'LIST', date: '2026-12-10' },
+  { key: 'HYBRID_CONFIRM', area: 'WHATSAPP', date: '2026-12-12' },
+  { key: 'NINTH_DIGIT', area: 'WHATSAPP', date: '2026-12-12' },
+  { key: 'HYBRID_OFFICIAL_ONLY', area: 'WHATSAPP', date: '2026-12-12' },
+  { key: 'CHANNELS_PAGE', area: 'WHATSAPP', date: '2026-12-11' },
+  { key: 'QR_HYBRID', area: 'WHATSAPP', date: '2026-12-09' },
+  { key: 'TRANSCRIPTION', area: 'WHATSAPP', date: '2026-12-10' },
+  { key: 'HUBSOFT_ALERTS', area: 'HUBSOFT', date: '2026-12-12' },
+  { key: 'HUBSOFT_ACCOUNTS', area: 'HUBSOFT', date: '2026-12-11' },
+  { key: 'HUBSOFT_ACTIONS', area: 'HUBSOFT', date: '2026-12-11' },
+  { key: 'TICKET_SUMMARY', area: 'HUBSOFT', date: '2026-12-11' },
+  { key: 'HUBSOFT_PANEL', area: 'HUBSOFT', date: '2026-12-09' },
+  { key: 'CALL_ROUTE', area: 'PHONE', date: '2026-12-11' },
+  { key: 'PHONE_SHORTCUT', area: 'PHONE', date: '2026-12-11' },
+  { key: 'SOFTPHONE', area: 'PHONE', date: '2026-12-10' },
+  { key: 'MOBILE', area: 'TEAM', date: '2026-12-12' },
+  { key: 'HOLIDAYS', area: 'TEAM', date: '2026-12-11' },
+  { key: 'AGENT_PHOTO', area: 'TEAM', date: '2026-12-11' },
+  { key: 'HELP', area: 'TEAM', date: '2026-12-11' },
+  { key: 'HOME_PANEL', area: 'TEAM', date: '2026-12-10' },
+  { key: 'SUPERVISION', area: 'TEAM', date: '2026-12-10' },
+  { key: 'PAUSE_SOUND', area: 'TEAM', date: '2026-12-10' },
+  { key: 'INTERNAL_CHAT', area: 'TEAM', date: '2026-12-09' },
+  { key: 'COPILOT', area: 'AI', date: '2026-12-10' },
+];
+
+export const latestChangelogDate = entries =>
+  entries.reduce(
+    (latest, entry) => (entry.date > latest ? entry.date : latest),
+    ''
+  );
+
+// Entries after the last visit are new; on the first visit nothing is marked
+export const isNewEntry = (entry, lastSeen) =>
+  Boolean(lastSeen) && entry.date > lastSeen;

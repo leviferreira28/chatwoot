@@ -402,6 +402,13 @@ const menuItems = computed(() => {
       activeOn: ['kz_painel'],
     },
     {
+      name: 'Novidades',
+      label: t('NOVIDADES.SIDEBAR'),
+      icon: 'i-lucide-sparkles',
+      to: accountScopedRoute('kz_novidades'),
+      activeOn: ['kz_novidades'],
+    },
+    {
       name: 'Inbox',
       label: t('SIDEBAR.INBOX'),
       icon: 'i-lucide-inbox',
