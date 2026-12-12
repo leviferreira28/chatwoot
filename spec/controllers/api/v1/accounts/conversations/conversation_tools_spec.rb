@@ -309,4 +309,3 @@ RSpec.describe 'Conversation tools', type: :request do
     end
   end
 end
-

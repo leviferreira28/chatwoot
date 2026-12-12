@@ -51,9 +51,9 @@ RSpec.describe 'HubSoft API', type: :request do
 
   it 'searches by the CPF saved on the contact' do
     contact.update!(custom_attributes: { cpf: '123.456.789-00' })
-    search = stub_request(:get, "#{base}/api/v1/integracao/cliente").with(query: hash_including(busca: 'cpf_cnpj', termo_busca: '12345678900'))
-                                                                     .to_return(status: 200, body: { clientes: [] }.to_json,
-                                                                                headers: { 'Content-Type' => 'application/json' })
+    search = stub_request(:get, "#{base}/api/v1/integracao/cliente")
+             .with(query: hash_including(busca: 'cpf_cnpj', termo_busca: '12345678900'))
+             .to_return(status: 200, body: { clientes: [] }.to_json, headers: { 'Content-Type' => 'application/json' })
 
     get "#{url}/customers", params: { conversation_id: conversation.display_id }, headers: agent.create_new_auth_token, as: :json
 
