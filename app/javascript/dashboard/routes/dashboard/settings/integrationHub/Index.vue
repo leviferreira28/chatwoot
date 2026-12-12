@@ -35,15 +35,6 @@ const cards = computed(() => [
   ...(isSuperAdmin.value
     ? [
         {
-          key: 'email',
-          icon: 'i-lucide-mail',
-          title: t('INTEGRATION_HUB.EMAIL.TITLE'),
-          description: t('INTEGRATION_HUB.EMAIL.DESCRIPTION'),
-          status: '',
-          isConnected: false,
-          to: { name: 'settings_integration_email' },
-        },
-        {
           key: 'whatsapp_qr',
           icon: 'i-lucide-qr-code',
           title: t('INTEGRATION_HUB.WHATSAPP_QR.TITLE'),

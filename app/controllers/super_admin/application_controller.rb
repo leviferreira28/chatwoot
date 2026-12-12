@@ -8,10 +8,12 @@ class SuperAdmin::ApplicationController < Administrate::ApplicationController
   include ActionView::Helpers::TagHelper
   include ActionView::Context
 
-  helper SuperAdmin::NavigationHelper, SuperAdmin::CommandBarHelper, SuperAdmin::UiHelper
+  helper SuperAdmin::NavigationHelper, SuperAdmin::SettingsNavigationHelper, SuperAdmin::CommandBarHelper, SuperAdmin::UiHelper
   helper_method :render_vue_component
   # authenticiation done via devise : SuperAdmin Model
   before_action :authenticate_super_admin!
+  # KzNet: the panel speaks the super admin's language, as the agent dashboard does
+  around_action :use_panel_locale
 
   # Override this value to specify the number of elements to display at a time
   # on index pages. Defaults to 20.
@@ -27,6 +29,13 @@ class SuperAdmin::ApplicationController < Administrate::ApplicationController
   end
 
   private
+
+  # The language picked in the profile, otherwise the one of their account, otherwise the installation's
+  def use_panel_locale(&)
+    candidates = [current_super_admin&.ui_settings&.dig('locale'), current_super_admin&.accounts&.first&.locale, ENV.fetch('DEFAULT_LOCALE', nil)]
+    locale = candidates.find { |candidate| I18n.available_locales.map(&:to_s).include?(candidate.to_s) }
+    I18n.with_locale(locale || I18n.default_locale, &)
+  end
 
   def render_vue_component(component_name, props = {})
     html_options = {

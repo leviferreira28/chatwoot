@@ -976,6 +976,222 @@ pt_BR:
       subscribe: 'Assine as notas de versão e newsletters e participe de pesquisas de opinião sobre o produto.'
       submit: 'Concluir Configuração'
   super_admin:
+    app_config_fields:
+      ENABLE_ACCOUNT_SIGNUP:
+        title: 'Permitir cadastro de contas'
+        description: 'Deixa qualquer pessoa criar uma conta nova pela página de cadastro'
+      FIREBASE_PROJECT_ID:
+        title: 'ID do projeto Firebase'
+        description: 'ID do projeto no Firebase, usado nas notificações do aplicativo'
+      FIREBASE_CREDENTIALS:
+        title: 'Credenciais do Firebase'
+        description: 'Conteúdo do arquivo JSON de credenciais do Firebase'
+      WEBHOOK_TIMEOUT:
+        title: 'Tempo limite do webhook (segundos)'
+        description: 'Quanto tempo o sistema espera a resposta de um webhook antes de desistir'
+      MAXIMUM_FILE_UPLOAD_SIZE:
+        title: 'Tamanho máximo de anexo (MB)'
+        description: 'Maior anexo, em MB, que pode ser enviado'
+      WIDGET_TOKEN_EXPIRY:
+        title: 'Validade do token do chat do site'
+        description: 'Em dias'
+      MOBILE_APP_MIN_IOS_VERSION:
+        title: 'Versão mínima do app iOS'
+        description: 'Versão mais antiga do aplicativo iOS que pode usar esta instalação, ex.: 4.10.0. Deixe em branco para aceitar todas.'
+      MOBILE_APP_MIN_ANDROID_VERSION:
+        title: 'Versão mínima do app Android'
+        description: 'Versão mais antiga do aplicativo Android que pode usar esta instalação, ex.: 4.10.0. Deixe em branco para aceitar todas.'
+      FB_APP_ID:
+        title: 'ID do app do Facebook'
+      FB_VERIFY_TOKEN:
+        title: 'Token de verificação do Facebook'
+        description: 'Token de verificação do webhook do Messenger'
+      FB_APP_SECRET:
+        title: 'Chave secreta do app do Facebook'
+      IG_VERIFY_TOKEN:
+        title: 'Token de verificação do Instagram'
+        description: 'Token de verificação do webhook do Instagram'
+      FACEBOOK_API_VERSION:
+        title: 'Versão da API do Facebook'
+        description: 'Só mude para usar outra versão da API. Comece com "v", ex.: v22.0'
+      ENABLE_MESSENGER_CHANNEL_HUMAN_AGENT:
+        title: 'Ativar atendente humano (Messenger)'
+        description: 'Permite responder no Messenger por mais tempo depois da última mensagem do cliente. Precisa de aprovação extra do app na Meta.'
+      AZURE_APP_ID:
+        title: 'ID do app no Azure'
+        description: 'ID do app usado para conectar contas Microsoft dos clientes'
+      AZURE_APP_SECRET:
+        title: 'Chave secreta do app no Azure'
+      MAILER_INBOUND_EMAIL_DOMAIN:
+        title: 'Domínio de e-mail de entrada'
+        description: 'Domínio usado nos e-mails de continuidade de conversa (reply+id@dominio.com)'
+      ACCOUNT_EMAILS_LIMIT:
+        title: 'Limite diário de e-mails por conta'
+        description: 'Máximo de e-mails fora dos canais que uma conta pode enviar por dia'
+      ACCOUNT_EMAILS_PLAN_LIMITS:
+        title: 'Limites diários de e-mail por plano'
+        description: 'Limites diários por plano, em JSON'
+      INSTAGRAM_LOGIN_METHOD:
+        title: 'Método de login para novas conexões'
+        description: 'Vale ao criar ou reconectar uma caixa do Instagram. As caixas existentes continuam como estão.'
+      INSTAGRAM_APP_NAME:
+        title: 'Nome do app do Instagram (opcional)'
+        description: 'Só para identificar o app. Não muda a conexão.'
+      INSTAGRAM_APP_ID:
+        title: 'ID do app do Instagram'
+      INSTAGRAM_APP_SECRET:
+        title: 'Chave secreta do app do Instagram'
+        description: 'Chave usada na autenticação do Instagram'
+      INSTAGRAM_UNIFIED_APP_NAME:
+        title: 'Nome do app Meta do login unificado (opcional)'
+        description: 'Só para identificar o app. Não muda a conexão.'
+      INSTAGRAM_UNIFIED_APP_ID:
+        title: 'ID do app Meta do login unificado'
+        description: 'ID do app Meta para a API do Instagram com login unificado'
+      INSTAGRAM_UNIFIED_APP_SECRET:
+        title: 'Chave secreta do app Meta do login unificado'
+        description: 'Chave do app Meta para a API do Instagram com login unificado'
+      INSTAGRAM_CONFIGURATION_ID:
+        title: 'ID de configuração do login unificado'
+        description: 'ID da configuração do Login do Facebook para Empresas no app Meta'
+      INSTAGRAM_VERIFY_TOKEN:
+        title: 'Token de verificação do Instagram'
+        description: 'Token de verificação do webhook do Instagram'
+      INSTAGRAM_API_VERSION:
+        title: 'Versão da API do Instagram'
+        description: 'Só mude para usar outra versão da API. Comece com "v"'
+      ENABLE_INSTAGRAM_CHANNEL_HUMAN_AGENT:
+        title: 'Ativar atendente humano (Instagram)'
+        description: 'Permite responder no Instagram por mais tempo depois da última mensagem do cliente. Precisa de aprovação extra do app na Meta.'
+      WHATSAPP_APP_ID:
+        title: 'ID do app do WhatsApp'
+        description: 'ID do app Meta para a API do WhatsApp Business'
+      WHATSAPP_APP_SECRET:
+        title: 'Chave secreta do app do WhatsApp'
+        description: 'Necessária para o cadastro integrado (Embedded Signup)'
+      WHATSAPP_CONFIGURATION_ID:
+        title: 'ID de configuração do WhatsApp'
+        description: 'Necessário para o cadastro integrado (Embedded Signup)'
+      WHATSAPP_API_VERSION:
+        title: 'Versão da API do WhatsApp'
+        description: 'Só mude para usar outra versão da API. Comece com "v"'
+      GOOGLE_OAUTH_CLIENT_ID:
+        title: 'Client ID do Google OAuth'
+        description: 'Usado no login e nas caixas de e-mail Google'
+      GOOGLE_OAUTH_CLIENT_SECRET:
+        title: 'Client Secret do Google OAuth'
+        description: 'Usado no login e nas caixas de e-mail Google'
+      GOOGLE_OAUTH_REDIRECT_URI:
+        title: 'URI de redirecionamento do Google OAuth'
+        description: 'A mesma cadastrada no app do Google'
+      ENABLE_GOOGLE_OAUTH_LOGIN:
+        title: 'Ativar login com Google'
+        description: 'Mostra "Entrar com Google" quando as credenciais estão preenchidas'
+      CAPTAIN_OPEN_AI_API_KEY:
+        title: 'Chave da API da OpenAI'
+        description: 'Chave usada pelo Captain para chamar a OpenAI'
+      CAPTAIN_OPEN_AI_MODEL:
+        title: 'Modelo da OpenAI'
+        description: 'Modelo usado pelo Captain'
+      CAPTAIN_OPEN_AI_ENDPOINT:
+        title: 'Endereço da API da OpenAI (opcional)'
+        description: 'Padrão: https://api.openai.com/'
+      CAPTAIN_OPENROUTER_API_KEY:
+        title: 'Chave da API do OpenRouter'
+        description: 'Usada pelo classificador e pelos monitores de conversa do Captain'
+      CAPTAIN_OPENROUTER_DECISION_MODEL_ENDPOINT:
+        title: 'Endereço do modelo de decisão (OpenRouter)'
+        description: 'Endereço base da API do OpenRouter. Ex.: https://openrouter.ai/api'
+    app_config_values:
+      'true': 'Sim'
+      'false': 'Não'
+    app_config_saved: 'Configurações salvas'
+    app_config_restart: 'Configurações salvas. Reinicie os serviços web e worker para valer em todo o sistema.'
+    smtp:
+      title: 'E-mail do sistema (SMTP)'
+      description: 'Servidor que envia recuperação de senha, convites e avisos de todas as contas.'
+      page_description: 'Servidor de e-mail usado pela instalação inteira, em todas as contas: recuperação de senha, convites de atendentes, cadastro de empresas e avisos do sistema. As mudanças valem na hora.'
+      saved: 'Servidor de e-mail salvo'
+      test: 'Enviar e-mail de teste'
+      usage_hint: 'O teste vai para %{email}. Sem servidor salvo aqui, valem as variáveis SMTP_* do servidor.'
+      fields:
+        enabled: 'Ativo'
+        enabled_hint: 'Enviar os e-mails do sistema por este servidor'
+        address: 'Servidor'
+        address_hint: 'Ex.: smtp.gmail.com, smtp.office365.com, smtp.hostinger.com'
+        port: 'Porta'
+        security: 'Segurança'
+        username: 'Usuário'
+        password: 'Senha'
+        password_hint: 'No Gmail e no Microsoft 365 use uma senha de app. A senha fica guardada criptografada e não aparece de novo.'
+        password_keep: 'Deixe em branco para manter a senha salva'
+        sender_name: 'Nome do remetente'
+        sender_name_placeholder: 'Ex.: KzNet Atendimento'
+        sender_email: 'E-mail do remetente'
+        domain: 'Domínio HELO (opcional)'
+        domain_hint: 'Só se o seu provedor pedir'
+      security_options:
+        starttls: 'STARTTLS (normalmente porta 587)'
+        ssl: 'SSL/TLS (normalmente porta 465)'
+        none: 'Nenhuma'
+    feature_list:
+      help_center:
+        name: 'Central de ajuda'
+        description: 'Os atendentes criam artigos de ajuda e publicam num portal.'
+      captain:
+        name: 'Captain (IA)'
+        description: 'Conversas com inteligência artificial para atender os clientes.'
+      live_chat:
+        name: 'Chat do site'
+        description: 'Chat ao vivo no seu site para melhorar o atendimento.'
+      email:
+        name: 'E-mail'
+        description: 'Atendimento aos clientes por e-mail.'
+      sms:
+        name: 'SMS'
+        description: 'Atendimento aos clientes por SMS.'
+      messenger:
+        name: 'Messenger'
+        description: 'Atendimento pelo Facebook Messenger e Instagram.'
+      instagram:
+        name: 'Instagram'
+        description: 'Atendimento pelo Instagram.'
+      tiktok:
+        name: 'TikTok'
+        description: 'Atendimento pelo TikTok.'
+      whatsapp:
+        name: 'WhatsApp'
+        description: 'Atendimento pelo WhatsApp Business.'
+      telegram:
+        name: 'Telegram'
+        description: 'Atendimento pelo Telegram.'
+      line:
+        name: 'Line'
+        description: 'Atendimento pelo Line.'
+      google:
+        name: 'Google'
+        description: 'Login e caixas de e-mail com contas Google (OAuth).'
+      microsoft:
+        name: 'Microsoft'
+        description: 'Caixas de e-mail com contas Microsoft 365 / Outlook.'
+      stripe:
+        name: 'Stripe'
+        description: 'Dados de cobrança dos clientes vindos do Stripe.'
+      linear:
+        name: 'Linear'
+        description: 'Abrir e vincular issues do Linear nas conversas.'
+      notion:
+        name: 'Notion'
+        description: 'Conteúdo do Notion como base de conhecimento do Captain.'
+      slack:
+        name: 'Slack'
+        description: 'Receber e responder conversas pelo Slack.'
+      whatsapp_embedded:
+        name: 'WhatsApp (cadastro integrado)'
+        description: 'Conexão de números WhatsApp pelo cadastro integrado da Meta.'
+      shopify:
+        name: 'Shopify'
+        description: 'Pedidos e clientes da loja Shopify nas conversas.'
     billing:
       past_due: O pagamento da sua instalação está em atraso. Atualize a forma de pagamento ou pague a fatura pendente para evitar o cancelamento da assinatura.
       resolve_payment: Resolver pagamento
@@ -1135,6 +1351,7 @@ pt_BR:
         platform_apps: 'Aplicativos'
         platform_banners: 'Banners'
       settings_groups:
+        installation: 'Instalação'
         product: 'Produto'
         channels: 'Canais'
         authentication: 'Autenticação'
@@ -1307,7 +1524,7 @@ pt_BR:
       locked: 'Bloqueado'
       installation_identifier_description: 'ID exclusivo desta instalação.'
       default_description: 'Opções para toda a instância'
-      description: 'Atualize as configurações da instância e acesse o portal de cobrança'
+      description: 'Configurações que valem para a instalação inteira'
       configure_title: 'Definir Configurações - %{config}'
       alert: 'Alerta!'
       unauthorized_changes: 'Foram detectadas alterações não autorizadas em recursos premium do Chatwoot. Para continuar usando-as, faça upgrade do seu plano.'

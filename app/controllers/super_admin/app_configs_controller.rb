@@ -99,10 +99,7 @@ class SuperAdmin::AppConfigsController < SuperAdmin::ApplicationController
   end
 
   def success_notice
-    message = "#{@config.titleize} settings updated successfully"
-    return message unless restart_required_config_saved?
-
-    "#{message.delete_suffix('.')}. Restart Chatwoot web and worker processes to apply this change everywhere."
+    restart_required_config_saved? ? I18n.t('super_admin.app_config_restart') : I18n.t('super_admin.app_config_saved')
   end
 
   def success_flash

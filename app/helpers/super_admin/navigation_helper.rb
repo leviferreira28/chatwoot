@@ -20,36 +20,12 @@ module SuperAdmin::NavigationHelper
     'platform_banners' => 'super_admin.navigation.tabs.platform_banners'
   }.freeze
 
-  # Heading each feature's page sits under in the settings list. Pages not listed stay at the top.
-  SETTINGS_GROUPS = {
-    'super_admin.navigation.settings_groups.product' => %w[saml custom_branding captain],
-    'super_admin.navigation.settings_groups.channels' => %w[email messenger instagram tiktok],
-    'super_admin.navigation.settings_groups.authentication' => %w[google microsoft],
-    'super_admin.navigation.settings_groups.integrations' => %w[stripe linear notion slack whatsapp_embedded shopify]
-  }.freeze
-
   def settings_open?
-    params[:controller].in? %w[super_admin/settings super_admin/app_configs]
+    params[:controller].in? %w[super_admin/settings super_admin/app_configs super_admin/smtp_settings]
   end
 
   def monitor_open?
     controller_name.in? %w[instance_statuses user_diagnostics]
-  end
-
-  def settings_pages
-    @settings_pages ||= begin
-      features = SuperAdmin::FeaturesHelper.available_features.select do |_feature, attrs|
-        attrs['config_key'].present? && attrs['enabled']
-      end
-
-      pages = [['general', { 'config_key' => 'general', 'name' => t('super_admin.settings.pages.general'), 'icon' => 'i-lucide-sliders-horizontal' }]]
-      if ChatwootApp.chatwoot_cloud?
-        pages << ['internal', { 'config_key' => 'internal', 'name' => t('super_admin.settings.pages.internal'),
-                                'description' => t('super_admin.settings.pages.internal_description'), 'icon' => 'i-lucide-lock-keyhole' }]
-      end
-
-      pages + features.to_a
-    end
   end
 
   def primary_nav_items
@@ -65,21 +41,11 @@ module SuperAdmin::NavigationHelper
     ]
   end
 
-  def settings_nav_items(current_config = nil)
-    overview = { label: t('super_admin.navigation.overview'), url: super_admin_settings_path, icon: 'i-lucide-layout-grid',
-                 active: controller_name == 'settings' }
-
-    [overview] + settings_pages.map do |feature_key, attrs|
-      group_key = SETTINGS_GROUPS.keys.find { |key| SETTINGS_GROUPS[key].include?(feature_key) }
-      { label: attrs['name'], url: super_admin_app_config_path(config: attrs['config_key']), group: (t(group_key) if group_key),
-        icon: attrs['icon'], active: attrs['config_key'] == current_config }
-    end
-  end
-
   # Settings and Monitor swap the sidebar for their own links; nil on every other page.
   def section_nav
     if settings_open?
       current_config = params[:config] || 'general' if controller_name == 'app_configs'
+      current_config = 'smtp' if controller_name == 'smtp_settings'
       { label: t('super_admin.navigation.settings'), items: settings_nav_items(current_config) }
     elsif monitor_open?
       { label: t('super_admin.navigation.monitor'), items: monitor_nav_items }

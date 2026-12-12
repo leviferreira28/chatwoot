@@ -1,0 +1,97 @@
+<% content_for(:title) { t("super_admin.smtp.title") } %>
+<%
+  security_options = SmtpSetting::SECURITY_OPTIONS.map { |option| [t("super_admin.smtp.security_options.#{option}"), option] }
+  row = "grid gap-x-8 gap-y-1.5 px-5 py-4 sm:grid-cols-[16rem_minmax(0,1fr)]"
+  label = "text-label text-n-slate-12 sm:pt-1.5"
+  hint = "mt-0.5 max-w-xl text-label-small text-n-slate-11"
+%>
+
+<%= render "section", title: t("super_admin.smtp.title"), description: t("super_admin.smtp.page_description"), icon: "i-lucide-mail-check" do %>
+  <%= form_with model: @smtp_setting, url: super_admin_smtp_setting_path, method: :patch, scope: :smtp_setting do |form| %>
+    <div class="rounded-xl border border-n-weak bg-n-solid-1 divide-y divide-n-weak">
+      <div class="<%= row %>">
+        <%= form.label :enabled, t("super_admin.smtp.fields.enabled"), class: label %>
+        <div class="flex items-center gap-2">
+          <%= form.check_box :enabled, class: ui(:checkbox) %>
+          <span class="text-body-main text-n-slate-11"><%= t("super_admin.smtp.fields.enabled_hint") %></span>
+        </div>
+      </div>
+
+      <div class="<%= row %>">
+        <div class="<%= label %>">
+          <%= form.label :address, t("super_admin.smtp.fields.address") %>
+          <p class="<%= hint %>"><%= t("super_admin.smtp.fields.address_hint") %></p>
+        </div>
+        <%= form.text_field :address, placeholder: "smtp.seuprovedor.com.br", class: ui(:input), required: true %>
+      </div>
+
+      <div class="<%= row %>">
+        <%= form.label :port, t("super_admin.smtp.fields.port"), class: label %>
+        <%= form.number_field :port, min: 1, max: 65_535, class: ui(:input, "max-w-40"), required: true %>
+      </div>
+
+      <div class="<%= row %>">
+        <%= form.label :security, t("super_admin.smtp.fields.security"), class: label %>
+        <%= form.select :security, security_options, {}, class: ui(:select, "max-w-sm") %>
+      </div>
+
+      <div class="<%= row %>">
+        <%= form.label :username, t("super_admin.smtp.fields.username"), class: label %>
+        <%= form.text_field :username, autocomplete: "off", class: ui(:input) %>
+      </div>
+
+      <div class="<%= row %>">
+        <div class="<%= label %>">
+          <%= form.label :password, t("super_admin.smtp.fields.password") %>
+          <p class="<%= hint %>"><%= t("super_admin.smtp.fields.password_hint") %></p>
+        </div>
+        <div class="relative">
+          <%= form.password_field :password, value: nil, autocomplete: "new-password",
+                                  placeholder: (t("super_admin.smtp.fields.password_keep") if @smtp_setting.password.present?),
+                                  class: ui(:input, "pe-10") %>
+          <%= render "icon_button",
+                     extra: "absolute end-1 top-1/2 -translate-y-1/2",
+                     aria: { label: t("super_admin.actions.toggle_secret") },
+                     data: { reveal: "smtp_setting_password" } do %>
+            <span class="i-lucide-eye size-4"></span>
+            <span class="i-lucide-eye-off hidden size-4"></span>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="<%= row %>">
+        <%= form.label :sender_name, t("super_admin.smtp.fields.sender_name"), class: label %>
+        <%= form.text_field :sender_name, placeholder: t("super_admin.smtp.fields.sender_name_placeholder"), class: ui(:input) %>
+      </div>
+
+      <div class="<%= row %>">
+        <%= form.label :sender_email, t("super_admin.smtp.fields.sender_email"), class: label %>
+        <%= form.email_field :sender_email, class: ui(:input), required: true %>
+      </div>
+
+      <div class="<%= row %>">
+        <div class="<%= label %>">
+          <%= form.label :domain, t("super_admin.smtp.fields.domain") %>
+          <p class="<%= hint %>"><%= t("super_admin.smtp.fields.domain_hint") %></p>
+        </div>
+        <%= form.text_field :domain, class: ui(:input) %>
+      </div>
+
+      <div class="sticky bottom-0 z-10 flex flex-wrap items-center gap-2 rounded-b-xl bg-n-solid-1 px-5 py-3" data-form-actions>
+        <%= render "button", label: t("super_admin.actions.save_changes"), submit: form %>
+      </div>
+    </div>
+  <% end %>
+
+  <%# Its own form: a form can't sit inside the settings form above %>
+  <div class="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-n-weak bg-n-solid-1 px-5 py-4">
+    <div class="min-w-0 flex-1">
+      <h2 class="text-heading-3"><%= t("super_admin.smtp.test") %></h2>
+      <p class="text-label-small text-n-slate-11"><%= t("super_admin.smtp.usage_hint", email: current_super_admin.email) %></p>
+    </div>
+    <% if @smtp_setting.persisted? && @smtp_setting.enabled? %>
+      <%= render "button", label: t("super_admin.smtp.test"), icon: "i-lucide-send size-3.5", variant: :secondary,
+                           post_to: test_super_admin_smtp_setting_path %>
+    <% end %>
+  </div>
+<% end %>

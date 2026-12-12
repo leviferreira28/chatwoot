@@ -646,10 +646,6 @@ Rails.application.routes.draw do
         post :run
       end
 
-      resource :smtp_setting, only: [:show, :update] do
-        post :test
-      end
-
       resources :whatsapp_qr_servers, only: [:index, :update] do
         member do
           post :test
@@ -959,6 +955,10 @@ Rails.application.routes.draw do
       end
       resources :platform_apps, only: [:index, :new, :create, :show, :edit, :update, :destroy]
       resources :platform_banners
+      # KzNet: the installation's mail server (Configurações › E-mail do sistema)
+      resource :smtp_setting, only: [:show, :update] do
+        post :test
+      end
       resource :instance_status, only: [:show]
 
       resources :search, only: [] do

@@ -17,15 +17,17 @@
              class="<%= class_names("gap-x-8 gap-y-1.5 px-5 py-4", "grid" => visible, "hidden" => !visible,
                                     "sm:grid-cols-2" => config['type'] != 'code') %>">
           <div class="text-label text-n-slate-12">
-            <%= form.label "app_config[#{key}]", config['display_title'] || key, for: field_id %>
-            <% if config['description'].present? %>
-              <p class="mt-0.5 max-w-xl text-label-small text-n-slate-11"><%= config['description'] %></p>
+            <%# KzNet: the field's name and help in the panel's language; installation_config.yml has them in English %>
+            <% description = t("super_admin.app_config_fields.#{key}.description", default: config['description'].to_s) %>
+            <%= form.label "app_config[#{key}]", t("super_admin.app_config_fields.#{key}.title", default: config['display_title'] || key), for: field_id %>
+            <% if description.present? %>
+              <p class="mt-0.5 max-w-xl text-label-small text-n-slate-11"><%= description %></p>
             <% end %>
           </div>
           <fieldset class="min-w-0" <%= 'disabled' unless visible %>>
             <% if config['type'] == 'boolean' %>
               <%= form.select "app_config[#{key}]",
-                              [["True", true], ["False", false]],
+                              [[t("super_admin.app_config_values.true"), true], [t("super_admin.app_config_values.false"), false]],
                               { selected: ActiveModel::Type::Boolean.new.cast(@app_config[key]) },
                               id: field_id, class: ui(:select) %>
             <% elsif config['type'] == 'code' %>

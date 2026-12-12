@@ -2,7 +2,6 @@ import { frontendURL } from '../../../../helper/URLHelper';
 import SettingsWrapper from '../SettingsWrapper.vue';
 import Index from './Index.vue';
 import PhoneIntegration from './PhoneIntegration.vue';
-import EmailIntegration from './EmailIntegration.vue';
 import BackupIntegration from './BackupIntegration.vue';
 import HubsoftIntegration from './HubsoftIntegration.vue';
 import CopilotIntegration from './CopilotIntegration.vue';
@@ -54,14 +53,6 @@ export default {
             permissions: ['administrator'],
           },
           component: TranscriptionIntegration,
-        },
-        {
-          path: 'email',
-          name: 'settings_integration_email',
-          meta: {
-            permissions: ['administrator'],
-          },
-          component: EmailIntegration,
         },
         {
           path: 'whatsapp-qr',

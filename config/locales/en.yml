@@ -1005,6 +1005,38 @@ en:
       submit: 'Finish Setup'
 
   super_admin:
+    app_config_values:
+      'true': 'True'
+      'false': 'False'
+    app_config_saved: 'Settings saved'
+    app_config_restart: 'Settings saved. Restart Chatwoot web and worker processes to apply this change everywhere.'
+    smtp:
+      title: 'System email (SMTP)'
+      description: 'Server that sends password resets, invitations and notices for every account.'
+      page_description: 'Mail server used by the whole installation, in every account: password resets, agent invitations, account sign-ups and system notices. Changes apply right away.'
+      saved: 'Mail server saved'
+      test: 'Send test email'
+      usage_hint: 'The test goes to %{email}. Without a server saved here, the SMTP_* variables of the server apply.'
+      fields:
+        enabled: 'Active'
+        enabled_hint: 'Send system email through this server'
+        address: 'Server'
+        address_hint: 'E.g. smtp.gmail.com, smtp.office365.com, smtp.hostinger.com'
+        port: 'Port'
+        security: 'Security'
+        username: 'Username'
+        password: 'Password'
+        password_hint: 'For Gmail and Microsoft 365 use an app password. It is stored encrypted and never shown again.'
+        password_keep: 'Leave blank to keep the saved password'
+        sender_name: 'Sender name'
+        sender_name_placeholder: 'E.g. KzNet Support'
+        sender_email: 'Sender email'
+        domain: 'HELO domain (optional)'
+        domain_hint: 'Only if your provider asks for it'
+      security_options:
+        starttls: 'STARTTLS (usually port 587)'
+        ssl: 'SSL/TLS (usually port 465)'
+        none: 'None'
     billing:
       past_due: Your installation payment is past due. Update your payment method or pay the outstanding invoice to avoid subscription cancellation.
       resolve_payment: Resolve payment
@@ -1164,6 +1196,7 @@ en:
         platform_apps: 'Apps'
         platform_banners: 'Banners'
       settings_groups:
+        installation: 'Installation'
         product: 'Product'
         channels: 'Channels'
         authentication: 'Authentication'
@@ -1336,7 +1369,7 @@ en:
       locked: 'Locked'
       installation_identifier_description: 'Unique ID of this installation.'
       default_description: 'Instance-wide options'
-      description: 'Update your instance settings, access billing portal'
+      description: 'Settings that apply to the whole installation'
       configure_title: 'Configure Settings - %{config}'
       alert: 'Alert!'
       unauthorized_changes: 'Unauthorized premium changes detected in Chatwoot. To keep using them, please upgrade your plan.'
