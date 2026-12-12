@@ -77,7 +77,7 @@ const requestLocation = async () => {
     );
     useAlert(t('HUBSOFT.LEAD.LOCATION_REQUESTED'));
   } catch (error) {
-    useAlert(t('COMPOSER_EXTRAS.ERROR'));
+    useAlert(error?.response?.data?.error || t('COMPOSER_EXTRAS.ERROR'));
   } finally {
     isRequesting.value = false;
   }

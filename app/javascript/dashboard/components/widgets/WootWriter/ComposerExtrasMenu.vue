@@ -36,7 +36,7 @@ const send = async payload => {
   try {
     await ConversationToolsAPI.sendInteractive(props.conversationId, payload);
   } catch (error) {
-    useAlert(t('COMPOSER_EXTRAS.ERROR'));
+    useAlert(error?.response?.data?.error || t('COMPOSER_EXTRAS.ERROR'));
   } finally {
     isSending.value = false;
   }
