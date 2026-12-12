@@ -4,6 +4,7 @@ import { messageTimestamp } from 'shared/helpers/timeHelper';
 import { useExactTimestamp } from 'shared/composables/useExactTimestamp';
 
 import MessageStatus from './MessageStatus.vue';
+import MessageHybridIcon from './MessageHybridIcon.vue';
 import Icon from 'next/icon/Icon.vue';
 import { useInbox } from 'dashboard/composables/useInbox';
 import { useMessageContext } from './provider.js';
@@ -34,22 +35,6 @@ const {
   messageType,
   contentAttributes,
 } = useMessageContext();
-
-// Hybrid mode: the message went out through the linked unofficial connection (KzNet)
-const HYBRID_TRANSPORT_STATES = ['awaiting_echo', 'sent'];
-const sentByHybridTransport = computed(() =>
-  HYBRID_TRANSPORT_STATES.includes(contentAttributes.value?.hybridState)
-);
-// Not confirmed by the linked connection in time, so the official API sent it again
-const resentOfficially = computed(
-  () => contentAttributes.value?.hybridState === 'official_resent'
-);
-// The linked connection refused it or was paused, so the official API sent it, with why
-const fallbackReason = computed(() =>
-  contentAttributes.value?.hybridState === 'official_fallback'
-    ? contentAttributes.value?.hybridFallbackReason || ''
-    : null
-);
 
 const readableTime = computed(() =>
   messageTimestamp(createdAt.value, 'LLL d, h:mm a')
@@ -154,32 +139,7 @@ const statusToShow = computed(() => {
 
 <template>
   <div class="text-xs flex items-center gap-1.5">
-    <span
-      v-if="resentOfficially"
-      v-tooltip.top="$t('HYBRID_TAG.RESENT_TOOLTIP')"
-      class="inline-flex items-center gap-0.5 px-1 rounded bg-n-amber-9/15 text-n-amber-11 text-xxs font-medium"
-    >
-      <Icon icon="i-lucide-refresh-cw" class="size-2.5" />
-      {{ $t('HYBRID_TAG.RESENT') }}
-    </span>
-    <span
-      v-if="fallbackReason !== null"
-      v-tooltip.top="
-        $t('HYBRID_TAG.FALLBACK_TOOLTIP', { reason: fallbackReason })
-      "
-      class="inline-flex items-center gap-0.5 px-1 rounded bg-n-amber-9/15 text-n-amber-11 text-xxs font-medium"
-    >
-      <Icon icon="i-lucide-badge-check" class="size-2.5" />
-      {{ $t('HYBRID_TAG.FALLBACK') }}
-    </span>
-    <span
-      v-if="sentByHybridTransport"
-      v-tooltip.top="$t('HYBRID_TAG.TOOLTIP')"
-      class="inline-flex items-center gap-0.5 px-1 rounded bg-n-iris-9/15 text-n-iris-11 text-xxs font-medium"
-    >
-      <Icon icon="i-lucide-shuffle" class="size-2.5" />
-      {{ $t('HYBRID_TAG.LABEL') }}
-    </span>
+    <MessageHybridIcon />
     <div class="inline">
       <time
         v-tooltip.top="{

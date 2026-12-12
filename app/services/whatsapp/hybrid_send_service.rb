@@ -4,10 +4,12 @@
 # (Whatsapp::HybridEchoMatcher). Without the echo in CONFIRMATION_WAIT the official API sends
 # it once (Whatsapp::HybridConfirmationJob). A session that refuses or doesn't confirm counts
 # as a failure of Whatsapp::HybridTransportBreaker, which pauses it after repeated failures.
+# Reactions have no echo the inbox reads, so the session's answer is their confirmation.
 class Whatsapp::HybridSendService
   AWAITING_ECHO = 'awaiting_echo'.freeze
   OFFICIAL_FALLBACK = 'official_fallback'.freeze
   OFFICIAL_RESENT = 'official_resent'.freeze
+  SENT = 'sent'.freeze
   TEXT_CONFIRMATION_WAIT = 20.seconds
   # Files, and texts with a link (the session builds the link preview first), take longer
   SLOW_CONFIRMATION_WAIT = 60.seconds
@@ -19,6 +21,8 @@ class Whatsapp::HybridSendService
     return send_officially(I18n.t('errors.whatsapp.hybrid_paused')) unless transport_usable?
 
     transport_id = WhatsappQr::MessageSender.new(connection: transport_connection, phone: phone, message: message).perform
+    return mark(SENT, hybrid_transport_id: transport_id) if Whatsapp::InteractiveMessage.new(message).reaction_target
+
     mark(AWAITING_ECHO, hybrid_transport_id: transport_id)
     Whatsapp::HybridConfirmationJob.set(wait: confirmation_wait).perform_later(message)
   rescue WhatsappQr::Error => e

@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 
 import MessageMeta from '../MessageMeta.vue';
+import MessageHybridIcon from '../MessageHybridIcon.vue';
 import CaptainGenerationDetails from '../CaptainGenerationDetails.vue';
 import TranslationToggle from '../TranslationToggle.vue';
 
@@ -25,6 +26,7 @@ const {
   id,
   isCaptainMessage,
   showingOriginal,
+  contentAttributes,
 } = useMessageContext();
 const { t } = useI18n();
 
@@ -158,5 +160,13 @@ const replyToPreview = computed(() => {
         class="mt-2"
       />
     </template>
+    <!-- A grouped message hides its time, but still shows which way it went out -->
+    <div
+      v-else-if="contentAttributes?.hybridState"
+      class="flex mt-1"
+      :class="[flexOrientationClass, metaColorClass]"
+    >
+      <MessageHybridIcon />
+    </div>
   </div>
 </template>

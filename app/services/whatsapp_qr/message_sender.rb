@@ -2,6 +2,9 @@
 # with a copy button, the text, or each attachment with the text as the caption of the first one. A reply quotes the
 # message it answers, as in WhatsApp. Returns the WhatsApp id of the last message sent.
 class WhatsappQr::MessageSender
+  WAMID_PREFIX = 'wamid.'.freeze
+  MIN_MESSAGE_ID_LENGTH = 12
+
   pattr_initialize [:connection!, :phone!, :message!]
 
   def perform
@@ -33,7 +36,7 @@ class WhatsappQr::MessageSender
 
   def send_reaction
     target = interactive.reaction_target
-    client.send_reaction(number: number, message_id: target, from_me: sent_by_us?(target), emoji: message.content.to_s)
+    client.send_reaction(number: number, message_id: session_message_id(target), from_me: sent_by_us?(target), emoji: message.content.to_s)
   end
 
   def send_pix_copy
@@ -50,7 +53,15 @@ class WhatsappQr::MessageSender
     reply_to = message.content_attributes['in_reply_to_external_id']
     return if reply_to.blank?
 
-    { id: reply_to, from_me: sent_by_us?(reply_to) }
+    { id: session_message_id(reply_to), from_me: sent_by_us?(reply_to) }
+  end
+
+  # Messages that came through the official API keep Meta's wamid, the base64 of the chat
+  # and the WhatsApp message id; the session knows the message by that inner id
+  def session_message_id(source_id)
+    return source_id unless source_id.to_s.start_with?(WAMID_PREFIX)
+
+    Base64.decode64(source_id.delete_prefix(WAMID_PREFIX)).scan(/[0-9A-Za-z]{#{MIN_MESSAGE_ID_LENGTH},}/).last || source_id
   end
 
   def sent_by_us?(source_id)

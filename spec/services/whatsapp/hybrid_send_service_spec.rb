@@ -196,4 +196,13 @@ describe Whatsapp::HybridSendService do
     expect(described_class).to have_received(:new).with(message: message)
     expect(contact_send).to have_been_requested
   end
+
+  it 'counts a reaction as sent when the session accepts it, since its echo never reaches the inbox' do
+    message.update!(content: '👍', content_attributes: { 'kz_interactive' => { 'type' => 'reaction', 'message_id' => '3EB0AA' } })
+    stub_request(:post, 'http://evo.test/message/react')
+      .to_return(status: 200, body: { data: { Info: { ID: '3EB0RR' } } }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+    expect { described_class.new(message: message).perform }.not_to have_enqueued_job(Whatsapp::HybridConfirmationJob)
+    expect(message.reload.content_attributes).to include('hybrid_state' => 'sent', 'hybrid_transport_id' => '3EB0RR')
+  end
 end

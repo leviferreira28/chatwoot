@@ -110,11 +110,8 @@
     "LIST_OPTIONS": "Ver opções ({count})"
   },
   "HYBRID_TAG": {
-    "LABEL": "Vinculada",
     "TOOLTIP": "Enviada pela conexão WhatsApp vinculada (modo híbrido)",
-    "RESENT": "Reenviada pela oficial",
     "RESENT_TOOLTIP": "A conexão vinculada não confirmou a tempo, então a API oficial enviou de novo",
-    "FALLBACK": "Pela oficial",
     "FALLBACK_TOOLTIP": "A conexão vinculada não enviou ({reason}), então saiu pela API oficial"
   },
   "WHATSAPP_CALL_ROUTE": {

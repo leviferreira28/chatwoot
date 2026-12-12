@@ -55,6 +55,20 @@ describe WhatsappQr::MessageSender do
     expect(request).to have_been_requested
   end
 
+  it "reacts to a message that came through the official API by the session's id inside the wamid" do
+    official = create(:message, conversation: conversation, inbox: inbox, account: inbox.account, message_type: :incoming,
+                                source_id: 'wamid.HBgMNTU3NTkyNTExNDc0FQIAEhgWM0VCMDY3RkZBQjk4NzA2RTY0NjUwMgA=')
+    reaction = create(:message, conversation: conversation, inbox: inbox, account: inbox.account, message_type: :outgoing,
+                                content: '👍', content_attributes: { kz_interactive: { type: 'reaction', message_id: official.source_id } })
+    request = stub_request(:post, "#{base}/send/reaction")
+              .with(body: { number: '5575999990000', message_id: '3EB067FFAB98706E646502', from_me: false, emoji: '👍' }.to_json)
+              .to_return(status: 200, body: { id: '3EB0RF' }.to_json, headers: json)
+
+    send_message(reaction)
+
+    expect(request).to have_been_requested
+  end
+
   it 'sends a PIX code with a copy button' do
     pix = create(:message, conversation: conversation, inbox: inbox, account: inbox.account, message_type: :outgoing,
                            content: 'PIX da sua fatura', content_attributes: { kz_interactive: { type: 'pix', code: '000201', amount: 50 } })

@@ -110,11 +110,8 @@
     "LIST_OPTIONS": "View options ({count})"
   },
   "HYBRID_TAG": {
-    "LABEL": "Linked",
     "TOOLTIP": "Sent through the linked WhatsApp connection (hybrid mode)",
-    "RESENT": "Resent officially",
     "RESENT_TOOLTIP": "The linked connection did not confirm in time, so the official API sent it again",
-    "FALLBACK": "Via official",
     "FALLBACK_TOOLTIP": "The linked connection did not send it ({reason}), so the official API did"
   },
   "WHATSAPP_CALL_ROUTE": {
