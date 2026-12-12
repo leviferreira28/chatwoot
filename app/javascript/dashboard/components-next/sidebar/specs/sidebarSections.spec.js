@@ -56,8 +56,10 @@ describe('sidebarSections', () => {
 
   it('finds the entry of the current page', () => {
     const resolvePath = to => to;
-    const route = { name: 'agent_list', path: '/app/agents/1' };
-    expect(containsRoute({ to: '/app/agents' }, route, resolvePath)).toBe(true);
+    const route = { name: 'agent_list', path: '/app/accounts/1/agents/7' };
+    expect(
+      containsRoute({ to: '/app/accounts/1/agents' }, route, resolvePath)
+    ).toBe(true);
     expect(
       containsRoute(
         { children: [{ activeOn: ['agent_list'] }] },
@@ -68,5 +70,19 @@ describe('sidebarSections', () => {
     expect(containsRoute({ to: '/app/labels' }, route, resolvePath)).toBe(
       false
     );
+    expect(
+      containsRoute(
+        { to: '/app/accounts/1' },
+        { name: 'x', path: '/app/accounts/1/settings/agents' },
+        resolvePath
+      )
+    ).toBe(false);
+    expect(
+      containsRoute(
+        { to: '/app/accounts/1' },
+        { name: 'x', path: '/app/accounts/1/settings/agents' },
+        resolvePath
+      )
+    ).toBe(false);
   });
 });

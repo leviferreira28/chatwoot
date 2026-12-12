@@ -144,12 +144,19 @@ export const hasAllowedLink = (item, isAllowed) => {
   return Boolean(item.to) && isAllowed(item.to);
 };
 
+// Pages below an entry count for it only past /app/accounts/:id/<page>, so an entry that
+// links to the account's root doesn't claim every page
+const MIN_PREFIX_SEGMENTS = 4;
+
 // Whether the current page belongs to an entry or anything under it
 export const containsRoute = (item, route, resolvePath) => {
   if (item.activeOn?.includes(route.name)) return true;
   if (item.to) {
     const path = resolvePath(item.to);
-    if (route.path === path || route.path.startsWith(`${path}/`)) return true;
+    if (route.path === path) return true;
+    const deepEnough =
+      path.split('/').filter(Boolean).length >= MIN_PREFIX_SEGMENTS;
+    if (deepEnough && route.path.startsWith(`${path}/`)) return true;
   }
   return (item.children || []).some(child =>
     containsRoute(child, route, resolvePath)
