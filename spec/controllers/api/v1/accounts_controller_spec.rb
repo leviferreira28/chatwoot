@@ -603,6 +603,20 @@ RSpec.describe 'Accounts API', type: :request do
         expect(account.closing_message).to eq('Obrigado!')
       end
 
+      it 'saves the store locations agents send' do
+        store = { name: 'Loja Centro', address: 'Rua A, 10', latitude: -12.97, longitude: -38.5 }
+        patch "/api/v1/accounts/#{account.id}", params: { store_locations: [store] }, headers: admin.create_new_auth_token, as: :json
+
+        expect(response).to have_http_status(:success)
+        expect(account.reload.store_locations).to eq([store.stringify_keys])
+      end
+
+      it 'refuses a store location without coordinates' do
+        patch "/api/v1/accounts/#{account.id}", params: { store_locations: [{ name: 'Loja' }] }, headers: admin.create_new_auth_token, as: :json
+
+        expect(response).to have_http_status(:unprocessable_entity)
+      end
+
       it 'updates onboarding step to invite_team if onboarding step is present in account custom attributes' do
         account.update(custom_attributes: { onboarding_step: 'account_update' })
         patch "/api/v1/accounts/#{account.id}",

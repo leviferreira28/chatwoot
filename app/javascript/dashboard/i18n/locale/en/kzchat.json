@@ -203,12 +203,41 @@
       "EVENING": "Good evening"
     },
     "SEND_GREETING": "Send greeting",
-    "EDIT_GREETING": "Edit the greeting before sending"
+    "EDIT_GREETING": "Edit the greeting before sending",
+    "STORES": {
+      "TITLE": "Store locations",
+      "NOTE": "Addresses agents send from the reply box ⋮. Copy the coordinates from Google Maps and paste them as “-12.97, -38.50”.",
+      "NAME": "Store name",
+      "ADDRESS": "Address",
+      "COORDINATES": "Latitude, longitude",
+      "ADD": "Add store",
+      "REMOVE": "Remove store",
+      "SAVED": "Stores saved",
+      "ERROR": "Could not save the stores"
+    }
   },
   "FUNCTION_SEARCH": {
     "BUTTON": "Search functions",
     "PLACEHOLDER": "Search a function or page…",
     "HINT": "Type a function name, like “agents”, “channels” or “standard messages”.",
     "EMPTY": "No function found"
+  },
+  "COMPOSER_EXTRAS": {
+    "BUTTON": "More send options",
+    "REQUEST_LOCATION": "Request location",
+    "LOCATION_REQUEST_TEXT": "Could you share your location? Tap the button below.",
+    "STORE": "Send store location",
+    "STORE_NAMED": "Location: {name}",
+    "NO_STORE": "Add stores under Settings › Standard messages to send their location.",
+    "CONTACT": "Send contact",
+    "ERROR": "Could not send",
+    "CONTACT_DIALOG": {
+      "TITLE": "Send contact",
+      "DESCRIPTION": "The customer receives a contact card to save or call.",
+      "SEARCH": "Search a saved contact…",
+      "NAME": "Name",
+      "PHONE": "Phone with area code",
+      "SEND": "Send"
+    }
   }
 }

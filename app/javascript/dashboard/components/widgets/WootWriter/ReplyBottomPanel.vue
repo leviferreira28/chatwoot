@@ -12,11 +12,13 @@ import RequestContactInfoButton from '../RequestContactInfoButton.vue';
 import { INBOX_TYPES } from 'dashboard/helper/inbox';
 import { mapGetters } from 'vuex';
 import NextButton from 'dashboard/components-next/button/Button.vue';
+import ComposerExtrasMenu from './ComposerExtrasMenu.vue';
 
 export default {
   name: 'ReplyBottomPanel',
   components: {
     NextButton,
+    ComposerExtrasMenu,
     FileUpload,
     VideoCallButton,
     RequestContactInfoButton,
@@ -242,6 +244,14 @@ export default {
       // channelType is sourced from inboxMixin
       return this.fetchSignatureFlagFromUISettings(this.channelType);
     },
+    // The ⋮ quick sends (location, store, contact card) are WhatsApp messages
+    showComposerExtras() {
+      return (
+        !this.isOnPrivateNote &&
+        !this.isEditorDisabled &&
+        (this.isAWhatsAppChannel || this.isAPIInbox)
+      );
+    },
     signatureToggleTooltip() {
       return this.sendWithSignature
         ? this.$t('CONVERSATION.FOOTER.DISABLE_SIGN_TOOLTIP')
@@ -332,6 +342,10 @@ export default {
         sm
         :class="{ '!text-n-brand !bg-n-brand/10': sendWithSignature }"
         @click="toggleMessageSignature"
+      />
+      <ComposerExtrasMenu
+        v-if="showComposerExtras"
+        :conversation-id="conversationId"
       />
       <NextButton
         v-if="enableWhatsAppTemplates"

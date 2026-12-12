@@ -7,6 +7,7 @@ import { STANDARD_MESSAGE_VARIABLES } from 'dashboard/helper/standardMessages';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
+import StoreLocations from './StoreLocations.vue';
 
 // "Mensagens padrão": the greeting offered to the agent who takes a conversation (never
 // sent by itself) and the closing message used when closing with a farewell
@@ -116,6 +117,7 @@ const save = async () => {
             @click="save"
           />
         </div>
+        <StoreLocations />
       </div>
     </template>
   </SettingsLayout>

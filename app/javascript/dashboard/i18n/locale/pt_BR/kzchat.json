@@ -203,12 +203,41 @@
       "EVENING": "Boa noite"
     },
     "SEND_GREETING": "Enviar saudação",
-    "EDIT_GREETING": "Editar saudação antes de enviar"
+    "EDIT_GREETING": "Editar saudação antes de enviar",
+    "STORES": {
+      "TITLE": "Localização das lojas",
+      "NOTE": "Endereços que o atendente envia pelo ⋮ da caixa de resposta. Copie as coordenadas no Google Maps (clique com o botão direito no local) e cole como “-12.97, -38.50”.",
+      "NAME": "Nome da loja",
+      "ADDRESS": "Endereço",
+      "COORDINATES": "Latitude, longitude",
+      "ADD": "Adicionar loja",
+      "REMOVE": "Remover loja",
+      "SAVED": "Lojas salvas",
+      "ERROR": "Não foi possível salvar as lojas"
+    }
   },
   "FUNCTION_SEARCH": {
     "BUTTON": "Buscar funções",
     "PLACEHOLDER": "Buscar uma função ou página do sistema…",
     "HINT": "Digite o nome de uma função, como “agentes”, “canais” ou “mensagens padrão”.",
     "EMPTY": "Nenhuma função encontrada"
+  },
+  "COMPOSER_EXTRAS": {
+    "BUTTON": "Mais opções de envio",
+    "REQUEST_LOCATION": "Solicitar localização",
+    "LOCATION_REQUEST_TEXT": "Pode compartilhar a sua localização? Toque no botão abaixo.",
+    "STORE": "Enviar localização da loja",
+    "STORE_NAMED": "Localização: {name}",
+    "NO_STORE": "Cadastre as lojas em Configurações › Mensagens padrão para enviar a localização.",
+    "CONTACT": "Enviar contato",
+    "ERROR": "Não foi possível enviar",
+    "CONTACT_DIALOG": {
+      "TITLE": "Enviar contato",
+      "DESCRIPTION": "O cliente recebe um cartão de contato que pode salvar ou chamar.",
+      "SEARCH": "Buscar contato salvo…",
+      "NAME": "Nome",
+      "PHONE": "Telefone com DDD",
+      "SEND": "Enviar"
+    }
   }
 }

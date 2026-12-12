@@ -1,6 +1,6 @@
 # Interactive WhatsApp messages written by agents: a link button (cta_url), a location,
-# a request for the customer's location, a reaction to a message and a PIX code with a
-# copy button, kept in content_attributes['kz_interactive'].
+# a request for the customer's location, a contact card, a reaction to a message and a PIX
+# code with a copy button, kept in content_attributes['kz_interactive'].
 # Buttons and lists are Chatwoot's own input_select. The official API sends the real
 # interactive message; QR code sessions send the same information as text, except the PIX
 # copy button, which the engines can send.
@@ -33,6 +33,7 @@ class Whatsapp::InteractiveMessage
     when 'cta_url' then interactive('cta_url', action: { name: 'cta_url', parameters: { display_text: data['label'], url: data['url'] } })
     when 'location_request' then interactive('location_request_message', action: { name: 'send_location' })
     when 'location' then { type: 'location', location: location_payload }
+    when 'contact' then { type: 'contacts', contacts: [contact_payload] }
     when 'reaction' then { type: 'reaction', reaction: { message_id: data['message_id'], emoji: body } }
     end
   end
@@ -43,6 +44,7 @@ class Whatsapp::InteractiveMessage
     case data['type']
     when 'cta_url' then [body, "#{data['label']}: #{data['url']}"].compact_blank.join("\n\n")
     when 'location' then [location_title, maps_url].compact_blank.join("\n")
+    when 'contact' then [data['name'], data['phone']].compact_blank.join("\n")
     else whatsapp_content
     end
   end
@@ -114,6 +116,11 @@ class Whatsapp::InteractiveMessage
 
   def location_payload
     { latitude: data['latitude'].to_f, longitude: data['longitude'].to_f, name: data['name'], address: data['address'] }.compact_blank
+  end
+
+  def contact_payload
+    digits = data['phone'].to_s.gsub(/\D/, '')
+    { name: { formatted_name: data['name'], first_name: data['name'] }, phones: [{ phone: "+#{digits}", wa_id: digits, type: 'CELL' }] }
   end
 
   def location_title

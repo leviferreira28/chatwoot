@@ -32,6 +32,19 @@ RSpec.describe Whatsapp::InteractiveMessage do
     end
   end
 
+  context 'with a contact card' do
+    let(:interactive) { { 'type' => 'contact', 'name' => 'Suporte KzNet', 'phone' => '+55 75 9251-1474' } }
+
+    it 'sends the card officially and the name and phone as text' do
+      expect(described_class.new(message).cloud_body).to eq(
+        type: 'contacts',
+        contacts: [{ name: { formatted_name: 'Suporte KzNet', first_name: 'Suporte KzNet' },
+                     phones: [{ phone: '+557592511474', wa_id: '557592511474', type: 'CELL' }] }]
+      )
+      expect(described_class.new(message).text).to eq("Suporte KzNet\n+55 75 9251-1474")
+    end
+  end
+
   it 'lists the options of buttons as text' do
     items = [{ 'title' => 'Financeiro', 'value' => 'fin' }, { 'title' => 'Suporte', 'value' => 'sup' }]
     buttons = build(:message, conversation: conversation, account: inbox.account, inbox: inbox, content: 'Escolha',

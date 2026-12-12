@@ -24,6 +24,20 @@ module AccountSettingsSchema
         'whatsapp_strip_ninth_digit': { 'type': %w[boolean null] },
         'greeting_message': { 'type': %w[string null], 'maxLength': 1000 },
         'closing_message': { 'type': %w[string null], 'maxLength': 1000 },
+        'store_locations': {
+          'type': %w[array null],
+          'maxItems': 20,
+          'items': {
+            'type': 'object',
+            'required': %w[name latitude longitude],
+            'properties': {
+              'name': { 'type': 'string', 'minLength': 1 },
+              'address': { 'type': %w[string null] },
+              'latitude': { 'type': 'number', 'minimum': -90, 'maximum': 90 },
+              'longitude': { 'type': 'number', 'minimum': -180, 'maximum': 180 }
+            }
+          }
+        },
         'national_holidays_years': { 'type': %w[array null], 'items': { 'type': 'integer' } },
         'captain_auto_resolve_mode': { 'type': %w[string null], 'enum': ['evaluated', 'legacy', 'disabled', nil] },
         'conversation_required_attributes': {
