@@ -10,6 +10,8 @@ import NextButton from 'dashboard/components-next/button/Button.vue';
 import EditorModeToggle from './EditorModeToggle.vue';
 import CopilotMenuBar from './CopilotMenuBar.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
+import ConversationTimer from 'dashboard/components-next/Conversation/ConversationTimer.vue';
+import { mapGetters } from 'vuex';
 
 export default {
   name: 'ReplyTopPanel',
@@ -18,6 +20,7 @@ export default {
     EditorModeToggle,
     CopilotMenuBar,
     HelpTip,
+    ConversationTimer,
   },
   directives: {
     OnClickOutside: vOnClickOutside,
@@ -130,6 +133,7 @@ export default {
     };
   },
   computed: {
+    ...mapGetters({ currentChat: 'getSelectedChat' }),
     replyButtonClass() {
       return {
         'is-active': this.mode === REPLY_EDITOR_MODES.REPLY,
@@ -166,6 +170,13 @@ export default {
       <HelpTip
         :title="$t('HELP_TIP.REPLY.TITLE')"
         :text="$t('HELP_TIP.REPLY.TEXT')"
+      />
+      <!-- Time of the conversation and WhatsApp's 24h window, where the agent writes -->
+      <ConversationTimer
+        v-if="currentChat?.id"
+        :chat="currentChat"
+        part="clocks"
+        class="ms-2"
       />
     </div>
     <div class="flex items-center mx-4 my-0">

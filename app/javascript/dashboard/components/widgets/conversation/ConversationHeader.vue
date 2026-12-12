@@ -192,7 +192,7 @@ const copyConversationId = async () => {
     <div
       class="flex flex-row items-center justify-start xl:justify-end flex-shrink-0 gap-2 w-full xl:w-auto header-actions-wrap"
     >
-      <ConversationTimer :chat="chat" />
+      <ConversationTimer :chat="chat" part="protocol" />
       <ConversationHoldButton :conversation="currentChat" />
       <ConversationCallbackButton :conversation="currentChat" />
       <HeaderQuickActions :conversation="currentChat" />
