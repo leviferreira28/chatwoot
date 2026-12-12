@@ -7,6 +7,10 @@ import { MESSAGE_TYPES } from './constants.js';
 import { useCamelCase } from 'dashboard/composables/useTransformKeys';
 import { useMapGetter } from 'dashboard/composables/store.js';
 import MessageApi from 'dashboard/api/inbox/message.js';
+import {
+  isFoldedReaction,
+  reactionsBySourceId,
+} from './helpers/messageReactions';
 
 /**
  * Props definition for the component
@@ -61,12 +65,16 @@ const currentChat = useMapGetter('getSelectedChat');
 
 const unverifiedLinkPrompt = ref(null);
 
+const reactions = computed(() => reactionsBySourceId(allMessages.value));
+
 const timeline = computed(() => {
-  const messages = allMessages.value.map(message => ({
-    key: `message-${message.id}`,
-    createdAt: message.createdAt,
-    message,
-  }));
+  const messages = allMessages.value
+    .filter(message => !isFoldedReaction(message))
+    .map(message => ({
+      key: `message-${message.id}`,
+      createdAt: message.createdAt,
+      message,
+    }));
   if (!props.campaignHistory.length) return messages;
 
   return [
@@ -223,6 +231,7 @@ const onMessageClick = event => {
         "
         :inbox-supports-reply-to="inboxSupportsReplyTo"
         :current-user-id="currentUserId"
+        :reaction="reactions[entry.message.sourceId] || ''"
         data-clarity-mask="True"
         @retry="emit('retry', entry.message)"
       />

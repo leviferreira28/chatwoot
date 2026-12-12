@@ -230,6 +230,18 @@
       "CALLBACK": {
         "TITLE": "Pending return",
         "TEXT": "Flag in the ⋮ menu that the customer awaits a return; a red bell shows on the card until it is done."
+      },
+      "AGENT_CLOSE_MODES": {
+        "TITLE": "Agent close options",
+        "TEXT": "Administrators choose in Conversation workflow which close options (Close, with farewell, direct) agents may use."
+      },
+      "REACTION_BUBBLE": {
+        "TITLE": "Reaction on the message",
+        "TEXT": "A reaction you send shows on the message it reacts to instead of as a separate message."
+      },
+      "CONTACT_TRANSPORT": {
+        "TITLE": "Contact through the linked session",
+        "TEXT": "In hybrid mode the contact card goes through the linked session, like other messages."
       }
     }
   }

@@ -28,6 +28,32 @@ RSpec.describe 'Conversation close options', type: :request do
     expect(conversation.reload).to be_open
   end
 
+  it 'lets agents close directly when the account allows it' do
+    account.update!(agent_close_modes: %w[direct])
+
+    post url, params: { status: 'resolved', close_mode: 'direct' }, headers: agent.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:ok)
+    expect(conversation.reload).to be_resolved
+  end
+
+  it 'refuses agents a close mode the account does not allow' do
+    account.update!(agent_close_modes: %w[farewell])
+
+    post url, params: { status: 'resolved', close_mode: 'default' }, headers: agent.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:unauthorized)
+    expect(conversation.reload).to be_open
+  end
+
+  it 'keeps every mode for administrators' do
+    account.update!(agent_close_modes: %w[farewell])
+
+    post url, params: { status: 'resolved', close_mode: 'default' }, headers: admin.create_new_auth_token, as: :json
+
+    expect(conversation.reload).to be_resolved
+  end
+
   it 'sends the farewell message and closes' do
     post url, params: { status: 'resolved', close_mode: 'farewell', farewell_message: 'Obrigado pelo contato!' },
               headers: agent.create_new_auth_token, as: :json

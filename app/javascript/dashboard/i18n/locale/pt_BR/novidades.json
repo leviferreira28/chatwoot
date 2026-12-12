@@ -230,6 +230,18 @@
       "CALLBACK": {
         "TITLE": "Retorno pendente",
         "TEXT": "No ⋮ da conversa, marque que o cliente aguarda um retorno e o que precisa ser feito. O sino vermelho aparece no card e no cabeçalho até alguém concluir, e o botão do sino acima da lista mostra só essas conversas."
+      },
+      "AGENT_CLOSE_MODES": {
+        "TITLE": "Tipos de encerramento por atendente",
+        "TEXT": "O administrador escolhe em Fluxo de conversas quais tipos de encerramento (Encerrar, com despedida, direto) os atendentes podem usar."
+      },
+      "REACTION_BUBBLE": {
+        "TITLE": "Reação na própria mensagem",
+        "TEXT": "A reação enviada aparece sobre a mensagem reagida, em vez de virar uma mensagem separada."
+      },
+      "CONTACT_TRANSPORT": {
+        "TITLE": "Contato pelo transporte",
+        "TEXT": "No modo híbrido o cartão de contato sai pela sessão vinculada, como as outras mensagens."
       }
     }
   }

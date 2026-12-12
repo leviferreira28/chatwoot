@@ -3,7 +3,7 @@
 # code with a copy button, kept in content_attributes['kz_interactive'].
 # Buttons and lists are Chatwoot's own input_select. The official API sends the real
 # interactive message; QR code sessions send the same information as text, except the PIX
-# copy button, which the engines can send.
+# copy button and the contact card, which the engines can send.
 class Whatsapp::InteractiveMessage
   PIX_REFERENCE_PREFIX = 'kzchat-'.freeze
   # EMV field of the PIX code with the receiver's name
@@ -18,6 +18,13 @@ class Whatsapp::InteractiveMessage
   # The WhatsApp id of the message an agent reacted to, for engines with a reaction call
   def reaction_target
     data['message_id'].presence if data['type'] == 'reaction'
+  end
+
+  # Name and phone of a contact card, for engines that send a real contact (vCard)
+  def contact_card
+    return unless data['type'] == 'contact' && data['phone'].present?
+
+    { name: data['name'].presence || data['phone'].to_s, phone: data['phone'].to_s.gsub(/\D/, '') }
   end
 
   # Text and code of a PIX message, for engines that send a copy button

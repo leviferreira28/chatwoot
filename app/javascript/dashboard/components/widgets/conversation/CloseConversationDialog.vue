@@ -12,9 +12,11 @@ import {
   renderStandardMessage,
 } from 'dashboard/helper/standardMessages';
 import { conversationProtocol } from 'dashboard/helper/conversationTimer';
+import { allowedCloseModes } from 'dashboard/helper/closeModes';
 
 // Closes a conversation from the list: the usual way (with the satisfaction survey
-// when the inbox has it), with a farewell message, or directly (administrators)
+// when the inbox has it), with a farewell message, or directly. Agents see the ways the
+// administrator allowed them (Configurações > Fluxo de conversas).
 const { t } = useI18n();
 const { isAdmin } = useAdmin();
 const currentAccount = useMapGetter('getCurrentAccount');
@@ -41,30 +43,32 @@ const mode = ref('default');
 const farewellMessage = ref('');
 const isSaving = ref(false);
 
-const options = computed(() => [
-  {
-    key: 'default',
+const MODE_OPTIONS = {
+  default: {
     icon: 'i-lucide-check-check',
-    title: t('CONVERSATION.CLOSE_DIALOG.DEFAULT'),
-    hint: t('CONVERSATION.CLOSE_DIALOG.DEFAULT_HINT'),
+    title: 'CONVERSATION.CLOSE_DIALOG.DEFAULT',
+    hint: 'CONVERSATION.CLOSE_DIALOG.DEFAULT_HINT',
   },
-  {
-    key: 'farewell',
+  farewell: {
     icon: 'i-lucide-hand',
-    title: t('CONVERSATION.CLOSE_DIALOG.FAREWELL'),
-    hint: t('CONVERSATION.CLOSE_DIALOG.FAREWELL_HINT'),
+    title: 'CONVERSATION.CLOSE_DIALOG.FAREWELL',
+    hint: 'CONVERSATION.CLOSE_DIALOG.FAREWELL_HINT',
   },
-  ...(isAdmin.value
-    ? [
-        {
-          key: 'direct',
-          icon: 'i-lucide-circle-x',
-          title: t('CONVERSATION.CLOSE_DIALOG.DIRECT'),
-          hint: t('CONVERSATION.CLOSE_DIALOG.DIRECT_HINT'),
-        },
-      ]
-    : []),
-]);
+  direct: {
+    icon: 'i-lucide-circle-x',
+    title: 'CONVERSATION.CLOSE_DIALOG.DIRECT',
+    hint: 'CONVERSATION.CLOSE_DIALOG.DIRECT_HINT',
+  },
+};
+
+const options = computed(() =>
+  allowedCloseModes(currentAccount.value?.settings, isAdmin.value).map(key => ({
+    key,
+    icon: MODE_OPTIONS[key].icon,
+    title: t(MODE_OPTIONS[key].title),
+    hint: t(MODE_OPTIONS[key].hint),
+  }))
+);
 
 const isReady = computed(
   () => mode.value !== 'farewell' || farewellMessage.value.trim().length > 0
@@ -72,7 +76,7 @@ const isReady = computed(
 
 const open = chat => {
   conversation.value = chat;
-  mode.value = 'default';
+  mode.value = options.value[0].key;
   farewellMessage.value = farewellText(chat);
   dialogRef.value.open();
 };

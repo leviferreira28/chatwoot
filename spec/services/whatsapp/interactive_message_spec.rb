@@ -42,6 +42,7 @@ RSpec.describe Whatsapp::InteractiveMessage do
                      phones: [{ phone: '+557592511474', wa_id: '557592511474', type: 'CELL' }] }]
       )
       expect(described_class.new(message).text).to eq("Suporte KzNet\n+55 75 9251-1474")
+      expect(described_class.new(message).contact_card).to eq(name: 'Suporte KzNet', phone: '557592511474')
     end
   end
 

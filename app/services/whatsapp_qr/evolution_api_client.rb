@@ -65,6 +65,11 @@ class WhatsappQr::EvolutionApiClient < WhatsappQr::Client
     request(:post, "/message/sendReaction/#{name}", payload, key: server_key).dig('key', 'id')
   end
 
+  def send_contact(number:, full_name:, phone:)
+    payload = { number: number, contact: [{ fullName: full_name, wuid: phone, phoneNumber: "+#{phone}" }] }
+    request(:post, "/message/sendContact/#{name}", payload, key: server_key).dig('key', 'id')
+  end
+
   def send_copy_button(number:, text:, label:, code:)
     payload = { number: number, title: label, description: text, buttons: [{ type: 'copy', displayText: label, copyCode: code }] }
     request(:post, "/message/sendButtons/#{name}", payload, key: server_key).dig('key', 'id')

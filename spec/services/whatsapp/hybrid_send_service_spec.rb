@@ -184,4 +184,17 @@ describe Whatsapp::HybridSendService do
 
     expect(described_class).to have_received(:new).with(message: message)
   end
+
+  it 'sends a contact card through the unofficial session in hybrid mode' do
+    open_window
+    message.update!(content_attributes: { 'kz_interactive' => { 'type' => 'contact', 'name' => 'Loja', 'phone' => '+55 75 3333-0000' } })
+    allow(described_class).to receive(:new).and_call_original
+    contact_send = stub_request(:post, 'http://evo.test/send/contact')
+                   .to_return(status: 200, body: { data: { Info: { ID: '3EB0FF' } } }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+    Whatsapp::SendOnWhatsappService.new(message: message).perform
+
+    expect(described_class).to have_received(:new).with(message: message)
+    expect(contact_send).to have_been_requested
+  end
 end

@@ -307,5 +307,12 @@
     "DONE_HINT": "Flagged by {name}. Click once the return is done.",
     "ERROR": "Could not save",
     "CARD": "Pending return: {note}"
+  },
+  "AGENT_CLOSE_MODES": {
+    "TITLE": "Agent close options",
+    "NOTE": "Choose how agents can close a conversation. Administrators always have every option.",
+    "KEEP_ONE": "Keep at least one close option for agents",
+    "SAVED": "Close options saved",
+    "ERROR": "Could not save the close options"
   }
 }

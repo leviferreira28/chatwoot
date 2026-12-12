@@ -44,6 +44,17 @@ describe WhatsappQr::MessageSender do
     expect(request).to have_been_requested
   end
 
+  it 'sends a contact card as text when the engine has no contact call' do
+    card = create(:message, conversation: conversation, inbox: inbox, account: inbox.account, message_type: :outgoing,
+                            content: 'Contato', content_attributes: { kz_interactive: { type: 'contact', name: 'Loja', phone: '+55 75 3333-0000' } })
+    request = stub_request(:post, "#{base}/send/text")
+              .with(body: { number: '5575999990000', text: "Loja\n+55 75 3333-0000" }.to_json)
+              .to_return(status: 200, body: { id: '3EB0CT' }.to_json, headers: json)
+
+    expect(send_message(card)).to eq('3EB0CT')
+    expect(request).to have_been_requested
+  end
+
   it 'sends a PIX code with a copy button' do
     pix = create(:message, conversation: conversation, inbox: inbox, account: inbox.account, message_type: :outgoing,
                            content: 'PIX da sua fatura', content_attributes: { kz_interactive: { type: 'pix', code: '000201', amount: 50 } })

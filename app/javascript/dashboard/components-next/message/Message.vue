@@ -144,6 +144,7 @@ const props = defineProps({
   senderId: { type: Number, default: null },
   senderType: { type: String, default: null },
   sourceId: { type: String, default: '' },
+  reaction: { type: String, default: '' },
 });
 
 const emit = defineEmits(['retry']);
@@ -694,9 +695,18 @@ provideMessageContext({
         <div
           v-tooltip.top="deletedLabel"
           class="relative flex min-w-0 max-w-full group/bubble"
-          :class="{ 'line-through decoration-n-slate-11': isMessageDeleted }"
+          :class="{
+            'line-through decoration-n-slate-11': isMessageDeleted,
+            'mb-4': reaction,
+          }"
         >
           <Component :is="componentToRender" />
+          <span
+            v-if="reaction"
+            class="absolute -bottom-4 end-2 z-10 rounded-full bg-n-solid-3 px-1.5 text-sm leading-6 shadow-sm outline outline-1 outline-n-weak"
+          >
+            {{ reaction }}
+          </span>
           <button
             v-if="shouldShowContextMenu && isBubble"
             type="button"

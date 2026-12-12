@@ -11,6 +11,9 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'AGENT_CLOSE_MODES', area: 'SERVICE', date: '2026-12-12' },
+  { key: 'REACTION_BUBBLE', area: 'WHATSAPP', date: '2026-12-12' },
+  { key: 'CONTACT_TRANSPORT', area: 'WHATSAPP', date: '2026-12-12' },
   { key: 'BULK_MESSAGE', area: 'LIST', date: '2026-12-12' },
   { key: 'CALLBACK', area: 'SERVICE', date: '2026-12-12' },
   { key: 'INTERNAL_CHAT_MODERN', area: 'TEAM', date: '2026-12-12' },

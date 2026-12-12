@@ -66,6 +66,14 @@ describe WhatsappQr::EvolutionApiClient do
     expect(client.send_media(number: '5575999990000', url: 'https://chat.test/a.ogg', file_type: 'audio')).to eq('BAE7')
   end
 
+  it 'sends a contact card' do
+    stub_request(:post, "http://evo-api.test/message/sendContact/#{name}")
+      .with(body: { number: '5575999990000', contact: [{ fullName: 'Loja', wuid: '557533330000', phoneNumber: '+557533330000' }] }.to_json)
+      .to_return(status: 200, body: { key: { id: 'BAE5CT' } }.to_json, headers: json)
+
+    expect(client.send_contact(number: '5575999990000', full_name: 'Loja', phone: '557533330000')).to eq('BAE5CT')
+  end
+
   it 'shows the error the server gives' do
     stub_request(:post, "http://evo-api.test/message/sendText/#{name}")
       .to_return(status: 400, body: { status: 400, error: 'Bad Request', response: { message: ['Connection Closed'] } }.to_json, headers: json)

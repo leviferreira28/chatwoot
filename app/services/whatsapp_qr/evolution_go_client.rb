@@ -43,6 +43,11 @@ class WhatsappQr::EvolutionGoClient < WhatsappQr::Client
     request(:post, '/send/text', payload, key: token).dig('data', 'Info', 'ID')
   end
 
+  def send_contact(number:, full_name:, phone:)
+    payload = { number: number, vcard: { fullName: full_name, phone: phone } }
+    request(:post, '/send/contact', payload, key: token).dig('data', 'Info', 'ID')
+  end
+
   def send_media(number:, url:, file_type:, caption: nil, filename: nil, quoted: nil)
     payload = {
       number: number, url: url, type: MEDIA_TYPES.fetch(file_type.to_sym, 'document'), caption: caption, filename: filename,

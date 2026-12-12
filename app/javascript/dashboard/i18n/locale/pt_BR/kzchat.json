@@ -307,5 +307,12 @@
     "DONE_HINT": "Marcado por {name}. Clique quando o retorno for feito.",
     "ERROR": "Não foi possível salvar",
     "CARD": "Retorno pendente: {note}"
+  },
+  "AGENT_CLOSE_MODES": {
+    "TITLE": "Tipos de encerramento dos atendentes",
+    "NOTE": "Escolha como os atendentes podem encerrar um atendimento. Administradores sempre têm todas as opções.",
+    "KEEP_ONE": "Deixe pelo menos um tipo de encerramento para os atendentes",
+    "SAVED": "Tipos de encerramento salvos",
+    "ERROR": "Não foi possível salvar os tipos de encerramento"
   }
 }
