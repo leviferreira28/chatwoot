@@ -4,7 +4,7 @@ import { useRoute } from 'vue-router';
 import { useStore } from 'vuex';
 import { useElementSize } from '@vueuse/core';
 import BackButton from '../BackButton.vue';
-import InboxName from '../InboxName.vue';
+import ChannelIcon from 'dashboard/components-next/icon/ChannelIcon.vue';
 import UnverifiedVisitorBadge from 'dashboard/components-next/Conversation/UnverifiedVisitorBadge.vue';
 import MoreActions from './MoreActions.vue';
 import Avatar from 'next/avatar/Avatar.vue';
@@ -156,7 +156,13 @@ const copyConversationId = async () => {
             {{ `#${chat.id}` }}
           </button>
           <span v-if="hasMultipleInboxes">•</span>
-          <InboxName v-if="hasMultipleInboxes" :inbox="inbox" class="!mx-0" />
+          <span
+            v-if="hasMultipleInboxes"
+            v-tooltip.bottom="inbox.name"
+            class="flex items-center shrink-0"
+          >
+            <ChannelIcon :inbox="inbox" use-brand-icon class="size-3.5" />
+          </span>
           <span v-if="mailSubject">•</span>
           <span
             v-if="mailSubject"
