@@ -204,5 +204,11 @@
     },
     "SEND_GREETING": "Enviar saudação",
     "EDIT_GREETING": "Editar saudação antes de enviar"
+  },
+  "FUNCTION_SEARCH": {
+    "BUTTON": "Buscar funções",
+    "PLACEHOLDER": "Buscar uma função ou página do sistema…",
+    "HINT": "Digite o nome de uma função, como “agentes”, “canais” ou “mensagens padrão”.",
+    "EMPTY": "Nenhuma função encontrada"
   }
 }

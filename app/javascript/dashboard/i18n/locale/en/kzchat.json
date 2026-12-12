@@ -204,5 +204,11 @@
     },
     "SEND_GREETING": "Send greeting",
     "EDIT_GREETING": "Edit the greeting before sending"
+  },
+  "FUNCTION_SEARCH": {
+    "BUTTON": "Search functions",
+    "PLACEHOLDER": "Search a function or page…",
+    "HINT": "Type a function name, like “agents”, “channels” or “standard messages”.",
+    "EMPTY": "No function found"
   }
 }

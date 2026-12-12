@@ -30,6 +30,8 @@ import { useAccountAppearance } from 'dashboard/composables/useAccountAppearance
 import { useAdmin } from 'dashboard/composables/useAdmin';
 import Logo from 'next/icon/Logo.vue';
 import ComposeConversation from 'dashboard/components-next/NewConversation/ComposeConversation.vue';
+import FunctionSearchDialog from './FunctionSearchDialog.vue';
+import { flattenMenuItems } from 'dashboard/helper/functionSearch';
 import {
   SIDEBAR_SORT_SECTIONS,
   getSidebarSortOptions,
@@ -62,6 +64,8 @@ const isCallsAvailable = computed(
 );
 const searchShortcut = useKbd([`$mod`, 'k']);
 const commandBar = useCommandBar();
+const functionSearchRef = ref(null);
+const openFunctionSearch = () => functionSearchRef.value?.open();
 const { t } = useI18n();
 const { isConfigured: hasSoftphone } = useSoftphone();
 
@@ -1067,6 +1071,8 @@ const menuItems = computed(() => {
     },
   ];
 });
+
+const functionEntries = computed(() => flattenMenuItems(menuItems.value));
 </script>
 
 <template>
@@ -1149,17 +1155,18 @@ const menuItems = computed(() => {
           v-if="hasCommandBarV2 && !isEffectivelyCollapsed"
           class="flex items-center w-full min-w-0 h-7 rounded-lg outline outline-1 outline-n-weak bg-n-button-color transition-all duration-100 ease-out"
         >
-          <RouterLink
-            :to="{ name: 'search' }"
+          <button
+            type="button"
             class="flex flex-grow gap-2 items-center px-2 py-1 min-w-0 h-7"
+            @click="openFunctionSearch"
           >
             <span
               class="flex-shrink-0 i-lucide-search size-4 text-n-slate-10"
             />
             <span class="flex-grow min-w-0 truncate text-start text-n-slate-10">
-              {{ t('COMBOBOX.SEARCH_PLACEHOLDER') }}
+              {{ t('FUNCTION_SEARCH.BUTTON') }}
             </span>
-          </RouterLink>
+          </button>
           <button
             type="button"
             class="flex-shrink-0 px-2 h-full text-xs tracking-wide whitespace-nowrap rounded-e-lg text-n-slate-10 hover:text-n-slate-12 hover:bg-n-alpha-2 dark:hover:bg-n-slate-9/30"
@@ -1169,29 +1176,30 @@ const menuItems = computed(() => {
             {{ searchShortcut }}
           </button>
         </div>
-        <RouterLink
+        <button
           v-else-if="!isEffectivelyCollapsed"
-          :to="{ name: 'search' }"
+          type="button"
           class="flex gap-2 items-center px-2 py-1 w-full min-w-0 h-7 rounded-lg outline outline-1 outline-n-weak bg-n-button-color transition-all duration-100 ease-out"
+          @click="openFunctionSearch"
         >
           <span class="flex-shrink-0 i-lucide-search size-4 text-n-slate-10" />
           <span class="flex-grow min-w-0 truncate text-start text-n-slate-10">
-            {{ t('COMBOBOX.SEARCH_PLACEHOLDER') }}
+            {{ t('FUNCTION_SEARCH.BUTTON') }}
           </span>
-          <span
-            class="hidden tracking-wide pointer-events-none select-none text-n-slate-10"
-          >
-            {{ searchShortcut }}
-          </span>
-        </RouterLink>
-        <RouterLink
+        </button>
+        <button
           v-else
-          :to="{ name: 'search' }"
+          type="button"
           class="flex items-center justify-center size-8 rounded-lg outline outline-1 outline-n-weak bg-n-button-color transition-all duration-100 ease-out hover:bg-n-alpha-2 dark:hover:bg-n-slate-9/30"
-          :title="t('COMBOBOX.SEARCH_PLACEHOLDER')"
+          :title="t('FUNCTION_SEARCH.BUTTON')"
+          @click="openFunctionSearch"
         >
           <span class="i-lucide-search size-4 text-n-slate-11" />
-        </RouterLink>
+        </button>
+        <FunctionSearchDialog
+          ref="functionSearchRef"
+          :entries="functionEntries"
+        />
         <ComposeConversation align="start">
           <template #trigger="{ isOpen }">
             <Button
