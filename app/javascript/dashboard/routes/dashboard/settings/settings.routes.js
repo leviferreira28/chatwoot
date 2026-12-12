@@ -30,6 +30,7 @@ import profile from './profile/profile.routes';
 import security from './security/security.routes';
 import conversationWorkflow from './conversationWorkflow/conversationWorkflow.routes';
 import channelSessions from './channelSessions/channelSessions.routes';
+import standardMessages from './standardMessages/standardMessages.routes';
 import captain from './captain/captain.routes';
 import copilot from './copilot/copilot.routes';
 import data from './data/data.routes';
@@ -79,6 +80,7 @@ export default {
     ...security.routes,
     ...conversationWorkflow.routes,
     ...channelSessions.routes,
+    ...standardMessages.routes,
     ...captain.routes,
     ...copilot.routes,
   ],

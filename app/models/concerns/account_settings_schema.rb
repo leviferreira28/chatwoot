@@ -22,6 +22,8 @@ module AccountSettingsSchema
         'agents_hand_to_bot': { 'type': %w[boolean null] },
         'auto_national_holidays': { 'type': %w[boolean null] },
         'whatsapp_strip_ninth_digit': { 'type': %w[boolean null] },
+        'greeting_message': { 'type': %w[string null], 'maxLength': 1000 },
+        'closing_message': { 'type': %w[string null], 'maxLength': 1000 },
         'national_holidays_years': { 'type': %w[array null], 'items': { 'type': 'integer' } },
         'captain_auto_resolve_mode': { 'type': %w[string null], 'enum': ['evaluated', 'legacy', 'disabled', nil] },
         'conversation_required_attributes': {

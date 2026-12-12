@@ -14,6 +14,7 @@ import { useKeyboardEvents } from 'dashboard/composables/useKeyboardEvents';
 
 import ReplyToMessage from './ReplyToMessage.vue';
 import WhatsappWindowBanner from './WhatsappWindowBanner.vue';
+import GreetingButton from './GreetingButton.vue';
 import AttachmentPreview from 'dashboard/components/widgets/AttachmentsPreview.vue';
 import ReplyTopPanel from 'dashboard/components/widgets/WootWriter/ReplyTopPanel.vue';
 import ReplyEmailHead from './ReplyEmailHead.vue';
@@ -88,6 +89,7 @@ export default {
     ReplyEmailHead,
     ReplyToMessage,
     WhatsappWindowBanner,
+    GreetingButton,
     ReplyTopPanel,
     ContentTemplates,
     WhatsappTemplates,
@@ -1040,6 +1042,15 @@ export default {
             hasReplyTo: !!this.inReplyTo?.id,
           });
     },
+    // The standard greeting goes out as a normal reply, or into the editor to be changed
+    sendGreeting(text) {
+      this.message = text;
+      this.$nextTick(() => this.onSendReply());
+    },
+    editGreeting(text) {
+      this.message = text;
+      this.$nextTick(() => this.messageEditor?.focusEditorInputField());
+    },
     async onSendReply() {
       const undefinedVariables = getUndefinedVariablesInMessage({
         message: this.message,
@@ -1522,6 +1533,12 @@ export default {
           :has-templates="showWhatsappTemplates"
           @send-linked="onSendReply"
           @send-template="openWhatsappTemplateModal"
+        />
+        <GreetingButton
+          :chat="currentChat"
+          :is-private="isPrivate"
+          @send="sendGreeting"
+          @edit="editGreeting"
         />
         <ReplyToMessage
           v-if="shouldShowReplyToMessage"

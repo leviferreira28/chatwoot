@@ -65,9 +65,10 @@ class Account < ApplicationRecord
   store_accessor :settings, :closed_conversations_limit
   # Whether agents (not only administrators) may hand a conversation back to the bot, the
   # national holidays filled by themselves every year with the years already filled, and
-  # whether typed WhatsApp numbers drop the mobile ninth digit (Whatsapp::PhoneFormat) (KzNet)
+  # whether typed WhatsApp numbers drop the mobile ninth digit (Whatsapp::PhoneFormat), and the
+  # standard greeting (offered to the agent who takes a conversation) and closing messages (KzNet)
   store_accessor :settings, :agents_hand_to_bot, :auto_national_holidays, :national_holidays_years,
-                 :whatsapp_strip_ninth_digit
+                 :whatsapp_strip_ninth_digit, :greeting_message, :closing_message
   include AccountCaptainAutoResolve
 
   has_many :account_users, dependent: :destroy_async

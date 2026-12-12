@@ -174,5 +174,35 @@
   },
   "AGENT_TOP_BAR": {
     "OPEN_MENU": "Abrir menu"
+  },
+  "STANDARD_MESSAGES": {
+    "TITLE": "Mensagens padrão",
+    "DESCRIPTION": "Textos usados por todos os atendentes. Nada é enviado sozinho: a saudação aparece como um botão para quem assume a conversa.",
+    "GREETING_MESSAGE": {
+      "TITLE": "Saudação ao assumir",
+      "NOTE": "Quem assume uma conversa vê o botão “Enviar saudação” perto da caixa de resposta, com a opção de editar antes de enviar.",
+      "PLACEHOLDER": "{saudacao}, {nome_cliente}! Aqui é {nome_atendente}, da KzNet. Como posso ajudar?"
+    },
+    "CLOSING_MESSAGE": {
+      "TITLE": "Mensagem de encerramento",
+      "NOTE": "Preenche a opção “Encerrar com mensagem de despedida”. O atendente ainda pode editar antes de encerrar.",
+      "PLACEHOLDER": "Seu atendimento foi encerrado. Obrigado por falar com a KzNet, {nome_cliente}!"
+    },
+    "VARIABLES": "Inserir:",
+    "VARIABLE_HINTS": {
+      "saudacao": "Bom dia, Boa tarde ou Boa noite, pelo horário",
+      "nome_cliente": "Primeiro nome do cliente (fica de fora quando só temos o número)",
+      "nome_atendente": "Primeiro nome de quem envia"
+    },
+    "SAVE": "Salvar",
+    "SAVED": "Mensagens padrão salvas",
+    "ERROR": "Não foi possível salvar as mensagens",
+    "GREETINGS": {
+      "MORNING": "Bom dia",
+      "AFTERNOON": "Boa tarde",
+      "EVENING": "Boa noite"
+    },
+    "SEND_GREETING": "Enviar saudação",
+    "EDIT_GREETING": "Editar saudação antes de enviar"
   }
 }

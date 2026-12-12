@@ -442,7 +442,8 @@
       "LIGHT_MODE": "Light mode",
       "SOUND_OFF": "Mute alerts",
       "SOUND_ON": "Turn alert sound on"
-    }
+    },
+    "STANDARD_MESSAGES": "Standard messages"
   },
   "DATA_IMPORTS": {
     "HEADER": "Data",

@@ -950,6 +950,12 @@ const menuItems = computed(() => {
           to: accountScopedRoute('channel_sessions_index'),
         },
         {
+          name: 'Settings Standard Messages',
+          label: t('SIDEBAR.STANDARD_MESSAGES'),
+          icon: 'i-lucide-message-square-quote',
+          to: accountScopedRoute('standard_messages_index'),
+        },
+        {
           name: 'Settings Templates',
           label: t('SIDEBAR.WHATSAPP_TEMPLATES'),
           icon: 'i-lucide-layout-template',

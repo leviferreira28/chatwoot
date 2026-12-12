@@ -6,11 +6,32 @@ import { useAdmin } from 'dashboard/composables/useAdmin';
 import ConversationApi from 'dashboard/api/inbox/conversation';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
+import { useMapGetter } from 'dashboard/composables/store';
+import {
+  greetingPeriod,
+  renderStandardMessage,
+} from 'dashboard/helper/standardMessages';
 
 // Closes a conversation from the list: the usual way (with the satisfaction survey
 // when the inbox has it), with a farewell message, or directly (administrators)
 const { t } = useI18n();
 const { isAdmin } = useAdmin();
+const currentAccount = useMapGetter('getCurrentAccount');
+const currentUser = useMapGetter('getCurrentUser');
+
+// The account's closing message (Mensagens padrão), or the built-in one
+const farewellText = chat =>
+  renderStandardMessage(
+    currentAccount.value?.settings?.closing_message ||
+      t('CONVERSATION.CLOSE_DIALOG.FAREWELL_DEFAULT'),
+    {
+      greeting: t(
+        `STANDARD_MESSAGES.GREETINGS.${greetingPeriod(new Date().getHours())}`
+      ),
+      contactName: chat?.meta?.sender?.name,
+      agentName: currentUser.value?.display_name || currentUser.value?.name,
+    }
+  );
 
 const dialogRef = ref(null);
 const conversation = ref(null);
@@ -50,7 +71,7 @@ const isReady = computed(
 const open = chat => {
   conversation.value = chat;
   mode.value = 'default';
-  farewellMessage.value = t('CONVERSATION.CLOSE_DIALOG.FAREWELL_DEFAULT');
+  farewellMessage.value = farewellText(chat);
   dialogRef.value.open();
 };
 

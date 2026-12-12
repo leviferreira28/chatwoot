@@ -174,5 +174,35 @@
   },
   "AGENT_TOP_BAR": {
     "OPEN_MENU": "Open menu"
+  },
+  "STANDARD_MESSAGES": {
+    "TITLE": "Standard messages",
+    "DESCRIPTION": "Texts used by every agent. Nothing is sent by itself: the greeting shows as a button for whoever takes the conversation.",
+    "GREETING_MESSAGE": {
+      "TITLE": "Greeting when taking a conversation",
+      "NOTE": "Whoever takes a conversation sees a “Send greeting” button next to the reply box, with the option to edit it first.",
+      "PLACEHOLDER": "{saudacao}, {nome_cliente}! This is {nome_atendente}. How can I help?"
+    },
+    "CLOSING_MESSAGE": {
+      "TITLE": "Closing message",
+      "NOTE": "Fills the “Close with a farewell message” option. The agent can still edit it.",
+      "PLACEHOLDER": "Your conversation was closed. Thank you, {nome_cliente}!"
+    },
+    "VARIABLES": "Insert:",
+    "VARIABLE_HINTS": {
+      "saudacao": "Good morning, afternoon or evening, by the time",
+      "nome_cliente": "Customer first name (left out when only the number is known)",
+      "nome_atendente": "First name of the sender"
+    },
+    "SAVE": "Save",
+    "SAVED": "Standard messages saved",
+    "ERROR": "Could not save the messages",
+    "GREETINGS": {
+      "MORNING": "Good morning",
+      "AFTERNOON": "Good afternoon",
+      "EVENING": "Good evening"
+    },
+    "SEND_GREETING": "Send greeting",
+    "EDIT_GREETING": "Edit the greeting before sending"
   }
 }
