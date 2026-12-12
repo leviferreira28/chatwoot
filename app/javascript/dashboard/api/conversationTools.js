@@ -93,10 +93,10 @@ class ConversationToolsAPI extends ApiClient {
   }
 
   // Other conversations of the same phone number in the last days, and of the other
-  // phones of the selected HubSoft customer
-  recurrence(conversationId, days, phones = []) {
+  // phones of the selected HubSoft customer; with serviceId, only those about that service
+  recurrence(conversationId, days, { phones = [], serviceId = null } = {}) {
     return axios.get(`${this.url}/${conversationId}/recurrence`, {
-      params: { days, phones },
+      params: { days, phones, service_id: serviceId || undefined },
     });
   }
 

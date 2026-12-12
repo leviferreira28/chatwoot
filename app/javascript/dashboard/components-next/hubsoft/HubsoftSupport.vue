@@ -27,6 +27,10 @@ const props = defineProps({
     type: Array,
     default: () => [],
   },
+  hasManyServices: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 const TABS = { NEW: 'new', HISTORY: 'history' };
@@ -170,6 +174,8 @@ watch(activeTab, tab => {
     <CustomerRecurrence
       :conversation-id="conversationId"
       :phones="customerPhones"
+      :service-id="service.id"
+      :has-many-services="hasManyServices"
     />
     <HubsoftConnection :service="service" />
     <HubsoftConnectionLog v-if="service.login" :login="service.login" />

@@ -309,6 +309,7 @@ watch(
           :service="currentService"
           :conversation-id="conversationId"
           :customer-phones="customer.phones"
+          :has-many-services="services.length > 1 && isServiceSaved"
         />
         <HubsoftConnection
           v-else-if="section === HUBSOFT_SECTIONS.NETWORK"

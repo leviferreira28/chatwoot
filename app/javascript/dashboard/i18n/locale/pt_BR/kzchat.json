@@ -139,7 +139,11 @@
     },
     "COUNT": "nenhum outro atendimento | 1 outro atendimento | {count} outros atendimentos",
     "ERROR": "Não foi possível carregar a recorrência",
-    "ITEM": "#{id} · {inbox}"
+    "ITEM": "#{id} · {inbox}",
+    "SCOPE": {
+      "SERVICE": "Este serviço",
+      "ALL": "Todos os serviços"
+    }
   },
   "HELP_TIP": {
     "LABEL": "Ajuda",
@@ -155,7 +159,7 @@
       "TITLE": "Painel do cliente",
       "TEXT": "Contato: dados e histórico do contato.\nCliente: cadastro no HubSoft e escolha do serviço.\nFinanceiro: faturas, boleto, PIX e promessa de pagamento.\nSuporte: recorrência, conexão, reinício da CPE e chamados.\nRede: situação da conexão do cliente."
     },
-    "RECURRENCE": "Quantos outros atendimentos este número teve no período escolhido, em qualquer canal, somando os outros telefones do cliente selecionado no HubSoft. A cor sobe de verde para vermelho conforme o cliente volta mais vezes. Clique no total para ver a lista.",
+    "RECURRENCE": "Quantos outros atendimentos este número teve no período escolhido, em qualquer canal, somando os outros telefones do cliente selecionado no HubSoft. Quando o cliente tem mais de um serviço, conta só os atendimentos marcados com o serviço selecionado; use Todos os serviços para ver tudo. A cor sobe de verde para vermelho conforme o cliente volta mais vezes. Clique no total para ver a lista.",
     "CUSTOMER": "Cliente encontrado no HubSoft pelo telefone ou documento. Quando ele tem mais de um serviço, escolha o endereço do atendimento e clique em Selecionar serviço: as abas Financeiro, Suporte e Rede passam a usar esse serviço.",
     "INVOICES": {
       "TITLE": "Como enviar",

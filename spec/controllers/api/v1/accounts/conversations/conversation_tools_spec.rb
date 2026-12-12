@@ -262,6 +262,23 @@ RSpec.describe 'Conversation tools', type: :request do
       expect(response.parsed_body['count']).to eq(0)
     end
 
+    it 'counts only the conversations about the chosen HubSoft service' do
+      create(:conversation, account: account, inbox: inbox, contact: contact, created_at: 2.days.ago,
+                            custom_attributes: { 'hubsoft_servico_id' => 11_000 })
+      create(:conversation, account: account, inbox: inbox, contact: contact, created_at: 3.days.ago,
+                            custom_attributes: { 'hubsoft_servico_id' => 12_000 })
+      create(:conversation, account: account, inbox: inbox, contact: contact, created_at: 4.days.ago)
+
+      get url, params: { service_id: 11_000 }, headers: agent.create_new_auth_token
+
+      expect(response.parsed_body['count']).to eq(1)
+      expect(response.parsed_body['payload'].first['service_id']).to eq(11_000)
+
+      get url, headers: agent.create_new_auth_token
+
+      expect(response.parsed_body['count']).to eq(3)
+    end
+
     it 'accepts only the offered periods' do
       get url, params: { days: 7 }, headers: agent.create_new_auth_token
 

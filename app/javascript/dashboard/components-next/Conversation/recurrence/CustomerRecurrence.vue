@@ -15,6 +15,8 @@ import {
 // How many other conversations the customer's number had in the period (8, 15, 30 days
 // or 3 months), with a bar that goes from green to red as they pile up. The phones of the
 // selected HubSoft customer count too, so a customer who writes from another number shows.
+// A customer with more than one service is counted by the selected service (the
+// conversations marked with it), with a switch to see all of them.
 const props = defineProps({
   conversationId: {
     type: [Number, String],
@@ -23,6 +25,14 @@ const props = defineProps({
   phones: {
     type: Array,
     default: () => [],
+  },
+  serviceId: {
+    type: Number,
+    default: null,
+  },
+  hasManyServices: {
+    type: Boolean,
+    default: false,
   },
 });
 
@@ -33,6 +43,11 @@ const conversations = ref([]);
 const isLoading = ref(false);
 const hasError = ref(false);
 const showList = ref(false);
+const onlyThisService = ref(true);
+
+const filterByService = computed(
+  () => props.hasManyServices && !!props.serviceId && onlyThisService.value
+);
 
 const level = computed(() => recurrenceLevel(count.value));
 
@@ -43,7 +58,10 @@ const load = async () => {
     const { data } = await ConversationToolsAPI.recurrence(
       props.conversationId,
       days.value,
-      props.phones
+      {
+        phones: props.phones,
+        serviceId: filterByService.value ? props.serviceId : null,
+      }
     );
     count.value = data.count;
     conversations.value = data.payload;
@@ -57,9 +75,17 @@ const load = async () => {
 const conversationLink = displayId =>
   frontendURL(`accounts/${accountId.value}/conversations/${displayId}`);
 
-watch([() => props.conversationId, days, () => props.phones.join(',')], load, {
-  immediate: true,
-});
+watch(
+  [
+    () => props.conversationId,
+    days,
+    () => props.phones.join(','),
+    filterByService,
+    () => props.serviceId,
+  ],
+  load,
+  { immediate: true }
+);
 </script>
 
 <template>
@@ -87,6 +113,25 @@ watch([() => props.conversationId, days, () => props.phones.join(',')], load, {
           {{ $t(`RECURRENCE.PERIODS.${period}`) }}
         </button>
       </div>
+    </div>
+
+    <div v-if="hasManyServices && serviceId" class="flex gap-0.5">
+      <button
+        v-for="option in [true, false]"
+        :key="String(option)"
+        type="button"
+        class="px-1.5 py-px rounded text-xxs font-medium"
+        :class="
+          onlyThisService === option
+            ? 'bg-n-brand/15 text-n-brand'
+            : 'text-n-slate-11 hover:bg-n-alpha-2'
+        "
+        @click="onlyThisService = option"
+      >
+        {{
+          option ? $t('RECURRENCE.SCOPE.SERVICE') : $t('RECURRENCE.SCOPE.ALL')
+        }}
+      </button>
     </div>
 
     <p v-if="hasError" class="mb-0 text-label-small text-n-ruby-11">
