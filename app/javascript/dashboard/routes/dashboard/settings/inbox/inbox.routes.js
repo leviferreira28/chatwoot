@@ -4,7 +4,6 @@ import ChannelFactory from './ChannelFactory.vue';
 
 import SettingsContent from '../Wrapper.vue';
 import SettingsWrapper from '../SettingsWrapper.vue';
-import InboxHome from './Index.vue';
 import Settings from './Settings.vue';
 import InboxChannel from './InboxChannels.vue';
 import ChannelList from './ChannelList.vue';
@@ -26,7 +25,11 @@ export default {
         {
           path: 'list',
           name: 'settings_inbox_list',
-          component: InboxHome,
+          // The channels page (Canais) replaced Chatwoot's inbox list (KzNet)
+          redirect: to => ({
+            name: 'channel_sessions_index',
+            params: to.params,
+          }),
           meta: {
             featureFlag: FEATURE_FLAGS.INBOX_MANAGEMENT,
             permissions: ['administrator'],

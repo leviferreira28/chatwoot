@@ -21,10 +21,12 @@ import {
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
+import Button from 'dashboard/components-next/button/Button.vue';
 import ChannelSessionCard from './ChannelSessionCard.vue';
 
-// "Canais / Sessões", like ZPRO's: every channel of the account as a card with its
-// connection, refreshed while the page is open
+// "Canais", like ZPRO's: every channel of the account as a card with its connection,
+// refreshed while the page is open, with the buttons to create a channel and open its
+// settings. It replaces Chatwoot's inbox list in the menu.
 const REFRESH_MS = 30000;
 
 const { t } = useI18n();
@@ -131,7 +133,17 @@ onUnmounted(() => clearInterval(refreshTimer));
         :title="$t('CHANNEL_SESSIONS.TITLE')"
         :description="$t('CHANNEL_SESSIONS.DESCRIPTION')"
         feature-name="inboxes"
-      />
+      >
+        <template #actions>
+          <router-link :to="{ name: 'settings_inbox_new' }">
+            <Button
+              :label="$t('SETTINGS.INBOXES.NEW_INBOX')"
+              icon="i-lucide-plus"
+              size="sm"
+            />
+          </router-link>
+        </template>
+      </BaseSettingsHeader>
     </template>
     <template #body>
       <div class="flex flex-col gap-5 w-full">

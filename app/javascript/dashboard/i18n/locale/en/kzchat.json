@@ -66,7 +66,7 @@
     "ERROR": "Could not save the permission"
   },
   "CHANNEL_SESSIONS": {
-    "TITLE": "Channels / Sessions",
+    "TITLE": "Channels",
     "DESCRIPTION": "Every channel of the account with its connection. QR code sessions can be disconnected here; to connect, open the channel.",
     "VIEW": "View:",
     "VIEWS": {

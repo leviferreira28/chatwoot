@@ -934,10 +934,11 @@ const menuItems = computed(() => {
             ]
           : []),
         {
-          name: 'Settings Inboxes',
-          label: t('SIDEBAR.INBOXES'),
-          icon: 'i-lucide-inbox',
+          name: 'Settings Channel Sessions',
+          label: t('SIDEBAR.CHANNEL_SESSIONS'),
+          icon: 'i-lucide-radio-tower',
           activeOn: [
+            'channel_sessions_index',
             'settings_inbox_list',
             'settings_inbox_show',
             'settings_inbox_new',
@@ -945,12 +946,6 @@ const menuItems = computed(() => {
             'settings_inboxes_page_channel',
             'settings_inboxes_add_agents',
           ],
-          to: accountScopedRoute('settings_inbox_list'),
-        },
-        {
-          name: 'Settings Channel Sessions',
-          label: t('SIDEBAR.CHANNEL_SESSIONS'),
-          icon: 'i-lucide-radio-tower',
           to: accountScopedRoute('channel_sessions_index'),
         },
         {

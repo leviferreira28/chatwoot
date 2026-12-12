@@ -66,7 +66,7 @@
     "ERROR": "Não foi possível salvar a permissão"
   },
   "CHANNEL_SESSIONS": {
-    "TITLE": "Canais / Sessões",
+    "TITLE": "Canais",
     "DESCRIPTION": "Todos os canais da conta com a conexão de cada um. As sessões QR Code podem ser desconectadas aqui; para conectar, abra o canal.",
     "VIEW": "Visualizar:",
     "VIEWS": {
