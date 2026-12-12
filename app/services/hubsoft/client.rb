@@ -18,9 +18,9 @@ class Hubsoft::Client
     request(:get, path, { query: query })
   end
 
-  # timeout: a longer wait for slow routes run in jobs (the CPE restart)
-  def post(path, body = {}, timeout: TIMEOUT_SECONDS)
-    request(:post, path, { body: body.to_json, timeout: timeout })
+  # wait_seconds: a longer wait for slow routes run in jobs (the CPE restart)
+  def post(path, body = {}, wait_seconds = TIMEOUT_SECONDS)
+    request(:post, path, { body: body.to_json, timeout: wait_seconds })
   end
 
   # Unpaid invoices of one service, newest HubSoft order

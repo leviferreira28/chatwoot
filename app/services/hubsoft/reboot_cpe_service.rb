@@ -17,7 +17,7 @@ class Hubsoft::RebootCpeService
   end
 
   def restart(cpe_serial)
-    response = client.post("rede/reiniciar_cpe/#{ERB::Util.url_encode(cpe_serial)}", {}, timeout: RESTART_TIMEOUT_SECONDS)
+    response = client.post("rede/reiniciar_cpe/#{ERB::Util.url_encode(cpe_serial)}", {}, RESTART_TIMEOUT_SECONDS)
     record_activity(:activity, response['msg'].presence&.to_s || I18n.t('hubsoft.reboot_cpe.done'))
   rescue Hubsoft::Client::Error => e
     record_activity(:failed, e.message)

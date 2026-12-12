@@ -4,7 +4,7 @@ class Hubsoft::TrustUnlockService
   pattr_initialize [:client!, :user!, :service_id!, :days!, :conversation]
 
   def perform
-    response = client.post('cliente/desbloqueio_confianca', id_cliente_servico: service_id.to_s, dias_desbloqueio: days.to_s)
+    response = client.post('cliente/desbloqueio_confianca', { id_cliente_servico: service_id.to_s, dias_desbloqueio: days.to_s })
     message = response['msg'].presence || I18n.t('hubsoft.trust_unlock.done')
     record_activity(message) if conversation
     message
