@@ -142,13 +142,15 @@ class Channel::Whatsapp < ApplicationRecord
 
   # Turns hybrid mode on with the given unofficial inbox, or off with nil. Saved without the
   # other validations, which re-check the Meta credentials remotely and have nothing to do
-  # with this setting.
+  # with this setting. The dashboards cache the inbox list, and the transport inbox shows
+  # there as not startable, so their cache is renewed.
   def assign_hybrid_transport!(transport_inbox)
     self.hybrid_transport_inbox = transport_inbox
     validate_hybrid_transport
     raise ActiveRecord::RecordInvalid, self if errors.any?
 
     save!(validate: false)
+    account.update_cache_key('inbox')
   end
 
   def mark_message_templates_updated

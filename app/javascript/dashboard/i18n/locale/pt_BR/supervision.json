@@ -69,7 +69,7 @@
       "CONFIRM": "Transferir",
       "TO_AGENT": "Para atendente",
       "TO_TEAM": "Para time",
-      "TO_QUEUE": "Voltar para a fila",
+      "TO_QUEUE": "Devolver para o time",
       "PICK_AGENT": "Escolha o atendente",
       "PICK_TEAM": "Escolha o time",
       "AGENT_OPTION": "{name} · {state} · {open} aberto(s)",

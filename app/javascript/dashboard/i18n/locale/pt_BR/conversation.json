@@ -667,8 +667,8 @@
   "CONVERSATION_TOOLS": {
     "CLOSE": "Fechar",
     "MENU": {
-      "RETURN_TO_QUEUE": "Retornar à fila",
-      "RETURNED_TO_QUEUE": "Atendimento devolvido para a fila",
+      "RETURN_TO_QUEUE": "Devolver para o time",
+      "RETURNED_TO_QUEUE": "Atendimento devolvido para o time",
       "TO_BOT": "Transferir p/ Chatbot",
       "HANDED_TO_BOT": "Atendimento devolvido para o robô",
       "INBOX_TRANSFER": "Transferir canal",
@@ -677,7 +677,7 @@
       "FORWARD": "Encaminhar mensagens",
       "STARRED": "Mensagens favoritas",
       "AI_LOG": "Registro do agente de IA",
-      "RETURN_TO_QUEUE_ERROR": "Não foi possível retornar à fila",
+      "RETURN_TO_QUEUE_ERROR": "Não foi possível devolver para o time",
       "ASSIGN_TO_ME": "Atribuir a mim",
       "ASSIGNED_TO_ME": "Atendimento atribuído a você",
       "ASSIGN_ERROR": "Não foi possível atribuir",
@@ -786,8 +786,8 @@
         "official": "API Oficial",
         "unofficial": "API Não Oficial"
       },
-      "TEAM": "Fila (opcional)",
-      "TEAM_AUTOMATIC": "Nenhuma (automática)",
+      "TEAM": "Time (opcional)",
+      "TEAM_AUTOMATIC": "Nenhum (automático)",
       "SEARCH_CONTACT": "Buscar contato no sistema...",
       "PHONE_HINT": "Com DDD. Sem o código do país ou com o 0 na frente, o +55 é colocado sozinho.",
       "NINTH_FIXED": "Número corrigido para o formato do WhatsApp: {from} → {to}",
@@ -806,7 +806,7 @@
         },
         "pending": {
           "TITLE": "Pendente",
-          "HINT": "Fica na fila aguardando atendimento"
+          "HINT": "Fica aguardando um atendente do time"
         }
       }
     }
@@ -819,7 +819,7 @@
     "ERROR": "Não foi possível salvar o limite"
   },
   "CONVERSATION_QUEUE": {
-    "WAITING": "Atendimento na fila de espera. Assuma ou encaminhe para responder.",
+    "WAITING": "Atendimento aguardando um atendente. Assuma ou encaminhe para responder.",
     "AUTOMATION": "Atendimento com o robô (automação). Assuma ou encaminhe para responder.",
     "TAKE": "Assumir",
     "FORWARD": "Encaminhar",

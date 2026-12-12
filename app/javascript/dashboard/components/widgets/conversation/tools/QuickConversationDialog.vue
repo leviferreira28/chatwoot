@@ -21,6 +21,7 @@ import {
 } from 'dashboard/helper/quickStart';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
+import { useAdmin } from 'dashboard/composables/useAdmin';
 
 // Starts a conversation by number, in the shape of ZPRO's "Nova conversa": channel kind,
 // session, queue, contact search or number, an optional first message and whether the
@@ -34,7 +35,12 @@ const { t } = useI18n();
 const router = useRouter();
 const store = useStore();
 const inboxes = useMapGetter('inboxes/getInboxes');
-const teams = useMapGetter('teams/getTeams');
+const allTeams = useMapGetter('teams/getTeams');
+const { isAdmin } = useAdmin();
+// Agents start conversations only in their own teams; administrators in any
+const teams = computed(() =>
+  allTeams.value.filter(team => isAdmin.value || team.is_member)
+);
 const cannedResponses = useMapGetter('getCannedResponses');
 const accountId = useMapGetter('getCurrentAccountId');
 const { currentAccount } = useAccount();

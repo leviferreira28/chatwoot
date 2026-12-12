@@ -99,12 +99,23 @@ RSpec.describe 'Conversation tools', type: :request do
 
     it 'leaves the new conversation waiting in the team queue, with the first message' do
       team = create(:team, account: account)
+      create(:team_member, team: team, user: agent)
       post url, params: { inbox_id: inbox.id, phone_number: '+5577999991234', status: 'pending', team_id: team.id, message: 'Olá!' },
                 headers: agent.create_new_auth_token, as: :json
 
       created = account.conversations.find_by(display_id: response.parsed_body['id'])
       expect(created).to have_attributes(status: 'pending', assignee_id: nil, team_id: team.id)
       expect(created.messages.outgoing.last.content).to eq('Olá!')
+    end
+
+    it 'does not let an agent start a conversation in a team they are not part of' do
+      other_team = create(:team, account: account)
+
+      post url, params: { inbox_id: inbox.id, phone_number: '+5577999991234', team_id: other_team.id },
+                headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:not_found)
+      expect(account.conversations.where(team: other_team)).to be_empty
     end
 
     it 'saves a number typed with the ninth digit as WhatsApp knows it when the filter is on' do

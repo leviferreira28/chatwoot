@@ -28,6 +28,17 @@ RSpec.describe 'Hybrid mode API', type: :request do
     expect(official.reload.hybrid_transport_inbox_id).to be_nil
   end
 
+  it 'renews the cached inbox list, where the unofficial inbox stops being offered to start conversations' do
+    official
+    expect do
+      travel(1.minute) { patch url, params: { transport_inbox_id: transport.inbox_id }, headers: admin.create_new_auth_token, as: :json }
+    end.to(change { account.reload.cache_keys[:inbox] })
+
+    get "/api/v1/accounts/#{account.id}/inboxes", headers: admin.create_new_auth_token, as: :json
+    transport_data = response.parsed_body['payload'].find { |inbox| inbox['id'] == transport.inbox_id }
+    expect(transport_data['hybrid_transport']).to be(true)
+  end
+
   it 'refuses an inbox that is not an unofficial WhatsApp' do
     api_inbox = create(:channel_api, account: account).inbox
 

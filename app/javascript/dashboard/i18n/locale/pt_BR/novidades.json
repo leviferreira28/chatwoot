@@ -21,7 +21,7 @@
       },
       "HEADER_LAYOUT": {
         "TITLE": "Cabeçalho da conversa reorganizado",
-        "TEXT": "Buscar, Ligar, Transferir e Resolver ficam à vista. O resto está no ⋮, na ordem de uso: Atribuir a mim, Devolver para a fila, Enviar para o robô, Agendar mensagem, Adiar, Adicionar colega e, por último, Ajuda."
+        "TEXT": "Buscar, Ligar, Transferir e Resolver ficam à vista. O resto está no ⋮, na ordem de uso: Atribuir a mim, Devolver para o time, Enviar para o robô, Agendar mensagem, Adiar, Adicionar colega e, por último, Ajuda."
       },
       "WINDOW_TIMER": {
         "TITLE": "Contador da janela de 24h",
@@ -29,7 +29,7 @@
       },
       "QUICK_START": {
         "TITLE": "Iniciar conversa no estilo ZPRO",
-        "TEXT": "Escolha o tipo de canal, a sessão, a fila, o número (ou busque o contato), a primeira mensagem com respostas rápidas pelo “/” e se a conversa fica com você ou vai para a fila."
+        "TEXT": "Escolha o tipo de canal, a sessão, o time, o número (ou busque o contato), a primeira mensagem com respostas rápidas pelo “/” e se a conversa fica com você ou aguarda no time."
       },
       "TAKEN_WARNING": {
         "TITLE": "Aviso de número já em atendimento",
@@ -45,7 +45,7 @@
       },
       "TOOLS": {
         "TITLE": "Ferramentas de atendimento",
-        "TEXT": "Devolver para a fila ou para o robô, transferir de canal, agendar mensagem, mensagem interativa, encaminhar e, em cada mensagem, fixar, favoritar, reagir e perguntar à IA."
+        "TEXT": "Devolver para o time ou para o robô, transferir de canal, agendar mensagem, mensagem interativa, encaminhar e, em cada mensagem, fixar, favoritar, reagir e perguntar à IA."
       },
       "HOLD": {
         "TITLE": "Adiar atendimento",
@@ -61,7 +61,7 @@
       },
       "CARD": {
         "TITLE": "Card de conversa novo",
-        "TEXT": "Nome com o número da conversa, última mensagem, fila e atendente em etiquetas, canal só como ícone (o nome aparece ao passar o mouse) e contador vermelho de não lidas na foto. Clique na foto para ampliá-la."
+        "TEXT": "Nome com o número da conversa, última mensagem, time e atendente em etiquetas, canal só como ícone (o nome aparece ao passar o mouse) e contador vermelho de não lidas na foto. Clique na foto para ampliá-la."
       },
       "BULK_CLOSE": {
         "TITLE": "Seleção e encerrar em massa",
@@ -73,7 +73,7 @@
       },
       "QUEUES": {
         "TITLE": "Abas Andamento, Espera, Automação e Fechados",
-        "TEXT": "A lista fica separada em abas, com espera por conversa, pausa por time e fila só de leitura."
+        "TEXT": "A lista fica separada em abas, com espera por conversa, pausa por time e espera só de leitura."
       },
       "PIN_STAR": {
         "TITLE": "Fixar, favoritar e marcar como lida",

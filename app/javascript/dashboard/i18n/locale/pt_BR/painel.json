@@ -27,7 +27,7 @@
       "TITLE": "Agora",
       "MY_OPEN": "Meus atendimentos",
       "MY_ON_HOLD": "Meus em espera",
-      "WAITING": "Na fila de espera",
+      "WAITING": "Nquem aguarda atendimento",
       "AUTOMATION": "Com o robô",
       "RESOLVED_TODAY": "Resolvidos por mim hoje",
       "OPEN_TOTAL": "Abertos na empresa",
@@ -71,7 +71,7 @@
       },
       "TEAMS": {
         "TITLE": "Times",
-        "DESCRIPTION": "Filas de atendimento"
+        "DESCRIPTION": "Times de atendimento"
       },
       "AGENTS": {
         "TITLE": "Usuários",
@@ -177,15 +177,15 @@
       },
       "HOME": {
         "TITLE": "Início",
-        "DESCRIPTION": "Seu resumo do dia: seus atendimentos, a fila de espera, o robô e atalhos."
+        "DESCRIPTION": "Seu resumo do dia: seus atendimentos, quem aguarda atendimento, o robô e atalhos."
       },
       "CONVERSATIONS": {
         "TITLE": "Conversas",
         "DESCRIPTION": "Abre a tela de atendimento, onde você conversa com os clientes."
       },
       "QUEUE_TABS": {
-        "TITLE": "Filas",
-        "DESCRIPTION": "Andamento são os seus atendimentos, Espera é a fila para pegar, Automação está com o robô e Fechados são os resolvidos."
+        "TITLE": "Abas de atendimento",
+        "DESCRIPTION": "Andamento são os seus atendimentos, Espera é o que aguarda um atendente, Automação está com o robô e Fechados são os resolvidos."
       },
       "NEW_BY_NUMBER": {
         "TITLE": "Iniciar conversa",
@@ -197,7 +197,7 @@
       },
       "HEADER_ACTIONS": {
         "TITLE": "Atalhos do atendimento",
-        "DESCRIPTION": "Buscar texto na conversa, ligar para o cliente, devolver para a fila, transferir, enviar para o robô e agendar mensagem."
+        "DESCRIPTION": "Buscar texto na conversa, ligar para o cliente, devolver para o time, transferir, enviar para o robô e agendar mensagem."
       },
       "RESOLVE": {
         "TITLE": "Resolver",

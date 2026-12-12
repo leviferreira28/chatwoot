@@ -34,7 +34,7 @@
     "ERROR": "Não foi possível exportar a conversa"
   },
   "HEADER_QUICK_ACTIONS": {
-    "RETURN_TO_QUEUE": "Retornar à fila",
+    "RETURN_TO_QUEUE": "Devolver para o time",
     "TRANSFER": "Transferir para usuário ou time",
     "TO_BOT": "Enviar para o robô",
     "SCHEDULE": "Agendar mensagem",
@@ -141,11 +141,11 @@
     "LABEL": "Ajuda",
     "QUEUES": {
       "TITLE": "Lista de atendimentos",
-      "TEXT": "Andamento: seus atendimentos.\nEspera: fila para pegar.\nAutomação: com o robô.\nFechados: já resolvidos.\nFavoritas mostra só as conversas com estrela. Para iniciar um atendimento digitando o número, use Iniciar conversa, no topo da tela."
+      "TEXT": "Andamento: seus atendimentos.\nEspera: aguardando um atendente do time.\nAutomação: com o robô.\nFechados: já resolvidos.\nFavoritas mostra só as conversas com estrela. Para iniciar um atendimento digitando o número, use Iniciar conversa, no topo da tela."
     },
     "HEADER": {
       "TITLE": "Atalhos do atendimento",
-      "TEXT": "Lupa: busca texto na conversa.\nTelefone: liga para o cliente (pelo telefone ou WhatsApp, se houver rota).\nSeta curva: devolve para a fila.\nSetas para os lados: transfere para outro atendente, time ou canal.\nRobô: envia para a automação.\nCalendário: agenda uma mensagem."
+      "TEXT": "Lupa: busca texto na conversa.\nTelefone: liga para o cliente (pelo telefone ou WhatsApp, se houver rota).\nSeta curva: devolve para o time.\nSetas para os lados: transfere para outro atendente, time ou canal.\nRobô: envia para a automação.\nCalendário: agenda uma mensagem."
     },
     "SIDE_RAIL": {
       "TITLE": "Painel do cliente",

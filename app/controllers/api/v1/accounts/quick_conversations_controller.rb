@@ -14,8 +14,12 @@ class Api::V1::Accounts::QuickConversationsController < Api::V1::Accounts::BaseC
 
   private
 
+  # Agents start conversations only in their own teams; administrators in any
   def team
-    Current.account.teams.find(params[:team_id]) if params[:team_id].present?
+    return if params[:team_id].blank?
+
+    teams = Current.account_user.administrator? ? Current.account.teams : Current.account.teams.where(id: Current.user.teams.select(:id))
+    teams.find(params[:team_id])
   end
 
   def taken_payload(error)

@@ -681,8 +681,8 @@
   "CONVERSATION_TOOLS": {
     "CLOSE": "Close",
     "MENU": {
-      "RETURN_TO_QUEUE": "Return to queue",
-      "RETURNED_TO_QUEUE": "Conversation returned to the queue",
+      "RETURN_TO_QUEUE": "Return to the team",
+      "RETURNED_TO_QUEUE": "Conversation returned to the team",
       "TO_BOT": "Hand to the bot",
       "HANDED_TO_BOT": "Conversation handed to the bot",
       "INBOX_TRANSFER": "Move to another channel",
@@ -691,7 +691,7 @@
       "FORWARD": "Forward messages",
       "STARRED": "Starred messages",
       "AI_LOG": "AI agent log",
-      "RETURN_TO_QUEUE_ERROR": "Could not return to the queue",
+      "RETURN_TO_QUEUE_ERROR": "Could not return to the team",
       "ASSIGN_TO_ME": "Assign to me",
       "ASSIGNED_TO_ME": "Conversation assigned to you",
       "ASSIGN_ERROR": "Could not assign",
@@ -800,7 +800,7 @@
         "official": "Official API",
         "unofficial": "Unofficial API"
       },
-      "TEAM": "Queue (optional)",
+      "TEAM": "Team (optional)",
       "TEAM_AUTOMATIC": "None (automatic)",
       "SEARCH_CONTACT": "Search contacts...",
       "PHONE_HINT": "With the area code. Without the country code or with a leading 0, +55 is added.",
