@@ -57,13 +57,15 @@ export function useCustomerCall() {
     pendingOptions.value = choices;
   };
 
-  const choose = option => {
-    pendingOptions.value = [];
-    call(option.number);
+  // Closing the dialog calls dismiss again; clearing an empty list would hand the dialog
+  // a new array, close it again and loop forever, freezing the page
+  const dismiss = () => {
+    if (pendingOptions.value.length) pendingOptions.value = [];
   };
 
-  const dismiss = () => {
-    pendingOptions.value = [];
+  const choose = option => {
+    dismiss();
+    call(option.number);
   };
 
   return {

@@ -32,6 +32,18 @@ describe('useCustomerCall', () => {
     expect(call).toHaveBeenCalledWith('514975992511474');
   });
 
+  it('leaves the cleared choice alone when the closing dialog dismisses it again', () => {
+    const { requestCall, pendingOptions, choose, dismiss } = useCustomerCall();
+
+    requestCall('+5575992511474', { inboxId: 1 });
+    choose(pendingOptions.value[0]);
+    const cleared = pendingOptions.value;
+    dismiss();
+
+    // A new empty list would reopen the close → dismiss loop that froze the page
+    expect(pendingOptions.value).toBe(cleared);
+  });
+
   it('dials the phone line right away when the channel has no route', () => {
     const { requestCall } = useCustomerCall();
 
