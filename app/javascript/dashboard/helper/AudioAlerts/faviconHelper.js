@@ -15,7 +15,8 @@ const setFavicons = buildHref => {
   });
 };
 
-const defaultFavicon = favicon => `/favicon-${favicon.sizes[[0]]}.png`;
+const defaultFavicon = favicon =>
+  `/favicon-${favicon.getAttribute('sizes')}.png`;
 const baseFavicon = favicon => customFaviconUrl || defaultFavicon(favicon);
 
 const TITLE_COUNT_PREFIX = /^\(\d+\+?\) /;
@@ -61,6 +62,10 @@ const setCounterFavicon = favicon => {
       favicon.href = baseFavicon(favicon);
     }
   };
+  // The account's icon without the counter rather than the default one
+  image.onerror = () => {
+    favicon.href = baseFavicon(favicon);
+  };
   image.src = baseFavicon(favicon);
 };
 
@@ -86,7 +91,7 @@ export const setUnreadFaviconCount = count => {
 export const showBadgeOnFavicon = () => {
   // The counter already tells there is something new
   if (customFaviconUrl || unreadCount > 0) return;
-  setFavicons(favicon => `/favicon-badge-${favicon.sizes[[0]]}.png`);
+  setFavicons(favicon => `/favicon-badge-${favicon.getAttribute('sizes')}.png`);
 };
 
 export const initFaviconSwitcher = () => {

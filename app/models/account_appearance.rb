@@ -34,9 +34,11 @@ class AccountAppearance < ApplicationRecord
   validates :primary_color, :sidebar_background, :sidebar_text, format: { with: HEX_COLOR }, allow_blank: true
   validate :acceptable_images
 
+  # Served by the app itself (proxy), so the browser can draw the unread counter over the
+  # favicon: an image redirected to the storage host can't be read back from a canvas
   def image_url(image)
     attachment = public_send(image)
-    attachment.attached? ? url_for(attachment) : nil
+    attachment.attached? ? rails_storage_proxy_path(attachment) : nil
   end
 
   private

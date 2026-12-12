@@ -20,7 +20,7 @@ RSpec.describe 'Account appearance API', type: :request do
 
     expect(response).to have_http_status(:success)
     expect(response.parsed_body).to include('app_name' => 'KzNet', 'primary_color' => '#1F7A4D', 'sidebar_background' => '#0B2E1F')
-    expect(response.parsed_body['logo_url']).to be_present
+    expect(response.parsed_body['logo_url']).to start_with('/rails/active_storage/blobs/proxy/')
     expect(create(:account).appearance).to be_nil
   end
 

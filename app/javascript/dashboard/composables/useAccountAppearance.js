@@ -34,7 +34,8 @@ export function useAccountAppearance() {
     installationTitle =
       installationTitle || titleWithCount(document.title.trim(), 0);
     document.title = titleWithCount(appName || installationTitle);
-    setCustomFavicon(appearance.value.favicon_url);
+    // Without its own favicon the account's logo marks the browser tab
+    setCustomFavicon(appearance.value.favicon_url || appearance.value.logo_url);
 
     store.dispatch('globalConfig/applyAccountBranding', {
       installationName: appName,
