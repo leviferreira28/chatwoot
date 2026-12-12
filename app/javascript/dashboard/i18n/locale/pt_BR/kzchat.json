@@ -186,13 +186,14 @@
     "CLOSING_MESSAGE": {
       "TITLE": "Mensagem de encerramento",
       "NOTE": "Preenche a opção “Encerrar com mensagem de despedida”. O atendente ainda pode editar antes de encerrar.",
-      "PLACEHOLDER": "Seu atendimento foi encerrado. Obrigado por falar com a KzNet, {nome_cliente}!"
+      "PLACEHOLDER": "Seu atendimento foi encerrado. Protocolo: {protocolo}. Obrigado por falar com a KzNet, {nome_cliente}!"
     },
     "VARIABLES": "Inserir:",
     "VARIABLE_HINTS": {
       "saudacao": "Bom dia, Boa tarde ou Boa noite, pelo horário",
       "nome_cliente": "Primeiro nome do cliente (fica de fora quando só temos o número)",
-      "nome_atendente": "Primeiro nome de quem envia"
+      "nome_atendente": "Primeiro nome de quem envia",
+      "protocolo": "Protocolo do atendimento (o do robô quando ele gerou um)"
     },
     "SAVE": "Salvar",
     "SAVED": "Mensagens padrão salvas",

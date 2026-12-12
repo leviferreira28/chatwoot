@@ -5,6 +5,7 @@ export const STANDARD_MESSAGE_VARIABLES = [
   'saudacao',
   'nome_cliente',
   'nome_atendente',
+  'protocolo',
 ];
 
 const AFTERNOON_HOUR = 12;
@@ -25,10 +26,11 @@ const greetableName = name =>
 
 export const renderStandardMessage = (
   template,
-  { greeting, contactName, agentName }
+  { greeting, contactName, agentName, protocol = '' }
 ) =>
   (template || '')
     .replace(/\{saudacao\}/g, greeting)
+    .replace(/\{protocolo\}/g, protocol)
     .replace(/\{nome_cliente\}/g, greetableName(contactName))
     .replace(/\{nome_atendente\}/g, firstName(agentName))
     .replace(/ ,/g, ',')

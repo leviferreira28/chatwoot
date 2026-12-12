@@ -11,6 +11,7 @@ import {
   greetingPeriod,
   renderStandardMessage,
 } from 'dashboard/helper/standardMessages';
+import { conversationProtocol } from 'dashboard/helper/conversationTimer';
 
 // Closes a conversation from the list: the usual way (with the satisfaction survey
 // when the inbox has it), with a farewell message, or directly (administrators)
@@ -29,6 +30,7 @@ const farewellText = chat =>
         `STANDARD_MESSAGES.GREETINGS.${greetingPeriod(new Date().getHours())}`
       ),
       contactName: chat?.meta?.sender?.name,
+      protocol: conversationProtocol(chat),
       agentName: currentUser.value?.display_name || currentUser.value?.name,
     }
   );

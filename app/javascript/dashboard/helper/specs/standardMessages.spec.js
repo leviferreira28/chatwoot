@@ -29,4 +29,15 @@ describe('standardMessages', () => {
       })
     ).toBe('Bom dia!');
   });
+
+  it('fills the protocol of the conversation', () => {
+    expect(
+      renderStandardMessage('Seu protocolo é {protocolo}.', {
+        greeting: 'Bom dia',
+        contactName: 'Maria',
+        agentName: 'Levi',
+        protocol: '2026121200000042',
+      })
+    ).toBe('Seu protocolo é 2026121200000042.');
+  });
 });

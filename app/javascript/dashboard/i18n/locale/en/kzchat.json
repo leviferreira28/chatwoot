@@ -186,13 +186,14 @@
     "CLOSING_MESSAGE": {
       "TITLE": "Closing message",
       "NOTE": "Fills the “Close with a farewell message” option. The agent can still edit it.",
-      "PLACEHOLDER": "Your conversation was closed. Thank you, {nome_cliente}!"
+      "PLACEHOLDER": "Your conversation was closed. Protocol: {protocolo}. Thank you, {nome_cliente}!"
     },
     "VARIABLES": "Insert:",
     "VARIABLE_HINTS": {
       "saudacao": "Good morning, afternoon or evening, by the time",
       "nome_cliente": "Customer first name (left out when only the number is known)",
-      "nome_atendente": "First name of the sender"
+      "nome_atendente": "First name of the sender",
+      "protocolo": "Protocol of the conversation (the bot one when it set it)"
     },
     "SAVE": "Save",
     "SAVED": "Standard messages saved",

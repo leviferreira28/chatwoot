@@ -7,6 +7,7 @@ import {
   greetingPeriod,
   renderStandardMessage,
 } from 'dashboard/helper/standardMessages';
+import { conversationProtocol } from 'dashboard/helper/conversationTimer';
 
 // "Enviar saudação": offered to the agent who took the conversation until they write to the
 // customer. The greeting is never sent by itself; the pencil puts it in the editor first.
@@ -49,6 +50,7 @@ const greetingText = () =>
       `STANDARD_MESSAGES.GREETINGS.${greetingPeriod(new Date().getHours())}`
     ),
     contactName: props.chat.meta?.sender?.name,
+    protocol: conversationProtocol(props.chat),
     agentName: currentUser.value?.display_name || currentUser.value?.name,
   });
 </script>
