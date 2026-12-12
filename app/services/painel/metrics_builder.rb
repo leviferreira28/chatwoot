@@ -16,7 +16,8 @@ class Painel::MetricsBuilder
       by_status: conversations(range).group(:status).count,
       by_inbox: by_inbox,
       timeline: timeline,
-      agents: administrator? ? agents : []
+      agents: administrator? ? agents : [],
+      ai_human: administrator? ? Painel::AiHumanBuilder.new(conversations: conversations(range)).perform : nil
     }
   end
 

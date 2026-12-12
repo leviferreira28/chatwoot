@@ -147,6 +147,20 @@
       "FIRST_RESPONSE": "First response",
       "RESOLUTION": "Resolution",
       "TOTAL": "Totals"
+    },
+    "AI_HUMAN": {
+      "TITLE": "AI × human",
+      "DESCRIPTION": "Conversations of the period handled only by the AI (n8n agents), by the AI and then an agent, or only by agents. Each AI shows under its bot name.",
+      "AI_ONLY": "AI only",
+      "AI_ONLY_RESOLVED": "Resolved by AI",
+      "AI_TO_HUMAN": "AI → human",
+      "HUMAN_ONLY": "Human only",
+      "RESOLVED_BY_AI": "{count} conversations were closed without an agent.",
+      "BOT": "Bot",
+      "CONVERSATIONS": "Conversations",
+      "MESSAGES": "Messages",
+      "REMOVED_BOT": "Removed bot",
+      "NO_BOTS": "No bot answered in the period. n8n AIs must send with a bot token to show here."
     }
   },
   "TOUR": {

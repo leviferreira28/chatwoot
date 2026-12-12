@@ -18,6 +18,7 @@ import Avatar from 'next/avatar/Avatar.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import KpiCard from './KpiCard.vue';
 import DonutChart from './DonutChart.vue';
+import AiHumanCard from './AiHumanCard.vue';
 
 // Dashboard in the style of ZPRO: volume, times and shares of the period, compared with
 // the period before, plus the team table for administrators
@@ -36,10 +37,26 @@ const previous = computed(() => data.value?.previous || {});
 const formatNumber = value => (value ?? 0).toLocaleString();
 
 const volumeCards = computed(() => [
-  { key: 'total', icon: 'i-lucide-messages-square', value: formatNumber(summary.value.total) },
-  { key: 'inbound', icon: 'i-lucide-phone-incoming', value: formatNumber(summary.value.inbound) },
-  { key: 'outbound', icon: 'i-lucide-phone-outgoing', value: formatNumber(summary.value.outbound) },
-  { key: 'new_contacts', icon: 'i-lucide-user-plus', value: formatNumber(summary.value.new_contacts) },
+  {
+    key: 'total',
+    icon: 'i-lucide-messages-square',
+    value: formatNumber(summary.value.total),
+  },
+  {
+    key: 'inbound',
+    icon: 'i-lucide-phone-incoming',
+    value: formatNumber(summary.value.inbound),
+  },
+  {
+    key: 'outbound',
+    icon: 'i-lucide-phone-outgoing',
+    value: formatNumber(summary.value.outbound),
+  },
+  {
+    key: 'new_contacts',
+    icon: 'i-lucide-user-plus',
+    value: formatNumber(summary.value.new_contacts),
+  },
 ]);
 const timeCards = computed(() => [
   { key: 'first_response_seconds', icon: 'i-lucide-zap' },
@@ -71,7 +88,9 @@ const inboxItems = computed(() =>
 const timelineData = computed(() => {
   const rows = data.value?.timeline || [];
   return {
-    categories: rows.map(row => row.date.split('-').reverse().slice(0, 2).join('/')),
+    categories: rows.map(row =>
+      row.date.split('-').reverse().slice(0, 2).join('/')
+    ),
     series: [
       {
         id: 'conversations',
@@ -83,6 +102,7 @@ const timelineData = computed(() => {
   };
 });
 const agents = computed(() => data.value?.agents || []);
+const aiHuman = computed(() => data.value?.ai_human);
 const agentTotals = computed(() =>
   agents.value.reduce(
     (totals, agent) => ({
@@ -174,9 +194,15 @@ onMounted(() => choosePreset(PERIOD_PRESETS[1]));
               @click="refresh"
             />
           </div>
-          <div class="flex flex-wrap items-center gap-2 text-label-small text-n-slate-11">
+          <div
+            class="flex flex-wrap items-center gap-2 text-label-small text-n-slate-11"
+          >
             {{ $t('PAINEL.FROM') }}
-            <input v-model="fromDate" type="date" class="!mb-0 !h-8 !py-0 w-36" />
+            <input
+              v-model="fromDate"
+              type="date"
+              class="!mb-0 !h-8 !py-0 w-36"
+            />
             {{ $t('PAINEL.TO') }}
             <input v-model="toDate" type="date" class="!mb-0 !h-8 !py-0 w-36" />
             <Button :label="$t('PAINEL.APPLY')" sm @click="loadCustom" />
@@ -184,7 +210,10 @@ onMounted(() => choosePreset(PERIOD_PRESETS[1]));
         </div>
       </header>
 
-      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" data-tour="painel-kpis">
+      <div
+        class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+        data-tour="painel-kpis"
+      >
         <KpiCard
           v-for="card in volumeCards"
           :key="card.key"
@@ -242,6 +271,8 @@ onMounted(() => choosePreset(PERIOD_PRESETS[1]));
         />
       </div>
 
+      <AiHumanCard v-if="aiHuman" :ai-human="aiHuman" />
+
       <div
         v-if="agents.length"
         class="flex flex-col gap-4 p-5 rounded-xl bg-n-solid-1 outline outline-1 -outline-offset-1 outline-n-weak overflow-x-auto"
@@ -257,8 +288,12 @@ onMounted(() => choosePreset(PERIOD_PRESETS[1]));
               <th class="py-2 text-end">{{ $t('PAINEL.AGENTS.ASSIGNED') }}</th>
               <th class="py-2 text-end">{{ $t('PAINEL.AGENTS.RESOLVED') }}</th>
               <th class="py-2 text-end">{{ $t('PAINEL.AGENTS.CSAT') }}</th>
-              <th class="py-2 text-end">{{ $t('PAINEL.AGENTS.FIRST_RESPONSE') }}</th>
-              <th class="py-2 text-end">{{ $t('PAINEL.AGENTS.RESOLUTION') }}</th>
+              <th class="py-2 text-end">
+                {{ $t('PAINEL.AGENTS.FIRST_RESPONSE') }}
+              </th>
+              <th class="py-2 text-end">
+                {{ $t('PAINEL.AGENTS.RESOLUTION') }}
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -269,17 +304,32 @@ onMounted(() => choosePreset(PERIOD_PRESETS[1]));
             >
               <td class="py-2">
                 <div class="flex items-center gap-2 min-w-0">
-                  <Avatar :name="agent.name" :src="agent.thumbnail" :size="28" rounded-full />
+                  <Avatar
+                    :name="agent.name"
+                    :src="agent.thumbnail"
+                    :size="28"
+                    rounded-full
+                  />
                   <div class="flex flex-col min-w-0">
                     <span class="truncate">{{ agent.name }}</span>
-                    <span class="truncate text-xs text-n-slate-11">{{ agent.email }}</span>
+                    <span class="truncate text-xs text-n-slate-11">{{
+                      agent.email
+                    }}</span>
                   </div>
                 </div>
               </td>
-              <td class="py-2 text-end tabular-nums">{{ agent.open_now || 0 }}</td>
-              <td class="py-2 text-end tabular-nums">{{ agent.assigned || 0 }}</td>
-              <td class="py-2 text-end tabular-nums">{{ agent.resolved || 0 }}</td>
-              <td class="py-2 text-end tabular-nums">{{ agent.csat ?? '—' }}</td>
+              <td class="py-2 text-end tabular-nums">
+                {{ agent.open_now || 0 }}
+              </td>
+              <td class="py-2 text-end tabular-nums">
+                {{ agent.assigned || 0 }}
+              </td>
+              <td class="py-2 text-end tabular-nums">
+                {{ agent.resolved || 0 }}
+              </td>
+              <td class="py-2 text-end tabular-nums">
+                {{ agent.csat ?? '—' }}
+              </td>
               <td class="py-2 text-end tabular-nums">
                 {{ humanDuration(agent.first_response_seconds) }}
               </td>
@@ -291,10 +341,18 @@ onMounted(() => choosePreset(PERIOD_PRESETS[1]));
           <tfoot>
             <tr class="border-t border-n-strong font-semibold text-n-slate-12">
               <td class="py-2">{{ $t('PAINEL.AGENTS.TOTAL') }}</td>
-              <td class="py-2 text-end tabular-nums">{{ agentTotals.open_now }}</td>
-              <td class="py-2 text-end tabular-nums">{{ agentTotals.assigned }}</td>
-              <td class="py-2 text-end tabular-nums">{{ agentTotals.resolved }}</td>
-              <td class="py-2 text-end tabular-nums">{{ summary.csat ?? '—' }}</td>
+              <td class="py-2 text-end tabular-nums">
+                {{ agentTotals.open_now }}
+              </td>
+              <td class="py-2 text-end tabular-nums">
+                {{ agentTotals.assigned }}
+              </td>
+              <td class="py-2 text-end tabular-nums">
+                {{ agentTotals.resolved }}
+              </td>
+              <td class="py-2 text-end tabular-nums">
+                {{ summary.csat ?? '—' }}
+              </td>
               <td class="py-2 text-end tabular-nums">
                 {{ humanDuration(summary.first_response_seconds) }}
               </td>

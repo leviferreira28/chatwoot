@@ -92,7 +92,7 @@
         "TEXT": "A caixa vinculada (não oficial) deixa de aparecer para iniciar conversas; o envio passa sempre pela oficial."
       },
       "CHANNELS_PAGE": {
-        "TITLE": "Página Canais / Sessões",
+        "TITLE": "Página Canais",
         "TEXT": "Cards com o status de cada canal, para conectar, ler o QR code e configurar."
       },
       "QR_HYBRID": {
@@ -170,6 +170,54 @@
       "COPILOT": {
         "TITLE": "Copiloto com vários provedores",
         "TEXT": "Sugestões de resposta da IA, com escolha do provedor: OpenAI, Claude, Gemini, Grok, Groq ou DeepSeek."
+      },
+      "GREETING": {
+        "TITLE": "Botão Enviar saudação",
+        "TEXT": "Quem assume a conversa vê o botão “Enviar saudação” acima da caixa de resposta. O lápis ao lado coloca o texto na caixa para editar antes. Nada é enviado sozinho."
+      },
+      "STANDARD_MESSAGES": {
+        "TITLE": "Mensagens padrão",
+        "TEXT": "Em Configurações › Mensagens padrão ficam a saudação, a mensagem de encerramento e as lojas, com {'{'}saudacao{'}'}, {'{'}nome_cliente{'}'} e {'{'}nome_atendente{'}'}."
+      },
+      "COMPOSER_MENU": {
+        "TITLE": "⋮ na caixa de resposta",
+        "TEXT": "Ao lado do emoji e do anexo: solicitar localização, enviar a localização da loja e enviar um contato."
+      },
+      "FUNCTION_SEARCH": {
+        "TITLE": "Busca de funções",
+        "TEXT": "A busca do topo encontra páginas e configurações do sistema pelo nome, sem ligar para acento."
+      },
+      "AGENT_IMPORT": {
+        "TITLE": "Importar agentes por planilha",
+        "TEXT": "Em Agentes, baixe o modelo, preencha (nome, e-mail, perfil e times) e importe. Cada linha é conferida antes, e todos recebem o convite."
+      },
+      "CHANNELS_MENU": {
+        "TITLE": "Um só menu Canais",
+        "TEXT": "O menu Canais reúne tudo: cards com o status, botão para criar canal e as configurações de cada um."
+      },
+      "CALL_CHANNELS": {
+        "TITLE": "Ligar fora da conversa",
+        "TEXT": "Na página de contatos, o botão de ligar oferece o telefone e o WhatsApp de cada canal com rota no PABX."
+      },
+      "HUBSOFT_CLOSED": {
+        "TITLE": "Chamado já fechado e sem duplicado",
+        "TEXT": "Marque “Abrir já fechado” para só registrar o contato. Se já houver chamado aberto do mesmo motivo no serviço, o sistema avisa o número e não abre outro."
+      },
+      "HUBSOFT_REPORTS": {
+        "TITLE": "Extrato de conexão e recibos",
+        "TEXT": "Na aba Suporte, o extrato de conexão do login; na aba Financeiro, os recibos de pagamento dos últimos 6 meses."
+      },
+      "LEAD": {
+        "TITLE": "Aba Lead com viabilidade",
+        "TEXT": "Consulte se a rede chega a quem ainda não é cliente, pela localização enviada na conversa ou pelo endereço."
+      },
+      "AI_HUMAN": {
+        "TITLE": "Painel IA × humano",
+        "TEXT": "O Painel mostra quantas conversas a IA resolveu sozinha, quantas passou para um atendente e quantas foram só humanas, por robô."
+      },
+      "NOVIDADES": {
+        "TITLE": "Página Novidades",
+        "TEXT": "Esta página: o que mudou no KzChat, organizado por função."
       }
     }
   }

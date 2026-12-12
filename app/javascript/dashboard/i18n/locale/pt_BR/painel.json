@@ -147,6 +147,20 @@
       "FIRST_RESPONSE": "TPR",
       "RESOLUTION": "TMA",
       "TOTAL": "Totais"
+    },
+    "AI_HUMAN": {
+      "TITLE": "IA × humano",
+      "DESCRIPTION": "Conversas do período atendidas só pela IA (agentes do n8n), pela IA e depois por um atendente, ou só por atendentes. Cada IA aparece com o nome do seu robô.",
+      "AI_ONLY": "Só IA",
+      "AI_ONLY_RESOLVED": "Resolvidas pela IA",
+      "AI_TO_HUMAN": "IA → humano",
+      "HUMAN_ONLY": "Só humano",
+      "RESOLVED_BY_AI": "{count} conversas foram encerradas sem passar por um atendente.",
+      "BOT": "Robô",
+      "CONVERSATIONS": "Conversas",
+      "MESSAGES": "Mensagens",
+      "REMOVED_BOT": "Robô removido",
+      "NO_BOTS": "Nenhum robô respondeu no período. As IAs do n8n precisam enviar com o token de um robô para aparecer aqui."
     }
   },
   "TOUR": {

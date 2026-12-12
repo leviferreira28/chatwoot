@@ -11,6 +11,18 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'GREETING', area: 'SERVICE', date: '2026-12-12' },
+  { key: 'STANDARD_MESSAGES', area: 'SERVICE', date: '2026-12-12' },
+  { key: 'COMPOSER_MENU', area: 'SERVICE', date: '2026-12-12' },
+  { key: 'FUNCTION_SEARCH', area: 'TEAM', date: '2026-12-12' },
+  { key: 'AGENT_IMPORT', area: 'TEAM', date: '2026-12-12' },
+  { key: 'CHANNELS_MENU', area: 'WHATSAPP', date: '2026-12-12' },
+  { key: 'CALL_CHANNELS', area: 'PHONE', date: '2026-12-12' },
+  { key: 'HUBSOFT_CLOSED', area: 'HUBSOFT', date: '2026-12-12' },
+  { key: 'HUBSOFT_REPORTS', area: 'HUBSOFT', date: '2026-12-12' },
+  { key: 'LEAD', area: 'HUBSOFT', date: '2026-12-12' },
+  { key: 'AI_HUMAN', area: 'AI', date: '2026-12-12' },
+  { key: 'NOVIDADES', area: 'TEAM', date: '2026-12-12' },
   { key: 'CLOSE_OPTIONS', area: 'SERVICE', date: '2026-12-12' },
   { key: 'HEADER_LAYOUT', area: 'SERVICE', date: '2026-12-12' },
   { key: 'WINDOW_TIMER', area: 'SERVICE', date: '2026-12-12' },

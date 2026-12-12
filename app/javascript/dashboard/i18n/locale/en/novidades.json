@@ -92,7 +92,7 @@
         "TEXT": "The linked unofficial inbox no longer shows up to start conversations."
       },
       "CHANNELS_PAGE": {
-        "TITLE": "Channels / Sessions page",
+        "TITLE": "Channels page",
         "TEXT": "Cards with each channel's status, to connect, scan the QR code and configure."
       },
       "QR_HYBRID": {
@@ -170,6 +170,54 @@
       "COPILOT": {
         "TITLE": "Copilot with several providers",
         "TEXT": "AI reply suggestions with a choice of provider."
+      },
+      "GREETING": {
+        "TITLE": "Send greeting button",
+        "TEXT": "Whoever takes the conversation sees a “Send greeting” button above the reply box; the pencil puts it in the box to edit first."
+      },
+      "STANDARD_MESSAGES": {
+        "TITLE": "Standard messages",
+        "TEXT": "Settings › Standard messages holds the greeting, the closing message and the stores."
+      },
+      "COMPOSER_MENU": {
+        "TITLE": "⋮ in the reply box",
+        "TEXT": "Next to emoji and attach: request location, send the store location and send a contact."
+      },
+      "FUNCTION_SEARCH": {
+        "TITLE": "Function search",
+        "TEXT": "The top search finds pages and settings by name."
+      },
+      "AGENT_IMPORT": {
+        "TITLE": "Import agents from a spreadsheet",
+        "TEXT": "Download the template, fill it and import; every row is checked first."
+      },
+      "CHANNELS_MENU": {
+        "TITLE": "A single Channels menu",
+        "TEXT": "Channels gathers everything: status cards, create channel and each channel's settings."
+      },
+      "CALL_CHANNELS": {
+        "TITLE": "Calling outside a conversation",
+        "TEXT": "On contacts, the call button offers the phone line and WhatsApp through each routed channel."
+      },
+      "HUBSOFT_CLOSED": {
+        "TITLE": "Closed tickets and no duplicates",
+        "TEXT": "Tick “Open already closed” to only register; an open ticket of the same reason blocks a second one."
+      },
+      "HUBSOFT_REPORTS": {
+        "TITLE": "Connection log and receipts",
+        "TEXT": "Support shows the login's connection log; Finance shows payment receipts."
+      },
+      "LEAD": {
+        "TITLE": "Lead tab with coverage",
+        "TEXT": "Check coverage for non-customers by the shared location or the address."
+      },
+      "AI_HUMAN": {
+        "TITLE": "AI × human panel",
+        "TEXT": "The Panel shows conversations solved by AI alone, handed to a human or human only, per bot."
+      },
+      "NOVIDADES": {
+        "TITLE": "What's new page",
+        "TEXT": "This page: what changed in KzChat, by area."
       }
     }
   }

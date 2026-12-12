@@ -40,6 +40,29 @@ RSpec.describe 'Painel API', type: :request do
       expect(body['agents']).to eq([])
     end
 
+    it 'splits the conversations between the AI agents and the humans, per bot' do
+      bot = create(:agent_bot, account: account, name: 'IA Financeiro')
+      ai_only = create(:conversation, account: account, inbox: inbox, status: :resolved)
+      create(:message, conversation: ai_only, account: account, inbox: inbox, message_type: :outgoing, sender: bot)
+      handed_over = create(:conversation, account: account, inbox: inbox, assignee: admin)
+      create(:message, conversation: handed_over, account: account, inbox: inbox, message_type: :outgoing, sender: bot)
+      create(:message, conversation: handed_over, account: account, inbox: inbox, message_type: :outgoing, sender: admin)
+      create(:message, conversation: ai_only, account: account, inbox: inbox, message_type: :outgoing, sender: admin, private: true)
+
+      get base_url, params: period, headers: admin.create_new_auth_token
+
+      ai_human = response.parsed_body['ai_human']
+      expect(ai_human['totals']).to eq('ai_only' => 1, 'ai_only_resolved' => 1, 'ai_to_human' => 1, 'human_only' => 1)
+      expect(ai_human['bots']).to eq([{ 'id' => bot.id, 'name' => 'IA Financeiro', 'messages' => 2, 'conversations' => 2,
+                                        'ai_only' => 1, 'ai_only_resolved' => 1, 'ai_to_human' => 1 }])
+    end
+
+    it 'leaves the AI split out for agents' do
+      get base_url, params: period, headers: agent.create_new_auth_token
+
+      expect(response.parsed_body['ai_human']).to be_nil
+    end
+
     it 'rejects a period longer than 92 days' do
       get base_url, params: { since: 100.days.ago.to_i, until: Time.current.to_i }, headers: admin.create_new_auth_token
 
