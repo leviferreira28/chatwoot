@@ -95,6 +95,11 @@
         "ADMIN_SUCCESS_MESSAGE": "An email with reset password instructions has been sent to the agent",
         "SUCCESS_MESSAGE": "Agent password reset successfully",
         "ERROR_MESSAGE": "Could not connect to Woot Server, Please try again later"
+      },
+      "AVATAR": {
+        "LABEL": "Profile photo",
+        "SUCCESS": "Agent photo updated",
+        "ERROR": "Could not update the photo. Use PNG, JPG or GIF."
       }
     },
     "SEARCH_PLACEHOLDER": "Search agents...",

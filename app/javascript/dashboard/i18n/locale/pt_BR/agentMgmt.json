@@ -95,6 +95,11 @@
         "ADMIN_SUCCESS_MESSAGE": "Um e-mail com instruções de redefinição de senha foi enviado para o agente",
         "SUCCESS_MESSAGE": "Senha do agente redefinida com sucesso",
         "ERROR_MESSAGE": "Não foi possível conectar ao servidor Woot, por favor tente novamente mais tarde"
+      },
+      "AVATAR": {
+        "LABEL": "Foto do perfil",
+        "SUCCESS": "Foto do agente atualizada",
+        "ERROR": "Não foi possível atualizar a foto. Use PNG, JPG ou GIF."
       }
     },
     "SEARCH_PLACEHOLDER": "Pesquisar agentes...",

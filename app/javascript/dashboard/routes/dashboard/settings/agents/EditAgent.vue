@@ -7,6 +7,8 @@ import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Auth from '../../../../api/auth';
+import AgentAPI from 'dashboard/api/agents';
+import Avatar from 'dashboard/components-next/avatar/Avatar.vue';
 import wootConstants from 'dashboard/constants/globals';
 
 const props = defineProps({
@@ -38,6 +40,10 @@ const props = defineProps({
     type: Number,
     default: null,
   },
+  thumbnail: {
+    type: String,
+    default: '',
+  },
 });
 
 const emit = defineEmits(['close']);
@@ -51,6 +57,29 @@ const agentName = ref(props.name);
 const agentAvailability = ref(props.availability);
 const selectedRoleId = ref(props.customRoleId || props.type);
 const agentCredentials = ref({ email: props.email });
+const avatarUrl = ref(props.thumbnail);
+
+// The photo shows next to the agent's messages in the conversation
+const updateAvatar = async ({ file, url }) => {
+  try {
+    await AgentAPI.updateAvatar(props.id, file);
+    avatarUrl.value = url;
+    store.dispatch('agents/get');
+    useAlert(t('AGENT_MGMT.EDIT.AVATAR.SUCCESS'));
+  } catch (error) {
+    useAlert(t('AGENT_MGMT.EDIT.AVATAR.ERROR'));
+  }
+};
+
+const deleteAvatar = async () => {
+  try {
+    await AgentAPI.deleteAvatar(props.id);
+    avatarUrl.value = '';
+    store.dispatch('agents/get');
+  } catch (error) {
+    useAlert(t('AGENT_MGMT.EDIT.AVATAR.ERROR'));
+  }
+};
 
 const rules = {
   agentName: { required, minLength: minLength(1) },
@@ -157,6 +186,19 @@ const resetPassword = async () => {
   <div class="flex flex-col h-auto overflow-auto">
     <woot-modal-header :header-title="pageTitle" />
     <form class="w-full" @submit.prevent="editAgent">
+      <div class="flex flex-col gap-2 w-full mb-4">
+        <span class="text-sm font-medium text-n-slate-12">
+          {{ $t('AGENT_MGMT.EDIT.AVATAR.LABEL') }}
+        </span>
+        <Avatar
+          :src="avatarUrl || ''"
+          :name="agentName || ''"
+          :size="72"
+          allow-upload
+          @upload="updateAvatar"
+          @delete="deleteAvatar"
+        />
+      </div>
       <div class="w-full">
         <label :class="{ error: v$.agentName.$error }">
           {{ $t('AGENT_MGMT.EDIT.FORM.NAME.LABEL') }}
