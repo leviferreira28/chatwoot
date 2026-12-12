@@ -168,13 +168,13 @@ const keyboardEvents = {
       // Chrome"). Without preventDefault, our resolve action still runs,
       // but Chrome's menu also opens on top of it.
       event.preventDefault();
-      onCmdResolveConversation();
+      askToResolve();
     },
   },
   '$mod+Alt+KeyE': {
     action: async event => {
       const { all, activeIndex, lastIndex } = getConversationParams();
-      onCmdResolveConversation();
+      askToResolve();
 
       if (activeIndex < lastIndex) {
         all[activeIndex + 1].click();
@@ -190,7 +190,7 @@ const keyboardEvents = {
 useKeyboardEvents(keyboardEvents);
 
 useEmitter(CMD_REOPEN_CONVERSATION, onCmdOpenConversation);
-useEmitter(CMD_RESOLVE_CONVERSATION, onCmdResolveConversation);
+useEmitter(CMD_RESOLVE_CONVERSATION, askToResolve);
 </script>
 
 <template>

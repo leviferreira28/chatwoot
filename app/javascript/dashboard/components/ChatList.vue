@@ -18,6 +18,7 @@ import ConversationToolsAPI from 'dashboard/api/conversationTools';
 import { conversationHold } from 'dashboard/helper/conversationHold';
 import { conversationCallback } from 'dashboard/helper/conversationCallback';
 import BulkMessageDialog from './widgets/conversation/tools/BulkMessageDialog.vue';
+import HoldConversationDialog from './widgets/conversation/tools/HoldConversationDialog.vue';
 import DeleteCustomViews from 'dashboard/routes/dashboard/customviews/DeleteCustomViews.vue';
 import ConversationBulkActions from './widgets/conversation/conversationBulkActions/Index.vue';
 import TeleportWithDirection from 'dashboard/components-next/TeleportWithDirection.vue';
@@ -1034,6 +1035,10 @@ const closeConversationDialog = ref(null);
 provide('openCloseConversation', chat =>
   closeConversationDialog.value.open(chat)
 );
+const holdConversationDialog = ref(null);
+provide('openHoldConversation', chat =>
+  holdConversationDialog.value.open(chat)
+);
 
 watch(activeTeam, () => resetAndFetchData());
 
@@ -1120,6 +1125,7 @@ watch(appliedFilters, () => resetBulkActions());
     />
 
     <CloseConversationDialog ref="closeConversationDialog" />
+    <HoldConversationDialog ref="holdConversationDialog" />
     <ChatTypeTabs
       v-if="!hasAppliedFiltersOrActiveFolders"
       data-tour="queue-tabs"

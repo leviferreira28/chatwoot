@@ -43,6 +43,7 @@ const assignPriority = inject('assignPriority');
 const isConversationSelected = inject('isConversationSelected');
 const deleteConversation = inject('deleteConversation');
 const openCloseConversation = inject('openCloseConversation', null);
+const openHoldConversation = inject('openHoldConversation', null);
 
 // --- Context menu state (shared by both layouts) ---
 const showContextMenu = ref(false);
@@ -178,8 +179,13 @@ const onToggleStar = () => {
   closeContextMenu();
 };
 
+// Resolving goes through the closing options (survey, farewell, direct), as everywhere
 const onUpdateConversation = (status, snoozedUntil) => {
   closeContextMenu();
+  if (status === 'resolved' && openCloseConversation) {
+    openCloseConversation(props.source);
+    return;
+  }
   updateConversationStatus(props.source.id, status, snoozedUntil);
 };
 
@@ -270,6 +276,7 @@ const onDeleteConversation = () => {
   >
     <ConversationContextMenu
       :status="source.status"
+      :has-assignee="!!assignee.id"
       :inbox-id="inbox.id"
       :priority="source.priority"
       :chat-id="source.id"
@@ -289,6 +296,7 @@ const onDeleteConversation = () => {
       @mark-as-read="onMarkAsRead"
       @assign-priority="onAssignPriority"
       @delete-conversation="onDeleteConversation"
+      @hold="openHoldConversation?.(source)"
       @close="closeContextMenu"
     />
   </ContextMenu>

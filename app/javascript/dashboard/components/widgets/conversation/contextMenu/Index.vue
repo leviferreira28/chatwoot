@@ -14,8 +14,6 @@ import wootConstants from 'dashboard/constants/globals';
 import AgentLoadingPlaceholder from './agentLoadingPlaceholder.vue';
 import NextInput from 'dashboard/components-next/input/Input.vue';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
-import { openCommandBar } from 'dashboard/modules/command-bar/openCommandBar';
-import { SNOOZE_CONVERSATION_PAGE } from 'dashboard/modules/command-bar/commands';
 
 const MENU = {
   MARKS: 'marks',
@@ -41,6 +39,10 @@ export default {
     Icon,
   },
   props: {
+    hasAssignee: {
+      type: Boolean,
+      default: false,
+    },
     chatId: {
       type: Number,
       default: null,
@@ -94,6 +96,7 @@ export default {
     'assignLabel',
     'removeLabel',
     'deleteConversation',
+    'hold',
     'close',
   ],
   setup() {
@@ -247,9 +250,9 @@ export default {
         ...this.filteredAgentOnAvailability,
       ];
     },
+    // "Adiar" is the hold with a reason (KzNet): only for open conversations with an agent
     showSnooze() {
-      // Don't show snooze if the conversation is already snoozed/resolved/pending
-      return this.status === wootConstants.STATUS_TYPE.OPEN;
+      return this.status === wootConstants.STATUS_TYPE.OPEN && this.hasAssignee;
     },
     filteredLabels() {
       const labels = this.labelSearchQuery
@@ -271,9 +274,9 @@ export default {
     toggleStatus(status, snoozedUntil) {
       this.$emit('updateConversation', status, snoozedUntil);
     },
-    async snoozeConversation() {
-      await this.$store.dispatch('setContextMenuChatId', this.chatId);
-      openCommandBar({ page: SNOOZE_CONVERSATION_PAGE });
+    snoozeConversation() {
+      this.$emit('hold');
+      this.$emit('close');
     },
     assignPriority(priority) {
       this.$emit('assignPriority', priority);
