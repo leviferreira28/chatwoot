@@ -117,7 +117,7 @@ RSpec.describe 'Conversation tools', type: :request do
     end
 
     it 'does not start conversations on the unofficial session of hybrid mode' do
-      transport = create(:whatsapp_qr_connection, account: account)
+      transport = create(:whatsapp_qr_connection, inbox: create(:channel_api, account: account, webhook_url: nil).inbox)
       official = create(:channel_whatsapp, provider: 'whatsapp_cloud', sync_templates: false, validate_provider_config: false, account: account)
       official.assign_hybrid_transport!(transport.inbox)
       create(:inbox_member, user: agent, inbox: transport.inbox)
