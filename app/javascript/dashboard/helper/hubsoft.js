@@ -52,3 +52,7 @@ export const isOverdue = invoice =>
 // are the ones the trust unlock releases
 export const isSuspended = service =>
   String(service?.status_key || '').includes('suspen');
+
+// HubSoft answers (unlock, CPE restart, ticket) stay longer and can be closed, so the agent
+// has time to read them
+export const HUBSOFT_RESULT_ALERT = { duration: 10000, closable: true };

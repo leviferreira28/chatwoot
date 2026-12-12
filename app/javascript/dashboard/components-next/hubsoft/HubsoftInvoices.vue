@@ -12,6 +12,7 @@ import {
   formatDueDate,
   isOverdue,
   isSuspended,
+  HUBSOFT_RESULT_ALERT,
 } from 'dashboard/helper/hubsoft';
 import Button from 'dashboard/components-next/button/Button.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
@@ -167,12 +168,13 @@ const trustUnlock = async () => {
       conversationId: props.conversationId,
     });
     showUnlock.value = false;
-    useAlert(response.data.message);
+    useAlert(response.data.message, HUBSOFT_RESULT_ALERT);
   } catch (error) {
     useAlert(
       error?.response?.data?.error ||
         error?.response?.data?.message ||
-        t('HUBSOFT.UNLOCK_ERROR')
+        t('HUBSOFT.UNLOCK_ERROR'),
+      HUBSOFT_RESULT_ALERT
     );
   } finally {
     isUnlocking.value = false;

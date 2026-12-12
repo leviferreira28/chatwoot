@@ -28,21 +28,21 @@ const showPopover = () => {
   }
 };
 
+// A closable message (action.closable) can also be closed before its time
+const removeMessage = key => {
+  snackMessages.value = snackMessages.value.filter(item => item.key !== key);
+};
+
 const onNewToastMessage = ({ message: originalMessage, action }) => {
   const message = action?.usei18n ? t(originalMessage) : originalMessage;
   const duration = action?.duration || props.duration;
 
-  snackMessages.value.push({
-    key: Date.now(),
-    message,
-    action,
-  });
+  const key = Date.now() + Math.random();
+  snackMessages.value.push({ key, message, action });
 
   nextTick(showPopover);
 
-  setTimeout(() => {
-    snackMessages.value.shift();
-  }, duration);
+  setTimeout(() => removeMessage(key), duration);
 };
 
 onMounted(() => {
@@ -66,6 +66,7 @@ onUnmounted(() => {
         :key="snackMessage.key"
         :message="snackMessage.message"
         :action="snackMessage.action"
+        @close="removeMessage(snackMessage.key)"
       />
     </transition-group>
   </div>

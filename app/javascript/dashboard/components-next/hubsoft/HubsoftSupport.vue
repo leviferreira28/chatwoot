@@ -3,6 +3,7 @@ import { ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import HubsoftAPI from 'dashboard/api/hubsoft';
+import { HUBSOFT_RESULT_ALERT } from 'dashboard/helper/hubsoft';
 import TasksAPI from 'dashboard/api/captain/tasks';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
@@ -68,12 +69,13 @@ const rebootCpe = async () => {
       conversationId: props.conversationId,
     });
     rebootDialogRef.value.close();
-    useAlert(response.data.message);
+    useAlert(response.data.message, HUBSOFT_RESULT_ALERT);
   } catch (error) {
     useAlert(
       error?.response?.data?.error ||
         error?.response?.data?.message ||
-        t('HUBSOFT.REBOOT_CPE_ERROR')
+        t('HUBSOFT.REBOOT_CPE_ERROR'),
+      HUBSOFT_RESULT_ALERT
     );
   } finally {
     isRebooting.value = false;
@@ -122,7 +124,7 @@ const createTicket = async () => {
       openOrder: openOrder.value,
       conversationId: props.conversationId,
     });
-    useAlert(response.data.message);
+    useAlert(response.data.message, HUBSOFT_RESULT_ALERT);
     description.value = '';
     openOrder.value = false;
     activeTab.value = TABS.HISTORY;
@@ -131,7 +133,8 @@ const createTicket = async () => {
     useAlert(
       error?.response?.data?.error ||
         error?.response?.data?.message ||
-        t('HUBSOFT.TICKET_ERROR')
+        t('HUBSOFT.TICKET_ERROR'),
+      HUBSOFT_RESULT_ALERT
     );
   } finally {
     isCreating.value = false;

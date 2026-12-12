@@ -7,6 +7,7 @@ export default {
       default: () => {},
     },
   },
+  emits: ['close'],
   data() {
     return {
       toggleAfterTimeout: false,
@@ -34,6 +35,15 @@ export default {
           {{ action.message }}
         </router-link>
       </div>
+      <button
+        v-if="action?.closable"
+        type="button"
+        class="shrink-0 grid place-content-center size-5 rounded text-white/70 hover:text-white"
+        :aria-label="$t('GENERAL.CLOSE')"
+        @click="$emit('close')"
+      >
+        <span class="i-lucide-x size-4" />
+      </button>
     </div>
   </div>
 </template>
