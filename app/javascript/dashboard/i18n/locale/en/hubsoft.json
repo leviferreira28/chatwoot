@@ -126,6 +126,14 @@
       "VIABLE": "Covered: there is a free port nearby",
       "NOT_VIABLE": "Not covered: no free port within 250 m",
       "BOX": "{name}: {distance}, {available} free ports"
+    },
+    "IDENTITY": {
+      "TITLE": "Identity check",
+      "EMPTY": "no data on file",
+      "BIRTH_DATE": "Birth date",
+      "MOTHER_NAME": "Mother's name",
+      "FATHER_NAME": "Father's name",
+      "RG": "ID (RG)"
     }
   }
 }

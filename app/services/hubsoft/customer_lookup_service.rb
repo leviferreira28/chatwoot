@@ -85,9 +85,17 @@ class Hubsoft::CustomerLookupService
       id: customer['id_cliente'], code: customer['codigo_cliente'], name: customer['nome_razaosocial'],
       document: customer['cpf_cnpj'], email: customer['email_principal'],
       phones: customer.values_at('telefone_primario', 'telefone_secundario', 'telefone_terciario').compact_blank,
-      alert: customer['alerta'] ? alert_text(customer['alerta_mensagens']) : nil,
+      alert: customer['alerta'] ? alert_text(customer['alerta_mensagens']) : nil, identity: identity(customer),
       services: Array(customer['servicos']).map { |service| present_service(service) }
     }
+  end
+
+  # Registration data the agent asks the customer to confirm who they are
+  def identity(customer)
+    {
+      birth_date: customer['data_nascimento'], mother_name: customer['nome_mae'],
+      father_name: customer['nome_pai'], rg: customer['rg']
+    }.compact_blank
   end
 
   # "Rua A, 161 - Centro", to tell a customer's services apart at a glance

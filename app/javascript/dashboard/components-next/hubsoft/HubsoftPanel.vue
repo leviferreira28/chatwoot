@@ -16,6 +16,7 @@ import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import HubsoftSupport from './HubsoftSupport.vue';
 import HubsoftConnection from './HubsoftConnection.vue';
 import HubsoftReceipts from './HubsoftReceipts.vue';
+import HubsoftIdentity from './HubsoftIdentity.vue';
 
 // HubSoft data next to the conversation, one section per tab of the side bar
 // (customer, finance, support, network). The customer is looked up once per
@@ -263,35 +264,37 @@ watch(
         </template>
       </div>
 
-      <dl
-        v-if="isCustomerSection"
-        class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-label-small"
-      >
-        <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.DOCUMENT') }}</dt>
-        <dd class="text-n-slate-12">{{ customer.document }}</dd>
-        <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.CODE') }}</dt>
-        <dd class="text-n-slate-12">{{ customer.code }}</dd>
-        <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.PHONES') }}</dt>
-        <dd class="text-n-slate-12">{{ customer.phones.join(', ') }}</dd>
-        <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.EMAIL') }}</dt>
-        <dd class="text-n-slate-12 break-all">{{ customer.email }}</dd>
-        <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.SERVICES') }}</dt>
-        <dd class="text-n-slate-12">{{ services.length }}</dd>
-        <template v-if="currentService">
-          <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.PLAN') }}</dt>
-          <dd class="text-n-slate-12">{{ currentService.plan }}</dd>
-          <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.STATUS') }}</dt>
-          <dd class="text-n-slate-12">{{ currentService.status }}</dd>
-          <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.ADDRESS') }}</dt>
-          <dd class="text-n-slate-12">{{ currentService.address }}</dd>
-        </template>
-        <dd
-          v-if="customer.alert"
-          class="col-span-2 mt-1 px-2 py-1 rounded-md bg-n-amber-9/10 text-n-amber-11"
+      <template v-if="isCustomerSection">
+        <dl
+          class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-label-small"
         >
-          {{ customer.alert }}
-        </dd>
-      </dl>
+          <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.DOCUMENT') }}</dt>
+          <dd class="text-n-slate-12">{{ customer.document }}</dd>
+          <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.CODE') }}</dt>
+          <dd class="text-n-slate-12">{{ customer.code }}</dd>
+          <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.PHONES') }}</dt>
+          <dd class="text-n-slate-12">{{ customer.phones.join(', ') }}</dd>
+          <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.EMAIL') }}</dt>
+          <dd class="text-n-slate-12 break-all">{{ customer.email }}</dd>
+          <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.SERVICES') }}</dt>
+          <dd class="text-n-slate-12">{{ services.length }}</dd>
+          <template v-if="currentService">
+            <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.PLAN') }}</dt>
+            <dd class="text-n-slate-12">{{ currentService.plan }}</dd>
+            <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.STATUS') }}</dt>
+            <dd class="text-n-slate-12">{{ currentService.status }}</dd>
+            <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.ADDRESS') }}</dt>
+            <dd class="text-n-slate-12">{{ currentService.address }}</dd>
+          </template>
+          <dd
+            v-if="customer.alert"
+            class="col-span-2 mt-1 px-2 py-1 rounded-md bg-n-amber-9/10 text-n-amber-11"
+          >
+            {{ customer.alert }}
+          </dd>
+        </dl>
+        <HubsoftIdentity :key="customer.id" :identity="customer.identity" />
+      </template>
 
       <template v-else-if="currentService">
         <template v-if="section === HUBSOFT_SECTIONS.FINANCE">

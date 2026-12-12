@@ -11,6 +11,7 @@ RSpec.describe 'HubSoft API', type: :request do
   let(:customer) do
     {
       id_cliente: 10, codigo_cliente: 77, nome_razaosocial: 'Maria Silva', cpf_cnpj: '123.456.789-00', telefone_primario: '75992511474',
+      data_nascimento: '1990-05-20', nome_mae: 'Ana Silva', nome_pai: nil,
       servicos: [{ id_cliente_servico: 11_000, nome: 'Fibra 500', valor: 99.9, status: 'Serviço Habilitado', status_prefixo: 'servico_habilitado',
                    login: 'maria', endereco_instalacao: { completo: 'Rua A, 1 - Centro' },
                    ultima_conexao: { conectado: true, status_txt_resumido: 'CONECTADO HÁ 2 DIAS', ultimo_ipv4: '189.1.1.1' } }]
@@ -45,6 +46,7 @@ RSpec.describe 'HubSoft API', type: :request do
     expect(response.parsed_body['payload'].size).to eq(1)
     service = response.parsed_body['payload'].first['services'].first
     expect(service).to include('id' => 11_000, 'plan' => 'Fibra 500', 'connected' => true, 'address' => 'Rua A, 1 - Centro')
+    expect(response.parsed_body['payload'].first['identity']).to eq('birth_date' => '1990-05-20', 'mother_name' => 'Ana Silva')
   end
 
   it 'searches by the CPF saved on the contact' do

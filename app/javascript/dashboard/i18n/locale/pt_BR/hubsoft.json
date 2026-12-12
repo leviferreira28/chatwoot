@@ -126,6 +126,14 @@
       "VIABLE": "Tem viabilidade: há porta livre perto",
       "NOT_VIABLE": "Sem viabilidade: nenhuma porta livre num raio de 250 m",
       "BOX": "{name}: {distance}, {available} portas livres"
+    },
+    "IDENTITY": {
+      "TITLE": "Confirmação de identidade",
+      "EMPTY": "sem dados no cadastro",
+      "BIRTH_DATE": "Nascimento",
+      "MOTHER_NAME": "Nome da mãe",
+      "FATHER_NAME": "Nome do pai",
+      "RG": "RG"
     }
   }
 }
