@@ -221,7 +221,7 @@
       },
       "INTERNAL_CHAT_MODERN": {
         "TITLE": "Chat interno moderno",
-        "TEXT": "Visto (✓✓), responder citando, @menção em grupo, áudio, reações, emojis, editar e apagar, colar imagem com Ctrl+V, arrastar arquivo, separação por dia e busca nas mensagens."
+        "TEXT": "Visto (✓✓), responder citando, {'@'}menção em grupo, áudio, reações, emojis, editar e apagar, colar imagem com Ctrl+V, arrastar arquivo, separação por dia e busca nas mensagens."
       },
       "BULK_MESSAGE": {
         "TITLE": "Mensagem em massa",

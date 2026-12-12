@@ -13,6 +13,16 @@ describe('changelog', () => {
     });
   });
 
+  it('escapes the characters vue-i18n reads as syntax: a bare @ breaks the whole page', () => {
+    const literal = /\{'[^']*'\}/g;
+    CHANGELOG.forEach(({ key }) => {
+      [ptBR, en].forEach(locale => {
+        const text = locale.NOVIDADES.ENTRIES[key].TEXT.replace(literal, '');
+        expect(text).not.toMatch(/[@{}|]/);
+      });
+    });
+  });
+
   it('marks only entries after the last visit as new', () => {
     const entry = { date: '2026-12-12' };
     expect(isNewEntry(entry, '2026-12-11')).toBe(true);

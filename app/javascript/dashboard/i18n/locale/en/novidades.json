@@ -221,7 +221,7 @@
       },
       "INTERNAL_CHAT_MODERN": {
         "TITLE": "Modern internal chat",
-        "TEXT": "Seen ticks, replies, @mentions, audio, reactions, emoji, edit and delete, paste and drop files, day separators and message search."
+        "TEXT": "Seen ticks, replies, {'@'}mentions, audio, reactions, emoji, edit and delete, paste and drop files, day separators and message search."
       },
       "BULK_MESSAGE": {
         "TITLE": "Bulk message",

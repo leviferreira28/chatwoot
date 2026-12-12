@@ -255,7 +255,7 @@
     "DESCRIPTION": "Download the template, fill it in Excel or Google Sheets and save as CSV. Every agent gets the e-mail invitation.",
     "TEMPLATE": "Download template",
     "PICK_FILE": "Choose CSV file",
-    "COLUMNS": "Columns: Name*, E-mail*, Role* (agent or administrator) and Teams (optional, names split by | ). * required.",
+    "COLUMNS": "Columns: Name*, E-mail*, Role* (agent or administrator) and Teams (optional, names split by {'|'}). * required.",
     "TOO_MANY": "The sheet has more than {max} rows. Split it into smaller files.",
     "LINE": "Line",
     "NAME": "Name",

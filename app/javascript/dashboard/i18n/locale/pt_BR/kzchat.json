@@ -255,7 +255,7 @@
     "DESCRIPTION": "Baixe o modelo, preencha no Excel ou no Google Planilhas e salve como CSV. Cada agente recebe o convite por e-mail.",
     "TEMPLATE": "Baixar modelo",
     "PICK_FILE": "Escolher arquivo CSV",
-    "COLUMNS": "Colunas: Nome*, E-mail*, Perfil* (agente ou administrador) e Times (opcional, nomes separados por | ). * obrigatório.",
+    "COLUMNS": "Colunas: Nome*, E-mail*, Perfil* (agente ou administrador) e Times (opcional, nomes separados por {'|'}). * obrigatório.",
     "TOO_MANY": "A planilha passa de {max} linhas. Divida em arquivos menores.",
     "LINE": "Linha",
     "NAME": "Nome",
