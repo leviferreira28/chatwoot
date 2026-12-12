@@ -1,8 +1,10 @@
 # Opens (or reuses) the contact's conversation in an inbox for an agent: the open or
-# pending conversation of that inbox, else a new one assigned to the agent. A new one can
-# start resolved, for a message that needs no follow-up.
+# pending conversation of that inbox, else a new one. A new one is either with the agent
+# (open, assigned to them) or waiting in the queue (pending, unassigned), in the chosen team.
 class ConversationTools::StartService
-  pattr_initialize [:contact!, :inbox!, :user!, { resolved: false }]
+  STATUSES = %w[open pending].freeze
+
+  pattr_initialize [:contact!, :inbox!, :user!, { status: 'open', team: nil }]
 
   def perform
     ConversationTools::InboxAccess.new(user: user, inbox: inbox).ensure!
@@ -10,6 +12,6 @@ class ConversationTools::StartService
 
     contact_inbox.conversations.where(status: %i[open pending]).order(last_activity_at: :desc).first ||
       Conversation.create!(account_id: inbox.account_id, inbox: inbox, contact: contact, contact_inbox: contact_inbox,
-                           assignee: user, status: resolved ? :resolved : :open)
+                           assignee: status == 'pending' ? nil : user, team: team, status: status)
   end
 end

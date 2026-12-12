@@ -771,17 +771,43 @@
       "BUTTON": "Novo por número",
       "TALK_TO_AGENT": "Falar com {name} no chat interno",
       "SHORT_BUTTON": "Iniciar conversa",
-      "PHONE_PLACEHOLDER": "+55 77 99999-9999",
-      "TITLE": "Iniciar conversa por número",
-      "DESCRIPTION": "Digite o número; o contato é criado se ainda não existir.",
-      "CONFIRM": "Iniciar",
-      "INBOX": "Caixa",
-      "PHONE": "Número com DDI e DDD",
-      "NAME": "Nome (opcional)",
-      "RESOLVED": "Abrir como resolvido",
-      "RESOLVED_HINT": "Para uma mensagem que não precisa de acompanhamento: o atendimento não fica aberto na lista de ninguém.",
+      "PHONE_PLACEHOLDER": "+55 75 91234-5678",
+      "TITLE": "Iniciar conversa",
+      "DESCRIPTION": "Envie uma mensagem para um número específico",
+      "CONFIRM": "Enviar",
+      "PHONE": "Número *",
+      "NAME": "Nome (opcional, para contato novo)",
       "HINT": "No WhatsApp oficial, a primeira mensagem fora da janela de 24h precisa ser um template.",
-      "ERROR": "Não foi possível iniciar o atendimento"
+      "ERROR": "Não foi possível iniciar o atendimento",
+      "SESSION": "Sessão WhatsApp *",
+      "KINDS": {
+        "all": "Todos",
+        "official": "API Oficial",
+        "unofficial": "API Não Oficial"
+      },
+      "TEAM": "Fila (opcional)",
+      "TEAM_AUTOMATIC": "Nenhuma (automática)",
+      "SEARCH_CONTACT": "Buscar contato no sistema...",
+      "PHONE_HINT": "Com DDD. Sem o código do país ou com o 0 na frente, o +55 é colocado sozinho.",
+      "NINTH_FIXED": "Número corrigido para o formato do WhatsApp: {from} → {to}",
+      "NINTH_KEPT": "O número vai ser usado como foi digitado, com o 9º dígito.",
+      "NINTH_KEEP": "Manter original",
+      "NINTH_APPLY": "Aplicar correção",
+      "MESSAGE": "Mensagem",
+      "MESSAGE_PLACEHOLDER": "Digite sua mensagem... (opcional)",
+      "CANNED_HINT": "Mensagens rápidas: digite /",
+      "CANNED_CODE": "/{code}",
+      "STATUS": "Status do atendimento",
+      "STATUSES": {
+        "open": {
+          "TITLE": "Em atendimento",
+          "HINT": "Ticket aberto e atribuído a você"
+        },
+        "pending": {
+          "TITLE": "Pendente",
+          "HINT": "Fica na fila aguardando atendimento"
+        }
+      }
     }
   },
   "CLOSED_CONVERSATIONS": {

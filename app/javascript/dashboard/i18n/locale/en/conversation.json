@@ -785,17 +785,43 @@
       "BUTTON": "New by number",
       "TALK_TO_AGENT": "Talk to {name} in the internal chat",
       "SHORT_BUTTON": "Start conversation",
-      "PHONE_PLACEHOLDER": "+55 77 99999-9999",
-      "TITLE": "Start a conversation by number",
-      "DESCRIPTION": "Type the number; the contact is created if it does not exist.",
-      "CONFIRM": "Start",
-      "INBOX": "Inbox",
-      "PHONE": "Number with country and area code",
-      "NAME": "Name (optional)",
-      "RESOLVED": "Open as resolved",
-      "RESOLVED_HINT": "For a message that needs no follow-up: the conversation does not stay open in anyone's list.",
-      "HINT": "On the official WhatsApp, the first message outside the 24 hour window must be a template.",
-      "ERROR": "Could not start the conversation"
+      "PHONE_PLACEHOLDER": "+55 75 91234-5678",
+      "TITLE": "Start conversation",
+      "DESCRIPTION": "Send a message to a specific number",
+      "CONFIRM": "Send",
+      "PHONE": "Number *",
+      "NAME": "Name (optional, for a new contact)",
+      "HINT": "On the official WhatsApp, the first message outside the 24-hour window must be a template.",
+      "ERROR": "Could not start the conversation",
+      "SESSION": "WhatsApp session *",
+      "KINDS": {
+        "all": "All",
+        "official": "Official API",
+        "unofficial": "Unofficial API"
+      },
+      "TEAM": "Queue (optional)",
+      "TEAM_AUTOMATIC": "None (automatic)",
+      "SEARCH_CONTACT": "Search contacts...",
+      "PHONE_HINT": "With the area code. Without the country code or with a leading 0, +55 is added.",
+      "NINTH_FIXED": "Number corrected to the WhatsApp format: {from} → {to}",
+      "NINTH_KEPT": "The number will be used as typed, with the ninth digit.",
+      "NINTH_KEEP": "Keep original",
+      "NINTH_APPLY": "Apply correction",
+      "MESSAGE": "Message",
+      "MESSAGE_PLACEHOLDER": "Type your message... (optional)",
+      "CANNED_HINT": "Canned responses: type /",
+      "CANNED_CODE": "/{code}",
+      "STATUS": "Conversation status",
+      "STATUSES": {
+        "open": {
+          "TITLE": "In progress",
+          "HINT": "Ticket open and assigned to you"
+        },
+        "pending": {
+          "TITLE": "Pending",
+          "HINT": "Waits in the queue for an agent"
+        }
+      }
     }
   },
   "CLOSED_CONVERSATIONS": {

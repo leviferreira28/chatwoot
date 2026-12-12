@@ -103,6 +103,8 @@ pt_BR:
       search_too_short: Digite pelo menos %{min} caracteres para buscar
       recurrence_days: 'Escolha um destes períodos: %{periods} dias'
       taken: 'Este cliente já está sendo atendido por %{agent} (atendimento #%{id})'
+      hybrid_transport: 'Este WhatsApp só leva as mensagens de um canal oficial no modo híbrido: inicie a conversa pelo canal oficial'
+      invalid_status: 'Escolha Em atendimento ou Pendente'
       same_inbox: O atendimento já está nesta caixa
       no_phone: O contato não tem telefone para esta caixa
       invalid_phone: Digite o número com DDI e DDD, por exemplo +5577999999999
@@ -238,6 +240,8 @@ pt_BR:
       phone_number_already_exists: 'Já existe um canal para este número de telefone: %{phone_number}. Entre em contato com o suporte se o erro persistir'
       message_outside_messaging_window: 'A mensagem não foi enviada porque a janela de atendimento de 24 horas do WhatsApp foi encerrada e nenhum parâmetro de modelo foi fornecido. Envie uma mensagem de modelo aprovada.'
       hybrid_unavailable: 'Mensagem não enviada: o WhatsApp não oficial do modo híbrido falhou (%{error}) e a janela de 24 horas da API oficial está encerrada. Envie um modelo aprovado ou reconecte o QR Code.'
+      hybrid_paused: 'a conexão vinculada está pausada após falhar'
+      hybrid_unconfirmed: 'Não confirmada pela conexão WhatsApp vinculada, e a janela de 24 horas da API oficial está encerrada. Confira com o cliente se chegou ou envie um modelo aprovado.'
       authentication_template_requires_phone: 'Os modelos de autenticação exigem um número de telefone do WhatsApp e não podem ser enviados a um contato que tenha apenas BSUID.'
       template_category_required_for_bsuid: 'Não foi possível verificar a categoria do modelo para este contato que tem apenas BSUID.'
       contact_info_request:

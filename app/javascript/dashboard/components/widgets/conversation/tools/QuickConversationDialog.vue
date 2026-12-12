@@ -2,44 +2,132 @@
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
+import { useStore } from 'vuex';
 import { useAlert } from 'dashboard/composables';
 import { useMapGetter } from 'dashboard/composables/store';
+import { useAccount } from 'dashboard/composables/useAccount';
 import { conversationUrl, frontendURL } from 'dashboard/helper/URLHelper';
 import ConversationToolsAPI from 'dashboard/api/conversationTools';
+import ContactAPI from 'dashboard/api/contacts';
 import { useInternalChat } from 'dashboard/composables/useInternalChat';
+import {
+  CHANNEL_KINDS,
+  START_STATUSES,
+  formatBrazilianPhone,
+  matchingCannedResponses,
+  normalizeTypedPhone,
+  startableInboxes,
+  whatsappDigits,
+} from 'dashboard/helper/quickStart';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 
-// Starts a conversation by typing a phone number, without creating the contact first.
-// A number another agent is serving is not started: the dialog says who has it and
-// offers to talk to them in the internal chat.
+// Starts a conversation by number, in the shape of ZPRO's "Nova conversa": channel kind,
+// session, queue, contact search or number, an optional first message and whether the
+// conversation stays with the agent or waits in the queue. A Brazilian mobile typed with the
+// ninth digit is corrected to the WhatsApp format (the agent can keep it). A number another
+// agent is serving is not started: the dialog says who has it and offers the internal chat.
+const CONTACT_SEARCH_DELAY_MS = 300;
+const MIN_PHONE_DIGITS = 12;
+
 const { t } = useI18n();
 const router = useRouter();
+const store = useStore();
 const inboxes = useMapGetter('inboxes/getInboxes');
+const teams = useMapGetter('teams/getTeams');
+const cannedResponses = useMapGetter('getCannedResponses');
 const accountId = useMapGetter('getCurrentAccountId');
+const { currentAccount } = useAccount();
+const { startDirect, openRoom, isWindowOpen } = useInternalChat();
 
 const dialogRef = ref(null);
+const channelKind = ref('all');
 const inboxId = ref(null);
+const teamId = ref('');
+const contactQuery = ref('');
+const contactResults = ref([]);
 const phoneNumber = ref('');
 const name = ref('');
-const startResolved = ref(false);
+const keepNumber = ref(false);
+const message = ref('');
+const status = ref('open');
 const isSaving = ref(false);
 const taken = ref(null);
-const { startDirect, openRoom, isWindowOpen } = useInternalChat();
+let searchTimer = null;
+
+const inboxOptions = computed(() =>
+  startableInboxes(inboxes.value, channelKind.value)
+);
+const stripNinth = computed(
+  () => currentAccount.value?.settings?.whatsapp_strip_ninth_digit === true
+);
+const typedDigits = computed(() => normalizeTypedPhone(phoneNumber.value));
+const correctedDigits = computed(() =>
+  whatsappDigits(typedDigits.value, stripNinth.value)
+);
+const hasCorrection = computed(
+  () => correctedDigits.value !== typedDigits.value
+);
+const finalDigits = computed(() =>
+  keepNumber.value ? typedDigits.value : correctedDigits.value
+);
+const cannedOptions = computed(() =>
+  matchingCannedResponses(cannedResponses.value, message.value)
+);
+const isReady = computed(
+  () => inboxId.value && finalDigits.value.length >= MIN_PHONE_DIGITS
+);
 
 watch(phoneNumber, () => {
   taken.value = null;
+  keepNumber.value = false;
+});
+watch(inboxOptions, options => {
+  if (!options.some(inbox => inbox.id === inboxId.value)) {
+    inboxId.value = options[0]?.id || null;
+  }
+});
+watch(contactQuery, query => {
+  clearTimeout(searchTimer);
+  if (query.trim().length < 2) {
+    contactResults.value = [];
+    return;
+  }
+  searchTimer = setTimeout(async () => {
+    try {
+      const { data } = await ContactAPI.search(query.trim());
+      contactResults.value = data.payload
+        .filter(contact => contact.phone_number)
+        .slice(0, 6);
+    } catch (error) {
+      contactResults.value = [];
+    }
+  }, CONTACT_SEARCH_DELAY_MS);
 });
 
-const digits = computed(() => phoneNumber.value.replace(/\D/g, ''));
-const isReady = computed(() => inboxId.value && digits.value.length >= 10);
+const pickContact = contact => {
+  phoneNumber.value = contact.phone_number;
+  name.value = contact.name;
+  contactQuery.value = '';
+  contactResults.value = [];
+};
+
+const pickCanned = response => {
+  message.value = response.content;
+};
 
 const open = () => {
-  inboxId.value = inboxes.value[0]?.id || null;
+  channelKind.value = 'all';
+  inboxId.value = inboxOptions.value[0]?.id || null;
+  teamId.value = '';
+  contactQuery.value = '';
+  contactResults.value = [];
   phoneNumber.value = '';
   name.value = '';
-  startResolved.value = false;
+  message.value = '';
+  status.value = 'open';
   taken.value = null;
+  store.dispatch('getCannedResponse');
   dialogRef.value.open();
 };
 
@@ -48,9 +136,12 @@ const start = async () => {
   try {
     const { data } = await ConversationToolsAPI.quickStart({
       inboxId: inboxId.value,
-      phoneNumber: `+${digits.value}`,
+      phoneNumber: `+${finalDigits.value}`,
       name: name.value.trim(),
-      resolved: startResolved.value,
+      teamId: teamId.value || null,
+      message: message.value.trim(),
+      status: status.value,
+      keepNumber: keepNumber.value,
     });
     dialogRef.value.close();
     router.push(
@@ -91,40 +182,200 @@ defineExpose({ open });
     :confirm-button-label="$t('CONVERSATION_TOOLS.QUICK_START.CONFIRM')"
     :disable-confirm-button="!isReady"
     :is-loading="isSaving"
-    width="md"
+    width="lg"
     @confirm="start"
   >
-    <div class="flex flex-col gap-3">
-      <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
-        {{ $t('CONVERSATION_TOOLS.QUICK_START.INBOX') }}
+    <div class="flex flex-col gap-4">
+      <div class="flex flex-col gap-2">
+        <span class="text-label-small font-medium text-n-slate-12">
+          {{ $t('CONVERSATION_TOOLS.QUICK_START.SESSION') }}
+        </span>
+        <div class="flex flex-wrap gap-2">
+          <Button
+            v-for="kind in CHANNEL_KINDS"
+            :key="kind"
+            :label="$t(`CONVERSATION_TOOLS.QUICK_START.KINDS.${kind}`)"
+            :faded="channelKind !== kind"
+            :slate="channelKind !== kind"
+            sm
+            @click="channelKind = kind"
+          />
+        </div>
         <select v-model="inboxId" class="!mb-0">
-          <option v-for="inbox in inboxes" :key="inbox.id" :value="inbox.id">
+          <option
+            v-for="inbox in inboxOptions"
+            :key="inbox.id"
+            :value="inbox.id"
+          >
             {{ inbox.name }}
           </option>
         </select>
+      </div>
+
+      <label
+        class="flex flex-col gap-2 text-label-small font-medium text-n-slate-12"
+      >
+        {{ $t('CONVERSATION_TOOLS.QUICK_START.TEAM') }}
+        <select v-model="teamId" class="!mb-0 font-normal">
+          <option value="">
+            {{ $t('CONVERSATION_TOOLS.QUICK_START.TEAM_AUTOMATIC') }}
+          </option>
+          <option v-for="team in teams" :key="team.id" :value="team.id">
+            {{ team.name }}
+          </option>
+        </select>
       </label>
-      <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
-        {{ $t('CONVERSATION_TOOLS.QUICK_START.PHONE') }}
+
+      <div class="flex flex-col gap-2">
+        <span class="text-label-small font-medium text-n-slate-12">
+          {{ $t('CONVERSATION_TOOLS.QUICK_START.PHONE') }}
+        </span>
+        <div class="relative">
+          <span
+            class="absolute i-lucide-search size-4 text-n-slate-10 top-1/2 -translate-y-1/2 start-3"
+          />
+          <input
+            v-model="contactQuery"
+            type="search"
+            class="!mb-0 !ps-9"
+            :placeholder="$t('CONVERSATION_TOOLS.QUICK_START.SEARCH_CONTACT')"
+          />
+          <ul
+            v-if="contactResults.length"
+            class="absolute z-10 w-full mt-1 py-1 rounded-lg bg-n-solid-2 outline outline-1 outline-n-weak shadow-lg"
+          >
+            <li v-for="contact in contactResults" :key="contact.id">
+              <button
+                type="button"
+                class="flex justify-between w-full gap-2 px-3 py-1.5 text-start text-label-small hover:bg-n-alpha-2"
+                @click="pickContact(contact)"
+              >
+                <span class="truncate text-n-slate-12">{{ contact.name }}</span>
+                <span class="shrink-0 text-n-slate-11">
+                  {{ contact.phone_number }}
+                </span>
+              </button>
+            </li>
+          </ul>
+        </div>
         <input
           v-model="phoneNumber"
           type="tel"
           class="!mb-0"
           :placeholder="$t('CONVERSATION_TOOLS.QUICK_START.PHONE_PLACEHOLDER')"
         />
-      </label>
-      <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
-        {{ $t('CONVERSATION_TOOLS.QUICK_START.NAME') }}
-        <input v-model="name" class="!mb-0" />
-      </label>
-      <label class="flex items-start gap-2 text-label-small text-n-slate-12">
-        <input v-model="startResolved" type="checkbox" class="!mb-0 mt-0.5" />
-        <span class="flex flex-col">
-          {{ $t('CONVERSATION_TOOLS.QUICK_START.RESOLVED') }}
-          <span class="text-n-slate-11">
-            {{ $t('CONVERSATION_TOOLS.QUICK_START.RESOLVED_HINT') }}
-          </span>
+        <p class="mb-0 text-label-small text-n-slate-11">
+          {{ $t('CONVERSATION_TOOLS.QUICK_START.PHONE_HINT') }}
+        </p>
+        <div
+          v-if="hasCorrection"
+          class="flex flex-col gap-2 p-3 rounded-lg bg-n-amber-9/10 text-n-amber-12"
+        >
+          <p class="mb-0 text-label-small">
+            {{
+              keepNumber
+                ? $t('CONVERSATION_TOOLS.QUICK_START.NINTH_KEPT')
+                : $t('CONVERSATION_TOOLS.QUICK_START.NINTH_FIXED', {
+                    from: formatBrazilianPhone(typedDigits),
+                    to: formatBrazilianPhone(correctedDigits),
+                  })
+            }}
+          </p>
+          <Button
+            :label="
+              keepNumber
+                ? $t('CONVERSATION_TOOLS.QUICK_START.NINTH_APPLY')
+                : $t('CONVERSATION_TOOLS.QUICK_START.NINTH_KEEP')
+            "
+            amber
+            faded
+            xs
+            class="self-start"
+            @click="keepNumber = !keepNumber"
+          />
+        </div>
+        <input
+          v-model="name"
+          class="!mb-0"
+          :placeholder="$t('CONVERSATION_TOOLS.QUICK_START.NAME')"
+        />
+      </div>
+
+      <div class="relative flex flex-col gap-2">
+        <span class="text-label-small font-medium text-n-slate-12">
+          {{ $t('CONVERSATION_TOOLS.QUICK_START.MESSAGE') }}
         </span>
-      </label>
+        <textarea
+          v-model="message"
+          rows="3"
+          class="!mb-0 resize-y"
+          :placeholder="
+            $t('CONVERSATION_TOOLS.QUICK_START.MESSAGE_PLACEHOLDER')
+          "
+        />
+        <ul
+          v-if="cannedOptions.length"
+          class="absolute z-10 w-full top-full mt-1 py-1 rounded-lg bg-n-solid-2 outline outline-1 outline-n-weak shadow-lg"
+        >
+          <li v-for="response in cannedOptions" :key="response.id">
+            <button
+              type="button"
+              class="flex flex-col w-full px-3 py-1.5 text-start hover:bg-n-alpha-2"
+              @click="pickCanned(response)"
+            >
+              <span class="text-label-small font-medium text-n-slate-12">
+                {{
+                  $t('CONVERSATION_TOOLS.QUICK_START.CANNED_CODE', {
+                    code: response.short_code,
+                  })
+                }}
+              </span>
+              <span class="text-label-small text-n-slate-11 truncate">
+                {{ response.content }}
+              </span>
+            </button>
+          </li>
+        </ul>
+        <p
+          class="flex items-center gap-1 mb-0 text-label-small text-n-slate-11"
+        >
+          <span class="i-lucide-message-square-quote size-3.5" />
+          {{ $t('CONVERSATION_TOOLS.QUICK_START.CANNED_HINT') }}
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <span class="text-label-small font-medium text-n-slate-12">
+          {{ $t('CONVERSATION_TOOLS.QUICK_START.STATUS') }}
+        </span>
+        <div class="grid grid-cols-2 gap-2">
+          <label
+            v-for="option in START_STATUSES"
+            :key="option"
+            class="flex items-start gap-2 p-3 rounded-lg outline outline-1 -outline-offset-1 cursor-pointer"
+            :class="
+              status === option
+                ? 'outline-n-brand bg-n-brand/5'
+                : 'outline-n-weak'
+            "
+          >
+            <input v-model="status" type="radio" :value="option" class="mt-1" />
+            <span class="flex flex-col">
+              <span class="text-body-main text-n-slate-12">
+                {{
+                  $t(`CONVERSATION_TOOLS.QUICK_START.STATUSES.${option}.TITLE`)
+                }}
+              </span>
+              <span class="text-label-small text-n-slate-11">
+                {{
+                  $t(`CONVERSATION_TOOLS.QUICK_START.STATUSES.${option}.HINT`)
+                }}
+              </span>
+            </span>
+          </label>
+        </div>
+      </div>
+
       <p class="mb-0 text-label-small text-n-slate-11">
         {{ $t('CONVERSATION_TOOLS.QUICK_START.HINT') }}
       </p>

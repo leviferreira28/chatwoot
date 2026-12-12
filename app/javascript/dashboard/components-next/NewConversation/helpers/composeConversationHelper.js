@@ -96,14 +96,21 @@ export const mergeInboxDetails = (inboxesData, inboxesList = []) => {
     return [];
   }
 
-  return inboxesData.map(inboxData => {
-    const matchingInbox =
-      inboxesList.find(inbox => inbox.id === inboxData.id) || {};
-    return {
-      ...camelcaseKeys(matchingInbox, { deep: true }),
-      ...inboxData,
-    };
-  });
+  // The unofficial session of hybrid mode only carries an official inbox's messages (KzNet)
+  const transportIds = inboxesList
+    .filter(inbox => inbox.hybrid_transport)
+    .map(inbox => inbox.id);
+
+  return inboxesData
+    .filter(inboxData => !transportIds.includes(inboxData.id))
+    .map(inboxData => {
+      const matchingInbox =
+        inboxesList.find(inbox => inbox.id === inboxData.id) || {};
+      return {
+        ...camelcaseKeys(matchingInbox, { deep: true }),
+        ...inboxData,
+      };
+    });
 };
 
 export const prepareAttachmentPayload = (

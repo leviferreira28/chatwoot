@@ -83,6 +83,8 @@ RSpec.describe 'Conversation tools', type: :request do
   end
 
   describe 'quick conversation' do
+    include_context 'with WhatsApp QR encryption'
+
     let(:url) { "/api/v1/accounts/#{account.id}/quick_conversations" }
 
     it 'creates the contact and opens a conversation from the number' do
@@ -95,11 +97,34 @@ RSpec.describe 'Conversation tools', type: :request do
       expect(created.assignee).to eq(agent)
     end
 
-    it 'opens the new conversation already resolved when asked' do
-      post url, params: { inbox_id: inbox.id, phone_number: '+5577999991234', resolved: true }, headers: agent.create_new_auth_token, as: :json
+    it 'leaves the new conversation waiting in the team queue, with the first message' do
+      team = create(:team, account: account)
+      post url, params: { inbox_id: inbox.id, phone_number: '+5577999991234', status: 'pending', team_id: team.id, message: 'Olá!' },
+                headers: agent.create_new_auth_token, as: :json
 
-      expect(response).to have_http_status(:ok)
-      expect(account.conversations.find_by(display_id: response.parsed_body['id'])).to be_resolved
+      created = account.conversations.find_by(display_id: response.parsed_body['id'])
+      expect(created).to have_attributes(status: 'pending', assignee_id: nil, team_id: team.id)
+      expect(created.messages.outgoing.last.content).to eq('Olá!')
+    end
+
+    it 'saves a number typed with the ninth digit as WhatsApp knows it when the filter is on' do
+      account.update!(whatsapp_strip_ninth_digit: true)
+
+      post url, params: { inbox_id: inbox.id, phone_number: '+55 75 99251-1474' }, headers: agent.create_new_auth_token, as: :json
+
+      expect(response.parsed_body['phone_number']).to eq('+557592511474')
+      expect(account.contacts.find_by(phone_number: '+557592511474')).to be_present
+    end
+
+    it 'does not start conversations on the unofficial session of hybrid mode' do
+      transport = create(:whatsapp_qr_connection, account: account)
+      official = create(:channel_whatsapp, provider: 'whatsapp_cloud', sync_templates: false, validate_provider_config: false, account: account)
+      official.assign_hybrid_transport!(transport.inbox)
+      create(:inbox_member, user: agent, inbox: transport.inbox)
+
+      post url, params: { inbox_id: transport.inbox_id, phone_number: '+5577999991234' }, headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:unprocessable_entity)
     end
 
     it 'reuses the open conversation of a known number' do

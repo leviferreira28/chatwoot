@@ -109,7 +109,9 @@
   },
   "HYBRID_TAG": {
     "LABEL": "Linked",
-    "TOOLTIP": "Sent through the linked WhatsApp connection (hybrid mode)"
+    "TOOLTIP": "Sent through the linked WhatsApp connection (hybrid mode)",
+    "RESENT": "Resent officially",
+    "RESENT_TOOLTIP": "The linked connection did not confirm in time, so the official API sent it again"
   },
   "WHATSAPP_CALL_ROUTE": {
     "LABEL": "PBX WhatsApp call route",
@@ -163,5 +165,11 @@
       "TITLE": "Reply",
       "TEXT": "Reply: the message goes to the customer.\nPrivate note: only for the team, the customer doesn't see it.\nType / for a canned response. The icons below send attachments, audio and interactive messages (buttons, list, link, location)."
     }
+  },
+  "WHATSAPP_NINTH_DIGIT": {
+    "TITLE": "WhatsApp ninth digit filter",
+    "NOTE": "When a conversation is started by typing the number, mobiles of area code 31 and up are saved without the extra nine, as WhatsApp knows them (75 99251-1474 becomes 75 9251-1474). The agent sees a notice and can keep the original number. Phone calls keep the nine.",
+    "SAVED": "Ninth digit filter saved",
+    "ERROR": "Could not save the filter"
   }
 }

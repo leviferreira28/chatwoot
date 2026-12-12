@@ -1,28 +1,69 @@
 # Hybrid mode: a session message of an official WhatsApp inbox goes out through the
 # unofficial session on the same number, which is not bound to the 24 hour window. The
-# message is marked as waiting for Meta's echo of it, so the echo is matched to it instead
-# of showing up again (Whatsapp::HybridEchoMatcher). When the unofficial session cannot send,
-# the official API sends it instead, inside the 24 hour window.
+# message waits for Meta's echo of it, which proves WhatsApp's servers got it
+# (Whatsapp::HybridEchoMatcher). Without the echo in CONFIRMATION_WAIT the official API sends
+# it once (Whatsapp::HybridConfirmationJob). A session that refuses or doesn't confirm counts
+# as a failure of Whatsapp::HybridTransportBreaker, which pauses it after repeated failures.
 class Whatsapp::HybridSendService
   AWAITING_ECHO = 'awaiting_echo'.freeze
   OFFICIAL_FALLBACK = 'official_fallback'.freeze
+  OFFICIAL_RESENT = 'official_resent'.freeze
+  TEXT_CONFIRMATION_WAIT = 20.seconds
+  MEDIA_CONFIRMATION_WAIT = 60.seconds
 
   pattr_initialize [:message!]
 
   def perform
+    return send_officially(I18n.t('errors.whatsapp.hybrid_paused')) unless transport_usable?
+
     transport_id = WhatsappQr::MessageSender.new(connection: transport_connection, phone: phone, message: message).perform
     mark(AWAITING_ECHO, hybrid_transport_id: transport_id)
+    Whatsapp::HybridConfirmationJob.set(wait: confirmation_wait).perform_later(message)
   rescue WhatsappQr::Error => e
     Rails.logger.warn "[WhatsApp hybrid] inbox=#{inbox.id} message=#{message.id} unofficial send failed: #{e.message}"
+    breaker.record_failure
     send_officially(e.message)
+  end
+
+  # No echo in time: WhatsApp didn't confirm the message, so the official API sends it
+  def resend_unconfirmed
+    breaker.record_failure
+    unless conversation.can_reply?
+      message.update!(status: :failed, external_error: I18n.t('errors.whatsapp.hybrid_unconfirmed'))
+      return
+    end
+
+    message_id = inbox.channel.send_message(phone, message)
+    mark(OFFICIAL_RESENT)
+    message.update!(source_id: message_id) if message_id.present?
   end
 
   private
 
   delegate :conversation, :inbox, to: :message
 
+  # A disconnected or paused session is skipped while the official API can still send;
+  # outside the 24 hour window the session is the only way out, so it is tried anyway
+  def transport_usable?
+    return true unless conversation.can_reply?
+
+    transport_connection&.status == 'connected' && !breaker.paused?
+  end
+
+  def transport_inbox
+    inbox.channel.hybrid_transport_inbox
+  end
+
   def transport_connection
-    inbox.channel.hybrid_transport_inbox.whatsapp_qr_connection
+    transport_inbox.whatsapp_qr_connection
+  end
+
+  def breaker
+    @breaker ||= Whatsapp::HybridTransportBreaker.new(inbox: transport_inbox)
+  end
+
+  def confirmation_wait
+    message.attachments.any? ? MEDIA_CONFIRMATION_WAIT : TEXT_CONFIRMATION_WAIT
   end
 
   def phone

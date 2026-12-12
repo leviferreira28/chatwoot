@@ -66,12 +66,23 @@ class ConversationToolsAPI extends ApiClient {
     return axios.get(`${this.url}/${conversationId}/ai_logs`);
   }
 
-  quickStart({ inboxId, phoneNumber, name, resolved }) {
+  quickStart({
+    inboxId,
+    phoneNumber,
+    name,
+    teamId,
+    message,
+    status,
+    keepNumber,
+  }) {
     return axios.post(`${this.baseUrl()}/quick_conversations`, {
       inbox_id: inboxId,
       phone_number: phoneNumber,
       name,
-      resolved,
+      team_id: teamId,
+      message,
+      status,
+      keep_number: keepNumber,
     });
   }
 

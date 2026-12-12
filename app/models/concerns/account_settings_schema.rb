@@ -21,6 +21,7 @@ module AccountSettingsSchema
         'closed_conversations_limit': { 'type': %w[integer null], 'minimum': 10, 'maximum': 500 },
         'agents_hand_to_bot': { 'type': %w[boolean null] },
         'auto_national_holidays': { 'type': %w[boolean null] },
+        'whatsapp_strip_ninth_digit': { 'type': %w[boolean null] },
         'national_holidays_years': { 'type': %w[array null], 'items': { 'type': 'integer' } },
         'captain_auto_resolve_mode': { 'type': %w[string null], 'enum': ['evaluated', 'legacy', 'disabled', nil] },
         'conversation_required_attributes': {

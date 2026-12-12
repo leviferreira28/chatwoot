@@ -24,25 +24,92 @@ describe Whatsapp::HybridSendService do
 
   before { official.assign_hybrid_transport!(transport.inbox) }
 
-  after { Redis::Alfred.scan_each(match: 'MESSAGE_SOURCE_KEY::*') { |key| Redis::Alfred.delete(key) } }
+  after do
+    %w[MESSAGE_SOURCE_KEY::* HYBRID_TRANSPORT_*].each do |pattern|
+      Redis::Alfred.scan_each(match: pattern) { |key| Redis::Alfred.delete(key) }
+    end
+  end
+
+  let(:official_send) do
+    stub_request(:post, %r{graph\.facebook\.com/.+/messages})
+      .to_return(status: 200, body: { messages: [{ id: 'wamid.official' }] }.to_json, headers: { 'content-type' => 'application/json' })
+  end
+
+  def open_window
+    create(:message, conversation: conversation, account: official.account, inbox: official.inbox, message_type: :incoming)
+  end
+
+  def echo_params(id, body)
+    {
+      phone_number: official.phone_number, object: 'whatsapp_business_account',
+      entry: [{ changes: [{ field: 'smb_message_echoes', value: { message_echoes: [{
+        from: official.phone_number.delete('+'), to: '5575999990000', id: id,
+        timestamp: Time.current.to_i.to_s, text: { body: body }, type: 'text'
+      }] } }] }]
+    }.with_indifferent_access
+  end
 
   it 'sends through the unofficial session and waits for the echo' do
     evolution_send.with(body: { number: '5575999990000', text: 'Seu boleto está em dia' }.to_json, headers: { 'apikey' => transport.instance_token })
                   .to_return(status: 200, body: { message: 'success', data: { Info: { ID: '3EB0AA' } } }.to_json,
                              headers: { 'Content-Type' => 'application/json' })
 
-    described_class.new(message: message).perform
+    expect { described_class.new(message: message).perform }.to have_enqueued_job(Whatsapp::HybridConfirmationJob).with(message)
 
     expect(message.reload.content_attributes).to include('hybrid_state' => 'awaiting_echo', 'hybrid_transport_id' => '3EB0AA')
     expect(message.source_id).to be_nil
   end
 
+  it 'resends through the official API once when WhatsApp does not confirm, and swallows a late echo' do
+    open_window
+    official_send
+    message.update!(content_attributes: { 'hybrid_state' => 'awaiting_echo', 'hybrid_transport_id' => '3EB0CC' })
+
+    Whatsapp::HybridConfirmationJob.perform_now(message)
+
+    expect(message.reload).to have_attributes(source_id: 'wamid.official')
+    expect(message.content_attributes['hybrid_state']).to eq('official_resent')
+
+    late_echo = "wamid.#{Base64.strict_encode64("\x18\x0D5575999990000\x15\x02\x00\x11\x18\x063EB0CC\x00")}"
+    expect do
+      Whatsapp::IncomingMessageWhatsappCloudService.new(inbox: official.inbox, params: echo_params(late_echo, 'Seu boleto está em dia'),
+                                                        outgoing_echo: true).perform
+    end.not_to change(Message, :count)
+    expect(message.reload.source_id).to eq('wamid.official')
+  end
+
+  it 'matches the echo of a file by the session id inside the wamid' do
+    message.update!(content: 'Segue sua fatura', content_attributes: { 'hybrid_state' => 'awaiting_echo', 'hybrid_transport_id' => '3EB0DD' })
+    echo_id = "wamid.#{Base64.strict_encode64("\x18\x0D5575999990000\x15\x02\x00\x11\x18\x063EB0DD\x00")}"
+
+    expect do
+      Whatsapp::IncomingMessageWhatsappCloudService.new(inbox: official.inbox, params: echo_params(echo_id, 'fatura-11-12.pdf'),
+                                                        outgoing_echo: true).perform
+    end.not_to change(Message, :count)
+    expect(message.reload.source_id).to eq(echo_id)
+  end
+
+  it 'pauses the session after two failures and sends through the official API meanwhile' do
+    open_window
+    official_send
+    transport.update!(status: 'connected')
+    failing = evolution_send.to_return(status: 500, body: { error: 'timeout' }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+    2.times do
+      failed = create(:message, conversation: conversation, account: official.account, inbox: official.inbox, message_type: :outgoing, content: 'oi')
+      described_class.new(message: failed).perform
+    end
+    described_class.new(message: message).perform
+
+    expect(failing).to have_been_requested.twice
+    expect(message.reload.content_attributes['hybrid_state']).to eq('official_fallback')
+  end
+
   it 'sends through the official API when the unofficial session fails inside the 24 hour window' do
-    create(:message, conversation: conversation, account: official.account, inbox: official.inbox, message_type: :incoming)
+    open_window
+    transport.update!(status: 'connected')
     evolution_send.to_return(status: 500, body: { error: 'client not connected' }.to_json, headers: { 'Content-Type' => 'application/json' })
-    official_send = stub_request(:post, %r{graph\.facebook\.com/.+/messages})
-                    .to_return(status: 200, body: { messages: [{ id: 'wamid.official' }] }.to_json,
-                               headers: { 'content-type' => 'application/json' })
+    official_send
 
     described_class.new(message: message).perform
 
@@ -62,16 +129,10 @@ describe Whatsapp::HybridSendService do
 
   it 'takes the id of its echo instead of creating a copy of the message' do
     message.update!(content_attributes: { 'hybrid_state' => 'awaiting_echo' })
-    echo_params = {
-      phone_number: official.phone_number, object: 'whatsapp_business_account',
-      entry: [{ changes: [{ field: 'smb_message_echoes', value: { message_echoes: [{
-        from: official.phone_number.delete('+'), to: '5575999990000', id: 'wamid.hybrid-echo',
-        timestamp: Time.current.to_i.to_s, text: { body: 'Seu boleto está em dia' }, type: 'text'
-      }] } }] }]
-    }.with_indifferent_access
 
     expect do
-      Whatsapp::IncomingMessageWhatsappCloudService.new(inbox: official.inbox, params: echo_params, outgoing_echo: true).perform
+      Whatsapp::IncomingMessageWhatsappCloudService.new(inbox: official.inbox, params: echo_params('wamid.hybrid-echo', 'Seu boleto está em dia'),
+                                                        outgoing_echo: true).perform
     end.not_to change(Message, :count)
 
     expect(message.reload.source_id).to eq('wamid.hybrid-echo')

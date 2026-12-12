@@ -109,7 +109,9 @@
   },
   "HYBRID_TAG": {
     "LABEL": "Vinculada",
-    "TOOLTIP": "Enviada pela conexão WhatsApp vinculada (modo híbrido)"
+    "TOOLTIP": "Enviada pela conexão WhatsApp vinculada (modo híbrido)",
+    "RESENT": "Reenviada pela oficial",
+    "RESENT_TOOLTIP": "A conexão vinculada não confirmou a tempo, então a API oficial enviou de novo"
   },
   "WHATSAPP_CALL_ROUTE": {
     "LABEL": "Rota de ligação WhatsApp do PABX",
@@ -163,5 +165,11 @@
       "TITLE": "Responder",
       "TEXT": "Responder: a mensagem vai para o cliente.\nMensagem privada: nota só para a equipe, o cliente não vê.\nDigite / para usar uma resposta pronta. Pelos ícones de baixo você envia anexos, áudio e mensagens interativas (botões, lista, link, localização)."
     }
+  },
+  "WHATSAPP_NINTH_DIGIT": {
+    "TITLE": "Filtro do 9º dígito no WhatsApp",
+    "NOTE": "Ao iniciar uma conversa digitando o número, celulares de DDD 31 em diante são salvos sem o 9 a mais, que é como o WhatsApp os conhece (75 99251-1474 vira 75 9251-1474). O atendente vê o aviso e pode manter o número original. As ligações pelo ramal continuam com o 9.",
+    "SAVED": "Filtro do 9º dígito salvo",
+    "ERROR": "Não foi possível salvar o filtro"
   }
 }
