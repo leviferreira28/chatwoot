@@ -6,12 +6,19 @@ import { useMapGetter } from 'dashboard/composables/store';
 import WhatsappConnectionsAPI from 'dashboard/api/whatsappConnections';
 
 // Shortcuts above the conversation list, like ZPRO's: search inside messages, how many
-// WhatsApp numbers are connected, refresh the list and show only conversations on hold
+// WhatsApp numbers are connected, refresh the list, show only conversations on hold or
+// with a pending return, and send one message to many conversations in progress
 const props = defineProps({
   onHoldOnly: { type: Boolean, default: false },
+  callbackOnly: { type: Boolean, default: false },
   isRefreshing: { type: Boolean, default: false },
 });
-const emit = defineEmits(['update:onHoldOnly', 'refresh']);
+const emit = defineEmits([
+  'update:onHoldOnly',
+  'update:callbackOnly',
+  'refresh',
+  'bulkMessage',
+]);
 
 const CONNECTIONS_REFRESH_MS = 60000;
 
@@ -128,6 +135,31 @@ onBeforeUnmount(() => clearInterval(timer));
       @click="emit('update:onHoldOnly', !props.onHoldOnly)"
     >
       <span class="i-lucide-pause size-4" />
+    </button>
+    <button
+      v-tooltip.top="$t('LIST_QUICK_ACTIONS.CALLBACK')"
+      type="button"
+      :class="[
+        buttonClass,
+        props.callbackOnly
+          ? 'bg-n-ruby-3 text-n-ruby-11 outline-n-ruby-7'
+          : 'text-n-slate-11 outline-n-weak hover:bg-n-alpha-2',
+      ]"
+      :aria-label="$t('LIST_QUICK_ACTIONS.CALLBACK')"
+      :aria-pressed="props.callbackOnly"
+      @click="emit('update:callbackOnly', !props.callbackOnly)"
+    >
+      <span class="i-lucide-bell-ring size-4" />
+    </button>
+    <button
+      v-tooltip.top="$t('LIST_QUICK_ACTIONS.BULK_MESSAGE')"
+      type="button"
+      :class="buttonClass"
+      class="text-n-slate-11 outline-n-weak hover:bg-n-alpha-2"
+      :aria-label="$t('LIST_QUICK_ACTIONS.BULK_MESSAGE')"
+      @click="emit('bulkMessage')"
+    >
+      <span class="i-lucide-megaphone size-4" />
     </button>
   </div>
 </template>

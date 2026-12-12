@@ -24,7 +24,9 @@
     "CONNECTED": "{count} WhatsApp connected",
     "OFFLINE": "Disconnected: {names}",
     "REFRESH": "Refresh list",
-    "ON_HOLD": "Show only conversations on hold"
+    "ON_HOLD": "Show only conversations on hold",
+    "CALLBACK": "Pending return",
+    "BULK_MESSAGE": "Bulk message"
   },
   "CONVERSATION_PDF": {
     "BUTTON": "Export conversation as PDF",
@@ -111,7 +113,9 @@
     "LABEL": "Linked",
     "TOOLTIP": "Sent through the linked WhatsApp connection (hybrid mode)",
     "RESENT": "Resent officially",
-    "RESENT_TOOLTIP": "The linked connection did not confirm in time, so the official API sent it again"
+    "RESENT_TOOLTIP": "The linked connection did not confirm in time, so the official API sent it again",
+    "FALLBACK": "Via official",
+    "FALLBACK_TOOLTIP": "The linked connection did not send it ({reason}), so the official API did"
   },
   "WHATSAPP_CALL_ROUTE": {
     "LABEL": "PBX WhatsApp call route",
@@ -265,5 +269,43 @@
       "ROLE_INVALID": "Role must be agent or administrator",
       "TEAM_UNKNOWN": "Team not found: {teams}"
     }
+  },
+  "BULK_MESSAGE": {
+    "TITLE": "Bulk message",
+    "DESCRIPTION": "Sends the same message to the conversations in progress that match the filters, spaced out, as the agent.",
+    "FILTERS": {
+      "ASSIGNEE": "Agent",
+      "MINE": "My conversations",
+      "ALL": "All agents",
+      "TEAM": "Team",
+      "INBOX": "Channel",
+      "ANY": "All",
+      "HOLD": "On hold",
+      "HOLD_OPTIONS": {
+        "INCLUDE": "Include on hold",
+        "ONLY": "Only on hold",
+        "EXCLUDE": "Without on hold"
+      },
+      "CALLBACK": "Only conversations with a pending return"
+    },
+    "PLACEHOLDER": "Message to the customers…",
+    "COUNTING": "Counting conversations…",
+    "PREVIEW": "{count} conversations will receive it.",
+    "OUTSIDE_WINDOW": "{count} are left out: official 24h window closed.",
+    "LIMIT": "Up to {limit} conversations per send.",
+    "CONFIRM": "Send to {count}",
+    "QUEUED": "Sending to {count} conversations",
+    "ERROR": "Could not send"
+  },
+  "CONVERSATION_CALLBACK": {
+    "TITLE": "Pending return",
+    "DESCRIPTION": "Flags that the customer is waiting for a return. It stays on the card until someone completes it.",
+    "PLACEHOLDER": "What must be returned?",
+    "CONFIRM": "Flag return",
+    "FLAGGED": "Pending return flagged",
+    "DONE": "Return completed",
+    "DONE_HINT": "Flagged by {name}. Click once the return is done.",
+    "ERROR": "Could not save",
+    "CARD": "Pending return: {note}"
   }
 }

@@ -12,5 +12,6 @@ export const CONVERSATION_TOOLS = {
   STARRED: 'starred',
   CLOSE: 'close',
   HOLD: 'hold',
+  CALLBACK: 'callback',
   COLLEAGUES: 'colleagues',
 };

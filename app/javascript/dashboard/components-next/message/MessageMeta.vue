@@ -44,6 +44,12 @@ const sentByHybridTransport = computed(() =>
 const resentOfficially = computed(
   () => contentAttributes.value?.hybridState === 'official_resent'
 );
+// The linked connection refused it or was paused, so the official API sent it, with why
+const fallbackReason = computed(() =>
+  contentAttributes.value?.hybridState === 'official_fallback'
+    ? contentAttributes.value?.hybridFallbackReason || ''
+    : null
+);
 
 const readableTime = computed(() =>
   messageTimestamp(createdAt.value, 'LLL d, h:mm a')
@@ -155,6 +161,16 @@ const statusToShow = computed(() => {
     >
       <Icon icon="i-lucide-refresh-cw" class="size-2.5" />
       {{ $t('HYBRID_TAG.RESENT') }}
+    </span>
+    <span
+      v-if="fallbackReason !== null"
+      v-tooltip.top="
+        $t('HYBRID_TAG.FALLBACK_TOOLTIP', { reason: fallbackReason })
+      "
+      class="inline-flex items-center gap-0.5 px-1 rounded bg-n-amber-9/15 text-n-amber-11 text-xxs font-medium"
+    >
+      <Icon icon="i-lucide-badge-check" class="size-2.5" />
+      {{ $t('HYBRID_TAG.FALLBACK') }}
     </span>
     <span
       v-if="sentByHybridTransport"

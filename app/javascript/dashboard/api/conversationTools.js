@@ -111,6 +111,14 @@ class ConversationToolsAPI extends ApiClient {
   releaseHold(conversationId) {
     return axios.delete(`${this.url}/${conversationId}/hold`);
   }
+
+  flagCallback(conversationId, note) {
+    return axios.post(`${this.url}/${conversationId}/callback`, { note });
+  }
+
+  clearCallback(conversationId) {
+    return axios.delete(`${this.url}/${conversationId}/callback`);
+  }
 }
 
 export default new ConversationToolsAPI();

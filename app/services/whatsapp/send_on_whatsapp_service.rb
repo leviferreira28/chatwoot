@@ -20,10 +20,14 @@ class Whatsapp::SendOnWhatsappService < Base::SendOnChannelService
     message.update!(status: :failed, external_error: e.message)
   end
 
-  # Buttons, lists, link buttons and locations only exist on the official API, so in
-  # hybrid mode they go through it while the 24 hour window is open
+  # Buttons, lists, link buttons, locations and contact cards only exist on the official API,
+  # so in hybrid mode they go through it while the 24 hour window is open. The PIX copy
+  # button and reactions, which the sessions send too, follow the hybrid rule.
   def official_interactive?
-    message.conversation.can_reply? && Whatsapp::InteractiveMessage.new(message).interactive?
+    interactive = Whatsapp::InteractiveMessage.new(message)
+    return false if interactive.pix_copy || interactive.reaction_target
+
+    message.conversation.can_reply? && interactive.interactive?
   end
 
   def send_contact_info_request

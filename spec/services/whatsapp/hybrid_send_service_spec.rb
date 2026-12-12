@@ -116,6 +116,7 @@ describe Whatsapp::HybridSendService do
     expect(official_send).to have_been_requested
     expect(message.reload).to have_attributes(source_id: 'wamid.official')
     expect(message.content_attributes['hybrid_state']).to eq('official_fallback')
+    expect(message.content_attributes['hybrid_fallback_reason']).to include('client not connected')
   end
 
   it 'fails the message when the unofficial session fails outside the 24 hour window' do
@@ -159,5 +160,28 @@ describe Whatsapp::HybridSendService do
 
     expect(described_class).to have_received(:new).with(message: message)
     expect(message.reload.status).not_to eq('failed')
+  end
+
+  it 'waits longer for the echo of a text with a link, while the session builds the preview' do
+    message.update!(content: 'Sua fatura: https://api.kznet.hubsoft.com.br/pdf/fatura/abc')
+    evolution_send.to_return(status: 200, body: { data: { Info: { ID: '3EB0DD' } } }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+    freeze_time do
+      expect { described_class.new(message: message).perform }
+        .to have_enqueued_job(Whatsapp::HybridConfirmationJob).with(message).at(60.seconds.from_now)
+    end
+  end
+
+  it 'sends the PIX copy button through the unofficial session in hybrid mode' do
+    open_window
+    message.update!(content_attributes: { 'kz_interactive' => { 'type' => 'pix', 'code' => '00020126PIX', 'amount' => 50 } })
+    allow(described_class).to receive(:new).and_call_original
+    stub_request(:post, 'http://evo.test/send/button')
+      .to_return(status: 200, body: { data: { Info: { ID: '3EB0EE' } } }.to_json, headers: { 'Content-Type' => 'application/json' })
+    evolution_send.to_return(status: 200, body: { data: { Info: { ID: '3EB0EE' } } }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+    Whatsapp::SendOnWhatsappService.new(message: message).perform
+
+    expect(described_class).to have_received(:new).with(message: message)
   end
 end

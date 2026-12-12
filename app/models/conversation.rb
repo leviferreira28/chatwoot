@@ -70,6 +70,7 @@ class Conversation < ApplicationRecord
   include PushDataHelper
   include ConversationMuteHelpers
   include ConversationHold
+  include ConversationCallback
   include ConversationOriginTeam
 
   UNREAD_INCOMING_MESSAGES_LIMIT = 10

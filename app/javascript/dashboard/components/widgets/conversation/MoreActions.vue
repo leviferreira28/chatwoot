@@ -14,6 +14,7 @@ import { CONVERSATION_TOOL_EVENT, CONVERSATION_TOOLS } from './tools/events';
 import { useConversationQueueActions } from 'dashboard/composables/useConversationQueueActions';
 import { useGuidedTour } from 'dashboard/composables/useGuidedTour';
 
+import { conversationCallback } from 'dashboard/helper/conversationCallback';
 import {
   CMD_MUTE_CONVERSATION,
   CMD_SEND_TRANSCRIPT,
@@ -101,6 +102,15 @@ const toolMenuItems = computed(() => {
         'i-lucide-circle-pause',
         t('CONVERSATION_TOOLS.MENU.HOLD'),
         CONVERSATION_TOOLS.HOLD
+      )
+    );
+  }
+  if (!conversationCallback(currentChat.value)) {
+    items.push(
+      item(
+        'i-lucide-bell-ring',
+        t('CONVERSATION_TOOLS.MENU.CALLBACK'),
+        CONVERSATION_TOOLS.CALLBACK
       )
     );
   }

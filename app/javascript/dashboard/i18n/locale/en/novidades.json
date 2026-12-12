@@ -222,6 +222,14 @@
       "INTERNAL_CHAT_MODERN": {
         "TITLE": "Modern internal chat",
         "TEXT": "Seen ticks, replies, @mentions, audio, reactions, emoji, edit and delete, paste and drop files, day separators and message search."
+      },
+      "BULK_MESSAGE": {
+        "TITLE": "Bulk message",
+        "TEXT": "The megaphone above the list sends one message to many conversations in progress, with filters."
+      },
+      "CALLBACK": {
+        "TITLE": "Pending return",
+        "TEXT": "Flag in the ⋮ menu that the customer awaits a return; a red bell shows on the card until it is done."
       }
     }
   }

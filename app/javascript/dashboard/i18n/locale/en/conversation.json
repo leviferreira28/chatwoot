@@ -697,7 +697,8 @@
       "ASSIGN_ERROR": "Could not assign",
       "HOLD": "Put on hold",
       "COLLEAGUES": "Add colleague",
-      "HELP": "Help"
+      "HELP": "Help",
+      "CALLBACK": "Flag pending return"
     },
     "INBOX_TRANSFER": {
       "TITLE": "Move to another channel",

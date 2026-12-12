@@ -441,6 +441,17 @@ en:
     attachment: 'Attachment'
     no_content: 'No content'
   conversations:
+    bulk_message:
+      invalid_content: 'Write the message (up to 4096 characters)'
+    standard_messages:
+      greetings:
+        morning: 'Good morning'
+        afternoon: 'Good afternoon'
+        evening: 'Good evening'
+    callback:
+      invalid_note: 'Write what must be returned to the customer (up to 200 characters)'
+      flagged: '🔔 %{agent} flagged a pending return: %{note}'
+      cleared: '✅ %{agent} completed the pending return'
     hold:
       invalid_reason: 'Choose a reason of up to 120 characters'
       not_open: 'Only open conversations with an agent can be put on hold'

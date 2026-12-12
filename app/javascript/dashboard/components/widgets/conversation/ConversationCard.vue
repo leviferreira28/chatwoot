@@ -15,6 +15,7 @@ import ChannelIcon from 'dashboard/components-next/icon/ChannelIcon.vue';
 import { useConversationMarks } from 'dashboard/composables/useConversationMarks';
 import { useAdmin } from 'dashboard/composables/useAdmin';
 import { conversationHold } from 'dashboard/helper/conversationHold';
+import { conversationCallback } from 'dashboard/helper/conversationCallback';
 import AdReferralBadge from './tools/AdReferralBadge.vue';
 
 const props = defineProps({
@@ -51,6 +52,7 @@ const showCloseButton = computed(
 
 const pinned = computed(() => isPinned(props.chat.id));
 const hold = computed(() => conversationHold(props.chat));
+const callback = computed(() => conversationCallback(props.chat));
 const starred = computed(() => isStarred(props.chat.id));
 const teamName = computed(() => props.chat.meta?.team?.name);
 
@@ -235,6 +237,13 @@ watch(
             </button>
           </span>
           <AdReferralBadge :conversation="chat" icon-only />
+          <span
+            v-if="callback"
+            class="flex items-center text-n-ruby-11"
+            :title="$t('CONVERSATION_CALLBACK.CARD', { note: callback.note })"
+          >
+            <Icon icon="i-lucide-bell-ring" class="size-3.5" />
+          </span>
           <span
             v-if="hold"
             class="flex items-center text-n-amber-11"

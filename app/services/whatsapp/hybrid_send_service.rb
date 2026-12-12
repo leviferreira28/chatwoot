@@ -9,7 +9,9 @@ class Whatsapp::HybridSendService
   OFFICIAL_FALLBACK = 'official_fallback'.freeze
   OFFICIAL_RESENT = 'official_resent'.freeze
   TEXT_CONFIRMATION_WAIT = 20.seconds
-  MEDIA_CONFIRMATION_WAIT = 60.seconds
+  # Files, and texts with a link (the session builds the link preview first), take longer
+  SLOW_CONFIRMATION_WAIT = 60.seconds
+  LINK_PATTERN = %r{https?://}
 
   pattr_initialize [:message!]
 
@@ -63,7 +65,7 @@ class Whatsapp::HybridSendService
   end
 
   def confirmation_wait
-    message.attachments.any? ? MEDIA_CONFIRMATION_WAIT : TEXT_CONFIRMATION_WAIT
+    message.attachments.any? || message.content.to_s.match?(LINK_PATTERN) ? SLOW_CONFIRMATION_WAIT : TEXT_CONFIRMATION_WAIT
   end
 
   def phone
@@ -77,7 +79,7 @@ class Whatsapp::HybridSendService
     end
 
     message_id = inbox.channel.send_message(phone, message)
-    mark(OFFICIAL_FALLBACK)
+    mark(OFFICIAL_FALLBACK, hybrid_fallback_reason: transport_error.to_s.truncate(200))
     message.update!(source_id: message_id) if message_id.present?
   end
 

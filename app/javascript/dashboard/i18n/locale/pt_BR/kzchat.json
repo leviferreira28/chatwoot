@@ -24,7 +24,9 @@
     "CONNECTED": "{count} WhatsApp conectado(s)",
     "OFFLINE": "Desconectados: {names}",
     "REFRESH": "Atualizar lista",
-    "ON_HOLD": "Mostrar só atendimentos em espera"
+    "ON_HOLD": "Mostrar só atendimentos em espera",
+    "CALLBACK": "Retorno pendente",
+    "BULK_MESSAGE": "Mensagem em massa"
   },
   "CONVERSATION_PDF": {
     "BUTTON": "Exportar conversa em PDF",
@@ -111,7 +113,9 @@
     "LABEL": "Vinculada",
     "TOOLTIP": "Enviada pela conexão WhatsApp vinculada (modo híbrido)",
     "RESENT": "Reenviada pela oficial",
-    "RESENT_TOOLTIP": "A conexão vinculada não confirmou a tempo, então a API oficial enviou de novo"
+    "RESENT_TOOLTIP": "A conexão vinculada não confirmou a tempo, então a API oficial enviou de novo",
+    "FALLBACK": "Pela oficial",
+    "FALLBACK_TOOLTIP": "A conexão vinculada não enviou ({reason}), então saiu pela API oficial"
   },
   "WHATSAPP_CALL_ROUTE": {
     "LABEL": "Rota de ligação WhatsApp do PABX",
@@ -265,5 +269,43 @@
       "ROLE_INVALID": "Perfil deve ser agente ou administrador",
       "TEAM_UNKNOWN": "Time não encontrado: {teams}"
     }
+  },
+  "BULK_MESSAGE": {
+    "TITLE": "Mensagem em massa",
+    "DESCRIPTION": "Envia a mesma mensagem para as conversas em atendimento que combinam com os filtros. As mensagens saem espaçadas, como se fossem do atendente.",
+    "FILTERS": {
+      "ASSIGNEE": "Atendente",
+      "MINE": "Minhas conversas",
+      "ALL": "Todos os atendentes",
+      "TEAM": "Time",
+      "INBOX": "Canal",
+      "ANY": "Todos",
+      "HOLD": "Adiadas",
+      "HOLD_OPTIONS": {
+        "INCLUDE": "Incluir adiadas",
+        "ONLY": "Só adiadas",
+        "EXCLUDE": "Sem as adiadas"
+      },
+      "CALLBACK": "Só conversas com retorno pendente"
+    },
+    "PLACEHOLDER": "Mensagem para os clientes…",
+    "COUNTING": "Contando conversas…",
+    "PREVIEW": "{count} conversas vão receber.",
+    "OUTSIDE_WINDOW": "{count} ficam de fora: janela de 24h da API oficial fechada.",
+    "LIMIT": "Máximo de {limit} conversas por envio.",
+    "CONFIRM": "Enviar para {count}",
+    "QUEUED": "Envio iniciado para {count} conversas",
+    "ERROR": "Não foi possível enviar"
+  },
+  "CONVERSATION_CALLBACK": {
+    "TITLE": "Retorno pendente",
+    "DESCRIPTION": "Sinaliza que o cliente aguarda um retorno. Fica marcado no card até alguém concluir, mesmo se a conversa for transferida ou encerrada.",
+    "PLACEHOLDER": "O que precisa ser retornado? Ex.: enviar orçamento da troca de plano",
+    "CONFIRM": "Marcar retorno",
+    "FLAGGED": "Retorno pendente marcado",
+    "DONE": "Retorno concluído",
+    "DONE_HINT": "Marcado por {name}. Clique quando o retorno for feito.",
+    "ERROR": "Não foi possível salvar",
+    "CARD": "Retorno pendente: {note}"
   }
 }

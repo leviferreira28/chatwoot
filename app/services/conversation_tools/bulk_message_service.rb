@@ -1,0 +1,66 @@
+# One message to many conversations in progress (status open), chosen by filters: whose
+# they are, team, channel, pending return and on hold. Agents reach only their own
+# conversations. Conversations whose WhatsApp window is closed are left out, since only a
+# template could reach them. The messages go out spaced, so the numbers are not flagged as spam.
+class ConversationTools::BulkMessageService
+  MAX_CONVERSATIONS = 300
+  SPACING = 3.seconds
+  HOLD_OPTIONS = %w[include only exclude].freeze
+
+  pattr_initialize [:account!, :user!, :filters!]
+
+  # How many would receive it and how many are outside the window
+  def preview
+    reachable, unreachable = conversations.partition(&:can_reply?)
+    { total: reachable.size + unreachable.size, reachable: reachable.size, outside_window: unreachable.size, limit: MAX_CONVERSATIONS }
+  end
+
+  def perform(content)
+    reachable = conversations.select(&:can_reply?)
+    reachable.each_with_index do |conversation, index|
+      ConversationTools::BulkMessageJob.set(wait: index * SPACING).perform_later(conversation.id, user.id, content)
+    end
+    reachable.size
+  end
+
+  private
+
+  def conversations
+    @conversations ||= scope.includes(:inbox, :contact).order(:id).limit(MAX_CONVERSATIONS).to_a
+  end
+
+  def scope
+    relation = account.conversations.open
+    relation = relation.where(assignee_id: assignee_filter) unless assignee_filter == :all
+    relation = relation.where(team_id: filters[:team_id]) if filters[:team_id].present?
+    relation = relation.where(inbox_id: filters[:inbox_id]) if filters[:inbox_id].present?
+    relation = relation.where(flag(ConversationCallback::CALLBACK_KEY)) if ActiveModel::Type::Boolean.new.cast(filters[:callback])
+    hold_filter(relation)
+  end
+
+  def administrator?
+    account.account_users.find_by!(user_id: user.id).administrator?
+  end
+
+  def assignee_filter
+    return user.id unless administrator?
+
+    case filters[:assignee].to_s
+    when '', 'me' then user.id
+    when 'all' then :all
+    else account.users.find(filters[:assignee]).id
+    end
+  end
+
+  def hold_filter(relation)
+    case HOLD_OPTIONS.include?(filters[:hold].to_s) ? filters[:hold].to_s : 'include'
+    when 'only' then relation.where(flag(ConversationHold::HOLD_KEY))
+    when 'exclude' then relation.not_on_hold
+    else relation
+    end
+  end
+
+  def flag(key)
+    Arel::Nodes::NamedFunction.new('jsonb_exists', [Conversation.arel_table[:additional_attributes], Arel::Nodes.build_quoted(key)])
+  end
+end

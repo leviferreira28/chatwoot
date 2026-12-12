@@ -11,6 +11,8 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'BULK_MESSAGE', area: 'LIST', date: '2026-12-12' },
+  { key: 'CALLBACK', area: 'SERVICE', date: '2026-12-12' },
   { key: 'INTERNAL_CHAT_MODERN', area: 'TEAM', date: '2026-12-12' },
   { key: 'GREETING', area: 'SERVICE', date: '2026-12-12' },
   { key: 'STANDARD_MESSAGES', area: 'SERVICE', date: '2026-12-12' },

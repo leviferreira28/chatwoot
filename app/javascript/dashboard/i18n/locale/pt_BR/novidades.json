@@ -222,6 +222,14 @@
       "INTERNAL_CHAT_MODERN": {
         "TITLE": "Chat interno moderno",
         "TEXT": "Visto (✓✓), responder citando, @menção em grupo, áudio, reações, emojis, editar e apagar, colar imagem com Ctrl+V, arrastar arquivo, separação por dia e busca nas mensagens."
+      },
+      "BULK_MESSAGE": {
+        "TITLE": "Mensagem em massa",
+        "TEXT": "O megafone acima da lista envia uma mensagem para várias conversas em atendimento, com filtros de atendente, time, canal, adiadas e retorno pendente. As mensagens saem espaçadas e as fora da janela de 24h ficam de fora."
+      },
+      "CALLBACK": {
+        "TITLE": "Retorno pendente",
+        "TEXT": "No ⋮ da conversa, marque que o cliente aguarda um retorno e o que precisa ser feito. O sino vermelho aparece no card e no cabeçalho até alguém concluir, e o botão do sino acima da lista mostra só essas conversas."
       }
     }
   }

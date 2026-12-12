@@ -216,6 +216,9 @@ Rails.application.routes.draw do
           resource :copilot_setting, only: [:show, :update]
           resource :transcription_setting, only: [:show, :update]
           resources :quick_conversations, only: [:create]
+          resources :bulk_messages, only: [:create] do
+            post :preview, on: :collection
+          end
           resources :whatsapp_qr_inboxes, only: [:create]
           resource :voip_setting, only: [:show, :update] do
             post :regenerate_webhook_token
@@ -296,6 +299,7 @@ Rails.application.routes.draw do
               resources :scheduled_messages, only: [:index, :create, :destroy]
               resource :forward, only: [:create]
               resource :hold, only: [:create, :destroy]
+              resource :callback, only: [:create, :destroy]
               resource :queue_return, only: [:create]
               resources :ai_logs, only: [:index, :create]
               resource :message_marks, only: [:create]

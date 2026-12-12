@@ -16,6 +16,8 @@ import ChatTypeTabs from './widgets/ChatTypeTabs.vue';
 import ListQuickActions from './widgets/ListQuickActions.vue';
 import ConversationToolsAPI from 'dashboard/api/conversationTools';
 import { conversationHold } from 'dashboard/helper/conversationHold';
+import { conversationCallback } from 'dashboard/helper/conversationCallback';
+import BulkMessageDialog from './widgets/conversation/tools/BulkMessageDialog.vue';
 import DeleteCustomViews from 'dashboard/routes/dashboard/customviews/DeleteCustomViews.vue';
 import ConversationBulkActions from './widgets/conversation/conversationBulkActions/Index.vue';
 import TeleportWithDirection from 'dashboard/components-next/TeleportWithDirection.vue';
@@ -386,6 +388,9 @@ function filterByAssigneeTab(conversations) {
 
 // "Atendimentos em espera" shortcut above the list
 const showOnlyOnHold = ref(false);
+// "Retorno pendente" shortcut, and the bulk message dialog
+const showOnlyCallback = ref(false);
+const bulkMessageDialogRef = ref(null);
 
 const conversationList = computed(() => {
   let localConversationList = [];
@@ -429,6 +434,12 @@ const conversationList = computed(() => {
   if (showOnlyOnHold.value) {
     localConversationList = localConversationList.filter(conversation =>
       conversationHold(conversation)
+    );
+  }
+
+  if (showOnlyCallback.value) {
+    localConversationList = localConversationList.filter(conversation =>
+      conversationCallback(conversation)
     );
   }
 
@@ -1080,9 +1091,12 @@ watch(appliedFilters, () => resetBulkActions());
     />
     <ListQuickActions
       v-model:on-hold-only="showOnlyOnHold"
+      v-model:callback-only="showOnlyCallback"
       :is-refreshing="chatListLoading"
       @refresh="resetAndFetchData"
+      @bulk-message="bulkMessageDialogRef.open()"
     />
+    <BulkMessageDialog ref="bulkMessageDialogRef" />
 
     <TeleportWithDirection
       v-if="showAddFoldersModal"

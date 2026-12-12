@@ -414,6 +414,17 @@ pt_BR:
     attachment: 'Anexo'
     no_content: 'Sem conteúdo'
   conversations:
+    bulk_message:
+      invalid_content: 'Escreva a mensagem (até 4096 caracteres)'
+    standard_messages:
+      greetings:
+        morning: 'Bom dia'
+        afternoon: 'Boa tarde'
+        evening: 'Boa noite'
+    callback:
+      invalid_note: 'Escreva o que precisa ser retornado ao cliente (até 200 caracteres)'
+      flagged: '🔔 %{agent} marcou retorno pendente: %{note}'
+      cleared: '✅ %{agent} concluiu o retorno pendente'
     hold:
       invalid_reason: 'Escolha um motivo de até 120 caracteres'
       not_open: 'Só atendimentos abertos e com atendente podem ficar em espera'

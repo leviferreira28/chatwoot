@@ -12,6 +12,7 @@ import SLACardLabel from './components/SLACardLabel.vue';
 import ConversationCallButton from './ConversationCallButton.vue';
 import ConversationTimer from 'dashboard/components-next/Conversation/ConversationTimer.vue';
 import ConversationHoldButton from './tools/ConversationHoldButton.vue';
+import ConversationCallbackButton from './tools/ConversationCallbackButton.vue';
 import AddColleagueButton from './tools/AddColleagueButton.vue';
 import AdReferralBadge from './tools/AdReferralBadge.vue';
 import ParticipantChips from './tools/ParticipantChips.vue';
@@ -193,6 +194,7 @@ const copyConversationId = async () => {
     >
       <ConversationTimer :chat="chat" />
       <ConversationHoldButton :conversation="currentChat" />
+      <ConversationCallbackButton :conversation="currentChat" />
       <HeaderQuickActions :conversation="currentChat" />
       <AddColleagueButton :conversation="currentChat" />
       <SLACardLabel
