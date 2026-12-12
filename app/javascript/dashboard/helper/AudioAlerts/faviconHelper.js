@@ -69,7 +69,19 @@ const setCounterFavicon = favicon => {
   image.src = baseFavicon(favicon);
 };
 
+// The larger icons of the page (192 and 512 px, used by the browser when it prefers a
+// bigger image) show the account's icon too, and go back to their own without one
+const setLargeIcons = () => {
+  document.querySelectorAll('link[rel~="icon"]:not(.favicon)').forEach(icon => {
+    if (!icon.dataset.defaultHref) {
+      icon.dataset.defaultHref = icon.getAttribute('href') || '';
+    }
+    icon.href = customFaviconUrl || icon.dataset.defaultHref;
+  });
+};
+
 const restoreFavicons = () => {
+  setLargeIcons();
   if (unreadCount > 0) {
     document.querySelectorAll('.favicon').forEach(setCounterFavicon);
   } else {
