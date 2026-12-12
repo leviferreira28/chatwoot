@@ -118,9 +118,13 @@
       "DEVICE": "Device {number}"
     },
     "CALL_ROUTES": {
-      "PHONE": "Call by phone",
+      "PHONE": "Call through the phone line",
       "WHATSAPP": "Call on WhatsApp",
       "WHATSAPP_CHANNEL": "WhatsApp — {name}"
+    },
+    "CALL_CHOICE": {
+      "TITLE": "How do you want to call?",
+      "DESCRIPTION": "Pick how to call {phone}."
     }
   }
 }

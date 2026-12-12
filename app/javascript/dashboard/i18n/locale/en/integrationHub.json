@@ -29,9 +29,7 @@
       "REGENERATE": "Generate a new address",
       "REGENERATED": "New address generated. Update it in your PBX.",
       "WEBSOCKET_URL_PLACEHOLDER": "wss://pbx.yourcompany.com:8089/ws",
-      "SIP_DOMAIN_PLACEHOLDER": "pbx.yourcompany.com",
-      "WHATSAPP_ROUTE": "The PBX has a route to call the customers' WhatsApp",
-      "WHATSAPP_ROUTE_HINT": "When calling a customer, the agent picks the phone line or WhatsApp. Set each WhatsApp inbox's route identifier in the inbox settings. Off, calls go straight to the phone line."
+      "SIP_DOMAIN_PLACEHOLDER": "pbx.yourcompany.com"
     },
     "HUBSOFT": {
       "TITLE": "Hubsoft",

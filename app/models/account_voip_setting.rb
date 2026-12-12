@@ -8,7 +8,6 @@
 #  sip_domain        :string           not null
 #  webhook_token     :string           not null
 #  websocket_url     :string           not null
-#  whatsapp_route_enabled :boolean       default(FALSE), not null
 #  created_at        :datetime         not null
 #  updated_at        :datetime         not null
 #  account_id        :bigint           not null

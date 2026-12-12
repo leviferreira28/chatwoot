@@ -102,7 +102,6 @@ const closeMobileSidebar = () => {
                 @click="toggleBlock"
               />
               <SoftphoneCallButton
-                every-channel
                 :phone="selectedContact?.phoneNumber"
                 :label="$t('SOFTPHONE.CALL_BUTTON')"
               />

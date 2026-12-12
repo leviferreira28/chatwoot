@@ -111,12 +111,20 @@ export const customerCallOptions = (rawNumber, routePrefix) =>
     },
   ].filter(option => option.number);
 
-// Outside a conversation the channel is not known: the phone line and WhatsApp through
-// each channel whose PBX route is set ("WhatsApp — canal X")
-export const customerCallOptionsByChannel = (rawNumber, channels) => {
-  const phone = customerCallOptions(rawNumber, '');
+// The phone line and WhatsApp through each given channel whose PBX route is set
+// ("WhatsApp — canal X"). A number typed on the keypad dials the phone line as typed.
+export const customerCallOptionsByChannel = (
+  rawNumber,
+  channels,
+  { dialAsTyped = false } = {}
+) => {
+  const typed = String(rawNumber || '').replace(/\D/g, '');
+  const phone = dialAsTyped
+    ? [{ key: 'PHONE', icon: 'i-lucide-phone', number: typed }]
+    : customerCallOptions(rawNumber, '');
+  const customerNumber = dialAsTyped ? typed.replace(/^0+/, '') : rawNumber;
   const whatsapp = channels.flatMap(channel =>
-    customerCallOptions(rawNumber, channel.route)
+    customerCallOptions(customerNumber, channel.route)
       .filter(option => option.key === 'WHATSAPP')
       .map(option => ({
         ...option,

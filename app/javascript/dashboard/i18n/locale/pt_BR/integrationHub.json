@@ -29,9 +29,7 @@
       "REGENERATE": "Gerar novo endereço",
       "REGENERATED": "Novo endereço gerado. Atualize no seu PABX.",
       "WEBSOCKET_URL_PLACEHOLDER": "wss://pabx.suaempresa.com.br:8089/ws",
-      "SIP_DOMAIN_PLACEHOLDER": "pabx.suaempresa.com.br",
-      "WHATSAPP_ROUTE": "O PABX tem rota para ligar no WhatsApp do cliente",
-      "WHATSAPP_ROUTE_HINT": "Ao ligar para um cliente, o atendente escolhe entre o telefone e o WhatsApp. O identificador da rota de cada número fica nas configurações do canal. Desligado, a ligação sai direto pelo telefone."
+      "SIP_DOMAIN_PLACEHOLDER": "pabx.suaempresa.com.br"
     },
     "HUBSOFT": {
       "TITLE": "Hubsoft",

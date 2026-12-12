@@ -19,6 +19,7 @@ import FloatingWindow from 'dashboard/components-next/floatingWindow/FloatingWin
 import SoftphoneHistory from './SoftphoneHistory.vue';
 import SoftphoneExtensions from './SoftphoneExtensions.vue';
 import SoftphoneAudioSettings from './SoftphoneAudioSettings.vue';
+import { useCustomerCall } from 'dashboard/composables/useCustomerCall';
 
 // The phone window: connect/disconnect the extension, the number field, one row with the
 // call actions, and tabs for the keypad, the colleagues' extensions and the call history.
@@ -49,7 +50,6 @@ const {
   isConfigured,
   start,
   stop,
-  call,
   answer,
   hangUp,
   toggleMute,
@@ -62,6 +62,7 @@ const {
   cancelConsult,
   completeAttendedTransfer,
 } = useSoftphone();
+const { requestCall } = useCustomerCall();
 
 const dialNumber = ref('');
 const transferTarget = ref('');
@@ -215,9 +216,10 @@ const backspace = () => {
   dialNumber.value = dialNumber.value.slice(0, -1);
 };
 
+// A customer number typed or redialed also offers the WhatsApp routes of the channels
 const placeCall = () => {
   if (!dialNumber.value) return;
-  call(dialNumber.value);
+  requestCall(dialNumber.value, { dialAsTyped: true });
   dialNumber.value = '';
 };
 
@@ -229,7 +231,7 @@ const primaryAction = () => {
 
 const callNumber = number => {
   activeTab.value = TABS.KEYPAD;
-  call(number);
+  requestCall(number, { dialAsTyped: true });
 };
 
 const transferTo = target => {

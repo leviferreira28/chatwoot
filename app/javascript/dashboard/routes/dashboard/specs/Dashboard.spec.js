@@ -122,6 +122,7 @@ describe('Dashboard', () => {
           AgentPauseOverlay: true,
           GuidedTour: true,
           Softphone: true,
+          CustomerCallDialog: true,
           InternalChatWindow: true,
         },
       },

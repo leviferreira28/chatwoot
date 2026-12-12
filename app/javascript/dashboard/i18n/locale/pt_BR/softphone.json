@@ -118,9 +118,13 @@
       "DEVICE": "Dispositivo {number}"
     },
     "CALL_ROUTES": {
-      "PHONE": "Ligar pelo telefone",
+      "PHONE": "Ligar pela operadora",
       "WHATSAPP": "Ligar pelo WhatsApp",
       "WHATSAPP_CHANNEL": "WhatsApp — {name}"
+    },
+    "CALL_CHOICE": {
+      "TITLE": "Como deseja ligar?",
+      "DESCRIPTION": "Escolha por onde ligar para {phone}."
     }
   }
 }

@@ -67,16 +67,9 @@ export default {
     ...mapGetters({
       uiFlags: 'contacts/getUIFlags',
       currentChat: 'getSelectedChat',
-      inboxGetter: 'inboxes/getInbox',
       isFeatureEnabledOnAccount: 'accounts/isFeatureEnabledonAccount',
     }),
     // PBX route of the open conversation's WhatsApp number (KzNet)
-    whatsappCallRoute() {
-      if (!this.currentChat?.inbox_id) return '';
-      return (
-        this.inboxGetter(this.currentChat.inbox_id)?.whatsapp_call_route || ''
-      );
-    },
     hasCompaniesFeature() {
       return this.isFeatureEnabledOnAccount(
         Number(this.$route.params.accountId),
@@ -300,7 +293,7 @@ export default {
           >
             <SoftphoneCallButton
               :phone="contact.phone_number"
-              :whatsapp-route="whatsappCallRoute"
+              :inbox-id="currentChat?.inbox_id"
               class="-ms-1"
             />
           </ContactInfoRow>

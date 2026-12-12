@@ -1,0 +1,61 @@
+import { useCustomerCall } from '../useCustomerCall';
+
+const inboxes = [
+  { id: 1, name: 'Suporte', whatsapp_call_route: '5149' },
+  { id: 2, name: 'Comercial', whatsapp_call_route: '' },
+  { id: 3, name: 'Financeiro', whatsapp_call_route: '5150' },
+];
+const call = vi.fn();
+
+vi.mock('dashboard/composables/store', () => ({
+  useStore: () => ({ getters: { 'inboxes/getInboxes': inboxes } }),
+}));
+vi.mock('dashboard/composables/useSoftphone', () => ({
+  useSoftphone: () => ({ call }),
+}));
+
+describe('useCustomerCall', () => {
+  beforeEach(() => call.mockClear());
+
+  it('asks how to call when the conversation channel has a WhatsApp route', () => {
+    const { requestCall, pendingOptions, choose } = useCustomerCall();
+
+    requestCall('+5575992511474', { inboxId: 1 });
+
+    expect(call).not.toHaveBeenCalled();
+    expect(pendingOptions.value.map(option => option.number)).toEqual([
+      '075992511474',
+      '514975992511474',
+    ]);
+    choose(pendingOptions.value[1]);
+    expect(call).toHaveBeenCalledWith('514975992511474');
+  });
+
+  it('dials the phone line right away when the channel has no route', () => {
+    const { requestCall } = useCustomerCall();
+
+    requestCall('+5575992511474', { inboxId: 2 });
+
+    expect(call).toHaveBeenCalledWith('075992511474');
+  });
+
+  it('offers every routed channel outside a conversation and keeps typed numbers', () => {
+    const { requestCall, pendingOptions } = useCustomerCall();
+
+    requestCall('075992511474', { dialAsTyped: true });
+
+    expect(pendingOptions.value.map(option => option.number)).toEqual([
+      '075992511474',
+      '514975992511474',
+      '515075992511474',
+    ]);
+  });
+
+  it('calls an extension straight away', () => {
+    const { requestCall } = useCustomerCall();
+
+    requestCall('1002', { dialAsTyped: true });
+
+    expect(call).toHaveBeenCalledWith('1002');
+  });
+});

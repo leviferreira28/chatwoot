@@ -1,6 +1,5 @@
 <script setup>
 import { computed, ref } from 'vue';
-import { useMapGetter } from 'dashboard/composables/store';
 import SoftphoneCallButton from 'dashboard/components-next/softphone/SoftphoneCallButton.vue';
 import TransferConversationDialog from '../TransferConversationDialog.vue';
 import ConversationMessageSearch from './ConversationMessageSearch.vue';
@@ -18,11 +17,6 @@ const isOpen = computed(() => props.conversation.status !== 'resolved');
 const customerPhone = computed(
   () => props.conversation.meta?.sender?.phone_number || ''
 );
-const inboxGetter = useMapGetter('inboxes/getInbox');
-const whatsappCallRoute = computed(
-  () =>
-    inboxGetter.value(props.conversation.inbox_id)?.whatsapp_call_route || ''
-);
 </script>
 
 <template>
@@ -39,7 +33,7 @@ const whatsappCallRoute = computed(
     </button>
     <SoftphoneCallButton
       :phone="customerPhone"
-      :whatsapp-route="whatsappCallRoute"
+      :inbox-id="conversation.inbox_id"
       header
     />
     <button
