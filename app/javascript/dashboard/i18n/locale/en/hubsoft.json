@@ -31,7 +31,7 @@
     "TRUST_UNLOCK_OF": "Trust unlock of {place}",
     "SERVICE": "Service",
     "NO_SERVICES": "This customer has no services",
-    "CUSTOMER_OPTION": "{name} ({document})",
+    "CUSTOMER_OPTION": "{name} · {document} · code {code}",
     "RELOAD": "Reload",
     "FIELDS": {
       "DOCUMENT": "CPF/CNPJ",
@@ -84,6 +84,8 @@
     "REBOOT_CPE_YES": "Restart",
     "REBOOT_CPE_ERROR": "Could not restart the CPE",
     "SUMMARIZE_CONVERSATION": "Summarize with AI",
-    "SUMMARY_ERROR": "Could not summarize the conversation"
+    "SUMMARY_ERROR": "Could not summarize the conversation",
+    "MANY_CUSTOMERS": "{count} registrations with this number: pick the customer and the service",
+    "CUSTOMER": "Customer"
   }
 }

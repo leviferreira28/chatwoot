@@ -87,7 +87,11 @@ const load = async (search = {}) => {
       ...search,
     });
     customers.value = response.data.payload;
-    customerIndex.value = 0;
+    // With more than one registration on the number, open the one of the saved service
+    const savedIndex = customers.value.findIndex(item =>
+      item.services.some(service => service.id === savedServiceId.value)
+    );
+    customerIndex.value = Math.max(savedIndex, 0);
   } catch (error) {
     customers.value = [];
     errorMessage.value =
@@ -200,9 +204,16 @@ watch(
             {{ $t('HUBSOFT.SELECTED_SERVICE') }}
           </span>
         </div>
+        <span
+          v-if="customers.length > 1"
+          class="text-label-small text-n-amber-11"
+        >
+          {{ $t('HUBSOFT.MANY_CUSTOMERS', { count: customers.length }) }}
+        </span>
         <select
           v-if="customers.length > 1"
           v-model.number="customerIndex"
+          :aria-label="$t('HUBSOFT.CUSTOMER')"
           class="!mb-0 !py-1 text-label-small"
         >
           <option

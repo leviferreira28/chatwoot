@@ -19,6 +19,16 @@ describe Hubsoft::CustomerLookupService do
     expect(result.pluck(:name)).to eq(['Levi'])
   end
 
+  it 'lists every registration of the number, saved with or without the ninth digit' do
+    other = { 'id_cliente' => 12, 'nome_razaosocial' => 'Levi Empresa', 'servicos' => [] }
+    allow(client).to receive(:get).with('cliente', search_for('75992511474')).and_return('clientes' => [customer, other])
+    allow(client).to receive(:get).with('cliente', search_for('7592511474')).and_return('clientes' => [customer])
+
+    result = described_class.new(client: client, conversation: conversation).perform
+
+    expect(result.pluck(:name)).to eq(['Levi', 'Levi Empresa'])
+  end
+
   it 'shows an empty list, not an error, when nobody matches' do
     allow(client).to receive(:get).and_raise(Hubsoft::Client::EmptyResult, 'Nenhum cliente')
 

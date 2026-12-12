@@ -31,7 +31,7 @@
     "TRUST_UNLOCK_OF": "Desbloqueio em confiança de {place}",
     "SERVICE": "Serviço",
     "NO_SERVICES": "Este cliente não tem serviços",
-    "CUSTOMER_OPTION": "{name} ({document})",
+    "CUSTOMER_OPTION": "{name} · {document} · cód. {code}",
     "RELOAD": "Atualizar",
     "FIELDS": {
       "DOCUMENT": "CPF/CNPJ",
@@ -84,6 +84,8 @@
     "REBOOT_CPE_YES": "Reiniciar",
     "REBOOT_CPE_ERROR": "Não foi possível reiniciar a CPE",
     "SUMMARIZE_CONVERSATION": "Resumo com IA",
-    "SUMMARY_ERROR": "Não foi possível resumir o atendimento"
+    "SUMMARY_ERROR": "Não foi possível resumir o atendimento",
+    "MANY_CUSTOMERS": "{count} cadastros com este número: escolha o cliente e o serviço",
+    "CUSTOMER": "Cliente"
   }
 }

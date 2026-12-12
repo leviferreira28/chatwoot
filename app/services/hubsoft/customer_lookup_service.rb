@@ -1,10 +1,12 @@
 # Finds the HubSoft customers of a conversation and returns only what the panel shows.
 # Search order: what the agent typed, the service the bot already selected (conversation
-# attribute hubsoft_servico_id, set by n8n), a CPF/CNPJ attribute, then the phone.
+# attribute hubsoft_servico_id, set by n8n), a CPF/CNPJ attribute, then the phone. A phone
+# is searched with and without the mobile ninth digit, and every customer of either is listed
+# for the agent to pick (the same number is often on more than one registration).
 class Hubsoft::CustomerLookupService
   SEARCH_TYPES = %w[cpf_cnpj telefone nome_razaosocial codigo_cliente].freeze
   DOCUMENT_ATTRIBUTES = %w[cpf_cnpj cpf cnpj].freeze
-  RESULT_LIMIT = 5
+  RESULT_LIMIT = 10
 
   SELECTED_SERVICE_ATTRIBUTE = 'hubsoft_servico_id'.freeze
 
@@ -21,14 +23,21 @@ class Hubsoft::CustomerLookupService
     phone.length == 11 && phone[2] == '9' ? phone[0, 2] + phone[3..] : nil
   end
 
+  # The same mobile saved with the ninth digit: 7592511474 -> 75992511474
+  def self.with_ninth_digit(phone)
+    phone.length == 10 && phone[2].to_i >= 6 ? "#{phone[0, 2]}9#{phone[2..]}" : nil
+  end
+
+  def self.phone_variants(phone)
+    [phone, without_ninth_digit(phone), with_ninth_digit(phone)].compact
+  end
+
   def perform
     search_type, term = search
     return [] if term.blank?
 
-    customers = find(search_type, term)
-    if customers.empty? && search_type == 'telefone' && (older_phone = self.class.without_ninth_digit(term))
-      customers = find(search_type, older_phone)
-    end
+    terms = search_type == 'telefone' ? self.class.phone_variants(term) : [term]
+    customers = terms.flat_map { |variant| find(search_type, variant) }.uniq { |customer| customer['id_cliente'] }
     customers.map { |customer| present_customer(customer) }
   end
 
