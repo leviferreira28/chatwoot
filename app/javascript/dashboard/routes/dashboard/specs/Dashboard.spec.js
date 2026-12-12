@@ -23,6 +23,9 @@ vi.mock('dashboard/composables/useAccount', async () => {
 vi.mock('dashboard/composables/useAccountAppearance', () => ({
   useAccountAppearance: () => ({ load: vi.fn().mockResolvedValue() }),
 }));
+vi.mock('dashboard/composables/useUnreadTabBadge', () => ({
+  useUnreadTabBadge: vi.fn(),
+}));
 vi.mock('dashboard/composables/useRingingCallsOnLoad', () => ({
   useRingingCallsOnLoad: vi.fn(),
 }));
