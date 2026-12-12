@@ -110,3 +110,19 @@ export const customerCallOptions = (rawNumber, routePrefix) =>
       number: whatsappDialNumber(rawNumber, routePrefix),
     },
   ].filter(option => option.number);
+
+// Outside a conversation the channel is not known: the phone line and WhatsApp through
+// each channel whose PBX route is set ("WhatsApp — canal X")
+export const customerCallOptionsByChannel = (rawNumber, channels) => {
+  const phone = customerCallOptions(rawNumber, '');
+  const whatsapp = channels.flatMap(channel =>
+    customerCallOptions(rawNumber, channel.route)
+      .filter(option => option.key === 'WHATSAPP')
+      .map(option => ({
+        ...option,
+        key: `WHATSAPP-${channel.id}`,
+        channelName: channel.name,
+      }))
+  );
+  return [...phone, ...whatsapp];
+};

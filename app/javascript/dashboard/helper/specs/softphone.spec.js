@@ -5,6 +5,7 @@ import {
   sipDialNumber,
   whatsappDialNumber,
   customerCallOptions,
+  customerCallOptionsByChannel,
 } from '../softphone';
 
 describe('softphone helper', () => {
@@ -54,5 +55,20 @@ describe('call numbers for the KzNet PBX', () => {
     expect(
       customerCallOptions('+5575992511474', '5149').map(o => o.number)
     ).toEqual(['075992511474', '514975992511474']);
+  });
+});
+
+describe('call options outside a conversation', () => {
+  it('offers the phone line and WhatsApp through each channel with a route', () => {
+    const options = customerCallOptionsByChannel('+5575992511474', [
+      { id: 3, name: 'Suporte', route: '5149' },
+      { id: 4, name: 'Comercial', route: '5150' },
+    ]);
+    expect(options.map(option => [option.key, option.number])).toEqual([
+      ['PHONE', '075992511474'],
+      ['WHATSAPP-3', '514975992511474'],
+      ['WHATSAPP-4', '515075992511474'],
+    ]);
+    expect(options[1].channelName).toBe('Suporte');
   });
 });

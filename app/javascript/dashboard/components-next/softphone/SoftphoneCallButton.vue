@@ -2,12 +2,17 @@
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useSoftphone } from 'dashboard/composables/useSoftphone';
-import { customerCallOptions } from 'dashboard/helper/softphone';
+import { useMapGetter } from 'dashboard/composables/store';
+import {
+  customerCallOptions,
+  customerCallOptionsByChannel,
+} from 'dashboard/helper/softphone';
 import Button from 'dashboard/components-next/button/Button.vue';
 
 // Calls a customer through the agent's PBX extension. When the PBX has the route to the
-// customers' WhatsApp and the conversation's number has its route, the agent picks the phone line or WhatsApp; otherwise it dials the
-// phone line right away. Shown to agents with an extension, disabled while it is offline.
+// customers' WhatsApp and the conversation's number has its route, the agent picks the phone
+// line or WhatsApp (outside a conversation, WhatsApp through each routed channel); otherwise
+// it dials the phone line right away. Shown to agents with an extension, disabled while it is offline.
 const props = defineProps({
   phone: {
     type: String,
@@ -21,6 +26,11 @@ const props = defineProps({
   whatsappRoute: {
     type: String,
     default: '',
+  },
+  // Outside a conversation (contacts): WhatsApp through each channel with a PBX route
+  everyChannel: {
+    type: Boolean,
+    default: false,
   },
   // Icon button of the conversation header, in the style of its other shortcuts
   header: {
@@ -37,12 +47,30 @@ const routeLabels = computed(() => ({
   PHONE: t('SOFTPHONE.CALL_ROUTES.PHONE'),
   WHATSAPP: t('SOFTPHONE.CALL_ROUTES.WHATSAPP'),
 }));
-const options = computed(() =>
-  customerCallOptions(
-    props.phone,
-    settings.value?.whatsapp_route_enabled ? props.whatsappRoute : ''
-  ).map(option => ({ ...option, label: routeLabels.value[option.key] }))
+const inboxes = useMapGetter('inboxes/getInboxes');
+const routedChannels = computed(() =>
+  inboxes.value
+    .filter(inbox => inbox.whatsapp_call_route)
+    .map(inbox => ({
+      id: inbox.id,
+      name: inbox.name,
+      route: inbox.whatsapp_call_route,
+    }))
 );
+
+const labelFor = option =>
+  option.channelName
+    ? t('SOFTPHONE.CALL_ROUTES.WHATSAPP_CHANNEL', { name: option.channelName })
+    : routeLabels.value[option.key];
+
+const options = computed(() => {
+  const routesOn = settings.value?.whatsapp_route_enabled;
+  const list =
+    props.everyChannel && routesOn
+      ? customerCallOptionsByChannel(props.phone, routedChannels.value)
+      : customerCallOptions(props.phone, routesOn ? props.whatsappRoute : '');
+  return list.map(option => ({ ...option, label: labelFor(option) }));
+});
 const tooltip = computed(() =>
   isRegistered.value
     ? t('SOFTPHONE.CALL_CONTACT')

@@ -119,7 +119,8 @@
     },
     "CALL_ROUTES": {
       "PHONE": "Ligar pelo telefone",
-      "WHATSAPP": "Ligar pelo WhatsApp"
+      "WHATSAPP": "Ligar pelo WhatsApp",
+      "WHATSAPP_CHANNEL": "WhatsApp — {name}"
     }
   }
 }

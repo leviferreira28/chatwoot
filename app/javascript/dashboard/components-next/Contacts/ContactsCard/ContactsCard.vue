@@ -182,7 +182,7 @@ const handleAvatarHover = isHovered => {
               class="inline-flex items-center gap-1 text-sm truncate text-n-slate-11"
             >
               {{ phoneNumber }}
-              <SoftphoneCallButton :phone="phoneNumber" />
+              <SoftphoneCallButton :phone="phoneNumber" every-channel />
             </span>
             <div v-if="phoneNumber" class="w-px h-3 truncate bg-n-slate-6" />
             <span
