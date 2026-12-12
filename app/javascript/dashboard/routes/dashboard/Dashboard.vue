@@ -10,6 +10,7 @@ import UpgradePage from 'dashboard/routes/dashboard/upgrade/UpgradePage.vue';
 import { useUISettings } from 'dashboard/composables/useUISettings';
 import { useAccount } from 'dashboard/composables/useAccount';
 import { useAccountAppearance } from 'dashboard/composables/useAccountAppearance';
+import { useUnreadTabBadge } from 'dashboard/composables/useUnreadTabBadge';
 import { useRingingCallsOnLoad } from 'dashboard/composables/useRingingCallsOnLoad';
 import { useWindowSize } from '@vueuse/core';
 
@@ -65,9 +66,14 @@ export default {
     const callsStore = useCallsStore();
     useRingingCallsOnLoad();
     const { load: loadAppearance } = useAccountAppearance();
+    useUnreadTabBadge();
     const route = useRoute();
     const { trackRoute } = useRecentPages();
-    watch(() => route.fullPath, () => trackRoute(route), { immediate: true });
+    watch(
+      () => route.fullPath,
+      () => trackRoute(route),
+      { immediate: true }
+    );
     watch(
       accountId,
       id => {

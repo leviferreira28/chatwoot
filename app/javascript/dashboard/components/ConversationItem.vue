@@ -251,7 +251,6 @@ const onDeleteConversation = () => {
     :selected="isConversationSelected(source.id)"
     :is-active-chat="isActiveChat"
     :show-assignee="showAssignee"
-    :show-inbox-name="showInboxName"
     :can-close="!!openCloseConversation"
     @click="onCardClick"
     @contextmenu="openContextMenu"

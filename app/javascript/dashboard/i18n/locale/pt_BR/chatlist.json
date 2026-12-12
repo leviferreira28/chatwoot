@@ -153,6 +153,7 @@
     "SENDING": "Enviando",
     "UNREAD_COUNT_OVERFLOW": "9+",
     "FAVORITES_FILTER": "Favoritas",
-    "HYBRID_MODE": "Modo híbrido: o número oficial envia pela sessão do QR code"
+    "HYBRID_MODE": "Modo híbrido: o número oficial envia pela sessão do QR code",
+    "OPEN_PHOTO": "Ver foto"
   }
 }

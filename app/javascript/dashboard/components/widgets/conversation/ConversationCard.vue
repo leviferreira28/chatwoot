@@ -1,5 +1,6 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
+import { useMapGetter } from 'dashboard/composables/store';
 import { getLastMessage } from 'dashboard/helper/conversationHelper';
 import Avatar from 'next/avatar/Avatar.vue';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
@@ -7,7 +8,6 @@ import MessagePreview from './MessagePreview.vue';
 import TimeAgo from 'dashboard/components/ui/TimeAgo.vue';
 import CardLabels from './conversationCardComponents/CardLabels.vue';
 import CardPriorityIcon from 'dashboard/components-next/Conversation/ConversationCard/CardPriorityIcon.vue';
-import UnreadBadge from 'dashboard/components-next/Conversation/ConversationCard/UnreadBadge.vue';
 import SLACardLabel from './components/SLACardLabel.vue';
 import VoiceCallStatus from './VoiceCallStatus.vue';
 import Checkbox from 'dashboard/components-next/checkbox/Checkbox.vue';
@@ -25,9 +25,6 @@ const props = defineProps({
   selected: { type: Boolean, default: false },
   isActiveChat: { type: Boolean, default: false },
   showAssignee: { type: Boolean, default: false },
-  showInboxName: { type: Boolean, default: false },
-  hideThumbnail: { type: Boolean, default: false },
-  compact: { type: Boolean, default: false },
   canClose: { type: Boolean, default: false },
 });
 
@@ -41,7 +38,11 @@ const emit = defineEmits([
   'closeConversation',
 ]);
 
-const hovered = ref(false);
+const MAX_UNREAD_SHOWN = 99;
+const photoOpen = ref(false);
+const selectedIds = useMapGetter('bulkActions/getSelectedConversationIds');
+// Once a card is checked every card shows its checkbox, as in ZPRO
+const selectionActive = computed(() => selectedIds.value.length > 0);
 const { isPinned, isStarred, toggleStar } = useConversationMarks();
 const { isAdmin } = useAdmin();
 const showCloseButton = computed(
@@ -55,6 +56,11 @@ const teamName = computed(() => props.chat.meta?.team?.name);
 
 const unreadCount = computed(() => props.chat.unread_count);
 const hasUnread = computed(() => unreadCount.value > 0);
+const unreadLabel = computed(() =>
+  unreadCount.value > MAX_UNREAD_SHOWN
+    ? `${MAX_UNREAD_SHOWN}+`
+    : String(unreadCount.value)
+);
 const lastMessageInChat = computed(() => getLastMessage(props.chat));
 
 const voiceCallData = computed(() => {
@@ -66,15 +72,6 @@ const voiceCallData = computed(() => {
     status: last.call.status,
     direction: last.call.direction === 'outgoing' ? 'outbound' : 'inbound',
   };
-});
-
-const showMetaSection = computed(() => {
-  return (
-    props.showInboxName ||
-    teamName.value ||
-    (props.showAssignee && props.assignee.name) ||
-    props.chat.priority
-  );
 });
 
 const isAIAssignee = computed(() =>
@@ -89,20 +86,22 @@ const showLabelsSection = computed(() => {
   return props.chat.labels?.length > 0 || hasSlaPolicyId.value;
 });
 
-const messagePreviewClass = computed(() => {
-  return [
-    hasUnread.value ? 'font-medium text-n-slate-12' : 'text-n-slate-11',
-    !props.compact && hasUnread.value ? 'ltr:pr-4 rtl:pl-4' : '',
-    props.compact && hasUnread.value ? 'ltr:pr-6 rtl:pl-6' : '',
-  ];
-});
+const messagePreviewClass = computed(() =>
+  hasUnread.value ? 'font-medium text-n-slate-12' : 'text-n-slate-11'
+);
 
-const onThumbnailHover = () => {
-  hovered.value = !props.hideThumbnail;
-};
+const showChips = computed(
+  () =>
+    teamName.value ||
+    (props.showAssignee && props.assignee.name) ||
+    props.chat.priority
+);
 
-const onThumbnailLeave = () => {
-  hovered.value = false;
+// The photo opens enlarged; without a photo the click opens the conversation as usual
+const onAvatarClick = event => {
+  if (!props.currentContact.thumbnail) return;
+  event.stopPropagation();
+  photoOpen.value = true;
 };
 
 const onSelectConversation = checked => {
@@ -121,156 +120,78 @@ const selectedModel = computed({
 watch(
   () => props.chat.id,
   () => {
-    hovered.value = false;
+    photoOpen.value = false;
   }
 );
 </script>
 
 <template>
   <div
-    class="relative flex items-start flex-grow-0 flex-shrink-0 w-auto max-w-full py-0 cursor-pointer conversation border-b border-n-slate-3 hover:border-n-surface-1 hover:bg-n-alpha-1 dark:hover:bg-n-alpha-3 group hover:z-[1] before:content-[none] before:absolute before:-top-px before:inset-x-0 before:h-px before:bg-n-surface-1 before:pointer-events-none hover:before:content-['']"
+    class="relative flex items-start gap-2 px-3 py-2.5 cursor-pointer conversation border-b border-n-slate-3 hover:bg-n-alpha-1 dark:hover:bg-n-alpha-3 group"
     :class="{
-      'active animate-card-select bg-n-brand/10 !border-n-surface-1 shadow-[inset_0.1875rem_0_0_0] shadow-n-brand':
+      'active animate-card-select bg-n-brand/10 shadow-[inset_0.1875rem_0_0_0] shadow-n-brand':
         isActiveChat,
-      'selected bg-n-slate-2 !border-n-surface-1': selected,
-      'px-0': compact,
-      'px-3': !compact,
+      'selected bg-n-slate-2': selected,
     }"
     data-tour="conversation-card"
     @click="$emit('click', $event)"
     @contextmenu="$emit('contextmenu', $event)"
   >
-    <div
-      class="relative"
-      @mouseenter="onThumbnailHover"
-      @mouseleave="onThumbnailLeave"
+    <label
+      class="items-center self-center flex-shrink-0 cursor-pointer"
+      :class="selectionActive || selected ? 'flex' : 'hidden group-hover:flex'"
+      @click.stop
+    >
+      <Checkbox v-model="selectedModel" />
+    </label>
+    <button
+      type="button"
+      class="relative flex-shrink-0 mt-0.5"
+      :class="currentContact.thumbnail ? 'cursor-zoom-in' : ''"
+      :title="currentContact.thumbnail ? $t('CHAT_LIST.OPEN_PHOTO') : ''"
+      @click="onAvatarClick"
     >
       <Avatar
-        v-if="!hideThumbnail"
         :name="currentContact.name"
         :src="currentContact.thumbnail"
         :size="40"
         :status="currentContact.availability_status"
-        :class="!showMetaSection ? 'mt-3' : 'mt-7'"
         hide-offline-status
+      />
+      <span
+        v-if="hasUnread"
+        class="absolute -top-1 -end-1 z-[5] grid place-content-center min-w-[1.125rem] h-[1.125rem] px-1 rounded-full bg-n-ruby-9 text-white text-xxs font-semibold tabular-nums ring-2 ring-n-solid-1"
       >
-        <template #overlay="{ size }">
-          <label
-            v-if="hovered || selected"
-            class="flex items-center justify-center rounded-full cursor-pointer absolute inset-0 z-10 backdrop-blur-[2px]"
-            :style="{ width: `${size}px`, height: `${size}px` }"
-            @click.stop
-          >
-            <Checkbox v-model="selectedModel" />
-          </label>
-          <span
-            v-if="inbox.channel_type"
-            v-tooltip.top="inbox.name"
-            class="absolute -bottom-1 -end-1 z-[5] grid place-content-center size-[1.125rem] rounded-full bg-n-solid-1 ring-1 ring-n-weak"
-          >
-            <ChannelIcon :inbox="inbox" use-brand-icon class="size-3" />
-          </span>
-          <span
-            v-if="inbox.hybrid_mode"
-            v-tooltip.top="$t('CHAT_LIST.HYBRID_MODE')"
-            class="absolute -top-1 -end-1 z-[5] grid place-content-center size-[1.125rem] rounded-full bg-n-iris-9 text-white ring-1 ring-n-solid-1"
-          >
-            <span class="i-lucide-shuffle size-2.5" />
-          </span>
-        </template>
-      </Avatar>
-    </div>
-    <div class="px-0 py-3 flex-1 min-w-0 border-line">
-      <div
-        v-if="showMetaSection"
-        class="flex items-center min-w-0 gap-1"
-        :class="{
-          'ltr:ml-2 rtl:mr-2': !compact,
-          'mx-2': compact,
-        }"
+        {{ unreadLabel }}
+      </span>
+      <span
+        v-if="inbox.channel_type"
+        v-tooltip.top="inbox.name"
+        class="absolute -bottom-1 -end-1 z-[5] grid place-content-center size-[1.125rem] rounded-full bg-n-solid-1 ring-1 ring-n-weak"
       >
-        <div class="flex items-center flex-1 min-w-0 gap-1">
-          <span
-            v-if="showInboxName"
-            :title="inbox.name"
-            class="inline-flex items-center min-w-0 gap-0.5 px-1.5 py-px rounded-md bg-n-blue-3 text-n-blue-11 text-xxs font-medium"
-          >
-            <ChannelIcon :inbox="inbox" class="size-3 flex-shrink-0" />
-            <span class="truncate">{{ inbox.name }}</span>
-          </span>
-          <span
-            v-if="teamName"
-            :title="teamName"
-            class="inline-flex items-center min-w-0 gap-0.5 px-1.5 py-px rounded-md bg-n-teal-3 text-n-teal-11 text-xxs font-medium"
-          >
-            <Icon icon="i-lucide-users" class="size-3 flex-shrink-0" />
-            <span class="truncate">{{ teamName }}</span>
-          </span>
-        </div>
-        <div
-          class="flex items-baseline gap-2 flex-shrink-0"
-          :class="{
-            'flex-1 justify-end': !showInboxName && !teamName,
-          }"
+        <ChannelIcon :inbox="inbox" use-brand-icon class="size-3" />
+      </span>
+      <span
+        v-if="inbox.hybrid_mode"
+        v-tooltip.top="$t('CHAT_LIST.HYBRID_MODE')"
+        class="absolute -bottom-1 -start-1 z-[5] grid place-content-center size-[1.125rem] rounded-full bg-n-iris-9 text-white ring-1 ring-n-solid-1"
+      >
+        <span class="i-lucide-shuffle size-2.5" />
+      </span>
+    </button>
+    <div class="flex flex-col flex-1 min-w-0 gap-0.5">
+      <div class="flex items-center min-w-0 gap-1.5">
+        <h4
+          class="conversation--user text-sm my-0 capitalize truncate min-w-0 text-n-slate-12"
+          :class="hasUnread ? 'font-semibold' : 'font-medium'"
         >
-          <span
-            v-if="showAssignee && assignee.name"
-            :title="assignee.name"
-            class="inline-flex items-center min-w-0 max-w-[8rem] gap-0.5 px-1.5 py-px rounded-md bg-n-slate-4 text-n-slate-12 text-xxs font-medium"
-          >
-            <Icon
-              :icon="isAIAssignee ? 'i-lucide-bot' : 'i-lucide-user-round'"
-              class="size-3 flex-shrink-0"
-            />
-            <span class="truncate">{{ assignee.name }}</span>
-          </span>
-          <CardPriorityIcon
-            :priority="chat.priority"
-            class="flex-shrink-0 !size-3.5"
-          />
-        </div>
-      </div>
-      <h4
-        class="conversation--user text-sm my-0 mx-2 capitalize pt-0.5 text-ellipsis overflow-hidden whitespace-nowrap flex-1 min-w-0 ltr:pr-16 rtl:pl-16 text-n-slate-12"
-        :class="hasUnread ? 'font-semibold' : 'font-medium'"
-      >
-        {{ currentContact.name }}
-      </h4>
-      <VoiceCallStatus
-        v-if="voiceCallData.status"
-        key="voice-status-row"
-        :status="voiceCallData.status"
-        :direction="voiceCallData.direction"
-        :message-preview-class="messagePreviewClass"
-      />
-      <MessagePreview
-        v-else-if="lastMessageInChat"
-        key="message-preview"
-        :message="lastMessageInChat"
-        class="my-0 mx-2 leading-6 h-6 flex-1 min-w-0 text-sm"
-        :class="messagePreviewClass"
-      />
-      <p
-        v-else
-        key="no-messages"
-        class="text-n-slate-11 text-sm my-0 mx-2 leading-6 h-6 flex-1 min-w-0 overflow-hidden text-ellipsis whitespace-nowrap"
-        :class="messagePreviewClass"
-      >
-        <fluent-icon
-          size="16"
-          class="-mt-0.5 align-middle inline-block text-n-slate-10"
-          icon="info"
-        />
-        <span class="mx-0.5">
-          {{ $t(`CHAT_LIST.NO_MESSAGES`) }}
+          {{ currentContact.name }}
+        </h4>
+        <span class="flex-shrink-0 text-xxs text-n-slate-10 tabular-nums">
+          {{ `#${chat.id}` }}
         </span>
-      </p>
-      <div
-        class="absolute flex flex-col ltr:right-3 rtl:left-3"
-        :class="showMetaSection ? 'top-8' : 'top-4'"
-      >
         <span
-          class="flex items-center gap-1 ml-auto font-normal leading-4 text-xxs"
+          class="flex items-center flex-shrink-0 gap-1 ms-auto leading-4 text-xxs"
         >
           <span class="hidden items-center gap-1 group-hover:flex">
             <button
@@ -329,7 +250,7 @@ watch(
           <button
             type="button"
             class="flex items-center"
-            :class="starred ? '' : 'opacity-0 group-hover:opacity-100'"
+            :class="starred ? '' : 'hidden group-hover:flex'"
             :title="
               starred
                 ? $t('CONVERSATION.CARD_CONTEXT_MENU.UNSTAR')
@@ -349,21 +270,77 @@ watch(
             :conversation-id="chat.id"
           />
         </span>
-        <UnreadBadge
-          v-if="hasUnread"
-          :count="unreadCount"
-          class="ltr:ml-auto rtl:mr-auto mt-1"
+      </div>
+      <VoiceCallStatus
+        v-if="voiceCallData.status"
+        key="voice-status-row"
+        :status="voiceCallData.status"
+        :direction="voiceCallData.direction"
+        :message-preview-class="messagePreviewClass"
+      />
+      <MessagePreview
+        v-else-if="lastMessageInChat"
+        key="message-preview"
+        :message="lastMessageInChat"
+        class="my-0 leading-5 h-5 min-w-0 text-sm"
+        :class="messagePreviewClass"
+      />
+      <p
+        v-else
+        key="no-messages"
+        class="my-0 leading-5 h-5 min-w-0 text-sm truncate text-n-slate-11"
+      >
+        {{ $t('CHAT_LIST.NO_MESSAGES') }}
+      </p>
+      <div v-if="showChips" class="flex items-center min-w-0 gap-1 mt-0.5">
+        <span
+          v-if="teamName"
+          :title="teamName"
+          class="inline-flex items-center min-w-0 gap-0.5 px-1.5 py-px rounded-md bg-n-teal-3 text-n-teal-11 text-xxs font-medium"
+        >
+          <Icon icon="i-lucide-users" class="size-3 flex-shrink-0" />
+          <span class="truncate">{{ teamName }}</span>
+        </span>
+        <span
+          v-if="showAssignee && assignee.name"
+          :title="assignee.name"
+          class="inline-flex items-center min-w-0 max-w-[8rem] gap-0.5 px-1.5 py-px rounded-md bg-n-slate-4 text-n-slate-12 text-xxs font-medium"
+        >
+          <Icon
+            :icon="isAIAssignee ? 'i-lucide-bot' : 'i-lucide-user-round'"
+            class="size-3 flex-shrink-0"
+          />
+          <span class="truncate">{{ assignee.name }}</span>
+        </span>
+        <CardPriorityIcon
+          :priority="chat.priority"
+          class="flex-shrink-0 !size-3.5"
         />
       </div>
       <CardLabels
         v-if="showLabelsSection"
         :conversation-labels="chat.labels"
-        class="mt-0.5 mx-2 mb-0"
+        class="mt-0.5 mb-0"
       >
         <template v-if="hasSlaPolicyId" #before>
           <SLACardLabel :chat="chat" class="ltr:mr-1 rtl:ml-1" />
         </template>
       </CardLabels>
     </div>
+    <Teleport v-if="photoOpen" to="body">
+      <div
+        class="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-3 bg-black/70 cursor-zoom-out"
+        @click.stop="photoOpen = false"
+      >
+        <img
+          :src="currentContact.thumbnail"
+          :alt="currentContact.name"
+          class="max-h-[80vh] max-w-[90vw] rounded-xl shadow-lg"
+        />
+        <span class="text-sm font-medium text-white">
+          {{ currentContact.name }}
+        </span>
+      </div>
+    </Teleport>
   </div>
 </template>

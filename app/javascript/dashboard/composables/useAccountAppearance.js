@@ -2,7 +2,10 @@ import { computed, ref } from 'vue';
 import { useStore } from 'dashboard/composables/store';
 import AccountAppearanceAPI from 'dashboard/api/accountAppearance';
 import { useDarkMode } from 'dashboard/composables/useDarkMode';
-import { setCustomFavicon } from 'dashboard/helper/AudioAlerts/faviconHelper';
+import {
+  setCustomFavicon,
+  titleWithCount,
+} from 'dashboard/helper/AudioAlerts/faviconHelper';
 import {
   hexToRgbChannels,
   sidebarStyle,
@@ -28,8 +31,9 @@ export function useAccountAppearance() {
       root.style.removeProperty('--brand-color');
     }
 
-    installationTitle = installationTitle || document.title.trim();
-    document.title = appName || installationTitle;
+    installationTitle =
+      installationTitle || titleWithCount(document.title.trim(), 0);
+    document.title = titleWithCount(appName || installationTitle);
     setCustomFavicon(appearance.value.favicon_url);
 
     store.dispatch('globalConfig/applyAccountBranding', {

@@ -188,6 +188,15 @@ onUnmounted(() => {
           />
         </div>
         <div class="flex items-center gap-2 flex-shrink-0">
+          <NextButton
+            v-if="!showResolvedAction"
+            v-tooltip.bottom="$t('BULK_ACTION.CLOSE_SELECTED')"
+            :aria-label="$t('BULK_ACTION.CLOSE_SELECTED')"
+            icon="i-lucide-log-out"
+            color="ruby"
+            sm
+            @click="onCmdResolveConversation"
+          />
           <BulkLabelActions @assign="onAssignLabels" />
           <BulkLabelActions
             action="remove"

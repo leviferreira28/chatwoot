@@ -2,6 +2,13 @@ import { shallowMount } from '@vue/test-utils';
 import ConversationCard from '../ConversationCard.vue';
 
 const marks = { pinned: [], starred: [] };
+const bulk = { selectedIds: [] };
+vi.mock('dashboard/composables/store', async () => {
+  const { computed } = await import('vue');
+  return {
+    useMapGetter: () => computed(() => bulk.selectedIds),
+  };
+});
 const role = { isAdmin: false };
 vi.mock('dashboard/composables/useAdmin', async () => {
   const { computed } = await import('vue');
@@ -80,9 +87,11 @@ describe('ConversationCard', () => {
       { showAssignee: true, assignee: { name: 'Captain' } }
     );
 
-    expect(wrapper.findComponent({ name: 'Icon' }).props('icon')).toBe(
-      'i-lucide-bot'
-    );
+    const icons = wrapper
+      .findAllComponents({ name: 'Icon' })
+      .map(icon => icon.props('icon'));
+    expect(icons).toContain('i-lucide-bot');
+    expect(icons).not.toContain('i-lucide-user-round');
   });
 
   it('shows the pin and a filled star for a pinned favorite', () => {
@@ -119,5 +128,32 @@ describe('ConversationCard', () => {
       .map(icon => icon.props('icon'));
 
     expect(icons).not.toContain('i-lucide-circle-x');
+  });
+
+  it('shows the conversation number and the unread counter on the photo', () => {
+    const wrapper = mountComponent({ id: 42, unread_count: 120 });
+
+    expect(wrapper.text()).toContain('#42');
+    expect(wrapper.text()).toContain('99+');
+  });
+
+  it('opens the contact photo enlarged without opening the conversation', async () => {
+    const wrapper = mountComponent(
+      {},
+      { thumbnail: 'https://example.com/jane.jpg' }
+    );
+
+    await wrapper.find('button[title]').trigger('click');
+
+    expect(wrapper.emitted('click')).toBeUndefined();
+    expect(wrapper.vm.$.setupState.photoOpen).toBe(true);
+  });
+
+  it('shows every checkbox once a conversation is selected', () => {
+    expect(mountComponent({}).find('label').classes()).toContain('hidden');
+
+    bulk.selectedIds = [7];
+    expect(mountComponent({}).find('label').classes()).toContain('flex');
+    bulk.selectedIds = [];
   });
 });
