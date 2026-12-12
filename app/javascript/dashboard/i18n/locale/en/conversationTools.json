@@ -12,7 +12,7 @@
     "PROTOCOL": "Protocol",
     "COPY_PROTOCOL": "Copy protocol",
     "PROTOCOL_COPIED": "Protocol copied",
-    "WINDOW": "24h window: {time}",
+    "WINDOW": "24h: {time}",
     "WINDOW_CLOSED": "24h window closed",
     "WINDOW_HINT": "Time left to reply freely through the official API. After it, only approved templates."
   },

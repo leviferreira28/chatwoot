@@ -160,7 +160,7 @@ export default {
   <div
     class="flex justify-between gap-2 h-[3.25rem] items-center ltr:pl-3 ltr:pr-2 rtl:pr-3 rtl:pl-2"
   >
-    <div class="flex items-center gap-1.5">
+    <div class="flex items-center gap-1.5 min-w-0">
       <EditorModeToggle
         :mode="mode"
         :disabled="disabled"
@@ -171,11 +171,11 @@ export default {
         :title="$t('HELP_TIP.REPLY.TITLE')"
         :text="$t('HELP_TIP.REPLY.TEXT')"
       />
-      <!-- Time of the conversation and WhatsApp's 24h window, where the agent writes -->
+      <!-- WhatsApp's 24h window, where the agent writes -->
       <ConversationTimer
         v-if="currentChat?.id"
         :chat="currentChat"
-        part="clocks"
+        part="window"
         class="ms-2"
       />
     </div>

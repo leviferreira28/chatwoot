@@ -15,7 +15,7 @@ import { MESSAGE_TYPE } from 'shared/constants/messages';
 // Elapsed time since the conversation started, ticking every second, and its
 // protocol number (click to copy) for the agent to give the customer. On official
 // WhatsApp channels it also counts down Meta's 24 hour window. The header shows the
-// protocol and the reply box the two clocks, where the agent looks while writing.
+// elapsed time and the protocol; the reply box shows the window, where the agent writes.
 const props = defineProps({
   chat: {
     type: Object,
@@ -24,7 +24,7 @@ const props = defineProps({
   part: {
     type: String,
     required: true,
-    validator: value => ['clocks', 'protocol'].includes(value),
+    validator: value => ['header', 'window'].includes(value),
   },
 });
 
@@ -63,41 +63,41 @@ const copyProtocol = async () => {
 </script>
 
 <template>
+  <span
+    v-if="part === 'window' && whatsappWindow"
+    v-tooltip.top="$t('CONVERSATION_TIMER.WINDOW_HINT')"
+    class="hidden lg:flex shrink-0 items-center gap-1 px-2 py-0.5 rounded-md whitespace-nowrap tabular-nums text-label-small"
+    :class="WINDOW_CLASSES[whatsappWindow.level]"
+  >
+    <span class="i-lucide-hourglass size-3.5" />
+    {{
+      whatsappWindow.closed
+        ? $t('CONVERSATION_TIMER.WINDOW_CLOSED')
+        : $t('CONVERSATION_TIMER.WINDOW', {
+            time: formatElapsed(whatsappWindow.remaining),
+          })
+    }}
+  </span>
   <div
-    v-if="part === 'clocks'"
-    class="hidden md:flex items-center gap-1.5 text-label-small"
+    v-else-if="part === 'header'"
+    class="hidden lg:flex items-center gap-3 text-label-small"
   >
     <span
-      v-tooltip.top="$t('CONVERSATION_TIMER.ELAPSED')"
-      class="flex items-center gap-1 px-2 py-0.5 rounded-md bg-n-alpha-2 text-n-slate-12 tabular-nums"
+      v-tooltip.bottom="$t('CONVERSATION_TIMER.ELAPSED')"
+      class="flex items-center gap-1 px-2 py-1 rounded-md bg-n-alpha-2 text-n-slate-12 tabular-nums"
     >
       <span class="i-lucide-timer size-3.5 text-n-slate-11" />
       {{ elapsed }}
     </span>
-    <span
-      v-if="whatsappWindow"
-      v-tooltip.top="$t('CONVERSATION_TIMER.WINDOW_HINT')"
-      class="flex items-center gap-1 px-2 py-0.5 rounded-md tabular-nums"
-      :class="WINDOW_CLASSES[whatsappWindow.level]"
+    <button
+      v-if="protocol"
+      v-tooltip.bottom="$t('CONVERSATION_TIMER.COPY_PROTOCOL')"
+      type="button"
+      class="flex flex-col items-start leading-tight text-n-slate-11 hover:text-n-slate-12"
+      @click="copyProtocol"
     >
-      <span class="i-lucide-hourglass size-3.5" />
-      {{
-        whatsappWindow.closed
-          ? $t('CONVERSATION_TIMER.WINDOW_CLOSED')
-          : $t('CONVERSATION_TIMER.WINDOW', {
-              time: formatElapsed(whatsappWindow.remaining),
-            })
-      }}
-    </span>
+      <span>{{ $t('CONVERSATION_TIMER.PROTOCOL') }}</span>
+      <span class="text-n-slate-12 tabular-nums">{{ protocol }}</span>
+    </button>
   </div>
-  <button
-    v-else-if="protocol"
-    v-tooltip.bottom="$t('CONVERSATION_TIMER.COPY_PROTOCOL')"
-    type="button"
-    class="hidden lg:flex flex-col items-start leading-tight text-label-small text-n-slate-11 hover:text-n-slate-12"
-    @click="copyProtocol"
-  >
-    <span>{{ $t('CONVERSATION_TIMER.PROTOCOL') }}</span>
-    <span class="text-n-slate-12 tabular-nums">{{ protocol }}</span>
-  </button>
 </template>
