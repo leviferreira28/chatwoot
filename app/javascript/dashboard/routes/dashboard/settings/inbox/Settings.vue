@@ -20,6 +20,7 @@ import GoogleReauthorize from './channels/google/Reauthorize.vue';
 import WhatsappReauthorize from './channels/whatsapp/Reauthorize.vue';
 import InboxHealthAPI from 'dashboard/api/inboxHealth';
 import InboxesAPI from 'dashboard/api/inboxes';
+import VoipSettingAPI from 'dashboard/api/voipSetting';
 import PreChatFormSettings from './PreChatForm/Settings.vue';
 import WeeklyAvailability from './components/WeeklyAvailability.vue';
 import GreetingsEditor from 'shared/components/GreetingsEditor.vue';
@@ -112,6 +113,8 @@ export default {
       senderNameType: 'friendly',
       businessName: '',
       whatsappCallRoute: '',
+      // The route field only matters when the PBX integration calls customers' WhatsApp
+      pbxWhatsappRouteEnabled: false,
       locktoSingleConversation: false,
       allowMessagesAfterResolved: true,
       continuityViaEmail: true,
@@ -487,8 +490,17 @@ export default {
   mounted() {
     this.fetchSharedData();
     this.openWhatsAppManualMigrationIfRequested();
+    this.fetchPbxWhatsappRoute();
   },
   methods: {
+    async fetchPbxWhatsappRoute() {
+      try {
+        const { data } = await VoipSettingAPI.show();
+        this.pbxWhatsappRouteEnabled = !!data.whatsapp_route_enabled;
+      } catch (error) {
+        this.pbxWhatsappRouteEnabled = false;
+      }
+    },
     openWhatsAppManualMigrationDialog() {
       this.$refs.whatsappManualMigrationDialog?.open();
     },
@@ -1065,7 +1077,10 @@ export default {
             </SettingsFieldSection>
 
             <SettingsFieldSection
-              v-if="isAWhatsAppChannel || inbox.whatsapp_qr_provider"
+              v-if="
+                pbxWhatsappRouteEnabled &&
+                (isAWhatsAppChannel || inbox.whatsapp_qr_provider)
+              "
               :label="$t('WHATSAPP_CALL_ROUTE.LABEL')"
               :help-text="$t('WHATSAPP_CALL_ROUTE.HELP')"
             >

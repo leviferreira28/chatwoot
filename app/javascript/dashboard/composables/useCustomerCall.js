@@ -3,9 +3,9 @@ import { useStore } from 'dashboard/composables/store';
 import { useSoftphone } from 'dashboard/composables/useSoftphone';
 import { customerCallOptionsByChannel } from 'dashboard/helper/softphone';
 
-// Every call to a customer goes through here. When a channel has the PBX route to the
-// customers' WhatsApp, the agent first picks how to call (the phone line or WhatsApp of
-// that channel); without a route it dials the phone line right away. The choice is shown
+// Every call to a customer goes through here. When the PBX integration calls customers'
+// WhatsApp and a channel has its route, the agent first picks how to call (the phone line
+// or WhatsApp of that channel); otherwise it dials the phone line right away. The choice is shown
 // by CustomerCallDialog, mounted once in the dashboard.
 const CUSTOMER_NUMBER_MIN_DIGITS = 10;
 
@@ -14,11 +14,14 @@ const pendingPhone = ref('');
 
 export function useCustomerCall() {
   const store = useStore();
-  const { call } = useSoftphone();
+  const { call, settings } = useSoftphone();
 
   // The conversation's channel when there is one, otherwise every channel with a route
   const routedChannels = inboxId =>
-    store.getters['inboxes/getInboxes']
+    (settings.value?.whatsapp_route_enabled
+      ? store.getters['inboxes/getInboxes']
+      : []
+    )
       .filter(inbox => inbox.whatsapp_call_route)
       .filter(inbox => !inboxId || inbox.id === inboxId)
       .map(inbox => ({

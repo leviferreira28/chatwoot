@@ -10,8 +10,9 @@ const call = vi.fn();
 vi.mock('dashboard/composables/store', () => ({
   useStore: () => ({ getters: { 'inboxes/getInboxes': inboxes } }),
 }));
+const settings = { value: { whatsapp_route_enabled: true } };
 vi.mock('dashboard/composables/useSoftphone', () => ({
-  useSoftphone: () => ({ call }),
+  useSoftphone: () => ({ call, settings }),
 }));
 
 describe('useCustomerCall', () => {
@@ -57,5 +58,15 @@ describe('useCustomerCall', () => {
     requestCall('1002', { dialAsTyped: true });
 
     expect(call).toHaveBeenCalledWith('1002');
+  });
+
+  it('dials the phone line when the PBX integration has the WhatsApp route off', () => {
+    settings.value = { whatsapp_route_enabled: false };
+    const { requestCall } = useCustomerCall();
+
+    requestCall('+5575992511474', { inboxId: 1 });
+
+    expect(call).toHaveBeenCalledWith('075992511474');
+    settings.value = { whatsapp_route_enabled: true };
   });
 });
