@@ -23,6 +23,11 @@ const props = defineProps({
     type: Number,
     default: null,
   },
+  // The conversation the call is about: an unanswered call is noted in it
+  conversationId: {
+    type: Number,
+    default: null,
+  },
   // Icon button of the conversation header, in the style of its other shortcuts
   header: {
     type: Boolean,
@@ -45,7 +50,10 @@ const tooltip = computed(() =>
 
 const onClick = () => {
   if (!isRegistered.value) return;
-  requestCall(props.phone, { inboxId: props.inboxId });
+  requestCall(props.phone, {
+    inboxId: props.inboxId,
+    conversationId: props.conversationId,
+  });
 };
 </script>
 

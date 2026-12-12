@@ -294,6 +294,7 @@ export default {
             <SoftphoneCallButton
               :phone="contact.phone_number"
               :inbox-id="currentChat?.inbox_id"
+              :conversation-id="currentChat?.id"
               class="-ms-1"
             />
           </ContactInfoRow>

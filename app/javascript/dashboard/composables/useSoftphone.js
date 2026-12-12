@@ -98,7 +98,8 @@ const findContact = async number => {
 
 const logCall = () => {
   if (!currentCall) return;
-  const { direction, number, answeredAt, startedAt } = currentCall;
+  const { direction, number, answeredAt, startedAt, conversationId } =
+    currentCall;
   const durationSeconds = answeredAt
     ? Math.round((Date.now() - answeredAt) / 1000)
     : 0;
@@ -108,6 +109,7 @@ const logCall = () => {
     status: answeredAt ? 'answered' : 'missed',
     durationSeconds,
     startedAt: Math.floor(startedAt / 1000),
+    conversationId,
   }).catch(() => {});
 };
 
@@ -145,9 +147,15 @@ const markAnswered = () => {
   callState.value = CALL_STATES.IN_CALL;
 };
 
-const trackSession = (session, direction, number) => {
+const trackSession = (session, direction, number, conversationId = null) => {
   currentSession = session;
-  currentCall = { direction, number, answeredAt: null, startedAt: Date.now() };
+  currentCall = {
+    direction,
+    number,
+    conversationId,
+    answeredAt: null,
+    startedAt: Date.now(),
+  };
   remoteNumber.value = number;
   isPanelOpen.value = true;
   session.on('confirmed', markAnswered);
@@ -237,7 +245,8 @@ export function useSoftphone() {
     connect();
   };
 
-  const call = rawNumber => {
+  // conversationId: the conversation the call is about, where an unanswered call is noted
+  const call = (rawNumber, { conversationId = null } = {}) => {
     const number = normalizeDialNumber(
       rawNumber,
       settings.value?.dial_strip_prefix
@@ -252,7 +261,7 @@ export function useSoftphone() {
       }
     );
     attachRemoteAudio(session.connection);
-    trackSession(session, 'outbound', number);
+    trackSession(session, 'outbound', number, conversationId);
     callState.value = CALL_STATES.CALLING;
   };
 

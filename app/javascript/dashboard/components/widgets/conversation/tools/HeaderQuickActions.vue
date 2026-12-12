@@ -34,6 +34,7 @@ const customerPhone = computed(
     <SoftphoneCallButton
       :phone="customerPhone"
       :inbox-id="conversation.inbox_id"
+      :conversation-id="conversation.id"
       header
     />
     <button

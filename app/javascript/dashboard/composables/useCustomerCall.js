@@ -11,6 +11,8 @@ const CUSTOMER_NUMBER_MIN_DIGITS = 10;
 
 const pendingOptions = ref([]);
 const pendingPhone = ref('');
+// The conversation the pending call is about, kept until the agent picks how to call
+let pendingConversationId = null;
 
 export function useCustomerCall() {
   const store = useStore();
@@ -49,10 +51,12 @@ export function useCustomerCall() {
       option => option.number
     );
     if (!choices.length) return;
+    const conversationId = options.conversationId || null;
     if (choices.length === 1) {
-      call(choices[0].number);
+      call(choices[0].number, { conversationId });
       return;
     }
+    pendingConversationId = conversationId;
     pendingPhone.value = rawNumber;
     pendingOptions.value = choices;
   };
@@ -64,8 +68,9 @@ export function useCustomerCall() {
   };
 
   const choose = option => {
+    const conversationId = pendingConversationId;
     dismiss();
-    call(option.number);
+    call(option.number, { conversationId });
   };
 
   return {

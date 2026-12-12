@@ -1,11 +1,13 @@
-# Records a softphone call for the calls report and, when the number belongs to a contact,
-# adds an activity to their latest conversation so the call shows up next to their chats.
+# Records a softphone call for the calls report and adds an activity to the open
+# conversation it belongs to, so the call (answered or not) shows up next to the chats:
+# the conversation the agent called from, otherwise the caller's latest open one. A call
+# of a customer with no open conversation stays only in the report.
 class CallLogs::CreateService
   # Brazilian numbers may arrive with or without +55 and with or without the mobile 9,
   # so the last 8 digits identify the line
   PHONE_MATCH_DIGITS = 8
 
-  pattr_initialize [:account!, :user!, :phone!, :direction!, :status!, :duration_seconds!, :started_at!]
+  pattr_initialize [:account!, :user!, :phone!, :direction!, :status!, :duration_seconds!, :started_at!, :conversation_display_id]
 
   def perform
     call_log = CallLog.create!(
@@ -30,9 +32,19 @@ class CallLogs::CreateService
   private
 
   def conversation
+    @conversation ||= chosen_conversation || latest_open_conversation
+  end
+
+  def chosen_conversation
+    return if conversation_display_id.blank?
+
+    account.conversations.where.not(status: :resolved).find_by(display_id: conversation_display_id)
+  end
+
+  def latest_open_conversation
     return if contact.nil?
 
-    @conversation ||= contact.conversations.order(last_activity_at: :desc).first
+    contact.conversations.where.not(status: :resolved).order(last_activity_at: :desc).first
   end
 
   def create_activity

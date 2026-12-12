@@ -7,10 +7,10 @@ RSpec.describe CallLogs::CreateService do
   let!(:conversation) { create(:conversation, account: account, contact: contact) }
   let(:started_at) { 5.minutes.ago.change(usec: 0) }
 
-  def log_call(phone:, direction: 'inbound', status: 'answered', duration_seconds: 192)
+  def log_call(phone:, direction: 'inbound', status: 'answered', duration_seconds: 192, conversation_display_id: nil)
     described_class.new(
       account: account, user: agent, phone: phone, direction: direction, status: status,
-      duration_seconds: duration_seconds, started_at: started_at
+      duration_seconds: duration_seconds, started_at: started_at, conversation_display_id: conversation_display_id
     ).perform
   end
 
@@ -40,5 +40,24 @@ RSpec.describe CallLogs::CreateService do
 
     expect(conversation.messages.activity.last.content)
       .to eq(I18n.t('call_logs.activity.outbound_missed', agent: 'Bruno', phone: '75999318329'))
+  end
+
+  it 'notes an unanswered call in the conversation the agent called from' do
+    other = create(:conversation, account: account, contact: create(:contact, account: account))
+
+    call_log = log_call(phone: '75999318329', direction: 'outbound', status: 'missed', duration_seconds: 0,
+                        conversation_display_id: other.display_id)
+
+    expect(call_log.conversation).to eq(other)
+    expect(other.messages.activity.last.content)
+      .to eq(I18n.t('call_logs.activity.outbound_missed', agent: 'Bruno', phone: '75999318329'))
+  end
+
+  it 'keeps the call only in the report when the customer has no open conversation' do
+    conversation.update!(status: :resolved)
+
+    expect { log_call(phone: '75999318329', direction: 'outbound', status: 'missed', duration_seconds: 0) }
+      .not_to change(Message, :count)
+    expect(CallLog.last).to have_attributes(contact: contact, conversation: nil)
   end
 end

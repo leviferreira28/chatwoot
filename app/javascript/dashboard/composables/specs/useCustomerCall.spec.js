@@ -29,7 +29,18 @@ describe('useCustomerCall', () => {
       '514975992511474',
     ]);
     choose(pendingOptions.value[1]);
-    expect(call).toHaveBeenCalledWith('514975992511474');
+    expect(call).toHaveBeenCalledWith('514975992511474', {
+      conversationId: null,
+    });
+  });
+
+  it('passes the conversation on, so an unanswered call is noted in it', () => {
+    const { requestCall, pendingOptions, choose } = useCustomerCall();
+
+    requestCall('+5575992511474', { inboxId: 1, conversationId: 42 });
+    choose(pendingOptions.value[0]);
+
+    expect(call).toHaveBeenCalledWith('075992511474', { conversationId: 42 });
   });
 
   it('leaves the cleared choice alone when the closing dialog dismisses it again', () => {
@@ -49,7 +60,7 @@ describe('useCustomerCall', () => {
 
     requestCall('+5575992511474', { inboxId: 2 });
 
-    expect(call).toHaveBeenCalledWith('075992511474');
+    expect(call).toHaveBeenCalledWith('075992511474', { conversationId: null });
   });
 
   it('offers every routed channel outside a conversation and keeps typed numbers', () => {
@@ -69,7 +80,7 @@ describe('useCustomerCall', () => {
 
     requestCall('1002', { dialAsTyped: true });
 
-    expect(call).toHaveBeenCalledWith('1002');
+    expect(call).toHaveBeenCalledWith('1002', { conversationId: null });
   });
 
   it('dials the phone line when the PBX integration has the WhatsApp route off', () => {
@@ -78,7 +89,7 @@ describe('useCustomerCall', () => {
 
     requestCall('+5575992511474', { inboxId: 1 });
 
-    expect(call).toHaveBeenCalledWith('075992511474');
+    expect(call).toHaveBeenCalledWith('075992511474', { conversationId: null });
     settings.value = { whatsapp_route_enabled: true };
   });
 });

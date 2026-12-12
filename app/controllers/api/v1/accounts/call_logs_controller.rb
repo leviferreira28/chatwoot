@@ -34,7 +34,8 @@ class Api::V1::Accounts::CallLogsController < Api::V1::Accounts::BaseController
       direction: params[:direction],
       status: params[:status],
       duration_seconds: params[:duration_seconds].to_i,
-      started_at: Time.zone.at(params[:started_at].to_i)
+      started_at: Time.zone.at(params[:started_at].to_i),
+      conversation_display_id: params[:conversation_id].presence&.to_i
     ).perform
 
     render json: { logged: call_log.conversation_id.present?, conversation_id: call_log.conversation&.display_id }
@@ -67,6 +68,7 @@ class Api::V1::Accounts::CallLogsController < Api::V1::Accounts::BaseController
             CallLog.directions.key?(params[:direction]) &&
             CallLog.statuses.key?(params[:status]) &&
             params[:duration_seconds].to_s.match?(/\A\d+\z/) &&
+            (params[:conversation_id].blank? || params[:conversation_id].to_s.match?(/\A\d+\z/)) &&
             valid_started_at?
     return if valid
 
