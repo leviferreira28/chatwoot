@@ -242,6 +242,10 @@
       "CONTACT_TRANSPORT": {
         "TITLE": "Contato pelo transporte",
         "TEXT": "No modo híbrido o cartão de contato sai pela sessão vinculada, como as outras mensagens."
+      },
+      "SIDEBAR_GROUPS": {
+        "TITLE": "Menu lateral em grupos",
+        "TEXT": "O menu ficou organizado em grupos coloridos que abrem e fecham, como no ZPRO. Os itens de Configurações foram para o grupo de cada assunto."
       }
     }
   }

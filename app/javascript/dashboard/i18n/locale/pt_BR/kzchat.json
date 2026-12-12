@@ -314,5 +314,18 @@
     "KEEP_ONE": "Deixe pelo menos um tipo de encerramento para os atendentes",
     "SAVED": "Tipos de encerramento salvos",
     "ERROR": "Não foi possível salvar os tipos de encerramento"
+  },
+  "SIDEBAR_SECTIONS": {
+    "MAIN": "Principal",
+    "SERVICE": "Atendimento",
+    "MANAGEMENT": "Gestão",
+    "MESSAGES": "Mensagens",
+    "AUTOMATION": "Automação & IA",
+    "AI": "Inteligência artificial",
+    "AUTOMATIONS": "Automações",
+    "ADMIN": "Administração",
+    "TEAM": "Equipe",
+    "OPERATION": "Operação",
+    "SETUP": "Configuração"
   }
 }

@@ -314,5 +314,18 @@
     "KEEP_ONE": "Keep at least one close option for agents",
     "SAVED": "Close options saved",
     "ERROR": "Could not save the close options"
+  },
+  "SIDEBAR_SECTIONS": {
+    "MAIN": "Main",
+    "SERVICE": "Service",
+    "MANAGEMENT": "Management",
+    "MESSAGES": "Messages",
+    "AUTOMATION": "Automation & AI",
+    "AI": "Artificial intelligence",
+    "AUTOMATIONS": "Automations",
+    "ADMIN": "Administration",
+    "TEAM": "Team",
+    "OPERATION": "Operation",
+    "SETUP": "Setup"
   }
 }

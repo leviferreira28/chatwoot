@@ -242,6 +242,10 @@
       "CONTACT_TRANSPORT": {
         "TITLE": "Contact through the linked session",
         "TEXT": "In hybrid mode the contact card goes through the linked session, like other messages."
+      },
+      "SIDEBAR_GROUPS": {
+        "TITLE": "Grouped sidebar",
+        "TEXT": "The sidebar is organized in colored groups that fold, as in ZPRO. Settings pages moved to the group of their subject."
       }
     }
   }

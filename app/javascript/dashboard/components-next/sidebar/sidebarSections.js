@@ -1,0 +1,157 @@
+// Sidebar groups in ZPRO's style: each group has a colored bar, can be folded, and may
+// split its items under small sub-titles. Items are menu entries by name; an entry not
+// placed below goes to the last group, so a new page never disappears from the menu.
+export const SIDEBAR_SECTIONS = [
+  {
+    key: 'MAIN',
+    color: 'bg-n-teal-9',
+    groups: [{ items: ['Home', 'Painel', 'Novidades'] }],
+  },
+  {
+    key: 'SERVICE',
+    color: 'bg-n-blue-9',
+    groups: [
+      {
+        items: [
+          'Conversation',
+          'Inbox',
+          'Contacts',
+          'Companies',
+          'Internal Chat',
+          'Calls',
+        ],
+      },
+    ],
+  },
+  {
+    key: 'MANAGEMENT',
+    color: 'bg-n-amber-9',
+    groups: [{ items: ['Supervision', 'Reports', 'Campaigns'] }],
+  },
+  {
+    key: 'MESSAGES',
+    color: 'bg-n-violet-9',
+    groups: [
+      {
+        items: [
+          'Settings Standard Messages',
+          'Settings Canned Responses',
+          'Settings Templates',
+          'Settings Macros',
+        ],
+      },
+    ],
+  },
+  {
+    key: 'AUTOMATION',
+    color: 'bg-n-iris-9',
+    groups: [
+      {
+        key: 'AI',
+        items: ['Captain', 'Settings Copilot', 'Settings Agent Bots'],
+      },
+      {
+        key: 'AUTOMATIONS',
+        items: ['Settings Automation', 'Conversation Workflow'],
+      },
+    ],
+  },
+  {
+    key: 'ADMIN',
+    color: 'bg-n-ruby-9',
+    groups: [
+      {
+        key: 'TEAM',
+        items: [
+          'Settings Agents',
+          'Settings Teams',
+          'Settings Agent Assignment',
+          'Settings Pause Reasons',
+          'Settings Custom Roles',
+        ],
+      },
+      {
+        key: 'OPERATION',
+        items: [
+          'Settings Channel Sessions',
+          'Settings Labels',
+          'Settings Custom Attributes',
+          'Settings Sla',
+        ],
+      },
+    ],
+  },
+  {
+    key: 'SETUP',
+    color: 'bg-n-slate-9',
+    groups: [
+      {
+        items: [
+          'Settings Account Settings',
+          'Settings Appearance',
+          'Settings Integrations',
+          'Settings Data',
+          'Settings Security',
+          'Settings Audit Logs',
+          'Settings Billing',
+          'Portals',
+        ],
+      },
+    ],
+  },
+];
+
+// Groups open the first time the menu is shown; afterwards the agent's choice is kept
+export const DEFAULT_OPEN_SECTIONS = ['MAIN', 'SERVICE'];
+
+export const buildSidebarSections = (items, layout = SIDEBAR_SECTIONS) => {
+  const byName = new Map(items.map(item => [item.name, item]));
+  const placed = new Set();
+
+  const sections = layout.map(section => ({
+    key: section.key,
+    color: section.color,
+    groups: section.groups.map(group => ({
+      key: group.key || null,
+      items: group.items
+        .map(name => byName.get(name))
+        .filter(Boolean)
+        .map(item => {
+          placed.add(item.name);
+          return item;
+        }),
+    })),
+  }));
+
+  const leftover = items.filter(item => !placed.has(item.name));
+  if (leftover.length) {
+    sections[sections.length - 1].groups.push({ key: null, items: leftover });
+  }
+
+  return sections
+    .map(section => ({
+      ...section,
+      groups: section.groups.filter(group => group.items.length),
+    }))
+    .filter(section => section.groups.length);
+};
+
+// Whether an entry, or anything under it, opens a page the agent may see
+export const hasAllowedLink = (item, isAllowed) => {
+  if (item.children?.length) {
+    return item.children.some(child => hasAllowedLink(child, isAllowed));
+  }
+  return Boolean(item.to) && isAllowed(item.to);
+};
+
+// Whether the current page belongs to an entry or anything under it
+export const containsRoute = (item, route, resolvePath) => {
+  if (item.activeOn?.includes(route.name)) return true;
+  if (item.to) {
+    const path = resolvePath(item.to);
+    if (route.path === path || route.path.startsWith(`${path}/`)) return true;
+  }
+  return (item.children || []).some(child =>
+    containsRoute(child, route, resolvePath)
+  );
+};

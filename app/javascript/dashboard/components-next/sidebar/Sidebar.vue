@@ -15,7 +15,8 @@ import { FEATURE_FLAGS } from 'dashboard/featureFlags';
 import { useWindowSize, useEventListener } from '@vueuse/core';
 
 import Button from 'dashboard/components-next/button/Button.vue';
-import SidebarGroup from './SidebarGroup.vue';
+import SidebarSection from './SidebarSection.vue';
+import { buildSidebarSections, DEFAULT_OPEN_SECTIONS } from './sidebarSections';
 import SidebarPhoneShortcut from './SidebarPhoneShortcut.vue';
 import { useSoftphone } from 'dashboard/composables/useSoftphone';
 import SidebarProfileMenu from './SidebarProfileMenu.vue';
@@ -91,7 +92,7 @@ const isMonitorsAvailable = computed(
     )
 );
 
-const { uiSettings } = useUISettings();
+const { uiSettings, updateUISettings } = useUISettings();
 const hasCommandBarV2 = computed(
   () => uiSettings.value.command_bar_v2 === true
 );
@@ -870,195 +871,191 @@ const menuItems = computed(() => {
         },
       ],
     },
-    {
-      name: 'Settings',
-      label: t('SIDEBAR.SETTINGS'),
-      icon: 'i-lucide-bolt',
-      children: [
-        {
-          name: 'Settings Account Settings',
-          label: t('SIDEBAR.ACCOUNT_SETTINGS'),
-          icon: 'i-lucide-briefcase',
-          to: accountScopedRoute('general_settings_index'),
-        },
-        // {
-        //   name: 'Settings Captain',
-        //   label: t('SIDEBAR.CAPTAIN_AI'),
-        //   icon: 'i-woot-captain',
-        //   to: accountScopedRoute('captain_settings_index'),
-        // },
-        {
-          name: 'Settings Agents',
-          label: t('SIDEBAR.AGENTS'),
-          icon: 'i-lucide-square-user',
-          to: accountScopedRoute('agent_list'),
-        },
-        {
-          name: 'Settings Teams',
-          label: t('SIDEBAR.TEAMS'),
-          icon: 'i-lucide-users',
-          activeOn: [
-            'settings_teams_list',
-            'settings_teams_new',
-            'settings_teams_finish',
-            'settings_teams_add_agents',
-            'settings_teams_show',
-            'settings_teams_edit',
-            'settings_teams_edit_members',
-            'settings_teams_edit_finish',
-          ],
-          to: accountScopedRoute('settings_teams_list'),
-        },
-        ...(hasAdvancedAssignment.value
-          ? [
-              {
-                name: 'Settings Agent Assignment',
-                label: t('SIDEBAR.AGENT_ASSIGNMENT'),
-                icon: 'i-lucide-user-cog',
-                activeOn: [
-                  'assignment_policy_index',
-                  'agent_assignment_policy_index',
-                  'agent_assignment_policy_create',
-                  'agent_assignment_policy_edit',
-                  'agent_capacity_policy_index',
-                  'agent_capacity_policy_create',
-                  'agent_capacity_policy_edit',
-                ],
-                to: accountScopedRoute('assignment_policy_index'),
-              },
-            ]
-          : []),
-        {
-          name: 'Settings Channel Sessions',
-          label: t('SIDEBAR.CHANNEL_SESSIONS'),
-          icon: 'i-lucide-radio-tower',
-          activeOn: [
-            'channel_sessions_index',
-            'settings_inbox_list',
-            'settings_inbox_show',
-            'settings_inbox_new',
-            'settings_inbox_finish',
-            'settings_inboxes_page_channel',
-            'settings_inboxes_add_agents',
-          ],
-          to: accountScopedRoute('channel_sessions_index'),
-        },
-        {
-          name: 'Settings Standard Messages',
-          label: t('SIDEBAR.STANDARD_MESSAGES'),
-          icon: 'i-lucide-message-square-quote',
-          to: accountScopedRoute('standard_messages_index'),
-        },
-        {
-          name: 'Settings Templates',
-          label: t('SIDEBAR.WHATSAPP_TEMPLATES'),
-          icon: 'i-lucide-layout-template',
-          to: accountScopedRoute('settings_templates'),
-        },
-        {
-          name: 'Settings Labels',
-          label: t('SIDEBAR.LABELS'),
-          icon: 'i-lucide-tags',
-          to: accountScopedRoute('labels_list'),
-        },
-        {
-          name: 'Settings Custom Attributes',
-          label: t('SIDEBAR.CUSTOM_ATTRIBUTES'),
-          icon: 'i-lucide-code',
-          to: accountScopedRoute('attributes_list'),
-        },
-        {
-          name: 'Settings Automation',
-          label: t('SIDEBAR.AUTOMATION'),
-          icon: 'i-lucide-repeat',
-          to: accountScopedRoute('automation_list'),
-        },
-        {
-          name: 'Settings Agent Bots',
-          label: t('SIDEBAR.AGENT_BOTS'),
-          icon: 'i-lucide-bot',
-          to: accountScopedRoute('agent_bots'),
-        },
-        {
-          name: 'Settings Copilot',
-          label: t('SIDEBAR.COPILOT'),
-          icon: 'i-woot-captain',
-          to: accountScopedRoute('copilot_settings_index'),
-        },
-        {
-          name: 'Settings Macros',
-          label: t('SIDEBAR.MACROS'),
-          icon: 'i-lucide-toy-brick',
-          to: accountScopedRoute('macros_wrapper'),
-        },
-        {
-          name: 'Settings Canned Responses',
-          label: t('SIDEBAR.CANNED_RESPONSES'),
-          icon: 'i-lucide-message-square-quote',
-          to: accountScopedRoute('canned_list'),
-        },
-        {
-          name: 'Settings Appearance',
-          label: t('APPEARANCE.SIDEBAR'),
-          icon: 'i-lucide-palette',
-          to: accountScopedRoute('settings_appearance'),
-        },
-        {
-          name: 'Settings Pause Reasons',
-          label: t('AGENT_PAUSE.REASONS.SIDEBAR'),
-          icon: 'i-lucide-coffee',
-          to: accountScopedRoute('pause_reasons_list'),
-        },
-        {
-          name: 'Settings Integrations',
-          label: t('INTEGRATION_HUB.SIDEBAR'),
-          icon: 'i-lucide-blocks',
-          to: accountScopedRoute('settings_integration_hub'),
-        },
-        {
-          name: 'Settings Data',
-          label: t('SIDEBAR.DATA'),
-          icon: 'i-lucide-database',
-          to: accountScopedRoute('settings_data_imports'),
-        },
-        {
-          name: 'Settings Audit Logs',
-          label: t('SIDEBAR.AUDIT_LOGS'),
-          icon: 'i-lucide-briefcase',
-          to: accountScopedRoute('auditlogs_list'),
-        },
-        {
-          name: 'Settings Custom Roles',
-          label: t('SIDEBAR.CUSTOM_ROLES'),
-          icon: 'i-lucide-shield-plus',
-          to: accountScopedRoute('custom_roles_list'),
-        },
-        {
-          name: 'Settings Sla',
-          label: t('SIDEBAR.SLA'),
-          icon: 'i-lucide-clock-alert',
-          to: accountScopedRoute('sla_list'),
-        },
-        {
-          name: 'Conversation Workflow',
-          label: t('SIDEBAR.CONVERSATION_WORKFLOW'),
-          icon: 'i-lucide-workflow',
-          to: accountScopedRoute('conversation_workflow_index'),
-        },
-        {
-          name: 'Settings Security',
-          label: t('SIDEBAR.SECURITY'),
-          icon: 'i-lucide-shield',
-          to: accountScopedRoute('security_settings_index'),
-        },
-        {
-          name: 'Settings Billing',
-          label: t('SIDEBAR.BILLING'),
-          icon: 'i-lucide-credit-card',
-          to: accountScopedRoute('billing_settings_index'),
-        },
-      ],
-    },
+    // Settings pages are entries of their own, placed in the sidebar groups
+    ...[
+      {
+        name: 'Settings Account Settings',
+        label: t('SIDEBAR.ACCOUNT_SETTINGS'),
+        icon: 'i-lucide-briefcase',
+        to: accountScopedRoute('general_settings_index'),
+      },
+      // {
+      //   name: 'Settings Captain',
+      //   label: t('SIDEBAR.CAPTAIN_AI'),
+      //   icon: 'i-woot-captain',
+      //   to: accountScopedRoute('captain_settings_index'),
+      // },
+      {
+        name: 'Settings Agents',
+        label: t('SIDEBAR.AGENTS'),
+        icon: 'i-lucide-square-user',
+        to: accountScopedRoute('agent_list'),
+      },
+      {
+        name: 'Settings Teams',
+        label: t('SIDEBAR.TEAMS'),
+        icon: 'i-lucide-users',
+        activeOn: [
+          'settings_teams_list',
+          'settings_teams_new',
+          'settings_teams_finish',
+          'settings_teams_add_agents',
+          'settings_teams_show',
+          'settings_teams_edit',
+          'settings_teams_edit_members',
+          'settings_teams_edit_finish',
+        ],
+        to: accountScopedRoute('settings_teams_list'),
+      },
+      ...(hasAdvancedAssignment.value
+        ? [
+            {
+              name: 'Settings Agent Assignment',
+              label: t('SIDEBAR.AGENT_ASSIGNMENT'),
+              icon: 'i-lucide-user-cog',
+              activeOn: [
+                'assignment_policy_index',
+                'agent_assignment_policy_index',
+                'agent_assignment_policy_create',
+                'agent_assignment_policy_edit',
+                'agent_capacity_policy_index',
+                'agent_capacity_policy_create',
+                'agent_capacity_policy_edit',
+              ],
+              to: accountScopedRoute('assignment_policy_index'),
+            },
+          ]
+        : []),
+      {
+        name: 'Settings Channel Sessions',
+        label: t('SIDEBAR.CHANNEL_SESSIONS'),
+        icon: 'i-lucide-radio-tower',
+        activeOn: [
+          'channel_sessions_index',
+          'settings_inbox_list',
+          'settings_inbox_show',
+          'settings_inbox_new',
+          'settings_inbox_finish',
+          'settings_inboxes_page_channel',
+          'settings_inboxes_add_agents',
+        ],
+        to: accountScopedRoute('channel_sessions_index'),
+      },
+      {
+        name: 'Settings Standard Messages',
+        label: t('SIDEBAR.STANDARD_MESSAGES'),
+        icon: 'i-lucide-message-square-quote',
+        to: accountScopedRoute('standard_messages_index'),
+      },
+      {
+        name: 'Settings Templates',
+        label: t('SIDEBAR.WHATSAPP_TEMPLATES'),
+        icon: 'i-lucide-layout-template',
+        to: accountScopedRoute('settings_templates'),
+      },
+      {
+        name: 'Settings Labels',
+        label: t('SIDEBAR.LABELS'),
+        icon: 'i-lucide-tags',
+        to: accountScopedRoute('labels_list'),
+      },
+      {
+        name: 'Settings Custom Attributes',
+        label: t('SIDEBAR.CUSTOM_ATTRIBUTES'),
+        icon: 'i-lucide-code',
+        to: accountScopedRoute('attributes_list'),
+      },
+      {
+        name: 'Settings Automation',
+        label: t('SIDEBAR.AUTOMATION'),
+        icon: 'i-lucide-repeat',
+        to: accountScopedRoute('automation_list'),
+      },
+      {
+        name: 'Settings Agent Bots',
+        label: t('SIDEBAR.AGENT_BOTS'),
+        icon: 'i-lucide-bot',
+        to: accountScopedRoute('agent_bots'),
+      },
+      {
+        name: 'Settings Copilot',
+        label: t('SIDEBAR.COPILOT'),
+        icon: 'i-woot-captain',
+        to: accountScopedRoute('copilot_settings_index'),
+      },
+      {
+        name: 'Settings Macros',
+        label: t('SIDEBAR.MACROS'),
+        icon: 'i-lucide-toy-brick',
+        to: accountScopedRoute('macros_wrapper'),
+      },
+      {
+        name: 'Settings Canned Responses',
+        label: t('SIDEBAR.CANNED_RESPONSES'),
+        icon: 'i-lucide-message-square-quote',
+        to: accountScopedRoute('canned_list'),
+      },
+      {
+        name: 'Settings Appearance',
+        label: t('APPEARANCE.SIDEBAR'),
+        icon: 'i-lucide-palette',
+        to: accountScopedRoute('settings_appearance'),
+      },
+      {
+        name: 'Settings Pause Reasons',
+        label: t('AGENT_PAUSE.REASONS.SIDEBAR'),
+        icon: 'i-lucide-coffee',
+        to: accountScopedRoute('pause_reasons_list'),
+      },
+      {
+        name: 'Settings Integrations',
+        label: t('INTEGRATION_HUB.SIDEBAR'),
+        icon: 'i-lucide-blocks',
+        to: accountScopedRoute('settings_integration_hub'),
+      },
+      {
+        name: 'Settings Data',
+        label: t('SIDEBAR.DATA'),
+        icon: 'i-lucide-database',
+        to: accountScopedRoute('settings_data_imports'),
+      },
+      {
+        name: 'Settings Audit Logs',
+        label: t('SIDEBAR.AUDIT_LOGS'),
+        icon: 'i-lucide-briefcase',
+        to: accountScopedRoute('auditlogs_list'),
+      },
+      {
+        name: 'Settings Custom Roles',
+        label: t('SIDEBAR.CUSTOM_ROLES'),
+        icon: 'i-lucide-shield-plus',
+        to: accountScopedRoute('custom_roles_list'),
+      },
+      {
+        name: 'Settings Sla',
+        label: t('SIDEBAR.SLA'),
+        icon: 'i-lucide-clock-alert',
+        to: accountScopedRoute('sla_list'),
+      },
+      {
+        name: 'Conversation Workflow',
+        label: t('SIDEBAR.CONVERSATION_WORKFLOW'),
+        icon: 'i-lucide-workflow',
+        to: accountScopedRoute('conversation_workflow_index'),
+      },
+      {
+        name: 'Settings Security',
+        label: t('SIDEBAR.SECURITY'),
+        icon: 'i-lucide-shield',
+        to: accountScopedRoute('security_settings_index'),
+      },
+      {
+        name: 'Settings Billing',
+        label: t('SIDEBAR.BILLING'),
+        icon: 'i-lucide-credit-card',
+        to: accountScopedRoute('billing_settings_index'),
+      },
+    ],
     {
       name: 'Novidades',
       label: t('NOVIDADES.SIDEBAR'),
@@ -1069,7 +1066,31 @@ const menuItems = computed(() => {
   ];
 });
 
-const functionEntries = computed(() => flattenMenuItems(menuItems.value));
+const sidebarSections = computed(() => buildSidebarSections(menuItems.value));
+
+// Open groups are kept per agent; until the agent folds or opens one, the defaults show
+const openSections = computed(
+  () => uiSettings.value.sidebar_open_sections || DEFAULT_OPEN_SECTIONS
+);
+
+const toggleSection = key => {
+  const open = openSections.value;
+  updateUISettings({
+    sidebar_open_sections: open.includes(key)
+      ? open.filter(openKey => openKey !== key)
+      : [...open, key],
+  });
+};
+
+// The function search shows each page under its group ("Administração › Atendentes")
+const functionEntries = computed(() =>
+  flattenMenuItems(
+    sidebarSections.value.map(section => ({
+      label: t(`SIDEBAR_SECTIONS.${section.key}`),
+      children: section.groups.flatMap(group => group.items),
+    }))
+  )
+);
 </script>
 
 <template>
@@ -1223,10 +1244,14 @@ const functionEntries = computed(() => flattenMenuItems(menuItems.value));
         class="flex flex-col gap-1 m-0 list-none min-w-0"
         :class="{ 'items-center': isEffectivelyCollapsed }"
       >
-        <SidebarGroup
-          v-for="item in menuItems"
-          :key="item.name"
-          v-bind="item"
+        <SidebarSection
+          v-for="section in sidebarSections"
+          :key="section.key"
+          :section-key="section.key"
+          :color="section.color"
+          :groups="section.groups"
+          :is-open="openSections.includes(section.key)"
+          @toggle="toggleSection(section.key)"
         />
         <SidebarPhoneShortcut
           v-if="hasSoftphone"
