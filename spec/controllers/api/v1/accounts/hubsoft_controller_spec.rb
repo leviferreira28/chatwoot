@@ -146,8 +146,18 @@ RSpec.describe 'HubSoft API', type: :request do
     expect(response.parsed_body['payload']).to eq([{ 'id' => 109, 'name' => 'SEM ACESSO A INTERNET' }])
   end
 
+  def stub_ticket_checks(pending: [])
+    stub_request(:get, "#{base}/api/v1/integracao/configuracao/tipo_atendimento")
+      .to_return(status: 200, body: { tipos_atendimento: [{ id_tipo_atendimento: 109, descricao: 'SEM ACESSO A INTERNET' }] }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+    stub_request(:get, "#{base}/api/v1/integracao/cliente/atendimento")
+      .with(query: hash_including(busca: 'id_cliente_servico', termo_busca: '11000', apenas_pendente: 'sim'))
+      .to_return(status: 200, body: { status: 'success', atendimentos: pending }.to_json, headers: { 'Content-Type' => 'application/json' })
+  end
+
   it 'opens a ticket with a service order for the conversation contact and records the protocol' do
     contact.update!(name: 'Maria Silva')
+    stub_ticket_checks
     request = stub_request(:post, "#{base}/api/v1/integracao/atendimento")
               .with(body: { id_cliente_servico: '11000', id_tipo_atendimento: 109, descricao: 'Sem internet desde ontem',
                             nome: 'Maria Silva', telefone: '75992511474', abrir_os: true }.to_json)
@@ -162,6 +172,40 @@ RSpec.describe 'HubSoft API', type: :request do
     expect(request).to have_been_requested
     expect(response.parsed_body).to eq('message' => 'Atendimento aberto. Protocolo: 2026120901', 'protocol' => '2026120901')
     expect(conversation.messages.activity.last.content).to include('2026120901')
+  end
+
+  it 'does not open a second ticket while one of the same type is pending on the service' do
+    stub_ticket_checks(pending: [{ protocolo: '2026120801', tipo_atendimento: 'Sem acesso a internet' }])
+    request = stub_request(:post, "#{base}/api/v1/integracao/atendimento")
+
+    post "#{url}/create_ticket",
+         params: { service_id: 11_000, ticket_type_id: 109, description: 'Sem internet', conversation_id: conversation.display_id },
+         headers: agent.create_new_auth_token, as: :json
+
+    expect(request).not_to have_been_requested
+    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response.parsed_body['error']).to eq('Ticket 2026120801 is already open for this reason')
+  end
+
+  it 'registers a ticket already closed, with the resolved status and no service order' do
+    contact.update!(name: 'Maria Silva')
+    stub_ticket_checks
+    stub_request(:get, "#{base}/api/v1/integracao/configuracao/status_atendimento")
+      .to_return(status: 200, body: { status_atendimento: [{ id_atendimento_status: 22, prefixo: 'pendente' },
+                                                           { id_atendimento_status: 24, prefixo: 'resolvido' }] }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+    request = stub_request(:post, "#{base}/api/v1/integracao/atendimento")
+              .with(body: hash_including('id_atendimento_status' => 24, 'parametros_fechamento' => hash_including('descricao_fechamento')))
+              .to_return(status: 200, headers: { 'Content-Type' => 'application/json' },
+                         body: { status: 'success', atendimento: { protocolo: '2026121201', tipo_atendimento: 'SEM ACESSO A INTERNET' } }.to_json)
+
+    post "#{url}/create_ticket", params: { service_id: 11_000, ticket_type_id: 109, description: 'Dúvida resolvida', closed: true, open_order: true,
+                                           conversation_id: conversation.display_id },
+                                 headers: agent.create_new_auth_token, as: :json
+
+    expect(request).to have_been_requested
+    expect(WebMock).not_to have_requested(:post, "#{base}/api/v1/integracao/atendimento").with(body: hash_including('abrir_os' => true))
+    expect(conversation.messages.activity.last.content).to include('2026121201', 'already closed')
   end
 
   it 'requires the conversation to open a ticket' do

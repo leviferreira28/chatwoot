@@ -73,7 +73,8 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
     result = Hubsoft::OpenTicketService.new(
       client: client, user: Current.user, conversation: @conversation, service_id: params.require(:service_id).to_i,
       ticket_type_id: params[:ticket_type_id].presence&.to_i, description: params.require(:description),
-      open_order: ActiveModel::Type::Boolean.new.cast(params[:open_order]) || false
+      open_order: ActiveModel::Type::Boolean.new.cast(params[:open_order]) || false,
+      closed: ActiveModel::Type::Boolean.new.cast(params[:closed]) || false
     ).perform
     render json: result
   end

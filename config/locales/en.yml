@@ -857,6 +857,9 @@ en:
       invoice_not_found: 'The invoice is no longer open in HubSoft'
       no_pdf: 'HubSoft has no PDF for this invoice'
       pdf_download: 'Could not download the invoice PDF from HubSoft'
+      no_closed_status: 'HubSoft has no resolved or finished ticket status to register a closed ticket'
+      pending_ticket: 'Ticket %{protocol} is already open for this reason'
+      viability_address: 'Fill street, number, district, city and state to check coverage'
     test:
       success: 'Connected to HubSoft'
     trust_unlock:
@@ -871,6 +874,8 @@ en:
       done: 'Ticket opened, protocol %{protocol}'
       activity: '🎫 %{agent} opened HubSoft ticket %{protocol} (%{type}) for service %{service}'
       activity_with_order: '🎫 %{agent} opened HubSoft ticket %{protocol} (%{type}) with a service order for service %{service}'
+      activity_closed: '📝 %{agent} registered the already closed ticket %{protocol} (%{type}) in HubSoft for service %{service}'
+      closing_description: 'Registered and closed in KzChat by %{agent}'
   media_backup:
     errors:
       endpoint: 'Use the S3 endpoint address starting with https://'

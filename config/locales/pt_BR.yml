@@ -851,6 +851,9 @@ pt_BR:
       invoice_not_found: 'A fatura não está mais em aberto no HubSoft'
       no_pdf: 'O HubSoft não tem PDF para esta fatura'
       pdf_download: 'Não foi possível baixar o PDF da fatura no HubSoft'
+      no_closed_status: 'O HubSoft não tem um status de atendimento resolvido ou finalizado para registrar o atendimento fechado'
+      pending_ticket: 'Já existe o chamado nº %{protocol} aberto para esse motivo'
+      viability_address: 'Preencha rua, número, bairro, cidade e estado para consultar a viabilidade'
     test:
       success: 'Conectado ao HubSoft'
     trust_unlock:
@@ -865,6 +868,8 @@ pt_BR:
       done: 'Atendimento aberto, protocolo %{protocol}'
       activity: '🎫 %{agent} abriu o atendimento %{protocol} (%{type}) no HubSoft para o serviço %{service}'
       activity_with_order: '🎫 %{agent} abriu o atendimento %{protocol} (%{type}) com ordem de serviço no HubSoft para o serviço %{service}'
+      activity_closed: '📝 %{agent} registrou o atendimento %{protocol} (%{type}) já fechado no HubSoft para o serviço %{service}'
+      closing_description: 'Registrado e fechado pelo KzChat por %{agent}'
   media_backup:
     errors:
       endpoint: 'Use o endereço do endpoint S3 começando com https://'

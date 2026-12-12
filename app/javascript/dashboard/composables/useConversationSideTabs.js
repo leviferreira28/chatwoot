@@ -58,6 +58,11 @@ export function useConversationSideTabs() {
             icon: 'i-lucide-wifi',
             label: t('CONVERSATION_SIDE_TABS.NETWORK'),
           },
+          {
+            key: HUBSOFT_SECTIONS.LEAD,
+            icon: 'i-lucide-radar',
+            label: t('CONVERSATION_SIDE_TABS.LEAD'),
+          },
         ]
       : []),
   ]);

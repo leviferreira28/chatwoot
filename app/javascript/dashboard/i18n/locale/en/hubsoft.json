@@ -86,6 +86,46 @@
     "SUMMARIZE_CONVERSATION": "Summarize with AI",
     "SUMMARY_ERROR": "Could not summarize the conversation",
     "MANY_CUSTOMERS": "{count} registrations with this number: pick the customer and the service",
-    "CUSTOMER": "Customer"
+    "CUSTOMER": "Customer",
+    "OPEN_CLOSED": "Open already closed (record only)",
+    "CREATE_CLOSED_TICKET": "Register closed ticket",
+    "CONNECTION_LOG": {
+      "BUTTON": "Connection log",
+      "EMPTY": "No connections in the last 30 days",
+      "TOTALS": "{count} connections · ↓ {download} · ↑ {upload}",
+      "ONLINE": "Online",
+      "ENDED": "Until {at}",
+      "TRAFFIC": "↓ {download} · ↑ {upload}"
+    },
+    "RECEIPTS": {
+      "BUTTON": "Payment receipts",
+      "EMPTY": "No payments in the last 6 months",
+      "PAID_ON": "Paid on {date}",
+      "CHARGE": "{description} (due {due}): {amount}",
+      "NUMBER": "Receipt {number}"
+    },
+    "LEAD": {
+      "TITLE": "Coverage",
+      "DESCRIPTION": "Check whether the network reaches someone who is not a customer yet.",
+      "MODES": {
+        "LOCATION": "Location",
+        "ADDRESS": "Address"
+      },
+      "USE_SHARED": "Use the location the customer sent",
+      "REQUEST_LOCATION": "Ask the customer for the location",
+      "LOCATION_REQUESTED": "Location request sent",
+      "COORDINATES": "Latitude, longitude",
+      "ADDRESS": {
+        "ENDERECO": "Street",
+        "NUMERO": "Number",
+        "BAIRRO": "District",
+        "CIDADE": "City",
+        "ESTADO": "State"
+      },
+      "CHECK": "Check coverage",
+      "VIABLE": "Covered: there is a free port nearby",
+      "NOT_VIABLE": "Not covered: no free port within 250 m",
+      "BOX": "{name}: {distance}, {available} free ports"
+    }
   }
 }

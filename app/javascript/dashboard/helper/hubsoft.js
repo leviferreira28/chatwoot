@@ -11,6 +11,7 @@ export const HUBSOFT_SECTIONS = Object.freeze({
   FINANCE: 'finance',
   SUPPORT: 'support',
   NETWORK: 'network',
+  LEAD: 'lead',
 });
 // Conversation attribute with the HubSoft service (id_cliente_servico) in question
 export const SELECTED_SERVICE_ATTRIBUTE = 'hubsoft_servico_id';

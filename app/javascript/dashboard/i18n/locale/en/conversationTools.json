@@ -4,7 +4,8 @@
     "CUSTOMER": "Customer",
     "FINANCE": "Finance",
     "SUPPORT": "Support",
-    "NETWORK": "Network"
+    "NETWORK": "Network",
+    "LEAD": "Lead"
   },
   "CONVERSATION_TIMER": {
     "ELAPSED": "Elapsed time",

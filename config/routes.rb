@@ -206,6 +206,13 @@ Rails.application.routes.draw do
               post :send_invoice_pdf
             end
           end
+          resources :hubsoft_reports, only: [] do
+            collection do
+              get :connection_log
+              get :receipts
+              post :viability
+            end
+          end
           resource :copilot_setting, only: [:show, :update]
           resource :transcription_setting, only: [:show, :update]
           resources :quick_conversations, only: [:create]

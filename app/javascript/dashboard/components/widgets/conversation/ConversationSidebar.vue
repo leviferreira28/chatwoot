@@ -2,6 +2,8 @@
 import { computed, onBeforeUnmount, watch } from 'vue';
 import ContactPanel from 'dashboard/routes/dashboard/conversation/ContactPanel.vue';
 import HubsoftPanel from 'dashboard/components-next/hubsoft/HubsoftPanel.vue';
+import HubsoftLead from 'dashboard/components-next/hubsoft/HubsoftLead.vue';
+import { HUBSOFT_SECTIONS } from 'dashboard/helper/hubsoft';
 import {
   CONTACT_TAB,
   useConversationSideTabs,
@@ -75,6 +77,11 @@ onBeforeUnmount(closeContactPanel);
         v-if="activeSideTab === CONTACT_TAB"
         :conversation-id="currentChat.id"
         :inbox-id="currentChat.inbox_id"
+      />
+      <HubsoftLead
+        v-else-if="activeSideTab === HUBSOFT_SECTIONS.LEAD"
+        class="w-full"
+        :conversation-id="currentChat.id"
       />
       <HubsoftPanel
         v-else

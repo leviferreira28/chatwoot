@@ -86,6 +86,46 @@
     "SUMMARIZE_CONVERSATION": "Resumo com IA",
     "SUMMARY_ERROR": "Não foi possível resumir o atendimento",
     "MANY_CUSTOMERS": "{count} cadastros com este número: escolha o cliente e o serviço",
-    "CUSTOMER": "Cliente"
+    "CUSTOMER": "Cliente",
+    "OPEN_CLOSED": "Abrir já fechado (só registro)",
+    "CREATE_CLOSED_TICKET": "Registrar atendimento fechado",
+    "CONNECTION_LOG": {
+      "BUTTON": "Extrato de conexão",
+      "EMPTY": "Nenhuma conexão nos últimos 30 dias",
+      "TOTALS": "{count} conexões · ↓ {download} · ↑ {upload}",
+      "ONLINE": "Conectado",
+      "ENDED": "Até {at}",
+      "TRAFFIC": "↓ {download} · ↑ {upload}"
+    },
+    "RECEIPTS": {
+      "BUTTON": "Recibos de pagamento",
+      "EMPTY": "Nenhum pagamento nos últimos 6 meses",
+      "PAID_ON": "Pago em {date}",
+      "CHARGE": "{description} (venc. {due}): {amount}",
+      "NUMBER": "Recibo {number}"
+    },
+    "LEAD": {
+      "TITLE": "Viabilidade",
+      "DESCRIPTION": "Confira se a rede da KzNet chega ao endereço de quem ainda não é cliente.",
+      "MODES": {
+        "LOCATION": "Localização",
+        "ADDRESS": "Endereço"
+      },
+      "USE_SHARED": "Usar a localização enviada pelo cliente",
+      "REQUEST_LOCATION": "Pedir a localização ao cliente",
+      "LOCATION_REQUESTED": "Pedido de localização enviado",
+      "COORDINATES": "Latitude, longitude",
+      "ADDRESS": {
+        "ENDERECO": "Rua",
+        "NUMERO": "Número",
+        "BAIRRO": "Bairro",
+        "CIDADE": "Cidade",
+        "ESTADO": "UF"
+      },
+      "CHECK": "Consultar viabilidade",
+      "VIABLE": "Tem viabilidade: há porta livre perto",
+      "NOT_VIABLE": "Sem viabilidade: nenhuma porta livre num raio de 250 m",
+      "BOX": "{name}: {distance}, {available} portas livres"
+    }
   }
 }

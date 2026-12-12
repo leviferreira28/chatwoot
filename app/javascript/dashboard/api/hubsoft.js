@@ -37,6 +37,7 @@ class HubsoftAPI extends ApiClient {
     ticketTypeId,
     description,
     openOrder,
+    closed,
     conversationId,
   }) {
     return axios.post(`${this.url}/create_ticket`, {
@@ -44,8 +45,31 @@ class HubsoftAPI extends ApiClient {
       ticket_type_id: ticketTypeId,
       description,
       open_order: openOrder,
+      closed,
       conversation_id: conversationId,
     });
+  }
+
+  // Lookups of the side tabs (Api::V1::Accounts::HubsoftReportsController)
+  connectionLog(login) {
+    return axios.get(`${this.reportsUrl}/connection_log`, {
+      params: { login },
+    });
+  }
+
+  receipts(customerId) {
+    return axios.get(`${this.reportsUrl}/receipts`, {
+      params: { customer_id: customerId },
+    });
+  }
+
+  // { address: { endereco, numero, bairro, cidade, estado } } or { latitude, longitude }
+  viability(query) {
+    return axios.post(`${this.reportsUrl}/viability`, query);
+  }
+
+  get reportsUrl() {
+    return this.url.replace(/hubsoft$/, 'hubsoft_reports');
   }
 
   sendInvoicePdf({ serviceId, invoiceId, conversationId, caption }) {

@@ -4,7 +4,8 @@
     "CUSTOMER": "Cliente",
     "FINANCE": "Financeiro",
     "SUPPORT": "Suporte",
-    "NETWORK": "Rede"
+    "NETWORK": "Rede",
+    "LEAD": "Lead"
   },
   "CONVERSATION_TIMER": {
     "ELAPSED": "Tempo decorrido",

@@ -15,6 +15,7 @@ import HubsoftInvoices from './HubsoftInvoices.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import HubsoftSupport from './HubsoftSupport.vue';
 import HubsoftConnection from './HubsoftConnection.vue';
+import HubsoftReceipts from './HubsoftReceipts.vue';
 
 // HubSoft data next to the conversation, one section per tab of the side bar
 // (customer, finance, support, network). The customer is looked up once per
@@ -293,11 +294,13 @@ watch(
       </dl>
 
       <template v-else-if="currentService">
-        <HubsoftInvoices
-          v-if="section === HUBSOFT_SECTIONS.FINANCE"
-          :service="currentService"
-          :conversation-id="conversationId"
-        />
+        <template v-if="section === HUBSOFT_SECTIONS.FINANCE">
+          <HubsoftInvoices
+            :service="currentService"
+            :conversation-id="conversationId"
+          />
+          <HubsoftReceipts :customer-id="customer.id" />
+        </template>
         <HubsoftSupport
           v-else-if="section === HUBSOFT_SECTIONS.SUPPORT"
           :service="currentService"

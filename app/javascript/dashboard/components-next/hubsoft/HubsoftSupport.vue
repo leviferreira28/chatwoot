@@ -8,6 +8,7 @@ import TasksAPI from 'dashboard/api/captain/tasks';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import HubsoftConnection from './HubsoftConnection.vue';
+import HubsoftConnectionLog from './HubsoftConnectionLog.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import CustomerRecurrence from 'dashboard/components-next/Conversation/recurrence/CustomerRecurrence.vue';
 
@@ -33,6 +34,8 @@ const ticketTypes = ref([]);
 const ticketTypeId = ref(null);
 const description = ref('');
 const openOrder = ref(false);
+// Only a record of the contact: opened already closed, never with a service order
+const closed = ref(false);
 const isCreating = ref(false);
 const tickets = ref([]);
 const isLoadingTickets = ref(false);
@@ -121,12 +124,14 @@ const createTicket = async () => {
       serviceId: props.service.id,
       ticketTypeId: ticketTypeId.value,
       description: description.value.trim(),
-      openOrder: openOrder.value,
+      openOrder: closed.value ? false : openOrder.value,
+      closed: closed.value,
       conversationId: props.conversationId,
     });
     useAlert(response.data.message, HUBSOFT_RESULT_ALERT);
     description.value = '';
     openOrder.value = false;
+    closed.value = false;
     activeTab.value = TABS.HISTORY;
     loadTickets();
   } catch (error) {
@@ -160,6 +165,7 @@ watch(activeTab, tab => {
   <div class="flex flex-col gap-3">
     <CustomerRecurrence :conversation-id="conversationId" />
     <HubsoftConnection :service="service" />
+    <HubsoftConnectionLog v-if="service.login" :login="service.login" />
     <div class="flex items-center gap-2">
       <Button
         :label="$t('HUBSOFT.REBOOT_CPE')"
@@ -247,12 +253,23 @@ watch(activeTab, tab => {
           />
         </label>
         <label class="flex items-center gap-2 text-label-small text-n-slate-12">
+          <input v-model="closed" type="checkbox" class="!m-0" />
+          {{ $t('HUBSOFT.OPEN_CLOSED') }}
+        </label>
+        <label
+          v-if="!closed"
+          class="flex items-center gap-2 text-label-small text-n-slate-12"
+        >
           <input v-model="openOrder" type="checkbox" class="!m-0" />
           {{ $t('HUBSOFT.OPEN_ORDER') }}
         </label>
         <Button
           type="submit"
-          :label="$t('HUBSOFT.CREATE_TICKET')"
+          :label="
+            closed
+              ? $t('HUBSOFT.CREATE_CLOSED_TICKET')
+              : $t('HUBSOFT.CREATE_TICKET')
+          "
           icon="i-lucide-ticket-plus"
           :is-loading="isCreating"
           :disabled="!description.trim()"
