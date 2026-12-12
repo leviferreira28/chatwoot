@@ -44,4 +44,38 @@ describe('interactiveMessage', () => {
       },
     });
   });
+
+  it('builds a location request from the body alone, as the ⋮ menu sends it', () => {
+    expect(
+      buildInteractivePayload('location_request', {
+        body: 'Envie sua localização',
+      })
+    ).toEqual({
+      content: 'Envie sua localização',
+      contentType: 'text',
+      contentAttributes: { kz_interactive: { type: 'location_request' } },
+    });
+  });
+
+  it('builds a store location without an address', () => {
+    expect(
+      buildInteractivePayload('location', {
+        latitude: -12.97,
+        longitude: -38.5,
+        name: 'Loja Centro',
+      })
+    ).toEqual({
+      content: 'Loja Centro',
+      contentType: 'text',
+      contentAttributes: {
+        kz_interactive: {
+          type: 'location',
+          latitude: -12.97,
+          longitude: -38.5,
+          name: 'Loja Centro',
+          address: '',
+        },
+      },
+    });
+  });
 });

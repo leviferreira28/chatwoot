@@ -51,26 +51,41 @@ export const buildInteractivePayload = (type, form) => {
       contentAttributes: { items },
     };
   }
-  const interactiveByType = {
-    cta_url: { type, label: form.label.trim(), url: form.url.trim() },
-    location: {
-      type,
-      latitude: form.latitude,
-      longitude: form.longitude,
-      name: form.name.trim(),
-      address: form.address.trim(),
-    },
-    location_request: { type },
-  };
-  const locationText = [form.name.trim(), form.address.trim()]
-    .filter(Boolean)
-    .join(' - ');
+  // Each type reads only its own fields: the ⋮ menu sends a location request with a body only
+  if (type === 'cta_url') {
+    return {
+      content: form.body.trim(),
+      contentType: 'text',
+      contentAttributes: {
+        kz_interactive: {
+          type,
+          label: form.label.trim(),
+          url: form.url.trim(),
+        },
+      },
+    };
+  }
+  if (type === 'location_request') {
+    return {
+      content: form.body.trim(),
+      contentType: 'text',
+      contentAttributes: { kz_interactive: { type } },
+    };
+  }
+  const name = (form.name || '').trim();
+  const address = (form.address || '').trim();
+  const locationText = [name, address].filter(Boolean).join(' - ');
   return {
-    content:
-      type === 'location'
-        ? locationText || `${form.latitude}, ${form.longitude}`
-        : form.body.trim(),
+    content: locationText || `${form.latitude}, ${form.longitude}`,
     contentType: 'text',
-    contentAttributes: { kz_interactive: interactiveByType[type] },
+    contentAttributes: {
+      kz_interactive: {
+        type,
+        latitude: form.latitude,
+        longitude: form.longitude,
+        name,
+        address,
+      },
+    },
   };
 };

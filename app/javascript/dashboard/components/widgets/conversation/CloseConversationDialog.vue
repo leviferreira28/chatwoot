@@ -7,6 +7,7 @@ import ConversationApi from 'dashboard/api/inbox/conversation';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
 import { useMapGetter } from 'dashboard/composables/store';
+import { useAccount } from 'dashboard/composables/useAccount';
 import {
   greetingPeriod,
   renderStandardMessage,
@@ -19,7 +20,8 @@ import { allowedCloseModes } from 'dashboard/helper/closeModes';
 // administrator allowed them (Configurações > Fluxo de conversas).
 const { t } = useI18n();
 const { isAdmin } = useAdmin();
-const currentAccount = useMapGetter('getCurrentAccount');
+// The account record with its settings; the login's account list has no settings
+const { currentAccount } = useAccount();
 const currentUser = useMapGetter('getCurrentUser');
 
 // The account's closing message (Mensagens padrão), or the built-in one

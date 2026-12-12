@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useMapGetter } from 'dashboard/composables/store';
+import { useAccount } from 'dashboard/composables/useAccount';
 import { MESSAGE_TYPE } from 'shared/constants/messages';
 import {
   greetingPeriod,
@@ -19,7 +20,8 @@ const props = defineProps({
 const emit = defineEmits(['send', 'edit']);
 
 const { t } = useI18n();
-const currentAccount = useMapGetter('getCurrentAccount');
+// The account record with its settings; the login's account list has no settings
+const { currentAccount } = useAccount();
 const currentUser = useMapGetter('getCurrentUser');
 
 const template = computed(

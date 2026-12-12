@@ -3,7 +3,7 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { vOnClickOutside } from '@vueuse/components';
 import { useAlert } from 'dashboard/composables';
-import { useMapGetter } from 'dashboard/composables/store';
+import { useAccount } from 'dashboard/composables/useAccount';
 import ConversationToolsAPI from 'dashboard/api/conversationTools';
 import NextButton from 'dashboard/components-next/button/Button.vue';
 import ContactCardDialog from './ContactCardDialog.vue';
@@ -16,7 +16,8 @@ const props = defineProps({
 });
 
 const { t } = useI18n();
-const currentAccount = useMapGetter('getCurrentAccount');
+// The account record with its settings; the login's account list has no settings
+const { currentAccount } = useAccount();
 
 const isOpen = ref(false);
 const isSending = ref(false);

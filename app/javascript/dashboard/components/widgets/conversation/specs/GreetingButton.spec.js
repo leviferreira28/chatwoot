@@ -7,11 +7,12 @@ const state = {
 };
 vi.mock('dashboard/composables/store', async () => {
   const { computed } = await import('vue');
+  return { useMapGetter: () => computed(() => state.user) };
+});
+vi.mock('dashboard/composables/useAccount', async () => {
+  const { computed } = await import('vue');
   return {
-    useMapGetter: key =>
-      computed(() =>
-        key === 'getCurrentAccount' ? state.account : state.user
-      ),
+    useAccount: () => ({ currentAccount: computed(() => state.account) }),
   };
 });
 
