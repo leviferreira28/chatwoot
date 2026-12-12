@@ -116,15 +116,22 @@ const copyConversationId = async () => {
 <template>
   <div
     ref="conversationHeader"
-    class="flex flex-col gap-3 items-center justify-between flex-1 w-full min-w-0 xl:flex-row px-3 pt-3 pb-2 h-24 xl:h-12"
+    class="flex flex-col gap-2 items-center justify-between flex-1 w-full min-w-0 xl:flex-row px-3 pt-2 pb-2 xl:pt-3 xl:h-12"
   >
+    <!-- On small screens "Voltar" gets its own line above the contact, as in ZPRO -->
+    <BackButton
+      v-if="showBackButton"
+      :back-url="backButtonUrl"
+      compact
+      class="self-start xl:hidden"
+    />
     <div
       class="flex items-center justify-start w-full xl:w-auto max-w-full min-w-0 xl:flex-1"
     >
       <BackButton
         v-if="showBackButton"
         :back-url="backButtonUrl"
-        class="me-2"
+        class="me-2 max-xl:hidden"
       />
       <Avatar
         :name="currentContact.name"

@@ -171,5 +171,8 @@
     "NOTE": "Ao iniciar uma conversa digitando o número, celulares de DDD 31 em diante são salvos sem o 9 a mais, que é como o WhatsApp os conhece (75 99251-1474 vira 75 9251-1474). O atendente vê o aviso e pode manter o número original. As ligações pelo ramal continuam com o 9.",
     "SAVED": "Filtro do 9º dígito salvo",
     "ERROR": "Não foi possível salvar o filtro"
+  },
+  "AGENT_TOP_BAR": {
+    "OPEN_MENU": "Abrir menu"
   }
 }

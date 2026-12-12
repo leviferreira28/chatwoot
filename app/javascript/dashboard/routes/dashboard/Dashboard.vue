@@ -179,7 +179,10 @@ export default {
     />
 
     <div class="flex flex-col flex-1 h-full w-full min-w-0 min-h-0">
-      <AgentTopBar v-if="!showUpgradePage" />
+      <AgentTopBar
+        v-if="!showUpgradePage"
+        @toggle-sidebar="toggleMobileSidebar"
+      />
       <main
         class="relative flex flex-1 w-full min-h-0 px-0 overflow-hidden bg-n-surface-1"
       >
@@ -196,10 +199,6 @@ export default {
         <template v-if="!showUpgradePage">
           <router-view />
           <CopilotLauncher />
-          <MobileSidebarLauncher
-            :is-mobile-sidebar-open="isMobileSidebarOpen"
-            @toggle="toggleMobileSidebar"
-          />
           <CopilotContainer />
           <AgentPauseOverlay />
           <GuidedTour />

@@ -171,5 +171,8 @@
     "NOTE": "When a conversation is started by typing the number, mobiles of area code 31 and up are saved without the extra nine, as WhatsApp knows them (75 99251-1474 becomes 75 9251-1474). The agent sees a notice and can keep the original number. Phone calls keep the nine.",
     "SAVED": "Ninth digit filter saved",
     "ERROR": "Could not save the filter"
+  },
+  "AGENT_TOP_BAR": {
+    "OPEN_MENU": "Open menu"
   }
 }

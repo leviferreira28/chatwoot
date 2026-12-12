@@ -12,6 +12,7 @@ import QuickConversationDialog from 'dashboard/components/widgets/conversation/t
 
 // Bar above every dashboard page with the agent's shortcuts: a new conversation by number
 // on the left; pause, phone and chat on the right
+const emit = defineEmits(['toggleSidebar']);
 const { openStartDialog } = useAgentPause();
 const { startTour } = useGuidedTour();
 const quickConversationDialog = ref(null);
@@ -64,6 +65,15 @@ const toggleChat = () => {
   <header
     class="flex flex-shrink-0 items-center justify-end gap-1 h-11 px-3 border-b border-n-weak bg-n-surface-1"
   >
+    <!-- On small screens the menu opens from here, as in ZPRO, instead of a floating button -->
+    <button
+      type="button"
+      class="grid place-content-center h-8 w-9 rounded-xl text-n-slate-12 hover:bg-n-alpha-2 md:hidden"
+      :aria-label="$t('AGENT_TOP_BAR.OPEN_MENU')"
+      @click="emit('toggleSidebar')"
+    >
+      <span class="i-lucide-menu size-5" />
+    </button>
     <button
       v-tooltip.bottom="$t('CONVERSATION_TOOLS.QUICK_START.TITLE')"
       type="button"
