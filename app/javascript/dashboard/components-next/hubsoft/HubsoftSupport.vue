@@ -23,6 +23,10 @@ const props = defineProps({
     type: [Number, String],
     required: true,
   },
+  customerPhones: {
+    type: Array,
+    default: () => [],
+  },
 });
 
 const TABS = { NEW: 'new', HISTORY: 'history' };
@@ -163,7 +167,10 @@ watch(activeTab, tab => {
 
 <template>
   <div class="flex flex-col gap-3">
-    <CustomerRecurrence :conversation-id="conversationId" />
+    <CustomerRecurrence
+      :conversation-id="conversationId"
+      :phones="customerPhones"
+    />
     <HubsoftConnection :service="service" />
     <HubsoftConnectionLog v-if="service.login" :login="service.login" />
     <div class="flex items-center gap-2">

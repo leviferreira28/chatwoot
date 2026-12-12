@@ -92,10 +92,11 @@ class ConversationToolsAPI extends ApiClient {
     });
   }
 
-  // Other conversations of the same phone number in the last days
-  recurrence(conversationId, days) {
+  // Other conversations of the same phone number in the last days, and of the other
+  // phones of the selected HubSoft customer
+  recurrence(conversationId, days, phones = []) {
     return axios.get(`${this.url}/${conversationId}/recurrence`, {
-      params: { days },
+      params: { days, phones },
     });
   }
 

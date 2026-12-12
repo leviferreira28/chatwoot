@@ -155,7 +155,7 @@
       "TITLE": "Painel do cliente",
       "TEXT": "Contato: dados e histórico do contato.\nCliente: cadastro no HubSoft e escolha do serviço.\nFinanceiro: faturas, boleto, PIX e promessa de pagamento.\nSuporte: recorrência, conexão, reinício da CPE e chamados.\nRede: situação da conexão do cliente."
     },
-    "RECURRENCE": "Quantos outros atendimentos este número teve no período escolhido, em qualquer canal. A cor sobe de verde para vermelho conforme o cliente volta mais vezes. Clique no total para ver a lista.",
+    "RECURRENCE": "Quantos outros atendimentos este número teve no período escolhido, em qualquer canal, somando os outros telefones do cliente selecionado no HubSoft. A cor sobe de verde para vermelho conforme o cliente volta mais vezes. Clique no total para ver a lista.",
     "CUSTOMER": "Cliente encontrado no HubSoft pelo telefone ou documento. Quando ele tem mais de um serviço, escolha o endereço do atendimento e clique em Selecionar serviço: as abas Financeiro, Suporte e Rede passam a usar esse serviço.",
     "INVOICES": {
       "TITLE": "Como enviar",

@@ -1,10 +1,13 @@
 # Recurrence of the customer: the other conversations from the same phone number in the
-# last days, so the agent sees at once a customer who keeps coming back.
+# last days, so the agent sees at once a customer who keeps coming back. With a HubSoft
+# customer selected, the phones of their registration count too (phones[]).
 class Api::V1::Accounts::Conversations::RecurrencesController < Api::V1::Accounts::Conversations::BaseController
   PERIODS = [8, 15, 30, 90].freeze
   DEFAULT_DAYS = 30
   LIST_LIMIT = 10
   BRAZIL_CODE = '55'.freeze
+  MAX_CUSTOMER_PHONES = 5
+  MIN_PHONE_DIGITS = 10
 
   def show
     days = (params[:days].presence || DEFAULT_DAYS).to_i
@@ -15,7 +18,7 @@ class Api::V1::Accounts::Conversations::RecurrencesController < Api::V1::Account
     conversations = recurring_conversations(days)
     render json: {
       days: days, count: conversations.count,
-      payload: conversations.limit(LIST_LIMIT).includes(:inbox).map { |conversation| present(conversation) }
+      payload: conversations.limit(LIST_LIMIT).includes(:inbox, :contact).map { |conversation| present(conversation) }
     }
   end
 
@@ -28,10 +31,21 @@ class Api::V1::Accounts::Conversations::RecurrencesController < Api::V1::Account
 
   # The same number can be saved with and without the mobile ninth digit
   def same_phone_contact_ids
-    phone = @conversation.contact&.phone_number
-    return [@conversation.contact_id] if phone.blank?
+    phones = [@conversation.contact&.phone_number, *customer_phones].compact_blank
+    return [@conversation.contact_id] if phones.empty?
 
-    Current.account.contacts.where(phone_number: phone_variants(phone)).pluck(:id) | [@conversation.contact_id]
+    variants = phones.flat_map { |phone| phone_variants(phone) }.uniq
+    Current.account.contacts.where(phone_number: variants).pluck(:id) | [@conversation.contact_id]
+  end
+
+  # HubSoft keeps national numbers ("(75) 99251-1474"); contacts keep +55 and the number
+  def customer_phones
+    Array(params.permit(phones: [])[:phones]).first(MAX_CUSTOMER_PHONES).filter_map do |phone|
+      digits = phone.to_s.delete('^0-9')
+      next if digits.length < MIN_PHONE_DIGITS
+
+      digits.length <= 11 ? "+#{BRAZIL_CODE}#{digits}" : "+#{digits}"
+    end
   end
 
   def phone_variants(phone)
@@ -48,7 +62,8 @@ class Api::V1::Accounts::Conversations::RecurrencesController < Api::V1::Account
   def present(conversation)
     {
       display_id: conversation.display_id, status: conversation.status,
-      created_at: conversation.created_at.to_i, inbox_name: conversation.inbox&.name
+      created_at: conversation.created_at.to_i, inbox_name: conversation.inbox&.name,
+      phone: conversation.contact&.phone_number
     }
   end
 end

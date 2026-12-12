@@ -245,6 +245,23 @@ RSpec.describe 'Conversation tools', type: :request do
       expect(response.parsed_body['count']).to eq(1)
     end
 
+    it 'counts the conversations of the other phones of the selected HubSoft customer' do
+      contact.update!(phone_number: '+5575992511474')
+      landline = create(:contact, account: account, phone_number: '+557532410000')
+      other_mobile = create(:contact, account: account, phone_number: '+557591112222')
+      create(:conversation, account: account, inbox: inbox, contact: landline, created_at: 2.days.ago)
+      create(:conversation, account: account, inbox: inbox, contact: other_mobile, created_at: 2.days.ago)
+
+      get url, params: { phones: ['(75) 3241-0000', '75 9111-2222'] }, headers: agent.create_new_auth_token
+
+      expect(response.parsed_body['count']).to eq(2)
+      expect(response.parsed_body['payload'].pluck('phone')).to contain_exactly('+557532410000', '+557591112222')
+
+      get url, headers: agent.create_new_auth_token
+
+      expect(response.parsed_body['count']).to eq(0)
+    end
+
     it 'accepts only the offered periods' do
       get url, params: { days: 7 }, headers: agent.create_new_auth_token
 

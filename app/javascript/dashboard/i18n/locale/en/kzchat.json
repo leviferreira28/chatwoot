@@ -155,7 +155,7 @@
       "TITLE": "Customer panel",
       "TEXT": "Contact: contact details and history.\nCustomer: HubSoft record and service choice.\nFinance: invoices, boleto, PIX and payment promise.\nSupport: recurrence, connection, CPE restart and tickets.\nNetwork: the customer's connection status."
     },
-    "RECURRENCE": "How many other conversations this number had in the chosen period, in any inbox. The color goes from green to red as the customer keeps coming back. Click the total to see the list.",
+    "RECURRENCE": "How many other conversations this number had in the chosen period, in any channel, adding the other phones of the customer selected in HubSoft. The color goes from green to red as the customer comes back more often. Click the total to see the list.",
     "CUSTOMER": "Customer found in HubSoft by phone or document. When they have more than one service, pick the address in question and click Select service: the Finance, Support and Network tabs then use that service.",
     "INVOICES": {
       "TITLE": "How to send",

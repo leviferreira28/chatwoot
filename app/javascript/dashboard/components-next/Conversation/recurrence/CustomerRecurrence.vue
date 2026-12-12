@@ -13,11 +13,16 @@ import {
 } from 'dashboard/helper/recurrence';
 
 // How many other conversations the customer's number had in the period (8, 15, 30 days
-// or 3 months), with a bar that goes from green to red as they pile up.
+// or 3 months), with a bar that goes from green to red as they pile up. The phones of the
+// selected HubSoft customer count too, so a customer who writes from another number shows.
 const props = defineProps({
   conversationId: {
     type: [Number, String],
     required: true,
+  },
+  phones: {
+    type: Array,
+    default: () => [],
   },
 });
 
@@ -37,7 +42,8 @@ const load = async () => {
   try {
     const { data } = await ConversationToolsAPI.recurrence(
       props.conversationId,
-      days.value
+      days.value,
+      props.phones
     );
     count.value = data.count;
     conversations.value = data.payload;
@@ -51,7 +57,9 @@ const load = async () => {
 const conversationLink = displayId =>
   frontendURL(`accounts/${accountId.value}/conversations/${displayId}`);
 
-watch([() => props.conversationId, days], load, { immediate: true });
+watch([() => props.conversationId, days, () => props.phones.join(',')], load, {
+  immediate: true,
+});
 </script>
 
 <template>
@@ -123,6 +131,9 @@ watch([() => props.conversationId, days], load, { immediate: true });
                   inbox: item.inbox_name,
                 })
               }}
+              <span v-if="item.phone" class="text-n-slate-11">
+                {{ item.phone }}
+              </span>
             </span>
             <span class="shrink-0 text-n-slate-11">
               {{ messageStamp(item.created_at, 'dd/MM/yy') }}

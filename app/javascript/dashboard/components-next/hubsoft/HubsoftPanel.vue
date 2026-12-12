@@ -305,6 +305,7 @@ watch(
           v-else-if="section === HUBSOFT_SECTIONS.SUPPORT"
           :service="currentService"
           :conversation-id="conversationId"
+          :customer-phones="customer.phones"
         />
         <HubsoftConnection
           v-else-if="section === HUBSOFT_SECTIONS.NETWORK"
