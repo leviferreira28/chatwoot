@@ -28,6 +28,24 @@ class Api::V1::Accounts::TeamHolidaysController < Api::V1::Accounts::BaseControl
     head :ok
   end
 
+  # Turns the automatic national holidays on (fills this year and the next) or off (removes
+  # the upcoming automatic ones)
+  def national
+    enabled = ActiveModel::Type::Boolean.new.cast(params.require(:enabled))
+    Current.account.update!(auto_national_holidays: enabled, national_holidays_years: [])
+    enabled ? Holidays::NationalFillService.new(account: Current.account).perform : remove_upcoming_automatic
+    index
+    render :index
+  end
+
+  # Cities of a state, for a municipal holiday; empty when IBGE can't be reached
+  def cities
+    state = params.require(:state).to_s.upcase
+    return render_could_not_create_error(I18n.t('teams.errors.holiday_state')) unless TeamHoliday::STATES.include?(state)
+
+    render json: { payload: Holidays::IbgeCities.for(state) || [] }
+  end
+
   private
 
   def holidays_scope
@@ -39,6 +57,10 @@ class Api::V1::Accounts::TeamHolidaysController < Api::V1::Accounts::BaseControl
   end
 
   def holiday_params
-    params.require(:team_holiday).permit(:name, :team_id, :all_day, :date, :starts_at, :ends_at)
+    params.require(:team_holiday).permit(:name, :team_id, :all_day, :date, :starts_at, :ends_at, :holiday_scope, :state, :city)
+  end
+
+  def remove_upcoming_automatic
+    holidays_scope.where(automatic: true, date: Date.current..).destroy_all
   end
 end

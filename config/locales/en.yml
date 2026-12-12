@@ -895,6 +895,7 @@ en:
       close_before_open: 'Closing time must be after opening time'
       invalid_timezone: 'Choose a valid time zone'
       holiday_end_before_start: 'The holiday must end after it starts'
+      holiday_state: 'Pick one of the Brazilian states'
       holiday_team_not_found: 'Team not found in this account'
   call_logs:
     errors:

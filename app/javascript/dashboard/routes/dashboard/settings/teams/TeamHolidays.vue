@@ -1,11 +1,14 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import { useStore, useMapGetter } from 'dashboard/composables/store';
 import TeamHolidaysAPI from 'dashboard/api/teamHolidays';
 import {
+  BRAZIL_STATES,
+  HOLIDAY_SCOPES,
   holidayPayload,
+  holidayPlace,
   holidayToForm,
   holidayWhenLabel,
 } from 'dashboard/helper/teamBusinessHours';
@@ -25,8 +28,13 @@ const { t } = useI18n();
 const store = useStore();
 const teams = useMapGetter('teams/getTeams');
 
+const DEFAULT_STATE = 'BA';
+
 const emptyForm = () => ({
   name: '',
+  scope: 'national',
+  state: DEFAULT_STATE,
+  city: '',
   teamId: ALL_TEAMS,
   allDay: true,
   date: '',
@@ -39,6 +47,32 @@ const isLoading = ref(true);
 const isSaving = ref(false);
 const editingId = ref(null);
 const form = ref(emptyForm());
+const autoNational = ref(false);
+const isTogglingNational = ref(false);
+const cities = ref([]);
+
+const stateOptions = BRAZIL_STATES.map(state => ({
+  value: state,
+  label: state,
+}));
+const cityOptions = computed(() =>
+  cities.value.map(city => ({ value: city, label: city }))
+);
+
+// Cities of the chosen state for a municipal holiday; without the IBGE list the city is typed
+watch(
+  () => [form.value.scope, form.value.state],
+  async ([scope, state]) => {
+    cities.value = [];
+    if (scope !== 'municipal' || !state) return;
+    try {
+      const response = await TeamHolidaysAPI.cities(state);
+      cities.value = response.data.payload;
+    } catch (error) {
+      cities.value = [];
+    }
+  }
+);
 
 const teamOptions = computed(() => [
   { value: ALL_TEAMS, label: t('TEAM_HOLIDAYS.ALL_TEAMS') },
@@ -47,14 +81,18 @@ const teamOptions = computed(() => [
 
 const headers = computed(() => [
   t('TEAM_HOLIDAYS.NAME'),
+  t('TEAM_HOLIDAYS.SCOPE'),
   t('TEAM_HOLIDAYS.TEAM'),
   t('TEAM_HOLIDAYS.WHEN'),
   '',
 ]);
 
 const isFormValid = computed(() => {
-  const { name, allDay, date, startsAt, endsAt } = form.value;
+  const { name, scope, state, city, allDay, date, startsAt, endsAt } =
+    form.value;
   if (!name.trim()) return false;
+  if (scope !== 'national' && !state) return false;
+  if (scope === 'municipal' && !city.trim()) return false;
   if (allDay) return !!date;
   return !!startsAt && !!endsAt && new Date(endsAt) > new Date(startsAt);
 });
@@ -62,6 +100,25 @@ const isFormValid = computed(() => {
 const fetchHolidays = async () => {
   const response = await TeamHolidaysAPI.get();
   holidays.value = response.data.payload;
+  autoNational.value = response.data.auto_national;
+};
+
+const toggleNational = async () => {
+  isTogglingNational.value = true;
+  try {
+    const response = await TeamHolidaysAPI.setNational(!autoNational.value);
+    holidays.value = response.data.payload;
+    autoNational.value = response.data.auto_national;
+    useAlert(
+      autoNational.value
+        ? t('TEAM_HOLIDAYS.NATIONAL_ON')
+        : t('TEAM_HOLIDAYS.NATIONAL_OFF')
+    );
+  } catch (error) {
+    useAlert(t('TEAM_HOLIDAYS.ERROR'));
+  } finally {
+    isTogglingNational.value = false;
+  }
 };
 
 const resetForm = () => {
@@ -130,6 +187,25 @@ onMounted(async () => {
     </template>
     <template #body>
       <div class="flex flex-col gap-8">
+        <label
+          class="flex items-start gap-3 p-4 rounded-xl outline outline-1 -outline-offset-1 outline-n-weak max-w-3xl cursor-pointer"
+        >
+          <input
+            type="checkbox"
+            class="mt-1"
+            :checked="autoNational"
+            :disabled="isTogglingNational"
+            @change="toggleNational"
+          />
+          <span class="flex flex-col gap-1">
+            <span class="text-body-main font-medium text-n-slate-12">
+              {{ $t('TEAM_HOLIDAYS.NATIONAL_AUTO') }}
+            </span>
+            <span class="text-label-small text-n-slate-11">
+              {{ $t('TEAM_HOLIDAYS.NATIONAL_AUTO_HINT') }}
+            </span>
+          </span>
+        </label>
         <section
           class="flex flex-col gap-4 p-4 rounded-xl outline outline-1 -outline-offset-1 outline-n-weak max-w-3xl"
         >
@@ -151,6 +227,47 @@ onMounted(async () => {
             <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
               {{ $t('TEAM_HOLIDAYS.TEAM') }}
               <Select v-model="form.teamId" :options="teamOptions" />
+            </label>
+          </div>
+          <div class="flex flex-wrap items-end gap-3">
+            <div class="flex flex-col gap-1 text-label-small text-n-slate-11">
+              {{ $t('TEAM_HOLIDAYS.SCOPE') }}
+              <div class="flex gap-2">
+                <Button
+                  v-for="scope in HOLIDAY_SCOPES"
+                  :key="scope"
+                  :label="$t(`TEAM_HOLIDAYS.SCOPES.${scope}`)"
+                  :faded="form.scope !== scope"
+                  :slate="form.scope !== scope"
+                  sm
+                  @click="form.scope = scope"
+                />
+              </div>
+            </div>
+            <label
+              v-if="form.scope !== 'national'"
+              class="flex flex-col gap-1 text-label-small text-n-slate-11"
+            >
+              {{ $t('TEAM_HOLIDAYS.STATE') }}
+              <Select v-model="form.state" :options="stateOptions" />
+            </label>
+            <label
+              v-if="form.scope === 'municipal'"
+              class="flex flex-col flex-1 min-w-48 gap-1 text-label-small text-n-slate-11"
+            >
+              {{ $t('TEAM_HOLIDAYS.CITY') }}
+              <Select
+                v-if="cityOptions.length"
+                v-model="form.city"
+                :options="cityOptions"
+              />
+              <input
+                v-else
+                v-model="form.city"
+                type="text"
+                class="!mb-0"
+                :placeholder="$t('TEAM_HOLIDAYS.CITY_PLACEHOLDER')"
+              />
             </label>
           </div>
           <div class="flex gap-2">
@@ -227,7 +344,27 @@ onMounted(async () => {
               :item="holiday"
             >
               <template #default>
-                <BaseTableCell class="w-full">{{ holiday.name }}</BaseTableCell>
+                <BaseTableCell class="w-full">
+                  <span class="flex items-center gap-2">
+                    {{ holiday.name }}
+                    <span
+                      v-if="holiday.automatic"
+                      class="px-1.5 rounded bg-n-alpha-2 text-xxs text-n-slate-11"
+                    >
+                      {{ $t('TEAM_HOLIDAYS.AUTOMATIC') }}
+                    </span>
+                  </span>
+                </BaseTableCell>
+                <BaseTableCell class="whitespace-nowrap">
+                  {{ $t(`TEAM_HOLIDAYS.SCOPES.${holiday.holiday_scope}`) }}
+                  <span v-if="holidayPlace(holiday)" class="text-n-slate-11">
+                    {{
+                      $t('TEAM_HOLIDAYS.PLACE', {
+                        place: holidayPlace(holiday),
+                      })
+                    }}
+                  </span>
+                </BaseTableCell>
                 <BaseTableCell class="whitespace-nowrap capitalize">
                   {{ holiday.team_name || $t('TEAM_HOLIDAYS.ALL_TEAMS') }}
                 </BaseTableCell>

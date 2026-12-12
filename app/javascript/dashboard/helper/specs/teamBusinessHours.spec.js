@@ -2,6 +2,7 @@ import {
   normalizeBusinessHours,
   isDayRangeValid,
   holidayPayload,
+  holidayPlace,
   holidayWhenLabel,
 } from '../teamBusinessHours';
 
@@ -34,18 +35,46 @@ describe('teamBusinessHours helper', () => {
     expect(
       holidayPayload({
         name: ' Natal ',
+        scope: 'national',
+        state: 'BA',
+        city: '',
         teamId: '',
         allDay: true,
         date: '2026-12-25',
       })
     ).toEqual({
       name: 'Natal',
+      holiday_scope: 'national',
+      state: null,
+      city: null,
       team_id: null,
       all_day: true,
       date: '2026-12-25',
       starts_at: null,
       ends_at: null,
     });
+  });
+
+  it('keeps the state and the city of a municipal holiday', () => {
+    const payload = holidayPayload({
+      name: 'São João',
+      scope: 'municipal',
+      state: 'BA',
+      city: ' Feira de Santana ',
+      teamId: '',
+      allDay: true,
+      date: '2027-06-24',
+    });
+
+    expect(payload).toMatchObject({ state: 'BA', city: 'Feira de Santana' });
+    expect(
+      holidayPlace({
+        holiday_scope: 'municipal',
+        state: 'BA',
+        city: 'Serrinha',
+      })
+    ).toBe('Serrinha/BA');
+    expect(holidayPlace({ holiday_scope: 'national' })).toBe('');
   });
 
   it('labels holidays by date or period', () => {

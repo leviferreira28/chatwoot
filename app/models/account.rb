@@ -63,8 +63,9 @@ class Account < ApplicationRecord
   store_accessor :settings, :enforce_mfa
   # How many resolved conversations the Fechados tab of the list loads (KzNet)
   store_accessor :settings, :closed_conversations_limit
-  # Whether agents (not only administrators) may hand a conversation back to the bot (KzNet)
-  store_accessor :settings, :agents_hand_to_bot
+  # Whether agents (not only administrators) may hand a conversation back to the bot, and the
+  # national holidays filled by themselves every year with the years already filled (KzNet)
+  store_accessor :settings, :agents_hand_to_bot, :auto_national_holidays, :national_holidays_years
   include AccountCaptainAutoResolve
 
   has_many :account_users, dependent: :destroy_async

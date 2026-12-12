@@ -52,6 +52,21 @@
     "DELETED": "Feriado excluído",
     "ERROR": "Não foi possível salvar o feriado",
     "INVALID": "Preencha o nome e a data, ou um período que termine depois do início",
-    "BACK": "Voltar para os times"
+    "BACK": "Voltar para os times",
+    "SCOPE": "Abrangência",
+    "SCOPES": {
+      "national": "Nacional",
+      "state": "Estadual",
+      "municipal": "Municipal"
+    },
+    "STATE": "Estado",
+    "CITY": "Município",
+    "CITY_PLACEHOLDER": "Nome do município",
+    "PLACE": "· {place}",
+    "AUTOMATIC": "Automático",
+    "NATIONAL_AUTO": "Preencher os feriados nacionais automaticamente",
+    "NATIONAL_AUTO_HINT": "Adiciona os feriados nacionais deste ano e do próximo, para todos os times, e todo ano acrescenta o seguinte. Carnaval e Corpus Christi são pontos facultativos: cadastre à mão se a empresa fecha. Ao desligar, os feriados automáticos que ainda não passaram são removidos.",
+    "NATIONAL_ON": "Feriados nacionais preenchidos",
+    "NATIONAL_OFF": "Feriados nacionais automáticos desligados"
   }
 }

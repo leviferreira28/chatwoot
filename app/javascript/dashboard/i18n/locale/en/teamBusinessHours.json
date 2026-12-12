@@ -52,6 +52,21 @@
     "DELETED": "Holiday deleted",
     "ERROR": "Could not save the holiday",
     "INVALID": "Fill in the name and the date, or a period that ends after it starts",
-    "BACK": "Back to teams"
+    "BACK": "Back to teams",
+    "SCOPE": "Scope",
+    "SCOPES": {
+      "national": "National",
+      "state": "State",
+      "municipal": "Municipal"
+    },
+    "STATE": "State",
+    "CITY": "City",
+    "CITY_PLACEHOLDER": "City name",
+    "PLACE": "· {place}",
+    "AUTOMATIC": "Automatic",
+    "NATIONAL_AUTO": "Fill the national holidays automatically",
+    "NATIONAL_AUTO_HINT": "Adds the national holidays of this year and the next, for every team, and adds the following year every year. Carnival and Corpus Christi are optional days: add them by hand if the company closes. Turned off, the upcoming automatic holidays are removed.",
+    "NATIONAL_ON": "National holidays filled",
+    "NATIONAL_OFF": "Automatic national holidays turned off"
   }
 }

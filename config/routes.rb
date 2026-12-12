@@ -183,7 +183,12 @@ Rails.application.routes.draw do
           resources :call_logs, only: [:index, :create] do
             get :recent, on: :collection
           end
-          resources :team_holidays, only: [:index, :create, :update, :destroy]
+          resources :team_holidays, only: [:index, :create, :update, :destroy] do
+            collection do
+              patch :national
+              get :cities
+            end
+          end
           resource :appearance, only: [:show, :update]
           resource :hubsoft_setting, only: [:show, :update] do
             post :test

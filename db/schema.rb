@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_11_205830) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_12_004015) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -2015,6 +2015,10 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_11_205830) do
     t.datetime "ends_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "holiday_scope", default: "national", null: false
+    t.string "state"
+    t.string "city"
+    t.boolean "automatic", default: false, null: false
     t.index ["account_id", "date"], name: "index_team_holidays_on_account_id_and_date"
     t.index ["account_id", "ends_at"], name: "index_team_holidays_on_account_id_and_ends_at"
   end

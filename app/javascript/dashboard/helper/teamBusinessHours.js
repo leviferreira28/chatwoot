@@ -38,8 +38,51 @@ export const holidayWhenLabel = holiday => {
 
 // datetime-local inputs carry no time zone, so periods are converted from the
 // browser's local time before they reach the server
+export const HOLIDAY_SCOPES = ['national', 'state', 'municipal'];
+export const BRAZIL_STATES = [
+  'AC',
+  'AL',
+  'AP',
+  'AM',
+  'BA',
+  'CE',
+  'DF',
+  'ES',
+  'GO',
+  'MA',
+  'MT',
+  'MS',
+  'MG',
+  'PA',
+  'PB',
+  'PR',
+  'PE',
+  'PI',
+  'RJ',
+  'RN',
+  'RS',
+  'RO',
+  'RR',
+  'SC',
+  'SP',
+  'SE',
+  'TO',
+];
+
+// Where a holiday applies, for the list: "BA" for a state one, "Feira de Santana/BA" for a
+// municipal one, nothing for a national one
+export const holidayPlace = holiday => {
+  if (holiday.holiday_scope === 'municipal') {
+    return `${holiday.city}/${holiday.state}`;
+  }
+  return holiday.holiday_scope === 'state' ? holiday.state : '';
+};
+
 export const holidayPayload = form => ({
   name: form.name.trim(),
+  holiday_scope: form.scope,
+  state: form.scope === 'national' ? null : form.state,
+  city: form.scope === 'municipal' ? form.city.trim() : null,
   team_id: form.teamId || null,
   all_day: form.allDay,
   date: form.allDay ? form.date : null,
@@ -49,6 +92,9 @@ export const holidayPayload = form => ({
 
 export const holidayToForm = holiday => ({
   name: holiday.name,
+  scope: holiday.holiday_scope || 'national',
+  state: holiday.state || '',
+  city: holiday.city || '',
   teamId: holiday.team_id || '',
   allDay: holiday.all_day,
   date: holiday.date || '',

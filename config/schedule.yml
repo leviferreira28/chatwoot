@@ -104,3 +104,10 @@ scheduled_messages_dispatch_job:
   cron: '* * * * *'
   class: 'ScheduledMessages::DispatchJob'
   queue: scheduled_jobs
+
+# executed daily at 0315 UTC
+# fills the national holidays of the current and the next year (KzNet)
+holidays_national_fill_job:
+  cron: '15 3 * * *'
+  class: 'Holidays::NationalFillJob'
+  queue: scheduled_jobs

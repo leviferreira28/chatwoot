@@ -814,6 +814,7 @@ pt_BR:
       close_before_open: 'O horário de fechamento deve ser depois da abertura'
       invalid_timezone: 'Escolha um fuso horário válido'
       holiday_end_before_start: 'O feriado precisa terminar depois de começar'
+      holiday_state: 'Escolha um dos estados do Brasil'
       holiday_team_not_found: 'Time não encontrado nesta conta'
   account_appearance:
     errors:

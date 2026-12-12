@@ -14,4 +14,12 @@ class TeamHolidayPolicy < ApplicationPolicy
   def destroy?
     @account_user.administrator?
   end
+
+  def national?
+    @account_user.administrator?
+  end
+
+  def cities?
+    @account_user.administrator?
+  end
 end

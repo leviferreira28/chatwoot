@@ -6,3 +6,7 @@ json.all_day resource.all_day
 json.date resource.date
 json.starts_at resource.starts_at&.to_i
 json.ends_at resource.ends_at&.to_i
+json.holiday_scope resource.holiday_scope
+json.state resource.state
+json.city resource.city
+json.automatic resource.automatic
