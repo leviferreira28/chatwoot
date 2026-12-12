@@ -7,7 +7,7 @@ describe Hubsoft::CustomerLookupService do
   let(:customer) { { 'id_cliente' => 9, 'nome_razaosocial' => 'Levi', 'servicos' => [] } }
 
   def search_for(phone)
-    hash_including(busca: 'telefone', termo_busca: phone)
+    hash_including(busca: 'telefone', termo_busca: phone, relacoes: 'endereco_instalacao,endereco_cadastral')
   end
 
   it 'tries the number without the ninth digit when HubSoft finds nothing' do

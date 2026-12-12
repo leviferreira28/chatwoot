@@ -7,6 +7,8 @@ class Hubsoft::CustomerLookupService
   SEARCH_TYPES = %w[cpf_cnpj telefone nome_razaosocial codigo_cliente].freeze
   DOCUMENT_ATTRIBUTES = %w[cpf_cnpj cpf cnpj].freeze
   RESULT_LIMIT = 10
+  # HubSoft only sends the service addresses when they are asked for as relations
+  ADDRESS_RELATIONS = 'endereco_instalacao,endereco_cadastral'.freeze
 
   SELECTED_SERVICE_ATTRIBUTE = 'hubsoft_servico_id'.freeze
 
@@ -44,7 +46,8 @@ class Hubsoft::CustomerLookupService
   private
 
   def find(search_type, term)
-    Array(client.get('cliente', busca: search_type, termo_busca: term, limit: RESULT_LIMIT, ultima_conexao: 'sim')['clientes'])
+    Array(client.get('cliente', busca: search_type, termo_busca: term, limit: RESULT_LIMIT, ultima_conexao: 'sim',
+                                relacoes: ADDRESS_RELATIONS)['clientes'])
   rescue Hubsoft::Client::EmptyResult
     []
   end
