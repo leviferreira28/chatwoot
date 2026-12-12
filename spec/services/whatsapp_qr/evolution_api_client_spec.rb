@@ -63,7 +63,7 @@ describe WhatsappQr::EvolutionApiClient do
       .to_return(status: 201, body: { key: { id: 'BAE7' } }.to_json, headers: json)
 
     expect(client.send_text(number: '5575999990000', text: 'Olá')).to eq('BAE6')
-    expect(client.send_media(number: '5575999990000', url: 'https://chat.test/a.ogg', file_type: 'audio')).to eq('BAE7')
+    expect(client.send_media(number: '5575999990000', media: { url: 'https://chat.test/a.ogg', file_type: 'audio' })).to eq('BAE7')
   end
 
   it 'sends a contact card' do

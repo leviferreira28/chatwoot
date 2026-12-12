@@ -38,7 +38,7 @@ describe WhatsappQr::ZapoClient do
       .to_return(status: 200, body: { id: '3EB0BB' }.to_json, headers: json)
 
     expect(client.send_text(number: '5575999990000', text: 'Olá')).to eq('3EB0AA')
-    expect(client.send_media(number: '5575999990000', url: 'https://kz/f.pdf', file_type: :file, filename: 'f.pdf')).to eq('3EB0BB')
+    expect(client.send_media(number: '5575999990000', media: { url: 'https://kz/f.pdf', file_type: :file, filename: 'f.pdf' })).to eq('3EB0BB')
   end
 
   it 'turns a dropped session into an error the sender retries' do

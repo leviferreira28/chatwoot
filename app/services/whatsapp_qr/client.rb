@@ -3,7 +3,7 @@
 # the same protobuf names). Each engine client implements:
 #   create_instance -> instance id, delete_instance, connect(webhook_url:), logged_in?,
 #   qr_code -> image data URL or nil, logout, send_text(number:, text:) -> message id,
-#   send_media(number:, url:, file_type:, caption:, filename:) -> message id,
+#   send_media(number:, media: { url:, file_type:, caption:, filename: }) -> message id,
 #   send_reaction(number:, message_id:, from_me:, emoji:), profile_picture_url(number:) -> URL or data URL,
 #   parse_event(payload) -> WhatsappQr::Event; and, per server, instance_count. Text and media
 #   take quoted: { id:, from_me: } to reply to a message. Only Zapo links with a pairing code.

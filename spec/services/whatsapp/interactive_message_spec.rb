@@ -26,8 +26,9 @@ RSpec.describe Whatsapp::InteractiveMessage do
     let(:interactive) { { 'type' => 'location', 'latitude' => '-12.97', 'longitude' => '-38.5', 'name' => 'Loja KzNet' } }
 
     it 'sends the pin officially and a maps link as text' do
-      expect(described_class.new(message).cloud_body).to eq(type: 'location',
-                                                             location: { latitude: -12.97, longitude: -38.5, name: 'Loja KzNet' })
+      expect(described_class.new(message).cloud_body).to eq(
+        type: 'location', location: { latitude: -12.97, longitude: -38.5, name: 'Loja KzNet' }
+      )
       expect(described_class.new(message).text).to eq("Loja KzNet\nhttps://maps.google.com/?q=-12.97,-38.5")
     end
   end
@@ -102,4 +103,3 @@ RSpec.describe Whatsapp::InteractiveMessage do
     end
   end
 end
-

@@ -32,6 +32,7 @@ class Account < ApplicationRecord
   include CaptainFeaturable
   include AccountEmailRateLimitable
   include AccountSettingsSchema
+  include AccountKznet
 
   DEFAULT_QUERY_SETTING = {
     flag_query_mode: :bit_operator,
@@ -58,19 +59,7 @@ class Account < ApplicationRecord
 
   store_accessor :settings, :audio_transcriptions, :auto_resolve_label, :auto_translate, :translation_provider
   store_accessor :settings, :captain_models, :captain_features, :captain_auto_resolve_mode
-  store_accessor :settings, :reporting_timezone
-  store_accessor :settings, :keep_pending_on_bot_failure, :copilot_classic_layout
-  store_accessor :settings, :enforce_mfa
-  # How many resolved conversations the Fechados tab of the list loads (KzNet)
-  store_accessor :settings, :closed_conversations_limit
-  # Whether agents (not only administrators) may hand a conversation back to the bot, the
-  # national holidays filled by themselves every year with the years already filled, and
-  # whether typed WhatsApp numbers drop the mobile ninth digit (Whatsapp::PhoneFormat), and the
-  # standard greeting (offered to the agent who takes a conversation) and closing messages, and the
-  # store addresses agents send as a location, and the close modes agents may use (KzNet)
-  store_accessor :settings, :agents_hand_to_bot, :auto_national_holidays, :national_holidays_years,
-                 :whatsapp_strip_ninth_digit, :greeting_message, :closing_message, :store_locations,
-                 :agent_close_modes
+  store_accessor :settings, :reporting_timezone, :keep_pending_on_bot_failure, :copilot_classic_layout, :enforce_mfa
   include AccountCaptainAutoResolve
 
   has_many :account_users, dependent: :destroy_async
@@ -111,12 +100,6 @@ class Account < ApplicationRecord
   has_many :portals, dependent: :destroy_async, class_name: '::Portal'
   has_many :sms_channels, dependent: :destroy_async, class_name: '::Channel::Sms'
   has_many :teams, dependent: :destroy_async
-  has_many :team_holidays, dependent: :destroy_async
-  has_many :call_logs, dependent: :destroy_async
-  has_one :appearance, class_name: 'AccountAppearance', dependent: :destroy_async
-  has_one :voip_setting, class_name: 'AccountVoipSetting', dependent: :destroy_async
-  has_one :hubsoft_setting, class_name: 'AccountHubsoftSetting', dependent: :destroy_async
-  has_one :transcription_setting, class_name: 'AccountTranscriptionSetting', dependent: :destroy_async
   has_many :telegram_channels, dependent: :destroy_async, class_name: '::Channel::Telegram'
   has_many :twilio_sms, dependent: :destroy_async, class_name: '::Channel::TwilioSms'
   has_many :twitter_profiles, dependent: :destroy_async, class_name: '::Channel::TwitterProfile'

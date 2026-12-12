@@ -12,19 +12,23 @@ class WhatsappQr::MessageSender
     attachments = message.attachments.to_a
     return client.send_text(number: number, text: interactive.text, quoted: quoted) if attachments.empty?
 
-    attachments.each_with_index.map do |attachment, index|
-      client.send_media(
-        number: number, url: attachment.download_url, file_type: attachment.file_type,
-        caption: (interactive.whatsapp_content if index.zero?), filename: attachment.file.filename.to_s,
-        quoted: (quoted if index.zero?)
-      )
-    end.last
+    send_attachments(attachments)
   end
 
   private
 
   def interactive
     @interactive ||= Whatsapp::InteractiveMessage.new(message)
+  end
+
+  def send_attachments(attachments)
+    attachments.each_with_index.map do |attachment, index|
+      media = {
+        url: attachment.download_url, file_type: attachment.file_type,
+        caption: (interactive.whatsapp_content if index.zero?), filename: attachment.file.filename.to_s
+      }
+      client.send_media(number: number, media: media, quoted: (quoted if index.zero?))
+    end.last
   end
 
   def send_reaction

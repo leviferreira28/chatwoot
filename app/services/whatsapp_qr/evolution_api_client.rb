@@ -47,15 +47,15 @@ class WhatsappQr::EvolutionApiClient < WhatsappQr::Client
   end
 
   # Voice notes have their own route; the rest go as media of their type
-  def send_media(number:, url:, file_type:, caption: nil, filename: nil, quoted: nil)
-    if file_type.to_sym == :audio
-      payload = { number: number, audio: url, quoted: quote(number, quoted) }.compact
+  def send_media(number:, media:, quoted: nil)
+    if media[:file_type].to_sym == :audio
+      payload = { number: number, audio: media[:url], quoted: quote(number, quoted) }.compact
       return request(:post, "/message/sendWhatsAppAudio/#{name}", payload, key: server_key).dig('key', 'id')
     end
 
     payload = {
-      number: number, media: url, mediatype: MEDIA_TYPES.fetch(file_type.to_sym, 'document'), caption: caption,
-      fileName: filename, quoted: quote(number, quoted)
+      number: number, media: media[:url], mediatype: MEDIA_TYPES.fetch(media[:file_type].to_sym, 'document'), caption: media[:caption],
+      fileName: media[:filename], quoted: quote(number, quoted)
     }
     request(:post, "/message/sendMedia/#{name}", payload.compact, key: server_key).dig('key', 'id')
   end
@@ -108,6 +108,7 @@ class WhatsappQr::EvolutionApiClient < WhatsappQr::Client
   def parse_message(data)
     key = data['key'] || {}
     return WhatsappQr::Event.ignored if key['remoteJid'].to_s.end_with?('@g.us')
+
     revoked = revoked_event(data['message'])
     return revoked if revoked
 

@@ -17,6 +17,10 @@ describe Whatsapp::HybridSendService do
                      message_type: :outgoing, content: 'Seu boleto está em dia')
   end
   let(:evolution_send) { stub_request(:post, 'http://evo.test/send/text') }
+  let(:official_send) do
+    stub_request(:post, %r{graph\.facebook\.com/.+/messages})
+      .to_return(status: 200, body: { messages: [{ id: 'wamid.official' }] }.to_json, headers: { 'content-type' => 'application/json' })
+  end
 
   around do |example|
     with_modified_env(EVOLUTION_GO_URL: 'http://evo.test', EVOLUTION_GO_API_KEY: 'server-key') { example.run }
@@ -28,11 +32,6 @@ describe Whatsapp::HybridSendService do
     %w[MESSAGE_SOURCE_KEY::* HYBRID_TRANSPORT_*].each do |pattern|
       Redis::Alfred.scan_each(match: pattern) { |key| Redis::Alfred.delete(key) }
     end
-  end
-
-  let(:official_send) do
-    stub_request(:post, %r{graph\.facebook\.com/.+/messages})
-      .to_return(status: 200, body: { messages: [{ id: 'wamid.official' }] }.to_json, headers: { 'content-type' => 'application/json' })
   end
 
   def open_window

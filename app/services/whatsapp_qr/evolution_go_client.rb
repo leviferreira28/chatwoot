@@ -48,10 +48,10 @@ class WhatsappQr::EvolutionGoClient < WhatsappQr::Client
     request(:post, '/send/contact', payload, key: token).dig('data', 'Info', 'ID')
   end
 
-  def send_media(number:, url:, file_type:, caption: nil, filename: nil, quoted: nil)
+  def send_media(number:, media:, quoted: nil)
     payload = {
-      number: number, url: url, type: MEDIA_TYPES.fetch(file_type.to_sym, 'document'), caption: caption, filename: filename,
-      quoted: quote(quoted)
+      number: number, url: media[:url], type: MEDIA_TYPES.fetch(media[:file_type].to_sym, 'document'), caption: media[:caption],
+      filename: media[:filename], quoted: quote(quoted)
     }
     request(:post, '/send/media', payload.compact, key: token).dig('data', 'Info', 'ID')
   end

@@ -33,8 +33,10 @@ class WhatsappQr::ZapoClient < WhatsappQr::Client
     request(:post, "#{instance_path}/send/text", { number: number, text: text, quoted: quoted }.compact, key: server_key)['id']
   end
 
-  def send_media(number:, url:, file_type:, caption: nil, filename: nil, quoted: nil)
-    payload = { number: number, url: url, file_type: file_type.to_s, caption: caption, filename: filename, quoted: quoted }
+  def send_media(number:, media:, quoted: nil)
+    payload = {
+      number: number, url: media[:url], file_type: media[:file_type].to_s, caption: media[:caption], filename: media[:filename], quoted: quoted
+    }
     request(:post, "#{instance_path}/send/media", payload.compact, key: server_key)['id']
   end
 

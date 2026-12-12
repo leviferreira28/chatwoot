@@ -1,0 +1,24 @@
+# KzNet's account settings and setting records, kept apart from the upstream Account.
+module AccountKznet
+  extend ActiveSupport::Concern
+
+  included do
+    # How many resolved conversations the Fechados tab of the list loads
+    store_accessor :settings, :closed_conversations_limit
+    # Whether agents (not only administrators) may hand a conversation back to the bot, the
+    # national holidays filled by themselves every year with the years already filled,
+    # whether typed WhatsApp numbers drop the mobile ninth digit (Whatsapp::PhoneFormat), the
+    # standard greeting (offered to the agent who takes a conversation) and closing messages,
+    # the store addresses agents send as a location, and the close modes agents may use
+    store_accessor :settings, :agents_hand_to_bot, :auto_national_holidays, :national_holidays_years,
+                   :whatsapp_strip_ninth_digit, :greeting_message, :closing_message, :store_locations,
+                   :agent_close_modes
+
+    has_many :team_holidays, dependent: :destroy_async
+    has_many :call_logs, dependent: :destroy_async
+    has_one :appearance, class_name: 'AccountAppearance', dependent: :destroy_async
+    has_one :voip_setting, class_name: 'AccountVoipSetting', dependent: :destroy_async
+    has_one :hubsoft_setting, class_name: 'AccountHubsoftSetting', dependent: :destroy_async
+    has_one :transcription_setting, class_name: 'AccountTranscriptionSetting', dependent: :destroy_async
+  end
+end

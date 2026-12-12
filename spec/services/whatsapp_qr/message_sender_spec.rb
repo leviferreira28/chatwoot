@@ -66,4 +66,3 @@ describe WhatsappQr::MessageSender do
     expect(request).to have_been_requested
   end
 end
-
