@@ -11,6 +11,9 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'ACCEPT_CONVERSATION', area: 'SERVICE', date: '2026-12-13' },
+  { key: 'RETURN_WITH_REASON', area: 'SERVICE', date: '2026-12-13' },
+  { key: 'DISTRIBUTION_MODES', area: 'TEAM', date: '2026-12-13' },
   { key: 'SIDEBAR_GROUPS', area: 'TEAM', date: '2026-12-12' },
   { key: 'AGENT_CLOSE_MODES', area: 'SERVICE', date: '2026-12-12' },
   { key: 'REACTION_BUBBLE', area: 'WHATSAPP', date: '2026-12-12' },

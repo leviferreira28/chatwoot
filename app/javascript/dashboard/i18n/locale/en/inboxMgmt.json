@@ -1451,10 +1451,19 @@
         "LABEL": "Distribution mode",
         "ROUND_ROBIN": "Round robin",
         "SCORE": "Lowest score of the day",
-        "SUB_TEXT": "Round robin takes turns between agents. Lowest score sends the conversation to the agent with the lowest score today: each open conversation counts 1 point and each conversation resolved today counts 2 points."
+        "LEAST_BUSY": "Least busy",
+        "BALANCED": "Balanced",
+        "WEIGHTED": "By weight",
+        "HELP": {
+          "ROUND_ROBIN": "Takes turns between the agents, one at a time.",
+          "SCORE": "Sends to the agent with the fewest points of the day: each open conversation is worth 1 point and each conversation resolved today is worth 2 points.",
+          "LEAST_BUSY": "Sends to the agent with the fewest open conversations right now, in every inbox. Conversations on hold do not count.",
+          "BALANCED": "Sends to whoever received the fewest conversations from this inbox today, so everyone ends the day with similar numbers. Ties go to the least busy.",
+          "WEIGHTED": "Like balanced, but each agent receives in proportion to their weight in the team (Teams › Agents): weight 2 receives twice as many as weight 1."
+        }
       },
-      "RESPONSE_TIMEOUT": "Response timeout (minutes)",
-      "RESPONSE_TIMEOUT_SUB_TEXT": "If the agent does not reply within this time after an automatic assignment, the conversation goes back to the queue and is offered to another agent. Leave blank to disable.",
+      "RESPONSE_TIMEOUT": "Time limit to start the conversation (minutes)",
+      "RESPONSE_TIMEOUT_SUB_TEXT": "A conversation that reaches an agent by distribution or transfer waits for them to click \"Start conversation\". If they do not start it within this time, it goes back to the queue and to another agent. Leave empty for no limit.",
       "CONSECUTIVE_ASSIGNMENT_LIMIT": "Consecutive assignment limit",
       "CONSECUTIVE_ASSIGNMENT_LIMIT_SUB_TEXT": "How many conversations in a row one agent can receive before the next one goes to another agent. Leave blank for no limit."
     },

@@ -240,6 +240,7 @@ Rails.application.routes.draw do
           resource :painel, only: [:show], controller: 'painel' do
             get :home
           end
+          resources :conversation_returns, only: [:index]
           resources :agent_pauses, only: [:index, :create] do
             collection do
               get :current
@@ -301,6 +302,7 @@ Rails.application.routes.draw do
               resource :hold, only: [:create, :destroy]
               resource :callback, only: [:create, :destroy]
               resource :queue_return, only: [:create]
+              resource :acceptance, only: [:create]
               resources :ai_logs, only: [:index, :create]
               resource :message_marks, only: [:create]
               resource :message_search, only: [:show]

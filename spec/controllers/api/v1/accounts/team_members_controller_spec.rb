@@ -148,6 +148,28 @@ RSpec.describe 'Team Members API', type: :request do
         expect(json_response.count).to eq(user_ids.count)
       end
 
+      it 'saves who takes part in the distribution and their weight' do
+        user_ids = (1..2).map { create(:user, account: account, role: :agent).id }
+        members = [
+          { user_id: user_ids.first, receives_auto_assignment: false, distribution_weight: 1 },
+          { user_id: user_ids.last, receives_auto_assignment: true, distribution_weight: 3 }
+        ]
+
+        patch "/api/v1/accounts/#{account.id}/teams/#{team.id}/team_members",
+              params: { user_ids: user_ids, members: members },
+              headers: administrator.create_new_auth_token,
+              as: :json
+
+        expect(response).to have_http_status(:success)
+        expect(team.auto_assignable_member_ids).to eq([user_ids.last])
+        expect(team.distribution_weights).to eq(user_ids.first => 1, user_ids.last => 3)
+
+        get "/api/v1/accounts/#{account.id}/teams/#{team.id}/team_members", headers: administrator.create_new_auth_token, as: :json
+        listed = response.parsed_body.index_by { |member| member['id'] }
+        expect(listed[user_ids.first]).to include('receives_auto_assignment' => false, 'distribution_weight' => 1)
+        expect(listed[user_ids.last]).to include('receives_auto_assignment' => true, 'distribution_weight' => 3)
+      end
+
       it 'ignores the user ids when its not a valid account user id' do
         params = { user_ids: [agent_2.id] }
 

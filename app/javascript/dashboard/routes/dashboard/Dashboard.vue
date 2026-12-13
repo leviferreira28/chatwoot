@@ -12,6 +12,7 @@ import { useAccount } from 'dashboard/composables/useAccount';
 import { useAccountAppearance } from 'dashboard/composables/useAccountAppearance';
 import { useUnreadTabBadge } from 'dashboard/composables/useUnreadTabBadge';
 import CustomerCallDialog from 'dashboard/components-next/softphone/CustomerCallDialog.vue';
+import ReturnToQueueDialog from 'dashboard/components-next/conversationQueue/ReturnToQueueDialog.vue';
 import { useRingingCallsOnLoad } from 'dashboard/composables/useRingingCallsOnLoad';
 import { useWindowSize } from '@vueuse/core';
 
@@ -59,6 +60,7 @@ export default {
     FloatingCallWidget,
     MobileSidebarLauncher,
     CustomerCallDialog,
+    ReturnToQueueDialog,
   },
   setup() {
     const upgradePageRef = ref(null);
@@ -206,6 +208,7 @@ export default {
           <GuidedTour />
           <Softphone />
           <CustomerCallDialog />
+          <ReturnToQueueDialog />
           <InternalChatWindow />
           <FloatingCallWidget v-if="hasActiveCall || hasIncomingCall" />
         </template>

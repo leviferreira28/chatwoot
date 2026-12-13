@@ -5,6 +5,6 @@ class AutoAssignment::ResponseTimeoutJob < ApplicationJob
     conversation = Conversation.find_by(id: conversation_id)
     return unless conversation
 
-    AutoAssignment::ResponseTimeout.new(conversation: conversation).release_if_unanswered(agent_id: agent_id, assigned_at: assigned_at)
+    AutoAssignment::ResponseTimeout.new(conversation: conversation).release_if_not_started(agent_id: agent_id, assigned_at: assigned_at)
   end
 end

@@ -1,14 +1,8 @@
 <script setup>
 import { computed } from 'vue';
-import { useI18n } from 'vue-i18n';
 import { useMapGetter } from 'dashboard/composables/store';
-import { useAccount } from 'dashboard/composables/useAccount';
+import { useStandardGreeting } from 'dashboard/composables/useStandardGreeting';
 import { MESSAGE_TYPE } from 'shared/constants/messages';
-import {
-  greetingPeriod,
-  renderStandardMessage,
-} from 'dashboard/helper/standardMessages';
-import { conversationProtocol } from 'dashboard/helper/conversationTimer';
 
 // "Enviar saudação": offered to the agent who took the conversation until they write to the
 // customer. The greeting is never sent by itself; the pencil puts it in the editor first.
@@ -19,14 +13,8 @@ const props = defineProps({
 
 const emit = defineEmits(['send', 'edit']);
 
-const { t } = useI18n();
-// The account record with its settings; the login's account list has no settings
-const { currentAccount } = useAccount();
 const currentUser = useMapGetter('getCurrentUser');
-
-const template = computed(
-  () => currentAccount.value?.settings?.greeting_message || ''
-);
+const { template, greetingText } = useStandardGreeting(() => props.chat);
 
 const hasWrittenToCustomer = computed(() =>
   (props.chat.messages || []).some(
@@ -45,16 +33,6 @@ const isVisible = computed(
     props.chat.meta?.assignee?.id === currentUser.value?.id &&
     !hasWrittenToCustomer.value
 );
-
-const greetingText = () =>
-  renderStandardMessage(template.value, {
-    greeting: t(
-      `STANDARD_MESSAGES.GREETINGS.${greetingPeriod(new Date().getHours())}`
-    ),
-    contactName: props.chat.meta?.sender?.name,
-    protocol: conversationProtocol(props.chat),
-    agentName: currentUser.value?.display_name || currentUser.value?.name,
-  });
 </script>
 
 <template>

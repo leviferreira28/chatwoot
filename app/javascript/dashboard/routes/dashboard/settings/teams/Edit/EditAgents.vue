@@ -27,6 +27,8 @@ export default {
   data() {
     return {
       selectedAgents: [],
+      // Per agent: takes part in the automatic distribution, and weight for "Por peso"
+      distributionSettings: {},
       isCreating: false,
     };
   },
@@ -65,6 +67,15 @@ export default {
         teamId,
       });
       const members = this.teamMembers.map(item => item.id);
+      this.distributionSettings = Object.fromEntries(
+        this.teamMembers.map(member => [
+          member.id,
+          {
+            receives_auto_assignment: member.receives_auto_assignment !== false,
+            distribution_weight: member.distribution_weight || 1,
+          },
+        ])
+      );
       this.updateSelectedAgents(members);
     } catch {
       this.updateSelectedAgents([]);
@@ -76,6 +87,25 @@ export default {
       this.v$.selectedAgents.$touch();
       this.selectedAgents = [...newAgentList];
     },
+    updateDistributionSetting(agentId, changes) {
+      const current = this.distributionSettings[agentId] || {
+        receives_auto_assignment: true,
+        distribution_weight: 1,
+      };
+      this.distributionSettings = {
+        ...this.distributionSettings,
+        [agentId]: { ...current, ...changes },
+      };
+    },
+    // Settings of the agents kept or added; new ones start in the distribution with weight 1
+    memberSettings() {
+      return this.selectedAgents.map(agentId => ({
+        user_id: agentId,
+        receives_auto_assignment: true,
+        distribution_weight: 1,
+        ...this.distributionSettings[agentId],
+      }));
+    },
     async addAgents() {
       this.isCreating = true;
       const { teamId, selectedAgents } = this;
@@ -84,6 +114,7 @@ export default {
         await this.$store.dispatch('teamMembers/update', {
           teamId,
           agentsList: selectedAgents,
+          members: this.memberSettings(),
         });
         router.replace({
           name: 'settings_teams_edit_finish',
@@ -121,6 +152,8 @@ export default {
           :agent-list="agentList"
           :selected-agents="selectedAgents"
           :update-selected-agents="updateSelectedAgents"
+          :distribution-settings="distributionSettings"
+          :update-distribution-setting="updateDistributionSetting"
           :is-working="isCreating"
           :submit-button-text="
             $t('TEAMS_SETTINGS.EDIT_FLOW.AGENTS.BUTTON_TEXT')

@@ -1,6 +1,7 @@
-# Returns an auto-assigned conversation to the queue when the agent does not reply
-# within the inbox's response_timeout_minutes. The agent who missed it is skipped
-# the next time the conversation is distributed, as long as another agent is available.
+# Returns a conversation to the queue when the agent it reached (by distribution or transfer)
+# doesn't start it ("Iniciar atendimento") within the inbox's response_timeout_minutes. The
+# agent who missed it is skipped the next time the conversation is distributed, as long as
+# another agent is available, and the return goes to the "Devoluções" report.
 class AutoAssignment::ResponseTimeout
   SKIPPED_AGENT_TTL = 1.day
 
@@ -17,13 +18,12 @@ class AutoAssignment::ResponseTimeout
     )
   end
 
-  def release_if_unanswered(agent_id:, assigned_at:)
+  def release_if_not_started(agent_id:, assigned_at:)
     released = conversation.with_lock do
-      next false unless conversation.open? && conversation.assignee_id == agent_id
-      next false if conversation.on_hold?
-      next false if agent_replied_since?(agent_id, assigned_at)
+      next false unless still_waiting_for?(agent_id, assigned_at)
 
       unassign
+      ConversationReturn.record!(conversation: conversation, user_id: agent_id, kind: 'timeout')
       true
     end
     return unless released
@@ -38,11 +38,13 @@ class AutoAssignment::ResponseTimeout
 
   private
 
-  def agent_replied_since?(agent_id, assigned_at)
-    conversation.messages
-                .outgoing
-                .where(sender_type: 'User', sender_id: agent_id, private: false, created_at: assigned_at..)
-                .exists?
+  # Same agent, still not started, and not handed to them again after this timer started
+  def still_waiting_for?(agent_id, assigned_at)
+    conversation.open? &&
+      conversation.assignee_id == agent_id &&
+      !conversation.on_hold? &&
+      conversation.awaiting_accept? &&
+      conversation.awaiting_accept_since.to_i <= assigned_at.to_i
   end
 
   def unassign

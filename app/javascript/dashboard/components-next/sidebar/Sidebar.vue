@@ -697,6 +697,11 @@ const menuItems = computed(() => {
           to: accountScopedRoute('pause_reports'),
         },
         {
+          name: 'Reports Returns',
+          label: t('CONVERSATION_QUEUE.REPORT.SIDEBAR'),
+          to: accountScopedRoute('return_reports'),
+        },
+        {
           name: 'Reports Calls',
           label: t('SOFTPHONE.REPORT.SIDEBAR'),
           to: accountScopedRoute('call_reports'),

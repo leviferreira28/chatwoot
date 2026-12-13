@@ -24,7 +24,7 @@ module AssignmentHandler
   def find_assignee_from_team
     return unless team&.auto_assign_now?
 
-    team_members_with_capacity = inbox.member_ids_with_assignment_capacity & team.members.ids
+    team_members_with_capacity = inbox.member_ids_with_assignment_capacity & team.auto_assignable_member_ids
     ::AutoAssignment::AgentAssignmentService.new(conversation: self, allowed_agent_ids: team_members_with_capacity).find_assignee
   end
 

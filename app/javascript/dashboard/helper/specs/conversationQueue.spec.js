@@ -13,4 +13,15 @@ describe('queueState', () => {
     ).toBeNull();
     expect(queueState({ id: 1, status: 'resolved', meta: {} })).toBeNull();
   });
+
+  it('waits for the agent to start a conversation that reached them', () => {
+    expect(
+      queueState({
+        id: 1,
+        status: 'open',
+        meta: { assignee: { id: 2 } },
+        additional_attributes: { awaiting_accept: { since: 1 } },
+      })
+    ).toBe(QUEUE_STATES.AWAITING_ACCEPT);
+  });
 });

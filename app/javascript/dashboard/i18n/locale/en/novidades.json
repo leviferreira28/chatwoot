@@ -15,6 +15,18 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "ACCEPT_CONVERSATION": {
+        "TITLE": "Start conversation",
+        "TEXT": "A conversation that arrives by distribution or transfer waits for you to click Start conversation. Starting it sends the standard greeting. If you don't start it within the inbox's time, it goes back to the queue."
+      },
+      "RETURN_WITH_REASON": {
+        "TITLE": "Return with a reason",
+        "TEXT": "Returning a conversation to the queue now asks for the reason. It doesn't come back to you the same day, and every return shows in Reports › Returns."
+      },
+      "DISTRIBUTION_MODES": {
+        "TITLE": "New distribution modes",
+        "TEXT": "In the inbox: Least busy, Balanced and By weight. In the team, each agent can be left out of the automatic distribution and have a weight."
+      },
       "CLOSE_OPTIONS": {
         "TITLE": "Resolve with closing options",
         "TEXT": "The red Resolve button lists the ways to close: with the satisfaction survey, with a farewell message or directly (administrators)."

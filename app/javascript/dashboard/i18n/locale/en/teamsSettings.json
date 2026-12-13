@@ -45,7 +45,7 @@
       "AGENTS": {
         "BUTTON_TEXT": "Update agents in team",
         "TITLE": "Add agents to team - {teamName}",
-        "DESC": "Add Agents to your newly created team. All the added agents will be notified when a conversation is assigned to this team."
+        "DESC": "Choose the team's agents. Turn off \"Receives from distribution\" for anyone who should not get conversations automatically (they still get transfers). The weight applies to the \"By weight\" distribution: weight 2 gets twice as many as weight 1."
       },
       "EDIT_WIZARD_DETAILS": {
         "TITLE": "Team details",
@@ -73,7 +73,9 @@
       "ADD_AGENTS": "Adding Agents to your Team...",
       "SELECT": "select",
       "SELECT_ALL": "select all agents",
-      "SELECTED_COUNT": "{selected} out of {total} agents selected."
+      "SELECTED_COUNT": "{selected} out of {total} agents selected.",
+      "RECEIVES_AUTO_ASSIGNMENT": "Receives from distribution",
+      "DISTRIBUTION_WEIGHT": "Weight"
     },
     "ADD": {
       "TITLE": "Add agents to team - {teamName}",

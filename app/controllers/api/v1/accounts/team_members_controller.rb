@@ -4,7 +4,7 @@ class Api::V1::Accounts::TeamMembersController < Api::V1::Accounts::BaseControll
   before_action :validate_member_id_params, only: [:create, :update, :destroy]
 
   def index
-    @team_members = @team.team_members.map(&:user)
+    @team_members = @team.team_members.includes(:user)
   end
 
   def create
@@ -17,6 +17,7 @@ class Api::V1::Accounts::TeamMembersController < Api::V1::Accounts::BaseControll
     ActiveRecord::Base.transaction do
       @team.add_members(members_to_be_added_ids)
       @team.remove_members(members_to_be_removed_ids)
+      update_distribution_settings
     end
     @team_members = @team.members
     render action: 'create'
@@ -30,6 +31,18 @@ class Api::V1::Accounts::TeamMembersController < Api::V1::Accounts::BaseControll
   end
 
   private
+
+  # Per agent: takes part in the automatic distribution or not, and the weight for "por peso"
+  def update_distribution_settings
+    distribution_settings_params.each do |setting|
+      @team.team_members.find_by!(user_id: setting[:user_id])
+           .update!(setting.slice(:receives_auto_assignment, :distribution_weight))
+    end
+  end
+
+  def distribution_settings_params
+    Array(params[:members]).map { |setting| setting.permit(:user_id, :receives_auto_assignment, :distribution_weight) }
+  end
 
   def members_to_be_added_ids
     params[:user_ids] - current_members_ids

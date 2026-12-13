@@ -53,6 +53,16 @@ class Team < ApplicationRecord
     added_users
   end
 
+  # Members the automatic distribution can hand conversations to (the team page lets an
+  # admin take an agent out of the distribution; they still get transfers)
+  def auto_assignable_member_ids
+    team_members.receiving_auto_assignment.pluck(:user_id)
+  end
+
+  def distribution_weights
+    team_members.pluck(:user_id, :distribution_weight).to_h
+  end
+
   # Removes multiple members from the team
   # @param user_ids [Array<Integer>] Array of user IDs to remove
   # @return [void]

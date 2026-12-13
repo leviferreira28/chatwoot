@@ -15,6 +15,18 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "ACCEPT_CONVERSATION": {
+        "TITLE": "Iniciar atendimento",
+        "TEXT": "O atendimento que chega pela distribuição ou por transferência fica aguardando você clicar em Iniciar atendimento. Ao iniciar, a saudação padrão é enviada. Se não iniciar no tempo definido na caixa de entrada, ele volta para a fila."
+      },
+      "RETURN_WITH_REASON": {
+        "TITLE": "Devolver com motivo",
+        "TEXT": "Devolver um atendimento para a fila agora pede o motivo. Ele não volta para você no mesmo dia, e todas as devoluções aparecem em Relatórios › Devoluções."
+      },
+      "DISTRIBUTION_MODES": {
+        "TITLE": "Novas formas de distribuição",
+        "TEXT": "Na caixa de entrada: Menos ocupado, Balanceado e Por peso. No time, cada agente pode ficar fora da distribuição automática e ter um peso."
+      },
       "CLOSE_OPTIONS": {
         "TITLE": "Resolver com opções de encerramento",
         "TEXT": "O botão vermelho Resolver abre a lista: encerrar com a pesquisa de satisfação, com mensagem de despedida ou direto (administradores). A escolha já é a confirmação."

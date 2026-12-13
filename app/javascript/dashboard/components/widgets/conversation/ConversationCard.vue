@@ -15,6 +15,7 @@ import ChannelIcon from 'dashboard/components-next/icon/ChannelIcon.vue';
 import { useConversationMarks } from 'dashboard/composables/useConversationMarks';
 import { useAdmin } from 'dashboard/composables/useAdmin';
 import { conversationHold } from 'dashboard/helper/conversationHold';
+import { isAwaitingAccept } from 'dashboard/helper/conversationQueue';
 import { conversationCallback } from 'dashboard/helper/conversationCallback';
 import AdReferralBadge from './tools/AdReferralBadge.vue';
 
@@ -52,6 +53,7 @@ const showCloseButton = computed(
 
 const pinned = computed(() => isPinned(props.chat.id));
 const hold = computed(() => conversationHold(props.chat));
+const awaitingAccept = computed(() => isAwaitingAccept(props.chat));
 const callback = computed(() => conversationCallback(props.chat));
 const starred = computed(() => isStarred(props.chat.id));
 const teamName = computed(() => props.chat.meta?.team?.name);
@@ -243,6 +245,13 @@ watch(
             :title="$t('CONVERSATION_CALLBACK.CARD', { note: callback.note })"
           >
             <Icon icon="i-lucide-bell-ring" class="size-3.5" />
+          </span>
+          <span
+            v-if="awaitingAccept"
+            class="flex items-center text-n-blue-11"
+            :title="$t('CONVERSATION_QUEUE.CARD_AWAITING_ACCEPT')"
+          >
+            <Icon icon="i-lucide-hourglass" class="size-3.5" />
           </span>
           <span
             v-if="hold"

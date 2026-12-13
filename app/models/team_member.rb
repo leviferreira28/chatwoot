@@ -4,6 +4,8 @@
 #
 #  id         :bigint           not null, primary key
 #  created_at :datetime         not null
+#  distribution_weight      :integer          default(1), not null
+#  receives_auto_assignment :boolean          default(TRUE), not null
 #  updated_at :datetime         not null
 #  team_id    :bigint           not null
 #  user_id    :bigint           not null
@@ -18,6 +20,10 @@ class TeamMember < ApplicationRecord
   belongs_to :user
   belongs_to :team
   validates :user_id, uniqueness: { scope: :team_id }
+  # Weight in the "por peso" distribution: a weight of 2 gets twice the conversations of 1
+  validates :distribution_weight, numericality: { only_integer: true, in: 1..10 }
+
+  scope :receiving_auto_assignment, -> { where(receives_auto_assignment: true) }
 
   after_commit :invalidate_filtered_unread_count_visibility, on: [:create, :destroy]
 

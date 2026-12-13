@@ -1,12 +1,15 @@
 # Distribution settings stored in inbox.auto_assignment_config:
 #   max_assignment_limit     - open conversations an agent can hold before auto assignment skips them
-#   distribution_mode        - 'round_robin' (default) or 'score' (lowest daily score gets the conversation)
-#   response_timeout_minutes - unanswered auto-assigned conversations return to the queue after this time
+#   distribution_mode        - 'round_robin' (default), 'score' (lowest daily score), 'least_busy' (fewest open
+#                              conversations now), 'balanced' (fewest received today) or 'weighted' (received
+#                              today in proportion to each agent's weight in the team)
+#   response_timeout_minutes - conversations the agent doesn't start ("Iniciar atendimento") within this time
+#                              return to the queue
 #   consecutive_assignment_limit - conversations in a row one agent can receive before the next agent gets one
 module InboxAssignmentSettings
   extend ActiveSupport::Concern
 
-  DISTRIBUTION_MODES = %w[round_robin score].freeze
+  DISTRIBUTION_MODES = %w[round_robin score least_busy balanced weighted].freeze
   POSITIVE_INTEGER_SETTINGS = %w[max_assignment_limit response_timeout_minutes consecutive_assignment_limit].freeze
 
   included do
@@ -25,8 +28,8 @@ module InboxAssignmentSettings
     auto_assignment_config['consecutive_assignment_limit'].presence&.to_i
   end
 
-  def score_based_distribution?
-    auto_assignment_config['distribution_mode'] == 'score'
+  def distribution_mode
+    auto_assignment_config['distribution_mode'].presence || 'round_robin'
   end
 
   def agent_ids_over_assignment_limit

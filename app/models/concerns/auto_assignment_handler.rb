@@ -52,7 +52,7 @@ module AutoAssignmentHandler
   def team_member_ids_with_capacity
     return [] unless team&.auto_assign_now?
 
-    inbox.member_ids_with_assignment_capacity & team.members.ids
+    inbox.member_ids_with_assignment_capacity & team.auto_assignable_member_ids
   end
 
   def should_run_auto_assignment?

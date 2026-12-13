@@ -398,6 +398,7 @@ class Message < ApplicationRecord
     # rails issue with order of active record callbacks being executed https://github.com/rails/rails/issues/20911
     reopen_conversation
     release_conversation_hold
+    conversation.accept_on_agent_reply(self)
     mark_pending_conversation_as_open_for_human_response
     dispatch_create_events
     send_reply

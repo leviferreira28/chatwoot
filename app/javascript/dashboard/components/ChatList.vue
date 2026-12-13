@@ -14,7 +14,6 @@ import ConversationFilter from 'next/filter/ConversationFilter.vue';
 import SaveCustomView from 'next/filter/SaveCustomView.vue';
 import ChatTypeTabs from './widgets/ChatTypeTabs.vue';
 import ListQuickActions from './widgets/ListQuickActions.vue';
-import ConversationToolsAPI from 'dashboard/api/conversationTools';
 import { conversationHold } from 'dashboard/helper/conversationHold';
 import { conversationCallback } from 'dashboard/helper/conversationCallback';
 import BulkMessageDialog from './widgets/conversation/tools/BulkMessageDialog.vue';
@@ -52,6 +51,7 @@ import languages from 'dashboard/components/widgets/conversation/advancedFilterI
 import countries from 'shared/constants/countries';
 import { generateValuesForEditCustomViews } from 'dashboard/helper/customViewsHelper';
 import { useConversationRoutePath } from 'dashboard/composables/useConversationRoutePath';
+import { useReturnToQueue } from 'dashboard/composables/useReturnToQueue';
 import {
   getUserPermissions,
   filterItemsByPermission,
@@ -897,14 +897,11 @@ function toggleConversationStatus(
   });
 }
 
-// "Deixar pendente" returns the conversation to the queue of its original team
-async function returnToQueue(conversationId) {
-  try {
-    await ConversationToolsAPI.returnToQueue(conversationId);
-    useAlert(t('CONVERSATION_TOOLS.MENU.RETURNED_TO_QUEUE'));
-  } catch (error) {
-    useAlert(t('CONVERSATION_TOOLS.MENU.RETURN_TO_QUEUE_ERROR'));
-  }
+// "Deixar pendente" returns the conversation to the queue of its original team, asking
+// the reason when it leaves an agent (ReturnToQueueDialog)
+const { requestReturn } = useReturnToQueue();
+function returnToQueue(conversationId) {
+  requestReturn(getConversationById.value(conversationId));
 }
 
 function handleResolveConversation(conversationId, status, snoozedUntil) {

@@ -527,6 +527,10 @@ pt_BR:
       invalid_note: 'Escreva o que precisa ser retornado ao cliente (até 200 caracteres)'
       flagged: '🔔 %{agent} marcou retorno pendente: %{note}'
       cleared: '✅ %{agent} concluiu o retorno pendente'
+    queue_return:
+      invalid_reason: 'Escreva o motivo da devolução (até 200 caracteres)'
+    acceptance:
+      not_yours: 'Só o atendente para quem o atendimento foi enviado pode iniciá-lo'
     hold:
       invalid_reason: 'Escolha um motivo de até 120 caracteres'
       not_open: 'Só atendimentos abertos e com atendente podem ficar em espera'
@@ -1012,6 +1016,9 @@ pt_BR:
       invalid_range: 'O período deve ter até 92 dias'
   copilot_settings:
     key_required: 'Digite a chave de novo ao trocar o provedor ou o endereço'
+  conversation_returns:
+    errors:
+      invalid_range: 'O período do relatório deve ter no máximo 92 dias'
   agent_pauses:
     errors:
       already_paused: 'Este atendente já está em pausa'

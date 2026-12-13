@@ -32,9 +32,12 @@ export class TeamsAPI extends CacheEnabledApiClient {
     });
   }
 
-  updateAgents({ teamId, agentsList }) {
+  // members: optional per-agent distribution settings
+  // [{ user_id, receives_auto_assignment, distribution_weight }]
+  updateAgents({ teamId, agentsList, members }) {
     return axios.patch(`${this.url}/${teamId}/team_members`, {
       user_ids: agentsList,
+      ...(members ? { members } : {}),
     });
   }
 }

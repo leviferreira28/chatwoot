@@ -435,6 +435,11 @@ export default {
   },
 
   methods: {
+    // "Iniciar atendimento" opens the reply box; the standard greeting goes out through it
+    sendGreetingAfterAccept(greeting) {
+      if (!greeting) return;
+      this.$nextTick(() => this.replyBoxRef?.sendGreeting(greeting));
+    },
     fetchAllAttachmentsFromCurrentChat() {
       this.$store.dispatch('fetchAllAttachments', this.currentChat.id);
     },
@@ -706,6 +711,7 @@ export default {
       v-if="conversationQueueState"
       :conversation="currentChat"
       :state="conversationQueueState"
+      @accepted="sendGreetingAfterAccept"
     />
     <div v-else class="flex relative flex-col bg-n-surface-1">
       <div

@@ -3,29 +3,59 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import { useMapGetter, useStore } from 'dashboard/composables/store';
+import { useReturnToQueue } from 'dashboard/composables/useReturnToQueue';
+import { useStandardGreeting } from 'dashboard/composables/useStandardGreeting';
 import { QUEUE_STATES } from 'dashboard/helper/conversationQueue';
+import ConversationToolsAPI from 'dashboard/api/conversationTools';
 import Button from 'dashboard/components-next/button/Button.vue';
 import TransferConversationDialog from './TransferConversationDialog.vue';
 
-// Shown instead of the reply box while the conversation waits in the queue or is with the
-// bot: the agent reads it, then takes it or forwards it to a colleague or a team
+// Shown instead of the reply box while the conversation waits in the queue, is with the
+// bot, or waits for the agent it reached by distribution or transfer to start it. In the
+// queue the agent takes it or forwards it; the agent it reached starts it ("Iniciar
+// atendimento", which sends the standard greeting) or returns it with a reason ("Devolver").
 const props = defineProps({
   conversation: { type: Object, required: true },
   state: { type: String, required: true },
 });
 
+const emit = defineEmits(['accepted']);
+
 const { t } = useI18n();
 const store = useStore();
 const currentUser = useMapGetter('getCurrentUser');
+const { requestReturn } = useReturnToQueue();
+const { template: greetingTemplate, greetingText } = useStandardGreeting(
+  () => props.conversation
+);
 
 const transferRef = ref(null);
 const isBusy = ref(false);
 
-const message = computed(() =>
-  props.state === QUEUE_STATES.AUTOMATION
-    ? t('CONVERSATION_QUEUE.AUTOMATION')
-    : t('CONVERSATION_QUEUE.WAITING')
+const isAwaitingAccept = computed(
+  () => props.state === QUEUE_STATES.AWAITING_ACCEPT
 );
+
+const isMine = computed(
+  () => props.conversation.meta?.assignee?.id === currentUser.value?.id
+);
+
+const message = computed(() => {
+  if (props.state === QUEUE_STATES.AUTOMATION) {
+    return t('CONVERSATION_QUEUE.AUTOMATION');
+  }
+  if (!isAwaitingAccept.value) return t('CONVERSATION_QUEUE.WAITING');
+  if (isMine.value) return t('CONVERSATION_QUEUE.AWAITING_ACCEPT');
+  return t('CONVERSATION_QUEUE.AWAITING_ACCEPT_OTHER', {
+    agent: props.conversation.meta?.assignee?.name,
+  });
+});
+
+const icon = computed(() => {
+  if (props.state === QUEUE_STATES.AUTOMATION) return 'i-lucide-bot';
+  if (isAwaitingAccept.value) return 'i-lucide-hourglass';
+  return 'i-lucide-clock';
+});
 
 // Out of the bot, the conversation goes back to open for the agent
 const openForAgents = async () => {
@@ -52,6 +82,26 @@ const take = async () => {
   }
 };
 
+// The reply box opens and the greeting goes out through it (signature and route included)
+const accept = async () => {
+  isBusy.value = true;
+  try {
+    const { data } = await ConversationToolsAPI.accept(props.conversation.id);
+    await store.dispatch('updateConversation', {
+      ...props.conversation,
+      additional_attributes: data.additional_attributes,
+      updated_at: data.updated_at,
+    });
+    emit('accepted', greetingTemplate.value ? greetingText() : '');
+  } catch (error) {
+    useAlert(error?.response?.data?.error || t('CONVERSATION_QUEUE.ERROR'));
+  } finally {
+    isBusy.value = false;
+  }
+};
+
+const giveBack = () => requestReturn(props.conversation);
+
 const openForward = () => transferRef.value.open();
 </script>
 
@@ -60,15 +110,28 @@ const openForward = () => transferRef.value.open();
     class="flex flex-wrap items-center justify-between gap-3 mx-2 my-2 px-4 py-3 rounded-xl bg-n-solid-2 outline outline-1 outline-n-weak"
   >
     <div class="flex items-center gap-2 min-w-0">
-      <span
-        class="size-4 flex-shrink-0 text-n-amber-11"
-        :class="
-          state === QUEUE_STATES.AUTOMATION ? 'i-lucide-bot' : 'i-lucide-clock'
-        "
-      />
+      <span class="size-4 flex-shrink-0 text-n-amber-11" :class="icon" />
       <span class="text-sm text-n-slate-12">{{ message }}</span>
     </div>
-    <div class="flex items-center gap-2">
+    <div v-if="isAwaitingAccept && isMine" class="flex items-center gap-2">
+      <Button
+        :label="$t('CONVERSATION_QUEUE.GIVE_BACK')"
+        icon="i-lucide-undo-2"
+        slate
+        faded
+        sm
+        :disabled="isBusy"
+        @click="giveBack"
+      />
+      <Button
+        :label="$t('CONVERSATION_QUEUE.ACCEPT')"
+        icon="i-lucide-play"
+        sm
+        :is-loading="isBusy"
+        @click="accept"
+      />
+    </div>
+    <div v-else class="flex items-center gap-2">
       <Button
         :label="$t('CONVERSATION_QUEUE.FORWARD')"
         icon="i-lucide-forward"
@@ -79,6 +142,7 @@ const openForward = () => transferRef.value.open();
         @click="openForward"
       />
       <Button
+        v-if="!isAwaitingAccept"
         :label="$t('CONVERSATION_QUEUE.TAKE')"
         icon="i-lucide-hand"
         sm

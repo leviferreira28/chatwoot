@@ -82,10 +82,11 @@ class AutoAssignment::AssignmentService
     agents = filter_agents_by_rate_limit(agents)
     agents = filter_agents_by_assignment_limit(agents)
     agents = skip_agent_who_timed_out(agents, conversation)
+    agents = skip_agents_who_returned_it(agents, conversation)
     agents = consecutive_assignment_tracker.filter_agents(agents)
     return nil if agents.empty?
 
-    agent_selector.select_agent(agents)
+    agent_selector(conversation).select_agent(agents)
   end
 
   def filter_agents_by_team(agents, conversation)
@@ -94,8 +95,8 @@ class AutoAssignment::AssignmentService
     team = conversation.team
     return nil unless team&.auto_assign_now?
 
-    team_member_ids = team.members.ids
-    agents.where(user_id: team_member_ids)
+    # Agents taken out of the team's distribution still get transfers, just not from here
+    agents.where(user_id: team.auto_assignable_member_ids)
   end
 
   def skip_agents_paused_for_team(agents, conversation)
@@ -132,6 +133,17 @@ class AutoAssignment::AssignmentService
     other_agents.empty? ? agents : other_agents
   end
 
+  # An agent who returned the conversation with a reason ("Devolver") never gets it back the
+  # same day, even if it has to wait for someone else
+  def skip_agents_who_returned_it(agents, conversation)
+    return agents if conversation.nil?
+
+    returned_by = ConversationReturn.returned_by_ids(conversation)
+    return agents if returned_by.empty?
+
+    agents.reject { |agent_member| returned_by.include?(agent_member.user_id) }
+  end
+
   def assign_conversation(conversation, agent)
     return false unless claim_and_assign(conversation, agent)
 
@@ -139,8 +151,8 @@ class AutoAssignment::AssignmentService
 
     rate_limiter = build_rate_limiter(agent)
     rate_limiter.track_assignment(conversation)
-    AutoAssignment::ResponseTimeout.new(conversation: conversation).schedule(agent)
     consecutive_assignment_tracker.track(agent)
+    AutoAssignment::DailyAssignmentCounter.new(inbox: inbox).track(agent)
 
     dispatch_assignment_event(conversation, agent)
     true
@@ -182,8 +194,20 @@ class AutoAssignment::AssignmentService
     @consecutive_assignment_tracker ||= AutoAssignment::ConsecutiveAssignmentTracker.new(inbox: inbox)
   end
 
-  def agent_selector
-    inbox.score_based_distribution? ? score_selector : round_robin_selector
+  def agent_selector(conversation)
+    case inbox.distribution_mode
+    when 'score' then score_selector
+    when 'least_busy' then AutoAssignment::LeastBusySelector.new(inbox: inbox)
+    when 'balanced' then AutoAssignment::BalancedSelector.new(inbox: inbox)
+    when 'weighted' then AutoAssignment::BalancedSelector.new(inbox: inbox, weights: team_weights(conversation))
+    else round_robin_selector
+    end
+  end
+
+  # Without a team every agent weighs the same
+  def team_weights(conversation)
+    team = conversation&.team
+    team ? team.distribution_weights : {}
   end
 
   def score_selector

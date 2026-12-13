@@ -101,8 +101,13 @@ class ConversationToolsAPI extends ApiClient {
   }
 
   // Back to the queue (Espera) of the team the conversation first came to
-  returnToQueue(conversationId) {
-    return axios.post(`${this.url}/${conversationId}/queue_return`);
+  returnToQueue(conversationId, reason) {
+    return axios.post(`${this.url}/${conversationId}/queue_return`, { reason });
+  }
+
+  // "Iniciar atendimento" of a conversation that came by distribution or transfer
+  accept(conversationId) {
+    return axios.post(`${this.url}/${conversationId}/acceptance`);
   }
 
   hold(conversationId, reason) {

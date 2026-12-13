@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import NextButton from 'dashboard/components-next/button/Button.vue';
 import Avatar from 'next/avatar/Avatar.vue';
 import Checkbox from 'dashboard/components-next/checkbox/Checkbox.vue';
+import Switch from 'dashboard/components-next/switch/Switch.vue';
 import BaseTable from 'dashboard/components-next/table/BaseTable.vue';
 import BaseTableRow from 'dashboard/components-next/table/BaseTableRow.vue';
 import BaseTableCell from 'dashboard/components-next/table/BaseTableCell.vue';
@@ -29,7 +30,21 @@ const props = defineProps({
     type: String,
     default: '',
   },
+  // { [agentId]: { receives_auto_assignment, distribution_weight } }; when given, each
+  // selected agent shows whether they take part in the automatic distribution and their
+  // weight for the "Por peso" mode
+  distributionSettings: {
+    type: Object,
+    default: null,
+  },
+  updateDistributionSetting: {
+    type: Function,
+    default: () => {},
+  },
 });
+
+const MIN_WEIGHT = 1;
+const MAX_WEIGHT = 10;
 
 const { t } = useI18n();
 
@@ -73,11 +88,40 @@ const toggleSelectAll = () => {
   }
 };
 
+const showDistribution = computed(() => Boolean(props.distributionSettings));
+
 const headers = computed(() => [
   '',
   t('TEAMS_SETTINGS.AGENTS.AGENT'),
   t('TEAMS_SETTINGS.AGENTS.EMAIL'),
+  ...(showDistribution.value
+    ? [
+        t('TEAMS_SETTINGS.AGENTS.RECEIVES_AUTO_ASSIGNMENT'),
+        t('TEAMS_SETTINGS.AGENTS.DISTRIBUTION_WEIGHT'),
+      ]
+    : []),
 ]);
+
+const settingFor = agentId =>
+  props.distributionSettings?.[agentId] || {
+    receives_auto_assignment: true,
+    distribution_weight: MIN_WEIGHT,
+  };
+
+const setReceives = (agentId, value) => {
+  props.updateDistributionSetting(agentId, {
+    receives_auto_assignment: value,
+  });
+};
+
+const setWeight = (agentId, event) => {
+  const weight = Math.min(
+    MAX_WEIGHT,
+    Math.max(MIN_WEIGHT, Math.round(Number(event.target.value) || MIN_WEIGHT))
+  );
+  event.target.value = weight;
+  props.updateDistributionSetting(agentId, { distribution_weight: weight });
+};
 </script>
 
 <template>
@@ -127,6 +171,28 @@ const headers = computed(() => [
               {{ agent.email || '---' }}
             </span>
           </BaseTableCell>
+
+          <template v-if="showDistribution">
+            <BaseTableCell class="w-32">
+              <Switch
+                v-if="isAgentSelected(agent.id)"
+                :model-value="settingFor(agent.id).receives_auto_assignment"
+                @update:model-value="value => setReceives(agent.id, value)"
+              />
+            </BaseTableCell>
+            <BaseTableCell class="w-24">
+              <input
+                v-if="isAgentSelected(agent.id)"
+                type="number"
+                class="!mb-0 !w-16 !h-8"
+                :min="MIN_WEIGHT"
+                :max="MAX_WEIGHT"
+                :value="settingFor(agent.id).distribution_weight"
+                :disabled="!settingFor(agent.id).receives_auto_assignment"
+                @change="event => setWeight(agent.id, event)"
+              />
+            </BaseTableCell>
+          </template>
         </template>
       </BaseTableRow>
     </template>

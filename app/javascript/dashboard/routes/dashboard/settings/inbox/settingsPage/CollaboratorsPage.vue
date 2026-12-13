@@ -27,6 +27,9 @@ const props = defineProps({
 const DISTRIBUTION_MODES = {
   ROUND_ROBIN: 'round_robin',
   SCORE: 'score',
+  LEAST_BUSY: 'least_busy',
+  BALANCED: 'balanced',
+  WEIGHTED: 'weighted',
 };
 
 const store = useStore();
@@ -142,16 +145,19 @@ const v$ = useVuelidate(rules, {
   consecutiveAssignmentLimit,
 });
 
-const distributionModeOptions = computed(() => [
-  {
-    value: DISTRIBUTION_MODES.ROUND_ROBIN,
-    label: t('INBOX_MGMT.AUTO_ASSIGNMENT.DISTRIBUTION_MODE.ROUND_ROBIN'),
-  },
-  {
-    value: DISTRIBUTION_MODES.SCORE,
-    label: t('INBOX_MGMT.AUTO_ASSIGNMENT.DISTRIBUTION_MODE.SCORE'),
-  },
-]);
+const distributionModeOptions = computed(() =>
+  Object.entries(DISTRIBUTION_MODES).map(([key, value]) => ({
+    value,
+    label: t(`INBOX_MGMT.AUTO_ASSIGNMENT.DISTRIBUTION_MODE.${key}`),
+  }))
+);
+
+const distributionModeHelp = computed(() => {
+  const key = Object.keys(DISTRIBUTION_MODES).find(
+    modeKey => DISTRIBUTION_MODES[modeKey] === distributionMode.value
+  );
+  return t(`INBOX_MGMT.AUTO_ASSIGNMENT.DISTRIBUTION_MODE.HELP.${key}`);
+});
 
 const assignmentHeader = computed(() =>
   hasAssignmentV2.value
@@ -646,9 +652,7 @@ onMounted(() => {
                 :options="distributionModeOptions"
               />
               <p class="mt-1.5 text-label-small text-n-slate-11">
-                {{
-                  $t('INBOX_MGMT.AUTO_ASSIGNMENT.DISTRIBUTION_MODE.SUB_TEXT')
-                }}
+                {{ distributionModeHelp }}
               </p>
             </div>
 

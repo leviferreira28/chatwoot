@@ -452,6 +452,10 @@ en:
       invalid_note: 'Write what must be returned to the customer (up to 200 characters)'
       flagged: '🔔 %{agent} flagged a pending return: %{note}'
       cleared: '✅ %{agent} completed the pending return'
+    queue_return:
+      invalid_reason: 'Write the reason for returning it (up to 200 characters)'
+    acceptance:
+      not_yours: 'Only the agent the conversation is waiting for can start it'
     hold:
       invalid_reason: 'Choose a reason of up to 120 characters'
       not_open: 'Only open conversations with an agent can be put on hold'
@@ -938,6 +942,9 @@ en:
       invalid_range: 'The period must have up to 92 days'
   copilot_settings:
     key_required: 'Type the API key again after changing the provider or address'
+  conversation_returns:
+    errors:
+      invalid_range: 'The report range must be at most 92 days'
   agent_pauses:
     errors:
       already_paused: 'This agent is already on a pause'

@@ -468,6 +468,53 @@ RSpec.describe AutoAssignment::AssignmentService do
         expect(waiting.reload.assignee).to eq(agent2)
       end
 
+      it 'gives the conversation to the agent with fewer open conversations in least busy mode' do
+        inbox.update!(auto_assignment_config: { 'distribution_mode' => 'least_busy' })
+        create(:conversation, inbox: inbox, assignee: agent, status: :open)
+        waiting = create(:conversation, inbox: inbox, assignee: nil, status: :open)
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(waiting.reload.assignee).to eq(agent2)
+      end
+
+      it 'gives the conversation to whoever received fewer today in balanced mode' do
+        inbox.update!(auto_assignment_config: { 'distribution_mode' => 'balanced' })
+        counter = AutoAssignment::DailyAssignmentCounter.new(inbox: inbox)
+        2.times { counter.track(agent) }
+        waiting = create(:conversation, inbox: inbox, assignee: nil, status: :open)
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(waiting.reload.assignee).to eq(agent2)
+        expect(counter.counts([agent2.id])).to eq(agent2.id => 1)
+      end
+
+      it 'weighs what each team member received today in weighted mode' do
+        inbox.update!(auto_assignment_config: { 'distribution_mode' => 'weighted' })
+        team = create(:team, account: account)
+        create(:team_member, team: team, user: agent, distribution_weight: 3)
+        create(:team_member, team: team, user: agent2, distribution_weight: 1)
+        counter = AutoAssignment::DailyAssignmentCounter.new(inbox: inbox)
+        2.times { counter.track(agent) }
+        counter.track(agent2)
+        waiting = create(:conversation, inbox: inbox, team: team, assignee: nil, status: :open)
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(waiting.reload.assignee).to eq(agent)
+      end
+
+      it 'never gives a conversation back to the agent who returned it with a reason' do
+        allow(OnlineStatusTracker).to receive(:get_available_users).and_return({ agent.id.to_s => 'online' })
+        waiting = create(:conversation, inbox: inbox, assignee: nil, status: :open)
+        ConversationReturn.record!(conversation: waiting, user_id: agent.id, kind: 'manual', reason: 'Outro setor')
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(waiting.reload.assignee).to be_nil
+      end
+
       it 'schedules the response timeout for the assigned agent' do
         inbox.update!(auto_assignment_config: { 'response_timeout_minutes' => 3 })
         create(:conversation, inbox: inbox, assignee: nil, status: :open)
@@ -527,6 +574,15 @@ RSpec.describe AutoAssignment::AssignmentService do
         service.perform_bulk_assignment(limit: 1)
 
         expect(conversation_with_team.reload.assignee).to eq(team_member)
+      end
+
+      it 'skips a team member taken out of the automatic distribution' do
+        team.team_members.find_by(user: team_member).update!(receives_auto_assignment: false)
+        conversation_with_team = create(:conversation, inbox: inbox, team: team, assignee: nil)
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(conversation_with_team.reload.assignee).to be_nil
       end
 
       it 'skips assignment when team has allow_auto_assign false' do

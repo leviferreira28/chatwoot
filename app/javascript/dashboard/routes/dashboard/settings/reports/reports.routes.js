@@ -27,6 +27,7 @@ import MonitorShow from './monitors/MonitorShow.vue';
 import MonitorsIndex from './monitors/MonitorsIndex.vue';
 import SLAReports from './SLAReports.vue';
 import PauseReports from './PauseReports.vue';
+import ReturnReports from './ReturnReports.vue';
 import CallReports from './CallReports.vue';
 
 const meta = {
@@ -180,6 +181,12 @@ export default {
           name: 'pause_reports',
           meta: { ...meta, permissions: ['administrator'] },
           component: PauseReports,
+        },
+        {
+          path: 'returns',
+          name: 'return_reports',
+          meta: { ...meta, permissions: ['administrator'] },
+          component: ReturnReports,
         },
         {
           path: 'calls',
