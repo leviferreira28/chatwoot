@@ -17,7 +17,8 @@ RSpec.describe Appointments::NotifyDueJob do
     expect(ActionCableBroadcastJob).to have_received(:perform_later)
       .with([agent.pubsub_token], 'appointment.due', hash_including(id: appointment.id)).once
 
-    appointment.remind_again!
+    # The job saved notified_at with update_columns; read it back as the controller does
+    appointment.reload.remind_again!
     travel_to(16.minutes.from_now) { described_class.perform_now }
 
     expect(ActionCableBroadcastJob).to have_received(:perform_later).with(anything, 'appointment.due', anything).twice
