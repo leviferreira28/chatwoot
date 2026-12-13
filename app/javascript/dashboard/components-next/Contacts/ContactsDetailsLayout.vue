@@ -9,6 +9,8 @@ import Breadcrumb from 'dashboard/components-next/breadcrumb/Breadcrumb.vue';
 import ComposeConversation from 'dashboard/components-next/NewConversation/ComposeConversation.vue';
 import VoiceCallButton from 'dashboard/components-next/Contacts/VoiceCallButton.vue';
 import SoftphoneCallButton from 'dashboard/components-next/softphone/SoftphoneCallButton.vue';
+import AppointmentDialog from 'dashboard/components-next/appointments/AppointmentDialog.vue';
+import { useAppointments } from 'dashboard/composables/useAppointments';
 
 const props = defineProps({
   selectedContact: {
@@ -30,6 +32,19 @@ const route = useRoute();
 const isContactSidebarOpen = ref(false);
 
 const contactId = computed(() => route.params.contactId);
+
+// KzNet "Agendamentos": schedule a return or future service for this contact
+const appointmentDialogRef = ref(null);
+const { track: trackAppointment } = useAppointments();
+const scheduleAppointment = () => {
+  appointmentDialogRef.value.open({
+    contact: {
+      id: Number(contactId.value),
+      name: props.selectedContact?.name,
+      phone_number: props.selectedContact?.phoneNumber,
+    },
+  });
+};
 
 const selectedContactName = computed(() => {
   return props.selectedContact?.name;
@@ -110,6 +125,18 @@ const closeMobileSidebar = () => {
                 :contact-id="contactId"
                 :label="$t('CONTACT_PANEL.CALL')"
                 size="sm"
+              />
+              <Button
+                :label="$t('APPOINTMENTS.NEW')"
+                icon="i-lucide-calendar-plus"
+                size="sm"
+                faded
+                slate
+                @click="scheduleAppointment"
+              />
+              <AppointmentDialog
+                ref="appointmentDialogRef"
+                @saved="trackAppointment"
               />
               <ComposeConversation :contact-id="contactId">
                 <template #trigger>

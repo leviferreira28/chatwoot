@@ -37,6 +37,7 @@ import Softphone from 'dashboard/components-next/softphone/Softphone.vue';
 import InternalChatWindow from 'dashboard/components-next/internalChat/InternalChatWindow.vue';
 import AgentTopBar from 'dashboard/components-next/topbar/AgentTopBar.vue';
 import DailyMessageStrip from 'dashboard/components-next/topbar/DailyMessageStrip.vue';
+import AppointmentAlerts from 'dashboard/components-next/appointments/AppointmentAlerts.vue';
 import GuidedTour from 'dashboard/components-next/tour/GuidedTour.vue';
 import { useRecentPages } from 'dashboard/composables/useRecentPages';
 
@@ -58,6 +59,7 @@ export default {
     InternalChatWindow,
     AgentTopBar,
     DailyMessageStrip,
+    AppointmentAlerts,
     GuidedTour,
     FloatingCallWidget,
     MobileSidebarLauncher,
@@ -190,6 +192,7 @@ export default {
         @toggle-sidebar="toggleMobileSidebar"
       />
       <DailyMessageStrip v-if="!showUpgradePage" />
+      <AppointmentAlerts v-if="!showUpgradePage" />
       <main
         class="relative flex flex-1 w-full min-h-0 px-0 overflow-hidden bg-n-surface-1"
       >

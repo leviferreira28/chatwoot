@@ -13,6 +13,7 @@ class ContactMergeAction
       merge_messages
       merge_contact_inboxes
       merge_contact_notes
+      merge_appointments
       merge_calls
       merge_and_remove_mergee_contact
     end
@@ -37,6 +38,11 @@ class ContactMergeAction
 
   def merge_contact_notes
     Note.where(contact_id: @mergee_contact.id, account_id: @mergee_contact.account_id).update(contact_id: @base_contact.id)
+  end
+
+  # KzNet: the merged contact's appointments (Agendamentos) move to the contact that stays
+  def merge_appointments
+    Appointment.where(contact_id: @mergee_contact.id, account_id: @account.id).update(contact_id: @base_contact.id)
   end
 
   def merge_messages

@@ -44,6 +44,7 @@ class ActionCableConnector extends BaseActionCableConnector {
     this.filteredUnreadCountsRetryTimer = null;
     this.events = {
       'monitor.updated': this.onMonitorUpdated,
+      'appointment.due': this.onAppointmentDue,
       ...Object.fromEntries(
         Object.values(INTERNAL_CHAT_EVENTS).map(eventName => [
           eventName,
@@ -95,6 +96,11 @@ class ActionCableConnector extends BaseActionCableConnector {
   // eslint-disable-next-line class-methods-use-this
   onMonitorUpdated = data => {
     emitter.emit(BUS_EVENTS.MONITOR_UPDATED, data);
+  };
+
+  onAppointmentDue = data => {
+    if (!this.isAValidEvent(data)) return;
+    emitter.emit(BUS_EVENTS.APPOINTMENT_DUE, data);
   };
 
   // eslint-disable-next-line class-methods-use-this

@@ -23,12 +23,14 @@ RSpec.describe 'Contact duplicates API', type: :request do
 
   it 'merges each pair into the number in the form WhatsApp uses' do
     conversation = create(:conversation, account: account, contact: with_nine)
+    appointment = create(:appointment, account: account, user: admin, contact: with_nine)
 
     post "#{url}/merge_ninth_digit", headers: admin.create_new_auth_token, as: :json
 
     expect(response.parsed_body).to eq('merged' => 1)
     expect(Contact.exists?(with_nine.id)).to be(false)
     expect(conversation.reload.contact_id).to eq(without_nine.id)
+    expect(appointment.reload.contact_id).to eq(without_nine.id)
     expect(AuditEntry.where(account: account, action: 'merge').count).to eq(1)
   end
 end

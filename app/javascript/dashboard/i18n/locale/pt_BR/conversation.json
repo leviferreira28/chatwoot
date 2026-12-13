@@ -682,10 +682,9 @@
       "ASSIGNED_TO_ME": "Atendimento atribuído a você",
       "ASSIGN_ERROR": "Não foi possível atribuir",
       "HOLD": "Pôr em espera",
-      "SNOOZE": "Suspender até…",
       "COLLEAGUES": "Adicionar colega",
       "HELP": "Ajuda",
-      "CALLBACK": "Marcar retorno pendente"
+      "CALLBACK": "Agendar retorno"
     },
     "INBOX_TRANSFER": {
       "TITLE": "Transferir canal",

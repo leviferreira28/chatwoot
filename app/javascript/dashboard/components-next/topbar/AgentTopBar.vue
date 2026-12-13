@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from 'vue';
+import { computed, onUnmounted, ref, watch } from 'vue';
 import { useAgentPause } from 'dashboard/composables/useAgentPause';
 import { useSoftphone } from 'dashboard/composables/useSoftphone';
 import { useInternalChat } from 'dashboard/composables/useInternalChat';
@@ -9,6 +9,9 @@ import SoundModeMenu from './SoundModeMenu.vue';
 import NotificationBell from './NotificationBell.vue';
 import { useGuidedTour } from 'dashboard/composables/useGuidedTour';
 import QuickConversationDialog from 'dashboard/components/widgets/conversation/tools/QuickConversationDialog.vue';
+import { emitter } from 'shared/helpers/mitt';
+import { BUS_EVENTS } from 'shared/constants/busEvents';
+import { useAppointments } from 'dashboard/composables/useAppointments';
 
 // Bar above every dashboard page with the agent's shortcuts: a new conversation by number
 // on the left; pause, phone and chat on the right
@@ -16,6 +19,13 @@ const emit = defineEmits(['toggleSidebar']);
 const { openStartDialog } = useAgentPause();
 const { startTour } = useGuidedTour();
 const quickConversationDialog = ref(null);
+// "Agendamentos": today's and late ones, and "Iniciar conversa" from a warning
+const { todayCount: appointmentsToday } = useAppointments();
+const openQuickStart = prefill => quickConversationDialog.value?.open(prefill);
+emitter.on(BUS_EVENTS.QUICK_START_CONVERSATION, openQuickStart);
+onUnmounted(() =>
+  emitter.off(BUS_EVENTS.QUICK_START_CONVERSATION, openQuickStart)
+);
 const { connectionState, callState, isPanelOpen, isConfigured } =
   useSoftphone();
 const { totalUnread, isWindowOpen, openRoom, lastIncoming } = useInternalChat();
@@ -88,6 +98,21 @@ const toggleChat = () => {
       </span>
     </button>
     <QuickConversationDialog ref="quickConversationDialog" />
+
+    <router-link
+      v-tooltip.bottom="$t('APPOINTMENTS.TOP_BAR')"
+      :to="{ name: 'appointments_index' }"
+      class="relative grid place-content-center size-8 rounded-lg text-n-slate-11 hover:bg-n-alpha-2"
+      :aria-label="$t('APPOINTMENTS.TOP_BAR')"
+    >
+      <span class="i-lucide-calendar-clock size-4" />
+      <span
+        v-if="appointmentsToday"
+        class="absolute -top-0.5 -end-0.5 min-w-4 h-4 px-1 rounded-full bg-n-amber-9 text-white text-[0.625rem] leading-4 text-center"
+      >
+        {{ appointmentsToday }}
+      </span>
+    </router-link>
 
     <button
       v-tooltip.bottom="$t('AGENT_PAUSE.MENU_ITEM')"

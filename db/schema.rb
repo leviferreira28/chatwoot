@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_13_191652) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_13_191932) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -326,6 +326,25 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_13_191652) do
     t.index ["slug"], name: "index_articles_on_slug", unique: true
     t.index ["status"], name: "index_articles_on_status"
     t.index ["views"], name: "index_articles_on_views"
+  end
+
+  create_table "appointments", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "user_id", null: false
+    t.bigint "created_by_id"
+    t.bigint "contact_id", null: false
+    t.bigint "conversation_id"
+    t.datetime "due_at", null: false
+    t.text "description", null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "notified_at"
+    t.datetime "done_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "user_id", "status", "due_at"], name: "idx_on_account_id_user_id_status_due_at_appointments"
+    t.index ["contact_id"], name: "index_appointments_on_contact_id"
+    t.index ["conversation_id"], name: "index_appointments_on_conversation_id"
+    t.index ["status", "due_at"], name: "index_appointments_on_status_and_due_at"
   end
 
   create_table "assignment_policies", force: :cascade do |t|

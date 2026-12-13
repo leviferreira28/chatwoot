@@ -449,8 +449,7 @@ en:
         afternoon: 'Good afternoon'
         evening: 'Good evening'
     callback:
-      invalid_note: 'Write what must be returned to the customer (up to 200 characters)'
-      flagged: '🔔 %{agent} flagged a pending return: %{note}'
+      scheduled: '📅 %{agent} scheduled a return for %{time}: %{note}'
       cleared: '✅ %{agent} completed the pending return'
     loyalty:
       disabled: 'Set the loyalty period in Automation & AI › Conversation workflow first'

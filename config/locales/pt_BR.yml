@@ -524,8 +524,7 @@ pt_BR:
         afternoon: 'Boa tarde'
         evening: 'Boa noite'
     callback:
-      invalid_note: 'Escreva o que precisa ser retornado ao cliente (até 200 caracteres)'
-      flagged: '🔔 %{agent} marcou retorno pendente: %{note}'
+      scheduled: '📅 %{agent} agendou retorno para %{time}: %{note}'
       cleared: '✅ %{agent} concluiu o retorno pendente'
     loyalty:
       disabled: 'Defina primeiro o período de carteirização em Automação & IA › Fluxo de Conversa'

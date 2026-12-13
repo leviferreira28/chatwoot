@@ -300,11 +300,6 @@
     "SELECTED": "Para as {count} conversas selecionadas que estão em atendimento."
   },
   "CONVERSATION_CALLBACK": {
-    "TITLE": "Retorno pendente",
-    "DESCRIPTION": "Sinaliza que o cliente aguarda um retorno. Fica marcado no card até alguém concluir, mesmo se a conversa for transferida ou encerrada.",
-    "PLACEHOLDER": "O que precisa ser retornado? Ex.: enviar orçamento da troca de plano",
-    "CONFIRM": "Marcar retorno",
-    "FLAGGED": "Retorno pendente marcado",
     "DONE": "Retorno concluído",
     "DONE_HINT": "Marcado por {name}. Clique quando o retorno for feito.",
     "ERROR": "Não foi possível salvar",
@@ -619,5 +614,42 @@
     "MERGED": "Contatos mesclados",
     "MERGED_ALL": "{count} grupos mesclados",
     "ERROR": "Não foi possível concluir. Tente de novo."
+  },
+  "APPOINTMENTS": {
+    "TITLE": "Agendamentos",
+    "TOP_BAR": "Agendamentos de hoje",
+    "PAGE_DESCRIPTION": "Retornos e atendimentos futuros. Na hora marcada você recebe um aviso com som, com os atalhos para iniciar a conversa, lembrar de novo em 15 minutos ou concluir. Cada atendente vê os seus; o administrador vê todos.",
+    "EMPTY": "Nenhum agendamento aqui.",
+    "NEW": "Novo agendamento",
+    "EDIT": "Editar agendamento",
+    "DELETE": "Excluir",
+    "SAVE": "Agendar",
+    "SAVED": "Agendamento salvo",
+    "ERROR": "Não foi possível concluir. Tente de novo.",
+    "CONTACT": "Contato",
+    "CHANGE": "Trocar",
+    "SEARCH_CONTACT": "Busque por nome ou número",
+    "NEW_CONTACT": "Cadastrar contato novo",
+    "NEW_CONTACT_NAME": "Nome",
+    "NEW_CONTACT_PHONE": "Celular com DDD",
+    "SEARCH_INSTEAD": "Buscar um contato",
+    "WHEN": "Data e hora",
+    "DESCRIPTION": "Descrição",
+    "DESCRIPTION_PLACEHOLDER": "Ex.: Retornar com a data da instalação",
+    "HIDE_UNTIL_DUE": "Tirar a conversa da minha lista até lá (volta sozinha na hora marcada)",
+    "GROUPS": {
+      "LATE": "Atrasados",
+      "TODAY": "Hoje",
+      "NEXT": "Próximos",
+      "DONE": "Concluídos"
+    },
+    "ALL_AGENTS": "Todos os atendentes",
+    "OPEN_CONVERSATION": "Abrir conversa",
+    "START_CONVERSATION": "Iniciar conversa",
+    "DONE": "Concluir",
+    "REMIND_AGAIN": "Lembrar em 15 min",
+    "CLOSE": "Fechar",
+    "ALERT_TITLE": "Agendamento das {time}",
+    "MORE_ALERTS": "+{count} agendamentos"
   }
 }

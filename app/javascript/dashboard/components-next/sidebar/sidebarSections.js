@@ -15,6 +15,7 @@ export const SIDEBAR_SECTIONS = [
         items: [
           'Conversation',
           'Inbox',
+          'Appointments',
           'Contacts',
           'Companies',
           'Internal Chat',

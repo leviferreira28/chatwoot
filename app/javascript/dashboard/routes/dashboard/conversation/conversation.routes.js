@@ -3,6 +3,7 @@ import { frontendURL } from '../../../helper/URLHelper';
 import store from '../../../store';
 import ConversationView from './ConversationView.vue';
 import ConversationFoldersPage from './folders/ConversationFoldersPage.vue';
+import AppointmentsPage from '../appointments/AppointmentsPage.vue';
 
 const CONVERSATION_PERMISSIONS = [
   'administrator',
@@ -164,6 +165,14 @@ export default {
         conversationId: route.params.conversation_id,
         foldersId: route.params.id,
       }),
+    },
+    {
+      path: frontendURL('accounts/:accountId/agendamentos'),
+      name: 'appointments_index',
+      meta: {
+        permissions: CONVERSATION_PERMISSIONS,
+      },
+      component: AppointmentsPage,
     },
     {
       path: frontendURL('accounts/:accountId/pastas'),

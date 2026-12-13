@@ -13,14 +13,6 @@ RSpec.describe 'Conversation pending return', type: :request do
     create(:inbox_member, user: colleague, inbox: inbox)
   end
 
-  it 'flags the return with its note and records it in the conversation' do
-    post url, params: { note: 'Enviar orçamento da troca de plano' }, headers: agent.create_new_auth_token, as: :json
-
-    expect(response).to have_http_status(:ok)
-    expect(conversation.reload.additional_attributes['callback']).to include('note' => 'Enviar orçamento da troca de plano', 'by_id' => agent.id)
-    expect(conversation.messages.activity.last.content).to include('Enviar orçamento da troca de plano')
-  end
-
   it 'keeps the flag after the conversation is transferred and closed' do
     conversation.flag_callback!(note: 'Retornar com a data da visita', user: agent)
 
@@ -28,13 +20,6 @@ RSpec.describe 'Conversation pending return', type: :request do
     conversation.update!(status: :resolved)
 
     expect(conversation.reload).to be_callback_pending
-  end
-
-  it 'rejects an empty note' do
-    post url, params: { note: ' ' }, headers: agent.create_new_auth_token, as: :json
-
-    expect(response).to have_http_status(:unprocessable_entity)
-    expect(conversation.reload).not_to be_callback_pending
   end
 
   it 'clears the flag once the return is done' do
@@ -45,5 +30,15 @@ RSpec.describe 'Conversation pending return', type: :request do
     expect(response).to have_http_status(:ok)
     expect(conversation.reload).not_to be_callback_pending
     expect(conversation.messages.activity.last.content).to include(colleague.available_name)
+  end
+
+  it 'finishes the appointment that flagged the return' do
+    appointment = create(:appointment, account: account, user: agent, contact: conversation.contact, conversation: conversation)
+    expect(conversation.reload).to be_callback_pending
+
+    delete url, headers: colleague.create_new_auth_token, as: :json
+
+    expect(appointment.reload).to be_done
+    expect(conversation.reload).not_to be_callback_pending
   end
 end

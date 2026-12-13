@@ -571,6 +571,13 @@ const menuItems = computed(() => {
       },
     },
     {
+      name: 'Appointments',
+      label: t('APPOINTMENTS.TITLE'),
+      icon: 'i-lucide-calendar-clock',
+      to: accountScopedRoute('appointments_index'),
+      activeOn: ['appointments_index'],
+    },
+    {
       name: 'Contacts',
       label: t('SIDEBAR.CONTACTS'),
       icon: 'i-lucide-contact',

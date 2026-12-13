@@ -17,8 +17,6 @@ import { useGuidedTour } from 'dashboard/composables/useGuidedTour';
 import { useCustomerLoyalty } from 'dashboard/composables/useCustomerLoyalty';
 
 import { conversationCallback } from 'dashboard/helper/conversationCallback';
-import { openCommandBar } from 'dashboard/modules/command-bar/openCommandBar';
-import { SNOOZE_CONVERSATION_PAGE } from 'dashboard/modules/command-bar/commands';
 import {
   CMD_MUTE_CONVERSATION,
   CMD_SEND_TRANSCRIPT,
@@ -111,16 +109,6 @@ const toolMenuItems = computed(() => {
       )
     );
   }
-  // Snooze (Chatwoot): leaves the open list until the chosen time or the customer's reply
-  if (currentChat.value.status === 'open') {
-    items.push(
-      item(
-        'i-lucide-alarm-clock-minus',
-        t('CONVERSATION_TOOLS.MENU.SNOOZE'),
-        'snooze'
-      )
-    );
-  }
   items.push(
     item('i-lucide-folder-heart', t('KZ_FOLDERS.ADD_TO'), 'kz_folders')
   );
@@ -138,7 +126,7 @@ const toolMenuItems = computed(() => {
   if (!conversationCallback(currentChat.value)) {
     items.push(
       item(
-        'i-lucide-bell-ring',
+        'i-lucide-calendar-clock',
         t('CONVERSATION_TOOLS.MENU.CALLBACK'),
         CONVERSATION_TOOLS.CALLBACK
       )
@@ -271,8 +259,6 @@ const handleActionClick = ({ action }) => {
     toggleAutoTranslate();
   } else if (action === 'kz_folders') {
     folderPickerRef.value.open(currentChat.value.id);
-  } else if (action === 'snooze') {
-    openCommandBar({ page: SNOOZE_CONVERSATION_PAGE });
   } else if (action === 'return_to_queue') {
     returnToQueue(currentChat.value);
   } else if (action === 'loyalty') {

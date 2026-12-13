@@ -117,3 +117,9 @@ audit_retention_job:
   cron: '43 4 * * *'
   class: 'AuditRetentionJob'
   queue: scheduled_jobs
+
+# KzNet: warns agents of the appointments whose time has come (Agendamentos)
+appointments_notify_due_job:
+  cron: '* * * * *'
+  class: 'Appointments::NotifyDueJob'
+  queue: scheduled_jobs

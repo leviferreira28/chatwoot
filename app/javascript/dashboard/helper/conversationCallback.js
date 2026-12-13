@@ -1,5 +1,5 @@
-// Pending return (retorno pendente): the customer is owed something, with what to return about
-export const CALLBACK_NOTE_MAX_LENGTH = 200;
+// Pending return (retorno pendente): the customer is owed something, with what to return
+// about and, when it comes from an appointment (Agendamentos), when
 
 export const conversationCallback = conversation =>
   conversation?.additional_attributes?.callback || null;

@@ -122,14 +122,15 @@ const pickCanned = response => {
   message.value = response.content;
 };
 
-const open = () => {
+// prefill: { phone, name } of a contact, from an appointment's "Iniciar conversa"
+const open = (prefill = {}) => {
   channelKind.value = 'all';
   inboxId.value = inboxOptions.value[0]?.id || null;
   teamId.value = '';
   contactQuery.value = '';
   contactResults.value = [];
-  phoneNumber.value = '';
-  name.value = '';
+  phoneNumber.value = prefill.phone || '';
+  name.value = prefill.name || '';
   message.value = '';
   status.value = 'open';
   taken.value = null;

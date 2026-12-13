@@ -300,11 +300,6 @@
     "SELECTED": "To the {count} selected conversations in progress."
   },
   "CONVERSATION_CALLBACK": {
-    "TITLE": "Pending return",
-    "DESCRIPTION": "Flags that the customer is waiting for a return. It stays on the card until someone completes it.",
-    "PLACEHOLDER": "What must be returned?",
-    "CONFIRM": "Flag return",
-    "FLAGGED": "Pending return flagged",
     "DONE": "Return completed",
     "DONE_HINT": "Flagged by {name}. Click once the return is done.",
     "ERROR": "Could not save",
@@ -619,5 +614,42 @@
     "MERGED": "Contacts merged",
     "MERGED_ALL": "{count} groups merged",
     "ERROR": "Couldn't finish. Try again."
+  },
+  "APPOINTMENTS": {
+    "TITLE": "Appointments",
+    "TOP_BAR": "Today's appointments",
+    "PAGE_DESCRIPTION": "Returns and future services. At the time you get a warning with a sound and shortcuts to start the conversation, be reminded again in 15 minutes or mark it done. Each agent sees their own; administrators see everyone's.",
+    "EMPTY": "No appointments here.",
+    "NEW": "New appointment",
+    "EDIT": "Edit appointment",
+    "DELETE": "Delete",
+    "SAVE": "Schedule",
+    "SAVED": "Appointment saved",
+    "ERROR": "Couldn't finish. Try again.",
+    "CONTACT": "Contact",
+    "CHANGE": "Change",
+    "SEARCH_CONTACT": "Search by name or number",
+    "NEW_CONTACT": "Register a new contact",
+    "NEW_CONTACT_NAME": "Name",
+    "NEW_CONTACT_PHONE": "Mobile with area code",
+    "SEARCH_INSTEAD": "Search a contact",
+    "WHEN": "Date and time",
+    "DESCRIPTION": "Description",
+    "DESCRIPTION_PLACEHOLDER": "E.g. Return with the installation date",
+    "HIDE_UNTIL_DUE": "Take the conversation out of my list until then (it comes back at the time)",
+    "GROUPS": {
+      "LATE": "Late",
+      "TODAY": "Today",
+      "NEXT": "Next",
+      "DONE": "Done"
+    },
+    "ALL_AGENTS": "All agents",
+    "OPEN_CONVERSATION": "Open conversation",
+    "START_CONVERSATION": "Start conversation",
+    "DONE": "Done",
+    "REMIND_AGAIN": "Remind in 15 min",
+    "CLOSE": "Close",
+    "ALERT_TITLE": "Appointment at {time}",
+    "MORE_ALERTS": "+{count} appointments"
   }
 }

@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "APPOINTMENTS": {
+        "TITLE": "Agendamentos",
+        "TEXT": "Agende retornos e atendimentos futuros pela conversa (⋮ Agendar retorno), pelo contato ou em Atendimento › Agendamentos, inclusive para um contato novo. Na hora marcada chega um aviso com som e os botões Iniciar conversa, Lembrar em 15 min e Concluir. O retorno pendente virou agendamento com hora, e a opção \"Tirar a conversa da minha lista até lá\" substitui o Suspender."
+      },
       "MEDIA_BACKUP_TENANTS": {
         "TITLE": "Backup das mídias no Super Admin",
         "TEXT": "O backup das mídias no S3 saiu de Integração e foi para o Super Admin › Configurações, com a escolha entre todos os tenants ou só os marcados."
@@ -77,7 +81,7 @@
       },
       "HEADER_LAYOUT": {
         "TITLE": "Cabeçalho da conversa reorganizado",
-        "TEXT": "Buscar, Ligar, Transferir, Devolver para o time e Resolver ficam à vista. O resto está no ⋮, na ordem de uso: Atribuir a mim, Enviar para o robô, Agendar mensagem, Pôr em espera, Suspender até…, Adicionar colega e, por último, Ajuda."
+        "TEXT": "Buscar, Ligar, Transferir, Devolver para o time e Resolver ficam à vista. O resto está no ⋮, na ordem de uso: Atribuir a mim, Enviar para o robô, Agendar mensagem, Pôr em espera, Agendar retorno, Adicionar colega e, por último, Ajuda."
       },
       "WINDOW_TIMER": {
         "TITLE": "Contador da janela de 24h",

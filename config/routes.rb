@@ -219,6 +219,12 @@ Rails.application.routes.draw do
           resources :bulk_messages, only: [:create] do
             post :preview, on: :collection
           end
+          resources :appointments, only: [:index, :create, :update, :destroy] do
+            member do
+              post :done
+              post :remind_again
+            end
+          end
           resources :contact_duplicates, only: [:index] do
             post :merge_ninth_digit, on: :collection
           end
@@ -311,7 +317,7 @@ Rails.application.routes.draw do
               resources :scheduled_messages, only: [:index, :create, :destroy]
               resource :forward, only: [:create]
               resource :hold, only: [:create, :destroy]
-              resource :callback, only: [:create, :destroy]
+              resource :callback, only: [:destroy]
               resource :queue_return, only: [:create]
               resource :acceptance, only: [:create]
               resource :loyalty_mark, only: [:create, :destroy]
