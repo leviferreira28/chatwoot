@@ -4,6 +4,7 @@ RSpec.describe Appointments::NotifyDueJob do
   let(:account) { create(:account) }
   let(:agent) { create(:user, account: account, role: :agent) }
 
+  # Creating the account and the user also broadcasts; only 'appointment.due' counts here
   before { allow(ActionCableBroadcastJob).to receive(:perform_later) }
 
   it 'warns the owner once when the time comes, and again after "remind in 15 min"' do
@@ -19,7 +20,7 @@ RSpec.describe Appointments::NotifyDueJob do
     appointment.remind_again!
     travel_to(16.minutes.from_now) { described_class.perform_now }
 
-    expect(ActionCableBroadcastJob).to have_received(:perform_later).twice
+    expect(ActionCableBroadcastJob).to have_received(:perform_later).with(anything, 'appointment.due', anything).twice
   end
 
   it 'does not warn about appointments already done' do
@@ -27,6 +28,6 @@ RSpec.describe Appointments::NotifyDueJob do
 
     described_class.perform_now
 
-    expect(ActionCableBroadcastJob).not_to have_received(:perform_later)
+    expect(ActionCableBroadcastJob).not_to have_received(:perform_later).with(anything, 'appointment.due', anything)
   end
 end
