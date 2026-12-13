@@ -52,7 +52,10 @@ class AuditEntry < ApplicationRecord
   def self.matching(filters)
     conditions = FILTER_COLUMNS.filter_map { |param, column| [column, filters[param]] if filters[param].present? }.to_h
     conditions[:remote_ip] = filters[:ip].strip if filters[:ip].present?
-    conditions.merge!(record_type: filters[:record_type], record_id: filters[:record_id]) if filters[:record_id].present?
+    if filters[:record_id].present?
+      conditions[:record_type] = filters[:record_type]
+      conditions[:record_id] = filters[:record_id]
+    end
     where(conditions)
   end
 end
