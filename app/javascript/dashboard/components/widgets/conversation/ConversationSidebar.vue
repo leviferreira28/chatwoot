@@ -46,9 +46,10 @@ const closeContactPanel = () => {
   }
 };
 
-// On small screens the panel covers the conversation, so it starts closed whenever a
-// conversation opens and closes when the agent leaves it, as in ZPRO
-watch(() => props.currentChat?.id, closeContactPanel, { immediate: true });
+// On small screens the panel covers the conversation, so it closes when the agent moves to
+// another conversation or leaves it, as in ZPRO. Not on mount: the panel only mounts once
+// the agent opened it, and closing it right away kept it from ever showing on a phone.
+watch(() => props.currentChat?.id, closeContactPanel);
 onBeforeUnmount(closeContactPanel);
 </script>
 
@@ -61,6 +62,7 @@ onBeforeUnmount(closeContactPanel);
           'dialog.ProseMirror-prompt-backdrop',
           '[data-popover-content]',
           '[data-popover-backdrop]',
+          '[data-sidepanel-switch]',
         ],
       },
     ]"
