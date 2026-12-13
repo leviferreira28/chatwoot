@@ -16,7 +16,8 @@ import { useWindowSize, useEventListener } from '@vueuse/core';
 
 import Button from 'dashboard/components-next/button/Button.vue';
 import SidebarSection from './SidebarSection.vue';
-import { buildSidebarSections, DEFAULT_OPEN_SECTIONS } from './sidebarSections';
+import { useRoute, useRouter } from 'vue-router';
+import { buildSidebarSections, containsRoute } from './sidebarSections';
 import SidebarPhoneShortcut from './SidebarPhoneShortcut.vue';
 import { useSoftphone } from 'dashboard/composables/useSoftphone';
 import SidebarProfileMenu from './SidebarProfileMenu.vue';
@@ -92,7 +93,7 @@ const isMonitorsAvailable = computed(
     )
 );
 
-const { uiSettings, updateUISettings } = useUISettings();
+const { uiSettings } = useUISettings();
 const hasCommandBarV2 = computed(
   () => uiSettings.value.command_bar_v2 === true
 );
@@ -1068,18 +1069,31 @@ const menuItems = computed(() => {
 
 const sidebarSections = computed(() => buildSidebarSections(menuItems.value));
 
-// Open groups are kept per agent; until the agent folds or opens one, the defaults show
-const openSections = computed(
-  () => uiSettings.value.sidebar_open_sections || DEFAULT_OPEN_SECTIONS
+// One group open at a time: opening another closes the previous one. It starts on the
+// group of the current page, and going to a page of another group opens that one.
+const route = useRoute();
+const router = useRouter();
+const resolveRoutePath = to => (to ? router.resolve(to)?.path || '/' : '/');
+const activeSectionKey = computed(
+  () =>
+    sidebarSections.value.find(section =>
+      section.groups.some(group =>
+        group.items.some(item => containsRoute(item, route, resolveRoutePath))
+      )
+    )?.key
+);
+const openSection = ref(null);
+
+watch(
+  activeSectionKey,
+  key => {
+    if (key) openSection.value = key;
+  },
+  { immediate: true }
 );
 
 const toggleSection = key => {
-  const open = openSections.value;
-  updateUISettings({
-    sidebar_open_sections: open.includes(key)
-      ? open.filter(openKey => openKey !== key)
-      : [...open, key],
-  });
+  openSection.value = openSection.value === key ? null : key;
 };
 
 // The function search shows each page under its group ("Administração › Atendentes")
@@ -1250,7 +1264,7 @@ const functionEntries = computed(() =>
           :section-key="section.key"
           :color="section.color"
           :groups="section.groups"
-          :is-open="openSections.includes(section.key)"
+          :is-open="openSection === section.key"
           @toggle="toggleSection(section.key)"
         />
         <SidebarPhoneShortcut

@@ -101,9 +101,6 @@ export const SIDEBAR_SECTIONS = [
   },
 ];
 
-// Groups open the first time the menu is shown; afterwards the agent's choice is kept
-export const DEFAULT_OPEN_SECTIONS = ['MAIN', 'SERVICE'];
-
 export const buildSidebarSections = (items, layout = SIDEBAR_SECTIONS) => {
   const byName = new Map(items.map(item => [item.name, item]));
   const placed = new Set();
