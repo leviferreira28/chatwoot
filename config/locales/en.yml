@@ -448,6 +448,8 @@ en:
         morning: 'Good morning'
         afternoon: 'Good afternoon'
         evening: 'Good evening'
+    quick_start:
+      team_required: 'Choose the team of the conversation'
     callback:
       scheduled: '📅 %{agent} scheduled a return for %{time}: %{note}'
       cleared: '✅ %{agent} completed the pending return'

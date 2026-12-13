@@ -523,6 +523,8 @@ pt_BR:
         morning: 'Bom dia'
         afternoon: 'Boa tarde'
         evening: 'Boa noite'
+    quick_start:
+      team_required: 'Escolha o time do atendimento'
     callback:
       scheduled: '📅 %{agent} agendou retorno para %{time}: %{note}'
       cleared: '✅ %{agent} concluiu o retorno pendente'

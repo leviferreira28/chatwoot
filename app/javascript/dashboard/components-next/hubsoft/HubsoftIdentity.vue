@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import { identityRows } from 'dashboard/helper/hubsoftIdentity';
 
-// Data to confirm the customer's identity (birth date, mother's and father's names, RG),
+// Data to confirm the customer's identity (mother's name, birth date, CPF),
 // hidden until the agent opens it so it doesn't sit on screen during the whole service
 const props = defineProps({
   identity: {
@@ -12,10 +12,9 @@ const props = defineProps({
 });
 
 const LABELS = {
-  birth_date: 'HUBSOFT.IDENTITY.BIRTH_DATE',
   mother_name: 'HUBSOFT.IDENTITY.MOTHER_NAME',
-  father_name: 'HUBSOFT.IDENTITY.FATHER_NAME',
-  rg: 'HUBSOFT.IDENTITY.RG',
+  birth_date: 'HUBSOFT.IDENTITY.BIRTH_DATE',
+  document: 'HUBSOFT.IDENTITY.DOCUMENT',
 };
 
 const isOpen = ref(false);

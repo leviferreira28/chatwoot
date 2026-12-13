@@ -801,8 +801,8 @@
         "official": "Official API",
         "unofficial": "Unofficial API"
       },
-      "TEAM": "Team (optional)",
-      "TEAM_AUTOMATIC": "None (automatic)",
+      "TEAM": "Team *",
+      "TEAM_AUTOMATIC": "None (the inbox general queue)",
       "SEARCH_CONTACT": "Search contacts...",
       "PHONE_HINT": "With the area code. Without the country code or with a leading 0, +55 is added.",
       "NINTH_FIXED": "Number corrected to the WhatsApp format: {from} → {to}",
@@ -824,7 +824,8 @@
           "HINT": "Waits in the queue for an agent"
         }
       },
-      "NO_SESSION": "No connected session of this kind. A connection linked to an official channel sends through that official channel: choose \"Official API\"."
+      "NO_SESSION": "No connected session of this kind. A connection linked to an official channel sends through that official channel: choose \"Official API\".",
+      "TEAM_PICK": "Choose the team"
     }
   },
   "CLOSED_CONVERSATIONS": {

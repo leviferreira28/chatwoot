@@ -787,8 +787,8 @@
         "official": "API Oficial",
         "unofficial": "API Não Oficial"
       },
-      "TEAM": "Time (opcional)",
-      "TEAM_AUTOMATIC": "Nenhum (automático)",
+      "TEAM": "Time *",
+      "TEAM_AUTOMATIC": "Nenhum (fila geral da caixa)",
       "SEARCH_CONTACT": "Buscar contato no sistema...",
       "PHONE_HINT": "Com DDD. Sem o código do país ou com o 0 na frente, o +55 é colocado sozinho.",
       "NINTH_FIXED": "Número corrigido para o formato do WhatsApp: {from} → {to}",
@@ -810,7 +810,8 @@
           "HINT": "Fica aguardando um atendente do time"
         }
       },
-      "NO_SESSION": "Nenhuma sessão conectada deste tipo. Uma conexão vinculada a um canal oficial envia pelo próprio canal oficial: escolha \"API Oficial\"."
+      "NO_SESSION": "Nenhuma sessão conectada deste tipo. Uma conexão vinculada a um canal oficial envia pelo próprio canal oficial: escolha \"API Oficial\".",
+      "TEAM_PICK": "Selecione o time"
     }
   },
   "CLOSED_CONVERSATIONS": {

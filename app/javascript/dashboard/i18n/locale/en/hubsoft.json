@@ -134,8 +134,7 @@
       "EMPTY": "no data on file",
       "BIRTH_DATE": "Birth date",
       "MOTHER_NAME": "Mother's name",
-      "FATHER_NAME": "Father's name",
-      "RG": "ID (RG)"
+      "DOCUMENT": "CPF"
     }
   }
 }

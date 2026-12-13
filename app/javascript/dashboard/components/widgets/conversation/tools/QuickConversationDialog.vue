@@ -80,8 +80,14 @@ const finalDigits = computed(() =>
 const cannedOptions = computed(() =>
   matchingCannedResponses(cannedResponses.value, message.value)
 );
+// The conversation goes to a team's queue: with one team it comes chosen, with two or more
+// the agent picks one; only an account without teams starts without one
+const needsTeam = computed(() => teams.value.length > 0);
 const isReady = computed(
-  () => inboxId.value && finalDigits.value.length >= MIN_PHONE_DIGITS
+  () =>
+    inboxId.value &&
+    finalDigits.value.length >= MIN_PHONE_DIGITS &&
+    (!needsTeam.value || Boolean(teamId.value))
 );
 
 watch(phoneNumber, () => {
@@ -126,7 +132,7 @@ const pickCanned = response => {
 const open = (prefill = {}) => {
   channelKind.value = 'all';
   inboxId.value = inboxOptions.value[0]?.id || null;
-  teamId.value = '';
+  teamId.value = teams.value.length === 1 ? teams.value[0].id : '';
   contactQuery.value = '';
   contactResults.value = [];
   phoneNumber.value = prefill.phone || '';
@@ -232,8 +238,12 @@ defineExpose({ open });
       >
         {{ $t('CONVERSATION_TOOLS.QUICK_START.TEAM') }}
         <select v-model="teamId" class="!mb-0 font-normal">
-          <option value="">
-            {{ $t('CONVERSATION_TOOLS.QUICK_START.TEAM_AUTOMATIC') }}
+          <option value="" :disabled="needsTeam">
+            {{
+              needsTeam
+                ? $t('CONVERSATION_TOOLS.QUICK_START.TEAM_PICK')
+                : $t('CONVERSATION_TOOLS.QUICK_START.TEAM_AUTOMATIC')
+            }}
           </option>
           <option v-for="team in teams" :key="team.id" :value="team.id">
             {{ team.name }}

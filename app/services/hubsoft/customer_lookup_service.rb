@@ -92,10 +92,7 @@ class Hubsoft::CustomerLookupService
 
   # Registration data the agent asks the customer to confirm who they are
   def identity(customer)
-    {
-      birth_date: customer['data_nascimento'], mother_name: customer['nome_mae'],
-      father_name: customer['nome_pai'], rg: customer['rg']
-    }.compact_blank
+    { mother_name: customer['nome_mae'], birth_date: customer['data_nascimento'], document: customer['cpf_cnpj'] }.compact_blank
   end
 
   # "Rua A, 161 - Centro", to tell a customer's services apart at a glance

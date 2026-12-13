@@ -108,6 +108,15 @@ RSpec.describe 'Conversation tools', type: :request do
       expect(created.messages.outgoing.last.content).to eq('Olá!')
     end
 
+    it 'asks for the team when the agent belongs to one' do
+      create(:team_member, team: create(:team, account: account), user: agent)
+
+      post url, params: { inbox_id: inbox.id, phone_number: '+5577999991234' }, headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(account.conversations.count).to eq(0)
+    end
+
     it 'does not let an agent start a conversation in a team they are not part of' do
       other_team = create(:team, account: account)
 

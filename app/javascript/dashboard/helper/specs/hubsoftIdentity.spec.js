@@ -1,17 +1,17 @@
 import { identityRows } from '../hubsoftIdentity';
 
 describe('hubsoftIdentity', () => {
-  it('lists the fields the customer has, in order, with the birth date as dd/mm/yyyy', () => {
+  it('lists mother, birth date and CPF in order, formatted for reading', () => {
     expect(
       identityRows({
-        rg: '1234567',
+        document: '12345678901',
         mother_name: 'Ana Silva',
         birth_date: '1990-05-20 00:00:00',
       })
     ).toEqual([
-      { field: 'birth_date', value: '20/05/1990' },
       { field: 'mother_name', value: 'Ana Silva' },
-      { field: 'rg', value: '1234567' },
+      { field: 'birth_date', value: '20/05/1990' },
+      { field: 'document', value: '123.456.789-01' },
     ]);
   });
 
