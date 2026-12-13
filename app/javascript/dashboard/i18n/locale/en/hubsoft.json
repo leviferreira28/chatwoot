@@ -95,7 +95,8 @@
       "TOTALS": "{count} connections · ↓ {download} · ↑ {upload}",
       "ONLINE": "Online",
       "ENDED": "Until {at}",
-      "TRAFFIC": "↓ {download} · ↑ {upload}"
+      "TRAFFIC": "↓ {download} · ↑ {upload}",
+      "SHOW_MORE": "Show more"
     },
     "RECEIPTS": {
       "BUTTON": "Payment receipts",

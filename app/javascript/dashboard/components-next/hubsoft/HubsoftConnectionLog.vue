@@ -1,18 +1,27 @@
 <script setup>
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import HubsoftAPI from 'dashboard/api/hubsoft';
 import Button from 'dashboard/components-next/button/Button.vue';
 
 // Connection log (extrato de conexão) of the service login: when each session started and
-// ended, with IP, MAC and traffic. Loaded on demand, it is a slow query on HubSoft.
+// ended, with IP, MAC and traffic. Loaded on demand, it is a slow query on HubSoft. Shows
+// the latest 10 and "Mostrar mais" reveals 10 more at a time.
 const props = defineProps({
   login: { type: String, required: true },
 });
+
+const PAGE_SIZE = 10;
 
 const records = ref(null);
 const totals = ref(null);
 const isLoading = ref(false);
 const errorMessage = ref('');
+const shownCount = ref(PAGE_SIZE);
+
+const shownRecords = computed(() =>
+  (records.value || []).slice(0, shownCount.value)
+);
+const hasMore = computed(() => (records.value?.length || 0) > shownCount.value);
 
 const formatTraffic = megabytes => {
   const value = Number(megabytes) || 0;
@@ -28,6 +37,7 @@ const load = async () => {
     const { data } = await HubsoftAPI.connectionLog(props.login);
     records.value = data.payload;
     totals.value = data.totals;
+    shownCount.value = PAGE_SIZE;
   } catch (error) {
     records.value = null;
     errorMessage.value = error?.response?.data?.error || '';
@@ -73,7 +83,7 @@ watch(
         }}
       </p>
       <div
-        v-for="(record, index) in records"
+        v-for="(record, index) in shownRecords"
         :key="index"
         class="flex flex-col gap-0.5 p-2 rounded-lg border border-n-weak bg-n-alpha-1 text-label-small"
       >
@@ -108,6 +118,16 @@ watch(
           }}
         </span>
       </div>
+      <Button
+        v-if="hasMore"
+        :label="$t('HUBSOFT.CONNECTION_LOG.SHOW_MORE')"
+        icon="i-lucide-chevron-down"
+        slate
+        link
+        sm
+        class="self-center"
+        @click="shownCount += PAGE_SIZE"
+      />
     </template>
   </div>
 </template>

@@ -2,7 +2,8 @@
 # (Suporte), the payment receipts of a customer (Financeiro) and whether an address or a
 # location has coverage (Lead). Read only; available to every agent of the account.
 class Api::V1::Accounts::HubsoftReportsController < Api::V1::Accounts::BaseController
-  CONNECTION_LIMIT = 20
+  # The tab shows 10 sessions at a time, with "Mostrar mais" for the rest
+  CONNECTION_LIMIT = 100
   RECEIPT_LIMIT = 20
   RECEIPT_PERIOD = 180.days
   VIABILITY_RADIUS_METERS = 250
