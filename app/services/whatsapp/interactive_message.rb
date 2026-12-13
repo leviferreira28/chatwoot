@@ -48,14 +48,8 @@ class Whatsapp::InteractiveMessage
   def text
     return options_text if message.content_type == 'input_select'
 
-    case data['type']
-    when 'cta_url' then [body, "#{data['label']}: #{data['url']}"].compact_blank.join("\n\n")
-    when 'location' then [location_title, maps_url].compact_blank.join("\n")
-    when 'contact' then [data['name'], data['phone']].compact_blank.join("\n")
-    # Without the official button the customer is told how to send where they are now
-    when 'location_request' then [body, I18n.t('whatsapp_qr.location_request_steps')].compact_blank.join("\n\n")
-    else whatsapp_content
-    end
+    lines, separator = text_parts
+    lines ? lines.compact_blank.join(separator) : whatsapp_content
   end
 
   # Text in WhatsApp formatting (**bold** -> *bold*). Official WhatsApp inboxes already
@@ -68,6 +62,17 @@ class Whatsapp::InteractiveMessage
   end
 
   private
+
+  # Lines of the plain-text version of each interactive type and how they are joined
+  def text_parts
+    case data['type']
+    when 'cta_url' then [[body, "#{data['label']}: #{data['url']}"], "\n\n"]
+    when 'location' then [[location_title, maps_url], "\n"]
+    when 'contact' then [[data['name'], data['phone']], "\n"]
+    # Without the official button the customer is told how to send where they are now
+    when 'location_request' then [[body, I18n.t('whatsapp_qr.location_request_steps')], "\n\n"]
+    end
+  end
 
   def data
     @data ||= (message.content_attributes || {})['kz_interactive'].to_h.stringify_keys
