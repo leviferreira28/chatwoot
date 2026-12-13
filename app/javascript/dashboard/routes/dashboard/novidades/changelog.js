@@ -11,6 +11,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'CONTACT_DUPLICATES', area: 'TEAM', date: '2026-12-13' },
   { key: 'KZ_FOLDERS', area: 'SERVICE', date: '2026-12-13' },
   { key: 'PAUSE_OTHER', area: 'TEAM', date: '2026-12-13' },
   { key: 'DAILY_MESSAGE', area: 'TEAM', date: '2026-12-13' },

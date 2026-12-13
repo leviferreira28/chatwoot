@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "CONTACT_DUPLICATES": {
+        "TITLE": "Duplicate contacts",
+        "TEXT": "In Contacts › Possible duplicates, administrators see contacts saved with and without the ninth digit or with the same e-mail and merge them one by one, or all ninth digit pairs at once. Merges go to the audit."
+      },
       "KZ_FOLDERS": {
         "TITLE": "My folders",
         "TEXT": "In Conversations › My folders, create folders to group conversations (⋮ \"Add to folder\" or by selecting cards). In the folder's list, select cards to message, close, transfer or label all at once. Share with agents or teams; a conversation leaves the folder when closed."

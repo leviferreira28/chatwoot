@@ -605,5 +605,19 @@
     "ADDED": "{count} conversas adicionadas à pasta",
     "REMOVED": "Conversas retiradas da pasta",
     "SEND_MESSAGE": "Enviar mensagem para as selecionadas"
+  },
+  "CONTACT_DUPLICATES": {
+    "TITLE": "Possíveis duplicados",
+    "DESCRIPTION": "Contatos que parecem ser a mesma pessoa: o mesmo celular salvo com e sem o nono dígito, ou o mesmo e-mail. Escolha qual fica e mescle: conversas, notas e canais passam para ele.",
+    "EMPTY": "Nenhum duplicado encontrado.",
+    "REASON_NINTH_DIGIT": "Mesmo celular, com e sem o nono dígito",
+    "REASON_EMAIL": "Mesmo e-mail",
+    "CONVERSATIONS": "{count} conversas",
+    "KEEP_NOTE": "Fica o contato marcado. Já vem marcado o número do jeito que o WhatsApp usa.",
+    "MERGE": "Mesclar",
+    "MERGE_ALL": "Mesclar todos do nono dígito ({count})",
+    "MERGED": "Contatos mesclados",
+    "MERGED_ALL": "{count} grupos mesclados",
+    "ERROR": "Não foi possível concluir. Tente de novo."
   }
 }

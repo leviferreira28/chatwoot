@@ -605,5 +605,19 @@
     "ADDED": "{count} conversations added to the folder",
     "REMOVED": "Conversations taken out of the folder",
     "SEND_MESSAGE": "Message the selected ones"
+  },
+  "CONTACT_DUPLICATES": {
+    "TITLE": "Possible duplicates",
+    "DESCRIPTION": "Contacts that look like the same person: the same mobile saved with and without the ninth digit, or the same e-mail. Choose which one stays and merge: conversations, notes and channels move to it.",
+    "EMPTY": "No duplicates found.",
+    "REASON_NINTH_DIGIT": "Same mobile, with and without the ninth digit",
+    "REASON_EMAIL": "Same e-mail",
+    "CONVERSATIONS": "{count} conversations",
+    "KEEP_NOTE": "The marked contact stays. The number in the form WhatsApp uses comes marked.",
+    "MERGE": "Merge",
+    "MERGE_ALL": "Merge all ninth digit pairs ({count})",
+    "MERGED": "Contacts merged",
+    "MERGED_ALL": "{count} groups merged",
+    "ERROR": "Couldn't finish. Try again."
   }
 }

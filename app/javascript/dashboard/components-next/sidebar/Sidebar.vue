@@ -591,6 +591,17 @@ const menuItems = computed(() => {
           to: accountScopedRoute('contacts_dashboard_active'),
           activeOn: ['contacts_dashboard_active'],
         },
+        ...(isAdmin.value
+          ? [
+              {
+                name: 'Contact Duplicates',
+                label: t('CONTACT_DUPLICATES.TITLE'),
+                icon: 'i-lucide-copy',
+                to: accountScopedRoute('contacts_duplicates'),
+                activeOn: ['contacts_duplicates'],
+              },
+            ]
+          : []),
         {
           name: 'Segments',
           icon: 'i-lucide-group',

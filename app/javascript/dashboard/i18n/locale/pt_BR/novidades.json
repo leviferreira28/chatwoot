@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "CONTACT_DUPLICATES": {
+        "TITLE": "Contatos duplicados",
+        "TEXT": "Em Contatos › Possíveis duplicados, o administrador vê os contatos salvos com e sem o nono dígito ou com o mesmo e-mail e mescla um a um, ou todos os do nono dígito de uma vez. As mesclagens ficam na auditoria."
+      },
       "KZ_FOLDERS": {
         "TITLE": "Minhas pastas",
         "TEXT": "Em Conversas › Minhas pastas, crie pastas para agrupar atendimentos (pelo ⋮ \"Adicionar à pasta\" ou selecionando vários cards). Na lista da pasta, selecione os cards para enviar mensagem, encerrar, transferir ou etiquetar todos de uma vez. Dá para compartilhar com atendentes ou times, e a conversa sai da pasta quando é encerrada."

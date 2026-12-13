@@ -219,6 +219,9 @@ Rails.application.routes.draw do
           resources :bulk_messages, only: [:create] do
             post :preview, on: :collection
           end
+          resources :contact_duplicates, only: [:index] do
+            post :merge_ninth_digit, on: :collection
+          end
           resources :conversation_folders, only: [:index, :create, :update, :destroy] do
             member do
               post :conversations, action: :add_conversations
