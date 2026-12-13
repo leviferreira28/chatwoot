@@ -29,7 +29,7 @@
 class AccountUser < ApplicationRecord
   include KzAuditable
   kz_audited screen: 'agent', label: ->(record) { record.user&.available_name },
-             only: %w[user_id role accepts_conversations accepts_calls]
+             fields: { only: %w[user_id role accepts_conversations accepts_calls] }
 
   include AvailabilityStatusable
 

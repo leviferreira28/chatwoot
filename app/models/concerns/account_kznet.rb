@@ -6,7 +6,7 @@ module AccountKznet
     # Changes to the account settings go to the audit (Auditoria)
     include KzAuditable
     kz_audited screen: 'account', label: :name, account: :id, on: %i[create update],
-               only: %w[name locale domain support_email auto_resolve_duration settings]
+               fields: { only: %w[name locale domain support_email auto_resolve_duration settings] }
 
     # How many resolved conversations the Fechados tab of the list loads
     store_accessor :settings, :closed_conversations_limit

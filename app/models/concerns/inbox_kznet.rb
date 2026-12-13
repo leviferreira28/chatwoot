@@ -6,7 +6,7 @@ module InboxKznet
   included do
     include KzAuditable
     # Changes to an inbox's settings (distribution, greeting, hours, CSAT...) go to the audit
-    kz_audited screen: 'inbox', label: :name, except: %w[channel_id channel_type]
+    kz_audited screen: 'inbox', label: :name, fields: { except: %w[channel_id channel_type] }
 
     # Identifier of the PBX route that calls this number's customers on WhatsApp
     validates :whatsapp_call_route, format: { with: /\A\d{1,10}\z/ }, allow_blank: true
