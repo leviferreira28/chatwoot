@@ -15,7 +15,9 @@ RSpec.describe Contacts::DuplicateFinder do
 
   it 'pairs contacts with the same e-mail in any case' do
     first = create(:contact, account: account, email: 'maria@kznet.com.br')
-    second = create(:contact, account: account, email: 'Maria@KzNet.com.br')
+    second = create(:contact, account: account)
+    # Contacts validate the e-mail in any case today; older records may still share one
+    second.update_columns(email: 'Maria@KzNet.com.br') # rubocop:disable Rails/SkipsModelValidations
 
     expect(finder.groups).to contain_exactly(a_hash_including(reason: 'email', contacts: contain_exactly(first, second)))
   end

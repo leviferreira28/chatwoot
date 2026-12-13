@@ -33,12 +33,16 @@ class ConversationTools::BulkMessageService
   def scope
     return selected_scope if filters[:ids].present?
 
-    relation = account.conversations.open
-    relation = relation.where(assignee_id: assignee_filter) unless assignee_filter == :all
-    relation = relation.where(team_id: filters[:team_id]) if filters[:team_id].present?
-    relation = relation.where(inbox_id: filters[:inbox_id]) if filters[:inbox_id].present?
+    relation = account.conversations.open.where(column_filters)
     relation = relation.where(flag(ConversationCallback::CALLBACK_KEY)) if ActiveModel::Type::Boolean.new.cast(filters[:callback])
     hold_filter(relation)
+  end
+
+  # Whose they are, team and channel
+  def column_filters
+    conditions = filters.to_h.symbolize_keys.slice(:team_id, :inbox_id).compact_blank
+    conditions[:assignee_id] = assignee_filter unless assignee_filter == :all
+    conditions
   end
 
   def selected_scope

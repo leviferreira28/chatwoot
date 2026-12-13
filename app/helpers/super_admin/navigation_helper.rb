@@ -20,8 +20,11 @@ module SuperAdmin::NavigationHelper
     'platform_banners' => 'super_admin.navigation.tabs.platform_banners'
   }.freeze
 
+  # Settings pages with their own controller, by the settings entry they stand for
+  SETTINGS_PAGE_CONFIGS = { 'smtp_settings' => 'smtp', 'media_backup_settings' => 'media_backup' }.freeze
+
   def settings_open?
-    params[:controller].in? %w[super_admin/settings super_admin/app_configs super_admin/smtp_settings]
+    params[:controller].in? %w[super_admin/settings super_admin/app_configs super_admin/smtp_settings super_admin/media_backup_settings]
   end
 
   def monitor_open?
@@ -44,8 +47,7 @@ module SuperAdmin::NavigationHelper
   # Settings and Monitor swap the sidebar for their own links; nil on every other page.
   def section_nav
     if settings_open?
-      current_config = params[:config] || 'general' if controller_name == 'app_configs'
-      current_config = 'smtp' if controller_name == 'smtp_settings'
+      current_config = controller_name == 'app_configs' ? params[:config] || 'general' : SETTINGS_PAGE_CONFIGS[controller_name]
       { label: t('super_admin.navigation.settings'), items: settings_nav_items(current_config) }
     elsif monitor_open?
       { label: t('super_admin.navigation.monitor'), items: monitor_nav_items }

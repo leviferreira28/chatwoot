@@ -20,8 +20,8 @@ class Appointment < ApplicationRecord
   validate :records_of_the_account
 
   after_create_commit :flag_conversation
-  after_update_commit :clear_conversation_flag, if: -> { saved_change_to_status? && done? }
-  after_destroy_commit :clear_conversation_flag
+  # One callback for both: two after_*_commit with the same method keep only the last one
+  after_commit :clear_conversation_flag, on: [:update, :destroy], if: -> { destroyed? || (saved_change_to_status? && done?) }
 
   scope :due_for_warning, -> { pending.where(notified_at: nil).where(arel_table[:due_at].lteq(Time.current)) }
 
@@ -35,8 +35,8 @@ class Appointment < ApplicationRecord
 
   def push_data
     {
-      id: id, account_id: account_id, user_id: user_id, user_name: user&.available_name,
-      contact: { id: contact_id, name: contact&.name, phone_number: contact&.phone_number, thumbnail: contact&.avatar_url },
+      id: id, account_id: account_id, user_id: user_id, user_name: user.available_name,
+      contact: { id: contact_id, name: contact.name, phone_number: contact.phone_number, thumbnail: contact.avatar_url },
       conversation_id: conversation&.display_id, conversation_status: conversation&.status,
       due_at: due_at.to_i, description: description, status: status, done_at: done_at&.to_i
     }

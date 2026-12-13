@@ -81,11 +81,13 @@ module TeamBusinessHours
     days = business_hours.pluck('day_of_week')
     errors.add(:business_hours, I18n.t('teams.errors.duplicate_business_day')) if days.uniq.size != days.size
 
-    business_hours.each do |day|
-      next if day['closed'] || !day['open'].to_s.match?(TIME_OF_DAY_PATTERN) || !day['close'].to_s.match?(TIME_OF_DAY_PATTERN)
-      next if minutes_of_day(day['close']) > minutes_of_day(day['open'])
+    errors.add(:business_hours, I18n.t('teams.errors.close_before_open')) if business_hours.any? { |day| closes_before_opening?(day) }
+  end
 
-      errors.add(:business_hours, I18n.t('teams.errors.close_before_open'))
-    end
+  def closes_before_opening?(day)
+    return false if day['closed']
+    return false unless day['open'].to_s.match?(TIME_OF_DAY_PATTERN) && day['close'].to_s.match?(TIME_OF_DAY_PATTERN)
+
+    minutes_of_day(day['close']) <= minutes_of_day(day['open'])
   end
 end

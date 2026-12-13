@@ -7,10 +7,7 @@ class Api::V1::Accounts::AppointmentsController < Api::V1::Accounts::BaseControl
   before_action :fetch_appointment, except: [:index, :create]
 
   def index
-    appointments = visible_appointments.includes(:user, :contact, :conversation)
-    appointments = appointments.where(user_id: params[:user_id]) if params[:user_id].present? && administrator?
-    appointments = appointments.where(status: params[:status]) if Appointment.statuses.key?(params[:status])
-    appointments = appointments.where(contact_id: params[:contact_id]) if params[:contact_id].present?
+    appointments = visible_appointments.includes(:user, :contact, :conversation).where(list_filters)
     render json: appointments.order(:due_at).limit(Appointment::LIST_LIMIT).map(&:push_data)
   end
 
@@ -45,6 +42,15 @@ class Api::V1::Accounts::AppointmentsController < Api::V1::Accounts::BaseControl
   end
 
   private
+
+  # Agent (administrators only), status and contact
+  def list_filters
+    filters = {}
+    filters[:user_id] = params[:user_id] if params[:user_id].present? && administrator?
+    filters[:status] = params[:status] if Appointment.statuses.key?(params[:status])
+    filters[:contact_id] = params[:contact_id] if params[:contact_id].present?
+    filters
+  end
 
   def administrator?
     Current.account_user.administrator?
@@ -84,9 +90,9 @@ class Api::V1::Accounts::AppointmentsController < Api::V1::Accounts::BaseControl
     return if conversation.blank?
 
     time = appointment.due_at.in_time_zone(Current.account.reporting_timezone.presence || DEFAULT_TIME_ZONE).strftime('%d/%m %H:%M')
+    content = I18n.t('conversations.callback.scheduled', agent: Current.user.available_name, time: time, note: appointment.description)
     conversation.messages.create!(account_id: conversation.account_id, inbox_id: conversation.inbox_id, message_type: :activity,
-                                  content: I18n.t('conversations.callback.scheduled', agent: Current.user.available_name,
-                                                                                       time: time, note: appointment.description))
+                                  content: content)
     return unless ActiveModel::Type::Boolean.new.cast(params[:hide_until_due]) && conversation.open?
 
     conversation.update!(status: :snoozed, snoozed_until: appointment.due_at)

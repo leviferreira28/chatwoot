@@ -79,7 +79,7 @@ RSpec.describe AutoAssignment::AssignmentService do
       it 'uses the team own hours over the inbox working hours' do
         inbox.update!(working_hours_enabled: true)
         inbox.working_hours.update_all(closed_all_day: true, open_all_day: false) # rubocop:disable Rails/SkipsModelValidations
-        all_day = (0..6).map { |day| { 'day_of_week' => day, 'open' => '00:00', 'close' => '23:59' } }
+        all_day = (0..6).map { |day| { 'day_of_week' => day, 'closed' => false, 'open' => '00:00', 'close' => '23:59' } }
         team = create(:team, account: account, business_hours_enabled: true, business_hours: all_day)
         create(:team_member, team: team, user: agent)
         conv = create(:conversation, inbox: inbox, status: 'open', team: team)
