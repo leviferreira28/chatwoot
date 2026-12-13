@@ -79,6 +79,8 @@ json.messaging_service_sid resource.channel.try(:messaging_service_sid)
 json.phone_number resource.channel.try(:phone_number)
 # Engine of the unofficial WhatsApp session of an API inbox, which picks the channel icon
 json.whatsapp_qr_provider resource.whatsapp_qr_connection&.provider if resource.api?
+# Whether that session is connected now: only connected channels are offered to start conversations
+json.whatsapp_qr_status resource.whatsapp_qr_connection&.status if resource.api?
 # Unofficial session that carries an official inbox's messages (hybrid mode): not offered to start conversations
 json.hybrid_transport resource.whatsapp_qr_connection&.hybrid_transport? || false if resource.api?
 if resource.sms? && Current.account_user&.administrator?

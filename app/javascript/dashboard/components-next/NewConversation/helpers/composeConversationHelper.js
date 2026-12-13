@@ -1,4 +1,5 @@
 import { INBOX_TYPES } from 'dashboard/helper/inbox';
+import { isInboxConnected } from 'dashboard/helper/quickStart';
 import { getInboxIconByType } from 'dashboard/helper/inbox';
 import camelcaseKeys from 'camelcase-keys';
 import ContactAPI from 'dashboard/api/contacts';
@@ -96,9 +97,10 @@ export const mergeInboxDetails = (inboxesData, inboxesList = []) => {
     return [];
   }
 
-  // The unofficial session of hybrid mode only carries an official inbox's messages (KzNet)
+  // The unofficial session of hybrid mode only carries an official inbox's messages, and a
+  // channel that isn't connected can't start one (KzNet)
   const transportIds = inboxesList
-    .filter(inbox => inbox.hybrid_transport)
+    .filter(inbox => inbox.hybrid_transport || !isInboxConnected(inbox))
     .map(inbox => inbox.id);
 
   return inboxesData

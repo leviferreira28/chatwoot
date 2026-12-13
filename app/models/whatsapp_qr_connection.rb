@@ -41,6 +41,8 @@ class WhatsappQrConnection < ApplicationRecord
 
   before_validation :generate_instance_token, on: :create
   before_destroy :delete_instance
+  # The inbox list the agents keep shows whether the session is connected
+  after_update_commit :refresh_inbox_list, if: :saved_change_to_status?
 
   def instance_name
     "kzchat-#{account_id}-#{inbox_id}"
@@ -62,6 +64,10 @@ class WhatsappQrConnection < ApplicationRecord
   end
 
   private
+
+  def refresh_inbox_list
+    account.update_cache_key('inbox')
+  end
 
   def generate_instance_token
     self.instance_token ||= SecureRandom.hex(24)

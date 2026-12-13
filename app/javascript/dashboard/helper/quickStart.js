@@ -5,10 +5,18 @@ export const START_STATUSES = ['open', 'pending'];
 const isOfficial = inbox => inbox.channel_type === 'Channel::Whatsapp';
 const isUnofficial = inbox => !!inbox.whatsapp_qr_provider;
 
+// A channel can start a conversation only while it is connected: an unofficial session
+// that is down or connecting, or an official one that needs to sign in again, is left out
+export const isInboxConnected = inbox => {
+  if (inbox.whatsapp_qr_provider)
+    return inbox.whatsapp_qr_status === 'connected';
+  return !inbox.reauthorization_required;
+};
+
 // The unofficial session of hybrid mode only carries the official inbox's messages
 export const startableInboxes = (inboxes, kind) =>
   inboxes.filter(inbox => {
-    if (inbox.hybrid_transport) return false;
+    if (inbox.hybrid_transport || !isInboxConnected(inbox)) return false;
     if (kind === 'official') return isOfficial(inbox);
     if (kind === 'unofficial') return isUnofficial(inbox);
     return true;

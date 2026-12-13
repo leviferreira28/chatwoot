@@ -9,7 +9,12 @@ import {
 describe('startableInboxes', () => {
   const inboxes = [
     { id: 1, channel_type: 'Channel::Whatsapp' },
-    { id: 2, channel_type: 'Channel::Api', whatsapp_qr_provider: 'zapo' },
+    {
+      id: 2,
+      channel_type: 'Channel::Api',
+      whatsapp_qr_provider: 'zapo',
+      whatsapp_qr_status: 'connected',
+    },
     {
       id: 3,
       channel_type: 'Channel::Api',
@@ -17,12 +22,29 @@ describe('startableInboxes', () => {
       hybrid_transport: true,
     },
     { id: 4, channel_type: 'Channel::Email' },
+    {
+      id: 5,
+      channel_type: 'Channel::Api',
+      whatsapp_qr_provider: 'evolution_go',
+      whatsapp_qr_status: 'disconnected',
+    },
+    {
+      id: 6,
+      channel_type: 'Channel::Whatsapp',
+      reauthorization_required: true,
+    },
   ];
 
   it('filters by kind and never offers the hybrid transport', () => {
     expect(startableInboxes(inboxes, 'all').map(i => i.id)).toEqual([1, 2, 4]);
     expect(startableInboxes(inboxes, 'official').map(i => i.id)).toEqual([1]);
     expect(startableInboxes(inboxes, 'unofficial').map(i => i.id)).toEqual([2]);
+  });
+
+  it('leaves out channels that are not connected', () => {
+    const ids = startableInboxes(inboxes, 'all').map(i => i.id);
+    expect(ids).not.toContain(5);
+    expect(ids).not.toContain(6);
   });
 });
 
