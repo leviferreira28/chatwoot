@@ -470,8 +470,8 @@ RSpec.describe AutoAssignment::AssignmentService do
 
       it 'gives the conversation to the agent with fewer open conversations in least busy mode' do
         inbox.update!(auto_assignment_config: { 'distribution_mode' => 'least_busy' })
-        create(:conversation, inbox: inbox, assignee: agent, status: :open)
-        waiting = create(:conversation, inbox: inbox, assignee: nil, status: :open)
+        create(:conversation, account: account, inbox: inbox, assignee: agent, status: :open)
+        waiting = create(:conversation, account: account, inbox: inbox, assignee: nil, status: :open)
 
         service.perform_bulk_assignment(limit: 1)
 
@@ -482,7 +482,7 @@ RSpec.describe AutoAssignment::AssignmentService do
         inbox.update!(auto_assignment_config: { 'distribution_mode' => 'balanced' })
         counter = AutoAssignment::DailyAssignmentCounter.new(inbox: inbox)
         2.times { counter.track(agent) }
-        waiting = create(:conversation, inbox: inbox, assignee: nil, status: :open)
+        waiting = create(:conversation, account: account, inbox: inbox, assignee: nil, status: :open)
 
         service.perform_bulk_assignment(limit: 1)
 
@@ -498,7 +498,7 @@ RSpec.describe AutoAssignment::AssignmentService do
         counter = AutoAssignment::DailyAssignmentCounter.new(inbox: inbox)
         2.times { counter.track(agent) }
         counter.track(agent2)
-        waiting = create(:conversation, inbox: inbox, team: team, assignee: nil, status: :open)
+        waiting = create(:conversation, account: account, inbox: inbox, team: team, assignee: nil, status: :open)
 
         service.perform_bulk_assignment(limit: 1)
 
@@ -507,7 +507,7 @@ RSpec.describe AutoAssignment::AssignmentService do
 
       it 'never gives a conversation back to the agent who returned it with a reason' do
         allow(OnlineStatusTracker).to receive(:get_available_users).and_return({ agent.id.to_s => 'online' })
-        waiting = create(:conversation, inbox: inbox, assignee: nil, status: :open)
+        waiting = create(:conversation, account: account, inbox: inbox, assignee: nil, status: :open)
         ConversationReturn.record!(conversation: waiting, user_id: agent.id, kind: 'manual', reason: 'Outro setor')
 
         service.perform_bulk_assignment(limit: 1)
