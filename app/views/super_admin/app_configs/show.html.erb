@@ -1,5 +1,5 @@
-<% content_for(:title) { t("super_admin.settings.configure_title", config: @config.titleize) } %>
 <% settings_page = settings_pages.map(&:last).find { |attrs| attrs['config_key'] == @config } || {} %>
+<% content_for(:title) { t("super_admin.settings.configure_title", config: settings_page['name'] || @config.titleize) } %>
 
 <%= render "section",
            title: settings_page['name'] || @config.titleize,
@@ -39,7 +39,7 @@
                                  class: ui(:input, "overflow-scroll font-mono text-xs") %>
             <% elsif config['type'] == 'secret' %>
               <div class="relative">
-                <%= form.password_field "app_config[#{key}]", value: @app_config[key], id: field_id, class: ui(:input, "pe-10") %>
+                <%= form.password_field "app_config[#{key}]", value: @app_config[key], id: field_id, autocomplete: "new-password", class: ui(:input, "pe-10") %>
                 <%= render "icon_button",
                            extra: "absolute end-1 top-1/2 -translate-y-1/2",
                            aria: { label: t("super_admin.actions.toggle_secret") },
@@ -54,7 +54,8 @@
                               { selected: @app_config[key] },
                               id: field_id, class: ui(:select) %>
             <% else %>
-              <%= form.text_field "app_config[#{key}]", value: @app_config[key], id: field_id, class: ui(:input) %>
+              <%# autocomplete off: the browser filled the agent's e-mail into fields like the Firebase project ID %>
+              <%= form.text_field "app_config[#{key}]", value: @app_config[key], id: field_id, autocomplete: "off", class: ui(:input) %>
             <% end %>
           </fieldset>
         </div>
