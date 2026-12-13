@@ -37,6 +37,7 @@
   },
   "HEADER_QUICK_ACTIONS": {
     "RETURN_TO_QUEUE": "Return to the team (queue)",
+    "HOLD": "Put on hold",
     "TRANSFER": "Transfer to a user or team",
     "TO_BOT": "Hand to the bot",
     "SCHEDULE": "Schedule a message",

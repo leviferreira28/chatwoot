@@ -4,10 +4,13 @@ import SoftphoneCallButton from 'dashboard/components-next/softphone/SoftphoneCa
 import TransferConversationDialog from '../TransferConversationDialog.vue';
 import ConversationMessageSearch from './ConversationMessageSearch.vue';
 import { useConversationQueueActions } from 'dashboard/composables/useConversationQueueActions';
+import { emitter } from 'shared/helpers/mitt';
+import { conversationHold } from 'dashboard/helper/conversationHold';
+import { CONVERSATION_TOOL_EVENT, CONVERSATION_TOOLS } from './events';
 
 // Shortcuts of the conversation header, in the order of the conversation: search the
-// messages, call the customer, transfer and return to the team's queue. The less used
-// ones are in the ⋮ menu
+// messages, call the customer, transfer, return to the team's queue and put on hold. The
+// less used ones are in the ⋮ menu
 const props = defineProps({
   conversation: { type: Object, required: true },
 });
@@ -21,6 +24,16 @@ const { returnToQueue } = useConversationQueueActions();
 const canReturn = computed(
   () => isOpen.value && Boolean(props.conversation.meta?.assignee)
 );
+// "Pôr em espera": opens the hold dialog; while on hold the header shows the resume chip
+const canHold = computed(
+  () =>
+    props.conversation.status === 'open' &&
+    Boolean(props.conversation.meta?.assignee) &&
+    !conversationHold(props.conversation)
+);
+const putOnHold = () => {
+  emitter.emit(CONVERSATION_TOOL_EVENT, { tool: CONVERSATION_TOOLS.HOLD });
+};
 const customerPhone = computed(
   () => props.conversation.meta?.sender?.phone_number || ''
 );
@@ -63,6 +76,16 @@ const customerPhone = computed(
       @click="returnToQueue(conversation)"
     >
       <span class="size-4 i-lucide-undo-2" />
+    </button>
+    <button
+      v-if="canHold"
+      v-tooltip.bottom="$t('HEADER_QUICK_ACTIONS.HOLD')"
+      type="button"
+      class="grid place-content-center size-8 rounded-lg text-n-slate-11 hover:text-n-slate-12 hover:bg-n-alpha-2"
+      :aria-label="$t('HEADER_QUICK_ACTIONS.HOLD')"
+      @click="putOnHold"
+    >
+      <span class="size-4 i-lucide-circle-pause" />
     </button>
     <ConversationMessageSearch
       v-if="showSearch"

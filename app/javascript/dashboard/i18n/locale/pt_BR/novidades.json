@@ -81,7 +81,7 @@
       },
       "HEADER_LAYOUT": {
         "TITLE": "Cabeçalho da conversa reorganizado",
-        "TEXT": "Buscar, Ligar, Transferir, Devolver para o time e Resolver ficam à vista. O resto está no ⋮, na ordem de uso: Atribuir a mim, Enviar para o robô, Agendar mensagem, Pôr em espera, Agendar retorno, Adicionar colega e, por último, Ajuda."
+        "TEXT": "Buscar, Ligar, Transferir, Devolver para o time, Pôr em espera e Resolver ficam à vista. O resto está no ⋮, na ordem de uso: Atribuir a mim, Enviar para o robô, Agendar mensagem, Agendar retorno, Adicionar colega e, por último, Ajuda."
       },
       "WINDOW_TIMER": {
         "TITLE": "Contador da janela de 24h",

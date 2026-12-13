@@ -37,6 +37,7 @@
   },
   "HEADER_QUICK_ACTIONS": {
     "RETURN_TO_QUEUE": "Devolver para o time (fila)",
+    "HOLD": "Pôr em espera",
     "TRANSFER": "Transferir para usuário ou time",
     "TO_BOT": "Enviar para o robô",
     "SCHEDULE": "Agendar mensagem",
