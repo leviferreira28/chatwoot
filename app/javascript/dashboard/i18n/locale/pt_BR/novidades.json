@@ -37,7 +37,7 @@
       },
       "DAILY_MESSAGE": {
         "TITLE": "Mensagem do dia",
-        "TEXT": "Uma faixa fina abaixo da barra de cima, e também a página inicial, mostram uma mensagem curta de motivação ou um versículo bíblico, que muda a cada dia. O ✕ oculta até o dia seguinte. O administrador pode desligar em Configuração › Conta."
+        "TEXT": "A página inicial mostra uma mensagem curta de motivação ou um versículo bíblico, que muda a cada dia. O administrador pode desligar em Configuração › Conta."
       },
       "AUDIT": {
         "TITLE": "Auditoria",

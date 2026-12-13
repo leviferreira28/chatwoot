@@ -119,7 +119,6 @@ describe('Dashboard', () => {
           AddAccountModal: true,
           WootKeyShortcutModal: true,
           AgentTopBar: true,
-          DailyMessageStrip: true,
           AppointmentAlerts: true,
           ReturnToQueueDialog: true,
           AgentPauseOverlay: true,

@@ -37,7 +37,7 @@
       },
       "DAILY_MESSAGE": {
         "TITLE": "Message of the day",
-        "TEXT": "A thin strip under the top bar, and the home page, show a short motivational message or a Bible verse that changes every day. The ✕ hides it until the next day. Administrators can turn it off in Setup › Account."
+        "TEXT": "The home page shows a short motivational message or a Bible verse that changes every day. Administrators can turn it off in Setup › Account."
       },
       "AUDIT": {
         "TITLE": "Audit",
