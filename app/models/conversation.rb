@@ -78,8 +78,11 @@ class Conversation < ApplicationRecord
   include ConversationAudit
 
   UNREAD_INCOMING_MESSAGES_LIMIT = 10
+  # KzNet marks shown in the list and the header (callback, awaiting_accept, loyalty_mark) reach
+  # the open dashboards at once, like on_hold, instead of only after reloading the conversation
   CONVERSATION_UPDATED_ADDITIONAL_ATTRIBUTE_KEYS = %w[
     conversation_language auto_translate_disabled pinned_message_id starred_message_ids on_hold ad_referral
+    callback awaiting_accept loyalty_mark
   ].freeze
   FILTERED_UNREAD_COUNT_ADDITIONAL_ATTRIBUTE_KEYS = %w[browser_language conversation_language mail_subject referer].freeze
   FILTERED_UNREAD_COUNT_UPDATE_KEYS = %w[
