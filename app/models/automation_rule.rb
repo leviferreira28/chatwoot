@@ -22,6 +22,9 @@
 #  index_automation_rules_on_monitor_id  (monitor_id)
 #
 class AutomationRule < ApplicationRecord
+  include KzAuditable
+  kz_audited screen: 'automation_rule', label: :name
+
   include Rails.application.routes.url_helpers
   include Reauthorizable
 

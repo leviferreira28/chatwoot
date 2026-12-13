@@ -1027,9 +1027,9 @@ const menuItems = computed(() => {
       },
       {
         name: 'Settings Audit Logs',
-        label: t('SIDEBAR.AUDIT_LOGS'),
-        icon: 'i-lucide-briefcase',
-        to: accountScopedRoute('auditlogs_list'),
+        label: t('KZ_AUDIT.TITLE'),
+        icon: 'i-lucide-file-search',
+        to: accountScopedRoute('kz_audit_index'),
       },
       {
         name: 'Settings Custom Roles',

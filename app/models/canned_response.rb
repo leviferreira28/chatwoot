@@ -11,6 +11,9 @@
 #
 
 class CannedResponse < ApplicationRecord
+  include KzAuditable
+  kz_audited screen: 'canned_response', label: :short_code
+
   include AccountCacheRevalidator
 
   validates :content, presence: true

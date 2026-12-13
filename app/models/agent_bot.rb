@@ -19,6 +19,9 @@
 #
 
 class AgentBot < ApplicationRecord
+  include KzAuditable
+  kz_audited screen: 'agent_bot', label: :name
+
   include AccessTokenable
   include Avatarable
 

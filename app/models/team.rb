@@ -22,6 +22,9 @@
 #  index_teams_on_name_and_account_id  (name,account_id) UNIQUE
 #
 class Team < ApplicationRecord
+  include KzAuditable
+  kz_audited screen: 'team', label: :name
+
   include AccountCacheRevalidator
   include TeamBusinessHours
 

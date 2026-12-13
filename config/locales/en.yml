@@ -948,6 +948,8 @@ en:
       invalid_range: 'The period must have up to 92 days'
   copilot_settings:
     key_required: 'Type the API key again after changing the provider or address'
+  audit:
+    invalid_range: 'The period must have up to a year'
   conversation_returns:
     errors:
       invalid_range: 'The report range must be at most 92 days'

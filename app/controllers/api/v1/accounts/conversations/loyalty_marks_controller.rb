@@ -7,11 +7,13 @@ class Api::V1::Accounts::Conversations::LoyaltyMarksController < Api::V1::Accoun
     return render_could_not_create_error(I18n.t('conversations.loyalty.no_agent')) unless @conversation.open? && @conversation.assignee_id
 
     @conversation.mark_loyalty!
+    @conversation.audit_action!('loyalty_mark', 'agent' => [nil, @conversation.assignee&.available_name])
     render json: { additional_attributes: @conversation.additional_attributes, updated_at: @conversation.updated_at.to_f }
   end
 
   def destroy
     @conversation.unmark_loyalty!
+    @conversation.audit_action!('loyalty_unmark')
     render json: { additional_attributes: @conversation.additional_attributes, updated_at: @conversation.updated_at.to_f }
   end
 

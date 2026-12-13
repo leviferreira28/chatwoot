@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AUDIT": {
+        "TITLE": "Auditoria",
+        "TEXT": "Em Configurações › Auditoria, o administrador vê quem criou, alterou ou excluiu cadastros e configurações (com o valor antes e depois), as ações sensíveis nos atendimentos e as tentativas de acesso, com IP. Dá para filtrar e exportar em CSV."
+      },
       "CUSTOMER_LOYALTY": {
         "TITLE": "Fidelizar cliente (carteirização)",
         "TEXT": "No menu ⋮ do atendimento, Fidelizar cliente faz o cliente voltar direto para o mesmo atendente quando chamar de novo, pelo período definido em Configurações › Fluxo de conversa. O administrador escolhe se os atendentes podem usar."

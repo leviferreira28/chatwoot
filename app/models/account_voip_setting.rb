@@ -24,6 +24,9 @@
 # with a route to the customers' WhatsApp takes the route identifier dialed before the
 # number; agents then choose between the phone line and WhatsApp when calling.
 class AccountVoipSetting < ApplicationRecord
+  include KzAuditable
+  kz_audited screen: 'voip', label: :provider_name
+
   HOSTNAME = /\A[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+\z/i
 
   belongs_to :account

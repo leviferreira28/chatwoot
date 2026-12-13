@@ -16,6 +16,7 @@ class ApplicationController < ActionController::Base
   def set_current_user
     @user ||= current_user
     Current.user = @user
+    Current.remote_ip = request.remote_ip
   end
 
   def pundit_user

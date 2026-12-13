@@ -15,6 +15,9 @@
 #  index_pause_reasons_on_account_id  (account_id)
 #
 class PauseReason < ApplicationRecord
+  include KzAuditable
+  kz_audited screen: 'pause_reason', label: :name
+
   belongs_to :account
   has_many :agent_pauses, dependent: :restrict_with_error
 

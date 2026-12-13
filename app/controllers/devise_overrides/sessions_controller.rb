@@ -28,6 +28,7 @@ class DeviseOverrides::SessionsController < DeviseTokenAuth::SessionsController
 
   def render_create_success
     track_user_session unless @impersonation
+    log_access(success: true) unless @impersonation
     if @backup_codes.present?
       render 'devise_overrides/sessions/create_with_backup_codes', formats: [:json]
     else
@@ -37,7 +38,22 @@ class DeviseOverrides::SessionsController < DeviseTokenAuth::SessionsController
 
   private
 
+  # "Auditoria" › Acessos
+  def log_access(success:, failure_reason: nil)
+    email = @resource&.email.presence || params[:email]
+    return if email.blank?
+
+    AccessLog.record!(email: email, success: success, failure_reason: failure_reason, request: request,
+                      login_method: params[:sso_auth_token].present? ? 'sso' : 'password')
+  end
+
+  def render_create_error_bad_credentials
+    log_access(success: false, failure_reason: 'bad_credentials')
+    super
+  end
+
   def render_create_error_not_confirmed
+    log_access(success: false, failure_reason: 'not_confirmed')
     render_error(
       :unauthorized,
       I18n.t('devise_token_auth.sessions.not_confirmed', email: @resource.email),

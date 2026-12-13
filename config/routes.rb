@@ -241,6 +241,8 @@ Rails.application.routes.draw do
             get :home
           end
           resources :conversation_returns, only: [:index]
+          resources :audit_entries, only: [:index]
+          resources :access_logs, only: [:index]
           resources :agent_pauses, only: [:index, :create] do
             collection do
               get :current

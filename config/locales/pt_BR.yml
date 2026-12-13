@@ -1022,6 +1022,8 @@ pt_BR:
       invalid_range: 'O período deve ter até 92 dias'
   copilot_settings:
     key_required: 'Digite a chave de novo ao trocar o provedor ou o endereço'
+  audit:
+    invalid_range: 'O período deve ter até um ano'
   conversation_returns:
     errors:
       invalid_range: 'O período do relatório deve ter no máximo 92 dias'

@@ -111,3 +111,9 @@ holidays_national_fill_job:
   cron: '15 3 * * *'
   class: 'Holidays::NationalFillJob'
   queue: scheduled_jobs
+
+# deletes audit entries and sign-in records older than a year (Auditoria)
+audit_retention_job:
+  cron: '43 4 * * *'
+  class: 'AuditRetentionJob'
+  queue: scheduled_jobs

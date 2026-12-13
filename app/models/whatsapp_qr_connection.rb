@@ -26,6 +26,10 @@
 # engine (see WhatsappQrServer::PROVIDERS). The engine posts its events to
 # /webhooks/whatsapp_qr?token=webhook_token.
 class WhatsappQrConnection < ApplicationRecord
+  include KzAuditable
+  kz_audited screen: 'whatsapp_session', label: ->(record) { record.inbox&.name },
+             only: %w[inbox_id provider phone_number]
+
   STATUSES = %w[disconnected connecting connected].freeze
 
   belongs_to :account

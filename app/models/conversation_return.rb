@@ -39,7 +39,7 @@ class ConversationReturn < ApplicationRecord
   validates :kind, inclusion: { in: KINDS }
   validates :reason, presence: true, length: { maximum: REASON_MAX_LENGTH }, if: -> { kind == 'manual' }
 
-  after_create_commit :note_in_conversation
+  after_create_commit :note_in_conversation, :audit_return
 
   def self.returned_by_ids(conversation)
     where(conversation_id: conversation.id, kind: 'manual', created_at: NO_RETURN_TO_SAME_AGENT.ago..).distinct.pluck(:user_id)
@@ -61,6 +61,12 @@ class ConversationReturn < ApplicationRecord
   end
 
   private
+
+  def audit_return
+    details = { 'agent' => [user.available_name, nil] }
+    details['reason'] = [nil, reason] if reason.present?
+    conversation.audit_action!(kind == 'timeout' ? 'accept_timeout' : 'return_to_queue', details)
+  end
 
   def note_in_conversation
     conversation.messages.create!(account_id: account_id, inbox_id: inbox_id, message_type: :activity, content: activity_text)

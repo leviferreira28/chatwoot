@@ -29,6 +29,7 @@ import customRoles from './customRoles/customRole.routes';
 import profile from './profile/profile.routes';
 import security from './security/security.routes';
 import conversationWorkflow from './conversationWorkflow/conversationWorkflow.routes';
+import kzAudit from './kzAudit/kzAudit.routes';
 import channelSessions from './channelSessions/channelSessions.routes';
 import standardMessages from './standardMessages/standardMessages.routes';
 import captain from './captain/captain.routes';
@@ -79,6 +80,7 @@ export default {
     ...profile.routes,
     ...security.routes,
     ...conversationWorkflow.routes,
+    ...kzAudit.routes,
     ...channelSessions.routes,
     ...standardMessages.routes,
     ...captain.routes,

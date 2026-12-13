@@ -19,6 +19,9 @@
 #
 
 class Webhook < ApplicationRecord
+  include KzAuditable
+  kz_audited screen: 'webhook', label: :url
+
   belongs_to :account
   belongs_to :inbox, optional: true
 

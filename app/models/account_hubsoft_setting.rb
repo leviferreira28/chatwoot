@@ -24,6 +24,9 @@
 # unlock), created by the provider's HubSoft administrator. The PIX key is the one that
 # receives the invoices, which the official WhatsApp API shows with the PIX code.
 class AccountHubsoftSetting < ApplicationRecord
+  include KzAuditable
+  kz_audited screen: 'hubsoft', label: ->(_record) { 'HubSoft' }
+
   PIX_KEY_TYPES = %w[CNPJ CPF EMAIL PHONE EVP].freeze
 
   belongs_to :account

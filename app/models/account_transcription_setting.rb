@@ -21,6 +21,9 @@
 # Audio transcription with GroqCloud (Whisper), turned on by the account administrator
 # for the customers' audios, the agents' audios or both.
 class AccountTranscriptionSetting < ApplicationRecord
+  include KzAuditable
+  kz_audited screen: 'transcription', label: ->(_record) { 'Transcrição' }
+
   MODELS = %w[whisper-large-v3 whisper-large-v3-turbo].freeze
   # Blank lets Whisper detect the language
   LANGUAGES = ['pt', 'en', 'es', ''].freeze

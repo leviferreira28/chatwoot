@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_13_154620) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_13_160540) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -79,6 +79,20 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_13_154620) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_account_transcription_settings_on_account_id", unique: true
+  end
+
+  create_table "access_logs", force: :cascade do |t|
+    t.bigint "user_id"
+    t.string "email", null: false
+    t.boolean "success", null: false
+    t.string "login_method", null: false
+    t.string "failure_reason"
+    t.string "remote_ip"
+    t.string "user_agent"
+    t.datetime "created_at", null: false
+    t.index ["created_at"], name: "index_access_logs_on_created_at"
+    t.index ["email", "created_at"], name: "index_access_logs_on_email_and_created_at"
+    t.index ["user_id", "created_at"], name: "index_access_logs_on_user_id_and_created_at"
   end
 
   create_table "account_users", force: :cascade do |t|
@@ -345,6 +359,22 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_13_154620) do
     t.jsonb "meta", default: {}
     t.index ["account_id"], name: "index_attachments_on_account_id"
     t.index ["message_id"], name: "index_attachments_on_message_id"
+  end
+
+  create_table "audit_entries", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "user_id"
+    t.string "user_name"
+    t.string "remote_ip"
+    t.string "action", null: false
+    t.string "screen", null: false
+    t.string "record_type", null: false
+    t.bigint "record_id"
+    t.string "record_label"
+    t.jsonb "details", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.index ["account_id", "created_at"], name: "index_audit_entries_on_account_id_and_created_at"
+    t.index ["record_type", "record_id", "created_at"], name: "index_audit_entries_on_record_type_and_record_id_and_created_at"
   end
 
   create_table "audits", force: :cascade do |t|

@@ -19,6 +19,9 @@
 # How the dashboard looks for one account (tenant): name, logos, favicon and colors.
 # Blank values fall back to the installation's own branding.
 class AccountAppearance < ApplicationRecord
+  include KzAuditable
+  kz_audited screen: 'appearance', label: ->(_record) { 'Aparência' }
+
   include Rails.application.routes.url_helpers
 
   IMAGES = %i[logo logo_dark favicon].freeze

@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AUDIT": {
+        "TITLE": "Audit",
+        "TEXT": "In Settings › Audit, administrators see who created, changed or deleted records and settings (with the value before and after), sensitive actions in conversations and sign-in attempts, with the IP. It can be filtered and exported as CSV."
+      },
       "CUSTOMER_LOYALTY": {
         "TITLE": "Keep this customer",
         "TEXT": "In the conversation's ⋮ menu, Keep this customer sends the customer straight back to the same agent when they write again, for the period set in Settings › Conversation workflow. The administrator chooses whether agents can use it."

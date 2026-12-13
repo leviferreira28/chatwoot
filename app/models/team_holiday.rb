@@ -27,6 +27,9 @@
 # All-day holidays use the date in each team's time zone; periods use exact times.
 # A holiday is national, state (with the UF) or municipal (with the UF and the city).
 class TeamHoliday < ApplicationRecord
+  include KzAuditable
+  kz_audited screen: 'holiday', label: :name
+
   SCOPES = %w[national state municipal].freeze
   STATES = %w[AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO].freeze
 

@@ -15,6 +15,10 @@
 #
 
 class InboxMember < ApplicationRecord
+  include KzAuditable
+  kz_audited screen: 'inbox_member', label: ->(record) { "#{record.user&.available_name} › #{record.inbox&.name}" },
+             account: ->(record) { record.inbox&.account_id }
+
   validates :inbox_id, presence: true
   validates :user_id, presence: true
   validates :user_id, uniqueness: { scope: :inbox_id }

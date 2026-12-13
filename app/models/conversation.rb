@@ -75,6 +75,7 @@ class Conversation < ApplicationRecord
   include ConversationAcceptance
   include ConversationLoyalty
   include ConversationAgentStart
+  include ConversationAudit
 
   UNREAD_INCOMING_MESSAGES_LIMIT = 10
   CONVERSATION_UPDATED_ADDITIONAL_ATTRIBUTE_KEYS = %w[

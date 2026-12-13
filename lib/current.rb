@@ -5,6 +5,8 @@ module Current
   thread_mattr_accessor :executed_by
   thread_mattr_accessor :contact
   thread_mattr_accessor :inbox
+  # IP of the request, for the audit (AuditEntry)
+  thread_mattr_accessor :remote_ip
 
   def self.reset
     Current.user = nil
@@ -13,5 +15,6 @@ module Current
     Current.executed_by = nil
     Current.contact = nil
     Current.inbox = nil
+    Current.remote_ip = nil
   end
 end

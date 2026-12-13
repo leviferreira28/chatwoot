@@ -20,7 +20,9 @@ class Api::V1::Accounts::Conversations::MessagesController < Api::V1::Accounts::
 
   # The message stays for the team, crossed out (see MessageSoftDelete)
   def destroy
+    content = message.content.to_s.truncate(200)
     message.mark_deleted!(by: Current.user)
+    @conversation.audit_action!('message_deleted', 'message' => [content, nil])
   end
 
   def retry

@@ -18,6 +18,10 @@
 #  index_team_members_on_user_id              (user_id)
 #
 class TeamMember < ApplicationRecord
+  include KzAuditable
+  kz_audited screen: 'team_member', label: ->(record) { "#{record.user&.available_name} › #{record.team&.name}" },
+             account: ->(record) { record.team&.account_id }
+
   belongs_to :user
   belongs_to :team
   validates :user_id, uniqueness: { scope: :team_id }

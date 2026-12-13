@@ -47,6 +47,7 @@ class Inbox < ApplicationRecord
   include AccountCacheRevalidator
   include InboxAgentAvailability
   include InboxAssignmentSettings
+  include InboxAudit
   include InboxBrandedEmailLayoutable
   include InboxBotStatus
   include InboxCsat
