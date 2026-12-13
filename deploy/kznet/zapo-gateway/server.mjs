@@ -8,7 +8,7 @@ import pg from 'pg';
 import QRCode from 'qrcode';
 import { createStore, downloadMediaMessage, WaClient } from 'zapo-js';
 import { createPostgresStore } from '@zapo-js/store-postgres';
-import { copyButtonMessage, describeIncoming, fileName, jidFromPhone, phoneFromJid } from './message.mjs';
+import { copyButtonMessage, describeIncoming, fileName, jidFromPhone, outgoingMedia, phoneFromJid } from './message.mjs';
 
 const PORT = Number(process.env.PORT || 8080);
 const API_KEY = process.env.API_KEY;
@@ -344,9 +344,7 @@ const routes = [
     const session = requireOpenSession(id);
     const { bytes, mimetype } = await downloadToSend(body.url);
     const type = SEND_TYPES[body.file_type] || 'document';
-    const content = { type, media: bytes, mimetype };
-    if (body.caption && type !== 'audio') content.caption = body.caption;
-    if (type === 'document') content.fileName = body.filename || 'arquivo';
+    const content = outgoingMedia({ type, bytes, mimetype, caption: body.caption, filename: body.filename });
     const result = await session.client.message.send(jidFromPhone(body.number), content, quoteOption(body.number, body.quoted));
     return { id: result.id };
   }],

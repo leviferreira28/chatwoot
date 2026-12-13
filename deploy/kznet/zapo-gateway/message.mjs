@@ -105,3 +105,21 @@ export const copyButtonMessage = ({ text, label, code, secret, sentAt = Date.now
   },
   messageContextInfo: { messageSecret: secret },
 });
+
+// What WhatsApp on the phone plays as a voice note: OGG with the Opus codec, flagged as ptt.
+// The dashboard records that format. Sent as plain "audio/ogg" without the flag, the phone
+// receives nothing (WhatsApp Web may still show it).
+const VOICE_NOTE_MIMETYPE = 'audio/ogg; codecs=opus';
+const VOICE_NOTE_SOURCES = ['audio/ogg', 'audio/opus'];
+
+// Message content for a file KzChat sends: type is image, video, audio or document
+export const outgoingMedia = ({ type, bytes, mimetype, caption, filename }) => {
+  const content = { type, media: bytes, mimetype };
+  if (type === 'audio' && VOICE_NOTE_SOURCES.includes(mimetype)) {
+    content.mimetype = VOICE_NOTE_MIMETYPE;
+    content.ptt = true;
+  }
+  if (caption && type !== 'audio') content.caption = caption;
+  if (type === 'document') content.fileName = filename || 'arquivo';
+  return content;
+};

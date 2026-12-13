@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { copyButtonMessage, describeIncoming, jidFromPhone, phoneFromJid, fileName } from '../message.mjs';
+import { copyButtonMessage, describeIncoming, jidFromPhone, phoneFromJid, fileName, outgoingMedia } from '../message.mjs';
 
 const key = overrides => ({
   remoteJid: '5575999990000@s.whatsapp.net',
@@ -57,4 +57,22 @@ test('builds a PIX copy button the way the WhatsApp apps render it', () => {
     { name: 'cta_copy', buttonParamsJson: '{"display_text":"Copiar código PIX","id":"copy_42","copy_code":"000201"}' },
   ]);
   assert.equal(content.messageContextInfo.messageSecret, secret);
+});
+
+test('an OGG audio from the dashboard goes out as a voice note the phone can play', () => {
+  const bytes = Buffer.from('x');
+  const content = outgoingMedia({ type: 'audio', bytes, mimetype: 'audio/ogg', caption: 'ignored' });
+  assert.deepEqual(content, { type: 'audio', media: bytes, mimetype: 'audio/ogg; codecs=opus', ptt: true });
+});
+
+test('an MP3 stays a regular audio file', () => {
+  const content = outgoingMedia({ type: 'audio', bytes: Buffer.from('x'), mimetype: 'audio/mpeg' });
+  assert.equal(content.ptt, undefined);
+  assert.equal(content.mimetype, 'audio/mpeg');
+});
+
+test('documents keep their name and caption', () => {
+  const content = outgoingMedia({ type: 'document', bytes: Buffer.from('x'), mimetype: 'application/pdf', caption: 'Boleto', filename: 'b.pdf' });
+  assert.equal(content.fileName, 'b.pdf');
+  assert.equal(content.caption, 'Boleto');
 });
