@@ -32,7 +32,8 @@
   <div class="min-w-0">
     <%= render_vue_component('DashboardIndex', {
       accountsPath: super_admin_accounts_path,
-      usersPath: super_admin_users_path
+      usersPath: super_admin_users_path,
+      labels: t('super_admin.dashboard.stats')
     }) %>
     <%# Stands in for the stats and the chart until the Vue page above has mounted, in the shape of its loading state. %>
     <div class="flex flex-col gap-6 [#app:not(:empty)~&]:hidden" aria-hidden="true">

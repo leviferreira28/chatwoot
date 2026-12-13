@@ -1401,6 +1401,17 @@ pt_BR:
       version: 'Versão'
       plan: 'Plano'
       shortcuts: 'Atalhos'
+      stats:
+        accounts: 'Contas'
+        users: 'Usuários'
+        inboxes: 'Caixas de entrada'
+        conversations: 'Conversas'
+        chart_caption: 'Criadas por dia nos últimos 30 dias'
+        chart_aria_label: 'Conversas criadas por dia'
+        load_error: 'Não foi possível carregar os números do painel. Recarregue a página para tentar de novo.'
+        total: 'Total'
+        daily_average: 'Média por dia'
+        busiest_day: 'Dia com mais conversas'
     features:
       title: 'Funcionalidades'
       premium: 'Recursos premium'

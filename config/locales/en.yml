@@ -1144,6 +1144,17 @@ en:
       version: 'Version'
       plan: 'Plan'
       shortcuts: 'Shortcuts'
+      stats:
+        accounts: 'Accounts'
+        users: 'Users'
+        inboxes: 'Inboxes'
+        conversations: 'Conversations'
+        chart_caption: 'Created per day over the last 30 days'
+        chart_aria_label: 'Conversations created by day'
+        load_error: 'Could not load the dashboard stats. Reload the page to try again.'
+        total: 'Total'
+        daily_average: 'Daily average'
+        busiest_day: 'Busiest day'
     features:
       title: 'Features'
       premium: 'Premium features'
