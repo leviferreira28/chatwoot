@@ -845,6 +845,7 @@ en:
       too_many_files: 'Send at most %{count} files per message'
       invalid_room_type: 'Room type must be direct or group'
   whatsapp_qr:
+    location_request_steps: 'In WhatsApp: tap the clip 📎 › Location › Send your current location.'
     pix_copy_label: 'Copy PIX code'
     license:
       already_active: 'This engine is already activated'

@@ -52,6 +52,8 @@ class Whatsapp::InteractiveMessage
     when 'cta_url' then [body, "#{data['label']}: #{data['url']}"].compact_blank.join("\n\n")
     when 'location' then [location_title, maps_url].compact_blank.join("\n")
     when 'contact' then [data['name'], data['phone']].compact_blank.join("\n")
+    # Without the official button the customer is told how to send where they are now
+    when 'location_request' then [body, I18n.t('whatsapp_qr.location_request_steps')].compact_blank.join("\n\n")
     else whatsapp_content
     end
   end

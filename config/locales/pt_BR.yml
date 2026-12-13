@@ -942,6 +942,7 @@ pt_BR:
       image_type: 'Use uma imagem PNG, JPEG ou WebP'
   whatsapp_qr:
     pix_copy_label: 'Copiar código PIX'
+    location_request_steps: 'No WhatsApp: toque no clipe 📎 › Localização › Enviar sua localização atual.'
     license:
       already_active: 'Este motor já está ativado'
     errors:

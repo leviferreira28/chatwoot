@@ -22,6 +22,16 @@ RSpec.describe Whatsapp::InteractiveMessage do
     expect(described_class.new(message).text).to eq("Veja sua fatura\n\nAbrir fatura: https://kznet.com.br/fatura")
   end
 
+  context 'with a location request' do
+    let(:interactive) { { 'type' => 'location_request' } }
+
+    it 'asks with the official button, and tells QR code sessions how to send the current location' do
+      expect(described_class.new(message).cloud_body[:interactive]).to include(type: 'location_request_message')
+      expect(described_class.new(message).text)
+        .to eq("Veja sua fatura\n\n#{I18n.t('whatsapp_qr.location_request_steps')}")
+    end
+  end
+
   context 'with a location' do
     let(:interactive) { { 'type' => 'location', 'latitude' => '-12.97', 'longitude' => '-38.5', 'name' => 'Loja KzNet' } }
 

@@ -231,7 +231,7 @@
   "COMPOSER_EXTRAS": {
     "BUTTON": "More send options",
     "REQUEST_LOCATION": "Request location",
-    "LOCATION_REQUEST_TEXT": "Could you share your location? Tap the button below.",
+    "LOCATION_REQUEST_TEXT": "Could you send your current location, please?",
     "STORE": "Send store location",
     "STORE_NAMED": "Location: {name}",
     "NO_STORE": "Add stores under Settings › Standard messages to send their location.",

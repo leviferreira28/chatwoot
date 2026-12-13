@@ -231,7 +231,7 @@
   "COMPOSER_EXTRAS": {
     "BUTTON": "Mais opções de envio",
     "REQUEST_LOCATION": "Solicitar localização",
-    "LOCATION_REQUEST_TEXT": "Pode compartilhar a sua localização? Toque no botão abaixo.",
+    "LOCATION_REQUEST_TEXT": "Pode enviar a sua localização atual, por favor?",
     "STORE": "Enviar localização da loja",
     "STORE_NAMED": "Localização: {name}",
     "NO_STORE": "Cadastre as lojas em Configurações › Mensagens padrão para enviar a localização.",
