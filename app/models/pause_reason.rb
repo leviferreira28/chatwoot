@@ -21,7 +21,10 @@ class PauseReason < ApplicationRecord
   belongs_to :account
   has_many :agent_pauses, dependent: :restrict_with_error
 
-  validates :name, presence: true, length: { maximum: 60 }, uniqueness: { scope: :account_id, case_sensitive: false }
+  # Case-insensitive per account: a plain unique index can't back it, and a few pause reasons per
+  # account written by admins don't justify an expression index
+  validates :name, presence: true, length: { maximum: 60 }
+  validates :name, uniqueness: { scope: :account_id, case_sensitive: false } # rubocop:disable Rails/UniqueValidationWithoutIndex
   validates :max_duration_minutes, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
 
   scope :active, -> { where(active: true) }

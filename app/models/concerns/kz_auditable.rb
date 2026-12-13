@@ -16,8 +16,8 @@ module KzAuditable
   end
 
   class_methods do
-    def kz_audited(screen:, label: nil, account: :account_id, only: nil, except: [], on: %i[create update destroy])
-      self.kz_audit_options = { screen: screen, label: label, account: account, only: only&.map(&:to_s), except: except.map(&:to_s) }
+    def kz_audited(screen:, label: nil, account: :account_id, except: [], on: %i[create update destroy])
+      self.kz_audit_options = { screen: screen, label: label, account: account, except: except.map(&:to_s) }
       after_create_commit { kz_audit('create') } if on.include?(:create)
       after_update_commit { kz_audit('update') } if on.include?(:update)
       after_destroy_commit { kz_audit('destroy') } if on.include?(:destroy)
@@ -33,25 +33,27 @@ module KzAuditable
     account_id = kz_audit_value(kz_audit_options[:account])
     return if account_id.blank?
 
-    AuditEntry.record!(account_id: account_id, action: action, screen: kz_audit_options[:screen], record: self,
-                       label: kz_audit_label, details: details)
+    AuditEntry.record!(action: action, screen: kz_audit_options[:screen], details: details,
+                       target: { record: self, label: kz_audit_label, account_id: account_id })
   end
 
   def kz_audit_details(action)
-    pairs = case action
-            when 'create' then attributes.transform_values { |value| [nil, value] }
-            when 'destroy' then attributes.transform_values { |value| [value, nil] }
-            else saved_changes
-            end
-    pairs = pairs.select { |field, _| kz_audited_field?(field) }
+    pairs = kz_audit_pairs(action).select { |field, _| kz_audited_field?(field) }
     pairs = pairs.reject { |_, (before, after)| before.blank? && after.blank? } unless action == 'update'
     pairs.each_with_object({}) { |(field, (before, after)), details| details.merge!(kz_field_details(field, before, after)) }
   end
 
-  def kz_audited_field?(field)
-    return false if IGNORED_FIELDS.include?(field) || kz_audit_options[:except].include?(field)
+  # { field => [before, after] }
+  def kz_audit_pairs(action)
+    case action
+    when 'create' then attributes.transform_values { |value| [nil, value] }
+    when 'destroy' then attributes.transform_values { |value| [value, nil] }
+    else saved_changes
+    end
+  end
 
-    kz_audit_options[:only].nil? || kz_audit_options[:only].include?(field)
+  def kz_audited_field?(field)
+    IGNORED_FIELDS.exclude?(field) && kz_audit_options[:except].exclude?(field)
   end
 
   # Settings hashes list each key that changed ("settings.greeting_message")

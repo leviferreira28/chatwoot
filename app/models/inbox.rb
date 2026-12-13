@@ -47,7 +47,7 @@ class Inbox < ApplicationRecord
   include AccountCacheRevalidator
   include InboxAgentAvailability
   include InboxAssignmentSettings
-  include InboxAudit
+  include InboxKznet
   include InboxBrandedEmailLayoutable
   include InboxBotStatus
   include InboxCsat
@@ -58,8 +58,6 @@ class Inbox < ApplicationRecord
   validates :timezone, inclusion: { in: TZInfo::Timezone.all_identifiers }
   validates :out_of_office_message, length: { maximum: Limits::OUT_OF_OFFICE_MESSAGE_MAX_LENGTH }
   validates :greeting_message, length: { maximum: Limits::GREETING_MESSAGE_MAX_LENGTH }
-  # Identifier of the PBX route that calls this number's customers on WhatsApp (KzNet)
-  validates :whatsapp_call_route, format: { with: /\A\d{1,10}\z/ }, allow_blank: true
   validate :ensure_valid_max_assignment_limit
   validate -> { errors.add(:portal_id, :invalid) if portal_id.present? && portal&.account_id != account_id }, if: :will_save_change_to_portal_id?
 
@@ -82,11 +80,6 @@ class Inbox < ApplicationRecord
   has_one :inbox_assignment_policy, dependent: :destroy
   has_one :assignment_policy, through: :inbox_assignment_policy
   has_one :agent_bot_inbox, dependent: :destroy_async
-  has_one :whatsapp_qr_connection, dependent: :destroy
-  # Official WhatsApp inboxes that send through this one in hybrid mode; they fall back to
-  # sending on their own when it is deleted
-  has_many :hybrid_whatsapp_channels, class_name: 'Channel::Whatsapp', foreign_key: :hybrid_transport_inbox_id,
-                                      inverse_of: :hybrid_transport_inbox, dependent: :nullify
   has_one :agent_bot, through: :agent_bot_inbox
   has_many :webhooks, dependent: :destroy_async
   has_many :hooks, dependent: :destroy_async, class_name: 'Integrations::Hook'

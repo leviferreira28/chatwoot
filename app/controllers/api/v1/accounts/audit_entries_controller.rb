@@ -4,13 +4,7 @@ class Api::V1::Accounts::AuditEntriesController < Api::V1::Accounts::BaseControl
   include AuditReportParams
 
   def index
-    entries = AuditEntry.where(account: Current.account, created_at: report_since..report_until)
-    entries = entries.where(user_id: params[:user_id]) if params[:user_id].present?
-    entries = entries.where(action: params[:audit_action]) if params[:audit_action].present?
-    entries = entries.where(screen: params[:screen]) if params[:screen].present?
-    entries = entries.where(remote_ip: params[:ip].strip) if params[:ip].present?
-    entries = entries.where(record_type: params[:record_type], record_id: params[:record_id]) if params[:record_id].present?
-    render_page(entries)
+    render_page(AuditEntry.where(account: Current.account, created_at: report_since..report_until).matching(params))
   end
 
   private

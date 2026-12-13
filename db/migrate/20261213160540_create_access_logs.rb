@@ -4,7 +4,7 @@ class CreateAccessLogs < ActiveRecord::Migration[7.1]
     create_table :access_logs do |t|
       t.bigint :user_id
       t.string :email, null: false
-      t.boolean :success, null: false
+      t.boolean :success, null: false, default: false
       t.string :login_method, null: false
       t.string :failure_reason
       t.string :remote_ip

@@ -35,12 +35,24 @@ class AuditEntry < ApplicationRecord
 
   validates :action, :screen, :record_type, presence: true
 
-  def self.record!(account_id:, action:, screen:, record:, label:, details: {})
+  # target: { record:, label:, account_id: }
+  def self.record!(action:, screen:, target:, details: {})
     user = Current.user.is_a?(User) ? Current.user : nil
+    record = target.fetch(:record)
     create!(
-      account_id: account_id, user: user, user_name: user&.available_name, remote_ip: Current.remote_ip,
+      account_id: target.fetch(:account_id), user: user, user_name: user&.available_name, remote_ip: Current.remote_ip,
       action: action, screen: screen, record_type: record.class.name, record_id: record.id,
-      record_label: label.to_s.truncate(120), details: details
+      record_label: target.fetch(:label).to_s.truncate(120), details: details
     )
+  end
+
+  # Filters of the "Alterações" screen
+  FILTER_COLUMNS = { user_id: :user_id, audit_action: :action, screen: :screen }.freeze
+
+  def self.matching(filters)
+    conditions = FILTER_COLUMNS.filter_map { |param, column| [column, filters[param]] if filters[param].present? }.to_h
+    conditions[:remote_ip] = filters[:ip].strip if filters[:ip].present?
+    conditions.merge!(record_type: filters[:record_type], record_id: filters[:record_id]) if filters[:record_id].present?
+    where(conditions)
   end
 end

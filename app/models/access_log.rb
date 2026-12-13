@@ -7,7 +7,7 @@
 #  failure_reason :string
 #  login_method   :string           not null
 #  remote_ip      :string
-#  success        :boolean          not null
+#  success        :boolean          default(FALSE), not null
 #  user_agent     :string
 #  created_at     :datetime         not null
 #  user_id        :bigint
@@ -33,6 +33,19 @@ class AccessLog < ApplicationRecord
   validates :failure_reason, inclusion: { in: FAILURE_REASONS }, allow_nil: true
 
   scope :of_account, ->(account) { where(user_id: account.account_users.select(:user_id)) }
+
+  # Filters of the "Acessos" screen; q is an IP or an e-mail
+  def self.matching(filters)
+    conditions = {}
+    conditions[:user_id] = filters[:user_id] if filters[:user_id].present?
+    conditions[:success] = filters[:success] == 'true' if filters[:success].present?
+    conditions[:login_method] = filters[:login_method] if filters[:login_method].present?
+    logs = where(conditions)
+    return logs if filters[:q].blank?
+
+    query = filters[:q].strip
+    logs.where(remote_ip: query).or(logs.where(email: query.downcase))
+  end
 
   def self.record!(email:, success:, login_method:, request:, failure_reason: nil)
     create!(

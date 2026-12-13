@@ -7,14 +7,13 @@ module AutoAssignment::ConversationAgentFilters
   # An agent's own limit in the conversation's team replaces the inbox's limit for them
   def filter_agents_by_assignment_limit(agents, conversation)
     team = conversation&.team
-    own_limits = team ? team.assignment_limits : {}
-    at_own_limit = own_limits.empty? ? [] : team.agent_ids_at_own_limit
-    at_inbox_limit = inbox.agent_ids_over_assignment_limit
-    return agents if at_own_limit.empty? && at_inbox_limit.empty?
-
-    agents.reject do |agent_member|
-      own_limits.key?(agent_member.user_id) ? at_own_limit.include?(agent_member.user_id) : at_inbox_limit.include?(agent_member.user_id)
+    if team
+      allowed = team.user_ids_below_limit(agents.map(&:user_id), inbox)
+      return agents.select { |agent_member| allowed.include?(agent_member.user_id) }
     end
+
+    at_inbox_limit = inbox.agent_ids_over_assignment_limit
+    agents.reject { |agent_member| at_inbox_limit.include?(agent_member.user_id) }
   end
 
   # Prefer someone else after a response timeout, but fall back to the same agent when nobody else is free

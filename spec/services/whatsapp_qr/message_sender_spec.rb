@@ -74,9 +74,9 @@ describe WhatsappQr::MessageSender do
                            content: "PIX da sua fatura\n\n000201",
                            content_attributes: { kz_interactive: { type: 'pix', code: '000201', amount: 50 } })
     invoice = stub_request(:post, "#{base}/send/text").with(body: { number: '5575999990000', text: 'PIX da sua fatura' }.to_json)
-                                                     .to_return(status: 200, body: { id: '3EB0TXT' }.to_json, headers: json)
+    invoice.to_return(status: 200, body: { id: '3EB0TXT' }.to_json, headers: json)
     code = stub_request(:post, "#{base}/send/text").with(body: { number: '5575999990000', text: '000201' }.to_json)
-                                                  .to_return(status: 200, body: { id: '3EB0PIX' }.to_json, headers: json)
+    code.to_return(status: 200, body: { id: '3EB0PIX' }.to_json, headers: json)
     sender = described_class.new(connection: connection, phone: contact.phone_number, message: pix)
 
     expect(sender.perform).to eq('3EB0PIX')

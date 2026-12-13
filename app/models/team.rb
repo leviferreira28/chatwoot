@@ -80,6 +80,15 @@ class Team < ApplicationRecord
     limits.select { |user_id, limit| counts.fetch(user_id, 0) >= limit }.keys
   end
 
+  # Of the given agents, those below their simultaneous limit: their own one in this team, or
+  # the inbox's when they have none
+  def user_ids_below_limit(user_ids, inbox)
+    own_limits = assignment_limits
+    at_own_limit = own_limits.empty? ? [] : agent_ids_at_own_limit
+    at_inbox_limit = inbox.agent_ids_over_assignment_limit
+    user_ids.reject { |user_id| own_limits.key?(user_id) ? at_own_limit.include?(user_id) : at_inbox_limit.include?(user_id) }
+  end
+
   # Removes multiple members from the team
   # @param user_ids [Array<Integer>] Array of user IDs to remove
   # @return [void]

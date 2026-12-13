@@ -84,7 +84,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_13_160540) do
   create_table "access_logs", force: :cascade do |t|
     t.bigint "user_id"
     t.string "email", null: false
-    t.boolean "success", null: false
+    t.boolean "success", default: false, null: false
     t.string "login_method", null: false
     t.string "failure_reason"
     t.string "remote_ip"

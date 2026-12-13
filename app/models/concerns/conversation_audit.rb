@@ -9,8 +9,8 @@ module ConversationAudit
   end
 
   def audit_action!(action, details = {})
-    AuditEntry.record!(account_id: account_id, action: action, screen: 'conversation', record: self,
-                       label: "##{display_id} #{contact&.name}", details: details)
+    AuditEntry.record!(action: action, screen: 'conversation', details: details,
+                       target: { record: self, label: "##{display_id} #{contact&.name}", account_id: account_id })
   end
 
   private

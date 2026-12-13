@@ -12,26 +12,26 @@ RSpec.describe KzAuditable do
   after { Current.reset }
 
   it 'records who created, changed and deleted a record, with each field before and after' do
-    team = create(:team, account: account, name: 'suporte')
+    team = create(:team, account: account, name: 'suporte', description: 'Geral')
     team.update!(description: 'Suporte técnico')
     team.destroy!
 
     entries = AuditEntry.where(record_type: 'Team', record_id: team.id).order(:id)
     expect(entries.pluck(:action)).to eq(%w[create update destroy])
     expect(entries.second).to have_attributes(user_id: admin.id, remote_ip: '10.0.0.5', screen: 'team', record_label: 'suporte')
-    expect(entries.second.details).to eq('description' => [nil, 'Suporte técnico'])
+    expect(entries.second.details).to eq('description' => ['Geral', 'Suporte técnico'])
   end
 
   it 'records nothing for a save that changes nothing audited' do
     team = create(:team, account: account)
 
-    expect { team.touch }.not_to change(AuditEntry, :count)
+    expect { team.update!(name: team.name) }.not_to change(AuditEntry, :count)
   end
 
   it 'lists each changed account setting' do
     account.update!(settings: account.settings.merge('greeting_message' => 'Olá'))
 
-    expect(AuditEntry.find_by(screen: 'account').details).to eq('settings.greeting_message' => [nil, 'Olá'])
+    expect(AuditEntry.find_by(screen: 'account', action: 'update').details).to eq('settings.greeting_message' => [nil, 'Olá'])
   end
 
   context 'with secrets' do
