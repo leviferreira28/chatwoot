@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_13_190844) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_13_191652) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1764,6 +1764,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_13_190844) do
     t.text "last_error"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "all_accounts", default: true, null: false
+    t.bigint "account_ids", default: [], null: false, array: true
   end
 
   create_table "mentions", force: :cascade do |t|

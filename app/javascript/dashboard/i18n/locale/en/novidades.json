@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "MEDIA_BACKUP_TENANTS": {
+        "TITLE": "Media backup in Super Admin",
+        "TEXT": "The S3 media backup moved from Integration to Super Admin › Settings, with a choice between all tenants or only the checked ones."
+      },
       "CONTACT_DUPLICATES": {
         "TITLE": "Duplicate contacts",
         "TEXT": "In Contacts › Possible duplicates, administrators see contacts saved with and without the ninth digit or with the same e-mail and merge them one by one, or all ninth digit pairs at once. Merges go to the audit."

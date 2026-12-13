@@ -4,6 +4,8 @@
 #
 #  id                :bigint           not null, primary key
 #  access_key_id     :string           not null
+#  account_ids       :bigint           default([]), not null, is an Array
+#  all_accounts      :boolean          default(TRUE), not null
 #  backed_up_count   :integer          default(0), not null
 #  bucket            :string           not null
 #  enabled           :boolean          default(TRUE), not null
@@ -20,8 +22,10 @@
 #
 
 # S3-compatible bucket that receives a copy of every uploaded file (attachments, audio,
-# images). Set by a super admin in the dashboard; MediaBackup::RunJob copies new files
-# every hour, keeping the local storage folder layout so a restore is a plain copy back.
+# images). Set by a super admin in the Super Admin panel, for every account or only the
+# chosen ones; MediaBackup::RunJob copies new files every hour, keeping the local storage
+# folder layout so a restore is a plain copy back. Changing which accounts are backed up
+# starts over from the first file, so the accounts added get their older files too.
 class MediaBackupSetting < ApplicationRecord
   encrypts :secret_access_key
 
@@ -30,6 +34,9 @@ class MediaBackupSetting < ApplicationRecord
   validates :prefix, format: { with: %r{\A[\w\-./]*\z} }, length: { maximum: 100 }
   validate :endpoint_uses_https
   validate :single_setting, on: :create
+  validate :accounts_chosen
+
+  before_save :restart_on_scope_change
 
   def self.active
     find_by(enabled: true)
@@ -57,6 +64,16 @@ class MediaBackupSetting < ApplicationRecord
     return if endpoint.blank? || endpoint.start_with?('https://')
 
     errors.add(:endpoint, I18n.t('media_backup.errors.endpoint'))
+  end
+
+  def accounts_chosen
+    return if all_accounts? || account_ids.compact_blank.any?
+
+    errors.add(:account_ids, I18n.t('media_backup.errors.no_accounts'))
+  end
+
+  def restart_on_scope_change
+    self.last_blob_id = 0 if persisted? && (all_accounts_changed? || account_ids_changed?)
   end
 
   def single_setting

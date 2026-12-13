@@ -17,7 +17,7 @@ const isHubsoftConfigured = ref(false);
 const isCopilotConfigured = ref(false);
 const isTranscriptionConfigured = ref(false);
 const currentUser = useMapGetter('getCurrentUser');
-// The mail server, the WhatsApp QR servers and backups are installation-wide, so only super admins manage them
+// The WhatsApp QR servers are installation-wide, so only super admins manage them
 const isSuperAdmin = computed(() => currentUser.value?.type === 'SuperAdmin');
 
 const cards = computed(() => [
@@ -42,15 +42,6 @@ const cards = computed(() => [
           status: '',
           isConnected: false,
           to: { name: 'settings_integration_whatsapp_qr' },
-        },
-        {
-          key: 'backup',
-          icon: 'i-lucide-hard-drive-upload',
-          title: t('INTEGRATION_HUB.BACKUP.TITLE'),
-          description: t('INTEGRATION_HUB.BACKUP.DESCRIPTION'),
-          status: '',
-          isConnected: false,
-          to: { name: 'settings_integration_backup' },
         },
       ]
     : []),
@@ -112,8 +103,7 @@ onMounted(async () => {
   isCopilotConfigured.value =
     copilot.status === 'fulfilled' && copilot.value.data.configured;
   isTranscriptionConfigured.value =
-    transcription.status === 'fulfilled' &&
-    transcription.value.data.configured;
+    transcription.status === 'fulfilled' && transcription.value.data.configured;
 });
 </script>
 

@@ -2,7 +2,6 @@ import { frontendURL } from '../../../../helper/URLHelper';
 import SettingsWrapper from '../SettingsWrapper.vue';
 import Index from './Index.vue';
 import PhoneIntegration from './PhoneIntegration.vue';
-import BackupIntegration from './BackupIntegration.vue';
 import HubsoftIntegration from './HubsoftIntegration.vue';
 import CopilotIntegration from './CopilotIntegration.vue';
 import TranscriptionIntegration from './TranscriptionIntegration.vue';
@@ -61,14 +60,6 @@ export default {
             permissions: ['administrator'],
           },
           component: WhatsappQrIntegration,
-        },
-        {
-          path: 'backup',
-          name: 'settings_integration_backup',
-          meta: {
-            permissions: ['administrator'],
-          },
-          component: BackupIntegration,
         },
       ],
     },

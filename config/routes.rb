@@ -655,11 +655,6 @@ Rails.application.routes.draw do
       # Frontend API endpoint to trigger SAML authentication flow
       post 'auth/saml_login', to: 'auth#saml_login'
 
-      resource :media_backup_setting, only: [:show, :update] do
-        post :test
-        post :run
-      end
-
       resources :whatsapp_qr_servers, only: [:index, :update] do
         member do
           post :test
@@ -972,6 +967,11 @@ Rails.application.routes.draw do
       # KzNet: the installation's mail server (Configurações › E-mail do sistema)
       resource :smtp_setting, only: [:show, :update] do
         post :test
+      end
+      # KzNet: backup of the media files to an S3 bucket
+      resource :media_backup_setting, only: [:show, :update] do
+        post :test
+        post :run
       end
       resource :instance_status, only: [:show]
 

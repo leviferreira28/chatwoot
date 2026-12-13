@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "MEDIA_BACKUP_TENANTS": {
+        "TITLE": "Backup das mídias no Super Admin",
+        "TEXT": "O backup das mídias no S3 saiu de Integração e foi para o Super Admin › Configurações, com a escolha entre todos os tenants ou só os marcados."
+      },
       "CONTACT_DUPLICATES": {
         "TITLE": "Contatos duplicados",
         "TEXT": "Em Contatos › Possíveis duplicados, o administrador vê os contatos salvos com e sem o nono dígito ou com o mesmo e-mail e mescla um a um, ou todos os do nono dígito de uma vez. As mesclagens ficam na auditoria."

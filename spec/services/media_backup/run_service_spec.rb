@@ -29,6 +29,23 @@ RSpec.describe MediaBackup::RunService do
     expect(setting.reload).to have_attributes(last_blob_id: new_blob.id, backed_up_count: 1, last_error: nil)
   end
 
+  it 'copies only the files of the chosen tenants and restarts when the choice changes' do
+    chosen = create(:account)
+    other = create(:account)
+    chosen_file = create(:message, account: chosen).attachments.create!(account: chosen, file_type: :image,
+                                                                        file: { io: StringIO.new('foto'), filename: 'a.jpg' })
+    create(:message, account: other).attachments.create!(account: other, file_type: :image,
+                                                         file: { io: StringIO.new('outra'), filename: 'b.jpg' })
+    setting.update!(last_blob_id: old_blob.id)
+    setting.update!(all_accounts: false, account_ids: [chosen.id])
+
+    expect(setting.last_blob_id).to eq(0)
+    described_class.new(setting: setting).perform
+
+    uploads = client.api_requests.select { |request| request[:operation_name] == :put_object }
+    expect(uploads.pluck(:params).pluck(:key)).to eq([setting.object_key(chosen_file.file.blob.key)])
+  end
+
   it 'records the storage error and keeps the progress' do
     client.stub_responses(:put_object, 'AccessDenied')
 

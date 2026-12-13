@@ -3,7 +3,7 @@
 module SuperAdmin::SettingsNavigationHelper
   # Heading each feature's page sits under in the settings list and the sidebar, in this order.
   SETTINGS_GROUPS = {
-    'super_admin.navigation.settings_groups.installation' => %w[general internal smtp],
+    'super_admin.navigation.settings_groups.installation' => %w[general internal smtp media_backup],
     'super_admin.navigation.settings_groups.channels' => %w[email messenger instagram whatsapp_embedded tiktok],
     'super_admin.navigation.settings_groups.authentication' => %w[google microsoft],
     'super_admin.navigation.settings_groups.product' => %w[saml custom_branding captain],
@@ -23,6 +23,9 @@ module SuperAdmin::SettingsNavigationHelper
       end
       pages << ['smtp', { 'config_key' => 'smtp', 'name' => t('super_admin.smtp.title'), 'description' => t('super_admin.smtp.description'),
                           'icon' => 'i-lucide-mail-check', 'url' => super_admin_smtp_setting_path }]
+      pages << ['media_backup', { 'config_key' => 'media_backup', 'name' => t('super_admin.media_backup.title'),
+                                  'description' => t('super_admin.media_backup.description'),
+                                  'icon' => 'i-lucide-hard-drive-upload', 'url' => super_admin_media_backup_setting_path }]
 
       pages + features.map { |key, attrs| [key, translated_feature(key, attrs)] }
     end
