@@ -171,17 +171,39 @@ describe Whatsapp::HybridSendService do
     end
   end
 
-  it 'sends the PIX copy button through the unofficial session in hybrid mode' do
+  it 'sends PIX through the official API while the window is open, since session buttons do not show on phones' do
     open_window
+    official_send
     message.update!(content_attributes: { 'kz_interactive' => { 'type' => 'pix', 'code' => '00020126PIX', 'amount' => 50 } })
     allow(described_class).to receive(:new).and_call_original
-    stub_request(:post, 'http://evo.test/send/button')
-      .to_return(status: 200, body: { data: { Info: { ID: '3EB0EE' } } }.to_json, headers: { 'Content-Type' => 'application/json' })
-    evolution_send.to_return(status: 200, body: { data: { Info: { ID: '3EB0EE' } } }.to_json, headers: { 'Content-Type' => 'application/json' })
 
     Whatsapp::SendOnWhatsappService.new(message: message).perform
 
-    expect(described_class).to have_received(:new).with(message: message)
+    expect(described_class).not_to have_received(:new)
+    expect(official_send).to have_been_requested
+  end
+
+  it 'sends PIX through the session as two texts with the window closed and swallows the echo of the first' do
+    message.update!(content: "Fatura\n\n00020126PIX",
+                    content_attributes: { 'kz_interactive' => { 'type' => 'pix', 'code' => '00020126PIX', 'text_body' => 'Sua fatura de R$ 50' } })
+    first = evolution_send
+            .with(body: hash_including(text: 'Sua fatura de R$ 50'))
+            .to_return(status: 200, body: { data: { Info: { ID: '3EB0E1' } } }.to_json, headers: { 'Content-Type' => 'application/json' })
+    code = stub_request(:post, 'http://evo.test/send/text')
+           .with(body: hash_including(text: '00020126PIX'))
+           .to_return(status: 200, body: { data: { Info: { ID: '3EB0E2' } } }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+    described_class.new(message: message).perform
+
+    expect(first).to have_been_requested
+    expect(code).to have_been_requested
+    expect(message.reload.content_attributes).to include('hybrid_transport_id' => '3EB0E2', 'hybrid_extra_transport_ids' => ['3EB0E1'])
+
+    first_echo = "wamid.#{Base64.strict_encode64("\x18\x0D5575999990000\x15\x02\x00\x11\x18\x063EB0E1\x00")}"
+    expect do
+      Whatsapp::IncomingMessageWhatsappCloudService.new(inbox: official.inbox, params: echo_params(first_echo, 'Sua fatura de R$ 50'),
+                                                        outgoing_echo: true).perform
+    end.not_to change(Message, :count)
   end
 
   it 'sends a contact card through the unofficial session in hybrid mode' do

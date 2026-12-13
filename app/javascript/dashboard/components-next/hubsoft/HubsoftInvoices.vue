@@ -93,8 +93,9 @@ const sendBoleto = invoice =>
     }),
   });
 
-// WhatsApp shows the code with a "copy" button (order details on the official API,
-// a copy button on the QR code engines); other channels get the text
+// WhatsApp shows the code with a "Copy Pix code" button on the official API (window open);
+// the QR code engines send two texts, text_body and then the code alone; other channels get
+// the message text
 const sendPix = invoice =>
   sendToCustomer({
     message: t('HUBSOFT.PIX_MESSAGE', {
@@ -106,6 +107,7 @@ const sendPix = invoice =>
         type: 'pix',
         code: invoice.pix,
         body: t('HUBSOFT.PIX_BUTTON_MESSAGE', invoiceDetails(invoice)),
+        text_body: t('HUBSOFT.PIX_TEXT_MESSAGE', invoiceDetails(invoice)),
         amount: Number(invoice.amount) || 0,
         invoice_id: invoice.id,
       },

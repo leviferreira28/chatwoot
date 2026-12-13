@@ -63,11 +63,6 @@ class WhatsappQr::EvolutionGoClient < WhatsappQr::Client
     request(:post, '/message/react', payload, key: token).dig('data', 'Info', 'ID')
   end
 
-  def send_copy_button(number:, text:, label:, code:)
-    payload = { number: number, description: text, buttons: [{ type: 'copy', displayText: label, copyCode: code }] }
-    request(:post, '/send/button', payload, key: token).dig('data', 'Info', 'ID')
-  end
-
   # The engine answers with the picture itself, as base64
   def profile_picture_url(number:)
     avatar = request(:post, '/user/avatar', { number: number, preview: false }, key: token)['avatar'].presence

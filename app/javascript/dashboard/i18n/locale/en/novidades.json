@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "PIX_ROUTE": {
+        "TITLE": "PIX that reaches the customer",
+        "TEXT": "With the 24h window open, PIX goes through the official API with the Copy Pix code button. With it closed, it goes through the linked connection as two messages: the invoice and then only the code, easy to copy."
+      },
       "ACCEPT_CONVERSATION": {
         "TITLE": "Start conversation",
         "TEXT": "A conversation that arrives by distribution or transfer waits for you to click Start conversation. Starting it sends the standard greeting. If you don't start it within the inbox's time, it goes back to the queue."

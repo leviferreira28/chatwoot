@@ -11,6 +11,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'PIX_ROUTE', area: 'WHATSAPP', date: '2026-12-13' },
   { key: 'ACCEPT_CONVERSATION', area: 'SERVICE', date: '2026-12-13' },
   { key: 'RETURN_WITH_REASON', area: 'SERVICE', date: '2026-12-13' },
   { key: 'DISTRIBUTION_MODES', area: 'TEAM', date: '2026-12-13' },

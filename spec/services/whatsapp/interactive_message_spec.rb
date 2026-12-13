@@ -81,8 +81,15 @@ RSpec.describe Whatsapp::InteractiveMessage do
       ActiveRecord::Encryption.with_encryption_context(key_provider: key_provider) { example.run }
     end
 
-    it 'gives the engines the text and the code for a copy button' do
+    it 'gives the sessions the invoice text and the code for two messages' do
       expect(described_class.new(message).pix_copy).to eq(text: 'Veja sua fatura', code: pix_code)
+    end
+
+    it 'prefers the text that points to the next message over the button text' do
+      with_text_body = interactive.merge('body' => 'Use o botão', 'text_body' => 'Copie o código abaixo')
+      message.update!(content_attributes: { 'kz_interactive' => with_text_body })
+
+      expect(described_class.new(message).pix_copy).to eq(text: 'Copie o código abaixo', code: pix_code)
     end
 
     it 'goes as text on the official API while the account has no PIX key' do

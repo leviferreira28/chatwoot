@@ -21,6 +21,7 @@
     "BOLETO_MESSAGE": "Segue a 2ª via da sua fatura com vencimento em {date}, no valor de {amount}:\n{link}\n\nLinha digitável: {barcode}",
     "PIX_MESSAGE": "PIX copia e cola da sua fatura com vencimento em {date} ({amount}):\n\n{pix}",
     "PIX_BUTTON_MESSAGE": "Sua fatura com vencimento em {date} ({amount}). Use o botão abaixo para pagar via PIX.",
+    "PIX_TEXT_MESSAGE": "PIX copia e cola da sua fatura com vencimento em {date} ({amount}). Copie o código da próxima mensagem e cole no app do seu banco.",
     "TRUST_UNLOCK_DAYS": "Desbloquear por (dias):",
     "TRUST_UNLOCK_CONFIRM": "Desbloquear",
     "UNLOCK_ERROR": "Não foi possível desbloquear o serviço",

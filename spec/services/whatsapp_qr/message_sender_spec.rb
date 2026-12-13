@@ -69,14 +69,19 @@ describe WhatsappQr::MessageSender do
     expect(request).to have_been_requested
   end
 
-  it 'sends a PIX code with a copy button' do
+  it 'sends a PIX code as the invoice text and then the code alone' do
     pix = create(:message, conversation: conversation, inbox: inbox, account: inbox.account, message_type: :outgoing,
-                           content: 'PIX da sua fatura', content_attributes: { kz_interactive: { type: 'pix', code: '000201', amount: 50 } })
-    request = stub_request(:post, "#{base}/send/copy")
-              .with(body: { number: '5575999990000', text: 'PIX da sua fatura', label: I18n.t('whatsapp_qr.pix_copy_label'), code: '000201' }.to_json)
-              .to_return(status: 200, body: { id: '3EB0PIX' }.to_json, headers: json)
+                           content: "PIX da sua fatura\n\n000201",
+                           content_attributes: { kz_interactive: { type: 'pix', code: '000201', amount: 50 } })
+    invoice = stub_request(:post, "#{base}/send/text").with(body: { number: '5575999990000', text: 'PIX da sua fatura' }.to_json)
+                                                     .to_return(status: 200, body: { id: '3EB0TXT' }.to_json, headers: json)
+    code = stub_request(:post, "#{base}/send/text").with(body: { number: '5575999990000', text: '000201' }.to_json)
+                                                  .to_return(status: 200, body: { id: '3EB0PIX' }.to_json, headers: json)
+    sender = described_class.new(connection: connection, phone: contact.phone_number, message: pix)
 
-    expect(send_message(pix)).to eq('3EB0PIX')
-    expect(request).to have_been_requested
+    expect(sender.perform).to eq('3EB0PIX')
+    expect(sender.extra_transport_ids).to eq(['3EB0TXT'])
+    expect(invoice).to have_been_requested
+    expect(code).to have_been_requested
   end
 end

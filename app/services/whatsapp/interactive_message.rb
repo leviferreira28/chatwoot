@@ -27,11 +27,12 @@ class Whatsapp::InteractiveMessage
     { name: data['name'].presence || data['phone'].to_s, phone: data['phone'].to_s.gsub(/\D/, '') }
   end
 
-  # Text and code of a PIX message, for engines that send a copy button
+  # A PIX message through an unofficial session: copy buttons don't show on customers' phones,
+  # so it goes as two texts, the invoice and then only the code, easy to copy whole
   def pix_copy
     return unless data['type'] == 'pix' && data['code'].present?
 
-    { text: pix_text.presence || data['code'], code: data['code'].to_s }
+    { text: pix_session_text, code: data['code'].to_s }
   end
 
   def cloud_body
@@ -90,6 +91,12 @@ class Whatsapp::InteractiveMessage
   # content keeps the code for the agent and for plain-text sends.
   def pix_text
     data['body'].presence || body
+  end
+
+  # Text without a button to point at; older messages fall back to the button text, or to
+  # the content without the code
+  def pix_session_text
+    data['text_body'].presence || data['body'].presence || body.to_s.sub(data['code'].to_s, '').strip
   end
 
   # Simplified order_details with the dynamic PIX code: WhatsApp shows the amount and a

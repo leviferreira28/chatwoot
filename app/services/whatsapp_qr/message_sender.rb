@@ -1,12 +1,17 @@
 # Sends a Chatwoot message through an unofficial WhatsApp session: a reaction, a contact card, a PIX code
-# with a copy button, the text, or each attachment with the text as the caption of the first one. A reply quotes the
-# message it answers, as in WhatsApp. Returns the WhatsApp id of the last message sent.
+# (the invoice text, then the code alone), the text, or each attachment with the text as the caption of the first
+# one. A reply quotes the message it answers, as in WhatsApp. Returns the WhatsApp id of the last message sent;
+# extra_transport_ids has the ids of the other messages it took, whose echoes are not new messages.
 class WhatsappQr::MessageSender
   WAMID_PREFIX = 'wamid.'.freeze
   # The WhatsApp message id inside a wamid: the last long run of letters and digits
   SESSION_ID_PATTERN = /[0-9A-Za-z]{12,}/
 
   pattr_initialize [:connection!, :phone!, :message!]
+
+  def extra_transport_ids
+    @extra_transport_ids || []
+  end
 
   def perform
     return send_reaction if interactive.reaction_target
@@ -42,7 +47,8 @@ class WhatsappQr::MessageSender
 
   def send_pix_copy
     pix = interactive.pix_copy
-    client.send_copy_button(number: number, text: pix[:text], label: I18n.t('whatsapp_qr.pix_copy_label'), code: pix[:code])
+    @extra_transport_ids = [client.send_text(number: number, text: pix[:text], quoted: quoted)] if pix[:text].present?
+    client.send_text(number: number, text: pix[:code])
   end
 
   def send_contact

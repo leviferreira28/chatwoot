@@ -21,6 +21,10 @@ class Whatsapp::HybridEchoMatcher
 
   # True when the echo belongs to a hybrid message
   def claim
+    # A hybrid message sent as two (a PIX invoice, then its code) keeps the second one's id;
+    # the first one's echo is only swallowed, whether it comes before or after
+    return true if recent_messages.any? { |message| carries_extra_transport_id?(message) }
+
     candidate = find_candidate
     return false if candidate.nil?
 
@@ -41,9 +45,13 @@ class Whatsapp::HybridEchoMatcher
       messages.find { |message| waiting?(message) && same_message?(message) }
   end
 
+  def recent_messages
+    @recent_messages ||= Message.outgoing.where(conversation_id: conversations.select(:id), created_at: MATCH_WINDOW.ago..)
+                                .order(:id).limit(CANDIDATE_LIMIT).to_a
+  end
+
   def candidates
-    recent = Message.outgoing.where(conversation_id: conversations.select(:id), created_at: MATCH_WINDOW.ago..)
-    recent.order(:id).limit(CANDIDATE_LIMIT).select do |message|
+    recent_messages.select do |message|
       (WAITING_STATES + RESENT_STATES).include?(message.content_attributes['hybrid_state'])
     end
   end
@@ -56,6 +64,12 @@ class Whatsapp::HybridEchoMatcher
   def carries_transport_id?(message)
     transport_id = message.content_attributes['hybrid_transport_id'].to_s
     transport_id.present? && decoded_source_id.include?(transport_id)
+  end
+
+  def carries_extra_transport_id?(message)
+    Array(message.content_attributes['hybrid_extra_transport_ids']).any? do |transport_id|
+      transport_id.present? && decoded_source_id.include?(transport_id.to_s)
+    end
   end
 
   def decoded_source_id

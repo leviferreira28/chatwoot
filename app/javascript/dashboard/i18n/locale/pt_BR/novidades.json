@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "PIX_ROUTE": {
+        "TITLE": "PIX que chega ao cliente",
+        "TEXT": "Com a janela de 24h aberta, o PIX sai pela API oficial com o botão Copiar código Pix. Com a janela fechada, sai pela conexão vinculada em duas mensagens: a fatura e depois só o código, fácil de copiar."
+      },
       "ACCEPT_CONVERSATION": {
         "TITLE": "Iniciar atendimento",
         "TEXT": "O atendimento que chega pela distribuição ou por transferência fica aguardando você clicar em Iniciar atendimento. Ao iniciar, a saudação padrão é enviada. Se não iniciar no tempo definido na caixa de entrada, ele volta para a fila."

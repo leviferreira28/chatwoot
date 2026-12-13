@@ -7,7 +7,6 @@
 #   send_reaction(number:, message_id:, from_me:, emoji:), profile_picture_url(number:) -> URL or data URL,
 #   parse_event(payload) -> WhatsappQr::Event; and, per server, instance_count. Text and media
 #   take quoted: { id:, from_me: } to reply to a message. Only Zapo links with a pairing code.
-#   send_copy_button(number:, text:, label:, code:) sends text with a button that copies code.
 #   Engines with a vCard call add send_contact(number:, full_name:, phone:); the others send the card as text.
 class WhatsappQr::Client
   TIMEOUT_SECONDS = 30
@@ -37,11 +36,6 @@ class WhatsappQr::Client
   # Evolution Go has no documented route to delete a sent message for everyone
   def revoke(**)
     raise WhatsappQr::Error, I18n.t('whatsapp_qr.errors.revoke_unsupported')
-  end
-
-  # Engines without a copy button send the text, which already carries the code
-  def send_copy_button(number:, text:, code:, **)
-    send_text(number: number, text: "#{text}\n\n#{code}")
   end
 
   def pairing_code(**)

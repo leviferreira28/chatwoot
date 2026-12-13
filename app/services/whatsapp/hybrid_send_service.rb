@@ -20,8 +20,9 @@ class Whatsapp::HybridSendService
   def perform
     return send_officially(I18n.t('errors.whatsapp.hybrid_paused')) unless transport_usable?
 
-    transport_id = WhatsappQr::MessageSender.new(connection: transport_connection, phone: phone, message: message).perform
-    await_confirmation(transport_id)
+    sender = WhatsappQr::MessageSender.new(connection: transport_connection, phone: phone, message: message)
+    transport_id = sender.perform
+    await_confirmation(transport_id, sender.extra_transport_ids)
   rescue WhatsappQr::Error => e
     Rails.logger.warn "[WhatsApp hybrid] inbox=#{inbox.id} message=#{message.id} unofficial send failed: #{e.message}"
     breaker.record_failure
@@ -65,10 +66,11 @@ class Whatsapp::HybridSendService
     @breaker ||= Whatsapp::HybridTransportBreaker.new(inbox: transport_inbox)
   end
 
-  def await_confirmation(transport_id)
+  def await_confirmation(transport_id, extra_transport_ids)
     return mark(SENT, hybrid_transport_id: transport_id) if Whatsapp::InteractiveMessage.new(message).reaction_target
 
-    mark(AWAITING_ECHO, hybrid_transport_id: transport_id)
+    extra = extra_transport_ids.compact.presence
+    mark(AWAITING_ECHO, { hybrid_transport_id: transport_id, hybrid_extra_transport_ids: extra }.compact)
     Whatsapp::HybridConfirmationJob.set(wait: confirmation_wait).perform_later(message)
   end
 
