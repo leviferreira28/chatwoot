@@ -3,7 +3,8 @@
 # message it answers, as in WhatsApp. Returns the WhatsApp id of the last message sent.
 class WhatsappQr::MessageSender
   WAMID_PREFIX = 'wamid.'.freeze
-  MIN_MESSAGE_ID_LENGTH = 12
+  # The WhatsApp message id inside a wamid: the last long run of letters and digits
+  SESSION_ID_PATTERN = /[0-9A-Za-z]{12,}/
 
   pattr_initialize [:connection!, :phone!, :message!]
 
@@ -61,7 +62,7 @@ class WhatsappQr::MessageSender
   def session_message_id(source_id)
     return source_id unless source_id.to_s.start_with?(WAMID_PREFIX)
 
-    Base64.decode64(source_id.delete_prefix(WAMID_PREFIX)).scan(/[0-9A-Za-z]{#{MIN_MESSAGE_ID_LENGTH},}/).last || source_id
+    Base64.decode64(source_id.delete_prefix(WAMID_PREFIX)).scan(SESSION_ID_PATTERN).last || source_id
   end
 
   def sent_by_us?(source_id)

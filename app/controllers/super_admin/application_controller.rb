@@ -32,9 +32,15 @@ class SuperAdmin::ApplicationController < Administrate::ApplicationController
 
   # The language picked in the profile, otherwise the one of their account, otherwise the installation's
   def use_panel_locale(&)
-    candidates = [current_super_admin&.ui_settings&.dig('locale'), current_super_admin&.accounts&.first&.locale, ENV.fetch('DEFAULT_LOCALE', nil)]
-    locale = candidates.find { |candidate| I18n.available_locales.map(&:to_s).include?(candidate.to_s) }
+    available = I18n.available_locales.map(&:to_s)
+    locale = panel_locale_candidates.find { |candidate| available.include?(candidate.to_s) }
     I18n.with_locale(locale || I18n.default_locale, &)
+  end
+
+  def panel_locale_candidates
+    return [ENV.fetch('DEFAULT_LOCALE', nil)] if current_super_admin.nil?
+
+    [current_super_admin.ui_settings&.dig('locale'), current_super_admin.accounts.first&.locale, ENV.fetch('DEFAULT_LOCALE', nil)]
   end
 
   def render_vue_component(component_name, props = {})

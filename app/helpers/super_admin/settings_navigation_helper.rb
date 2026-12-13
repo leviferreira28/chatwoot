@@ -31,11 +31,12 @@ module SuperAdmin::SettingsNavigationHelper
   # The settings pages under their headings, in the order of SETTINGS_GROUPS; a page in no
   # group (a new feature) goes with the integrations, so it never drops out of the list
   def grouped_settings_pages
-    grouped_keys = SETTINGS_GROUPS.values.flatten
+    pages_by_key = settings_pages.to_h
+    leftovers = pages_by_key.except(*SETTINGS_GROUPS.values.flatten)
     SETTINGS_GROUPS.filter_map do |group_key, keys|
-      pages = settings_pages.select { |key, _attrs| keys.include?(key) }
-      pages += settings_pages.reject { |key, _attrs| grouped_keys.include?(key) } if group_key == SETTINGS_GROUPS.keys.last
-      [t(group_key), pages] if pages.any?
+      pages = pages_by_key.slice(*keys)
+      pages = pages.merge(leftovers) if group_key == SETTINGS_GROUPS.keys.last
+      [t(group_key), pages.to_a] if pages.any?
     end
   end
 

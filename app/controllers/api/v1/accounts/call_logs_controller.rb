@@ -27,16 +27,7 @@ class Api::V1::Accounts::CallLogsController < Api::V1::Accounts::BaseController
   end
 
   def create
-    call_log = CallLogs::CreateService.new(
-      account: Current.account,
-      user: Current.user,
-      phone: params[:phone],
-      direction: params[:direction],
-      status: params[:status],
-      duration_seconds: params[:duration_seconds].to_i,
-      started_at: Time.zone.at(params[:started_at].to_i),
-      conversation_display_id: params[:conversation_id].presence&.to_i
-    ).perform
+    call_log = CallLogs::CreateService.new(account: Current.account, user: Current.user, **call_attributes).perform
 
     render json: { logged: call_log.conversation_id.present?, conversation_id: call_log.conversation&.display_id }
   end
@@ -63,16 +54,29 @@ class Api::V1::Accounts::CallLogsController < Api::V1::Accounts::BaseController
     render json: { error: I18n.t('call_logs.errors.invalid_report') }, status: :unprocessable_entity
   end
 
+  def call_attributes
+    {
+      phone: params[:phone], direction: params[:direction], status: params[:status],
+      duration_seconds: params[:duration_seconds].to_i, started_at: Time.zone.at(params[:started_at].to_i),
+      conversation_display_id: params[:conversation_id].presence&.to_i
+    }
+  end
+
   def validate_create_params
     valid = params[:phone].present? &&
             CallLog.directions.key?(params[:direction]) &&
             CallLog.statuses.key?(params[:status]) &&
             params[:duration_seconds].to_s.match?(/\A\d+\z/) &&
-            (params[:conversation_id].blank? || params[:conversation_id].to_s.match?(/\A\d+\z/)) &&
+            valid_conversation_id? &&
             valid_started_at?
     return if valid
 
     render json: { error: I18n.t('call_logs.errors.invalid') }, status: :unprocessable_entity
+  end
+
+  # The conversation the agent called from, when the call started in one
+  def valid_conversation_id?
+    params[:conversation_id].blank? || params[:conversation_id].to_s.match?(/\A\d+\z/)
   end
 
   def valid_started_at?
