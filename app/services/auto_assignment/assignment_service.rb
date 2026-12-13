@@ -1,4 +1,6 @@
 class AutoAssignment::AssignmentService
+  include AutoAssignment::ConversationAgentFilters
+
   pattr_initialize [:inbox!]
 
   def perform_bulk_assignment(limit: 100)
@@ -80,12 +82,16 @@ class AutoAssignment::AssignmentService
 
     agents = skip_agents_paused_for_team(agents, conversation)
     agents = filter_agents_by_rate_limit(agents)
-    agents = filter_agents_by_assignment_limit(agents)
+    agents = filter_agents_by_assignment_limit(agents, conversation)
     agents = skip_agent_who_timed_out(agents, conversation)
     agents = skip_agents_who_returned_it(agents, conversation)
-    agents = consecutive_assignment_tracker.filter_agents(agents)
     return nil if agents.empty?
 
+    loyal_agent(agents, conversation) || select_by_mode(agents, conversation)
+  end
+
+  def select_by_mode(agents, conversation)
+    agents = consecutive_assignment_tracker.filter_agents(agents)
     agent_selector(conversation).select_agent(agents)
   end
 
@@ -113,35 +119,6 @@ class AutoAssignment::AssignmentService
       rate_limiter = build_rate_limiter(agent_member.user)
       rate_limiter.within_limit?
     end
-  end
-
-  def filter_agents_by_assignment_limit(agents)
-    agent_ids_at_limit = inbox.agent_ids_over_assignment_limit
-    return agents if agent_ids_at_limit.empty?
-
-    agents.reject { |agent_member| agent_ids_at_limit.include?(agent_member.user_id) }
-  end
-
-  # Prefer someone else after a response timeout, but fall back to the same agent when nobody else is free
-  def skip_agent_who_timed_out(agents, conversation)
-    return agents if conversation.nil?
-
-    skipped_agent_id = AutoAssignment::ResponseTimeout.new(conversation: conversation).skipped_agent_id
-    return agents if skipped_agent_id.blank?
-
-    other_agents = agents.reject { |agent_member| agent_member.user_id == skipped_agent_id }
-    other_agents.empty? ? agents : other_agents
-  end
-
-  # An agent who returned the conversation with a reason ("Devolver") never gets it back the
-  # same day, even if it has to wait for someone else
-  def skip_agents_who_returned_it(agents, conversation)
-    return agents if conversation.nil?
-
-    returned_by = ConversationReturn.returned_by_ids(conversation)
-    return agents if returned_by.empty?
-
-    agents.reject { |agent_member| returned_by.include?(agent_member.user_id) }
   end
 
   def assign_conversation(conversation, agent)

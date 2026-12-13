@@ -45,7 +45,7 @@
       "AGENTS": {
         "BUTTON_TEXT": "Atualizar agentes no time",
         "TITLE": "Adicionar agentes ao time: {teamName}",
-        "DESC": "Escolha os agentes do time. Em \"Recebe da distribuição\", desligue quem não deve receber atendimentos automaticamente (continua recebendo transferências). O peso vale para o formato de distribuição \"Por peso\": peso 2 recebe o dobro do peso 1."
+        "DESC": "Escolha os agentes do time. Em \"Recebe da distribuição\", desligue quem não deve receber atendimentos automaticamente (continua recebendo transferências). O peso vale para o formato \"Por peso\": peso 2 recebe o dobro do peso 1. O limite é quantos atendimentos simultâneos do time o agente pode ter; em branco, vale o limite da caixa de entrada."
       },
       "EDIT_WIZARD_DETAILS": {
         "TITLE": "Detalhes do time",
@@ -75,7 +75,9 @@
       "SELECT_ALL": "Selecionar todos os agentes",
       "SELECTED_COUNT": "{selected} de {total} agentes selecionados.",
       "RECEIVES_AUTO_ASSIGNMENT": "Recebe da distribuição",
-      "DISTRIBUTION_WEIGHT": "Peso"
+      "DISTRIBUTION_WEIGHT": "Peso",
+      "ASSIGNMENT_LIMIT": "Limite",
+      "ASSIGNMENT_LIMIT_PLACEHOLDER": "Caixa"
     },
     "ADD": {
       "TITLE": "Adicionar agentes ao time: {teamName}",

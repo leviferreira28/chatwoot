@@ -46,7 +46,14 @@ class RoomChannel < ApplicationCable::Channel
   def update_subscription
     return if @current_account.blank?
 
+    arriving = agent_arriving?
     ::OnlineStatusTracker.update_presence(@current_account.id, @current_user.class.name, @current_user.id)
+    AutoAssignment::AgentAvailableTrigger.new(account_id: @current_account.id, user_id: @current_user.id).perform if arriving
+  end
+
+  # An agent whose presence had lapsed (just opened the dashboard) gets the waiting queue now
+  def agent_arriving?
+    @current_user.is_a?(User) && !::OnlineStatusTracker.get_presence(@current_account.id, 'User', @current_user.id)
   end
 
   def pubsub_token

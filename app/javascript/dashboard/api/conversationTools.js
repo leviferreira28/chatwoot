@@ -110,6 +110,15 @@ class ConversationToolsAPI extends ApiClient {
     return axios.post(`${this.url}/${conversationId}/acceptance`);
   }
 
+  // "Fidelizar cliente": keep the customer for the conversation's agent when it closes
+  markLoyalty(conversationId) {
+    return axios.post(`${this.url}/${conversationId}/loyalty_mark`);
+  }
+
+  unmarkLoyalty(conversationId) {
+    return axios.delete(`${this.url}/${conversationId}/loyalty_mark`);
+  }
+
   hold(conversationId, reason) {
     return axios.post(`${this.url}/${conversationId}/hold`, { reason });
   }

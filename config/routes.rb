@@ -303,6 +303,7 @@ Rails.application.routes.draw do
               resource :callback, only: [:create, :destroy]
               resource :queue_return, only: [:create]
               resource :acceptance, only: [:create]
+              resource :loyalty_mark, only: [:create, :destroy]
               resources :ai_logs, only: [:index, :create]
               resource :message_marks, only: [:create]
               resource :message_search, only: [:show]

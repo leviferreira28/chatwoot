@@ -13,6 +13,9 @@ module AccountKznet
     store_accessor :settings, :agents_hand_to_bot, :auto_national_holidays, :national_holidays_years,
                    :whatsapp_strip_ninth_digit, :greeting_message, :closing_message, :store_locations,
                    :agent_close_modes
+    # Carteirização: for how many days a customer kept by an agent goes back to them, and
+    # whether agents (not only administrators) may keep customers
+    store_accessor :settings, :loyalty_days, :agents_mark_loyalty
 
     has_many :team_holidays, dependent: :destroy_async
     has_many :call_logs, dependent: :destroy_async

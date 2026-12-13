@@ -452,8 +452,15 @@ en:
       invalid_note: 'Write what must be returned to the customer (up to 200 characters)'
       flagged: '🔔 %{agent} flagged a pending return: %{note}'
       cleared: '✅ %{agent} completed the pending return'
+    loyalty:
+      disabled: 'Set the loyalty period in Settings › Conversation workflow first'
+      not_allowed: 'Only administrators, or the conversation agent when the account allows it, can keep customers'
+      no_agent: 'Only open conversations with an agent can be kept'
     queue_return:
       invalid_reason: 'Write the reason for returning it (up to 200 characters)'
+      activity: '↩️ %{agent} returned the conversation to the queue: %{reason}'
+      activity_by: '↩️ %{by} returned %{agent}''s conversation to the queue: %{reason}'
+      timeout_activity: '⏱️ %{agent} did not start the conversation in time and it went back to the distribution'
     acceptance:
       not_yours: 'Only the agent the conversation is waiting for can start it'
     hold:

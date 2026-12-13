@@ -15,6 +15,22 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "CUSTOMER_LOYALTY": {
+        "TITLE": "Keep this customer",
+        "TEXT": "In the conversation's ⋮ menu, Keep this customer sends the customer straight back to the same agent when they write again, for the period set in Settings › Conversation workflow. The administrator chooses whether agents can use it."
+      },
+      "START_COUNTDOWN": {
+        "TITLE": "Countdown to start",
+        "TEXT": "A conversation that arrives by distribution shows how long is left to start it, in red near the end. If time runs out or the agent returns it, the conversation notes what happened."
+      },
+      "DISTRIBUTION_OPA": {
+        "TITLE": "Faster distribution and per-agent limit",
+        "TEXT": "The queue is distributed as soon as an agent comes online or back from a break. In the team, each agent can have their own simultaneous limit. Conversations on hold don't count in the score."
+      },
+      "BOT_ONLY_WITH_BOT": {
+        "TITLE": "The bot only in its own conversations",
+        "TEXT": "The bot (n8n) only gets messages while the conversation is with it. With an agent, in the queue or in a conversation an agent started, it gets nothing."
+      },
       "PIX_ROUTE": {
         "TITLE": "PIX that reaches the customer",
         "TEXT": "With the 24h window open, PIX goes through the official API with the Copy Pix code button. With it closed, it goes through the linked connection as two messages: the invoice and then only the code, easy to copy."

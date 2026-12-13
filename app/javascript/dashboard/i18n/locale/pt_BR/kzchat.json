@@ -328,5 +328,15 @@
     "TEAM": "Equipe",
     "OPERATION": "Operação",
     "SETUP": "Configuração"
+  },
+  "CUSTOMER_LOYALTY": {
+    "TITLE": "Carteirização (fidelizar cliente)",
+    "NOTE": "No menu ⋮ do atendimento, \"Fidelizar cliente\" faz o cliente voltar direto para o mesmo atendente quando chamar de novo, pelo período abaixo, se o atendente estiver disponível. Deixe o período em branco para desligar.",
+    "DAYS": "dias",
+    "OFF": "Desligado",
+    "AGENTS_ALLOWED": "Atendentes podem fidelizar clientes (administradores sempre podem)",
+    "SAVE": "Salvar",
+    "SAVED": "Carteirização salva",
+    "ERROR": "Não foi possível salvar a carteirização"
   }
 }

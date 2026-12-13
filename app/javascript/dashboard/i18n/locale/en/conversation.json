@@ -890,7 +890,16 @@
       "OFFLINE": "Offline"
     },
     "AGENT_OFFLINE_WARNING": "{agent} is offline. The conversation will wait until they start it; if the inbox has a time limit, it goes back to the queue when time runs out.",
-    "AGENT_BUSY_WARNING": "{agent} is on a break. The conversation will wait until they start it; if the inbox has a time limit, it goes back to the queue when time runs out."
+    "AGENT_BUSY_WARNING": "{agent} is on a break. The conversation will wait until they start it; if the inbox has a time limit, it goes back to the queue when time runs out.",
+    "TIME_LEFT": "Time to start: {time}",
+    "LOYALTY": {
+      "MARK": "Keep this customer",
+      "UNMARK": "Remove customer keeping",
+      "MARKED": "When closed, the customer stays with {agent} for {days} days",
+      "UNMARKED": "Customer keeping removed",
+      "ERROR": "Could not change customer keeping",
+      "CARD": "Customer will be kept for {agent} when closed"
+    }
   },
   "CONVERSATION_HOLD": {
     "BUTTON": "Put this conversation on hold",

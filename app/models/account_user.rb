@@ -42,6 +42,7 @@ class AccountUser < ApplicationRecord
   after_destroy :notify_deletion, :remove_user_from_account
   after_destroy_commit :close_account_streams
   after_save :update_presence_in_redis, if: :saved_change_to_availability?
+  after_commit :distribute_waiting_conversations, on: :update, if: -> { saved_change_to_availability? && online? }
   after_commit :invalidate_filtered_unread_count_visibility, on: [:create, :destroy]
   after_update_commit :invalidate_filtered_unread_count_visibility_update, if: :filtered_unread_count_visibility_changed?
 
@@ -88,6 +89,11 @@ class AccountUser < ApplicationRecord
 
   def update_presence_in_redis
     OnlineStatusTracker.set_status(account.id, user.id, availability)
+  end
+
+  # Back online (by hand or at the end of a pause): the waiting queue comes to them now
+  def distribute_waiting_conversations
+    AutoAssignment::AgentAvailableTrigger.new(account_id: account_id, user_id: user_id).perform
   end
 
   def filtered_unread_count_visibility_changed?

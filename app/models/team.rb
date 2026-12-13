@@ -63,6 +63,20 @@ class Team < ApplicationRecord
     team_members.pluck(:user_id, :distribution_weight).to_h
   end
 
+  # Agents with their own simultaneous limit in this team (user id => limit)
+  def assignment_limits
+    team_members.where.not(assignment_limit: nil).pluck(:user_id, :assignment_limit).to_h
+  end
+
+  # Of those, the ones already holding that many open conversations of the team (on hold don't count)
+  def agent_ids_at_own_limit
+    limits = assignment_limits
+    return [] if limits.empty?
+
+    counts = conversations.open.not_on_hold.where(assignee_id: limits.keys).group(:assignee_id).count
+    limits.select { |user_id, limit| counts.fetch(user_id, 0) >= limit }.keys
+  end
+
   # Removes multiple members from the team
   # @param user_ids [Array<Integer>] Array of user IDs to remove
   # @return [void]

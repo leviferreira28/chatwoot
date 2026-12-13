@@ -1,6 +1,7 @@
 # Picks the agent with the lowest score for the day in this inbox.
-# Each open conversation assigned to the agent is worth 1 point and each conversation
-# the agent resolved today is worth 2 points. Ties are broken at random.
+# Each open conversation assigned to the agent is worth 1 point (conversations on hold don't
+# count, as Opa! Suite's external pending) and each conversation the agent resolved today is
+# worth 2 points. Ties are broken at random.
 class AutoAssignment::ScoreSelector
   OPEN_CONVERSATION_POINTS = 1
   RESOLVED_TODAY_POINTS = 2
@@ -18,7 +19,7 @@ class AutoAssignment::ScoreSelector
   end
 
   def scores_by_user_id(user_ids)
-    open_counts = inbox.conversations.open.where(assignee_id: user_ids).group(:assignee_id).count
+    open_counts = inbox.conversations.open.not_on_hold.where(assignee_id: user_ids).group(:assignee_id).count
     resolved_counts = resolved_today(user_ids).group(:user_id).count
 
     user_ids.index_with do |user_id|

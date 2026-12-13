@@ -1,8 +1,9 @@
 # A conversation that reaches an agent by automatic distribution or by transfer waits for
-# them to start it ("Iniciar atendimento"): until then the reply box is blocked, and if the
-# inbox has a response timeout it goes back to the queue when the time runs out. Taking a
-# conversation yourself (from the queue, or starting one) needs no start. Replying from
-# anywhere else (the mobile app, the API) also counts as starting it.
+# them to start it ("Iniciar atendimento"): until then the reply box is blocked. When it came
+# from the distribution (or by transfer, if the inbox asks for it) and the inbox has a time
+# limit, it goes back to the queue when the time runs out; expires_at drives the countdown.
+# Taking a conversation yourself (from the queue, or starting one) needs no start. Replying
+# from anywhere else (the mobile app, the API) also counts as starting it.
 module ConversationAcceptance
   extend ActiveSupport::Concern
 
@@ -38,8 +39,14 @@ module ConversationAcceptance
     if (will_save_change_to_status? && !open?) || (will_save_change_to_assignee_id? && !assigned_to_someone_else?)
       self.additional_attributes = additional_attributes.to_h.except(AWAITING_ACCEPT_KEY)
     elsif will_save_change_to_assignee_id?
-      self.additional_attributes = additional_attributes.to_h.merge(AWAITING_ACCEPT_KEY => { 'since' => Time.current.to_i })
+      self.additional_attributes = additional_attributes.to_h.merge(AWAITING_ACCEPT_KEY => awaiting_accept_details)
     end
+  end
+
+  def awaiting_accept_details
+    details = { 'since' => Time.current.to_i, 'via' => distributed? ? 'distribution' : 'transfer' }
+    minutes = accept_time_limit(details['via'])
+    minutes ? details.merge('expires_at' => minutes.minutes.from_now.to_i) : details
   end
 
   # Distribution, a transfer by someone else, the bot or the API; not the agent taking it
@@ -47,8 +54,20 @@ module ConversationAcceptance
     assignee_id.present? && Current.user&.id != assignee_id
   end
 
+  # The automatic distribution assigns with no user, on behalf of the inbox or its policy
+  def distributed?
+    Current.user.nil? && (Current.executed_by.is_a?(Inbox) || Current.executed_by.is_a?(AssignmentPolicy))
+  end
+
+  def accept_time_limit(via)
+    return if via == 'transfer' && !inbox.accept_timeout_on_transfer?
+
+    inbox.response_timeout_minutes
+  end
+
   def schedule_accept_timeout
     return unless saved_change_to_assignee_id? && awaiting_accept? && assignee
+    return if additional_attributes[AWAITING_ACCEPT_KEY]['expires_at'].blank?
 
     AutoAssignment::ResponseTimeout.new(conversation: self).schedule(assignee)
   end

@@ -5,7 +5,8 @@ describe AgentBotListener do
   let!(:user) { create(:user, account: account) }
   let!(:inbox) { create(:inbox, account: account) }
   let!(:agent_bot) { create(:agent_bot) }
-  let!(:conversation) { create(:conversation, account: account, inbox: inbox, assignee: user) }
+  # With the bot ("Automação"): the bot only follows conversations it is handling
+  let!(:conversation) { create(:conversation, account: account, inbox: inbox, assignee: user, status: :pending) }
 
   describe '#message_created' do
     let(:event_name) { 'message.created' }
@@ -30,6 +31,22 @@ describe AgentBotListener do
           :agent_bot_webhook, secret: agent_bot.secret, delivery_id: instance_of(String)
         ).once
         listener.message_created(event)
+      end
+
+      it 'does not send messages of a conversation with an agent' do
+        create(:agent_bot_inbox, inbox: inbox, agent_bot: agent_bot)
+        conversation.update!(status: :open)
+        expect(AgentBots::WebhookJob).not_to receive(:perform_later)
+        listener.message_created(event)
+      end
+
+      it 'sends nothing of a conversation an agent started, not even status changes' do
+        create(:agent_bot_inbox, inbox: inbox, agent_bot: agent_bot)
+        conversation.update!(additional_attributes: { 'started_by_agent' => true })
+        status_event = Events::Base.new('conversation.status_changed', Time.zone.now, conversation: conversation)
+        expect(AgentBots::WebhookJob).not_to receive(:perform_later)
+        listener.message_created(event)
+        listener.conversation_status_changed(status_event)
       end
 
       it 'does not send message to agent bot if url is empty' do

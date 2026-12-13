@@ -45,7 +45,7 @@
       "AGENTS": {
         "BUTTON_TEXT": "Update agents in team",
         "TITLE": "Add agents to team - {teamName}",
-        "DESC": "Choose the team's agents. Turn off \"Receives from distribution\" for anyone who should not get conversations automatically (they still get transfers). The weight applies to the \"By weight\" distribution: weight 2 gets twice as many as weight 1."
+        "DESC": "Choose the team's agents. Turn off \"Receives from distribution\" for anyone who should not get conversations automatically (they still get transfers). The weight applies to the \"By weight\" distribution: weight 2 gets twice as many as weight 1. The limit is how many simultaneous conversations of the team the agent may hold; blank uses the inbox's limit."
       },
       "EDIT_WIZARD_DETAILS": {
         "TITLE": "Team details",
@@ -75,7 +75,9 @@
       "SELECT_ALL": "select all agents",
       "SELECTED_COUNT": "{selected} out of {total} agents selected.",
       "RECEIVES_AUTO_ASSIGNMENT": "Receives from distribution",
-      "DISTRIBUTION_WEIGHT": "Weight"
+      "DISTRIBUTION_WEIGHT": "Weight",
+      "ASSIGNMENT_LIMIT": "Limit",
+      "ASSIGNMENT_LIMIT_PLACEHOLDER": "Inbox"
     },
     "ADD": {
       "TITLE": "Add agents to team - {teamName}",

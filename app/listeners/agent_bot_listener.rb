@@ -30,7 +30,7 @@ class AgentBotListener < BaseListener
     inbox = conversation.inbox
     event_name = __method__.to_s
     payload = conversation.webhook_data.merge(event: event_name, changed_attributes: changed_attributes)
-    agent_bots_for(inbox, conversation).each { |agent_bot| process_webhook_bot_event(agent_bot, payload) }
+    agent_bots_for(inbox, conversation, handling_only: true).each { |agent_bot| process_webhook_bot_event(agent_bot, payload) }
   end
 
   def message_created(event)
@@ -39,7 +39,9 @@ class AgentBotListener < BaseListener
     return unless message.webhook_sendable?
 
     method_name = __method__.to_s
-    agent_bots_for(inbox, message.conversation).each { |agent_bot| process_message_event(method_name, agent_bot, message, event) }
+    agent_bots_for(inbox, message.conversation, handling_only: true).each do |agent_bot|
+      process_message_event(method_name, agent_bot, message, event)
+    end
   end
 
   def message_updated(event)
@@ -48,7 +50,9 @@ class AgentBotListener < BaseListener
     return unless message.webhook_sendable?
 
     method_name = __method__.to_s
-    agent_bots_for(inbox, message.conversation).each { |agent_bot| process_message_event(method_name, agent_bot, message, event) }
+    agent_bots_for(inbox, message.conversation, handling_only: true).each do |agent_bot|
+      process_message_event(method_name, agent_bot, message, event)
+    end
   end
 
   def webwidget_triggered(event)
@@ -62,11 +66,22 @@ class AgentBotListener < BaseListener
 
   private
 
-  def agent_bots_for(inbox, conversation = nil)
+  # KzNet: the bot (n8n) answers only while the conversation is with it ("Automação", pending, or
+  # assigned to a bot). Messages and updates of a conversation with an agent or in the queue
+  # don't reach it, and nothing of a conversation an agent started does; status changes still
+  # tell it a conversation was taken or closed.
+  def agent_bots_for(inbox, conversation = nil, handling_only: false)
+    return [] if conversation&.started_by_agent?
+    return [] if handling_only && conversation && !with_bot?(conversation)
+
     bots = [active_inbox_agent_bot(inbox)]
     bots << conversation.ai_assignee if conversation&.assignee_type == 'AgentBot'
 
     bots.compact.uniq
+  end
+
+  def with_bot?(conversation)
+    conversation.pending? || conversation.assignee_type == 'AgentBot'
   end
 
   def active_inbox_agent_bot(inbox)

@@ -6,6 +6,7 @@
 #   response_timeout_minutes - conversations the agent doesn't start ("Iniciar atendimento") within this time
 #                              return to the queue
 #   consecutive_assignment_limit - conversations in a row one agent can receive before the next agent gets one
+#   accept_timeout_on_transfer - the time limit also applies to conversations transferred to an agent
 module InboxAssignmentSettings
   extend ActiveSupport::Concern
 
@@ -26,6 +27,10 @@ module InboxAssignmentSettings
 
   def consecutive_assignment_limit
     auto_assignment_config['consecutive_assignment_limit'].presence&.to_i
+  end
+
+  def accept_timeout_on_transfer?
+    ActiveModel::Type::Boolean.new.cast(auto_assignment_config['accept_timeout_on_transfer']) == true
   end
 
   def distribution_mode

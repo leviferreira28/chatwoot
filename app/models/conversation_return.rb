@@ -22,7 +22,7 @@
 
 # Audit record of a conversation going back to the queue from an agent (user): "Devolver"
 # with a reason (manual, by the agent or a supervisor) or not started in time (timeout).
-# Shown in the "Devoluções" report.
+# Shown in the "Devoluções" report and noted in the conversation itself.
 class ConversationReturn < ApplicationRecord
   KINDS = %w[manual timeout].freeze
   REASON_MAX_LENGTH = 200
@@ -39,8 +39,18 @@ class ConversationReturn < ApplicationRecord
   validates :kind, inclusion: { in: KINDS }
   validates :reason, presence: true, length: { maximum: REASON_MAX_LENGTH }, if: -> { kind == 'manual' }
 
+  after_create_commit :note_in_conversation
+
   def self.returned_by_ids(conversation)
     where(conversation_id: conversation.id, kind: 'manual', created_at: NO_RETURN_TO_SAME_AGENT.ago..).distinct.pluck(:user_id)
+  end
+
+  def activity_text
+    agent = user.available_name
+    return I18n.t('conversations.queue_return.timeout_activity', agent: agent) if kind == 'timeout'
+    return I18n.t('conversations.queue_return.activity', agent: agent, reason: reason) if returned_by.nil? || returned_by_id == user_id
+
+    I18n.t('conversations.queue_return.activity_by', by: returned_by.available_name, agent: agent, reason: reason)
   end
 
   def self.record!(conversation:, user_id:, kind:, reason: nil, returned_by: nil)
@@ -48,5 +58,11 @@ class ConversationReturn < ApplicationRecord
       account_id: conversation.account_id, conversation: conversation, user_id: user_id, kind: kind,
       reason: reason, returned_by: returned_by, inbox_id: conversation.inbox_id, team_id: conversation.team_id
     )
+  end
+
+  private
+
+  def note_in_conversation
+    conversation.messages.create!(account_id: account_id, inbox_id: inbox_id, message_type: :activity, content: activity_text)
   end
 end

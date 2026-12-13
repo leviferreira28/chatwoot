@@ -12,6 +12,7 @@ import Translation from 'dashboard/routes/dashboard/settings/account/components/
 import ClosedConversationsLimit from './ClosedConversationsLimit.vue';
 import HandToBotPermission from './HandToBotPermission.vue';
 import AgentCloseModes from './AgentCloseModes.vue';
+import CustomerLoyaltySettings from './CustomerLoyaltySettings.vue';
 
 const { accountId } = useAccount();
 const isFeatureEnabledonAccount = useMapGetter(
@@ -51,6 +52,7 @@ const showRequiredAttributes = computed(() => {
         <ClosedConversationsLimit />
         <HandToBotPermission />
         <AgentCloseModes />
+        <CustomerLoyaltySettings />
         <AutoResolve v-if="showAutoResolutionConfig" />
         <Translation v-if="showTranslation" />
         <ConversationRequiredAttributes :is-enabled="showRequiredAttributes" />

@@ -3,7 +3,7 @@ class AgentPauses::FinishService
   pattr_initialize [:agent_pause!, :ended_by!]
 
   def perform
-    AgentPause.transaction do
+    finished = AgentPause.transaction do
       agent_pause.lock!
       next agent_pause if agent_pause.ended_at.present?
 
@@ -11,6 +11,9 @@ class AgentPauses::FinishService
       put_agent_back_online if agent_pause.all_teams?
       agent_pause
     end
+    # A pause for some teams leaves the agent online, so nothing else tells the queue they're back
+    AutoAssignment::AgentAvailableTrigger.new(account_id: agent_pause.account_id, user_id: agent_pause.user_id).perform
+    finished
   end
 
   private

@@ -44,6 +44,8 @@ const maxAssignmentLimit = ref(null);
 const distributionMode = ref(DISTRIBUTION_MODES.ROUND_ROBIN);
 const responseTimeoutMinutes = ref(null);
 const consecutiveAssignmentLimit = ref(null);
+// The time limit to start applies to the distribution; transfers only when asked for
+const acceptTimeoutOnTransfer = ref(false);
 const assignmentPolicy = ref(null);
 const isLoadingPolicy = ref(false);
 const isDeletingPolicy = ref(false);
@@ -334,6 +336,7 @@ const updateInbox = async () => {
         distribution_mode: distributionMode.value,
         response_timeout_minutes: responseTimeoutMinutes.value || null,
         consecutive_assignment_limit: consecutiveAssignmentLimit.value || null,
+        accept_timeout_on_transfer: acceptTimeoutOnTransfer.value,
       },
     };
     await store.dispatch('inboxes/updateInbox', payload);
@@ -393,6 +396,7 @@ const setDefaults = () => {
   responseTimeoutMinutes.value = config.response_timeout_minutes || null;
   consecutiveAssignmentLimit.value =
     config.consecutive_assignment_limit || null;
+  acceptTimeoutOnTransfer.value = config.accept_timeout_on_transfer === true;
   fetchAttachedAgents();
   if (showAdvancedAssignmentUI.value) {
     fetchAssignmentPolicy();
@@ -669,6 +673,16 @@ onMounted(() => {
               <p class="mt-1.5 text-label-small text-n-slate-11">
                 {{ $t('INBOX_MGMT.AUTO_ASSIGNMENT.RESPONSE_TIMEOUT_SUB_TEXT') }}
               </p>
+              <label
+                class="flex items-center gap-2 mt-2 text-body-main text-n-slate-12"
+              >
+                <input
+                  v-model="acceptTimeoutOnTransfer"
+                  type="checkbox"
+                  class="!m-0"
+                />
+                {{ $t('INBOX_MGMT.AUTO_ASSIGNMENT.TIMEOUT_ON_TRANSFER') }}
+              </label>
             </div>
 
             <div>

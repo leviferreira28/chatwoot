@@ -54,6 +54,9 @@ const showCloseButton = computed(
 const pinned = computed(() => isPinned(props.chat.id));
 const hold = computed(() => conversationHold(props.chat));
 const awaitingAccept = computed(() => isAwaitingAccept(props.chat));
+const loyaltyMark = computed(
+  () => props.chat.additional_attributes?.loyalty_mark || null
+);
 const callback = computed(() => conversationCallback(props.chat));
 const starred = computed(() => isStarred(props.chat.id));
 const teamName = computed(() => props.chat.meta?.team?.name);
@@ -245,6 +248,17 @@ watch(
             :title="$t('CONVERSATION_CALLBACK.CARD', { note: callback.note })"
           >
             <Icon icon="i-lucide-bell-ring" class="size-3.5" />
+          </span>
+          <span
+            v-if="loyaltyMark"
+            class="flex items-center text-n-teal-11"
+            :title="
+              $t('CONVERSATION_QUEUE.LOYALTY.CARD', {
+                agent: loyaltyMark.agent_name,
+              })
+            "
+          >
+            <Icon icon="i-lucide-heart-handshake" class="size-3.5" />
           </span>
           <span
             v-if="awaitingAccept"

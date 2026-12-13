@@ -11,6 +11,10 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'CUSTOMER_LOYALTY', area: 'SERVICE', date: '2026-12-13' },
+  { key: 'START_COUNTDOWN', area: 'SERVICE', date: '2026-12-13' },
+  { key: 'DISTRIBUTION_OPA', area: 'TEAM', date: '2026-12-13' },
+  { key: 'BOT_ONLY_WITH_BOT', area: 'AI', date: '2026-12-13' },
   { key: 'PIX_ROUTE', area: 'WHATSAPP', date: '2026-12-13' },
   { key: 'ACCEPT_CONVERSATION', area: 'SERVICE', date: '2026-12-13' },
   { key: 'RETURN_WITH_REASON', area: 'SERVICE', date: '2026-12-13' },

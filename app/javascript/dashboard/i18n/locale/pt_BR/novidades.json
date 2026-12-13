@@ -15,13 +15,29 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "CUSTOMER_LOYALTY": {
+        "TITLE": "Fidelizar cliente (carteirização)",
+        "TEXT": "No menu ⋮ do atendimento, Fidelizar cliente faz o cliente voltar direto para o mesmo atendente quando chamar de novo, pelo período definido em Configurações › Fluxo de conversa. O administrador escolhe se os atendentes podem usar."
+      },
+      "START_COUNTDOWN": {
+        "TITLE": "Contagem para iniciar",
+        "TEXT": "O atendimento que chega pela distribuição mostra quanto tempo falta para iniciar, em vermelho no fim. Se o tempo acabar ou o atendente devolver, a conversa registra o que aconteceu."
+      },
+      "DISTRIBUTION_OPA": {
+        "TITLE": "Distribuição mais rápida e limite por agente",
+        "TEXT": "A fila é distribuída na hora em que o agente fica online ou volta da pausa. No time, cada agente pode ter o próprio limite de atendimentos simultâneos. Atendimentos adiados não contam na pontuação."
+      },
+      "BOT_ONLY_WITH_BOT": {
+        "TITLE": "Robô só no que é dele",
+        "TEXT": "O robô (n8n) só recebe as mensagens enquanto o atendimento está com ele. Com atendente, na fila ou em conversa iniciada por um atendente, ele não recebe nada."
+      },
       "PIX_ROUTE": {
         "TITLE": "PIX que chega ao cliente",
         "TEXT": "Com a janela de 24h aberta, o PIX sai pela API oficial com o botão Copiar código Pix. Com a janela fechada, sai pela conexão vinculada em duas mensagens: a fatura e depois só o código, fácil de copiar."
       },
       "ACCEPT_CONVERSATION": {
         "TITLE": "Iniciar atendimento",
-        "TEXT": "O atendimento que chega pela distribuição ou por transferência fica aguardando você clicar em Iniciar atendimento. Ao iniciar, a saudação padrão é enviada. Se não iniciar no tempo definido na caixa de entrada, ele volta para a fila."
+        "TEXT": "O atendimento que chega pela distribuição ou por transferência fica aguardando você clicar em Iniciar atendimento. Ao iniciar, a saudação padrão é enviada. Se o que veio da distribuição não for iniciado no tempo definido na caixa de entrada, ele volta para a fila."
       },
       "RETURN_WITH_REASON": {
         "TITLE": "Devolver com motivo",

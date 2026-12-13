@@ -13,17 +13,29 @@ RSpec.describe ConversationAcceptance do
 
   after { Current.reset }
 
-  it 'waits for the agent to start a conversation transferred by someone else and starts the timer' do
+  it 'waits for a transferred conversation to be started, without the timer by default' do
+    Current.user = supervisor
+
+    expect { conversation.update!(assignee: agent) }.not_to have_enqueued_job(AutoAssignment::ResponseTimeoutJob)
+    expect(conversation.reload).to be_awaiting_accept
+    expect(conversation.additional_attributes['awaiting_accept']).to include('via' => 'transfer')
+  end
+
+  it 'times transferred conversations too when the inbox asks for it' do
+    inbox.update!(auto_assignment_config: { 'response_timeout_minutes' => 5, 'accept_timeout_on_transfer' => true })
     Current.user = supervisor
 
     expect { conversation.update!(assignee: agent) }.to have_enqueued_job(AutoAssignment::ResponseTimeoutJob)
-    expect(conversation.reload).to be_awaiting_accept
   end
 
-  it 'waits for the agent when the distribution hands the conversation over' do
-    conversation.update!(assignee: agent)
+  it 'times a conversation the distribution hands over, with the deadline for the countdown' do
+    Current.executed_by = inbox
 
-    expect(conversation.reload).to be_awaiting_accept
+    freeze_time do
+      expect { conversation.update!(assignee: agent) }.to have_enqueued_job(AutoAssignment::ResponseTimeoutJob)
+      expect(conversation.reload.additional_attributes['awaiting_accept'])
+        .to include('via' => 'distribution', 'expires_at' => 5.minutes.from_now.to_i)
+    end
   end
 
   it 'needs no start when the agent takes the conversation' do

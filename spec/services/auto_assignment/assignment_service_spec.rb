@@ -505,6 +505,29 @@ RSpec.describe AutoAssignment::AssignmentService do
         expect(waiting.reload.assignee).to eq(agent)
       end
 
+      it 'gives a kept customer straight to their agent, even when the mode would pick someone else' do
+        inbox.update!(auto_assignment_config: { 'distribution_mode' => 'least_busy' })
+        create(:conversation, account: account, inbox: inbox, assignee: agent2, status: :open)
+        waiting = create(:conversation, account: account, inbox: inbox, assignee: nil, status: :open)
+        waiting.contact.keep_for_agent!(agent2.id, 1.day.from_now)
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(waiting.reload.assignee).to eq(agent2)
+      end
+
+      it 'respects an agent own limit in the team over the inbox limit' do
+        team = create(:team, account: account)
+        create(:team_member, team: team, user: agent, assignment_limit: 1)
+        create(:team_member, team: team, user: agent2)
+        create(:conversation, account: account, inbox: inbox, team: team, assignee: agent, status: :open)
+        waiting = create(:conversation, account: account, inbox: inbox, team: team, assignee: nil, status: :open)
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(waiting.reload.assignee).to eq(agent2)
+      end
+
       it 'never gives a conversation back to the agent who returned it with a reason' do
         allow(OnlineStatusTracker).to receive(:get_available_users).and_return({ agent.id.to_s => 'online' })
         waiting = create(:conversation, account: account, inbox: inbox, assignee: nil, status: :open)

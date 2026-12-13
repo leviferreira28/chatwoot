@@ -24,6 +24,7 @@ RSpec.describe 'Conversation queue return', type: :request do
     expect(ConversationReturn.last).to have_attributes(
       conversation_id: conversation.id, user_id: agent.id, returned_by_id: agent.id, kind: 'manual', reason: 'Assunto do financeiro'
     )
+    expect(conversation.messages.activity.last.content).to include('Assunto do financeiro')
   end
 
   it 'asks the reason when the conversation leaves an agent' do

@@ -1463,7 +1463,8 @@
         }
       },
       "RESPONSE_TIMEOUT": "Time limit to start the conversation (minutes)",
-      "RESPONSE_TIMEOUT_SUB_TEXT": "A conversation that reaches an agent by distribution or transfer waits for them to click \"Start conversation\". If they do not start it within this time, it goes back to the queue and to another agent. Leave empty for no limit.",
+      "RESPONSE_TIMEOUT_SUB_TEXT": "A conversation that reaches an agent by automatic distribution waits for them to click \"Start conversation\". If they do not start it within this time, it goes back to the queue and to another agent, and the agent sees the countdown. Leave empty for no limit.",
+      "TIMEOUT_ON_TRANSFER": "Also apply to transferred conversations",
       "CONSECUTIVE_ASSIGNMENT_LIMIT": "Consecutive assignment limit",
       "CONSECUTIVE_ASSIGNMENT_LIMIT_SUB_TEXT": "How many conversations in a row one agent can receive before the next one goes to another agent. Leave blank for no limit."
     },

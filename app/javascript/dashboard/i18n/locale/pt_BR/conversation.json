@@ -876,7 +876,16 @@
       "OFFLINE": "Offline"
     },
     "AGENT_OFFLINE_WARNING": "{agent} está offline. O atendimento vai ficar aguardando até ele iniciar; se a caixa de entrada tiver tempo limite, volta para a fila quando o tempo acabar.",
-    "AGENT_BUSY_WARNING": "{agent} está em pausa. O atendimento vai ficar aguardando até ele iniciar; se a caixa de entrada tiver tempo limite, volta para a fila quando o tempo acabar."
+    "AGENT_BUSY_WARNING": "{agent} está em pausa. O atendimento vai ficar aguardando até ele iniciar; se a caixa de entrada tiver tempo limite, volta para a fila quando o tempo acabar.",
+    "TIME_LEFT": "Tempo para iniciar: {time}",
+    "LOYALTY": {
+      "MARK": "Fidelizar cliente",
+      "UNMARK": "Remover fidelização",
+      "MARKED": "Ao encerrar, o cliente fica com {agent} por {days} dias",
+      "UNMARKED": "Fidelização removida",
+      "ERROR": "Não foi possível alterar a fidelização",
+      "CARD": "Cliente será fidelizado a {agent} ao encerrar"
+    }
   },
   "CONVERSATION_HOLD": {
     "BUTTON": "Pausar este atendimento",

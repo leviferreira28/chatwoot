@@ -32,16 +32,17 @@ class Api::V1::Accounts::TeamMembersController < Api::V1::Accounts::BaseControll
 
   private
 
-  # Per agent: takes part in the automatic distribution or not, and the weight for "por peso"
+  # Per agent: takes part in the automatic distribution or not, the weight for "por peso" and
+  # their own simultaneous limit (blank uses the inbox's)
   def update_distribution_settings
     distribution_settings_params.each do |setting|
       @team.team_members.find_by!(user_id: setting[:user_id])
-           .update!(setting.slice(:receives_auto_assignment, :distribution_weight))
+           .update!(setting.slice(:receives_auto_assignment, :distribution_weight, :assignment_limit))
     end
   end
 
   def distribution_settings_params
-    Array(params[:members]).map { |setting| setting.permit(:user_id, :receives_auto_assignment, :distribution_weight) }
+    Array(params[:members]).map { |setting| setting.permit(:user_id, :receives_auto_assignment, :distribution_weight, :assignment_limit) }
   end
 
   def members_to_be_added_ids

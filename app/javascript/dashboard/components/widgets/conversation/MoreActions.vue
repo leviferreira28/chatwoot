@@ -13,6 +13,7 @@ import ConversationToolsHost from './tools/ConversationToolsHost.vue';
 import { CONVERSATION_TOOL_EVENT, CONVERSATION_TOOLS } from './tools/events';
 import { useConversationQueueActions } from 'dashboard/composables/useConversationQueueActions';
 import { useGuidedTour } from 'dashboard/composables/useGuidedTour';
+import { useCustomerLoyalty } from 'dashboard/composables/useCustomerLoyalty';
 
 import { conversationCallback } from 'dashboard/helper/conversationCallback';
 import {
@@ -31,6 +32,7 @@ const [showActionsDropdown, toggleDropdown] = useToggle(false);
 const currentChat = computed(() => store.getters.getSelectedChat);
 const currentUserId = computed(() => store.getters.getCurrentUserID);
 const { startTour } = useGuidedTour();
+const { canMark, isMarked, toggleLoyalty } = useCustomerLoyalty(currentChat);
 
 const assignToMe = async () => {
   try {
@@ -102,6 +104,17 @@ const toolMenuItems = computed(() => {
         'i-lucide-circle-pause',
         t('CONVERSATION_TOOLS.MENU.HOLD'),
         CONVERSATION_TOOLS.HOLD
+      )
+    );
+  }
+  if (canMark.value) {
+    items.push(
+      item(
+        isMarked.value ? 'i-lucide-user-x' : 'i-lucide-heart-handshake',
+        isMarked.value
+          ? t('CONVERSATION_QUEUE.LOYALTY.UNMARK')
+          : t('CONVERSATION_QUEUE.LOYALTY.MARK'),
+        'loyalty'
       )
     );
   }
@@ -241,6 +254,8 @@ const handleActionClick = ({ action }) => {
     toggleAutoTranslate();
   } else if (action === 'return_to_queue') {
     returnToQueue(currentChat.value);
+  } else if (action === 'loyalty') {
+    toggleLoyalty();
   } else if (action === 'to_bot') {
     handToBot(currentChat.value);
   } else if (action === 'assign_to_me') {

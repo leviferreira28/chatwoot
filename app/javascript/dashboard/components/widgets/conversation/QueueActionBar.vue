@@ -1,11 +1,16 @@
 <script setup>
 import { computed, ref } from 'vue';
+import { useIntervalFn } from '@vueuse/core';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import { useMapGetter, useStore } from 'dashboard/composables/store';
 import { useReturnToQueue } from 'dashboard/composables/useReturnToQueue';
 import { useStandardGreeting } from 'dashboard/composables/useStandardGreeting';
-import { QUEUE_STATES } from 'dashboard/helper/conversationQueue';
+import {
+  QUEUE_STATES,
+  acceptCountdown,
+  formatCountdown,
+} from 'dashboard/helper/conversationQueue';
 import ConversationToolsAPI from 'dashboard/api/conversationTools';
 import Button from 'dashboard/components-next/button/Button.vue';
 import TransferConversationDialog from './TransferConversationDialog.vue';
@@ -29,11 +34,25 @@ const { template: greetingTemplate, greetingText } = useStandardGreeting(
   () => props.conversation
 );
 
+const COUNTDOWN_TICK_MS = 1000;
+
 const transferRef = ref(null);
 const isBusy = ref(false);
+const nowSeconds = ref(Math.floor(Date.now() / 1000));
+
+useIntervalFn(() => {
+  nowSeconds.value = Math.floor(Date.now() / 1000);
+}, COUNTDOWN_TICK_MS);
 
 const isAwaitingAccept = computed(
   () => props.state === QUEUE_STATES.AWAITING_ACCEPT
+);
+
+// "Tempo restante para iniciar", red in the last 30%, when the inbox has a time limit
+const countdown = computed(() =>
+  isAwaitingAccept.value
+    ? acceptCountdown(props.conversation, nowSeconds.value)
+    : null
 );
 
 const isMine = computed(
@@ -112,6 +131,21 @@ const openForward = () => transferRef.value.open();
     <div class="flex items-center gap-2 min-w-0">
       <span class="size-4 flex-shrink-0 text-n-amber-11" :class="icon" />
       <span class="text-sm text-n-slate-12">{{ message }}</span>
+      <span
+        v-if="countdown"
+        class="flex-shrink-0 px-2 py-0.5 rounded-md text-label-small font-medium tabular-nums"
+        :class="
+          countdown.urgent
+            ? 'bg-n-ruby-3 text-n-ruby-11'
+            : 'bg-n-alpha-2 text-n-slate-11'
+        "
+      >
+        {{
+          $t('CONVERSATION_QUEUE.TIME_LEFT', {
+            time: formatCountdown(countdown.remaining),
+          })
+        }}
+      </span>
     </div>
     <div v-if="isAwaitingAccept && isMine" class="flex items-center gap-2">
       <Button

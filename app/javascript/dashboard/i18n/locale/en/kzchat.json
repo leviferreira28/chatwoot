@@ -328,5 +328,15 @@
     "TEAM": "Team",
     "OPERATION": "Operation",
     "SETUP": "Setup"
+  },
+  "CUSTOMER_LOYALTY": {
+    "TITLE": "Customer keeping",
+    "NOTE": "In the conversation's ⋮ menu, \"Keep this customer\" sends the customer straight back to the same agent when they write again, for the period below, if the agent is available. Leave the period empty to turn it off.",
+    "DAYS": "days",
+    "OFF": "Off",
+    "AGENTS_ALLOWED": "Agents may keep customers (administrators always can)",
+    "SAVE": "Save",
+    "SAVED": "Customer keeping saved",
+    "ERROR": "Could not save customer keeping"
   }
 }

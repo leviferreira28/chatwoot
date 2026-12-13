@@ -527,8 +527,15 @@ pt_BR:
       invalid_note: 'Escreva o que precisa ser retornado ao cliente (até 200 caracteres)'
       flagged: '🔔 %{agent} marcou retorno pendente: %{note}'
       cleared: '✅ %{agent} concluiu o retorno pendente'
+    loyalty:
+      disabled: 'Defina primeiro o período de carteirização em Configurações › Fluxo de conversa'
+      not_allowed: 'Só administradores, ou o atendente da conversa quando a conta permite, podem fidelizar clientes'
+      no_agent: 'Só atendimentos abertos e com atendente podem ser fidelizados'
     queue_return:
       invalid_reason: 'Escreva o motivo da devolução (até 200 caracteres)'
+      activity: '↩️ %{agent} devolveu o atendimento para a fila: %{reason}'
+      activity_by: '↩️ %{by} devolveu para a fila o atendimento de %{agent}: %{reason}'
+      timeout_activity: '⏱️ %{agent} não iniciou o atendimento a tempo e ele voltou para a distribuição'
     acceptance:
       not_yours: 'Só o atendente para quem o atendimento foi enviado pode iniciá-lo'
     hold:
