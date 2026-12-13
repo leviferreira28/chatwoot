@@ -17,6 +17,7 @@ class ConversationApi extends ApiClient {
       conversationType,
       sortBy,
       updatedWithin,
+      folderId,
     },
     options = {}
   ) {
@@ -32,6 +33,7 @@ class ConversationApi extends ApiClient {
         conversation_type: conversationType,
         sort_by: sortBy,
         updated_within: updatedWithin,
+        folder_id: folderId,
       },
     });
   }
@@ -111,7 +113,15 @@ class ConversationApi extends ApiClient {
     return axios.post(`${this.url}/${conversationId}/unmute`);
   }
 
-  meta({ inboxId, status, assigneeType, labels, teamId, conversationType }) {
+  meta({
+    inboxId,
+    status,
+    assigneeType,
+    labels,
+    teamId,
+    conversationType,
+    folderId,
+  }) {
     return axios.get(`${this.url}/meta`, {
       params: {
         inbox_id: inboxId,
@@ -120,6 +130,7 @@ class ConversationApi extends ApiClient {
         labels,
         team_id: teamId,
         conversation_type: conversationType,
+        folder_id: folderId,
       },
     });
   }

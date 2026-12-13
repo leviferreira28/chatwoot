@@ -296,7 +296,8 @@
     "LIMIT": "Máximo de {limit} conversas por envio.",
     "CONFIRM": "Enviar para {count}",
     "QUEUED": "Envio iniciado para {count} conversas",
-    "ERROR": "Não foi possível enviar"
+    "ERROR": "Não foi possível enviar",
+    "SELECTED": "Para as {count} conversas selecionadas que estão em atendimento."
   },
   "CONVERSATION_CALLBACK": {
     "TITLE": "Retorno pendente",
@@ -570,6 +571,39 @@
         "TEXT": "O choro pode durar uma noite, mas a alegria vem pela manhã.",
         "SOURCE": "Salmos 30:5"
       }
-    }
+    },
+    "HIDE_TODAY": "Ocultar até amanhã"
+  },
+  "KZ_FOLDERS": {
+    "SIDEBAR": "Minhas pastas",
+    "MANAGE": "Gerenciar pastas",
+    "DESCRIPTION": "Agrupe conversas em pastas e, na lista da pasta, selecione os cards para enviar uma mensagem, encerrar, transferir ou etiquetar todos de uma vez. Você pode compartilhar uma pasta com atendentes ou times; só quem criou altera ou exclui. A conversa sai da pasta sozinha quando é encerrada.",
+    "EMPTY": "Nenhuma pasta ainda. Crie a primeira em \"Nova pasta\".",
+    "NEW": "Nova pasta",
+    "EDIT": "Editar pasta",
+    "DELETE": "Excluir pasta",
+    "SAVE": "Salvar",
+    "NAME": "Nome",
+    "NAME_PLACEHOLDER": "Ex.: Instalações de hoje",
+    "COLOR": "Cor",
+    "SHARE_TEAMS": "Compartilhar com times",
+    "SHARE_AGENTS": "Compartilhar com atendentes",
+    "SHARE_NOTE": "Quem recebe a pasta vê, adiciona e tira conversas, mas não altera nem exclui a pasta.",
+    "ONLY_ME": "Só você",
+    "SHARED_WITH": "Com {names}",
+    "SHARED_BY": "Compartilhada por {name}",
+    "COUNT": "{count} conversas",
+    "SAVED": "Pasta salva",
+    "DELETED": "Pasta excluída",
+    "ERROR": "Não foi possível concluir. Tente de novo.",
+    "ADD_TO": "Adicionar à pasta",
+    "PICK_TITLE": "Pastas desta conversa",
+    "CLOSE": "Fechar",
+    "NO_FOLDERS": "Você ainda não tem pastas.",
+    "BULK_TOOLTIP": "Pastas",
+    "REMOVE_FROM_THIS": "Tirar desta pasta",
+    "ADDED": "{count} conversas adicionadas à pasta",
+    "REMOVED": "Conversas retiradas da pasta",
+    "SEND_MESSAGE": "Enviar mensagem para as selecionadas"
   }
 }

@@ -22,6 +22,7 @@ import BulkUpdateActions from './BulkUpdateActions.vue';
 import BulkLabelActions from './BulkLabelActions.vue';
 import BulkTeamActions from './BulkTeamActions.vue';
 import BulkMacroActions from './BulkMacroActions.vue';
+import BulkFolderActions from './BulkFolderActions.vue';
 import CustomSnoozeModal from 'dashboard/components/CustomSnoozeModal.vue';
 
 const props = defineProps({
@@ -49,9 +50,19 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  // KzNet: the "Minhas pastas" folder being listed, if any
+  kzFolderId: {
+    type: [String, Number],
+    default: 0,
+  },
 });
 
-const emit = defineEmits(['selectAllConversations']);
+const emit = defineEmits([
+  'selectAllConversations',
+  'addToFolder',
+  'removeFromFolder',
+  'sendMessage',
+]);
 
 defineOptions({
   inheritAttrs: false,
@@ -196,6 +207,20 @@ onUnmounted(() => {
             color="ruby"
             sm
             @click="onCmdResolveConversation"
+          />
+          <NextButton
+            v-tooltip.bottom="$t('KZ_FOLDERS.SEND_MESSAGE')"
+            :aria-label="$t('KZ_FOLDERS.SEND_MESSAGE')"
+            icon="i-lucide-send"
+            slate
+            xs
+            ghost
+            @click="emit('sendMessage')"
+          />
+          <BulkFolderActions
+            :folder-id="kzFolderId"
+            @add="folderId => emit('addToFolder', folderId)"
+            @remove="folderId => emit('removeFromFolder', folderId)"
           />
           <BulkLabelActions @assign="onAssignLabels" />
           <BulkLabelActions

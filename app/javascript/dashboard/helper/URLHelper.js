@@ -18,9 +18,12 @@ export const conversationUrl = ({
   teamId,
   conversationType = '',
   foldersId,
+  kzFolderId,
 }) => {
   let url = `accounts/${accountId}/conversations/${id}`;
-  if (activeInbox) {
+  if (kzFolderId) {
+    url = `accounts/${accountId}/pastas/${kzFolderId}/conversations/${id}`;
+  } else if (activeInbox) {
     url = `accounts/${accountId}/inbox/${activeInbox}/conversations/${id}`;
   } else if (label) {
     url = `accounts/${accountId}/label/${label}/conversations/${id}`;
@@ -45,9 +48,12 @@ export const conversationListPageURL = ({
   label,
   teamId,
   customViewId,
+  kzFolderId,
 }) => {
   let url = `accounts/${accountId}/dashboard`;
-  if (label) {
+  if (kzFolderId) {
+    url = `accounts/${accountId}/pastas/${kzFolderId}`;
+  } else if (label) {
     url = `accounts/${accountId}/label/${label}`;
   } else if (teamId) {
     url = `accounts/${accountId}/team/${teamId}`;

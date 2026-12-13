@@ -31,6 +31,11 @@ const {
 
 const startDialogRef = ref(null);
 const selectedReasonId = ref(null);
+// "Outro": the agent writes the reason
+const OTHER_REASON = 'other';
+const OTHER_REASON_MAX_LENGTH = 60;
+const otherReason = ref('');
+const isOtherReason = computed(() => selectedReasonId.value === OTHER_REASON);
 const isReasonListOpen = ref(false);
 const now = ref(Date.now());
 const myTeams = useMapGetter('teams/getMyTeams');
@@ -48,6 +53,7 @@ const pauseTeamIds = computed(() => {
 const canStart = computed(
   () =>
     !!selectedReasonId.value &&
+    (!isOtherReason.value || !!otherReason.value.trim()) &&
     (!hasTeamChoice.value || pauseAllTeams.value || pauseTeamIds.value.length)
 );
 const pausedTeamNames = computed(() =>
@@ -72,6 +78,16 @@ const chooseReason = reason => {
   isReasonListOpen.value = false;
 };
 
+const chooseOtherReason = () => {
+  selectedReasonId.value = OTHER_REASON;
+  isReasonListOpen.value = false;
+};
+
+const reasonLabel = computed(() => {
+  if (isOtherReason.value) return t('AGENT_PAUSE.START.OTHER');
+  return selectedReason.value?.name || t('AGENT_PAUSE.START.PICK_REASON');
+});
+
 const elapsedLabel = computed(() =>
   currentPause.value
     ? formatDuration(elapsedPauseSeconds(currentPause.value, now.value))
@@ -93,6 +109,7 @@ useIntervalFn(() => {
 watch(isStartDialogOpen, isOpen => {
   if (isOpen) {
     selectedReasonId.value = null;
+    otherReason.value = '';
     isReasonListOpen.value = false;
     pauseAllTeams.value = true;
     selectedTeamIds.value = [];
@@ -105,7 +122,11 @@ watch(isStartDialogOpen, isOpen => {
 const handleStart = async () => {
   if (!canStart.value) return;
   try {
-    await startPause(selectedReasonId.value, pauseTeamIds.value);
+    if (isOtherReason.value) {
+      await startPause(null, pauseTeamIds.value, otherReason.value.trim());
+    } else {
+      await startPause(selectedReasonId.value, pauseTeamIds.value);
+    }
   } catch (error) {
     useAlert(error?.response?.data?.error || t('AGENT_PAUSE.START.ERROR'));
   }
@@ -136,10 +157,7 @@ onMounted(() => {
       @confirm="handleStart"
       @close="closeStartDialog"
     >
-      <p v-if="!pauseReasons.length" class="text-body-main text-n-slate-11">
-        {{ $t('AGENT_PAUSE.START.NO_REASONS') }}
-      </p>
-      <div v-else class="flex flex-col gap-1">
+      <div class="flex flex-col gap-1">
         <button
           type="button"
           class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-lg outline outline-1 -outline-offset-1 outline-n-weak hover:outline-n-strong text-start"
@@ -148,9 +166,9 @@ onMounted(() => {
         >
           <span
             class="text-body-main"
-            :class="selectedReason ? 'text-n-slate-12' : 'text-n-slate-10'"
+            :class="selectedReasonId ? 'text-n-slate-12' : 'text-n-slate-10'"
           >
-            {{ selectedReason?.name || $t('AGENT_PAUSE.START.PICK_REASON') }}
+            {{ reasonLabel }}
           </span>
           <span
             class="i-lucide-chevron-down size-4 text-n-slate-11 transition-transform"
@@ -185,7 +203,31 @@ onMounted(() => {
               </span>
             </button>
           </li>
+          <li>
+            <button
+              type="button"
+              class="flex items-center w-full px-3 py-2 rounded-md text-start"
+              :class="
+                isOtherReason
+                  ? 'bg-n-blue-2 text-n-blue-11'
+                  : 'hover:bg-n-alpha-1 text-n-slate-12'
+              "
+              @click="chooseOtherReason"
+            >
+              <span class="text-body-main">
+                {{ $t('AGENT_PAUSE.START.OTHER') }}
+              </span>
+            </button>
+          </li>
         </ul>
+        <input
+          v-if="isOtherReason"
+          v-model="otherReason"
+          type="text"
+          :maxlength="OTHER_REASON_MAX_LENGTH"
+          class="!mb-0 mt-1"
+          :placeholder="$t('AGENT_PAUSE.START.OTHER_PLACEHOLDER')"
+        />
 
         <p
           v-if="myTeams.length === 1"

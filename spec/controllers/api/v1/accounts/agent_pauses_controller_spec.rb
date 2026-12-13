@@ -16,6 +16,23 @@ RSpec.describe 'Agent Pauses API', type: :request do
       expect(AgentPause.open.where(user: agent).count).to eq(1)
     end
 
+    it 'starts a pause with the reason the agent wrote under Outro' do
+      post base_url, params: { other_reason: ' Reunião com o técnico ' }, headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:success)
+      pause = AgentPause.open.find_by(user: agent)
+      expect(pause.reason_name).to eq('Reunião com o técnico')
+      expect(pause.pause_reason_id).to be_nil
+      expect(pause.max_duration_minutes).to be_nil
+    end
+
+    it 'rejects a pause without a reason' do
+      post base_url, params: { other_reason: '  ' }, headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(AgentPause.open.where(user: agent)).to be_empty
+    end
+
     it 'rejects an inactive reason' do
       pause_reason.update!(active: false)
 

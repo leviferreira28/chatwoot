@@ -12,7 +12,7 @@
 #  updated_at           :datetime         not null
 #  account_id           :bigint           not null
 #  ended_by_id          :bigint
-#  pause_reason_id      :bigint           not null
+#  pause_reason_id      :bigint
 #  user_id              :bigint           not null
 #
 # Indexes
@@ -30,7 +30,8 @@ class AgentPause < ApplicationRecord
 
   belongs_to :account
   belongs_to :user
-  belongs_to :pause_reason
+  # Empty for the "Outro" reason the agent types (reason_name)
+  belongs_to :pause_reason, optional: true
   belongs_to :ended_by, class_name: 'User', optional: true
 
   validates :reason_name, :started_at, presence: true

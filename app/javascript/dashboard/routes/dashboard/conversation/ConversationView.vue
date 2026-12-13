@@ -55,6 +55,11 @@ export default {
       type: String,
       default: '',
     },
+    // One of "Minhas pastas"
+    kzFolderId: {
+      type: [String, Number],
+      default: 0,
+    },
     foldersId: {
       type: [String, Number],
       default: 0,
@@ -207,6 +212,7 @@ export default {
       :team-id="teamId"
       :conversation-type="conversationType"
       :folders-id="foldersId"
+      :kz-folder-id="kzFolderId"
       :is-on-expanded-layout="isOnExpandedLayout"
       @conversation-load="onConversationLoad"
     />

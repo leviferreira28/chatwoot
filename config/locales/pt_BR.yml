@@ -1033,6 +1033,7 @@ pt_BR:
   agent_pauses:
     errors:
       already_paused: 'Este atendente já está em pausa'
+      other_reason: 'Escolha um motivo ou escreva um (até 60 caracteres)'
       invalid_teams: 'Você só pode pausar times dos quais faz parte'
       immutable: 'Registros de pausa não podem ser alterados depois de encerrados nem excluídos'
       invalid_range: 'O período do relatório deve ter no máximo 92 dias'

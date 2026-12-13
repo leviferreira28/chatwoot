@@ -12,7 +12,9 @@
       "TEAMS": "Pause for",
       "ALL_TEAMS": "All teams",
       "SOME_TEAMS": "Specific teams",
-      "SINGLE_TEAM": "Pause for the {team} team"
+      "SINGLE_TEAM": "Pause for the {team} team",
+      "OTHER": "Other",
+      "OTHER_PLACEHOLDER": "Write the reason for the pause"
     },
     "ACTIVE": {
       "TITLE": "You are on a break",

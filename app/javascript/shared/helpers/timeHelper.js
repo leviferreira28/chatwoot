@@ -19,6 +19,7 @@ const BRAZILIAN_PATTERNS = {
   'LLL d, yyyy hh:mm a': 'dd/MM/yyyy, HH:mm',
   'LLL d, yyyy': 'dd/MM/yyyy',
   'MMM d, yyyy': 'dd/MM/yyyy',
+  'MMM d, yyyy · h:mm a': 'dd/MM/yyyy · HH:mm',
   'MMM d': 'dd/MM',
 };
 const brazilian = pattern => BRAZILIAN_PATTERNS[pattern] || pattern;

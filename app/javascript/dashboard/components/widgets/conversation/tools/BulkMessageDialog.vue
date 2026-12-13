@@ -8,7 +8,8 @@ import BulkMessagesAPI from 'dashboard/api/bulkMessages';
 import { STANDARD_MESSAGE_VARIABLES } from 'dashboard/helper/standardMessages';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 
-// Mensagem em massa: one message to the conversations in progress that match the filters.
+// Mensagem em massa: one message to the conversations in progress that match the filters,
+// or to the conversations selected in the list (open(ids)), without the filters.
 // The count comes from the server, which leaves out conversations whose WhatsApp window
 // is closed and spaces the sends out.
 const { t } = useI18n();
@@ -55,14 +56,18 @@ const loadPreview = () => {
 
 watch(filters, loadPreview, { deep: true });
 
-const open = () => {
-  filters.value = {
-    assignee: 'me',
-    team_id: '',
-    inbox_id: '',
-    callback: false,
-    hold: 'include',
-  };
+const isSelection = computed(() => Boolean(filters.value.ids));
+
+const open = (ids = null) => {
+  filters.value = ids
+    ? { ids }
+    : {
+        assignee: 'me',
+        team_id: '',
+        inbox_id: '',
+        callback: false,
+        hold: 'include',
+      };
   content.value = '';
   preview.value = null;
   dialogRef.value.open();
@@ -108,7 +113,10 @@ defineExpose({ open });
     @confirm="send"
   >
     <div class="flex flex-col gap-3">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <p v-if="isSelection" class="mb-0 text-body-para text-n-slate-11">
+        {{ $t('BULK_MESSAGE.SELECTED', { count: filters.ids.length }) }}
+      </p>
+      <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
           {{ $t('BULK_MESSAGE.FILTERS.ASSIGNEE') }}
           <select v-model="filters.assignee" class="!mb-0" :disabled="!isAdmin">
@@ -162,7 +170,10 @@ defineExpose({ open });
           </select>
         </label>
       </div>
-      <label class="flex items-center gap-2 text-label-small text-n-slate-12">
+      <label
+        v-if="!isSelection"
+        class="flex items-center gap-2 text-label-small text-n-slate-12"
+      >
         <input v-model="filters.callback" type="checkbox" class="!m-0" />
         {{ $t('BULK_MESSAGE.FILTERS.CALLBACK') }}
       </label>

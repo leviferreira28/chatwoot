@@ -70,6 +70,7 @@ import {
   closedConversationsLimit,
 } from 'dashboard/helper/closedConversations';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
+import { useConversationFolders } from 'dashboard/composables/useConversationFolders';
 import {
   useConversationMarks,
   sortPinnedFirst,
@@ -81,6 +82,8 @@ const props = defineProps({
   label: { type: String, default: '' },
   conversationType: { type: String, default: '' },
   foldersId: { type: [String, Number], default: 0 },
+  // One of "Minhas pastas"
+  kzFolderId: { type: [String, Number], default: 0 },
   showConversationList: { default: true, type: Boolean },
   isOnExpandedLayout: { default: false, type: Boolean },
 });
@@ -335,8 +338,20 @@ const conversationFilters = computed(() => {
     labels: props.label ? [props.label] : undefined,
     teamId: props.teamId || undefined,
     conversationType: props.conversationType || undefined,
+    folderId: props.kzFolderId || undefined,
   };
 });
+
+// "Minhas pastas": the folder's conversations, by display id
+const {
+  findFolder: findKzFolder,
+  loadOnce: loadKzFolders,
+  addConversations: addToKzFolder,
+  removeConversations: removeFromKzFolder,
+} = useConversationFolders();
+const activeKzFolder = computed(() =>
+  props.kzFolderId ? findKzFolder(props.kzFolderId) : null
+);
 
 const activeTeam = computed(() => {
   if (props.teamId) {
@@ -348,6 +363,9 @@ const activeTeam = computed(() => {
 const pageTitle = computed(() => {
   if (hasAppliedFilters.value) {
     return t('CHAT_LIST.TAB_HEADING');
+  }
+  if (activeKzFolder.value) {
+    return activeKzFolder.value.name;
   }
   if (inbox.value.name) {
     return inbox.value.name;
@@ -429,6 +447,13 @@ const conversationList = computed(() => {
   ) {
     localConversationList.sort((a, b) =>
       sortComparator(a, b, activeSortBy.value)
+    );
+  }
+
+  if (props.kzFolderId) {
+    const folderIds = activeKzFolder.value?.conversation_ids || [];
+    localConversationList = localConversationList.filter(conversation =>
+      folderIds.includes(conversation.id)
     );
   }
 
@@ -982,7 +1007,34 @@ function initializeConversationList() {
   }
 }
 
+const onAddToKzFolder = async folderId => {
+  try {
+    const added = await addToKzFolder(folderId, [
+      ...selectedConversations.value,
+    ]);
+    useAlert(t('KZ_FOLDERS.ADDED', { count: added }));
+    resetBulkActions();
+  } catch (error) {
+    useAlert(t('KZ_FOLDERS.ERROR'));
+  }
+};
+
+const onRemoveFromKzFolder = async folderId => {
+  try {
+    await removeFromKzFolder(folderId, [...selectedConversations.value]);
+    useAlert(t('KZ_FOLDERS.REMOVED'));
+    resetBulkActions();
+  } catch (error) {
+    useAlert(t('KZ_FOLDERS.ERROR'));
+  }
+};
+
+const onBulkSendMessage = () => {
+  bulkMessageDialogRef.value.open([...selectedConversations.value]);
+};
+
 onMounted(() => {
+  loadKzFolders();
   const savedSort = uiSettings.value.conversations_filter_by?.order_by;
   // Restore account-gated sorts after the in-flight account request settles.
   if (isLastMessageSort(savedSort) && accountUIFlags.value.isFetchingItem) {
@@ -1049,6 +1101,10 @@ watch(
 );
 watch(
   computed(() => props.conversationType),
+  () => resetAndFetchData()
+);
+watch(
+  computed(() => props.kzFolderId),
   () => resetAndFetchData()
 );
 
@@ -1167,8 +1223,12 @@ watch(appliedFilters, () => resetBulkActions());
       :show-open-action="allSelectedConversationsStatus('open')"
       :show-resolved-action="allSelectedConversationsStatus('resolved')"
       :show-snoozed-action="allSelectedConversationsStatus('snoozed')"
+      :kz-folder-id="kzFolderId"
       :class="isOnExpandedLayout && 'sm:!w-[24rem] !w-full'"
       @select-all-conversations="toggleSelectAll"
+      @add-to-folder="onAddToKzFolder"
+      @remove-from-folder="onRemoveFromKzFolder"
+      @send-message="onBulkSendMessage"
     />
     <ConversationList
       :conversation-list="conversationList"
@@ -1177,6 +1237,7 @@ watch(appliedFilters, () => resetBulkActions());
       :label="label"
       :team-id="teamId"
       :folders-id="foldersId"
+      :kz-folder-id="kzFolderId"
       :conversation-type="conversationType"
       :show-assignee="showAssigneeInConversationCard"
       :is-on-expanded-layout="isOnExpandedLayout"

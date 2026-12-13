@@ -296,7 +296,8 @@
     "LIMIT": "Up to {limit} conversations per send.",
     "CONFIRM": "Send to {count}",
     "QUEUED": "Sending to {count} conversations",
-    "ERROR": "Could not send"
+    "ERROR": "Could not send",
+    "SELECTED": "To the {count} selected conversations in progress."
   },
   "CONVERSATION_CALLBACK": {
     "TITLE": "Pending return",
@@ -570,6 +571,39 @@
         "TEXT": "Weeping may last for a night, but joy comes in the morning.",
         "SOURCE": "Psalm 30:5"
       }
-    }
+    },
+    "HIDE_TODAY": "Hide until tomorrow"
+  },
+  "KZ_FOLDERS": {
+    "SIDEBAR": "My folders",
+    "MANAGE": "Manage folders",
+    "DESCRIPTION": "Group conversations in folders and, in the folder's list, select the cards to message, close, transfer or label all of them at once. You can share a folder with agents or teams; only its creator edits or deletes it. A conversation leaves the folder when it is closed.",
+    "EMPTY": "No folders yet. Create the first one with \"New folder\".",
+    "NEW": "New folder",
+    "EDIT": "Edit folder",
+    "DELETE": "Delete folder",
+    "SAVE": "Save",
+    "NAME": "Name",
+    "NAME_PLACEHOLDER": "E.g. Today's installations",
+    "COLOR": "Color",
+    "SHARE_TEAMS": "Share with teams",
+    "SHARE_AGENTS": "Share with agents",
+    "SHARE_NOTE": "Whoever receives the folder sees, adds and removes conversations, but can't change or delete it.",
+    "ONLY_ME": "Only you",
+    "SHARED_WITH": "With {names}",
+    "SHARED_BY": "Shared by {name}",
+    "COUNT": "{count} conversations",
+    "SAVED": "Folder saved",
+    "DELETED": "Folder deleted",
+    "ERROR": "Couldn't finish. Try again.",
+    "ADD_TO": "Add to folder",
+    "PICK_TITLE": "Folders of this conversation",
+    "CLOSE": "Close",
+    "NO_FOLDERS": "You have no folders yet.",
+    "BULK_TOOLTIP": "Folders",
+    "REMOVE_FROM_THIS": "Take out of this folder",
+    "ADDED": "{count} conversations added to the folder",
+    "REMOVED": "Conversations taken out of the folder",
+    "SEND_MESSAGE": "Message the selected ones"
   }
 }

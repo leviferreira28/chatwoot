@@ -12,7 +12,9 @@
       "TEAMS": "Pausar para",
       "ALL_TEAMS": "Todos os times",
       "SOME_TEAMS": "Times específicos",
-      "SINGLE_TEAM": "Pausa para o time {team}"
+      "SINGLE_TEAM": "Pausa para o time {team}",
+      "OTHER": "Outro",
+      "OTHER_PLACEHOLDER": "Escreva o motivo da pausa"
     },
     "ACTIVE": {
       "TITLE": "Você está em pausa",

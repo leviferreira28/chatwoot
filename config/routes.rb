@@ -219,6 +219,12 @@ Rails.application.routes.draw do
           resources :bulk_messages, only: [:create] do
             post :preview, on: :collection
           end
+          resources :conversation_folders, only: [:index, :create, :update, :destroy] do
+            member do
+              post :conversations, action: :add_conversations
+              delete :conversations, action: :remove_conversations
+            end
+          end
           resources :whatsapp_qr_inboxes, only: [:create]
           resource :voip_setting, only: [:show, :update] do
             post :regenerate_webhook_token

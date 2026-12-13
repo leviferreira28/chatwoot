@@ -16,6 +16,7 @@ const props = defineProps({
   label: { type: String, default: '' },
   teamId: { type: [String, Number], default: 0 },
   foldersId: { type: [String, Number], default: 0 },
+  kzFolderId: { type: [String, Number], default: 0 },
   conversationType: { type: String, default: '' },
   showAssignee: { type: Boolean, default: false },
   isOnExpandedLayout: { type: Boolean, default: false },
@@ -74,6 +75,7 @@ defineExpose({ conversationListRef });
         :label="label"
         :team-id="teamId"
         :folders-id="foldersId"
+        :kz-folder-id="kzFolderId"
         :conversation-type="conversationType"
         :show-assignee="showAssignee"
         :show-expanded="showExpandedCards"

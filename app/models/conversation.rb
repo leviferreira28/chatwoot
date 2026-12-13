@@ -76,6 +76,7 @@ class Conversation < ApplicationRecord
   include ConversationLoyalty
   include ConversationAgentStart
   include ConversationAudit
+  include ConversationFolderMembership
 
   UNREAD_INCOMING_MESSAGES_LIMIT = 10
   # KzNet marks shown in the list and the header (callback, awaiting_accept, loyalty_mark) reach

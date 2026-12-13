@@ -42,10 +42,18 @@ export function useAgentPause() {
     isStartDialogOpen.value = false;
   };
 
-  const startPause = async (pauseReasonId, teamIds = []) => {
+  const startPause = async (
+    pauseReasonId,
+    teamIds = [],
+    otherReason = null
+  ) => {
     isSubmitting.value = true;
     try {
-      const response = await AgentPausesAPI.start(pauseReasonId, teamIds);
+      const response = await AgentPausesAPI.start(
+        pauseReasonId,
+        teamIds,
+        otherReason
+      );
       currentPause.value = response.data;
       isStartDialogOpen.value = false;
       if (!teamIds.length) syncAvailability('busy');

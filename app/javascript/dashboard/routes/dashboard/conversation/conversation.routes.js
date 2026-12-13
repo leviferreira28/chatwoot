@@ -2,6 +2,7 @@
 import { frontendURL } from '../../../helper/URLHelper';
 import store from '../../../store';
 import ConversationView from './ConversationView.vue';
+import ConversationFoldersPage from './folders/ConversationFoldersPage.vue';
 
 const CONVERSATION_PERMISSIONS = [
   'administrator',
@@ -162,6 +163,37 @@ export default {
       props: route => ({
         conversationId: route.params.conversation_id,
         foldersId: route.params.id,
+      }),
+    },
+    {
+      path: frontendURL('accounts/:accountId/pastas'),
+      name: 'kz_folders_manage',
+      meta: {
+        permissions: CONVERSATION_PERMISSIONS,
+      },
+      component: ConversationFoldersPage,
+    },
+    {
+      path: frontendURL('accounts/:accountId/pastas/:folderId'),
+      name: 'kz_folder_conversations',
+      meta: {
+        permissions: CONVERSATION_PERMISSIONS,
+      },
+      component: ConversationView,
+      props: route => ({ kzFolderId: route.params.folderId }),
+    },
+    {
+      path: frontendURL(
+        'accounts/:accountId/pastas/:folderId/conversations/:conversation_id'
+      ),
+      name: 'conversation_through_kz_folder',
+      meta: {
+        permissions: CONVERSATION_PERMISSIONS,
+      },
+      component: ConversationView,
+      props: route => ({
+        conversationId: route.params.conversation_id,
+        kzFolderId: route.params.folderId,
       }),
     },
     {

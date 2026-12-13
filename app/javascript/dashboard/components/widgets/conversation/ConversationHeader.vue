@@ -49,7 +49,7 @@ const accountId = computed(() => store.getters.getCurrentAccountId);
 
 const backButtonUrl = computed(() => {
   const {
-    params: { inbox_id: inboxId, label, teamId, id: customViewId },
+    params: { inbox_id: inboxId, label, teamId, id: customViewId, folderId },
     name,
   } = route;
 
@@ -65,6 +65,7 @@ const backButtonUrl = computed(() => {
     teamId,
     conversationType: conversationTypeMap[name],
     customViewId,
+    kzFolderId: folderId,
   });
 });
 

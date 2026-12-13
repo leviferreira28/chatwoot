@@ -1,6 +1,7 @@
 # One message to many conversations in progress (status open), chosen by filters: whose
 # they are, team, channel, pending return and on hold. Agents reach only their own
-# conversations. Conversations whose WhatsApp window is closed are left out, since only a
+# conversations. Or the conversations selected in the list (filters[:ids], display ids),
+# among those the user can see. Conversations whose WhatsApp window is closed are left out, since only a
 # template could reach them. The messages go out spaced, so the numbers are not flagged as spam.
 class ConversationTools::BulkMessageService
   MAX_CONVERSATIONS = 300
@@ -30,12 +31,19 @@ class ConversationTools::BulkMessageService
   end
 
   def scope
+    return selected_scope if filters[:ids].present?
+
     relation = account.conversations.open
     relation = relation.where(assignee_id: assignee_filter) unless assignee_filter == :all
     relation = relation.where(team_id: filters[:team_id]) if filters[:team_id].present?
     relation = relation.where(inbox_id: filters[:inbox_id]) if filters[:inbox_id].present?
     relation = relation.where(flag(ConversationCallback::CALLBACK_KEY)) if ActiveModel::Type::Boolean.new.cast(filters[:callback])
     hold_filter(relation)
+  end
+
+  def selected_scope
+    relation = account.conversations.open.where(display_id: Array(filters[:ids]))
+    Conversations::PermissionFilterService.new(relation, user, account).perform
   end
 
   def administrator?

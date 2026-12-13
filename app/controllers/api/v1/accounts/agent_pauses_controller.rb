@@ -1,4 +1,6 @@
 class Api::V1::Accounts::AgentPausesController < Api::V1::Accounts::BaseController
+  OTHER_REASON_MAX_LENGTH = 60
+
   MAX_REPORT_RANGE = 92.days
   DEFAULT_REPORT_RANGE = 7.days
   MAX_REPORT_ROWS = 5000
@@ -26,12 +28,13 @@ class Api::V1::Accounts::AgentPausesController < Api::V1::Accounts::BaseControll
     render :show
   end
 
+  # pause_reason_id, or other_reason: the agent's own text for "Outro"
   def create
-    pause_reason = PauseReason.active.where(account: Current.account).find(params.require(:pause_reason_id))
+    return render_could_not_create_error(I18n.t('agent_pauses.errors.other_reason')) if other_reason_invalid?
     return render_could_not_create_error(I18n.t('agent_pauses.errors.invalid_teams')) unless valid_pause_teams?
 
     @agent_pause = AgentPauses::StartService.new(
-      account_user: Current.account_user, pause_reason: pause_reason, team_ids: pause_team_ids
+      account_user: Current.account_user, pause_reason: chosen_pause_reason, other_reason: other_reason, team_ids: pause_team_ids
     ).perform
     render :show
   end
@@ -43,6 +46,20 @@ class Api::V1::Accounts::AgentPausesController < Api::V1::Accounts::BaseControll
   end
 
   private
+
+  def other_reason
+    @other_reason ||= params[:other_reason].to_s.strip.presence
+  end
+
+  def other_reason_invalid?
+    params[:pause_reason_id].blank? && (other_reason.blank? || other_reason.length > OTHER_REASON_MAX_LENGTH)
+  end
+
+  def chosen_pause_reason
+    return if params[:pause_reason_id].blank?
+
+    PauseReason.active.where(account: Current.account).find(params[:pause_reason_id])
+  end
 
   # None selected means a pause for every team
   def pause_team_ids

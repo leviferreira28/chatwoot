@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_13_160540) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_13_190844) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -220,7 +220,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_13_160540) do
   create_table "agent_pauses", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "user_id", null: false
-    t.bigint "pause_reason_id", null: false
+    t.bigint "pause_reason_id"
     t.bigint "ended_by_id"
     t.string "reason_name", null: false
     t.integer "max_duration_minutes"
@@ -1159,6 +1159,35 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_13_160540) do
     t.index ["assistant_id"], name: "index_conversation_outcomes_on_assistant_id"
     t.index ["conversation_id"], name: "index_conversation_outcomes_on_conversation_id"
     t.index ["inbox_id"], name: "index_conversation_outcomes_on_inbox_id"
+  end
+
+  create_table "conversation_folder_items", force: :cascade do |t|
+    t.bigint "conversation_folder_id", null: false
+    t.bigint "conversation_id", null: false
+    t.datetime "created_at", null: false
+    t.index ["conversation_folder_id", "conversation_id"], name: "index_folder_items_on_folder_and_conversation", unique: true
+    t.index ["conversation_id"], name: "index_conversation_folder_items_on_conversation_id"
+  end
+
+  create_table "conversation_folder_shares", force: :cascade do |t|
+    t.bigint "conversation_folder_id", null: false
+    t.bigint "user_id"
+    t.bigint "team_id"
+    t.datetime "created_at", null: false
+    t.index ["conversation_folder_id", "team_id"], name: "index_folder_shares_on_folder_and_team", unique: true, where: "(team_id IS NOT NULL)"
+    t.index ["conversation_folder_id", "user_id"], name: "index_folder_shares_on_folder_and_user", unique: true, where: "(user_id IS NOT NULL)"
+    t.index ["team_id"], name: "index_conversation_folder_shares_on_team_id"
+    t.index ["user_id"], name: "index_conversation_folder_shares_on_user_id"
+  end
+
+  create_table "conversation_folders", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "user_id", null: false
+    t.string "name", null: false
+    t.string "color", default: "blue", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "user_id"], name: "index_conversation_folders_on_account_id_and_user_id"
   end
 
   create_table "conversation_participants", force: :cascade do |t|

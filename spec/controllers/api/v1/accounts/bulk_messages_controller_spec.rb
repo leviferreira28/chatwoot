@@ -21,6 +21,13 @@ RSpec.describe 'Bulk messages API', type: :request do
     expect(response.parsed_body).to include('total' => 1, 'reachable' => 1, 'outside_window' => 0)
   end
 
+  it 'reaches the conversations selected in the list, including a colleague one the agent sees' do
+    post "#{url}/preview", params: { filters: { ids: [mine.display_id, colleague_conversation.display_id] } },
+                           headers: agent.create_new_auth_token, as: :json
+
+    expect(response.parsed_body['total']).to eq(2)
+  end
+
   it 'lets administrators reach everyone and filter by pending return' do
     colleague_conversation.flag_callback!(note: 'Enviar orçamento', user: admin)
 

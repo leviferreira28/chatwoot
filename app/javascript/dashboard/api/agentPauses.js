@@ -25,9 +25,11 @@ class AgentPausesAPI extends ApiClient {
     });
   }
 
-  start(pauseReasonId, teamIds = []) {
+  // Without a pause reason, otherReason is the agent's own text ("Outro")
+  start(pauseReasonId, teamIds = [], otherReason = null) {
     return axios.post(this.url, {
       pause_reason_id: pauseReasonId,
+      other_reason: otherReason,
       team_ids: teamIds,
     });
   }

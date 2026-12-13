@@ -15,9 +15,17 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZ_FOLDERS": {
+        "TITLE": "Minhas pastas",
+        "TEXT": "Em Conversas › Minhas pastas, crie pastas para agrupar atendimentos (pelo ⋮ \"Adicionar à pasta\" ou selecionando vários cards). Na lista da pasta, selecione os cards para enviar mensagem, encerrar, transferir ou etiquetar todos de uma vez. Dá para compartilhar com atendentes ou times, e a conversa sai da pasta quando é encerrada."
+      },
+      "PAUSE_OTHER": {
+        "TITLE": "Pausa com outro motivo",
+        "TEXT": "Ao pausar o atendimento, a opção \"Outro\" deixa escrever o motivo quando ele não está na lista."
+      },
       "DAILY_MESSAGE": {
         "TITLE": "Mensagem do dia",
-        "TEXT": "A página inicial mostra uma mensagem curta de motivação ou um versículo bíblico, que muda a cada dia. O administrador pode desligar em Configuração › Conta."
+        "TEXT": "Uma faixa fina abaixo da barra de cima, e também a página inicial, mostram uma mensagem curta de motivação ou um versículo bíblico, que muda a cada dia. O ✕ oculta até o dia seguinte. O administrador pode desligar em Configuração › Conta."
       },
       "AUDIT": {
         "TITLE": "Auditoria",

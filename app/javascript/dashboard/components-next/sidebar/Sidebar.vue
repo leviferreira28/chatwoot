@@ -1,4 +1,5 @@
 <script setup>
+import { useConversationFolders } from 'dashboard/composables/useConversationFolders';
 import { h, ref, computed, onMounted, watch } from 'vue';
 import { provideSidebarContext, useSidebarResize } from './provider';
 import { useAccount } from 'dashboard/composables/useAccount';
@@ -326,6 +327,11 @@ const buildSortConfig = section => ({
   onSortChange: sortBy => updateSortPreference(section, sortBy),
 });
 
+// "Minhas pastas": the agent's folders and those shared with them
+const { folders: kzFolders, loadOnce: loadKzFolders } =
+  useConversationFolders();
+loadKzFolders().catch(() => {});
+
 const sortedFolders = computed(() =>
   sortSidebarItems(conversationCustomViews.value, {
     sortBy: getSortForSection(SIDEBAR_SORT_SECTIONS.FOLDERS),
@@ -461,6 +467,30 @@ const menuItems = computed(() => {
               : 0,
             to: accountScopedRoute('folder_conversations', { id: view.id }),
           })),
+        },
+        {
+          name: 'Kz Folders',
+          label: t('KZ_FOLDERS.SIDEBAR'),
+          icon: 'i-lucide-folder-heart',
+          activeOn: ['conversation_through_kz_folder'],
+          collapsible: true,
+          showTreeLine: true,
+          children: [
+            ...kzFolders.value.map(folder => ({
+              name: `kz-folder-${folder.id}`,
+              label: folder.name,
+              badgeCount: folder.conversation_ids.length,
+              to: accountScopedRoute('kz_folder_conversations', {
+                folderId: folder.id,
+              }),
+            })),
+            {
+              name: 'Kz Folders Manage',
+              label: t('KZ_FOLDERS.MANAGE'),
+              icon: 'i-lucide-settings-2',
+              to: accountScopedRoute('kz_folders_manage'),
+            },
+          ],
         },
         {
           name: 'Teams',

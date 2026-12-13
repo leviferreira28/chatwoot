@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onUnmounted } from 'vue';
+import { computed, onUnmounted, ref } from 'vue';
 import { useToggle } from '@vueuse/core';
 import { useStore } from 'vuex';
 import { useAlert } from 'dashboard/composables';
@@ -10,6 +10,7 @@ import ResolveAction from '../../buttons/ResolveAction.vue';
 import ButtonV4 from 'dashboard/components-next/button/Button.vue';
 import DropdownMenu from 'dashboard/components-next/dropdown-menu/DropdownMenu.vue';
 import ConversationToolsHost from './tools/ConversationToolsHost.vue';
+import ConversationFolderPicker from 'dashboard/routes/dashboard/conversation/folders/ConversationFolderPicker.vue';
 import { CONVERSATION_TOOL_EVENT, CONVERSATION_TOOLS } from './tools/events';
 import { useConversationQueueActions } from 'dashboard/composables/useConversationQueueActions';
 import { useGuidedTour } from 'dashboard/composables/useGuidedTour';
@@ -30,6 +31,7 @@ const { t } = useI18n();
 
 const [showEmailActionsModal, toggleEmailModal] = useToggle(false);
 const [showActionsDropdown, toggleDropdown] = useToggle(false);
+const folderPickerRef = ref(null);
 
 const currentChat = computed(() => store.getters.getSelectedChat);
 const currentUserId = computed(() => store.getters.getCurrentUserID);
@@ -119,6 +121,9 @@ const toolMenuItems = computed(() => {
       )
     );
   }
+  items.push(
+    item('i-lucide-folder-heart', t('KZ_FOLDERS.ADD_TO'), 'kz_folders')
+  );
   if (canMark.value) {
     items.push(
       item(
@@ -264,6 +269,8 @@ const handleActionClick = ({ action }) => {
     toggleEmailModal();
   } else if (action === 'auto_translate') {
     toggleAutoTranslate();
+  } else if (action === 'kz_folders') {
+    folderPickerRef.value.open(currentChat.value.id);
   } else if (action === 'snooze') {
     openCommandBar({ page: SNOOZE_CONVERSATION_PAGE });
   } else if (action === 'return_to_queue') {
@@ -342,6 +349,7 @@ onUnmounted(() => {
       </DropdownMenu>
     </div>
     <ConversationToolsHost />
+    <ConversationFolderPicker ref="folderPickerRef" />
     <EmailTranscriptModal
       v-if="showEmailActionsModal"
       :show="showEmailActionsModal"

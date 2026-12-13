@@ -15,9 +15,17 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KZ_FOLDERS": {
+        "TITLE": "My folders",
+        "TEXT": "In Conversations › My folders, create folders to group conversations (⋮ \"Add to folder\" or by selecting cards). In the folder's list, select cards to message, close, transfer or label all at once. Share with agents or teams; a conversation leaves the folder when closed."
+      },
+      "PAUSE_OTHER": {
+        "TITLE": "Pause with another reason",
+        "TEXT": "When pausing, \"Other\" lets you write a reason that is not on the list."
+      },
       "DAILY_MESSAGE": {
         "TITLE": "Message of the day",
-        "TEXT": "The home page shows a short motivational message or a Bible verse that changes every day. Administrators can turn it off in Setup › Account."
+        "TEXT": "A thin strip under the top bar, and the home page, show a short motivational message or a Bible verse that changes every day. The ✕ hides it until the next day. Administrators can turn it off in Setup › Account."
       },
       "AUDIT": {
         "TITLE": "Audit",
