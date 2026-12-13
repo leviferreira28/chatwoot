@@ -45,9 +45,14 @@ module TeamBusinessHours
     !open_at?(time)
   end
 
-  # Conversations of a closed team wait in the queue until it opens
-  def auto_assign_now?
-    allow_auto_assign.present? && open_at?
+  # Conversations of a closed queue wait until it opens; agents can still take them. The
+  # queue's hours are the team's own when set, otherwise the inbox's working hours.
+  def auto_assign_now?(inbox = nil)
+    allow_auto_assign.present? && queue_open?(inbox)
+  end
+
+  def queue_open?(inbox = nil)
+    business_hours_enabled? ? open_at? : !inbox&.out_of_office?
   end
 
   private

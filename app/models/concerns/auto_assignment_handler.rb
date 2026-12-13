@@ -42,7 +42,10 @@ module AutoAssignmentHandler
 
   def legacy_allowed_agent_ids
     # If conversation has a team, only consider team members for assignment
-    team_id.present? ? team_member_ids_with_capacity : inbox.member_ids_with_assignment_capacity
+    return team_member_ids_with_capacity if team_id.present?
+
+    # Outside the inbox's working hours the conversation waits in the queue
+    inbox.out_of_office? ? [] : inbox.member_ids_with_assignment_capacity
   end
 
   def conversation_status_changed_to_resolved_or_snoozed?
@@ -50,7 +53,7 @@ module AutoAssignmentHandler
   end
 
   def team_member_ids_with_capacity
-    return [] unless team&.auto_assign_now?
+    return [] unless team&.auto_assign_now?(inbox)
 
     inbox.member_ids_with_assignment_capacity & team.auto_assignable_member_ids
   end

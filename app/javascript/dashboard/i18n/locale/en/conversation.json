@@ -823,7 +823,8 @@
           "TITLE": "Pending",
           "HINT": "Waits in the queue for an agent"
         }
-      }
+      },
+      "NO_SESSION": "No connected session of this kind. A connection linked to an official channel sends through that official channel: choose \"Official API\"."
     }
   },
   "CLOSED_CONVERSATIONS": {

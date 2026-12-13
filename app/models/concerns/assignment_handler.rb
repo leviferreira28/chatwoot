@@ -22,7 +22,7 @@ module AssignmentHandler
   end
 
   def find_assignee_from_team
-    return unless team&.auto_assign_now?
+    return unless team&.auto_assign_now?(inbox)
 
     # The agents' own limit in the team, or the inbox's, as in the queue distribution
     team_members_with_capacity = team.user_ids_below_limit(inbox.member_ids_with_assignment_capacity & team.auto_assignable_member_ids, inbox)

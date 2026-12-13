@@ -123,3 +123,9 @@ appointments_notify_due_job:
   cron: '* * * * *'
   class: 'Appointments::NotifyDueJob'
   queue: scheduled_jobs
+
+# KzNet: distributes the conversations that waited as soon as their queue opens
+queue_opening_job:
+  cron: '* * * * *'
+  class: 'AutoAssignment::QueueOpeningJob'
+  queue: scheduled_jobs

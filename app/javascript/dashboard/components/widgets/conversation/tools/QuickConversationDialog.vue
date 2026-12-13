@@ -139,6 +139,8 @@ const open = (prefill = {}) => {
 };
 
 const start = async () => {
+  // Enter in the form also confirms; without a session there is nothing to start from
+  if (!isReady.value || isSaving.value) return;
   isSaving.value = true;
   try {
     const { data } = await ConversationToolsAPI.quickStart({
@@ -208,7 +210,7 @@ defineExpose({ open });
             @click="channelKind = kind"
           />
         </div>
-        <select v-model="inboxId" class="!mb-0">
+        <select v-if="inboxOptions.length" v-model="inboxId" class="!mb-0">
           <option
             v-for="inbox in inboxOptions"
             :key="inbox.id"
@@ -217,6 +219,12 @@ defineExpose({ open });
             {{ inbox.name }}
           </option>
         </select>
+        <p
+          v-else
+          class="mb-0 px-3 py-2 rounded-lg bg-n-alpha-1 text-label-small font-normal text-n-slate-11"
+        >
+          {{ $t('CONVERSATION_TOOLS.QUICK_START.NO_SESSION') }}
+        </p>
       </div>
 
       <label

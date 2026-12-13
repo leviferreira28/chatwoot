@@ -51,12 +51,15 @@ class AutoAssignment::AssignmentService
     scope.limit(limit)
   end
 
-  # Keeps conversations of closed teams from filling the batch while they can't be assigned
+  # Keeps conversations of closed queues from filling the batch while they can't be assigned:
+  # teams with their own hours, and the rest by the inbox's working hours
   def exclude_closed_teams(scope)
-    closed_team_ids = inbox.account.teams.where(business_hours_enabled: true).select(&:closed_at?).map(&:id)
+    teams_with_hours = inbox.account.teams.where(business_hours_enabled: true).to_a
+    closed_team_ids = teams_with_hours.select(&:closed_at?).map(&:id)
+    team_id = Conversation.arel_table[:team_id]
+    return scope.where(team_id.in(teams_with_hours.map(&:id) - closed_team_ids)) if inbox.out_of_office?
     return scope if closed_team_ids.empty?
 
-    team_id = Conversation.arel_table[:team_id]
     scope.where(team_id.eq(nil).or(team_id.not_in(closed_team_ids)))
   end
 
@@ -95,11 +98,12 @@ class AutoAssignment::AssignmentService
     agent_selector(conversation).select_agent(agents)
   end
 
+  # Outside the queue's hours nobody gets the conversation automatically
   def filter_agents_by_team(agents, conversation)
-    return agents if conversation&.team_id.blank?
+    return (inbox.out_of_office? ? nil : agents) if conversation&.team_id.blank?
 
     team = conversation.team
-    return nil unless team&.auto_assign_now?
+    return nil unless team&.auto_assign_now?(inbox)
 
     # Agents taken out of the team's distribution still get transfers, just not from here
     agents.where(user_id: team.auto_assignable_member_ids)

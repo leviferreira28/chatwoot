@@ -809,7 +809,8 @@
           "TITLE": "Pendente",
           "HINT": "Fica aguardando um atendente do time"
         }
-      }
+      },
+      "NO_SESSION": "Nenhuma sessão conectada deste tipo. Uma conexão vinculada a um canal oficial envia pelo próprio canal oficial: escolha \"API Oficial\"."
     }
   },
   "CLOSED_CONVERSATIONS": {
