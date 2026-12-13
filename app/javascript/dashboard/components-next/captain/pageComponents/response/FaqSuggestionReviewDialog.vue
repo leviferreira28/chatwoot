@@ -133,6 +133,7 @@ defineExpose({ dialogRef });
     overflow-y-auto
     :show-cancel-button="false"
     :show-confirm-button="false"
+    :show-close-icon="false"
     @close="emit('close')"
   >
     <div class="flex items-start justify-between gap-4">

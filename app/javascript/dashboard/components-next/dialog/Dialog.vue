@@ -48,6 +48,11 @@ const props = defineProps({
     type: Boolean,
     default: true,
   },
+  // The ✕ in the corner; off for dialogs that draw their own
+  showCloseIcon: {
+    type: Boolean,
+    default: true,
+  },
   overflowYAuto: {
     type: Boolean,
     default: false,
@@ -126,7 +131,9 @@ const handleClickOutside = () => {
   if (dialogs[dialogs.length - 1] === dialogRef.value) requestClose();
 };
 
+// Enter in a field submits the form: not while the confirm button is disabled
 const confirm = () => {
+  if (props.disableConfirmButton || props.isLoading) return;
   emit('confirm');
 };
 
@@ -137,11 +144,14 @@ defineExpose({ open, close });
   <TeleportWithDirection to="body">
     <dialog
       ref="dialogRef"
-      class="w-full transition-all duration-300 ease-in-out shadow-xl rounded-xl"
+      class="w-full transition-all duration-300 ease-in-out shadow-xl rounded-xl max-md:max-h-[calc(100dvh-1rem)]"
       :class="[
         maxWidthClass,
         positionClass,
-        overflowYAuto ? 'overflow-y-auto' : 'overflow-visible',
+        // On phones a tall dialog scrolls instead of being cut off
+        overflowYAuto
+          ? 'overflow-y-auto'
+          : 'max-md:overflow-y-auto md:overflow-visible',
       ]"
       @close.prevent="handleDialogClose"
       @cancel="handleDialogCancel"
@@ -149,11 +159,20 @@ defineExpose({ open, close });
       <OnClickOutside @trigger="handleClickOutside">
         <form
           ref="dialogContentRef"
-          class="flex flex-col w-full h-auto gap-6 p-6 overflow-visible text-start align-middle transition-all duration-300 ease-in-out transform bg-n-alpha-3 backdrop-blur-[100px] shadow-xl rounded-xl"
+          class="relative flex flex-col w-full h-auto gap-6 p-6 max-md:p-4 overflow-visible text-start align-middle transition-all duration-300 ease-in-out transform bg-n-alpha-3 backdrop-blur-[100px] shadow-xl rounded-xl"
           @submit.prevent="confirm"
           @click.stop
         >
-          <div v-if="title || description" class="flex flex-col gap-2">
+          <button
+            v-if="showCloseIcon && !disableClose"
+            type="button"
+            class="absolute grid place-content-center top-3 end-3 size-7 rounded-lg text-n-slate-11 hover:text-n-slate-12 hover:bg-n-alpha-2"
+            :aria-label="t('DIALOG.BUTTONS.CLOSE')"
+            @click="requestClose"
+          >
+            <span class="i-lucide-x size-4" />
+          </button>
+          <div v-if="title || description" class="flex flex-col gap-2 pe-6">
             <h3 class="text-base font-medium leading-6 text-n-slate-12">
               {{ title }}
             </h3>

@@ -79,6 +79,7 @@ defineExpose({ dialogRef });
     ref="dialogRef"
     :show-cancel-button="false"
     :show-confirm-button="false"
+    :show-close-icon="false"
     @close="resetForm"
   >
     <NextButton
