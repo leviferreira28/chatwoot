@@ -883,7 +883,14 @@
       "RANGE_ERROR": "Choose a period of up to 92 days",
       "LOAD_ERROR": "Could not load the returns"
     },
-    "CARD_AWAITING_ACCEPT": "Waiting for the agent to start it"
+    "CARD_AWAITING_ACCEPT": "Waiting for the agent to start it",
+    "AGENT_STATUS": {
+      "ONLINE": "Online",
+      "BUSY": "On a break",
+      "OFFLINE": "Offline"
+    },
+    "AGENT_OFFLINE_WARNING": "{agent} is offline. The conversation will wait until they start it; if the inbox has a time limit, it goes back to the queue when time runs out.",
+    "AGENT_BUSY_WARNING": "{agent} is on a break. The conversation will wait until they start it; if the inbox has a time limit, it goes back to the queue when time runs out."
   },
   "CONVERSATION_HOLD": {
     "BUTTON": "Put this conversation on hold",

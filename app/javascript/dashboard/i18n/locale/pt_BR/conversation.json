@@ -869,7 +869,14 @@
       "RANGE_ERROR": "Escolha um período de até 92 dias",
       "LOAD_ERROR": "Não foi possível carregar as devoluções"
     },
-    "CARD_AWAITING_ACCEPT": "Aguardando o atendente iniciar"
+    "CARD_AWAITING_ACCEPT": "Aguardando o atendente iniciar",
+    "AGENT_STATUS": {
+      "ONLINE": "Online",
+      "BUSY": "Em pausa",
+      "OFFLINE": "Offline"
+    },
+    "AGENT_OFFLINE_WARNING": "{agent} está offline. O atendimento vai ficar aguardando até ele iniciar; se a caixa de entrada tiver tempo limite, volta para a fila quando o tempo acabar.",
+    "AGENT_BUSY_WARNING": "{agent} está em pausa. O atendimento vai ficar aguardando até ele iniciar; se a caixa de entrada tiver tempo limite, volta para a fila quando o tempo acabar."
   },
   "CONVERSATION_HOLD": {
     "BUTTON": "Pausar este atendimento",
