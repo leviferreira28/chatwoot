@@ -786,9 +786,9 @@
     "QUICK_START": {
       "BUTTON": "New by number",
       "TALK_TO_AGENT": "Talk to {name} in the internal chat",
-      "SHORT_BUTTON": "Start conversation",
+      "SHORT_BUTTON": "New conversation",
       "PHONE_PLACEHOLDER": "+55 75 91234-5678",
-      "TITLE": "Start conversation",
+      "TITLE": "New conversation",
       "DESCRIPTION": "Send a message to a specific number",
       "CONFIRM": "Send",
       "PHONE": "Number *",

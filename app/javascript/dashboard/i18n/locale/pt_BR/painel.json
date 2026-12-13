@@ -188,7 +188,7 @@
         "DESCRIPTION": "Andamento são os seus atendimentos, Espera é o que aguarda um atendente, Automação está com o robô e Fechados são os resolvidos."
       },
       "NEW_BY_NUMBER": {
-        "TITLE": "Iniciar conversa",
+        "TITLE": "Nova conversa",
         "DESCRIPTION": "Inicie um atendimento digitando o número do cliente, mesmo que ele ainda não seja contato."
       },
       "CONVERSATION_CARD": {

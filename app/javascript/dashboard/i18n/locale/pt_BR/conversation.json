@@ -772,9 +772,9 @@
     "QUICK_START": {
       "BUTTON": "Novo por número",
       "TALK_TO_AGENT": "Falar com {name} no chat interno",
-      "SHORT_BUTTON": "Iniciar conversa",
+      "SHORT_BUTTON": "Nova conversa",
       "PHONE_PLACEHOLDER": "+55 75 91234-5678",
-      "TITLE": "Iniciar conversa",
+      "TITLE": "Nova conversa",
       "DESCRIPTION": "Envie uma mensagem para um número específico",
       "CONFIRM": "Enviar",
       "PHONE": "Número *",

@@ -147,7 +147,7 @@
     "LABEL": "Ajuda",
     "QUEUES": {
       "TITLE": "Lista de atendimentos",
-      "TEXT": "Andamento: seus atendimentos.\nEspera: aguardando um atendente do time.\nAutomação: com o robô.\nFechados: já resolvidos.\nFavoritas mostra só as conversas com estrela. Para iniciar um atendimento digitando o número, use Iniciar conversa, no topo da tela."
+      "TEXT": "Andamento: seus atendimentos.\nEspera: aguardando um atendente do time.\nAutomação: com o robô.\nFechados: já resolvidos.\nFavoritas mostra só as conversas com estrela. Para iniciar um atendimento digitando o número, use Nova conversa, no topo da tela."
     },
     "HEADER": {
       "TITLE": "Atalhos do atendimento",
