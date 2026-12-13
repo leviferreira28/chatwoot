@@ -17,6 +17,108 @@
 #To learn more, please read the Rails Internationalization guide
 #available at https://guides.rubyonrails.org/i18n.html.
 pt_BR:
+  # KzNet: model and field names of the Super Admin panel (Administrate)
+  activerecord:
+    models:
+      account:
+        one: 'Conta'
+        other: 'Contas'
+      user:
+        one: 'Usuário'
+        other: 'Usuários'
+      agent_bot:
+        one: 'Robô'
+        other: 'Robôs'
+      platform_app:
+        one: 'Aplicativo de plataforma'
+        other: 'Aplicativos de plataforma'
+      platform_banner:
+        one: 'Banner'
+        other: 'Banners'
+      installation_config:
+        one: 'Configuração da instalação'
+        other: 'Configurações da instalação'
+      access_token:
+        one: 'Token de acesso'
+        other: 'Tokens de acesso'
+      account_user:
+        one: 'Membro da conta'
+        other: 'Membros da conta'
+    attributes:
+      account:
+        id: 'ID'
+        name: 'Nome'
+        created_at: 'Criada em'
+        updated_at: 'Atualizada em'
+        users: 'Usuários'
+        conversations: 'Conversas'
+        locale: 'Idioma'
+        status: 'Situação'
+        suspension_history: 'Histórico de suspensões'
+        account_users: 'Membros'
+        custom_attributes: 'Atributos personalizados'
+      user:
+        account_users: 'Contas'
+        id: 'ID'
+        avatar_url: 'Avatar'
+        avatar: 'Avatar'
+        provider: 'Provedor'
+        password: 'Senha'
+        sign_in_count: 'Quantidade de acessos'
+        current_sign_in_at: 'Acesso atual em'
+        last_sign_in_at: 'Último acesso em'
+        current_sign_in_ip: 'IP do acesso atual'
+        last_sign_in_ip: 'IP do último acesso'
+        confirmed_at: 'Confirmado em'
+        confirmation_sent_at: 'Confirmação enviada em'
+        unconfirmed_email: 'E-mail não confirmado'
+        name: 'Nome'
+        display_name: 'Nome de exibição'
+        email: 'E-mail'
+        created_at: 'Criado em'
+        updated_at: 'Atualizado em'
+        type: 'Tipo'
+        accounts: 'Contas'
+      account_user:
+        account: 'Conta'
+        user: 'Usuário'
+        inviter: 'Convidado por'
+        role: 'Perfil'
+        created_at: 'Criado em'
+        updated_at: 'Atualizado em'
+      agent_bot:
+        access_token: 'Token de acesso'
+        avatar_url: 'Avatar'
+        avatar: 'Avatar'
+        name: 'Nome'
+        account: 'Conta'
+        description: 'Descrição'
+        outgoing_url: 'URL de saída (webhook)'
+        created_at: 'Criado em'
+        updated_at: 'Atualizado em'
+      installation_config:
+        name: 'Nome'
+        value: 'Valor'
+        created_at: 'Criado em'
+        updated_at: 'Atualizado em'
+      platform_app:
+        access_token: 'Token de acesso'
+        name: 'Nome'
+        created_at: 'Criado em'
+        updated_at: 'Atualizado em'
+      platform_banner:
+        banner_type: 'Tipo'
+        title: 'Título'
+        banner_message: 'Mensagem'
+        video_url: 'URL do vídeo'
+        active: 'Ativo'
+        created_at: 'Criado em'
+        updated_at: 'Atualizado em'
+      access_token:
+        owner: 'Dono'
+        token: 'Token'
+        created_at: 'Criado em'
+        updated_at: 'Atualizado em'
   instagram:
     no_accounts: 'Nenhuma conta do Instagram foi compartilhada. Conecte-se novamente e selecione uma conta profissional do Instagram.'
     connection_expired: 'Esta conexão com o Instagram expirou. Por favor, inicie o processo novamente.'
