@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "DAILY_MESSAGE": {
+        "TITLE": "Mensagem do dia",
+        "TEXT": "A página inicial mostra uma mensagem curta de motivação ou um versículo bíblico, que muda a cada dia. O administrador pode desligar em Configurações › Conta."
+      },
       "AUDIT": {
         "TITLE": "Auditoria",
         "TEXT": "Em Configurações › Auditoria, o administrador vê quem criou, alterou ou excluiu cadastros e configurações (com o valor antes e depois), as ações sensíveis nos atendimentos e as tentativas de acesso, com IP. Dá para filtrar e exportar em CSV."

@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "DAILY_MESSAGE": {
+        "TITLE": "Message of the day",
+        "TEXT": "The home page shows a short motivational message or a Bible verse that changes every day. Administrators can turn it off in Settings › Account."
+      },
       "AUDIT": {
         "TITLE": "Audit",
         "TEXT": "In Settings › Audit, administrators see who created, changed or deleted records and settings (with the value before and after), sensitive actions in conversations and sign-in attempts, with the IP. It can be filtered and exported as CSV."

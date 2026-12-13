@@ -8,6 +8,8 @@ import { useGuidedTour } from 'dashboard/composables/useGuidedTour';
 import PainelAPI from 'dashboard/api/painel';
 import Avatar from 'next/avatar/Avatar.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
+import { useAccount } from 'dashboard/composables/useAccount';
+import DailyMessageCard from './DailyMessageCard.vue';
 
 // Home page in the style of ZPRO: greeting, what needs attention now, shortcuts and the
 // pages opened lately
@@ -18,6 +20,12 @@ const { startTour } = useGuidedTour();
 const currentUser = useMapGetter('getCurrentUser');
 const currentAccount = useMapGetter('getCurrentAccount');
 const accountId = useMapGetter('getCurrentAccountId');
+
+// The account record with its settings; the login's account list has no settings
+const { currentAccount: accountRecord } = useAccount();
+const showDailyMessage = computed(
+  () => accountRecord.value?.settings?.daily_message_enabled !== false
+);
 
 const numbers = ref(null);
 
@@ -45,43 +53,106 @@ const mainCards = computed(() => [
         key: 'INTERNAL_CHAT',
         icon: 'i-lucide-messages-square',
         color: 'bg-n-violet-9/15 text-n-violet-11',
-        to: { name: 'internal_chat_index', params: { accountId: accountId.value } },
+        to: {
+          name: 'internal_chat_index',
+          params: { accountId: accountId.value },
+        },
       },
 ]);
 
 const nowCards = computed(() => {
   if (!numbers.value) return [];
   const cards = [
-    { key: 'MY_OPEN', value: numbers.value.my_open, icon: 'i-lucide-user-check' },
-    { key: 'MY_ON_HOLD', value: numbers.value.my_on_hold, icon: 'i-lucide-circle-pause' },
+    {
+      key: 'MY_OPEN',
+      value: numbers.value.my_open,
+      icon: 'i-lucide-user-check',
+    },
+    {
+      key: 'MY_ON_HOLD',
+      value: numbers.value.my_on_hold,
+      icon: 'i-lucide-circle-pause',
+    },
     { key: 'WAITING', value: numbers.value.waiting, icon: 'i-lucide-clock' },
-    { key: 'AUTOMATION', value: numbers.value.automation, icon: 'i-lucide-bot' },
-    { key: 'RESOLVED_TODAY', value: numbers.value.resolved_today, icon: 'i-lucide-circle-check' },
+    {
+      key: 'AUTOMATION',
+      value: numbers.value.automation,
+      icon: 'i-lucide-bot',
+    },
+    {
+      key: 'RESOLVED_TODAY',
+      value: numbers.value.resolved_today,
+      icon: 'i-lucide-circle-check',
+    },
   ];
   if (!isAdmin.value) return cards;
   return [
     ...cards,
-    { key: 'OPEN_TOTAL', value: numbers.value.open_total, icon: 'i-lucide-messages-square' },
-    { key: 'ONLINE_AGENTS', value: numbers.value.online_agents, icon: 'i-lucide-users' },
-    { key: 'PAUSED_AGENTS', value: numbers.value.paused_agents, icon: 'i-lucide-coffee' },
+    {
+      key: 'OPEN_TOTAL',
+      value: numbers.value.open_total,
+      icon: 'i-lucide-messages-square',
+    },
+    {
+      key: 'ONLINE_AGENTS',
+      value: numbers.value.online_agents,
+      icon: 'i-lucide-users',
+    },
+    {
+      key: 'PAUSED_AGENTS',
+      value: numbers.value.paused_agents,
+      icon: 'i-lucide-coffee',
+    },
   ];
 });
 
 const quickLinks = computed(() => {
   const params = { accountId: accountId.value };
   const links = [
-    { key: 'CONVERSATIONS', icon: 'i-lucide-message-circle', to: { name: 'home', params } },
-    { key: 'INTERNAL_CHAT', icon: 'i-lucide-messages-square', to: { name: 'internal_chat_index', params } },
-    { key: 'CONTACTS', icon: 'i-lucide-contact', to: { name: 'contacts_dashboard_index', params } },
-    { key: 'PAINEL', icon: 'i-lucide-chart-column', to: { name: 'kz_painel', params } },
+    {
+      key: 'CONVERSATIONS',
+      icon: 'i-lucide-message-circle',
+      to: { name: 'home', params },
+    },
+    {
+      key: 'INTERNAL_CHAT',
+      icon: 'i-lucide-messages-square',
+      to: { name: 'internal_chat_index', params },
+    },
+    {
+      key: 'CONTACTS',
+      icon: 'i-lucide-contact',
+      to: { name: 'contacts_dashboard_index', params },
+    },
+    {
+      key: 'PAINEL',
+      icon: 'i-lucide-chart-column',
+      to: { name: 'kz_painel', params },
+    },
   ];
   if (!isAdmin.value) return links;
   return [
     ...links,
-    { key: 'SUPERVISION', icon: 'i-lucide-monitor-dot', to: { name: 'supervision_index', params } },
-    { key: 'REPORTS', icon: 'i-lucide-chart-spline', to: { name: 'account_overview_reports', params } },
-    { key: 'TEAMS', icon: 'i-lucide-users', to: { name: 'settings_teams_list', params } },
-    { key: 'AGENTS', icon: 'i-lucide-user-cog', to: { name: 'agent_list', params } },
+    {
+      key: 'SUPERVISION',
+      icon: 'i-lucide-monitor-dot',
+      to: { name: 'supervision_index', params },
+    },
+    {
+      key: 'REPORTS',
+      icon: 'i-lucide-chart-spline',
+      to: { name: 'account_overview_reports', params },
+    },
+    {
+      key: 'TEAMS',
+      icon: 'i-lucide-users',
+      to: { name: 'settings_teams_list', params },
+    },
+    {
+      key: 'AGENTS',
+      icon: 'i-lucide-user-cog',
+      to: { name: 'agent_list', params },
+    },
   ];
 });
 
@@ -124,7 +195,9 @@ onMounted(async () => {
               <span class="i-lucide-building-2 size-3.5" />
               {{ currentAccount.name }}
             </span>
-            <span class="px-2 py-0.5 rounded-full bg-n-teal-9/15 text-n-teal-11">
+            <span
+              class="px-2 py-0.5 rounded-full bg-n-teal-9/15 text-n-teal-11"
+            >
               {{ isAdmin ? $t('HOME.ROLE_ADMIN') : $t('HOME.ROLE_AGENT') }}
             </span>
           </div>
@@ -138,6 +211,7 @@ onMounted(async () => {
           @click="startTour"
         />
       </div>
+      <DailyMessageCard v-if="showDailyMessage" />
 
       <div class="grid gap-4 md:grid-cols-3">
         <router-link
@@ -146,7 +220,10 @@ onMounted(async () => {
           :to="card.to"
           class="flex flex-col items-center gap-2 p-6 rounded-xl bg-n-solid-1 outline outline-1 -outline-offset-1 outline-n-weak hover:outline-n-strong text-center transition-colors"
         >
-          <span class="grid place-content-center size-12 rounded-xl" :class="card.color">
+          <span
+            class="grid place-content-center size-12 rounded-xl"
+            :class="card.color"
+          >
             <span class="size-6" :class="card.icon" />
           </span>
           <span class="text-heading-3 text-n-slate-12">
@@ -215,11 +292,19 @@ onMounted(async () => {
           </h3>
           <ul class="flex flex-col gap-2.5 m-0 p-0 list-none">
             <li
-              v-for="tip in ['PAINEL', 'PAUSE', 'HOLD', 'INTERNAL_CHAT', 'SHORTCUTS']"
+              v-for="tip in [
+                'PAINEL',
+                'PAUSE',
+                'HOLD',
+                'INTERNAL_CHAT',
+                'SHORTCUTS',
+              ]"
               :key="tip"
               class="flex items-start gap-2 text-sm text-n-slate-12"
             >
-              <span class="i-lucide-check size-4 mt-0.5 flex-shrink-0 text-n-teal-11" />
+              <span
+                class="i-lucide-check size-4 mt-0.5 flex-shrink-0 text-n-teal-11"
+              />
               {{ $t(`HOME.TIPS.${tip}`) }}
             </li>
           </ul>

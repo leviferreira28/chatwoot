@@ -11,6 +11,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'DAILY_MESSAGE', area: 'TEAM', date: '2026-12-13' },
   { key: 'AUDIT', area: 'TEAM', date: '2026-12-13' },
   { key: 'CUSTOMER_LOYALTY', area: 'SERVICE', date: '2026-12-13' },
   { key: 'START_COUNTDOWN', area: 'SERVICE', date: '2026-12-13' },

@@ -21,6 +21,8 @@ module AccountKznet
     # Carteirização: for how many days a customer kept by an agent goes back to them, and
     # whether agents (not only administrators) may keep customers
     store_accessor :settings, :loyalty_days, :agents_mark_loyalty
+    # Whether the home page shows the message of the day (on unless false)
+    store_accessor :settings, :daily_message_enabled
 
     has_many :team_holidays, dependent: :destroy_async
     has_many :call_logs, dependent: :destroy_async

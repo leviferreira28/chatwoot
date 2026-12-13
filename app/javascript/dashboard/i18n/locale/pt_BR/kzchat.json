@@ -428,5 +428,148 @@
         "not_confirmed": "Conta não confirmada"
       }
     }
+  },
+  "DAILY_MESSAGE": {
+    "TITLE": "Mensagem do dia",
+    "SETTING_TITLE": "Mensagem do dia na página inicial",
+    "SETTING_NOTE": "Mostra a todos uma mensagem curta de motivação ou um versículo bíblico, que muda a cada dia.",
+    "SAVED": "Mensagem do dia salva",
+    "ERROR": "Não foi possível salvar",
+    "MESSAGES": {
+      "M01": {
+        "TEXT": "Cada cliente atendido com paciência é um problema a menos no mundo de alguém."
+      },
+      "M02": {
+        "TEXT": "Tudo posso naquele que me fortalece.",
+        "SOURCE": "Filipenses 4:13"
+      },
+      "M03": {
+        "TEXT": "Um bom atendimento começa com um bom-dia sincero."
+      },
+      "M04": {
+        "TEXT": "Não é sobre fazer tudo hoje, é sobre fazer bem o que está na sua frente."
+      },
+      "M05": {
+        "TEXT": "Entregue ao Senhor o seu caminho, confie nele, e ele agirá.",
+        "SOURCE": "Salmos 37:5"
+      },
+      "M06": {
+        "TEXT": "Escutar com atenção resolve metade do problema."
+      },
+      "M07": {
+        "TEXT": "A resposta branda desvia a ira, mas a palavra dura desperta o furor.",
+        "SOURCE": "Provérbios 15:1"
+      },
+      "M08": {
+        "TEXT": "Dias difíceis também passam. Respire, organize e siga."
+      },
+      "M09": {
+        "TEXT": "Trabalhar em equipe é saber que ninguém precisa carregar tudo sozinho."
+      },
+      "M10": {
+        "TEXT": "Tudo o que fizerem, façam de todo o coração.",
+        "SOURCE": "Colossenses 3:23"
+      },
+      "M11": {
+        "TEXT": "Gentileza não custa nada e faz o dia de alguém."
+      },
+      "M12": {
+        "TEXT": "O cliente nem sempre lembra o que você disse, mas lembra como se sentiu."
+      },
+      "M13": {
+        "TEXT": "Este é o dia que o Senhor fez; alegremo-nos e exultemos nele.",
+        "SOURCE": "Salmos 118:24"
+      },
+      "M14": {
+        "TEXT": "Pequenos avanços todos os dias viram grandes resultados."
+      },
+      "M15": {
+        "TEXT": "Quando não souber, pergunte. Quando souber, ensine."
+      },
+      "M16": {
+        "TEXT": "Não se canse de fazer o bem, porque no tempo certo colheremos.",
+        "SOURCE": "Gálatas 6:9"
+      },
+      "M17": {
+        "TEXT": "Um problema bem explicado já está meio resolvido."
+      },
+      "M18": {
+        "TEXT": "Seja a pessoa que você gostaria que te atendesse."
+      },
+      "M19": {
+        "TEXT": "Sejam fortes e corajosos; não temam, porque o Senhor está com vocês.",
+        "SOURCE": "Josué 1:9"
+      },
+      "M20": {
+        "TEXT": "Sorria na voz: o cliente percebe, mesmo pelo WhatsApp."
+      },
+      "M21": {
+        "TEXT": "Errou? Corrija, aprenda e siga em frente."
+      },
+      "M22": {
+        "TEXT": "Alegrem-se na esperança, sejam pacientes na tribulação e perseverem na oração.",
+        "SOURCE": "Romanos 12:12"
+      },
+      "M23": {
+        "TEXT": "A pressa resolve rápido; o cuidado resolve de vez."
+      },
+      "M24": {
+        "TEXT": "Cada \"obrigado\" que você recebe hoje foi conquistado com seu esforço."
+      },
+      "M25": {
+        "TEXT": "O Senhor é o meu pastor; nada me faltará.",
+        "SOURCE": "Salmos 23:1"
+      },
+      "M26": {
+        "TEXT": "Foco no que depende de você. O resto, a gente resolve junto."
+      },
+      "M27": {
+        "TEXT": "Clareza evita retrabalho: confirme, anote, registre."
+      },
+      "M28": {
+        "TEXT": "O amor é paciente, o amor é bondoso.",
+        "SOURCE": "1 Coríntios 13:4"
+      },
+      "M29": {
+        "TEXT": "Um time unido atende melhor do que mil scripts."
+      },
+      "M30": {
+        "TEXT": "Hoje é uma nova chance de fazer diferente e melhor."
+      },
+      "M31": {
+        "TEXT": "Lancem sobre ele toda a ansiedade, porque ele cuida de vocês.",
+        "SOURCE": "1 Pedro 5:7"
+      },
+      "M32": {
+        "TEXT": "Empatia é entender o problema do outro como se fosse seu."
+      },
+      "M33": {
+        "TEXT": "Não deixe para depois o retorno que você prometeu."
+      },
+      "M34": {
+        "TEXT": "Façam aos outros o que vocês querem que eles façam a vocês.",
+        "SOURCE": "Mateus 7:12"
+      },
+      "M35": {
+        "TEXT": "Calma e conhecimento resolvem quase tudo."
+      },
+      "M36": {
+        "TEXT": "Comemore as pequenas vitórias do dia."
+      },
+      "M37": {
+        "TEXT": "A alegria do Senhor é a nossa força.",
+        "SOURCE": "Neemias 8:10"
+      },
+      "M38": {
+        "TEXT": "Cada atendimento é uma oportunidade de fazer o cliente confiar mais na gente."
+      },
+      "M39": {
+        "TEXT": "Peça ajuda sem medo: ninguém sabe tudo."
+      },
+      "M40": {
+        "TEXT": "O choro pode durar uma noite, mas a alegria vem pela manhã.",
+        "SOURCE": "Salmos 30:5"
+      }
+    }
   }
 }

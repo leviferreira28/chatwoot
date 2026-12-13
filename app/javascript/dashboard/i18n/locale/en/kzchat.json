@@ -428,5 +428,148 @@
         "not_confirmed": "Account not confirmed"
       }
     }
+  },
+  "DAILY_MESSAGE": {
+    "TITLE": "Message of the day",
+    "SETTING_TITLE": "Message of the day on the home page",
+    "SETTING_NOTE": "Shows everyone a short motivational message or a Bible verse that changes every day.",
+    "SAVED": "Message of the day saved",
+    "ERROR": "Could not save",
+    "MESSAGES": {
+      "M01": {
+        "TEXT": "Every customer helped with patience is one less problem in someone's world."
+      },
+      "M02": {
+        "TEXT": "I can do all things through him who strengthens me.",
+        "SOURCE": "Philippians 4:13"
+      },
+      "M03": {
+        "TEXT": "Good service starts with a sincere good morning."
+      },
+      "M04": {
+        "TEXT": "It's not about doing everything today, it's about doing well what's in front of you."
+      },
+      "M05": {
+        "TEXT": "Commit your way to the Lord, trust in him, and he will act.",
+        "SOURCE": "Psalm 37:5"
+      },
+      "M06": {
+        "TEXT": "Listening carefully solves half of the problem."
+      },
+      "M07": {
+        "TEXT": "A gentle answer turns away wrath, but a harsh word stirs up anger.",
+        "SOURCE": "Proverbs 15:1"
+      },
+      "M08": {
+        "TEXT": "Hard days pass too. Breathe, get organized and keep going."
+      },
+      "M09": {
+        "TEXT": "Teamwork means nobody has to carry everything alone."
+      },
+      "M10": {
+        "TEXT": "Whatever you do, work at it with all your heart.",
+        "SOURCE": "Colossians 3:23"
+      },
+      "M11": {
+        "TEXT": "Kindness costs nothing and makes someone's day."
+      },
+      "M12": {
+        "TEXT": "Customers may forget what you said, but they remember how they felt."
+      },
+      "M13": {
+        "TEXT": "This is the day the Lord has made; let us rejoice and be glad in it.",
+        "SOURCE": "Psalm 118:24"
+      },
+      "M14": {
+        "TEXT": "Small steps every day become big results."
+      },
+      "M15": {
+        "TEXT": "When you don't know, ask. When you know, teach."
+      },
+      "M16": {
+        "TEXT": "Let us not grow weary of doing good, for in due season we will reap.",
+        "SOURCE": "Galatians 6:9"
+      },
+      "M17": {
+        "TEXT": "A well-explained problem is already half solved."
+      },
+      "M18": {
+        "TEXT": "Be the person you would like to be helped by."
+      },
+      "M19": {
+        "TEXT": "Be strong and courageous; do not be afraid, for the Lord is with you.",
+        "SOURCE": "Joshua 1:9"
+      },
+      "M20": {
+        "TEXT": "Smile in your words: customers notice, even on WhatsApp."
+      },
+      "M21": {
+        "TEXT": "Made a mistake? Fix it, learn and move on."
+      },
+      "M22": {
+        "TEXT": "Rejoice in hope, be patient in trouble, keep on praying.",
+        "SOURCE": "Romans 12:12"
+      },
+      "M23": {
+        "TEXT": "Hurry solves it fast; care solves it for good."
+      },
+      "M24": {
+        "TEXT": "Every thank-you you get today was earned by your effort."
+      },
+      "M25": {
+        "TEXT": "The Lord is my shepherd; I shall not want.",
+        "SOURCE": "Psalm 23:1"
+      },
+      "M26": {
+        "TEXT": "Focus on what depends on you. The rest we solve together."
+      },
+      "M27": {
+        "TEXT": "Clarity avoids rework: confirm, take notes, record it."
+      },
+      "M28": {
+        "TEXT": "Love is patient, love is kind.",
+        "SOURCE": "1 Corinthians 13:4"
+      },
+      "M29": {
+        "TEXT": "A united team serves better than a thousand scripts."
+      },
+      "M30": {
+        "TEXT": "Today is a new chance to do things differently and better."
+      },
+      "M31": {
+        "TEXT": "Cast all your anxiety on him, because he cares for you.",
+        "SOURCE": "1 Peter 5:7"
+      },
+      "M32": {
+        "TEXT": "Empathy is seeing the other person's problem as if it were yours."
+      },
+      "M33": {
+        "TEXT": "Don't put off the follow-up you promised."
+      },
+      "M34": {
+        "TEXT": "Do to others what you would have them do to you.",
+        "SOURCE": "Matthew 7:12"
+      },
+      "M35": {
+        "TEXT": "Calm and knowledge solve almost everything."
+      },
+      "M36": {
+        "TEXT": "Celebrate the small wins of the day."
+      },
+      "M37": {
+        "TEXT": "The joy of the Lord is our strength.",
+        "SOURCE": "Nehemiah 8:10"
+      },
+      "M38": {
+        "TEXT": "Every conversation is a chance to make the customer trust us more."
+      },
+      "M39": {
+        "TEXT": "Ask for help without fear: nobody knows everything."
+      },
+      "M40": {
+        "TEXT": "Weeping may last for a night, but joy comes in the morning.",
+        "SOURCE": "Psalm 30:5"
+      }
+    }
   }
 }
