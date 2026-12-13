@@ -22,6 +22,7 @@ const audioAlert = ref('');
 const playAudioWhenTabIsInactive = ref(false);
 const alertIfUnreadConversationExist = ref(false);
 const alertTone = ref('ding');
+const alertVolume = ref(100);
 const audioAlertConditions = ref([]);
 const i18nKeyPrefix = 'PROFILE_SETTINGS.FORM.AUDIO_NOTIFICATIONS_SECTION';
 
@@ -47,6 +48,7 @@ const initializeNotificationUISettings = newUISettings => {
     },
   ];
   alertTone.value = updatedUISettings.notificationTone || 'ding';
+  alertVolume.value = updatedUISettings.notificationVolume ?? 100;
 };
 
 watch(
@@ -87,14 +89,22 @@ const handleAudioAlertConditions = (id, value) => {
 const handleAudioToneChange = value => {
   handleAudioConfigChange({ notification_tone: value });
 };
+const handleVolumeChange = async value => {
+  alertVolume.value = value;
+  await updateUISettings({ notification_volume: value });
+  initializeAudioAlerts(currentUser.value);
+  useAlert(t('PROFILE_SETTINGS.FORM.API.UPDATE_SUCCESS'));
+};
 </script>
 
 <template>
   <div id="profile-settings-notifications" class="flex flex-col gap-6">
     <AudioAlertTone
       :value="alertTone"
+      :volume="alertVolume"
       :label="$t(`${i18nKeyPrefix}.DEFAULT_TONE.TITLE`)"
       @change="handleAudioToneChange"
+      @volume="handleVolumeChange"
     />
 
     <AudioAlertEvent

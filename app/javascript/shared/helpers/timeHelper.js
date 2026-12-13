@@ -9,6 +9,20 @@ import {
   differenceInDays,
 } from 'date-fns';
 
+// KzNet: dates in the Brazilian way (13/12, 21:39) wherever the screens ask for the
+// American one (Dec 13, 9:39 PM), in the dashboard and in the widget
+const BRAZILIAN_PATTERNS = {
+  'h:mm a': 'HH:mm',
+  'LLL d, h:mm a': 'dd/MM, HH:mm',
+  'LLL d y, h:mm a': 'dd/MM/yyyy, HH:mm',
+  'LLL d yyyy, h:mm a': 'dd/MM/yyyy, HH:mm',
+  'LLL d, yyyy hh:mm a': 'dd/MM/yyyy, HH:mm',
+  'LLL d, yyyy': 'dd/MM/yyyy',
+  'MMM d, yyyy': 'dd/MM/yyyy',
+  'MMM d': 'dd/MM',
+};
+const brazilian = pattern => BRAZILIAN_PATTERNS[pattern] || pattern;
+
 /**
  * Formats a Unix timestamp into a human-readable time format.
  * @param {number} time - Unix timestamp.
@@ -17,7 +31,7 @@ import {
  */
 export const messageStamp = (time, dateFormat = 'h:mm a') => {
   const unixTime = fromUnixTime(time);
-  return format(unixTime, dateFormat);
+  return format(unixTime, brazilian(dateFormat));
 };
 
 /**
@@ -29,9 +43,9 @@ export const messageStamp = (time, dateFormat = 'h:mm a') => {
 export const messageTimestamp = (time, dateFormat = 'MMM d, yyyy') => {
   const messageTime = fromUnixTime(time);
   const now = new Date();
-  const messageDate = format(messageTime, dateFormat);
+  const messageDate = format(messageTime, brazilian(dateFormat));
   if (!isSameYear(messageTime, now)) {
-    return format(messageTime, 'LLL d y, h:mm a');
+    return format(messageTime, brazilian('LLL d y, h:mm a'));
   }
   return messageDate;
 };
@@ -46,10 +60,10 @@ export const messageTimestamp = (time, dateFormat = 'MMM d, yyyy') => {
  */
 export const relativeDayTimestamp = (time, yesterdayLabel) => {
   const date = fromUnixTime(time);
-  if (isToday(date)) return format(date, 'h:mm a');
+  if (isToday(date)) return format(date, brazilian('h:mm a'));
   if (isYesterday(date)) return yesterdayLabel;
-  if (isThisYear(date)) return format(date, 'MMM d');
-  return format(date, 'MMM d, yyyy');
+  if (isThisYear(date)) return format(date, brazilian('MMM d'));
+  return format(date, brazilian('MMM d, yyyy'));
 };
 
 /**
@@ -70,7 +84,7 @@ export const dynamicTime = time => {
  */
 export const dateFormat = (time, df = 'MMM d, yyyy') => {
   const unixTime = fromUnixTime(time);
-  return format(unixTime, df);
+  return format(unixTime, brazilian(df));
 };
 
 /**

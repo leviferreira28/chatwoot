@@ -1459,7 +1459,7 @@
           "SCORE": "Sends to the agent with the fewest points of the day: each open conversation is worth 1 point and each conversation resolved today is worth 2 points.",
           "LEAST_BUSY": "Sends to the agent with the fewest open conversations right now, in every inbox. Conversations on hold do not count.",
           "BALANCED": "Sends to whoever received the fewest conversations from this inbox today, so everyone ends the day with similar numbers. Ties go to the least busy.",
-          "WEIGHTED": "Like balanced, but each agent receives in proportion to their weight in the team (Teams › Agents): weight 2 receives twice as many as weight 1."
+          "WEIGHTED": "Like balanced, but each agent receives in proportion to their weight in the team (Administration › Teams › edit the team › Agents): weight 2 receives twice as many as weight 1."
         }
       },
       "RESPONSE_TIMEOUT": "Time limit to start the conversation (minutes)",

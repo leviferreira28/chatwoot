@@ -26,7 +26,9 @@ export const SIDEBAR_SECTIONS = [
   {
     key: 'MANAGEMENT',
     color: 'bg-n-amber-9',
-    groups: [{ items: ['Supervision', 'Reports', 'Campaigns'] }],
+    groups: [
+      { items: ['Supervision', 'Reports', 'Settings Audit Logs', 'Campaigns'] },
+    ],
   },
   {
     key: 'MESSAGES',
@@ -92,7 +94,6 @@ export const SIDEBAR_SECTIONS = [
           'Settings Integrations',
           'Settings Data',
           'Settings Security',
-          'Settings Audit Logs',
           'Settings Billing',
           'Portals',
         ],

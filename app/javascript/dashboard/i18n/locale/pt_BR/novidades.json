@@ -17,15 +17,15 @@
     "ENTRIES": {
       "DAILY_MESSAGE": {
         "TITLE": "Mensagem do dia",
-        "TEXT": "A página inicial mostra uma mensagem curta de motivação ou um versículo bíblico, que muda a cada dia. O administrador pode desligar em Configurações › Conta."
+        "TEXT": "A página inicial mostra uma mensagem curta de motivação ou um versículo bíblico, que muda a cada dia. O administrador pode desligar em Configuração › Conta."
       },
       "AUDIT": {
         "TITLE": "Auditoria",
-        "TEXT": "Em Configurações › Auditoria, o administrador vê quem criou, alterou ou excluiu cadastros e configurações (com o valor antes e depois), as ações sensíveis nos atendimentos e as tentativas de acesso, com IP. Dá para filtrar e exportar em CSV."
+        "TEXT": "Em Gestão › Auditoria, o administrador vê quem criou, alterou ou excluiu cadastros e configurações (com o valor antes e depois), as ações sensíveis nos atendimentos e as tentativas de acesso, com IP. Dá para filtrar e exportar em CSV."
       },
       "CUSTOMER_LOYALTY": {
         "TITLE": "Fidelizar cliente (carteirização)",
-        "TEXT": "No menu ⋮ do atendimento, Fidelizar cliente faz o cliente voltar direto para o mesmo atendente quando chamar de novo, pelo período definido em Configurações › Fluxo de conversa. O administrador escolhe se os atendentes podem usar."
+        "TEXT": "No menu ⋮ do atendimento, Fidelizar cliente faz o cliente voltar direto para o mesmo atendente quando chamar de novo, pelo período definido em Automação & IA › Fluxo de Conversa. O administrador escolhe se os atendentes podem usar."
       },
       "START_COUNTDOWN": {
         "TITLE": "Contagem para iniciar",
@@ -61,7 +61,7 @@
       },
       "HEADER_LAYOUT": {
         "TITLE": "Cabeçalho da conversa reorganizado",
-        "TEXT": "Buscar, Ligar, Transferir e Resolver ficam à vista. O resto está no ⋮, na ordem de uso: Atribuir a mim, Devolver para o time, Enviar para o robô, Agendar mensagem, Adiar, Adicionar colega e, por último, Ajuda."
+        "TEXT": "Buscar, Ligar, Transferir, Devolver para o time e Resolver ficam à vista. O resto está no ⋮, na ordem de uso: Atribuir a mim, Enviar para o robô, Agendar mensagem, Pôr em espera, Suspender até…, Adicionar colega e, por último, Ajuda."
       },
       "WINDOW_TIMER": {
         "TITLE": "Contador da janela de 24h",
@@ -88,7 +88,7 @@
         "TEXT": "Devolver para o time ou para o robô, transferir de canal, agendar mensagem, mensagem interativa, encaminhar e, em cada mensagem, fixar, favoritar, reagir e perguntar à IA."
       },
       "HOLD": {
-        "TITLE": "Adiar atendimento",
+        "TITLE": "Pôr atendimento em espera",
         "TEXT": "Coloca a conversa em espera com um motivo. O card mostra o ícone de pausa até ela ser retomada."
       },
       "INTERACTIVE_VIEW": {
@@ -125,7 +125,7 @@
       },
       "NINTH_DIGIT": {
         "TITLE": "Filtro do 9º dígito",
-        "TEXT": "Ligado em Configurações da conta: ao iniciar conversa, celulares de DDD 31 em diante ficam sem o 9 a mais, como o WhatsApp os conhece. O atendente vê o aviso e pode manter o número original. As ligações continuam com o 9."
+        "TEXT": "Ligado em Configuração › Conta: ao iniciar conversa, celulares de DDD 31 em diante ficam sem o 9 a mais, como o WhatsApp os conhece. O atendente vê o aviso e pode manter o número original. As ligações continuam com o 9."
       },
       "HYBRID_OFFICIAL_ONLY": {
         "TITLE": "No híbrido, só a oficial inicia conversas",
@@ -217,7 +217,7 @@
       },
       "STANDARD_MESSAGES": {
         "TITLE": "Mensagens padrão",
-        "TEXT": "Em Configurações › Mensagens padrão ficam a saudação, a mensagem de encerramento e as lojas, com {'{'}saudacao{'}'}, {'{'}nome_cliente{'}'} e {'{'}nome_atendente{'}'}."
+        "TEXT": "Em Mensagens › Mensagens padrão ficam a saudação, a mensagem de encerramento e as lojas, com {'{'}saudacao{'}'}, {'{'}nome_cliente{'}'} e {'{'}nome_atendente{'}'}."
       },
       "COMPOSER_MENU": {
         "TITLE": "⋮ na caixa de resposta",
@@ -229,7 +229,7 @@
       },
       "AGENT_IMPORT": {
         "TITLE": "Importar agentes por planilha",
-        "TEXT": "Em Agentes, baixe o modelo, preencha (nome, e-mail, perfil e times) e importe. Cada linha é conferida antes, e todos recebem o convite."
+        "TEXT": "Em Administração › Agentes, baixe o modelo, preencha (nome, e-mail, perfil e times) e importe. Cada linha é conferida antes, e todos recebem o convite."
       },
       "CHANNELS_MENU": {
         "TITLE": "Um só menu Canais",
@@ -273,7 +273,7 @@
       },
       "AGENT_CLOSE_MODES": {
         "TITLE": "Tipos de encerramento por atendente",
-        "TEXT": "O administrador escolhe em Fluxo de conversas quais tipos de encerramento (Encerrar, com despedida, direto) os atendentes podem usar."
+        "TEXT": "O administrador escolhe em Automação & IA › Fluxo de Conversa quais tipos de encerramento (Encerrar, com despedida, direto) os atendentes podem usar."
       },
       "REACTION_BUBBLE": {
         "TITLE": "Reação na própria mensagem",

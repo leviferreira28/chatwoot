@@ -696,6 +696,7 @@
       "ASSIGNED_TO_ME": "Conversation assigned to you",
       "ASSIGN_ERROR": "Could not assign",
       "HOLD": "Put on hold",
+      "SNOOZE": "Snooze until…",
       "COLLEAGUES": "Add colleague",
       "HELP": "Help",
       "CALLBACK": "Flag pending return"
@@ -905,7 +906,7 @@
     "BUTTON": "Put this conversation on hold",
     "TITLE": "Put conversation on hold",
     "DESCRIPTION": "The conversation stays with you but stops counting toward your limit, so you can receive others. It's back to normal when the customer replies.",
-    "CONFIRM": "Hold",
+    "CONFIRM": "Put on hold",
     "OTHER_PLACEHOLDER": "Describe the reason",
     "STARTED": "Conversation on hold",
     "RESUMED": "Conversation resumed",

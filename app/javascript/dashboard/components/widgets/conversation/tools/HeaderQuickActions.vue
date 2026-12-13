@@ -3,9 +3,11 @@ import { computed, ref } from 'vue';
 import SoftphoneCallButton from 'dashboard/components-next/softphone/SoftphoneCallButton.vue';
 import TransferConversationDialog from '../TransferConversationDialog.vue';
 import ConversationMessageSearch from './ConversationMessageSearch.vue';
+import { useConversationQueueActions } from 'dashboard/composables/useConversationQueueActions';
 
 // Shortcuts of the conversation header, in the order of the conversation: search the
-// messages, call the customer and transfer. The less used ones are in the ⋮ menu
+// messages, call the customer, transfer and return to the team's queue. The less used
+// ones are in the ⋮ menu
 const props = defineProps({
   conversation: { type: Object, required: true },
 });
@@ -14,6 +16,11 @@ const transferRef = ref(null);
 const showSearch = ref(false);
 
 const isOpen = computed(() => props.conversation.status !== 'resolved');
+const { returnToQueue } = useConversationQueueActions();
+// Same rule as the ⋮ menu: an open conversation someone is handling
+const canReturn = computed(
+  () => isOpen.value && Boolean(props.conversation.meta?.assignee)
+);
 const customerPhone = computed(
   () => props.conversation.meta?.sender?.phone_number || ''
 );
@@ -46,6 +53,16 @@ const customerPhone = computed(
       @click="transferRef.open()"
     >
       <span class="size-4 i-lucide-arrow-left-right" />
+    </button>
+    <button
+      v-if="canReturn"
+      v-tooltip.bottom="$t('HEADER_QUICK_ACTIONS.RETURN_TO_QUEUE')"
+      type="button"
+      class="grid place-content-center size-8 rounded-lg text-n-slate-11 hover:text-n-slate-12 hover:bg-n-alpha-2"
+      :aria-label="$t('HEADER_QUICK_ACTIONS.RETURN_TO_QUEUE')"
+      @click="returnToQueue(conversation)"
+    >
+      <span class="size-4 i-lucide-undo-2" />
     </button>
     <ConversationMessageSearch
       v-if="showSearch"

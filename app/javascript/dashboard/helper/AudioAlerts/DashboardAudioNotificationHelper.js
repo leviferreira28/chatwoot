@@ -17,6 +17,8 @@ const NOTIFICATION_TIME = 30000;
 const ALERT_DURATION = 10000;
 const ALERT_PATH_PREFIX = '/audio/dashboard/';
 const DEFAULT_TONE = 'ding';
+// Volume of the alerts, 0 to 100, chosen in the profile (notification_volume)
+const DEFAULT_VOLUME = 100;
 const DEFAULT_ALERT_TYPE = ['none'];
 
 export class DashboardAudioNotificationHelper {
@@ -37,6 +39,7 @@ export class DashboardAudioNotificationHelper {
     this.audioConfig = {
       audio: null,
       tone: DEFAULT_TONE,
+      volume: DEFAULT_VOLUME,
       hasSentSoundPermissionsRequest: false,
     };
 
@@ -46,6 +49,7 @@ export class DashboardAudioNotificationHelper {
   intializeAudio = () => {
     const resourceUrl = `${ALERT_PATH_PREFIX}${this.audioConfig.tone}.mp3`;
     this.audioConfig.audio = new Audio(resourceUrl);
+    this.audioConfig.audio.volume = this.audioConfig.volume / 100;
     return this.audioConfig.audio.load();
   };
 
@@ -72,6 +76,7 @@ export class DashboardAudioNotificationHelper {
     alertIfUnreadConversationExist,
     audioAlertType = DEFAULT_ALERT_TYPE,
     audioAlertTone = DEFAULT_TONE,
+    audioAlertVolume = DEFAULT_VOLUME,
   }) => {
     this.notificationConfig = {
       ...this.notificationConfig,
@@ -86,10 +91,13 @@ export class DashboardAudioNotificationHelper {
     this.audioConfig = {
       ...this.audioConfig,
       tone: audioAlertTone,
+      volume: audioAlertVolume,
     };
 
     if (!this.audioConfig.audio || previousAudioTone !== audioAlertTone) {
       this.intializeAudio();
+    } else {
+      this.audioConfig.audio.volume = audioAlertVolume / 100;
     }
 
     initFaviconSwitcher();

@@ -10,7 +10,7 @@ class Captain::AskAboutMessageService < Captain::BaseTaskService
       feature: 'editor',
       messages: [
         { role: 'system', content: system_prompt },
-        { role: 'user', content: "#{formatted_conversation}\n\nMensagem: #{message.content}\n\nPergunta do atendente: #{question}" }
+        { role: 'user', content: "#{formatted_conversation}\n\nMensagem: #{message.content_for_llm}\n\nPergunta do atendente: #{question}" }
       ]
     )
   end

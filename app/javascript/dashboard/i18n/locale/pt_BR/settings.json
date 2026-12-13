@@ -146,7 +146,9 @@
           "CONDITION_TWO": "Enviar alertas a cada 30 segundos até que todas as conversas atribuídas sejam lidas"
         },
         "SOUND_PERMISSION_ERROR": "A reprodução automática está desativada no seu navegador. Para ouvir alertas automaticamente, habilite a permissão de som nas configurações do seu navegador ou interaja com a página.",
-        "READ_MORE": "Saiba mais"
+        "READ_MORE": "Saiba mais",
+        "VOLUME": "Volume das notificações",
+        "VOLUME_VALUE": "{value}%"
       },
       "EMAIL_NOTIFICATIONS_SECTION": {
         "TITLE": "Notificações por e-mail",
@@ -1065,7 +1067,7 @@
         "DESCRIPTION": "Gerencie a carga de trabalho dos agentes.",
         "FEATURES": [
           "Defina o número máximo de conversas por caixa de entrada",
-          "Criar exceções com base em rótulos e tempo",
+          "Criar exceções com base em etiquetas e tempo",
           "Adicione agentes a uma política - uma política por agente"
         ]
       }
@@ -1283,7 +1285,7 @@
           "LABEL": "Regras de exclusão",
           "DESCRIPTION": "Conversas que atendam às seguintes condições não serão contabilizadas na capacidade do agente",
           "TAGS": {
-            "LABEL": "Excluir conversas marcadas com rótulos específicos",
+            "LABEL": "Excluir conversas marcadas com etiquetas específicas",
             "ADD_TAG": "adicionar etiqueta",
             "DROPDOWN": {
               "SEARCH_PLACEHOLDER": "Pesquise e selecione etiquetas para adicionar"

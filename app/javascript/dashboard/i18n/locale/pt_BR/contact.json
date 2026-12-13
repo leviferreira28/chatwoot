@@ -573,10 +573,10 @@
     "LOAD_MORE": "Carregar mais"
   },
   "CONTACTS_BULK_ACTIONS": {
-    "ASSIGN_LABELS": "Atribuir rótulo",
-    "REMOVE_LABELS": "Remover Etiquetas",
-    "ASSIGN_LABELS_SUCCESS": "Rótulos atribuídos com sucesso.",
-    "ASSIGN_LABELS_FAILED": "Falha ao atribuir etiquetas",
+    "ASSIGN_LABELS": "Adicionar etiquetas",
+    "REMOVE_LABELS": "Remover etiquetas",
+    "ASSIGN_LABELS_SUCCESS": "Etiquetas adicionadas com sucesso.",
+    "ASSIGN_LABELS_FAILED": "Falha ao adicionar etiquetas",
     "REMOVE_LABELS_SUCCESS": "Etiquetas removidas com sucesso.",
     "REMOVE_LABELS_FAILED": "Falha ao remover etiquetas",
     "DESCRIPTION": "Selecione as etiquetas que deseja adicionar aos contatos selecionados.",

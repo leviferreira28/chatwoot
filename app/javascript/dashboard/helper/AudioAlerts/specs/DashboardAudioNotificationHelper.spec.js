@@ -169,3 +169,30 @@ describe('dashboard bot handoff alerts', () => {
     }
   );
 });
+
+describe('alert volume', () => {
+  afterEach(() => {
+    vi.clearAllTimers();
+    vi.restoreAllMocks();
+  });
+
+  it('plays the alert at the volume chosen in the profile', () => {
+    vi.spyOn(window.HTMLMediaElement.prototype, 'load').mockImplementation(
+      () => {}
+    );
+    const helper = new DashboardAudioNotificationHelper({});
+    helper.set({
+      currentUser: { id: 7 },
+      audioAlertType: 'none',
+      audioAlertVolume: 40,
+    });
+    expect(helper.audioConfig.audio.volume).toBeCloseTo(0.4);
+
+    helper.set({
+      currentUser: { id: 7 },
+      audioAlertType: 'none',
+      audioAlertVolume: 100,
+    });
+    expect(helper.audioConfig.audio.volume).toBe(1);
+  });
+});

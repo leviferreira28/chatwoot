@@ -101,6 +101,12 @@ export default {
     messageContent() {
       return this.message.content;
     },
+    // Audio already transcribed: the copilot reads the transcription
+    hasTranscription() {
+      return (this.message.attachments || []).some(attachment =>
+        Boolean(attachment.transcribed_text ?? attachment.transcribedText)
+      );
+    },
     contentAttributes() {
       return useSnakeCase(
         this.message.content_attributes ?? this.message.contentAttributes
@@ -348,7 +354,7 @@ export default {
             @click.stop="markMessage('star', !isStarredMessage)"
           />
           <MenuItem
-            v-if="messageContent"
+            v-if="messageContent || hasTranscription"
             :option="{
               iconClass: 'i-ph-sparkle',
               label: $t('CONVERSATION_TOOLS.MESSAGE.ASK_AI'),

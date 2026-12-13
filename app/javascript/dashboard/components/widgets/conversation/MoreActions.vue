@@ -16,6 +16,8 @@ import { useGuidedTour } from 'dashboard/composables/useGuidedTour';
 import { useCustomerLoyalty } from 'dashboard/composables/useCustomerLoyalty';
 
 import { conversationCallback } from 'dashboard/helper/conversationCallback';
+import { openCommandBar } from 'dashboard/modules/command-bar/openCommandBar';
+import { SNOOZE_CONVERSATION_PAGE } from 'dashboard/modules/command-bar/commands';
 import {
   CMD_MUTE_CONVERSATION,
   CMD_SEND_TRANSCRIPT,
@@ -104,6 +106,16 @@ const toolMenuItems = computed(() => {
         'i-lucide-circle-pause',
         t('CONVERSATION_TOOLS.MENU.HOLD'),
         CONVERSATION_TOOLS.HOLD
+      )
+    );
+  }
+  // Snooze (Chatwoot): leaves the open list until the chosen time or the customer's reply
+  if (currentChat.value.status === 'open') {
+    items.push(
+      item(
+        'i-lucide-alarm-clock-minus',
+        t('CONVERSATION_TOOLS.MENU.SNOOZE'),
+        'snooze'
       )
     );
   }
@@ -252,6 +264,8 @@ const handleActionClick = ({ action }) => {
     toggleEmailModal();
   } else if (action === 'auto_translate') {
     toggleAutoTranslate();
+  } else if (action === 'snooze') {
+    openCommandBar({ page: SNOOZE_CONVERSATION_PAGE });
   } else if (action === 'return_to_queue') {
     returnToQueue(currentChat.value);
   } else if (action === 'loyalty') {

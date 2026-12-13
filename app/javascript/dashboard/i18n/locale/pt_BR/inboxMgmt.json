@@ -1459,7 +1459,7 @@
           "SCORE": "Envia para o atendente com menos pontos no dia: cada conversa em andamento vale 1 ponto e cada conversa resolvida hoje vale 2 pontos.",
           "LEAST_BUSY": "Envia para o atendente com menos atendimentos abertos agora, em todas as caixas. Atendimentos adiados não contam.",
           "BALANCED": "Envia para quem recebeu menos atendimentos desta caixa hoje, para todos terminarem o dia com quantidades parecidas. Empate vai para o menos ocupado.",
-          "WEIGHTED": "Como o balanceado, mas cada atendente recebe na proporção do peso definido no time (Times › Agentes): peso 2 recebe o dobro do peso 1."
+          "WEIGHTED": "Como o balanceado, mas cada atendente recebe na proporção do peso definido no time (Administração › Times › editar o time › Agentes): peso 2 recebe o dobro do peso 1."
         }
       },
       "RESPONSE_TIMEOUT": "Tempo limite para iniciar o atendimento (minutos)",

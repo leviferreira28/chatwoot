@@ -17,15 +17,15 @@
     "ENTRIES": {
       "DAILY_MESSAGE": {
         "TITLE": "Message of the day",
-        "TEXT": "The home page shows a short motivational message or a Bible verse that changes every day. Administrators can turn it off in Settings › Account."
+        "TEXT": "The home page shows a short motivational message or a Bible verse that changes every day. Administrators can turn it off in Setup › Account."
       },
       "AUDIT": {
         "TITLE": "Audit",
-        "TEXT": "In Settings › Audit, administrators see who created, changed or deleted records and settings (with the value before and after), sensitive actions in conversations and sign-in attempts, with the IP. It can be filtered and exported as CSV."
+        "TEXT": "In Management › Audit, administrators see who created, changed or deleted records and settings (with the value before and after), sensitive actions in conversations and sign-in attempts, with the IP. It can be filtered and exported as CSV."
       },
       "CUSTOMER_LOYALTY": {
         "TITLE": "Keep this customer",
-        "TEXT": "In the conversation's ⋮ menu, Keep this customer sends the customer straight back to the same agent when they write again, for the period set in Settings › Conversation workflow. The administrator chooses whether agents can use it."
+        "TEXT": "In the conversation's ⋮ menu, Keep this customer sends the customer straight back to the same agent when they write again, for the period set in Automation & AI › Conversation workflow. The administrator chooses whether agents can use it."
       },
       "START_COUNTDOWN": {
         "TITLE": "Countdown to start",
@@ -61,7 +61,7 @@
       },
       "HEADER_LAYOUT": {
         "TITLE": "Conversation header reorganized",
-        "TEXT": "Search, Call, Transfer and Resolve stay visible. Everything else is in the ⋮ menu, in order of use, with Help last."
+        "TEXT": "Search, Call, Transfer, Return to the team and Resolve stay visible. Everything else is in the ⋮ menu, in order of use, with Help last."
       },
       "WINDOW_TIMER": {
         "TITLE": "24 hour window countdown",
@@ -125,7 +125,7 @@
       },
       "NINTH_DIGIT": {
         "TITLE": "Ninth digit filter",
-        "TEXT": "Turned on in account settings: new conversations drop the extra 9 from mobiles with area code 31 and up. The agent sees a warning and can keep the original."
+        "TEXT": "Turned on in Setup › Account: new conversations drop the extra 9 from mobiles with area code 31 and up. The agent sees a warning and can keep the original."
       },
       "HYBRID_OFFICIAL_ONLY": {
         "TITLE": "Only the official inbox starts hybrid conversations",
@@ -217,7 +217,7 @@
       },
       "STANDARD_MESSAGES": {
         "TITLE": "Standard messages",
-        "TEXT": "Settings › Standard messages holds the greeting, the closing message and the stores."
+        "TEXT": "Messages › Standard messages holds the greeting, the closing message and the stores."
       },
       "COMPOSER_MENU": {
         "TITLE": "⋮ in the reply box",
@@ -229,7 +229,7 @@
       },
       "AGENT_IMPORT": {
         "TITLE": "Import agents from a spreadsheet",
-        "TEXT": "Download the template, fill it and import; every row is checked first."
+        "TEXT": "In Administration › Agents, download the template, fill it and import; every row is checked first."
       },
       "CHANNELS_MENU": {
         "TITLE": "A single Channels menu",
@@ -273,7 +273,7 @@
       },
       "AGENT_CLOSE_MODES": {
         "TITLE": "Agent close options",
-        "TEXT": "Administrators choose in Conversation workflow which close options (Close, with farewell, direct) agents may use."
+        "TEXT": "Administrators choose in Automation & AI › Conversation workflow which close options (Close, with farewell, direct) agents may use."
       },
       "REACTION_BUBBLE": {
         "TITLE": "Reaction on the message",

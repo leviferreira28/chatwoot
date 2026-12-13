@@ -36,7 +36,7 @@
     "ERROR": "Não foi possível exportar a conversa"
   },
   "HEADER_QUICK_ACTIONS": {
-    "RETURN_TO_QUEUE": "Devolver para o time",
+    "RETURN_TO_QUEUE": "Devolver para o time (fila)",
     "TRANSFER": "Transferir para usuário ou time",
     "TO_BOT": "Enviar para o robô",
     "SCHEDULE": "Agendar mensagem",
@@ -234,7 +234,7 @@
     "LOCATION_REQUEST_TEXT": "Pode enviar a sua localização atual, por favor?",
     "STORE": "Enviar localização da loja",
     "STORE_NAMED": "Localização: {name}",
-    "NO_STORE": "Cadastre as lojas em Configurações › Mensagens padrão para enviar a localização.",
+    "NO_STORE": "Cadastre as lojas em Mensagens › Mensagens padrão para enviar a localização.",
     "CONTACT": "Enviar contato",
     "ERROR": "Não foi possível enviar",
     "CONTACT_DIALOG": {

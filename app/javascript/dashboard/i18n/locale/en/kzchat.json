@@ -36,7 +36,7 @@
     "ERROR": "Could not export the conversation"
   },
   "HEADER_QUICK_ACTIONS": {
-    "RETURN_TO_QUEUE": "Return to the queue",
+    "RETURN_TO_QUEUE": "Return to the team (queue)",
     "TRANSFER": "Transfer to a user or team",
     "TO_BOT": "Hand to the bot",
     "SCHEDULE": "Schedule a message",
@@ -234,7 +234,7 @@
     "LOCATION_REQUEST_TEXT": "Could you send your current location, please?",
     "STORE": "Send store location",
     "STORE_NAMED": "Location: {name}",
-    "NO_STORE": "Add stores under Settings › Standard messages to send their location.",
+    "NO_STORE": "Add stores under Messages › Standard messages to send their location.",
     "CONTACT": "Send contact",
     "ERROR": "Could not send",
     "CONTACT_DIALOG": {

@@ -528,9 +528,12 @@ pt_BR:
       flagged: '🔔 %{agent} marcou retorno pendente: %{note}'
       cleared: '✅ %{agent} concluiu o retorno pendente'
     loyalty:
-      disabled: 'Defina primeiro o período de carteirização em Configurações › Fluxo de conversa'
+      disabled: 'Defina primeiro o período de carteirização em Automação & IA › Fluxo de Conversa'
       not_allowed: 'Só administradores, ou o atendente da conversa quando a conta permite, podem fidelizar clientes'
       no_agent: 'Só atendimentos abertos e com atendente podem ser fidelizados'
+    folders:
+      limit: 'Você pode ter até %{count} pastas'
+      owner_only: 'Só quem criou a pasta pode alterar ou excluir'
     queue_return:
       invalid_reason: 'Escreva o motivo da devolução (até 200 caracteres)'
       activity: '↩️ %{agent} devolveu o atendimento para a fila: %{reason}'
@@ -959,7 +962,7 @@ pt_BR:
       revoke_unsupported: 'Este motor não apaga mensagens no WhatsApp'
       pairing_unsupported: 'Conectar com código só existe no motor Zapo; use o QR code'
       pairing_phone: 'Digite o número do WhatsApp com DDI e DDD, só números'
-      not_configured: 'O servidor deste motor de WhatsApp não oficial não está configurado: o super admin cadastra em Configurações > Integração > WhatsApp QR Code'
+      not_configured: 'O servidor deste motor de WhatsApp não oficial não está configurado: o super admin cadastra em Configuração › Integração › WhatsApp QR Code (servidores)'
       unreachable: 'Não foi possível falar com o servidor do WhatsApp não oficial: %{error}'
       http: 'O servidor do WhatsApp não oficial respondeu com erro %{code}'
     test:
@@ -968,7 +971,7 @@ pt_BR:
   hubsoft:
     errors:
       base_url: 'Use o endereço da API do HubSoft começando com https://'
-      not_configured: 'Configure o HubSoft em Configurações > Integração primeiro'
+      not_configured: 'Configure o HubSoft em Configuração › Integração primeiro'
       unreachable: 'Não foi possível acessar o HubSoft: %{error}'
       login: 'O HubSoft recusou o login: %{error}'
       http: 'O HubSoft respondeu com erro %{code}'

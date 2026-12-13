@@ -276,7 +276,7 @@
         "NEXT_WEEK": "Até a próxima semana"
       },
       "ASSIGN_AGENT": "Atribuir Agente",
-      "ASSIGN_LABEL": "Atribuir etiqueta",
+      "ASSIGN_LABEL": "Adicionar etiqueta",
       "SEARCH_LABELS": "Pesquisar etiquetas",
       "NO_LABELS_FOUND": "Nenhuma etiqueta encontrada",
       "AGENTS_LOADING": "Carregando agentes...",
@@ -292,7 +292,7 @@
         },
         "LABEL_ASSIGNMENT": {
           "SUCCESFUL": "Etiqueta #{labelName} atribuída para a conversa {conversationId}",
-          "FAILED": "Não foi possível atribuir etiqueta. Por favor, tente novamente."
+          "FAILED": "Não foi possível adicionar a etiqueta. Por favor, tente novamente."
         },
         "LABEL_REMOVAL": {
           "SUCCESFUL": "Etiqueta #{labelName} removida da conversa com id {conversationId}",
@@ -379,7 +379,7 @@
     "CHANGE_AGENT": "Novo agente atribuído",
     "CHANGE_AGENT_FAILED": "Falha ao atribuir outro agente",
     "ASSIGN_LABEL_SUCCESFUL": "Etiqueta atribuída com sucesso",
-    "ASSIGN_LABEL_FAILED": "Falha ao atribuir etiqueta",
+    "ASSIGN_LABEL_FAILED": "Falha ao adicionar etiqueta",
     "CHANGE_TEAM": "Status da conversa mudou",
     "SUCCESS_DELETE_CONVERSATION": "Conversa excluída com sucesso",
     "FAIL_DELETE_CONVERSATION": "Não foi possível excluir a conversa! Tente novamente",
@@ -509,7 +509,7 @@
     "READ_LATEST_UPDATES": "Leia as últimas atualizações",
     "ALL_CONVERSATION": {
       "TITLE": "Todas as suas conversas em um só lugar",
-      "DESCRIPTION": "Veja todas as conversas dos seus clientes em um único painel. Você pode filtrar as conversas pelo canal de entrada, rótulo e status.",
+      "DESCRIPTION": "Veja todas as conversas dos seus clientes em um único painel. Você pode filtrar as conversas pelo canal de entrada, etiqueta e status.",
       "NEW_LINK": "Clique aqui para criar uma caixa de entrada"
     },
     "TEAM_MEMBERS": {
@@ -681,7 +681,8 @@
       "ASSIGN_TO_ME": "Atribuir a mim",
       "ASSIGNED_TO_ME": "Atendimento atribuído a você",
       "ASSIGN_ERROR": "Não foi possível atribuir",
-      "HOLD": "Adiar",
+      "HOLD": "Pôr em espera",
+      "SNOOZE": "Suspender até…",
       "COLLEAGUES": "Adicionar colega",
       "HELP": "Ajuda",
       "CALLBACK": "Marcar retorno pendente"
@@ -888,10 +889,10 @@
     }
   },
   "CONVERSATION_HOLD": {
-    "BUTTON": "Pausar este atendimento",
-    "TITLE": "Pausar atendimento",
+    "BUTTON": "Pôr este atendimento em espera",
+    "TITLE": "Pôr atendimento em espera",
     "DESCRIPTION": "O atendimento continua com você, mas deixa de contar no seu limite e você pode receber outras conversas. Volta ao normal quando o cliente responder.",
-    "CONFIRM": "Pausar",
+    "CONFIRM": "Pôr em espera",
     "OTHER_PLACEHOLDER": "Descreva o motivo",
     "STARTED": "Atendimento em espera",
     "RESUMED": "Atendimento retomado",
