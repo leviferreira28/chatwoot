@@ -56,8 +56,11 @@ class WhatsappQr::EvolutionGoClient < WhatsappQr::Client
     request(:post, '/send/media', payload.compact, key: token).dig('data', 'Info', 'ID')
   end
 
-  def send_reaction(number:, message_id:, emoji:, **)
-    request(:post, '/message/react', { number: number, id: message_id, reaction: emoji }, key: token).dig('data', 'Info', 'ID')
+  # fromMe tells whose message it is: without it the engine looks for the customer's message
+  # with that id, and a reaction to the agent's own message never shows
+  def send_reaction(number:, message_id:, from_me:, emoji:)
+    payload = { number: number, id: message_id, fromMe: from_me, reaction: emoji }
+    request(:post, '/message/react', payload, key: token).dig('data', 'Info', 'ID')
   end
 
   def send_copy_button(number:, text:, label:, code:)

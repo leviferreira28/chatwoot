@@ -39,6 +39,14 @@ describe WhatsappQr::EvolutionGoClient do
     expect(client.send_text(number: '5575999990000', text: 'Olá')).to eq('3EB0')
   end
 
+  it "reacts to the agent's own message, telling the engine it is ours" do
+    stub_request(:post, 'http://evo-go.test/message/react')
+      .with(body: { number: '5575999990000', id: '3EB0OUT', fromMe: true, reaction: '👍' }.to_json)
+      .to_return(status: 200, body: { data: { Info: { ID: '3EB0RE' } } }.to_json, headers: json)
+
+    expect(client.send_reaction(number: '5575999990000', message_id: '3EB0OUT', from_me: true, emoji: '👍')).to eq('3EB0RE')
+  end
+
   it 'sends a contact card as a vCard' do
     stub_request(:post, 'http://evo-go.test/send/contact')
       .with(body: { number: '5575999990000', vcard: { fullName: 'Loja', phone: '557533330000' } }.to_json)
