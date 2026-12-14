@@ -227,7 +227,22 @@ const isClosedTabActive = computed(
     activeAssigneeTab.value === wootConstants.ASSIGNEE_TYPE.ALL
 );
 
+// "Automação" and "Fechados" count other statuses (pending, resolved), so while they are
+// open "Andamento" and "Espera" keep the last counts of the open conversations
+const openStatusCounts = ref({});
+watch(
+  () => conversationStats.value.updatedOn,
+  () => {
+    if (activeStatus.value !== wootConstants.STATUS_TYPE.OPEN) return;
+    openStatusCounts.value = { ...conversationStats.value };
+  }
+);
+
 const assigneeTabItems = computed(() => {
+  const counts =
+    isAutomationTabActive.value || isClosedTabActive.value
+      ? openStatusCounts.value
+      : conversationStats.value;
   return filterItemsByPermission(
     ASSIGNEE_TYPE_TAB_PERMISSIONS,
     userPermissions.value,
@@ -235,7 +250,7 @@ const assigneeTabItems = computed(() => {
   ).map(({ key, count: countKey }) => ({
     key,
     name: t(`CHAT_LIST.ASSIGNEE_TYPE_TABS.${key}`),
-    count: conversationStats.value[countKey] || 0,
+    count: counts[countKey] || 0,
   }));
 });
 
