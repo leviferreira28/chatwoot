@@ -21,7 +21,11 @@ class ConversationParticipant < ApplicationRecord
   validates :conversation_id, presence: true
   validates :user_id, presence: true
   validates :user_id, uniqueness: { scope: [:conversation_id] }
-  validate :ensure_inbox_access
+  validate :ensure_inbox_access, unless: :invited
+
+  # KzNet: a colleague who accepted an invitation ("Convidar colega") joins even without
+  # access to the conversation's inbox
+  attr_accessor :invited
 
   belongs_to :account
   belongs_to :conversation

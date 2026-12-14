@@ -44,7 +44,11 @@ class ColleagueInvitation < ApplicationRecord
   after_create_commit :announce
 
   def accept!
-    respond!(:accepted) { conversation.conversation_participants.find_or_create_by!(user_id: invitee_id) }
+    respond!(:accepted) do
+      participant = conversation.conversation_participants.find_or_initialize_by(user_id: invitee_id)
+      participant.invited = true
+      participant.save!
+    end
   end
 
   def decline!
