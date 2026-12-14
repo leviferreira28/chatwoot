@@ -35,8 +35,6 @@
       "OFFLINE": "Offline"
     },
     "AGENTS": {
-      "EXPAND_ALL": "Expandir todos",
-      "COLLAPSE_ALL": "Recolher todos",
       "EMPTY": "Nenhum atendente nos seus times",
       "OPEN": "Abertos",
       "WAITING": "Aguardando",
@@ -53,8 +51,7 @@
       "NO_CONVERSATIONS": "Nenhum atendimento aberto com este atendente",
       "PAUSE_ENDED": "Pausa de {name} encerrada",
       "PAUSE_END_ERROR": "Não foi possível encerrar a pausa",
-      "BY_TEAM": "Por time",
-      "ALL": "Todos",
+      "ALL": "Todos os atendentes",
       "NO_TEAM": "Sem time",
       "TEAM_SUMMARY": "{online} online · {paused} em pausa · {waiting} na fila"
     },
@@ -117,7 +114,7 @@
     "HELP": {
       "GENERAL_TITLE": "Monitoramento ao vivo",
       "GENERAL": "Acompanha em tempo real (a cada 10 s) os atendentes, as filas dos times e os atendimentos abertos. O administrador vê a conta toda; quem é marcado como Supervisor no time (Configurações → Times → Agentes) vê só os seus times. Os números do topo contam os atendimentos abertos; os alertas em vermelho mostram pausas que passaram do limite, filas com clientes e ninguém online, e clientes há mais de 10 min sem resposta.",
-      "AGENTS": "Atendentes separados por time (ou todos juntos, no botão Todos); quem está em dois times aparece nos dois. Um card por atendente: situação (online, em pausa, ocupado, offline), pausa atual e números de hoje. Clique no card para ver os atendimentos dele. Dá para tirar da pausa, assumir, transferir um ou todos, ou devolver todos para a fila. Clique num atendimento para ler a conversa numa janela.",
+      "AGENTS": "Use as sub-abas: Todos os atendentes ou um time (quem está em dois times aparece nos dois). Cada colaborador tem um card com a situação (online, em pausa, ocupado, offline), a pausa atual e os números de hoje. Clique no card para abrir os atendimentos dele; ao abrir outro card, o anterior fecha. Dá para tirar da pausa, assumir, transferir um ou todos, ou devolver todos para a fila. Clique num atendimento para ler a conversa numa janela.",
       "QUEUES": "Um card por time (fila). Na fila: atendimentos do time ainda sem atendente. Maior espera: há quanto tempo o cliente mais antigo da fila aguarda resposta. Online: membros do time disponíveis agora (quem está em pausa não conta). O selo mostra o horário: \"Horário da caixa\" quando o time usa o horário da caixa de entrada, ou \"Dentro/Fora do horário\" quando tem horário próprio. Distribuir agora entrega a fila para quem estiver livre; fora do horário os atendimentos esperam a abertura. Ver atendimentos abre a lista filtrada pelo time.",
       "CONVERSATIONS": "Todos os atendimentos abertos, com quem espera há mais tempo primeiro. Filtre por atendente (ou sem atendente), time e canal. Clique num atendimento para ler a conversa ao lado (só leitura) e assumir, transferir, devolver para a fila ou abrir a conversa."
     }

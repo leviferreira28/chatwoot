@@ -28,7 +28,8 @@ class LiveMonitor::Overview
 
   # The longest waits first; the limit keeps a very large backlog from slowing the page
   def open_conversations
-    @open_conversations ||= scope.conversations.includes(:contact).order(Conversation.arel_table[:waiting_since].asc.nulls_last)
+    @open_conversations ||= scope.conversations.includes(contact: { avatar_attachment: :blob })
+                                 .order(Conversation.arel_table[:waiting_since].asc.nulls_last)
                                  .limit(CONVERSATION_LIMIT + 1).to_a
   end
 
@@ -65,6 +66,7 @@ class LiveMonitor::Overview
     {
       id: conversation.display_id, inbox_id: conversation.inbox_id, team_id: conversation.team_id,
       assignee_id: conversation.assignee_id, contact_name: conversation.contact&.name,
+      contact_thumbnail: conversation.contact&.avatar_url,
       waiting_since: conversation.waiting_since&.to_i, created_at: conversation.created_at.to_i,
       last_activity_at: conversation.last_activity_at&.to_i, last_message: last_messages[conversation.id]
     }

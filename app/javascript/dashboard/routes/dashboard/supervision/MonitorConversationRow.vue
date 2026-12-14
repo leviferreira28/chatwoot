@@ -7,7 +7,7 @@ import {
 } from 'dashboard/helper/liveMonitor';
 import Avatar from 'dashboard/components-next/avatar/Avatar.vue';
 
-// One open conversation on the monitor, laid out like the chat list: contact, wait,
+// One open conversation on the monitor, laid out like the chat list: contact photo and name, wait,
 // latest message and where it sits (team and agent)
 const props = defineProps({
   conversation: {
@@ -46,7 +46,12 @@ const lastMessage = computed(() => props.conversation.last_message);
       class="flex items-start flex-1 min-w-0 gap-3 text-start"
       @click="emit('select', conversation.id)"
     >
-      <Avatar :name="conversation.contact_name" :size="32" rounded-full />
+      <Avatar
+        :name="conversation.contact_name"
+        :src="conversation.contact_thumbnail"
+        :size="32"
+        rounded-full
+      />
       <span class="flex flex-col flex-1 min-w-0 gap-0.5">
         <span class="flex items-center justify-between gap-2">
           <span class="text-body-main font-medium text-n-slate-12 truncate">
