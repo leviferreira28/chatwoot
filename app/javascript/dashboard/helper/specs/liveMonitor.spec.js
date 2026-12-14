@@ -5,6 +5,7 @@ import {
   buildAlerts,
   buildQueueCards,
   filterConversations,
+  groupCardsByTeam,
   formatMinutes,
   minutesSince,
   summarize,
@@ -148,6 +149,24 @@ describe('liveMonitor helper', () => {
         item => item.id
       )
     ).toEqual([11]);
+  });
+
+  it('groups agent cards by team, with the agents of no team last', () => {
+    const cards = [
+      { id: 1, team_ids: [5, 6] },
+      { id: 2, team_ids: [5] },
+      { id: 3, team_ids: [] },
+    ];
+
+    const sections = groupCardsByTeam(cards, teams);
+
+    expect(
+      sections.map(section => [section.key, section.cards.map(card => card.id)])
+    ).toEqual([
+      ['team-5', [1, 2]],
+      ['team-6', [1]],
+      ['no-team', [3]],
+    ]);
   });
 
   it('formats minutes', () => {

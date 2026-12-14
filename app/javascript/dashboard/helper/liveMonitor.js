@@ -126,6 +126,26 @@ export const buildAlerts = ({ agentCards, queueCards, summary }) => {
   return alerts;
 };
 
+// Agents tab by team: one section per team with its agents (an agent in two teams shows
+// in both) and a last section for agents in none of the listed teams
+export const groupCardsByTeam = (cards, teams) => {
+  const teamIds = teams.map(team => team.id);
+  const sections = teams
+    .map(team => ({
+      key: `team-${team.id}`,
+      team,
+      cards: cards.filter(card => card.team_ids.includes(team.id)),
+    }))
+    .filter(section => section.cards.length);
+  const withoutTeam = cards.filter(
+    card => !card.team_ids.some(id => teamIds.includes(id))
+  );
+  if (withoutTeam.length) {
+    sections.push({ key: 'no-team', team: null, cards: withoutTeam });
+  }
+  return sections;
+};
+
 // Conversations tab: by agent (or without agent), team and inbox, longest wait first
 export const filterConversations = (
   conversations,
