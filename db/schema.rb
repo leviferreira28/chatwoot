@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_14_170512) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_14_204012) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -959,6 +959,21 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_14_170512) do
     t.index ["hybrid_transport_inbox_id"], name: "index_channel_whatsapp_on_hybrid_transport_inbox_id"
     t.index ["phone_number_health_checked_at"], name: "index_channel_whatsapp_on_phone_number_health_checked_at"
     t.index ["phone_number"], name: "index_channel_whatsapp_on_phone_number", unique: true
+  end
+
+  create_table "colleague_invitations", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "conversation_id", null: false
+    t.bigint "inviter_id", null: false
+    t.bigint "invitee_id", null: false
+    t.integer "status", default: 0, null: false
+    t.datetime "expires_at", null: false
+    t.datetime "responded_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["conversation_id", "status"], name: "index_colleague_invitations_on_conversation_id_and_status"
+    t.index ["invitee_id", "status"], name: "index_colleague_invitations_on_invitee_id_and_status"
+    t.index ["status", "expires_at"], name: "index_colleague_invitations_on_status_and_expires_at"
   end
 
   create_table "companies", force: :cascade do |t|

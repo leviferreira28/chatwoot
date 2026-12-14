@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'COLLEAGUE_INVITE',
+    area: 'SERVICE',
+    date: '2026-12-14',
+    kind: 'feature',
+  },
+  {
     key: 'REACTIONS_IN',
     area: 'WHATSAPP',
     date: '2026-12-14',

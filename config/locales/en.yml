@@ -958,6 +958,15 @@ en:
   conversation_returns:
     errors:
       invalid_range: 'The report range must be at most 92 days'
+  colleague_invitations:
+    activity:
+      pending: "%{inviter} invited %{invitee} into the conversation"
+      accepted: "%{invitee} accepted the invitation and joined"
+      declined: "%{invitee} declined the invitation from %{inviter}"
+      expired: "%{inviter}'s invitation to %{invitee} expired with no answer"
+      cancelled: "%{inviter}'s invitation to %{invitee} was cancelled"
+    errors:
+      no_colleague: "Pick at least one colleague who is not in the conversation yet"
   live_monitor:
     returned_reason: 'Returned by the supervisor'
     errors:

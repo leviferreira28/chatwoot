@@ -150,6 +150,7 @@ class Api::V1::AccountsController < Api::BaseController
     attributes = [:auto_resolve_after, :auto_resolve_message, :auto_resolve_ignore_waiting, :audio_transcriptions, :auto_resolve_label,
                   :auto_translate, :translation_provider, :closed_conversations_limit,
                   :agents_hand_to_bot, :loyalty_days, :agents_mark_loyalty, :daily_message_enabled, :whatsapp_strip_ninth_digit,
+                  :colleague_invite_minutes,
                   :greeting_message, :closing_message,
                   { store_locations: %i[name address latitude longitude] }, { agent_close_modes: [] }]
     attributes << :enforce_mfa if Chatwoot.mfa_enabled?

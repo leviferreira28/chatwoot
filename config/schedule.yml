@@ -129,3 +129,9 @@ queue_opening_job:
   cron: '* * * * *'
   class: 'AutoAssignment::QueueOpeningJob'
   queue: scheduled_jobs
+
+# KzNet: cancels the invitations into a conversation not answered in time (Convidar colega)
+colleague_invitations_expire_job:
+  cron: '* * * * *'
+  class: 'ColleagueInvitations::ExpireJob'
+  queue: scheduled_jobs

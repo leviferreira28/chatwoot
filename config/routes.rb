@@ -219,6 +219,12 @@ Rails.application.routes.draw do
           resources :bulk_messages, only: [:create] do
             post :preview, on: :collection
           end
+          resources :colleague_invitations, only: [:index] do
+            member do
+              post :accept
+              post :decline
+            end
+          end
           resources :appointments, only: [:index, :create, :update, :destroy] do
             member do
               post :done
@@ -316,6 +322,7 @@ Rails.application.routes.draw do
               resources :assignments, only: [:create]
               resources :labels, only: [:create, :index]
               resource :participants, only: [:show, :create, :update, :destroy]
+              resources :colleague_invitations, only: [:index, :create, :destroy]
               resource :direct_uploads, only: [:create]
               resource :draft_messages, only: [:show, :update, :destroy]
               resource :inbox_transfer, only: [:create]

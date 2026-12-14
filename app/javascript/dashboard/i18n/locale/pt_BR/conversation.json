@@ -682,7 +682,7 @@
       "ASSIGNED_TO_ME": "Atendimento atribuído a você",
       "ASSIGN_ERROR": "Não foi possível atribuir",
       "HOLD": "Pôr em espera",
-      "COLLEAGUES": "Adicionar colega",
+      "COLLEAGUES": "Convidar colega",
       "HELP": "Ajuda",
       "CALLBACK": "Agendar retorno"
     },
@@ -910,12 +910,39 @@
     "CARD": "Em espera: {reason}"
   },
   "ADD_COLLEAGUE": {
-    "BUTTON": "Adicionar colega no atendimento",
-    "TITLE": "Adicionar colega no atendimento",
-    "DESCRIPTION": "Os colegas selecionados acompanham a conversa e podem ajudar, sem assumir o atendimento.",
-    "CONFIRM": "Salvar",
+    "BUTTON": "Convidar colega para o atendimento",
+    "TITLE": "Convidar colega para o atendimento",
+    "DESCRIPTION": "O colega recebe o convite e tem {minutes} minutos para aceitar; aceitando, acompanha a conversa e pode ajudar, sem assumir o atendimento. Sem resposta, o convite é cancelado.",
+    "CONFIRM": "Enviar convite",
     "SEARCH": "Buscar atendente",
-    "DONE": "Participantes atualizados",
-    "ERROR": "Não foi possível atualizar os participantes"
+    "SENT": "Convite enviado; o colega tem {minutes} minutos para aceitar",
+    "ERROR": "Não foi possível concluir; tente de novo",
+    "PENDING": "Aguardando resposta",
+    "EXPIRES_IN": "expira em {minutes} min",
+    "CANCEL_INVITE": "Cancelar",
+    "IN_CONVERSATION": "No atendimento",
+    "REMOVE": "Remover",
+    "INVITE": "Convidar"
+  },
+  "COLLEAGUE_INVITATIONS": {
+    "ALERT_TITLE": "Convite para atendimento",
+    "ALERT_TEXT": "{inviter} convidou você para ajudar no atendimento de {contact}",
+    "EXPIRES_IN": "Expira em {minutes} min",
+    "ACCEPT": "Aceitar",
+    "DECLINE": "Recusar",
+    "GONE": "Esse convite não está mais disponível",
+    "OUTCOME": {
+      "ACCEPTED": "{name} aceitou o convite e entrou no atendimento",
+      "DECLINED": "{name} recusou o convite",
+      "EXPIRED": "O convite para {name} expirou sem resposta"
+    },
+    "SETTINGS": {
+      "TITLE": "Convite de colega",
+      "NOTE": "Tempo que o colega tem para aceitar um convite para o atendimento; depois disso o convite é cancelado automaticamente. Em branco, 30 minutos.",
+      "MINUTES": "minutos para aceitar",
+      "SAVE": "Salvar",
+      "SAVED": "Tempo do convite salvo",
+      "ERROR": "Não foi possível salvar"
+    }
   }
 }

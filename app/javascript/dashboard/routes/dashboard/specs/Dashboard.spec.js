@@ -120,6 +120,7 @@ describe('Dashboard', () => {
           WootKeyShortcutModal: true,
           AgentTopBar: true,
           AppointmentAlerts: true,
+          ColleagueInvitationAlerts: true,
           ReturnToQueueDialog: true,
           AgentPauseOverlay: true,
           GuidedTour: true,

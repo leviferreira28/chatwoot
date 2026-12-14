@@ -696,7 +696,7 @@
       "ASSIGNED_TO_ME": "Conversation assigned to you",
       "ASSIGN_ERROR": "Could not assign",
       "HOLD": "Put on hold",
-      "COLLEAGUES": "Add colleague",
+      "COLLEAGUES": "Invite colleague",
       "HELP": "Help",
       "CALLBACK": "Schedule a return"
     },
@@ -924,12 +924,39 @@
     "CARD": "On hold: {reason}"
   },
   "ADD_COLLEAGUE": {
-    "BUTTON": "Add a colleague to the conversation",
-    "TITLE": "Add a colleague to the conversation",
-    "DESCRIPTION": "Selected colleagues follow the conversation and can help without taking it over.",
-    "CONFIRM": "Save",
-    "SEARCH": "Search agents",
-    "DONE": "Participants updated",
-    "ERROR": "Could not update the participants"
+    "BUTTON": "Invite colleague into the conversation",
+    "TITLE": "Invite colleague into the conversation",
+    "DESCRIPTION": "The colleague gets the invitation and has {minutes} minutes to accept; once in, they follow the conversation and can help without taking it over. With no answer, the invitation is cancelled.",
+    "CONFIRM": "Send invitation",
+    "SEARCH": "Search agent",
+    "SENT": "Invitation sent; the colleague has {minutes} minutes to accept",
+    "ERROR": "Could not finish; try again",
+    "PENDING": "Waiting for an answer",
+    "EXPIRES_IN": "expires in {minutes} min",
+    "CANCEL_INVITE": "Cancel",
+    "IN_CONVERSATION": "In the conversation",
+    "REMOVE": "Remove",
+    "INVITE": "Invite"
+  },
+  "COLLEAGUE_INVITATIONS": {
+    "ALERT_TITLE": "Invitation to a conversation",
+    "ALERT_TEXT": "{inviter} invited you to help with {contact}",
+    "EXPIRES_IN": "Expires in {minutes} min",
+    "ACCEPT": "Accept",
+    "DECLINE": "Decline",
+    "GONE": "This invitation is no longer available",
+    "OUTCOME": {
+      "ACCEPTED": "{name} accepted and joined the conversation",
+      "DECLINED": "{name} declined the invitation",
+      "EXPIRED": "The invitation to {name} expired with no answer"
+    },
+    "SETTINGS": {
+      "TITLE": "Colleague invitation",
+      "NOTE": "How long a colleague has to accept an invitation into a conversation; after that it is cancelled by itself. Blank keeps 30 minutes.",
+      "MINUTES": "minutes to accept",
+      "SAVE": "Save",
+      "SAVED": "Invitation time saved",
+      "ERROR": "Could not save"
+    }
   }
 }

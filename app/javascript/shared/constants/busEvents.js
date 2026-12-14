@@ -2,6 +2,8 @@ export const BUS_EVENTS = {
   MONITOR_UPDATED: 'MONITOR_UPDATED',
   // KzNet: an appointment's time has come (Agendamentos)
   APPOINTMENT_DUE: 'APPOINTMENT_DUE',
+  // KzNet: an invitation into a conversation was sent or answered (Convidar colega)
+  COLLEAGUE_INVITATION: 'COLLEAGUE_INVITATION',
   // KzNet: open "Iniciar conversa" with a contact's number filled in
   QUICK_START_CONVERSATION: 'QUICK_START_CONVERSATION',
   SHOW_ALERT: 'SHOW_ALERT',

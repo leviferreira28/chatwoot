@@ -13,6 +13,7 @@ import ClosedConversationsLimit from './ClosedConversationsLimit.vue';
 import HandToBotPermission from './HandToBotPermission.vue';
 import AgentCloseModes from './AgentCloseModes.vue';
 import CustomerLoyaltySettings from './CustomerLoyaltySettings.vue';
+import ColleagueInviteSettings from './ColleagueInviteSettings.vue';
 
 const { accountId } = useAccount();
 const isFeatureEnabledonAccount = useMapGetter(
@@ -53,6 +54,7 @@ const showRequiredAttributes = computed(() => {
         <HandToBotPermission />
         <AgentCloseModes />
         <CustomerLoyaltySettings />
+        <ColleagueInviteSettings />
         <AutoResolve v-if="showAutoResolutionConfig" />
         <Translation v-if="showTranslation" />
         <ConversationRequiredAttributes :is-enabled="showRequiredAttributes" />

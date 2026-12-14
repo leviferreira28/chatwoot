@@ -45,6 +45,7 @@ class ActionCableConnector extends BaseActionCableConnector {
     this.events = {
       'monitor.updated': this.onMonitorUpdated,
       'appointment.due': this.onAppointmentDue,
+      'colleague_invitation.updated': this.onColleagueInvitation,
       ...Object.fromEntries(
         Object.values(INTERNAL_CHAT_EVENTS).map(eventName => [
           eventName,
@@ -101,6 +102,11 @@ class ActionCableConnector extends BaseActionCableConnector {
   onAppointmentDue = data => {
     if (!this.isAValidEvent(data)) return;
     emitter.emit(BUS_EVENTS.APPOINTMENT_DUE, data);
+  };
+
+  onColleagueInvitation = data => {
+    if (!this.isAValidEvent(data)) return;
+    emitter.emit(BUS_EVENTS.COLLEAGUE_INVITATION, data);
   };
 
   // eslint-disable-next-line class-methods-use-this

@@ -13,8 +13,10 @@ class ConversationPolicy < ApplicationPolicy
 
   private
 
+  # KzNet: a colleague who accepted an invitation ("Convidar colega") opens the conversation
+  # even without access to its inbox or team
   def agent_can_view_conversation?
-    inbox_access? || team_access?
+    inbox_access? || team_access? || participant?
   end
 
   def administrator?

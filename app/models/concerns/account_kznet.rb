@@ -23,11 +23,14 @@ module AccountKznet
     store_accessor :settings, :loyalty_days, :agents_mark_loyalty
     # Whether the home page shows the message of the day (on unless false)
     store_accessor :settings, :daily_message_enabled
+    # Minutes a colleague has to accept an invitation into a conversation (blank: 30)
+    store_accessor :settings, :colleague_invite_minutes
 
     has_many :team_holidays, dependent: :destroy_async
     has_many :call_logs, dependent: :destroy_async
     has_many :conversation_folders, dependent: :destroy_async
     has_many :appointments, dependent: :destroy_async
+    has_many :colleague_invitations, dependent: :destroy_async
     has_one :appearance, class_name: 'AccountAppearance', dependent: :destroy_async
     has_one :voip_setting, class_name: 'AccountVoipSetting', dependent: :destroy_async
     has_one :hubsoft_setting, class_name: 'AccountHubsoftSetting', dependent: :destroy_async

@@ -1032,6 +1032,15 @@ pt_BR:
   conversation_returns:
     errors:
       invalid_range: 'O período do relatório deve ter no máximo 92 dias'
+  colleague_invitations:
+    activity:
+      pending: "%{inviter} convidou %{invitee} para o atendimento"
+      accepted: "%{invitee} aceitou o convite e entrou no atendimento"
+      declined: "%{invitee} recusou o convite de %{inviter}"
+      expired: "O convite de %{inviter} para %{invitee} expirou sem resposta"
+      cancelled: "O convite de %{inviter} para %{invitee} foi cancelado"
+    errors:
+      no_colleague: "Escolha ao menos um colega que ainda não está no atendimento"
   live_monitor:
     returned_reason: 'Devolvida pela supervisão'
     errors:

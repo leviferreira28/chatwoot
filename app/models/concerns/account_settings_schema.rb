@@ -23,6 +23,7 @@ module AccountSettingsSchema
         'loyalty_days': { 'type': %w[integer null], 'minimum': 1, 'maximum': 365 },
         'agents_mark_loyalty': { 'type': %w[boolean null] },
         'daily_message_enabled': { 'type': %w[boolean null] },
+        'colleague_invite_minutes': { 'type': %w[integer null], 'minimum': 1, 'maximum': 240 },
         'auto_national_holidays': { 'type': %w[boolean null] },
         'whatsapp_strip_ninth_digit': { 'type': %w[boolean null] },
         'greeting_message': { 'type': %w[string null], 'maxLength': 1000 },
