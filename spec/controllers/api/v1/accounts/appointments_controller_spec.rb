@@ -53,6 +53,17 @@ RSpec.describe 'Appointments API', type: :request do
     expect(conversation.reload).not_to be_callback_pending
   end
 
+  it 'brings back the conversation taken out of the list when the return is done before its time' do
+    post url, params: { conversation_id: conversation.display_id, due_at: due_at.to_i, description: 'Enviar orçamento',
+                        hide_until_due: true }, headers: agent.create_new_auth_token, as: :json
+    expect(conversation.reload).to be_snoozed
+
+    post "#{url}/#{Appointment.last.id}/done", headers: agent.create_new_auth_token, as: :json
+
+    expect(conversation.reload).to be_open
+    expect(conversation).not_to be_callback_pending
+  end
+
   it 'does not let an agent finish a colleague appointment' do
     appointment = create(:appointment, account: account, user: colleague)
 

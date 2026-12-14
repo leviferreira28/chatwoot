@@ -59,5 +59,14 @@ class Appointment < ApplicationRecord
     return unless conversation.additional_attributes.dig(ConversationCallback::CALLBACK_KEY, 'appointment_id') == id
 
     conversation.clear_callback!
+    bring_conversation_back
+  end
+
+  # Done or removed before its time: the conversation taken out of the list until then
+  # ("Tirar a conversa da minha lista até lá") comes back now
+  def bring_conversation_back
+    return unless conversation.snoozed? && conversation.snoozed_until.to_i == due_at.to_i
+
+    conversation.update!(status: :open, snoozed_until: nil)
   end
 end
