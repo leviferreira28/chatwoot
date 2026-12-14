@@ -101,12 +101,17 @@
       "TRAFFIC": "↓ {download} · ↑ {upload}",
       "SHOW_MORE": "Show more"
     },
-    "RECEIPTS": {
-      "BUTTON": "Payment receipts",
-      "EMPTY": "No payments in the last 6 months",
+    "PAID_INVOICES": {
+      "BUTTON": "Paid invoices",
+      "EMPTY": "No invoices paid in the last 120 days",
       "PAID_ON": "Paid on {date}",
-      "CHARGE": "{description} (due {due}): {amount}",
-      "NUMBER": "Receipt {number}"
+      "DUE": "Due {date}",
+      "KINDS": {
+        "BOLETO_BANCARIO": "Bank slip",
+        "PIX": "PIX",
+        "CARTAO_CREDITO": "Card",
+        "DEBITO_AUTOMATICO": "Direct debit"
+      }
     },
     "LEAD": {
       "TITLE": "Coverage",

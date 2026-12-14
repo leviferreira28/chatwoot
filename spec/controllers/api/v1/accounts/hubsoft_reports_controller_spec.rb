@@ -33,25 +33,24 @@ RSpec.describe 'HubSoft reports API', type: :request do
     expect(response.parsed_body['totals']).to eq('connections' => 1, 'download_mb' => 4594.95, 'upload_mb' => 156.12)
   end
 
-  it 'lists the payment receipts of the customer, newest first' do
-    stub_request(:get, "#{base}/api/v1/integracao/financeiro/recibo")
-      .with(query: hash_including(busca: 'id_cliente', termo_busca: '10', tipo_data: 'data_pagamento'))
-      .to_return(status: 200, headers: json, body: {
-        status: 'success',
-        recibos: [
-          { id_recibo: 1, numero_recibo: 'a1', valor: 99.9, data_pagamento: '2026-10-05', meios_pagamento: [{ descricao: 'PIX' }],
-            cobrancas: [{ descricao: 'Fibra 500', data_vencimento: '2026-10-05', valor_recebido: 99.9 }] },
-          { id_recibo: 2, numero_recibo: 'b2', valor: 99.9, data_pagamento: '2026-11-05', meios_pagamento: [{ descricao: 'Boleto' }],
-            cobrancas: [] }
-        ]
-      }.to_json)
+  it 'lists the invoices of the service paid in the last 120 days' do
+    request = stub_request(:get, "#{base}/api/v1/integracao/cliente/financeiro")
+              .with(query: hash_including(busca: 'id_cliente_servico', termo_busca: '7', apenas_pendente: 'nao',
+                                          tipo_data: 'data_pagamento', data_inicio: 120.days.ago.to_date.iso8601))
+              .to_return(status: 200, headers: json, body: {
+                status: 'success',
+                faturas: [
+                  { id_fatura: 2, quitado: true, data_vencimento: '05/11/2026', data_pagamento: '04/11/2026', valor: 99.9,
+                    valor_pago: 99.9, tipo_cobranca: 'pix' },
+                  { id_fatura: 3, quitado: false, data_vencimento: '05/12/2026', data_pagamento: nil, valor: 99.9 }
+                ]
+              }.to_json)
 
-    get "#{url}/receipts", params: { customer_id: 10 }, headers: agent.create_new_auth_token, as: :json
+    get "#{url}/paid_invoices", params: { service_id: 7 }, headers: agent.create_new_auth_token, as: :json
 
-    receipts = response.parsed_body['payload']
-    expect(receipts.pluck('number')).to eq(%w[b2 a1])
-    expect(receipts.last['methods']).to eq(['PIX'])
-    expect(receipts.last['charges']).to eq([{ 'description' => 'Fibra 500', 'due_date' => '2026-10-05', 'amount' => 99.9 }])
+    expect(request).to have_been_requested
+    expect(response.parsed_body['payload']).to eq([{ 'id' => 2, 'due_date' => '05/11/2026', 'paid_on' => '04/11/2026', 'amount' => 99.9,
+                                                     'amount_paid' => 99.9, 'kind' => 'pix' }])
   end
 
   it 'checks coverage by coordinates and lists the nearest boxes with free ports' do

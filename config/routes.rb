@@ -209,7 +209,7 @@ Rails.application.routes.draw do
           resources :hubsoft_reports, only: [] do
             collection do
               get :connection_log
-              get :receipts
+              get :paid_invoices
               post :viability
             end
           end

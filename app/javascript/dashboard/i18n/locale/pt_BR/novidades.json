@@ -314,6 +314,10 @@
       "CUSTOMER_COPY": {
         "TITLE": "Copiar nome e CPF do cliente",
         "TEXT": "No cartão Cliente identificado, um clique copia o nome completo ou o CPF/CNPJ."
+      },
+      "PAID_INVOICES": {
+        "TITLE": "Faturas pagas no Financeiro",
+        "TEXT": "No lugar dos recibos (a consulta de recibos ainda não existe no HubSoft da KzNet), o botão Faturas pagas mostra as faturas do serviço pagas nos últimos 120 dias: data do pagamento, vencimento, forma e valor."
       }
     }
   }

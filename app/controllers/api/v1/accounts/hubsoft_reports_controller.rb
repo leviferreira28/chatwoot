@@ -1,11 +1,12 @@
 # HubSoft lookups of the conversation side tabs: the connection log of a service login
-# (Suporte), the payment receipts of a customer (Financeiro) and whether an address or a
+# (Suporte), the paid invoices of a service (Financeiro) and whether an address or a
 # location has coverage (Lead). Read only; available to every agent of the account.
 class Api::V1::Accounts::HubsoftReportsController < Api::V1::Accounts::BaseController
   # The tab shows 10 sessions at a time, with "Mostrar mais" for the rest
   CONNECTION_LIMIT = 100
-  RECEIPT_LIMIT = 20
-  RECEIPT_PERIOD = 180.days
+  # HubSoft returns at most 50 invoices per request
+  PAID_INVOICE_LIMIT = 50
+  PAID_INVOICE_PERIOD = 120.days
   VIABILITY_RADIUS_METERS = 250
   VIABILITY_BOX_LIMIT = 5
   ADDRESS_FIELDS = %i[endereco numero bairro cidade estado].freeze
@@ -22,12 +23,12 @@ class Api::V1::Accounts::HubsoftReportsController < Api::V1::Accounts::BaseContr
     render json: { payload: [], totals: nil }
   end
 
-  def receipts
-    response = client.get('financeiro/recibo', busca: 'id_cliente', termo_busca: params.require(:customer_id).to_i, tipo_data: 'data_pagamento',
-                                               data_inicio: RECEIPT_PERIOD.ago.to_date.iso8601, data_fim: Date.current.iso8601,
-                                               itens_por_pagina: RECEIPT_LIMIT)
-    receipts = Array(response['recibos']).sort_by { |receipt| receipt['data_pagamento'].to_s }.reverse
-    render json: { payload: receipts.map { |receipt| present_receipt(receipt) } }
+  # Invoices of the service paid in the last 120 days, newest payment first: a short summary
+  # for when the customer says they already paid
+  def paid_invoices
+    response = client.get('cliente/financeiro', paid_invoices_query)
+    paid = Array(response['faturas']).select { |invoice| invoice['quitado'] }
+    render json: { payload: paid.map { |invoice| present_paid_invoice(invoice) } }
   rescue Hubsoft::Client::EmptyResult
     render json: { payload: [] }
   end
@@ -81,16 +82,19 @@ class Api::V1::Accounts::HubsoftReportsController < Api::V1::Accounts::BaseContr
     { connections: stats['total_conexoes'], download_mb: stats['download_total'], upload_mb: stats['upload_total'] }
   end
 
-  def present_receipt(receipt)
+  def paid_invoices_query
     {
-      id: receipt['id_recibo'], number: receipt['numero_recibo'], amount: receipt['valor'], paid_on: receipt['data_pagamento'],
-      methods: Array(receipt['meios_pagamento']).pluck('descricao').compact.uniq,
-      charges: Array(receipt['cobrancas']).map { |charge| present_charge(charge) }
+      busca: 'id_cliente_servico', termo_busca: params.require(:service_id).to_i, apenas_pendente: 'nao',
+      tipo_data: 'data_pagamento', data_inicio: PAID_INVOICE_PERIOD.ago.to_date.iso8601, data_fim: Date.current.iso8601,
+      order_by: 'data_pagamento', order_type: 'desc', limit: PAID_INVOICE_LIMIT
     }
   end
 
-  def present_charge(charge)
-    { description: charge['descricao'], due_date: charge['data_vencimento'], amount: charge['valor_recebido'] }
+  def present_paid_invoice(invoice)
+    {
+      id: invoice['id_fatura'], due_date: invoice['data_vencimento'], paid_on: invoice['data_pagamento'],
+      amount: invoice['valor'], amount_paid: invoice['valor_pago'], kind: invoice['tipo_cobranca']
+    }
   end
 
   def present_box(box)

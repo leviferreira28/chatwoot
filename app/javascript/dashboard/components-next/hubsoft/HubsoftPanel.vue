@@ -16,7 +16,7 @@ import HubsoftInvoices from './HubsoftInvoices.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import HubsoftSupport from './HubsoftSupport.vue';
 import HubsoftConnection from './HubsoftConnection.vue';
-import HubsoftReceipts from './HubsoftReceipts.vue';
+import HubsoftPaidInvoices from './HubsoftPaidInvoices.vue';
 import HubsoftIdentity from './HubsoftIdentity.vue';
 
 // HubSoft data next to the conversation, one section per tab of the side bar
@@ -327,7 +327,7 @@ watch(
             :service="currentService"
             :conversation-id="conversationId"
           />
-          <HubsoftReceipts :customer-id="customer.id" />
+          <HubsoftPaidInvoices :service-id="currentService.id" />
         </template>
         <HubsoftSupport
           v-else-if="section === HUBSOFT_SECTIONS.SUPPORT"

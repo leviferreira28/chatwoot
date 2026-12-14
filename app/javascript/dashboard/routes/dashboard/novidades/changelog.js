@@ -11,6 +11,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'PAID_INVOICES', area: 'HUBSOFT', date: '2026-12-14' },
   { key: 'LIVE_MONITOR', area: 'TEAM', date: '2026-12-14' },
   { key: 'CUSTOMER_COPY', area: 'HUBSOFT', date: '2026-12-14' },
   { key: 'APPOINTMENTS', area: 'SERVICE', date: '2026-12-13' },

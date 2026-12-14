@@ -57,9 +57,9 @@ class HubsoftAPI extends ApiClient {
     });
   }
 
-  receipts(customerId) {
-    return axios.get(`${this.reportsUrl}/receipts`, {
-      params: { customer_id: customerId },
+  paidInvoices(serviceId) {
+    return axios.get(`${this.reportsUrl}/paid_invoices`, {
+      params: { service_id: serviceId },
     });
   }
 

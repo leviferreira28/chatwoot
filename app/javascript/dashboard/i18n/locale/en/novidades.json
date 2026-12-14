@@ -314,6 +314,10 @@
       "CUSTOMER_COPY": {
         "TITLE": "Copy customer name and CPF",
         "TEXT": "On the identified customer card, one click copies the full name or the CPF/CNPJ."
+      },
+      "PAID_INVOICES": {
+        "TITLE": "Paid invoices in Finance",
+        "TEXT": "Instead of receipts (not yet available in this HubSoft), the Paid invoices button lists the service invoices paid in the last 120 days: payment date, due date, kind and amount."
       }
     }
   }

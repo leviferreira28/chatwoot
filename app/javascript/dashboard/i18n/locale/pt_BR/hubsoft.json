@@ -101,12 +101,17 @@
       "TRAFFIC": "↓ {download} · ↑ {upload}",
       "SHOW_MORE": "Mostrar mais"
     },
-    "RECEIPTS": {
-      "BUTTON": "Recibos de pagamento",
-      "EMPTY": "Nenhum pagamento nos últimos 6 meses",
-      "PAID_ON": "Pago em {date}",
-      "CHARGE": "{description} (venc. {due}): {amount}",
-      "NUMBER": "Recibo {number}"
+    "PAID_INVOICES": {
+      "BUTTON": "Faturas pagas",
+      "EMPTY": "Nenhuma fatura paga nos últimos 120 dias",
+      "PAID_ON": "Paga em {date}",
+      "DUE": "Venc. {date}",
+      "KINDS": {
+        "BOLETO_BANCARIO": "Boleto",
+        "PIX": "PIX",
+        "CARTAO_CREDITO": "Cartão",
+        "DEBITO_AUTOMATICO": "Débito automático"
+      }
     },
     "LEAD": {
       "TITLE": "Viabilidade",
