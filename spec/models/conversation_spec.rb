@@ -248,6 +248,9 @@ RSpec.describe Conversation do
     end
 
     it 'invalidates filtered counts without sending conversation_updated for filtered-only additional_attributes' do
+      # KzNet: the conversation starts awaiting the agent's start (ConversationAcceptance); that
+      # mark leaving the hash is itself a conversation_updated, so it is cleared first
+      conversation.update_columns(additional_attributes: {}) # rubocop:disable Rails/SkipsModelValidations
       account.enable_features!(:unread_count_for_filters)
 
       expect do
@@ -261,6 +264,9 @@ RSpec.describe Conversation do
     end
 
     it 'invalidates filtered counts when filterable additional_attributes are removed' do
+      # KzNet: the conversation starts awaiting the agent's start (ConversationAcceptance); that
+      # mark leaving the hash is itself a conversation_updated, so it is cleared first
+      conversation.update_columns(additional_attributes: {}) # rubocop:disable Rails/SkipsModelValidations
       account.enable_features!(:unread_count_for_filters)
       conversation.update!(additional_attributes: { 'referer' => 'https://www.chatwoot.com/' })
 
@@ -275,6 +281,9 @@ RSpec.describe Conversation do
     end
 
     it 'will not run conversation_updated event for non-filterable additional_attributes' do
+      # KzNet: the conversation starts awaiting the agent's start (ConversationAcceptance); that
+      # mark leaving the hash is itself a conversation_updated, so it is cleared first
+      conversation.update_columns(additional_attributes: {}) # rubocop:disable Rails/SkipsModelValidations
       conversation.additional_attributes[:source_id] = 'es'
       conversation.save!
       expect(Rails.configuration.dispatcher).not_to have_received(:dispatch)
@@ -1135,6 +1144,9 @@ RSpec.describe Conversation do
     let(:conversation_start_time) { 5.hours.ago }
 
     before do
+      # KzNet: frozen clock, so the seconds a slow server spends creating the records do not
+      # end up in the measured reply times (3602 s instead of 3600 s)
+      freeze_time
       create(:inbox_member, user: agent, inbox: inbox)
       # rubocop:disable Rails/SkipsModelValidations
       conversation.update_column(:waiting_since, nil)
