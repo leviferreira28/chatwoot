@@ -5,7 +5,7 @@ class LiveMonitor::TransferService
   pattr_initialize [:conversations!, :target!, :moved_by!, { agent: nil, team: nil }]
 
   def perform
-    inbox_ids = conversations.map { |conversation| move(conversation) }.compact.uniq
+    inbox_ids = conversations.filter_map { |conversation| move(conversation) }.uniq
     inbox_ids.each { |inbox_id| AutoAssignment::AssignmentJob.enqueue_for_inbox(inbox_id) }
   end
 
