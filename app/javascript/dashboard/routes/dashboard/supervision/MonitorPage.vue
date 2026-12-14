@@ -19,6 +19,7 @@ import MonitorAgents from './MonitorAgents.vue';
 import MonitorQueues from './MonitorQueues.vue';
 import MonitorConversations from './MonitorConversations.vue';
 import TransferDialog from './TransferDialog.vue';
+import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import ConversationWatch from './ConversationWatch.vue';
 import { useMonitorNames } from './useMonitorNames';
 
@@ -92,6 +93,12 @@ const tabLabels = computed(() => ({
   [TABS.AGENTS]: t('SUPERVISION.TABS.AGENTS'),
   [TABS.QUEUES]: t('SUPERVISION.TABS.QUEUES'),
   [TABS.CONVERSATIONS]: t('SUPERVISION.TABS.CONVERSATIONS'),
+}));
+
+const tabHelp = computed(() => ({
+  [TABS.AGENTS]: t('SUPERVISION.HELP.AGENTS'),
+  [TABS.QUEUES]: t('SUPERVISION.HELP.QUEUES'),
+  [TABS.CONVERSATIONS]: t('SUPERVISION.HELP.CONVERSATIONS'),
 }));
 
 const metrics = computed(() => [
@@ -300,8 +307,12 @@ onMounted(() => {
     <header class="flex flex-col gap-3 px-6 pt-5 pb-4 border-b border-n-weak">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-col">
-          <h1 class="text-heading-1 text-n-slate-12">
+          <h1 class="flex items-center gap-2 text-heading-1 text-n-slate-12">
             {{ $t('SUPERVISION.HEADER') }}
+            <HelpTip
+              :title="$t('SUPERVISION.HELP.GENERAL_TITLE')"
+              :text="$t('SUPERVISION.HELP.GENERAL')"
+            />
           </h1>
           <p class="mb-0 text-body-main text-n-slate-11">
             {{
@@ -319,24 +330,24 @@ onMounted(() => {
             </template>
           </p>
         </div>
-        <div
-          v-if="!isForbidden"
-          class="flex gap-1 p-0.5 rounded-lg bg-n-alpha-2"
-        >
-          <button
-            v-for="tab in Object.values(TABS)"
-            :key="tab"
-            type="button"
-            class="px-3 py-1 rounded-md text-label-small"
-            :class="
-              activeTab === tab
-                ? 'bg-n-surface-1 text-n-slate-12 shadow-sm'
-                : 'text-n-slate-11 hover:text-n-slate-12'
-            "
-            @click="activeTab = tab"
-          >
-            {{ tabLabels[tab] }}
-          </button>
+        <div v-if="!isForbidden" class="flex items-center gap-2">
+          <HelpTip :title="tabLabels[activeTab]" :text="tabHelp[activeTab]" />
+          <div class="flex gap-1 p-0.5 rounded-lg bg-n-alpha-2">
+            <button
+              v-for="tab in Object.values(TABS)"
+              :key="tab"
+              type="button"
+              class="px-3 py-1 rounded-md text-label-small"
+              :class="
+                activeTab === tab
+                  ? 'bg-n-surface-1 text-n-slate-12 shadow-sm'
+                  : 'text-n-slate-11 hover:text-n-slate-12'
+              "
+              @click="activeTab = tab"
+            >
+              {{ tabLabels[tab] }}
+            </button>
+          </div>
         </div>
       </div>
 

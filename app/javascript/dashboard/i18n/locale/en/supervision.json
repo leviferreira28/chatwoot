@@ -109,6 +109,13 @@
       "QUEUE_HINT": "Each conversation goes back to its origin team's queue and distribution hands it to whoever is free. It counts as a return in the report.",
       "DONE": "{count} conversation(s) transferred",
       "ERROR": "Could not transfer"
+    },
+    "HELP": {
+      "GENERAL_TITLE": "Live monitor",
+      "GENERAL": "Follows agents, team queues and open conversations in real time (every 10 s). Administrators see the whole account; agents marked as Supervisor in a team (Settings → Teams → Agents) see only their teams. The numbers on top count open conversations; the red alerts show breaks past their limit, queues with customers and nobody online, and customers waiting over 10 min for a reply.",
+      "AGENTS": "One card per agent: state (online, on break, busy, offline), current break and today's numbers. Click the card to see their conversations. You can end the break, take over, transfer one or all, or return all to the queue. Click a conversation to read it in a window.",
+      "QUEUES": "One card per team (queue). In queue: team conversations still without an agent. Longest wait: how long the oldest customer in the queue has been waiting for a reply. Online: team members available now (agents on break don't count). The badge shows the hours: \"Inbox hours\" when the team follows the inbox hours, or \"Within/Outside hours\" when it has its own. Distribute now hands the queue to whoever is free; outside hours conversations wait for the opening. See conversations opens the list filtered by the team.",
+      "CONVERSATIONS": "All open conversations, longest wait first. Filter by agent (or unassigned), team and inbox. Click one to read it beside the list (read only) and take over, transfer, return to the queue or open the conversation."
     }
   }
 }
