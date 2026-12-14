@@ -16,8 +16,12 @@ class Api::V1::Accounts::QuickConversationsController < Api::V1::Accounts::BaseC
     {
       account: Current.account, inbox: Current.account.inboxes.find(params.require(:inbox_id)), user: Current.user,
       phone: params.require(:phone_number), name: params[:name], team: team, message: params[:message],
-      status: params[:status].presence || 'open', keep_number: ActiveModel::Type::Boolean.new.cast(params[:keep_number]) || false
+      status: params[:status].presence || 'open', keep_number: keep_number?
     }
+  end
+
+  def keep_number?
+    ActiveModel::Type::Boolean.new.cast(params[:keep_number]) || false
   end
 
   # Agents start conversations only in their own teams; administrators in any
