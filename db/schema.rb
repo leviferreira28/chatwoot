@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_14_204012) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_14_211528) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -2165,6 +2165,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_14_204012) do
     t.jsonb "business_hours", default: [], null: false
     t.string "business_hours_timezone", default: "America/Bahia", null: false
     t.text "out_of_office_message"
+    t.jsonb "distribution_config", default: {}, null: false
     t.index ["account_id"], name: "index_teams_on_account_id"
     t.index ["name", "account_id"], name: "index_teams_on_name_and_account_id", unique: true
   end

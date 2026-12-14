@@ -23,6 +23,7 @@ class AutoAssignment::AssignmentService
   def perform_for_conversation(conversation)
     return false unless assignable?(conversation)
 
+    adopt_default_team(conversation)
     agent = find_available_agent(conversation)
     return false unless agent
 
@@ -94,8 +95,29 @@ class AutoAssignment::AssignmentService
   end
 
   def select_by_mode(agents, conversation)
-    agents = consecutive_assignment_tracker.filter_agents(agents)
+    agents = consecutive_assignment_tracker(conversation).filter_agents(agents)
     agent_selector(conversation).select_agent(agents)
+  end
+
+  # A conversation that arrives with no team goes to the inbox's default team, whose rules
+  # then distribute it. The team is saved together with the agent (claim_and_assign), so the
+  # team change doesn't pick an agent of its own first; while nobody can take it, it waits in
+  # the inbox queue and gets the team on the next run.
+  def adopt_default_team(conversation)
+    return if conversation.team_id.present?
+
+    conversation.team = default_team if default_team
+  end
+
+  def default_team
+    return @default_team if defined?(@default_team)
+
+    @default_team = inbox.default_team
+  end
+
+  # The rules of the conversation's team, or the inbox's for a conversation with no team
+  def rules_for(conversation)
+    conversation&.team || inbox
   end
 
   # Outside the queue's hours nobody gets the conversation automatically
@@ -132,7 +154,7 @@ class AutoAssignment::AssignmentService
 
     rate_limiter = build_rate_limiter(agent)
     rate_limiter.track_assignment(conversation)
-    consecutive_assignment_tracker.track(agent)
+    consecutive_assignment_tracker(conversation).track(agent)
     AutoAssignment::DailyAssignmentCounter.new(inbox: inbox).track(agent)
 
     dispatch_assignment_event(conversation, agent)
@@ -151,7 +173,7 @@ class AutoAssignment::AssignmentService
                     .first
       next false unless locked
 
-      locked.update!(assignee: agent)
+      locked.update!(assignee: agent, team_id: conversation.team_id)
       true
     end
   ensure
@@ -171,12 +193,14 @@ class AutoAssignment::AssignmentService
     AutoAssignment::RateLimiter.new(inbox: inbox, agent: agent)
   end
 
-  def consecutive_assignment_tracker
-    @consecutive_assignment_tracker ||= AutoAssignment::ConsecutiveAssignmentTracker.new(inbox: inbox)
+  def consecutive_assignment_tracker(conversation)
+    rules = rules_for(conversation)
+    @consecutive_assignment_trackers ||= {}
+    @consecutive_assignment_trackers[rules] ||= AutoAssignment::ConsecutiveAssignmentTracker.new(inbox: inbox, rules: rules)
   end
 
   def agent_selector(conversation)
-    case inbox.distribution_mode
+    case rules_for(conversation).distribution_mode
     when 'score' then score_selector
     when 'least_busy' then AutoAssignment::LeastBusySelector.new(inbox: inbox)
     when 'balanced' then AutoAssignment::BalancedSelector.new(inbox: inbox)

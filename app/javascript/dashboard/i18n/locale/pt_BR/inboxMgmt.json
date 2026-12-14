@@ -1466,7 +1466,11 @@
       "RESPONSE_TIMEOUT_SUB_TEXT": "O atendimento que chega ao atendente pela distribuição automática espera ele clicar em \"Iniciar atendimento\". Se não iniciar dentro desse tempo, volta para a fila e vai para outro atendente, e o atendente vê a contagem regressiva. Deixe em branco para não ter limite.",
       "TIMEOUT_ON_TRANSFER": "Aplicar também a atendimentos transferidos",
       "CONSECUTIVE_ASSIGNMENT_LIMIT": "Limite de transferências consecutivas",
-      "CONSECUTIVE_ASSIGNMENT_LIMIT_SUB_TEXT": "Quantas conversas seguidas um mesmo atendente pode receber antes de a próxima ir para outro atendente. Deixe em branco para não limitar."
+      "CONSECUTIVE_ASSIGNMENT_LIMIT_SUB_TEXT": "Quantas conversas seguidas um mesmo atendente pode receber antes de a próxima ir para outro atendente. Deixe em branco para não limitar.",
+      "DEFAULT_TEAM": "Time padrão do canal",
+      "DEFAULT_TEAM_HELP": "Conversas deste canal que chegam sem time vão para este time e são distribuídas pelas regras dele. Sem time padrão, ficam na fila geral do canal.",
+      "NO_DEFAULT_TEAM": "Nenhum (fila geral do canal)",
+      "RULES_ON_TEAM": "O formato de distribuição, o limite simultâneo, o tempo para iniciar e o limite de conversas seguidas agora ficam no cadastro de cada time (Times › ícone de distribuição)."
     },
     "ASSIGNMENT": {
       "TITLE": "Atribuição de conversa",

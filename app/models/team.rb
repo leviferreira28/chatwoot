@@ -8,6 +8,7 @@
 #  business_hours_enabled  :boolean          default(FALSE), not null
 #  business_hours_timezone :string           default("America/Bahia"), not null
 #  description             :text
+#  distribution_config     :jsonb            not null
 #  icon                    :string           default("")
 #  icon_color              :string           default("")
 #  name                    :string           not null
@@ -27,6 +28,7 @@ class Team < ApplicationRecord
 
   include AccountCacheRevalidator
   include TeamBusinessHours
+  include TeamDistributionSettings
 
   belongs_to :account
   has_many :team_members, dependent: :destroy_async
@@ -60,33 +62,6 @@ class Team < ApplicationRecord
   # admin take an agent out of the distribution; they still get transfers)
   def auto_assignable_member_ids
     team_members.receiving_auto_assignment.pluck(:user_id)
-  end
-
-  def distribution_weights
-    team_members.pluck(:user_id, :distribution_weight).to_h
-  end
-
-  # Agents with their own simultaneous limit in this team (user id => limit)
-  def assignment_limits
-    team_members.where.not(assignment_limit: nil).pluck(:user_id, :assignment_limit).to_h
-  end
-
-  # Of those, the ones already holding that many open conversations of the team (on hold don't count)
-  def agent_ids_at_own_limit
-    limits = assignment_limits
-    return [] if limits.empty?
-
-    counts = conversations.open.not_on_hold.where(assignee_id: limits.keys).group(:assignee_id).count
-    limits.select { |user_id, limit| counts.fetch(user_id, 0) >= limit }.keys
-  end
-
-  # Of the given agents, those below their simultaneous limit: their own one in this team, or
-  # the inbox's when they have none
-  def user_ids_below_limit(user_ids, inbox)
-    own_limits = assignment_limits
-    at_own_limit = own_limits.empty? ? [] : agent_ids_at_own_limit
-    at_inbox_limit = inbox.agent_ids_over_assignment_limit
-    user_ids.reject { |user_id| own_limits.key?(user_id) ? at_own_limit.include?(user_id) : at_inbox_limit.include?(user_id) }
   end
 
   # Removes multiple members from the team

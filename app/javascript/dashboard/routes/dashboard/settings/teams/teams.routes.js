@@ -3,6 +3,7 @@ import { FEATURE_FLAGS } from '../../../../featureFlags';
 
 import TeamsIndex from './Index.vue';
 import TeamBusinessHours from './TeamBusinessHours.vue';
+import TeamDistribution from './TeamDistribution.vue';
 import TeamHolidays from './TeamHolidays.vue';
 import CreateStepWrap from './Create/Index.vue';
 import EditStepWrap from './Edit/Index.vue';
@@ -48,6 +49,15 @@ export default {
           path: ':teamId/business-hours',
           name: 'settings_teams_business_hours',
           component: TeamBusinessHours,
+          meta: {
+            featureFlag: FEATURE_FLAGS.TEAM_MANAGEMENT,
+            permissions: ['administrator'],
+          },
+        },
+        {
+          path: ':teamId/distribution',
+          name: 'settings_teams_distribution',
+          component: TeamDistribution,
           meta: {
             featureFlag: FEATURE_FLAGS.TEAM_MANAGEMENT,
             permissions: ['administrator'],

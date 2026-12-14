@@ -426,6 +426,10 @@
       "FIX_QR_INBOX_HMAC": {
         "TITLE": "Opções de API escondidas no Zapo",
         "TEXT": "As caixas do WhatsApp não oficial (Zapo, Evolution) não mostram mais o identificador da API nem a validação de identidade, que não se aplicam a elas."
+      },
+      "TEAM_DISTRIBUTION": {
+        "TITLE": "Distribuição automática no cadastro do time",
+        "TEXT": "O formato de distribuição, o limite simultâneo, o tempo para iniciar e o limite de conversas seguidas saíram do canal e foram para cada time (Times › ícone de distribuição). O limite soma os atendimentos de todos os times do atendente e vale o menor. No canal ficam só ligar/desligar e o time padrão para conversas que chegam sem time. Os times começaram com as regras do canal onde têm mais conversas."
       }
     },
     "BY_UPDATE": "Por atualização",

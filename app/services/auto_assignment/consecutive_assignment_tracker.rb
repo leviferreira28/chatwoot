@@ -1,13 +1,15 @@
-# Tracks how many conversations in a row the inbox handed to the same agent, so that
-# inbox.consecutive_assignment_limit can pass the next one to someone else.
+# Tracks how many conversations in a row the same agent received, so that the
+# consecutive_assignment_limit of the rules in use (the conversation's team, or the inbox for
+# a conversation with no team) can pass the next one to someone else. Each team keeps its own
+# streak, apart from the inbox's.
 class AutoAssignment::ConsecutiveAssignmentTracker
   STREAK_TTL = 1.day
 
-  pattr_initialize [:inbox!]
+  pattr_initialize [:inbox!, { rules: nil }]
 
   # Drops the agent on a streak once they reach the limit, unless nobody else is available
   def filter_agents(agents)
-    limit = inbox.consecutive_assignment_limit
+    limit = (rules || inbox).consecutive_assignment_limit
     return agents if limit.blank?
 
     streak_agent_id, streak_count = current_streak
@@ -33,6 +35,8 @@ class AutoAssignment::ConsecutiveAssignmentTracker
   private
 
   def streak_key
+    return format(::Redis::Alfred::AUTO_ASSIGNMENT_TEAM_STREAK_KEY, team_id: rules.id) if rules.is_a?(Team)
+
     format(::Redis::Alfred::AUTO_ASSIGNMENT_STREAK_KEY, inbox_id: inbox.id)
   end
 end

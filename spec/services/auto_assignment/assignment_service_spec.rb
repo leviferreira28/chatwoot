@@ -517,8 +517,7 @@ RSpec.describe AutoAssignment::AssignmentService do
       end
 
       it 'weighs what each team member received today in weighted mode' do
-        inbox.update!(auto_assignment_config: { 'distribution_mode' => 'weighted' })
-        team = create(:team, account: account)
+        team = create(:team, account: account, distribution_config: { 'distribution_mode' => 'weighted' })
         create(:team_member, team: team, user: agent, distribution_weight: 3)
         create(:team_member, team: team, user: agent2, distribution_weight: 1)
         counter = AutoAssignment::DailyAssignmentCounter.new(inbox: inbox)
@@ -552,6 +551,49 @@ RSpec.describe AutoAssignment::AssignmentService do
         service.perform_bulk_assignment(limit: 1)
 
         expect(waiting.reload.assignee).to eq(agent2)
+      end
+
+      it 'uses the format of the conversation team instead of the inbox one' do
+        inbox.update!(auto_assignment_config: { 'distribution_mode' => 'balanced' })
+        team = create(:team, account: account, distribution_config: { 'distribution_mode' => 'least_busy' })
+        create(:team_member, team: team, user: agent)
+        create(:team_member, team: team, user: agent2)
+        create(:conversation, account: account, inbox: inbox, assignee: agent, status: :open)
+        AutoAssignment::DailyAssignmentCounter.new(inbox: inbox).track(agent2)
+        waiting = create(:conversation, account: account, inbox: inbox, team: team, assignee: nil, status: :open)
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(waiting.reload.assignee).to eq(agent2)
+      end
+
+      it 'counts the limit across every team and applies the smallest team limit' do
+        team = create(:team, account: account, distribution_config: { 'max_assignment_limit' => 3 })
+        other_team = create(:team, account: account, distribution_config: { 'max_assignment_limit' => 1 })
+        create(:team_member, team: team, user: agent)
+        create(:team_member, team: team, user: agent2)
+        create(:team_member, team: other_team, user: agent)
+        other_inbox = create(:inbox, account: account)
+        create(:conversation, account: account, inbox: other_inbox, assignee: agent, status: :open)
+        waiting = create(:conversation, account: account, inbox: inbox, team: team, assignee: nil, status: :open)
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(waiting.reload.assignee).to eq(agent2)
+      end
+
+      it 'sends a conversation with no team to the inbox default team and follows its rules' do
+        team = create(:team, account: account, distribution_config: { 'distribution_mode' => 'least_busy' })
+        create(:team_member, team: team, user: agent)
+        create(:team_member, team: team, user: agent2)
+        inbox.update!(auto_assignment_config: { 'default_team_id' => team.id })
+        create(:conversation, account: account, inbox: inbox, assignee: agent, status: :open)
+        waiting = create(:conversation, account: account, inbox: inbox, assignee: nil, status: :open)
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(waiting.reload.team).to eq(team)
+        expect(waiting.assignee).to eq(agent2)
       end
 
       it 'never gives a conversation back to the agent who returned it with a reason' do

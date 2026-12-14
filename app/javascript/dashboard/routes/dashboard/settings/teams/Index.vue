@@ -172,6 +172,20 @@ const confirmPlaceHolderText = computed(() =>
               />
             </router-link>
             <router-link
+              v-if="isAdmin"
+              :to="{
+                name: 'settings_teams_distribution',
+                params: { teamId: team.id },
+              }"
+            >
+              <Button
+                v-tooltip.top="$t('TEAM_DISTRIBUTION.LIST_BUTTON')"
+                icon="i-lucide-shuffle"
+                slate
+                sm
+              />
+            </router-link>
+            <router-link
               :to="{
                 name: 'settings_teams_edit',
                 params: { teamId: team.id },

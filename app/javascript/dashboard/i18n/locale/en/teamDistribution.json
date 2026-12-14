@@ -1,0 +1,30 @@
+{
+  "TEAM_DISTRIBUTION": {
+    "LIST_BUTTON": "Automatic distribution",
+    "HEADER": "Automatic distribution: {team}",
+    "DESCRIPTION": "Rules used to distribute this team's conversations among its agents, from any channel. Turning the distribution on or off stays in the channel (Inboxes › Collaborators).",
+    "BACK": "Teams",
+    "LIMIT": "Simultaneous conversations per agent",
+    "NO_LIMIT": "No limit",
+    "SAVE": "Save",
+    "SAVED": "Team distribution saved",
+    "SAVE_ERROR": "Could not save the team distribution",
+    "INVALID_NUMBER": "Use numbers greater than 0 or leave it blank",
+    "HELP": {
+      "MODE": {
+        "TITLE": "Distribution format",
+        "TEXT": "Decides who gets the next conversation in this team's queue. Each team can have its own format."
+      },
+      "LIMIT": {
+        "TITLE": "Simultaneous limit",
+        "TEXT": "Counts every open conversation of the agent, across all teams (snoozed ones don't count). For an agent in several teams the smallest limit applies; the agent's own limit in a team (in Agents) also applies when smaller. Once reached, they stop receiving until a slot frees up."
+      },
+      "TIMEOUT": {
+        "TITLE": "Time to start"
+      },
+      "CONSECUTIVE": {
+        "TITLE": "Conversations in a row"
+      }
+    }
+  }
+}

@@ -9,5 +9,6 @@ json.business_hours_enabled resource.business_hours_enabled
 json.business_hours resource.business_hours
 json.business_hours_timezone resource.business_hours_timezone
 json.out_of_office_message resource.out_of_office_message
+json.distribution_config resource.distribution_config
 json.open_now resource.open_at?
 json.is_member Current.user.is_a?(User) && Current.user.teams.include?(resource)

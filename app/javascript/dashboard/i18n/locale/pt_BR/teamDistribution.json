@@ -1,0 +1,30 @@
+{
+  "TEAM_DISTRIBUTION": {
+    "LIST_BUTTON": "Distribuição automática",
+    "HEADER": "Distribuição automática: {team}",
+    "DESCRIPTION": "Regras usadas para distribuir as conversas deste time entre os atendentes, de qualquer canal. Ligar ou desligar a distribuição continua no canal (Caixas de entrada › Colaboradores).",
+    "BACK": "Times",
+    "LIMIT": "Limite de atendimentos simultâneos por atendente",
+    "NO_LIMIT": "Sem limite",
+    "SAVE": "Salvar",
+    "SAVED": "Distribuição do time salva",
+    "SAVE_ERROR": "Não foi possível salvar a distribuição do time",
+    "INVALID_NUMBER": "Use números maiores que 0 ou deixe em branco",
+    "HELP": {
+      "MODE": {
+        "TITLE": "Formato de distribuição",
+        "TEXT": "Define quem recebe a próxima conversa da fila deste time. Cada time pode ter o seu formato."
+      },
+      "LIMIT": {
+        "TITLE": "Limite simultâneo",
+        "TEXT": "Conta todos os atendimentos abertos do atendente, somando todos os times (adiados não contam). Se ele estiver em mais de um time, vale o menor limite entre os times; o limite próprio do atendente no time (em Agentes) também vale se for menor. Ao atingir, ele para de receber até liberar."
+      },
+      "TIMEOUT": {
+        "TITLE": "Tempo para iniciar"
+      },
+      "CONSECUTIVE": {
+        "TITLE": "Conversas seguidas"
+      }
+    }
+  }
+}

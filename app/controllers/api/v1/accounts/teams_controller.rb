@@ -32,7 +32,8 @@ class Api::V1::Accounts::TeamsController < Api::V1::Accounts::BaseController
     params.require(:team).permit(
       :name, :description, :allow_auto_assign, :icon, :icon_color,
       :business_hours_enabled, :business_hours_timezone, :out_of_office_message,
-      business_hours: [:day_of_week, :closed, :open, :close]
+      business_hours: [:day_of_week, :closed, :open, :close],
+      distribution_config: AssignmentRules::KEYS
     )
   end
 end

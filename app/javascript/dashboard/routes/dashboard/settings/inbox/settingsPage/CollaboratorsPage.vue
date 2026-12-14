@@ -3,8 +3,6 @@ import { ref, computed, watch, onMounted } from 'vue';
 import { useStore } from 'vuex';
 import { useRoute, useRouter } from 'vue-router';
 import { vOnClickOutside } from '@vueuse/components';
-import { useVuelidate } from '@vuelidate/core';
-import { minValue } from '@vuelidate/validators';
 import { useAlert } from 'dashboard/composables';
 import SettingsFieldSection from 'dashboard/components-next/Settings/SettingsFieldSection.vue';
 import SettingsAccordion from 'dashboard/components-next/Settings/SettingsAccordion.vue';
@@ -14,6 +12,7 @@ import DropdownMenu from 'dashboard/components-next/dropdown-menu/DropdownMenu.v
 import Icon from 'dashboard/components-next/icon/Icon.vue';
 import TagInput from 'dashboard/components-next/taginput/TagInput.vue';
 import Select from 'dashboard/components-next/select/Select.vue';
+import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import assignmentPoliciesAPI from 'dashboard/api/assignmentPolicies';
 import { useI18n } from 'vue-i18n';
 
@@ -24,14 +23,6 @@ const props = defineProps({
   },
 });
 
-const DISTRIBUTION_MODES = {
-  ROUND_ROBIN: 'round_robin',
-  SCORE: 'score',
-  LEAST_BUSY: 'least_busy',
-  BALANCED: 'balanced',
-  WEIGHTED: 'weighted',
-};
-
 const store = useStore();
 const route = useRoute();
 const router = useRouter();
@@ -40,12 +31,8 @@ const { t } = useI18n();
 const selectedAgentIds = ref([]);
 const isAgentListUpdating = ref(false);
 const enableAutoAssignment = ref(false);
-const maxAssignmentLimit = ref(null);
-const distributionMode = ref(DISTRIBUTION_MODES.ROUND_ROBIN);
-const responseTimeoutMinutes = ref(null);
-const consecutiveAssignmentLimit = ref(null);
-// The time limit to start applies to the distribution; transfers only when asked for
-const acceptTimeoutOnTransfer = ref(false);
+// Conversations that arrive with no team go to this team, and its rules distribute them
+const defaultTeamId = ref('');
 const assignmentPolicy = ref(null);
 const isLoadingPolicy = ref(false);
 const isDeletingPolicy = ref(false);
@@ -128,38 +115,13 @@ const assignmentMethodLabel = computed(() => {
   return order;
 });
 
-// Vuelidate validation rules
-const rules = {
-  maxAssignmentLimit: {
-    minValue: minValue(1),
-  },
-  responseTimeoutMinutes: {
-    minValue: minValue(1),
-  },
-  consecutiveAssignmentLimit: {
-    minValue: minValue(1),
-  },
-};
-
-const v$ = useVuelidate(rules, {
-  maxAssignmentLimit,
-  responseTimeoutMinutes,
-  consecutiveAssignmentLimit,
-});
-
-const distributionModeOptions = computed(() =>
-  Object.entries(DISTRIBUTION_MODES).map(([key, value]) => ({
-    value,
-    label: t(`INBOX_MGMT.AUTO_ASSIGNMENT.DISTRIBUTION_MODE.${key}`),
-  }))
-);
-
-const distributionModeHelp = computed(() => {
-  const key = Object.keys(DISTRIBUTION_MODES).find(
-    modeKey => DISTRIBUTION_MODES[modeKey] === distributionMode.value
-  );
-  return t(`INBOX_MGMT.AUTO_ASSIGNMENT.DISTRIBUTION_MODE.HELP.${key}`);
-});
+const teamOptions = computed(() => [
+  { value: '', label: t('INBOX_MGMT.AUTO_ASSIGNMENT.NO_DEFAULT_TEAM') },
+  ...store.getters['teams/getTeams'].map(team => ({
+    value: team.id,
+    label: team.name,
+  })),
+]);
 
 const assignmentHeader = computed(() =>
   hasAssignmentV2.value
@@ -172,27 +134,6 @@ const assignmentDescription = computed(() =>
     ? t('INBOX_MGMT.ASSIGNMENT.DESCRIPTION')
     : t('INBOX_MGMT.SETTINGS_POPUP.AUTO_ASSIGNMENT_SUB_TEXT')
 );
-
-const maxAssignmentLimitErrors = computed(() => {
-  if (v$.value.maxAssignmentLimit.$error) {
-    return t('INBOX_MGMT.AUTO_ASSIGNMENT.MAX_ASSIGNMENT_LIMIT_RANGE_ERROR');
-  }
-  return '';
-});
-
-const consecutiveAssignmentLimitErrors = computed(() => {
-  if (v$.value.consecutiveAssignmentLimit.$error) {
-    return t('INBOX_MGMT.AUTO_ASSIGNMENT.MAX_ASSIGNMENT_LIMIT_RANGE_ERROR');
-  }
-  return '';
-});
-
-const responseTimeoutErrors = computed(() => {
-  if (v$.value.responseTimeoutMinutes.$error) {
-    return t('INBOX_MGMT.AUTO_ASSIGNMENT.MAX_ASSIGNMENT_LIMIT_RANGE_ERROR');
-  }
-  return '';
-});
 
 const fetchAttachedAgents = async () => {
   try {
@@ -331,12 +272,10 @@ const updateInbox = async () => {
       id: props.inbox.id,
       formData: false,
       enable_auto_assignment: enableAutoAssignment.value,
+      // Keeps the inbox's older rules, still used for conversations with no team at all
       auto_assignment_config: {
-        max_assignment_limit: maxAssignmentLimit.value || null,
-        distribution_mode: distributionMode.value,
-        response_timeout_minutes: responseTimeoutMinutes.value || null,
-        consecutive_assignment_limit: consecutiveAssignmentLimit.value || null,
-        accept_timeout_on_transfer: acceptTimeoutOnTransfer.value,
+        ...(props.inbox.auto_assignment_config || {}),
+        default_team_id: defaultTeamId.value || null,
       },
     };
     await store.dispatch('inboxes/updateInbox', payload);
@@ -390,13 +329,7 @@ const deleteAssignmentPolicy = async () => {
 const setDefaults = () => {
   enableAutoAssignment.value = props.inbox.enable_auto_assignment;
   const config = props.inbox.auto_assignment_config || {};
-  maxAssignmentLimit.value = config.max_assignment_limit || null;
-  distributionMode.value =
-    config.distribution_mode || DISTRIBUTION_MODES.ROUND_ROBIN;
-  responseTimeoutMinutes.value = config.response_timeout_minutes || null;
-  consecutiveAssignmentLimit.value =
-    config.consecutive_assignment_limit || null;
-  acceptTimeoutOnTransfer.value = config.accept_timeout_on_transfer === true;
+  defaultTeamId.value = config.default_team_id || '';
   fetchAttachedAgents();
   if (showAdvancedAssignmentUI.value) {
     fetchAssignmentPolicy();
@@ -408,6 +341,7 @@ const setDefaults = () => {
 watch(() => props.inbox.id, setDefaults);
 
 onMounted(() => {
+  store.dispatch('teams/get');
   setDefaults();
 });
 </script>
@@ -628,88 +562,27 @@ onMounted(() => {
             </div>
           </template>
 
-          <!-- Distribution settings (limit, mode, response timeout) -->
+          <!-- The rules live on each team; the inbox only names the team of conversations with no team -->
           <div v-if="!showAdvancedAssignmentUI" class="flex flex-col gap-4 p-4">
             <div>
-              <woot-input
-                v-model="maxAssignmentLimit"
-                type="number"
-                :class="{ error: v$.maxAssignmentLimit.$error }"
-                :error="maxAssignmentLimitErrors"
-                :label="$t('INBOX_MGMT.AUTO_ASSIGNMENT.MAX_ASSIGNMENT_LIMIT')"
-                class="[&>input]:!mb-0"
-                @blur="v$.maxAssignmentLimit.$touch"
-              />
-              <p class="mt-1.5 text-label-small text-n-slate-11">
-                {{
-                  $t('INBOX_MGMT.AUTO_ASSIGNMENT.MAX_ASSIGNMENT_LIMIT_SUB_TEXT')
-                }}
-              </p>
-            </div>
-
-            <div>
-              <label class="mb-1 text-sm font-medium text-n-slate-12">
-                {{ $t('INBOX_MGMT.AUTO_ASSIGNMENT.DISTRIBUTION_MODE.LABEL') }}
-              </label>
-              <Select
-                v-model="distributionMode"
-                :options="distributionModeOptions"
-              />
-              <p class="mt-1.5 text-label-small text-n-slate-11">
-                {{ distributionModeHelp }}
-              </p>
-            </div>
-
-            <div>
-              <woot-input
-                v-model="responseTimeoutMinutes"
-                type="number"
-                :class="{ error: v$.responseTimeoutMinutes.$error }"
-                :error="responseTimeoutErrors"
-                :label="$t('INBOX_MGMT.AUTO_ASSIGNMENT.RESPONSE_TIMEOUT')"
-                class="[&>input]:!mb-0"
-                @blur="v$.responseTimeoutMinutes.$touch"
-              />
-              <p class="mt-1.5 text-label-small text-n-slate-11">
-                {{ $t('INBOX_MGMT.AUTO_ASSIGNMENT.RESPONSE_TIMEOUT_SUB_TEXT') }}
-              </p>
               <label
-                class="flex items-center gap-2 mt-2 text-body-main text-n-slate-12"
+                class="flex items-center gap-1 mb-1 text-sm font-medium text-n-slate-12"
               >
-                <input
-                  v-model="acceptTimeoutOnTransfer"
-                  type="checkbox"
-                  class="!m-0"
+                {{ $t('INBOX_MGMT.AUTO_ASSIGNMENT.DEFAULT_TEAM') }}
+                <HelpTip
+                  :title="$t('INBOX_MGMT.AUTO_ASSIGNMENT.DEFAULT_TEAM')"
+                  :text="$t('INBOX_MGMT.AUTO_ASSIGNMENT.DEFAULT_TEAM_HELP')"
                 />
-                {{ $t('INBOX_MGMT.AUTO_ASSIGNMENT.TIMEOUT_ON_TRANSFER') }}
               </label>
-            </div>
-
-            <div>
-              <woot-input
-                v-model="consecutiveAssignmentLimit"
-                type="number"
-                :class="{ error: v$.consecutiveAssignmentLimit.$error }"
-                :error="consecutiveAssignmentLimitErrors"
-                :label="
-                  $t('INBOX_MGMT.AUTO_ASSIGNMENT.CONSECUTIVE_ASSIGNMENT_LIMIT')
-                "
-                class="[&>input]:!mb-0"
-                @blur="v$.consecutiveAssignmentLimit.$touch"
-              />
+              <Select v-model="defaultTeamId" :options="teamOptions" />
               <p class="mt-1.5 text-label-small text-n-slate-11">
-                {{
-                  $t(
-                    'INBOX_MGMT.AUTO_ASSIGNMENT.CONSECUTIVE_ASSIGNMENT_LIMIT_SUB_TEXT'
-                  )
-                }}
+                {{ $t('INBOX_MGMT.AUTO_ASSIGNMENT.RULES_ON_TEAM') }}
               </p>
             </div>
 
             <div class="flex justify-end">
               <NextButton
                 :label="$t('INBOX_MGMT.SETTINGS_POPUP.UPDATE')"
-                :disabled="v$.$invalid"
                 @click="updateInbox"
               />
             </div>

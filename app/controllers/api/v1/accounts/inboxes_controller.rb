@@ -192,7 +192,7 @@ class Api::V1::Accounts::InboxesController < Api::V1::Accounts::BaseController
      :enable_auto_assignment, :working_hours_enabled, :out_of_office_message, :timezone, :allow_messages_after_resolved,
      :lock_to_single_conversation, :portal_id, :sender_name_type, :business_name, :whatsapp_call_route,
      { auto_assignment_config: [:max_assignment_limit, :distribution_mode, :response_timeout_minutes, :consecutive_assignment_limit,
-                                :accept_timeout_on_transfer] },
+                                :accept_timeout_on_transfer, :default_team_id] },
      { csat_config: [:display_type, :message, :button_text, :language, :response_window_days,
                      { survey_rules: [:operator, { values: [] }],
                        template: [:name, :template_id, :friendly_name, :content_sid, :approval_sid, :created_at, :language, :status] }] }]

@@ -103,6 +103,7 @@ module Redis::RedisKeys
   AUTO_ASSIGNMENT_SKIPPED_AGENT_KEY = 'AUTO_ASSIGNMENT_SKIPPED_AGENT::%<conversation_id>d'.freeze
   # "agent_id:count" of the latest run of consecutive auto assignments to the same agent in an inbox
   AUTO_ASSIGNMENT_STREAK_KEY = 'AUTO_ASSIGNMENT_STREAK::%<inbox_id>d'.freeze
+  AUTO_ASSIGNMENT_TEAM_STREAK_KEY = 'AUTO_ASSIGNMENT_TEAM_STREAK::%<team_id>d'.freeze
   # Hash of agent_id => conversations the inbox distributed to the agent on one day (balanced/weighted modes)
   AUTO_ASSIGNMENT_DAILY_COUNT_KEY = 'AUTO_ASSIGNMENT_DAILY_COUNT::%<inbox_id>d::%<day>s'.freeze
 

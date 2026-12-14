@@ -24,8 +24,9 @@ module AssignmentHandler
   def find_assignee_from_team
     return unless team&.auto_assign_now?(inbox)
 
-    # The agents' own limit in the team, or the inbox's, as in the queue distribution
-    team_members_with_capacity = team.user_ids_below_limit(inbox.member_ids_with_assignment_capacity & team.auto_assignable_member_ids, inbox)
+    # The simultaneous limit counted across every team, as in the queue distribution
+    candidates = inbox.member_ids_with_assignment_capacity & team.auto_assignable_member_ids
+    team_members_with_capacity = ::AutoAssignment::AgentCapacity.new(account: account).user_ids_below_limit(candidates)
     ::AutoAssignment::AgentAssignmentService.new(conversation: self, allowed_agent_ids: team_members_with_capacity).find_assignee
   end
 

@@ -1,5 +1,6 @@
 # Returns a conversation to the queue when the agent it reached (by distribution or transfer)
-# doesn't start it ("Iniciar atendimento") within the inbox's response_timeout_minutes. The
+# doesn't start it ("Iniciar atendimento") within the response_timeout_minutes of its team (or of the
+# inbox, for a conversation with no team). The
 # agent who missed it is skipped the next time the conversation is distributed, as long as
 # another agent is available, and the return goes to the "Devoluções" report.
 class AutoAssignment::ResponseTimeout
@@ -8,7 +9,7 @@ class AutoAssignment::ResponseTimeout
   pattr_initialize [:conversation!]
 
   def schedule(agent)
-    timeout_minutes = conversation.inbox.response_timeout_minutes
+    timeout_minutes = (conversation.team || conversation.inbox).response_timeout_minutes
     return if timeout_minutes.blank?
 
     AutoAssignment::ResponseTimeoutJob.set(wait: timeout_minutes.minutes).perform_later(

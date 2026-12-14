@@ -426,6 +426,10 @@
       "FIX_QR_INBOX_HMAC": {
         "TITLE": "API options hidden on Zapo",
         "TEXT": "Unofficial WhatsApp inboxes (Zapo, Evolution) no longer show the API identifier and identity validation, which do not apply to them."
+      },
+      "TEAM_DISTRIBUTION": {
+        "TITLE": "Automatic distribution in the team settings",
+        "TEXT": "The distribution format, simultaneous limit, time to start and conversations in a row moved from the channel to each team (Teams › distribution icon). The limit adds up the agent's conversations in every team and the smallest one applies. The channel keeps only the on/off switch and the default team for conversations with no team. Teams started with the rules of the channel where most of their conversations are."
       }
     },
     "BY_UPDATE": "By update",

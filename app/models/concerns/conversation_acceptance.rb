@@ -59,10 +59,12 @@ module ConversationAcceptance
     Current.user.nil? && (Current.executed_by.is_a?(Inbox) || Current.executed_by.is_a?(AssignmentPolicy))
   end
 
+  # The rules of the conversation's team, or the inbox's when it has no team
   def accept_time_limit(via)
-    return if via == 'transfer' && !inbox.accept_timeout_on_transfer?
+    rules = team || inbox
+    return if via == 'transfer' && !rules.accept_timeout_on_transfer?
 
-    inbox.response_timeout_minutes
+    rules.response_timeout_minutes
   end
 
   def schedule_accept_timeout

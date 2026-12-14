@@ -127,6 +127,29 @@ RSpec.describe 'Teams API', type: :request do
         expect(response).to conform_schema(200)
         expect(team.reload.name).to eq('new-team')
       end
+
+      it 'saves the team distribution rules' do
+        params = { distribution_config: { distribution_mode: 'least_busy', max_assignment_limit: 4, response_timeout_minutes: 5 } }
+
+        put "/api/v1/accounts/#{account.id}/teams/#{team.id}",
+            params: params,
+            headers: administrator.create_new_auth_token,
+            as: :json
+
+        expect(response).to have_http_status(:success)
+        expect(team.reload.distribution_mode).to eq('least_busy')
+        expect(team.max_assignment_limit).to eq(4)
+        expect(response.parsed_body['distribution_config']['response_timeout_minutes']).to eq(5)
+      end
+
+      it 'rejects an invalid distribution format' do
+        put "/api/v1/accounts/#{account.id}/teams/#{team.id}",
+            params: { distribution_config: { distribution_mode: 'random' } },
+            headers: administrator.create_new_auth_token,
+            as: :json
+
+        expect(response).to have_http_status(:unprocessable_entity)
+      end
     end
   end
 

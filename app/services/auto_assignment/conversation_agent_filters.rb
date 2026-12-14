@@ -1,14 +1,14 @@
-# Which of the available agents may take a given conversation: their own or the inbox's
-# simultaneous limit, the agent who let it time out (avoided while someone else is free), the
-# agents who returned it (never the same day), and the customer's own agent (carteirização).
+# Which of the available agents may take a given conversation: the simultaneous limit, the
+# agent who let it time out (avoided while someone else is free), the agents who returned it
+# (never the same day), and the customer's own agent (carteirização).
 module AutoAssignment::ConversationAgentFilters
   private
 
-  # An agent's own limit in the conversation's team replaces the inbox's limit for them
+  # A conversation of a team: the limit counted across every team (AgentCapacity); with no
+  # team, the inbox's limit
   def filter_agents_by_assignment_limit(agents, conversation)
-    team = conversation&.team
-    if team
-      allowed = team.user_ids_below_limit(agents.map(&:user_id), inbox)
+    if conversation&.team
+      allowed = AutoAssignment::AgentCapacity.new(account: inbox.account).user_ids_below_limit(agents.map(&:user_id))
       return agents.select { |agent_member| allowed.include?(agent_member.user_id) }
     end
 
