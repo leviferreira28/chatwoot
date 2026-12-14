@@ -1,5 +1,6 @@
 <script setup>
 import { useAlert } from 'dashboard/composables';
+import AuditRecordButton from 'dashboard/components-next/kzAudit/AuditRecordButton.vue';
 import { computed, onBeforeMount, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useStoreGetters, useStore } from 'dashboard/composables/store';
@@ -189,6 +190,12 @@ usePageCommands(() => [
 
               <BaseTableCell align="end">
                 <div class="flex gap-3 justify-end flex-shrink-0">
+                  <AuditRecordButton
+                    record-type="Label"
+                    :record-id="label.id"
+                    :record-label="label.title"
+                    compact
+                  />
                   <Button
                     v-tooltip.top="$t('LABEL_MGMT.FORM.EDIT')"
                     icon="i-woot-edit-pen"

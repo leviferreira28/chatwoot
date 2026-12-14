@@ -6,12 +6,14 @@ import TeamForm from '../TeamForm.vue';
 import router from '../../../../index';
 import PageHeader from '../../SettingsSubPageHeader.vue';
 import Spinner from 'shared/components/Spinner.vue';
+import AuditRecordButton from 'dashboard/components-next/kzAudit/AuditRecordButton.vue';
 
 export default {
   components: {
     TeamForm,
     PageHeader,
     Spinner,
+    AuditRecordButton,
   },
   data() {
     return {
@@ -61,6 +63,13 @@ export default {
     <PageHeader
       :header-title="$t('TEAMS_SETTINGS.EDIT_FLOW.CREATE.TITLE')"
       :header-content="$t('TEAMS_SETTINGS.EDIT_FLOW.CREATE.DESC')"
+    />
+    <AuditRecordButton
+      v-if="teamData && teamData.id"
+      record-type="Team"
+      :record-id="teamData.id"
+      :record-label="teamData.name"
+      class="mb-4"
     />
     <div class="flex flex-wrap">
       <TeamForm

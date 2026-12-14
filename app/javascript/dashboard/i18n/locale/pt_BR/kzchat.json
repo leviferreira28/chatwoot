@@ -424,7 +424,10 @@
         "bad_credentials": "E-mail ou senha incorretos",
         "not_confirmed": "Conta não confirmada"
       }
-    }
+    },
+    "RECORD_BUTTON": "Auditar",
+    "RECORD_FILTER": "Histórico de: {label}",
+    "RECORD_FILTER_CLEAR": "Ver tudo"
   },
   "DAILY_MESSAGE": {
     "TITLE": "Mensagem do dia",

@@ -1,5 +1,6 @@
 <script setup>
 import { useAlert } from 'dashboard/composables';
+import AuditRecordButton from 'dashboard/components-next/kzAudit/AuditRecordButton.vue';
 import CannedResponseDialog from './CannedResponseDialog.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
@@ -248,8 +249,14 @@ usePageCommands(() => [
                 </div>
               </BaseTableCell>
 
-              <BaseTableCell align="end" class="w-24">
+              <BaseTableCell align="end" class="w-32">
                 <div class="flex gap-3 justify-end flex-shrink-0">
+                  <AuditRecordButton
+                    record-type="CannedResponse"
+                    :record-id="cannedItem.id"
+                    :record-label="cannedItem.short_code"
+                    compact
+                  />
                   <Button
                     v-tooltip.top="$t('CANNED_MGMT.EDIT.BUTTON_TEXT')"
                     icon="i-woot-edit-pen"

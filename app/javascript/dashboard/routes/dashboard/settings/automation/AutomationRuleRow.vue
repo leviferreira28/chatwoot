@@ -4,6 +4,8 @@ import { useI18n } from 'vue-i18n';
 import { messageStamp } from 'shared/helpers/timeHelper';
 import { formatDelay } from 'dashboard/helper/automationHelper';
 import { useAccount } from 'dashboard/composables/useAccount';
+import { useAdmin } from 'dashboard/composables/useAdmin';
+import { useRouter } from 'vue-router';
 import HoverActions from 'dashboard/components-next/hover-actions/HoverActions.vue';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
 import Label from 'dashboard/components-next/label/Label.vue';
@@ -25,6 +27,8 @@ const emit = defineEmits(['toggle', 'edit', 'delete', 'clone']);
 
 const { t } = useI18n();
 const { accountScopedRoute } = useAccount();
+const { isAdmin } = useAdmin();
+const router = useRouter();
 
 const readableDate = date => messageStamp(new Date(date), 'LLL d, yyyy');
 const readableDateWithTime = date =>
@@ -44,6 +48,15 @@ const monitorRoute = computed(() =>
   })
 );
 const actions = computed(() => [
+  ...(isAdmin.value
+    ? [
+        {
+          key: 'audit',
+          icon: 'i-lucide-history',
+          label: t('KZ_AUDIT.RECORD_BUTTON'),
+        },
+      ]
+    : []),
   { key: 'edit', icon: 'i-woot-edit-pen', label: t('AUTOMATION.FORM.EDIT') },
   { key: 'clone', icon: 'i-woot-clone', label: t('AUTOMATION.CLONE.TOOLTIP') },
   {
@@ -53,7 +66,17 @@ const actions = computed(() => [
     danger: true,
   },
 ]);
+// "Auditar": the rule's history in Auditoria › Alterações
 const actionHandlers = {
+  audit: () =>
+    router.push({
+      name: 'kz_audit_index',
+      query: {
+        record_type: 'AutomationRule',
+        record_id: props.automation.id,
+        record_label: props.automation.name,
+      },
+    }),
   edit: () => emit('edit', props.automation),
   clone: () => emit('clone', props.automation),
   delete: () => emit('delete', props.automation),

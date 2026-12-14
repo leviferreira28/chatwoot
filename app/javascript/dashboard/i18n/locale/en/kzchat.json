@@ -424,7 +424,10 @@
         "bad_credentials": "Wrong email or password",
         "not_confirmed": "Account not confirmed"
       }
-    }
+    },
+    "RECORD_BUTTON": "Audit",
+    "RECORD_FILTER": "History of: {label}",
+    "RECORD_FILTER_CLEAR": "See all"
   },
   "DAILY_MESSAGE": {
     "TITLE": "Message of the day",

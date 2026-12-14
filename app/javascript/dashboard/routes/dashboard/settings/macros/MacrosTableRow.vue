@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import AuditRecordButton from 'dashboard/components-next/kzAudit/AuditRecordButton.vue';
 import Avatar from 'next/avatar/Avatar.vue';
 import { useI18n } from 'vue-i18n';
 
@@ -91,8 +92,14 @@ const editTooltip = computed(() =>
         </span>
       </BaseTableCell>
 
-      <BaseTableCell align="end" class="w-24">
+      <BaseTableCell align="end" class="w-32">
         <div class="flex gap-3 justify-end flex-shrink-0">
+          <AuditRecordButton
+            record-type="Macro"
+            :record-id="macro.id"
+            :record-label="macro.name"
+            compact
+          />
           <router-link
             :to="{ name: 'macros_edit', params: { macroId: macro.id } }"
           >

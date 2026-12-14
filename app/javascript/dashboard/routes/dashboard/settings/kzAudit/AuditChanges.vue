@@ -1,5 +1,6 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
+import { useRoute, useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
 import format from 'date-fns/format';
 import fromUnixTime from 'date-fns/fromUnixTime';
@@ -26,9 +27,24 @@ const props = defineProps({
 const DATE_INPUT_FORMAT = 'yyyy-MM-dd';
 const DATE_TIME_FORMAT = 'dd/MM/yyyy HH:mm:ss';
 const DEFAULT_RANGE_DAYS = 7;
+// One record's history ("Auditar" buttons) looks back a year
+const RECORD_RANGE_DAYS = 365;
 const ALL_OPTION = '';
 
 const { t } = useI18n();
+const route = useRoute();
+const router = useRouter();
+
+// Set by an "Auditar" button: only this record's entries
+const recordFilter = computed(() =>
+  route.query.record_id
+    ? {
+        type: route.query.record_type,
+        id: route.query.record_id,
+        label: route.query.record_label || `#${route.query.record_id}`,
+      }
+    : null
+);
 
 const entries = ref([]);
 const page = ref(1);
@@ -36,7 +52,13 @@ const hasMore = ref(false);
 const isLoading = ref(false);
 const openedId = ref(null);
 const fromDate = ref(
-  format(subDays(new Date(), DEFAULT_RANGE_DAYS - 1), DATE_INPUT_FORMAT)
+  format(
+    subDays(
+      new Date(),
+      (route.query.record_id ? RECORD_RANGE_DAYS : DEFAULT_RANGE_DAYS) - 1
+    ),
+    DATE_INPUT_FORMAT
+  )
 );
 const toDate = ref(format(new Date(), DATE_INPUT_FORMAT));
 const userId = ref(ALL_OPTION);
@@ -70,6 +92,8 @@ const queryParams = () => ({
   audit_action: action.value || undefined,
   screen: screen.value || undefined,
   ip: ip.value.trim() || undefined,
+  record_type: recordFilter.value?.type,
+  record_id: recordFilter.value?.id,
 });
 
 const load = async (nextPage = 1) => {
@@ -121,6 +145,19 @@ const exportCsv = async () => {
   }
 };
 
+const clearRecordFilter = () => {
+  router.replace({ name: 'kz_audit_index', query: {} });
+};
+
+watch(
+  () => route.query.record_id,
+  recordId => {
+    const days = recordId ? RECORD_RANGE_DAYS : DEFAULT_RANGE_DAYS;
+    fromDate.value = format(subDays(new Date(), days - 1), DATE_INPUT_FORMAT);
+    load(1);
+  }
+);
+
 onMounted(() => load());
 </script>
 
@@ -160,6 +197,22 @@ onMounted(() => load());
         @click="exportCsv"
       />
     </section>
+
+    <div
+      v-if="recordFilter"
+      class="flex flex-wrap items-center gap-2 px-3 py-2 rounded-lg bg-n-brand/10 text-body-main text-n-slate-12"
+    >
+      <span class="i-lucide-history size-4 text-n-brand" />
+      {{ $t('KZ_AUDIT.RECORD_FILTER', { label: recordFilter.label }) }}
+      <Button
+        :label="$t('KZ_AUDIT.RECORD_FILTER_CLEAR')"
+        icon="i-lucide-x"
+        slate
+        ghost
+        xs
+        @click="clearRecordFilter"
+      />
+    </div>
 
     <p
       v-if="!entries.length && !isLoading"
