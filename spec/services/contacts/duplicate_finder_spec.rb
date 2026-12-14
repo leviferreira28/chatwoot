@@ -13,6 +13,14 @@ RSpec.describe Contacts::DuplicateFinder do
     expect(finder.ninth_digit_groups).to contain_exactly(contain_exactly(with_nine.id, without_nine.id))
   end
 
+  it 'pairs a mobile saved without the country code' do
+    right = create(:contact, account: account, phone_number: '+557592511474')
+    missing_country = create(:contact, account: account, phone_number: '+75992511474')
+
+    expect(finder.ninth_digit_groups).to contain_exactly(contain_exactly(right.id, missing_country.id))
+    expect(described_class.whatsapp_form?(missing_country.phone_number)).to be(false)
+  end
+
   it 'pairs contacts with the same e-mail in any case' do
     first = create(:contact, account: account, email: 'maria@kznet.com.br')
     second = create(:contact, account: account)

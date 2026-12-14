@@ -5,6 +5,8 @@ import Icon from 'dashboard/components-next/icon/Icon.vue';
 import ContactSortMenu from './components/ContactSortMenu.vue';
 import ContactMoreActions from './components/ContactMoreActions.vue';
 import ComposeConversation from 'dashboard/components-next/NewConversation/ComposeConversation.vue';
+import { useAdmin } from 'dashboard/composables/useAdmin';
+import { useRouter } from 'vue-router';
 
 defineProps({
   showSearch: { type: Boolean, default: true },
@@ -29,6 +31,10 @@ const emit = defineEmits([
   'createSegment',
   'deleteSegment',
 ]);
+// KzNet: administrators reach "Possíveis duplicados" from the contacts page
+const { isAdmin } = useAdmin();
+const router = useRouter();
+const openDuplicates = () => router.push({ name: 'contacts_duplicates' });
 </script>
 
 <template>
@@ -112,6 +118,16 @@ const emit = defineEmits([
               @export="emit('export')"
             />
           </div>
+          <Button
+            v-if="isAdmin"
+            v-tooltip.bottom="$t('CONTACT_DUPLICATES.TITLE')"
+            icon="i-lucide-merge"
+            color="slate"
+            size="sm"
+            variant="ghost"
+            :aria-label="$t('CONTACT_DUPLICATES.TITLE')"
+            @click="openDuplicates"
+          />
           <div class="w-px h-4 bg-n-strong" />
           <ComposeConversation>
             <template #trigger>

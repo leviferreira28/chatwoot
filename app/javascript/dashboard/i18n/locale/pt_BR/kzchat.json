@@ -605,7 +605,7 @@
     "TITLE": "Possíveis duplicados",
     "DESCRIPTION": "Contatos que parecem ser a mesma pessoa: o mesmo celular salvo com e sem o nono dígito, ou o mesmo e-mail. Escolha qual fica e mescle: conversas, notas e canais passam para ele.",
     "EMPTY": "Nenhum duplicado encontrado.",
-    "REASON_NINTH_DIGIT": "Mesmo celular, com e sem o nono dígito",
+    "REASON_NINTH_DIGIT": "Mesmo celular salvo de jeitos diferentes (com ou sem o 9, ou sem o +55)",
     "REASON_EMAIL": "Mesmo e-mail",
     "CONVERSATIONS": "{count} conversas",
     "KEEP_NOTE": "Fica o contato marcado. Já vem marcado o número do jeito que o WhatsApp usa.",

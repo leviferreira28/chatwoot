@@ -605,7 +605,7 @@
     "TITLE": "Possible duplicates",
     "DESCRIPTION": "Contacts that look like the same person: the same mobile saved with and without the ninth digit, or the same e-mail. Choose which one stays and merge: conversations, notes and channels move to it.",
     "EMPTY": "No duplicates found.",
-    "REASON_NINTH_DIGIT": "Same mobile, with and without the ninth digit",
+    "REASON_NINTH_DIGIT": "Same mobile saved in different ways (with or without the 9, or without +55)",
     "REASON_EMAIL": "Same e-mail",
     "CONVERSATIONS": "{count} conversations",
     "KEEP_NOTE": "The marked contact stays. The number in the form WhatsApp uses comes marked.",

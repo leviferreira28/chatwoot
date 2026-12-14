@@ -7,12 +7,15 @@ class Contacts::DuplicateFinder
   # +55, area code, 9, eight digits / +55, area code, eight digits of a mobile (6 to 9)
   WITH_NINTH = /\A\+55(\d{2})9(\d{8})\z/
   WITHOUT_NINTH = /\A\+55(\d{2})([6-9]\d{7})\z/
+  # Saved without the country code: +75 9 9251-1474 / +75 9251-1474
+  MISSING_COUNTRY = /\A\+([1-9]{2})9?([6-9]\d{7})\z/
 
   pattr_initialize [:account!]
 
   # The same number with and without the ninth digit: '+557599990000' for both forms
   def self.mobile_key(phone_number)
-    match = WITH_NINTH.match(phone_number.to_s) || WITHOUT_NINTH.match(phone_number.to_s)
+    number = phone_number.to_s
+    match = WITH_NINTH.match(number) || WITHOUT_NINTH.match(number) || MISSING_COUNTRY.match(number)
     match && "+55#{match[1]}#{match[2]}"
   end
 
@@ -25,8 +28,7 @@ class Contacts::DuplicateFinder
 
   def ninth_digit_groups
     ids_by_key = Hash.new { |hash, key| hash[key] = [] }
-    account.contacts.where(Contact.arel_table[:phone_number].matches('+55%'))
-           .in_batches(of: BATCH_SIZE) do |batch|
+    account.contacts.where.not(phone_number: [nil, '']).in_batches(of: BATCH_SIZE) do |batch|
       batch.pluck(:id, :phone_number).each do |id, phone_number|
         key = self.class.mobile_key(phone_number)
         ids_by_key[key] << id if key
