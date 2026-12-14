@@ -131,4 +131,25 @@
     </div>
     <p class="mt-2 text-label-small text-n-slate-11"><%= t("super_admin.media_backup.usage_hint") %></p>
   <% end %>
+
+  <div class="mt-4 rounded-xl border border-n-weak bg-n-solid-1 px-5 py-4">
+    <h2 class="text-heading-3"><%= t("super_admin.media_backup.guide.title") %></h2>
+    <p class="mt-1 max-w-3xl text-label-small text-n-slate-11"><%= t("super_admin.media_backup.guide.intro") %></p>
+    <div class="mt-3 divide-y divide-n-weak rounded-lg border border-n-weak">
+      <% t("super_admin.media_backup.guide.providers").each do |provider| %>
+        <details class="group px-4 py-2.5">
+          <summary class="flex cursor-pointer list-none items-center justify-between text-body-main font-medium text-n-slate-12">
+            <%= provider[:name] %>
+            <span class="i-lucide-chevron-down size-4 text-n-slate-11 transition-transform group-open:rotate-180"></span>
+          </summary>
+          <ol class="mt-2 list-decimal space-y-1 ps-5 text-body-main text-n-slate-11">
+            <% provider[:steps].each do |step| %>
+              <li><%= step %></li>
+            <% end %>
+          </ol>
+        </details>
+      <% end %>
+    </div>
+    <p class="mt-3 text-label-small text-n-slate-11"><%= t("super_admin.media_backup.guide.test_hint") %></p>
+  </div>
 <% end %>

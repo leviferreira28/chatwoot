@@ -1236,6 +1236,49 @@ pt_BR:
       description: 'Cópia dos anexos, áudios e imagens num bucket compatível com S3.'
       page_description: 'A cada hora, os arquivos enviados são copiados para este bucket (AWS S3, Wasabi, Backblaze B2, Cloudflare R2, MinIO, Contabo…). Apagar um arquivo no KzChat mantém a cópia.'
       saved: 'Backup das mídias salvo'
+      guide:
+        title: 'Como configurar nos principais serviços'
+        intro: 'O bucket pode ficar privado: o backup só envia arquivos com as chaves, não precisa de domínio público. A chave precisa poder ler, gravar e listar objetos no bucket.'
+        providers:
+          - name: 'Cloudflare R2'
+            steps:
+              - 'R2 Object Storage → Criar bucket. Não precisa de domínio público.'
+              - 'Endpoint: https://<ID-da-conta>.r2.cloudflarestorage.com (o endereço "API S3" do bucket, sem o /nome-do-bucket no final).'
+              - 'Região: auto · Bucket: o nome do bucket · Caminho no estilo path: ligado.'
+              - 'Chaves: R2 Object Storage → Visão geral → Gerenciar tokens de API → Criar token de API de conta, com "Leitura e gravação de objetos" só nesse bucket. Copie o ID da chave de acesso e a chave secreta (aparece uma vez).'
+              - 'Não crie regra de ciclo de vida que exclua objetos, senão o backup é apagado.'
+          - name: 'AWS S3'
+            steps:
+              - 'S3 → Criar bucket, com "Bloquear todo acesso público" ligado.'
+              - 'Endpoint: deixe em branco · Região: a do bucket (ex.: sa-east-1) · Caminho no estilo path: desligado.'
+              - 'Chaves: IAM → Usuários → criar usuário só para o backup, com política que permita s3:PutObject, s3:GetObject e s3:ListBucket nesse bucket → Credenciais de segurança → Criar chave de acesso.'
+          - name: 'Backblaze B2'
+            steps:
+              - 'Buckets → Create a Bucket, do tipo Private.'
+              - 'Endpoint: https:// + o "Endpoint" do bucket (ex.: https://s3.us-east-005.backblazeb2.com) · Região: o trecho do meio (ex.: us-east-005).'
+              - 'Chaves: Application Keys → Add a New Application Key, com Read and Write só nesse bucket. keyID é o Access Key ID e applicationKey é o secret.'
+          - name: 'Wasabi'
+            steps:
+              - 'Buckets → Create Bucket, escolhendo a região (ex.: us-east-1).'
+              - 'Endpoint: https://s3.<região>.wasabisys.com · Região: a do bucket.'
+              - 'Chaves: Access Keys → Create New Access Key (de preferência de um subusuário com acesso só a esse bucket).'
+              - 'A Wasabi cobra no mínimo 90 dias por arquivo.'
+          - name: 'DigitalOcean Spaces'
+            steps:
+              - 'Spaces Object Storage → Create Spaces Bucket, com acesso a arquivos restrito.'
+              - 'Endpoint: https://<região>.digitaloceanspaces.com (ex.: https://nyc3.digitaloceanspaces.com) · Região: a mesma (ex.: nyc3).'
+              - 'Chaves: Spaces Object Storage → Access Keys → Create Access Key, com leitura e gravação nesse bucket.'
+          - name: 'MinIO (servidor próprio)'
+            steps:
+              - 'Crie o bucket no console do MinIO.'
+              - 'Endpoint: o endereço da API do MinIO com https (ex.: https://minio.suaempresa.com.br) · Região: us-east-1, se não configurou outra · Caminho no estilo path: ligado.'
+              - 'Chaves: Access Keys → Create access key, com política readwrite limitada ao bucket.'
+          - name: 'Contabo Object Storage'
+            steps:
+              - 'Object Storage → crie o bucket no painel.'
+              - 'Endpoint: o da região do storage (ex.: https://eu2.contabostorage.com) · Região: default · Caminho no estilo path: ligado.'
+              - 'Chaves: Account → Security & Access → S3 Object Storage Credentials.'
+        test_hint: 'Depois de salvar, use "Testar conexão" antes de ligar o backup.'
       status: 'Situação do backup'
       last_run: 'Último backup'
       never: 'nunca'
