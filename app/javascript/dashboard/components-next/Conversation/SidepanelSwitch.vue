@@ -73,7 +73,7 @@ useKeyboardEvents(keyboardEvents);
 <template>
   <ButtonGroup
     data-sidepanel-switch
-    class="flex flex-col justify-center items-center absolute top-36 xl:top-24 ltr:right-2 rtl:left-2 bg-n-solid-2/90 backdrop-blur-lg border border-n-weak/50 rounded-full gap-1.5 p-1.5 shadow-sm transition-shadow duration-200 hover:shadow !z-20"
+    class="flex flex-col justify-center items-center absolute top-36 xl:top-24 ltr:right-2 rtl:left-2 bg-n-solid-1 border border-n-strong rounded-full gap-1.5 p-1.5 shadow-md transition-shadow duration-200 hover:shadow-lg !z-20"
   >
     <Button
       v-tooltip.top="$t('CONVERSATION.SIDEBAR.CONTACT')"
@@ -81,9 +81,11 @@ useKeyboardEvents(keyboardEvents);
       slate
       sm
       class="!rounded-full transition-all duration-[250ms] ease-out active:!scale-95 active:!brightness-105 active:duration-75"
-      :class="{
-        'bg-n-alpha-2 active:shadow-sm': isContactSidebarOpen,
-      }"
+      :class="
+        isContactSidebarOpen
+          ? '!bg-n-brand !text-white active:shadow-sm'
+          : '!text-n-brand hover:!bg-n-brand/10'
+      "
       icon="i-ph-user-bold"
       @click="handleConversationSidebarToggle"
     />
