@@ -60,9 +60,10 @@ export const findSnoozeTime = (snoozeType, currentDate = new Date()) => {
 export const snoozedReopenTime = snoozedUntil => {
   if (!snoozedUntil) return null;
   const date = new Date(snoozedUntil);
-  if (isToday(date)) return format(date, 'h.mmaaa');
-  if (!isSameYear(date, new Date())) return format(date, 'd MMM yyyy, h.mmaaa');
-  return format(date, 'd MMM, h.mmaaa');
+  // KzNet: Brazilian time, 22:16 today, 14/12 22:16 on another day
+  if (isToday(date)) return format(date, 'HH:mm');
+  if (!isSameYear(date, new Date())) return format(date, 'dd/MM/yyyy HH:mm');
+  return format(date, 'dd/MM HH:mm');
 };
 
 export const snoozedReopenTimeToTimestamp = snoozedUntil =>
