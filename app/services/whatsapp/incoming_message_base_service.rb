@@ -27,15 +27,7 @@ class Whatsapp::IncomingMessageBaseService
   private
 
   def process_messages
-    # Ephemeral and welcome-request events carry no message to show (reactions do: KzNet)
-    return if unprocessable_message_type?(message_type)
-
-    # Multiple webhook events can be received for the same message due to
-    # misconfigurations in the Meta business manager account.
-    # We use an atomic Redis SET NX to prevent concurrent workers from both
-    # processing the same message simultaneously.
-    return if find_message_by_source_id(messages_data.first[:id])
-    return unless lock_message_source_id!
+    return unless new_processable_message?
 
     set_contact
     return unless @contact
@@ -47,6 +39,19 @@ class Whatsapp::IncomingMessageBaseService
       set_conversation
       create_messages
     end
+  end
+
+  def new_processable_message?
+    # Ephemeral and welcome-request events carry no message to show (reactions do: KzNet)
+    return false if unprocessable_message_type?(message_type)
+
+    # Multiple webhook events can be received for the same message due to
+    # misconfigurations in the Meta business manager account.
+    # We use an atomic Redis SET NX to prevent concurrent workers from both
+    # processing the same message simultaneously.
+    return false if find_message_by_source_id(messages_data.first[:id])
+
+    lock_message_source_id!
   end
 
   # In hybrid mode the echo of a message sent through the unofficial session is that same

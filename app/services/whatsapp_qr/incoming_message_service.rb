@@ -6,7 +6,7 @@ class WhatsappQr::IncomingMessageService
 
   def perform
     return if phone.blank? || source_id.blank? || inbox.messages.exists?(source_id: source_id)
-    return if message[:text].blank? && message[:media].nil? && reaction.nil?
+    return if nothing_to_show?
 
     ActiveRecord::Base.transaction do
       contact_inbox = ContactInboxWithContactBuilder.new(
@@ -17,6 +17,10 @@ class WhatsappQr::IncomingMessageService
   end
 
   private
+
+  def nothing_to_show?
+    message[:text].blank? && message[:media].nil? && reaction.nil?
+  end
 
   def phone
     message[:phone]
