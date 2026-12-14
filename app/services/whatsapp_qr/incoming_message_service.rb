@@ -6,7 +6,7 @@ class WhatsappQr::IncomingMessageService
 
   def perform
     return if phone.blank? || source_id.blank? || inbox.messages.exists?(source_id: source_id)
-    return if message[:text].blank? && message[:media].nil?
+    return if message[:text].blank? && message[:media].nil? && reaction.nil?
 
     ActiveRecord::Base.transaction do
       contact_inbox = ContactInboxWithContactBuilder.new(
@@ -42,11 +42,24 @@ class WhatsappQr::IncomingMessageService
     )
   end
 
+  # A reaction (the emoji, empty when removed) pointing at the message it reacts to, the
+  # shape the conversation folds onto that bubble
+  def reaction
+    target = message.dig(:reaction, :target_id)
+    target.present? ? message[:reaction] : nil
+  end
+
+  def content_attributes
+    attributes = from_me? ? { external_echo: true } : {}
+    attributes[:kz_interactive] = { type: 'reaction', message_id: reaction[:target_id] } if reaction
+    attributes
+  end
+
   def create_message(conversation, contact)
     record = conversation.messages.build(
-      account_id: inbox.account_id, inbox_id: inbox.id, content: message[:text], source_id: source_id,
+      account_id: inbox.account_id, inbox_id: inbox.id, content: reaction ? reaction[:emoji] : message[:text], source_id: source_id,
       message_type: from_me? ? :outgoing : :incoming, status: from_me? ? :delivered : :sent,
-      sender: from_me? ? nil : contact, content_attributes: from_me? ? { external_echo: true } : {}
+      sender: from_me? ? nil : contact, content_attributes: content_attributes
     )
     attach_media(record) if message[:media]
     record.save!

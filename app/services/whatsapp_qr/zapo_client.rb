@@ -81,12 +81,14 @@ class WhatsappQr::ZapoClient < WhatsappQr::Client
 
   def parse_message(data)
     media = data['media']
+    reaction = data['reaction']
     {
       id: data['id'], phone: data['phone'], from_me: data['from_me'] == true, push_name: data['push_name'], text: data['text'],
       media: media && {
         file_type: media['file_type'].to_sym, base64: media['base64'], url: nil,
         mime_type: media['mime_type'], filename: media['filename']
-      }
+      },
+      reaction: reaction && { emoji: reaction['emoji'].to_s, target_id: reaction['target_id'] }
     }
   end
 end

@@ -36,6 +36,16 @@ describe WhatsappQr::IncomingMessageService do
     expect(record.content_attributes['external_echo']).to be(true)
   end
 
+  it 'keeps a customer reaction pointing at the message it reacts to' do
+    reaction = { emoji: '❤️', target_id: 'AGENT1' }
+    described_class.new(inbox: inbox, message: message(id: 'REACT1', text: nil, reaction: reaction)).perform
+
+    record = inbox.messages.last
+    expect(record).to be_incoming
+    expect(record.content).to eq('❤️')
+    expect(record.content_attributes['kz_interactive']).to eq('type' => 'reaction', 'message_id' => 'AGENT1')
+  end
+
   it 'attaches media sent inline' do
     media = { file_type: :image, base64: Base64.encode64('jpeg-bytes'), mime_type: 'image/jpeg', filename: 'foto.jpg' }
 

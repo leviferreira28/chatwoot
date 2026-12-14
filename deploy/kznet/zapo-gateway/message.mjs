@@ -50,6 +50,13 @@ export const textOf = rawMessage => {
   );
 };
 
+// A reaction: the emoji (empty when it was removed) and the id of the message it targets
+export const reactionOf = rawMessage => {
+  const reaction = unwrap(rawMessage).reactionMessage;
+  if (!reaction?.key?.id) return null;
+  return { emoji: reaction.text || '', target_id: reaction.key.id };
+};
+
 // null for what KzChat does not handle: groups, status, channels and protocol messages
 export const describeIncoming = event => {
   const { key } = event;
@@ -59,7 +66,8 @@ export const describeIncoming = event => {
 
   const text = textOf(event.message);
   const media = mediaOf(event.message);
-  if (!text && !media) return null;
+  const reaction = reactionOf(event.message);
+  if (!text && !media && !reaction) return null;
 
   return {
     id: key.id,
@@ -68,6 +76,7 @@ export const describeIncoming = event => {
     push_name: event.pushName || null,
     text,
     media,
+    ...(reaction && { reaction }),
   };
 };
 

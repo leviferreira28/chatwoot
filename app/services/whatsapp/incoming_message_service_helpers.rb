@@ -24,6 +24,20 @@ module Whatsapp::IncomingMessageServiceHelpers
     messages_data.first[:type]
   end
 
+  # KzNet: a customer's reaction becomes a message that the conversation shows on the bubble
+  # it reacts to (the same shape as the reactions agents send); an empty emoji removes it
+  def create_reaction_message(message)
+    reaction = message[:reaction] || {}
+    return if reaction[:message_id].blank?
+
+    create_message(message, source_id: message[:id])
+    @message.content = reaction[:emoji].to_s
+    @message.content_attributes = @message.content_attributes.merge(
+      kz_interactive: { type: 'reaction', message_id: reaction[:message_id].to_s }
+    )
+    @message.save!
+  end
+
   def message_content(message)
     return I18n.t('conversations.messages.whatsapp.flow_response') if message.dig(:interactive, :nfm_reply).present?
 
@@ -53,7 +67,7 @@ module Whatsapp::IncomingMessageServiceHelpers
   end
 
   def unprocessable_message_type?(message_type)
-    %w[reaction ephemeral request_welcome].include?(message_type)
+    %w[ephemeral request_welcome].include?(message_type)
   end
 
   def processed_waid(waid)

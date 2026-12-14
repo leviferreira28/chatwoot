@@ -27,6 +27,18 @@ test('takes the phone from the alternate address of LID chats', () => {
   assert.equal(describeIncoming(event).phone, '5575988887777');
 });
 
+test('describes a reaction to a message, and its removal', () => {
+  const reacted = describeIncoming({
+    key: key(), pushName: 'Maria',
+    message: { reactionMessage: { text: '👍', key: { id: 'AGENT1' } } },
+  });
+  assert.deepEqual(reacted.reaction, { emoji: '👍', target_id: 'AGENT1' });
+  assert.equal(reacted.text, null);
+
+  const removed = describeIncoming({ key: key(), message: { reactionMessage: { text: '', key: { id: 'AGENT1' } } } });
+  assert.deepEqual(removed.reaction, { emoji: '', target_id: 'AGENT1' });
+});
+
 test('skips groups and messages without content', () => {
   assert.equal(describeIncoming({ key: key({ isGroup: true }), message: { conversation: 'x' } }), null);
   assert.equal(describeIncoming({ key: key(), message: { protocolMessage: {} } }), null);

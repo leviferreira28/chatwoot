@@ -27,8 +27,7 @@ class Whatsapp::IncomingMessageBaseService
   private
 
   def process_messages
-    # We don't support reactions & ephemeral message now, we need to skip processing the message
-    # if the webhook event is a reaction or an ephermal message or an unsupported message.
+    # Ephemeral and welcome-request events carry no message to show (reactions do: KzNet)
     return if unprocessable_message_type?(message_type)
 
     # Multiple webhook events can be received for the same message due to
@@ -86,6 +85,7 @@ class Whatsapp::IncomingMessageBaseService
   def create_messages
     message = messages_data.first
     return create_unsupported_message(message) if message_type == 'unsupported'
+    return create_reaction_message(message) if message_type == 'reaction'
 
     log_error(message) && return if error_webhook_event?(message)
 
