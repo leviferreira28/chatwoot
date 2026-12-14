@@ -8,6 +8,7 @@ import {
   formatDistanceToNow,
   differenceInDays,
 } from 'date-fns';
+import { ptBR } from 'date-fns/locale';
 
 // KzNet: dates in the Brazilian way (13/12, 21:39) wherever the screens ask for the
 // American one (Dec 13, 9:39 PM), in the dashboard and in the widget
@@ -74,7 +75,7 @@ export const relativeDayTimestamp = (time, yesterdayLabel) => {
  */
 export const dynamicTime = time => {
   const unixTime = fromUnixTime(time);
-  return formatDistanceToNow(unixTime, { addSuffix: true });
+  return formatDistanceToNow(unixTime, { addSuffix: true, locale: ptBR });
 };
 
 /**
@@ -88,44 +89,31 @@ export const dateFormat = (time, df = 'MMM d, yyyy') => {
   return format(unixTime, brazilian(df));
 };
 
+// Short units of the conversation list ("5min", "2h", "3d", "1 mês", "2 anos"); the
+// English words stay understood for text that still comes in English
+const SHORT_UNITS = [
+  { pattern: /minut/, one: 'min', many: 'min' },
+  { pattern: /hor|hour/, one: 'h', many: 'h' },
+  { pattern: /dia|day/, one: 'd', many: 'd' },
+  { pattern: /m[eê]s|meses|month/, one: ' mês', many: ' meses' },
+  { pattern: /ano|year/, one: ' ano', many: ' anos' },
+];
+const LESS_THAN_A_MINUTE = /menos de um minuto|less than a minute/;
+
 /**
- * Converts a detailed time description into a shorter format, optionally appending 'ago'.
- * @param {string} time - Detailed time description (e.g., 'a minute ago').
- * @param {boolean} [withAgo=false] - Whether to append 'ago' to the result.
+ * Converts a relative time (e.g. "há cerca de 2 horas") into a short one ("2h"),
+ * optionally as "há 2h".
+ * @param {string} time - Relative time description.
+ * @param {boolean} [withAgo=false] - Whether to prefix "há".
  * @returns {string} Shortened time description.
  */
 export const shortTimestamp = (time, withAgo = false) => {
-  // This function takes a time string and converts it to a short time string
-  // with the following format: 1m, 1h, 1d, 1mo, 1y
-  // The function also takes an optional boolean parameter withAgo
-  // which will add the word "ago" to the end of the time string
-  const suffix = withAgo ? ' ago' : '';
-  const timeMappings = {
-    'less than a minute ago': 'now',
-    'in less than a minute': 'now',
-    'a minute ago': `1m${suffix}`,
-    'an hour ago': `1h${suffix}`,
-    'a day ago': `1d${suffix}`,
-    'a month ago': `1mo${suffix}`,
-    'a year ago': `1y${suffix}`,
-  };
-  // Check if the time string is one of the specific cases
-  if (timeMappings[time]) {
-    return timeMappings[time];
-  }
-  const convertToShortTime = time
-    .replace(/about|over|almost|/g, '')
-    .replace(' minute ago', `m${suffix}`)
-    .replace(' minutes ago', `m${suffix}`)
-    .replace(' hour ago', `h${suffix}`)
-    .replace(' hours ago', `h${suffix}`)
-    .replace(' day ago', `d${suffix}`)
-    .replace(' days ago', `d${suffix}`)
-    .replace(' month ago', `mo${suffix}`)
-    .replace(' months ago', `mo${suffix}`)
-    .replace(' year ago', `y${suffix}`)
-    .replace(' years ago', `y${suffix}`);
-  return convertToShortTime;
+  if (LESS_THAN_A_MINUTE.test(time)) return 'agora';
+  const amount = Number(time.match(/\d+/)?.[0] || 1);
+  const unit = SHORT_UNITS.find(item => item.pattern.test(time));
+  if (!unit) return time;
+  const short = `${amount}${amount === 1 ? unit.one : unit.many}`;
+  return withAgo ? `há ${short}` : short;
 };
 
 /**
