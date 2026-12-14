@@ -16,7 +16,10 @@ import { useConversationMarks } from 'dashboard/composables/useConversationMarks
 import { useAdmin } from 'dashboard/composables/useAdmin';
 import { conversationHold } from 'dashboard/helper/conversationHold';
 import { isAwaitingAccept } from 'dashboard/helper/conversationQueue';
-import { conversationCallback } from 'dashboard/helper/conversationCallback';
+import {
+  conversationCallback,
+  isCallbackLate,
+} from 'dashboard/helper/conversationCallback';
 import AdReferralBadge from './tools/AdReferralBadge.vue';
 
 const props = defineProps({
@@ -244,10 +247,13 @@ watch(
           <AdReferralBadge :conversation="chat" icon-only />
           <span
             v-if="callback"
-            class="flex items-center text-n-ruby-11"
+            class="flex items-center"
+            :class="
+              isCallbackLate(callback) ? 'text-n-ruby-11' : 'text-n-amber-11'
+            "
             :title="$t('CONVERSATION_CALLBACK.CARD', { note: callback.note })"
           >
-            <Icon icon="i-lucide-bell-ring" class="size-3.5" />
+            <Icon icon="i-lucide-calendar-clock" class="size-3.5" />
           </span>
           <span
             v-if="loyaltyMark"

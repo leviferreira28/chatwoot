@@ -17,7 +17,7 @@
     "ENTRIES": {
       "APPOINTMENTS": {
         "TITLE": "Agendamentos",
-        "TEXT": "Agende retornos e atendimentos futuros pela conversa (⋮ Agendar retorno), pelo contato ou em Atendimento › Agendamentos, inclusive para um contato novo. Na hora marcada chega um aviso com som e os botões Iniciar conversa, Lembrar em 15 min e Concluir. O retorno pendente virou agendamento com hora, e a opção \"Tirar a conversa da minha lista até lá\" substitui o Suspender."
+        "TEXT": "Agende retornos e atendimentos futuros pela conversa (⋮ Agendar retorno), pelo contato ou em Atendimento › Agendamentos, inclusive para um contato novo. Na hora marcada chega um aviso com som e os botões Iniciar conversa, Lembrar em 15 min e Concluir. O retorno pendente virou agendamento com hora (amarelo até a hora, vermelho quando atrasa; sai sozinho quando o atendente responde o cliente depois da hora), e a opção \"Tirar a conversa da minha lista até lá\" substitui o Suspender."
       },
       "MEDIA_BACKUP_TENANTS": {
         "TITLE": "Backup das mídias no Super Admin",

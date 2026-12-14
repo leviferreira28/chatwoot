@@ -17,7 +17,7 @@
     "ENTRIES": {
       "APPOINTMENTS": {
         "TITLE": "Appointments",
-        "TEXT": "Schedule returns and future services from the conversation (⋮ Schedule a return), the contact or Service › Appointments, even for a new contact. At the time a warning with sound brings Start conversation, Remind in 15 min and Done. The pending return became an appointment with a time, and \"Take the conversation out of my list until then\" replaces Snooze."
+        "TEXT": "Schedule returns and future services from the conversation (⋮ Schedule a return), the contact or Service › Appointments, even for a new contact. At the time a warning with sound brings Start conversation, Remind in 15 min and Done. The pending return became an appointment with a time (yellow until then, red when late; it clears when the agent replies to the customer after the time), and \"Take the conversation out of my list until then\" replaces Snooze."
       },
       "MEDIA_BACKUP_TENANTS": {
         "TITLE": "Media backup in Super Admin",

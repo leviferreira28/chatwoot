@@ -4,7 +4,11 @@ import { useI18n } from 'vue-i18n';
 import { emitter } from 'shared/helpers/mitt';
 import { useAlert } from 'dashboard/composables';
 import ConversationToolsAPI from 'dashboard/api/conversationTools';
-import { conversationCallback } from 'dashboard/helper/conversationCallback';
+import {
+  conversationCallback,
+  isCallbackLate,
+} from 'dashboard/helper/conversationCallback';
+import { useNow } from '@vueuse/core';
 import { messageStamp } from 'shared/helpers/timeHelper';
 import { useAppointments } from 'dashboard/composables/useAppointments';
 import AppointmentDialog from 'dashboard/components-next/appointments/AppointmentDialog.vue';
@@ -23,6 +27,11 @@ const dialogRef = ref(null);
 const isSaving = ref(false);
 
 const callback = computed(() => conversationCallback(props.conversation));
+// Yellow until the scheduled time, red once it is late
+const now = useNow({ interval: 30000 });
+const isLate = computed(() =>
+  isCallbackLate(callback.value, now.value.getTime())
+);
 const dueLabel = computed(() =>
   callback.value?.due_at
     ? messageStamp(callback.value.due_at, 'dd/MM HH:mm')
@@ -57,7 +66,10 @@ const done = async () => {
         $t('CONVERSATION_CALLBACK.DONE_HINT', { name: callback.by_name })
       "
       type="button"
-      class="flex items-center gap-1.5 h-8 px-3 rounded-lg bg-n-ruby-3 text-n-ruby-11 text-xs font-medium max-w-60"
+      class="flex items-center gap-1.5 h-8 px-3 rounded-lg text-xs font-medium max-w-60"
+      :class="
+        isLate ? 'bg-n-ruby-3 text-n-ruby-11' : 'bg-n-amber-3 text-n-amber-11'
+      "
       :disabled="isSaving"
       @click="done"
     >
