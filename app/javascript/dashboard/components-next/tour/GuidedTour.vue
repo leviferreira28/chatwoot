@@ -12,6 +12,7 @@ import Button from 'dashboard/components-next/button/Button.vue';
 // per user and can be replayed from the top bar and the home page.
 const POPOVER_WIDTH_REM = 20;
 const GAP_PX = 12;
+const POPOVER_HEIGHT_PX = 240;
 
 const {
   isOpen,
@@ -57,7 +58,9 @@ const highlightStyle = computed(() => {
   };
 });
 
-// Beside the target when there is room on the right, otherwise below it
+// Beside the target when there is room on the right, otherwise below it, above it
+// (the reply box sits at the bottom) or, failing both, at the bottom of the screen over
+// the target, so the buttons never fall off the screen
 const popoverStyle = computed(() => {
   const rect = targetRect.value;
   if (!rect) return null;
@@ -65,14 +68,18 @@ const popoverStyle = computed(() => {
   const fitsRight = rect.right + GAP_PX + width < window.innerWidth;
   if (fitsRight) {
     return {
-      top: `${Math.max(GAP_PX, Math.min(rect.top, window.innerHeight - 220))}px`,
+      top: `${Math.max(GAP_PX, Math.min(rect.top, window.innerHeight - POPOVER_HEIGHT_PX))}px`,
       left: `${rect.right + GAP_PX}px`,
     };
   }
-  return {
-    top: `${rect.bottom + GAP_PX}px`,
-    left: `${Math.max(GAP_PX, Math.min(rect.left, window.innerWidth - width - GAP_PX))}px`,
-  };
+  const left = `${Math.max(GAP_PX, Math.min(rect.left, window.innerWidth - width - GAP_PX))}px`;
+  if (rect.bottom + GAP_PX + POPOVER_HEIGHT_PX < window.innerHeight) {
+    return { top: `${rect.bottom + GAP_PX}px`, left };
+  }
+  if (rect.top - GAP_PX - POPOVER_HEIGHT_PX > 0) {
+    return { bottom: `${window.innerHeight - rect.top + GAP_PX}px`, left };
+  }
+  return { bottom: `${GAP_PX}px`, left };
 });
 
 watch([isOpen, stepIndex], async () => {
@@ -92,6 +99,9 @@ const toggleVoice = () => {
   if (wasMuted) voice.speak(`${stepTitle.value}. ${stepDescription.value}`);
 };
 useEventListener(window, 'resize', () => isOpen.value && measure());
+useEventListener(window, 'keydown', event => {
+  if (isOpen.value && event.key === 'Escape') finishTour();
+});
 
 // Waits for the user's settings before deciding whether this is the first access
 let hasChecked = false;
