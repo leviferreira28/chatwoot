@@ -1,7 +1,9 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { dynamicTime } from 'shared/helpers/timeHelper';
+import format from 'date-fns/format';
+import fromUnixTime from 'date-fns/fromUnixTime';
+import isToday from 'date-fns/isToday';
 import {
   AGENT_STATES,
   LONG_WAIT_MINUTES,
@@ -11,6 +13,7 @@ import {
 } from 'dashboard/helper/liveMonitor';
 import Avatar from 'dashboard/components-next/avatar/Avatar.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
+import MonitorConversationRow from './MonitorConversationRow.vue';
 
 // One collapsed card per agent: state, pause and the day's numbers. A click opens the
 // card with the agent's open conversations; the supervisor takes the agent out of the
@@ -27,6 +30,10 @@ const props = defineProps({
   busyAction: {
     type: String,
     default: '',
+  },
+  teams: {
+    type: Array,
+    default: () => [],
   },
 });
 
@@ -47,6 +54,8 @@ const STATE_CLASSES = {
 
 const { t } = useI18n();
 const expandedIds = ref(new Set());
+
+const teamName = id => props.teams.find(team => team.id === id)?.name || '';
 
 const stateLabels = computed(() => ({
   [AGENT_STATES.PAUSED]: t('SUPERVISION.STATES.PAUSED'),
@@ -72,11 +81,11 @@ const collapseAll = () => {
   expandedIds.value = new Set();
 };
 
-const waitLabel = conversation =>
-  formatMinutes(minutesSince(conversation.waiting_since, props.now));
-
-const isLongWait = conversation =>
-  minutesSince(conversation.waiting_since, props.now) >= LONG_WAIT_MINUTES;
+// Last activity as "HH:mm", or "dd/MM HH:mm" when it was not today
+const lastActivityLabel = timestamp => {
+  const date = fromUnixTime(timestamp);
+  return format(date, isToday(date) ? 'HH:mm' : 'dd/MM HH:mm');
+};
 </script>
 
 <template>
@@ -212,7 +221,7 @@ const isLongWait = conversation =>
                 <strong class="text-n-slate-12">
                   {{
                     card.last_activity_at
-                      ? dynamicTime(card.last_activity_at)
+                      ? lastActivityLabel(card.last_activity_at)
                       : $t('SUPERVISION.AGENTS.NONE')
                   }}
                 </strong>
@@ -270,45 +279,28 @@ const isLongWait = conversation =>
             {{ $t('SUPERVISION.AGENTS.NO_CONVERSATIONS') }}
           </p>
           <div
-            v-for="conversation in card.conversations"
-            :key="conversation.id"
-            class="flex items-center justify-between gap-2 py-1.5 border-b border-n-weak last:border-b-0"
+            v-if="card.conversations.length"
+            class="-mx-3 border-t border-n-weak"
           >
-            <button
-              type="button"
-              class="flex flex-col min-w-0 text-start hover:text-n-brand"
-              @click="emit('selectConversation', conversation.id)"
+            <MonitorConversationRow
+              v-for="conversation in card.conversations"
+              :key="conversation.id"
+              :conversation="conversation"
+              :now="now"
+              :subtitle="teamName(conversation.team_id)"
+              @select="id => emit('selectConversation', id)"
             >
-              <span class="text-body-main text-n-slate-12 truncate">
-                {{ conversation.contact_name }}
-                <span class="text-n-slate-10">#{{ conversation.id }}</span>
-              </span>
-            </button>
-            <div class="flex flex-shrink-0 items-center gap-2">
-              <span
-                v-if="conversation.waiting_since"
-                class="text-label-small tabular-nums"
-                :class="
-                  isLongWait(conversation)
-                    ? 'text-n-ruby-11'
-                    : 'text-n-slate-11'
-                "
-              >
-                {{
-                  $t('SUPERVISION.CONVERSATIONS.WAITING', {
-                    time: waitLabel(conversation),
-                  })
-                }}
-              </span>
-              <Button
-                v-tooltip.top="$t('SUPERVISION.WATCH.TRANSFER')"
-                icon="i-lucide-arrow-right-left"
-                slate
-                ghost
-                xs
-                @click="emit('transferOne', conversation, card)"
-              />
-            </div>
+              <template #actions>
+                <Button
+                  v-tooltip.top="$t('SUPERVISION.WATCH.TRANSFER')"
+                  icon="i-lucide-arrow-right-left"
+                  slate
+                  ghost
+                  xs
+                  @click="emit('transferOne', conversation, card)"
+                />
+              </template>
+            </MonitorConversationRow>
           </div>
         </div>
       </article>

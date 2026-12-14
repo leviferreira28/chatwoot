@@ -39,6 +39,16 @@ RSpec.describe 'Live monitor API', type: :request do
       expect(body['conversations'].pluck('id')).to contain_exactly(mine.display_id, waiting.display_id)
     end
 
+    it 'brings the latest message of each conversation, without private notes' do
+      conversation = conversation_for(team: support, assignee: agent)
+      create(:message, conversation: conversation, account: account, inbox: inbox, message_type: :incoming, content: 'Sem sinal')
+      create(:message, conversation: conversation, account: account, inbox: inbox, message_type: :outgoing, content: 'Nota', private: true)
+
+      get url, headers: supervisor.create_new_auth_token, as: :json
+
+      expect(response.parsed_body['conversations'].first['last_message']).to include('content' => 'Sem sinal', 'incoming' => true)
+    end
+
     it 'shows an administrator the whole account' do
       conversation_for(team: support)
       conversation_for(team: sales, assignee: outsider)

@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useIntervalFn } from '@vueuse/core';
+import { useEventListener, useIntervalFn } from '@vueuse/core';
 import { useRoute, useRouter } from 'vue-router';
 import format from 'date-fns/format';
 import { useAlert } from 'dashboard/composables';
@@ -19,6 +19,8 @@ import MonitorAgents from './MonitorAgents.vue';
 import MonitorQueues from './MonitorQueues.vue';
 import MonitorConversations from './MonitorConversations.vue';
 import TransferDialog from './TransferDialog.vue';
+import ConversationWatch from './ConversationWatch.vue';
+import { useMonitorNames } from './useMonitorNames';
 
 // Live monitor ("Monitoramento"): administrators follow the whole account, team supervisors
 // their teams. Numbers and red alerts on top; agents, queues and conversations in tabs.
@@ -180,6 +182,28 @@ const refreshSoon = () => {
   setTimeout(load, AFTER_MOVE_REFRESH_MS);
 };
 
+// From the agent cards a conversation opens in a small window over the monitor
+const watchedId = ref(null);
+const watched = computed(() =>
+  conversations.value.find(item => item.id === watchedId.value)
+);
+const { inboxName, teamName, agentName } = useMonitorNames({
+  agentCards,
+  teams: computed(() => overview.value?.teams || []),
+});
+
+const openWatch = id => {
+  watchedId.value = id;
+};
+
+const closeWatch = () => {
+  watchedId.value = null;
+};
+
+useEventListener(document, 'keydown', event => {
+  if (event.key === 'Escape' && watchedId.value) closeWatch();
+});
+
 const selectConversation = id => {
   if (id) activeTab.value = TABS.CONVERSATIONS;
   router.push({
@@ -255,7 +279,9 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="flex flex-col w-full h-full min-h-0 bg-n-surface-1">
+  <div
+    class="flex flex-col flex-1 w-full min-w-0 h-full min-h-0 overflow-hidden bg-n-surface-1"
+  >
     <header class="flex flex-col gap-3 px-6 pt-5 pb-4 border-b border-n-weak">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-col">
@@ -351,11 +377,12 @@ onMounted(() => {
         :cards="agentCards"
         :now="now"
         :busy-action="busyAction"
+        :teams="overview.teams"
         @end-pause="endPause"
         @transfer-all="transferAll"
         @return-all="returnAll"
         @transfer-one="transferOne"
-        @select-conversation="selectConversation"
+        @select-conversation="openWatch"
       />
       <MonitorQueues
         v-else-if="activeTab === TABS.QUEUES"
@@ -377,6 +404,27 @@ onMounted(() => {
         @transfer="conversation => transferOne(conversation)"
       />
     </template>
+
+    <div
+      v-if="watched"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-n-alpha-black1 backdrop-blur-[1px] max-md:p-0"
+      @click.self="closeWatch"
+    >
+      <div
+        class="flex w-full max-w-2xl h-[80vh] overflow-hidden rounded-xl bg-n-surface-1 shadow-xl outline outline-1 outline-n-weak max-md:h-full max-md:max-w-none max-md:rounded-none"
+      >
+        <ConversationWatch
+          :conversation="watched"
+          :inbox-name="inboxName(watched.inbox_id)"
+          :team-name="teamName(watched.team_id)"
+          :assignee-name="agentName(watched.assignee_id)"
+          class="!border-s-0"
+          @changed="refreshSoon"
+          @transfer="conversation => transferOne(conversation)"
+          @close="closeWatch"
+        />
+      </div>
+    </div>
 
     <TransferDialog
       ref="transferDialogRef"

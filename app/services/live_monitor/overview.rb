@@ -2,6 +2,7 @@
 # today's numbers), the queues of their teams and the open conversations in their scope.
 class LiveMonitor::Overview
   CONVERSATION_LIMIT = 500
+  LAST_MESSAGE_LENGTH = 120
   RESOLVED_EVENT = 'conversation_resolved'.freeze
   FIRST_RESPONSE_EVENT = 'first_response'.freeze
 
@@ -65,7 +66,27 @@ class LiveMonitor::Overview
       id: conversation.display_id, inbox_id: conversation.inbox_id, team_id: conversation.team_id,
       assignee_id: conversation.assignee_id, contact_name: conversation.contact&.name,
       waiting_since: conversation.waiting_since&.to_i, created_at: conversation.created_at.to_i,
-      last_activity_at: conversation.last_activity_at&.to_i
+      last_activity_at: conversation.last_activity_at&.to_i, last_message: last_messages[conversation.id]
+    }
+  end
+
+  # The latest customer or agent message of each listed conversation, like the chat list
+  # shows: one grouped query for the ids and one for the messages
+  def last_messages
+    @last_messages ||= begin
+      conversation_ids = open_conversations.first(CONVERSATION_LIMIT).map(&:id)
+      latest_ids = Message.where(conversation_id: conversation_ids, message_type: %i[incoming outgoing], private: false)
+                          .group(:conversation_id).maximum(:id).values
+      Message.where(id: latest_ids).includes(:attachments).to_h do |message|
+        [message.conversation_id, present_last_message(message)]
+      end
+    end
+  end
+
+  def present_last_message(message)
+    {
+      content: message.content.to_s.truncate(LAST_MESSAGE_LENGTH), incoming: message.incoming?,
+      attachment_type: message.attachments.first&.file_type, created_at: message.created_at.to_i
     }
   end
 

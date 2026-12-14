@@ -1,16 +1,10 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, toRef } from 'vue';
 import { useI18n } from 'vue-i18n';
-import {
-  LONG_WAIT_MINUTES,
-  UNASSIGNED,
-  filterConversations,
-  formatMinutes,
-  minutesSince,
-} from 'dashboard/helper/liveMonitor';
-import { useMapGetter } from 'dashboard/composables/store';
+import { UNASSIGNED, filterConversations } from 'dashboard/helper/liveMonitor';
 import Select from 'dashboard/components-next/select/Select.vue';
-import Avatar from 'dashboard/components-next/avatar/Avatar.vue';
+import MonitorConversationRow from './MonitorConversationRow.vue';
+import { useMonitorNames } from './useMonitorNames';
 import ConversationWatch from './ConversationWatch.vue';
 
 // Open conversations of the supervised teams, longest wait first, filtered by agent,
@@ -48,18 +42,17 @@ const filters = defineModel('filters', {
 const ALL = '';
 
 const { t } = useI18n();
-const inboxes = useMapGetter('inboxes/getInboxes');
-const agents = useMapGetter('agents/getAgents');
+const { inboxName, teamName, agentName } = useMonitorNames({
+  agentCards: toRef(props, 'agentCards'),
+  teams: toRef(props, 'teams'),
+});
 
-const inboxName = id =>
-  inboxes.value.find(inbox => inbox.id === id)?.name || '';
-
-const agentName = id => {
-  if (!id) return '';
-  const card = props.agentCards.find(item => item.id === id);
-  return card?.name || agents.value.find(agent => agent.id === id)?.name || '';
-};
-const teamName = id => props.teams.find(team => team.id === id)?.name || '';
+const rowSubtitle = conversation =>
+  [
+    teamName(conversation.team_id) || t('SUPERVISION.CONVERSATIONS.NO_TEAM'),
+    agentName(conversation.assignee_id) ||
+      t('SUPERVISION.CONVERSATIONS.UNASSIGNED'),
+  ].join(' · ');
 
 const agentOptions = computed(() => [
   { value: ALL, label: t('SUPERVISION.CONVERSATIONS.ALL_AGENTS') },
@@ -132,51 +125,14 @@ const updateFilter = (key, value) => {
           {{ $t('SUPERVISION.CONVERSATIONS.EMPTY') }}
         </li>
         <li v-for="conversation in visible" :key="conversation.id">
-          <button
-            type="button"
-            class="flex items-start gap-3 w-full px-4 py-3 text-start border-b border-n-weak hover:bg-n-alpha-1"
-            :class="{ 'bg-n-alpha-2': conversation.id === selectedId }"
-            @click="emit('select', conversation.id)"
-          >
-            <Avatar :name="conversation.contact_name" :size="32" rounded-full />
-            <span class="flex flex-col flex-1 min-w-0 gap-0.5">
-              <span class="flex items-center justify-between gap-2">
-                <span class="text-body-main text-n-slate-12 truncate">
-                  {{ conversation.contact_name }}
-                  <span class="text-n-slate-10">#{{ conversation.id }}</span>
-                </span>
-                <span
-                  v-if="conversation.waiting_since"
-                  class="flex-shrink-0 text-label-small tabular-nums"
-                  :class="
-                    minutesSince(conversation.waiting_since, now) >=
-                    LONG_WAIT_MINUTES
-                      ? 'text-n-ruby-11'
-                      : 'text-n-slate-11'
-                  "
-                >
-                  {{
-                    $t('SUPERVISION.CONVERSATIONS.WAITING', {
-                      time: formatMinutes(
-                        minutesSince(conversation.waiting_since, now)
-                      ),
-                    })
-                  }}
-                </span>
-              </span>
-              <span class="text-label-small text-n-slate-11 truncate">
-                {{
-                  teamName(conversation.team_id) ||
-                  $t('SUPERVISION.CONVERSATIONS.NO_TEAM')
-                }}
-                ·
-                {{
-                  agentName(conversation.assignee_id) ||
-                  $t('SUPERVISION.CONVERSATIONS.UNASSIGNED')
-                }}
-              </span>
-            </span>
-          </button>
+          <MonitorConversationRow
+            :conversation="conversation"
+            :now="now"
+            :selected="conversation.id === selectedId"
+            :subtitle="rowSubtitle(conversation)"
+            class="px-4"
+            @select="id => emit('select', id)"
+          />
         </li>
       </ul>
     </div>
