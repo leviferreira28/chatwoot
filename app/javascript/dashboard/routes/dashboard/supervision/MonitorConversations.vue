@@ -4,6 +4,8 @@ import { useI18n } from 'vue-i18n';
 import { UNASSIGNED, filterConversations } from 'dashboard/helper/liveMonitor';
 import Select from 'dashboard/components-next/select/Select.vue';
 import MonitorConversationRow from './MonitorConversationRow.vue';
+import Button from 'dashboard/components-next/button/Button.vue';
+import { useMapGetter } from 'dashboard/composables/store';
 import { useMonitorNames } from './useMonitorNames';
 import ConversationWatch from './ConversationWatch.vue';
 
@@ -30,9 +32,13 @@ const props = defineProps({
     type: Number,
     default: null,
   },
+  busyAction: {
+    type: String,
+    default: '',
+  },
 });
 
-const emit = defineEmits(['select', 'changed', 'transfer']);
+const emit = defineEmits(['select', 'changed', 'transfer', 'takeOver']);
 
 const filters = defineModel('filters', {
   type: Object,
@@ -42,6 +48,7 @@ const filters = defineModel('filters', {
 const ALL = '';
 
 const { t } = useI18n();
+const currentUserId = useMapGetter('getCurrentUserID');
 const { inboxName, teamName, agentName } = useMonitorNames({
   agentCards: toRef(props, 'agentCards'),
   teams: toRef(props, 'teams'),
@@ -132,7 +139,21 @@ const updateFilter = (key, value) => {
             :subtitle="rowSubtitle(conversation)"
             class="px-4"
             @select="id => emit('select', id)"
-          />
+          >
+            <template
+              v-if="conversation.assignee_id !== currentUserId"
+              #actions
+            >
+              <Button
+                :label="$t('SUPERVISION.WATCH.TAKE_OVER')"
+                :is-loading="busyAction === `take-${conversation.id}`"
+                icon="i-lucide-user-check"
+                faded
+                xs
+                @click="emit('takeOver', conversation)"
+              />
+            </template>
+          </MonitorConversationRow>
         </li>
       </ul>
     </div>

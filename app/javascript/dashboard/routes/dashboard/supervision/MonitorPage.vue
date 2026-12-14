@@ -5,7 +5,7 @@ import { useEventListener, useIntervalFn } from '@vueuse/core';
 import { useRoute, useRouter } from 'vue-router';
 import format from 'date-fns/format';
 import { useAlert } from 'dashboard/composables';
-import { useStore } from 'dashboard/composables/store';
+import { useMapGetter, useStore } from 'dashboard/composables/store';
 import { useAdmin } from 'dashboard/composables/useAdmin';
 import LiveMonitorAPI from 'dashboard/api/liveMonitor';
 import {
@@ -40,6 +40,7 @@ const route = useRoute();
 const router = useRouter();
 const store = useStore();
 const { isAdmin } = useAdmin();
+const currentUserId = useMapGetter('getCurrentUserID');
 
 const overview = ref(null);
 const isForbidden = ref(false);
@@ -241,6 +242,20 @@ const distribute = queue =>
     t('SUPERVISION.QUEUES.DISTRIBUTE_ERROR')
   );
 
+// The supervisor takes the conversation for themselves
+const takeOver = conversation =>
+  runAction(
+    `take-${conversation.id}`,
+    () =>
+      LiveMonitorAPI.transfer({
+        conversationIds: [conversation.id],
+        target: 'agent',
+        agentId: currentUserId.value,
+      }),
+    t('SUPERVISION.WATCH.TAKEN'),
+    t('SUPERVISION.WATCH.ERROR')
+  );
+
 const openTransfer = (ids, fromAgentId = null, startOn = 'agent') => {
   transferDialogRef.value.open({ ids, fromAgentId, startOn });
 };
@@ -382,6 +397,7 @@ onMounted(() => {
         @transfer-all="transferAll"
         @return-all="returnAll"
         @transfer-one="transferOne"
+        @take-over="takeOver"
         @select-conversation="openWatch"
       />
       <MonitorQueues
@@ -399,9 +415,11 @@ onMounted(() => {
         :teams="overview.teams"
         :now="now"
         :selected-id="selectedId"
+        :busy-action="busyAction"
         @select="selectConversation"
         @changed="refreshSoon"
         @transfer="conversation => transferOne(conversation)"
+        @take-over="takeOver"
       />
     </template>
 

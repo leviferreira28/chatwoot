@@ -14,6 +14,7 @@ import {
 import Avatar from 'dashboard/components-next/avatar/Avatar.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import MonitorConversationRow from './MonitorConversationRow.vue';
+import { useMapGetter } from 'dashboard/composables/store';
 
 // One collapsed card per agent: state, pause and the day's numbers. A click opens the
 // card with the agent's open conversations; the supervisor takes the agent out of the
@@ -42,6 +43,7 @@ const emit = defineEmits([
   'transferAll',
   'returnAll',
   'transferOne',
+  'takeOver',
   'selectConversation',
 ]);
 
@@ -53,6 +55,7 @@ const STATE_CLASSES = {
 };
 
 const { t } = useI18n();
+const currentUserId = useMapGetter('getCurrentUserID');
 const expandedIds = ref(new Set());
 
 const teamName = id => props.teams.find(team => team.id === id)?.name || '';
@@ -291,6 +294,15 @@ const lastActivityLabel = timestamp => {
               @select="id => emit('selectConversation', id)"
             >
               <template #actions>
+                <Button
+                  v-if="card.id !== currentUserId"
+                  :label="$t('SUPERVISION.WATCH.TAKE_OVER')"
+                  :is-loading="busyAction === `take-${conversation.id}`"
+                  icon="i-lucide-user-check"
+                  faded
+                  xs
+                  @click="emit('takeOver', conversation)"
+                />
                 <Button
                   v-tooltip.top="$t('SUPERVISION.WATCH.TRANSFER')"
                   icon="i-lucide-arrow-right-left"
