@@ -16,6 +16,8 @@
     "SEND_PIX": "Enviar PIX",
     "COPY_BARCODE": "Copiar linha digitável",
     "COPIED": "Copiado",
+    "COPY_NAME": "Copiar nome completo",
+    "COPY_DOCUMENT": "Copiar CPF/CNPJ",
     "SENT": "Enviado ao cliente",
     "SEND_ERROR": "Não foi possível enviar a mensagem",
     "BOLETO_MESSAGE": "Segue a 2ª via da sua fatura com vencimento em {date}, no valor de {amount}:\n{link}\n\nLinha digitável: {barcode}",

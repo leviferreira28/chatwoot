@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import { useStore, useMapGetter } from 'dashboard/composables/store';
 import HubsoftAPI from 'dashboard/api/hubsoft';
+import { copyTextToClipboard } from 'shared/helpers/clipboard';
 import {
   HUBSOFT_SECTIONS,
   SEARCH_TYPES,
@@ -34,6 +35,12 @@ const props = defineProps({
 });
 
 const { t } = useI18n();
+
+// Full name and CPF/CNPJ copy with one click, to paste in other systems
+const copyValue = async value => {
+  await copyTextToClipboard(value);
+  useAlert(t('HUBSOFT.COPIED'));
+};
 const store = useStore();
 const getConversationById = useMapGetter('getConversationById');
 
@@ -226,13 +233,31 @@ watch(
             {{ $t('HUBSOFT.CUSTOMER_OPTION', item) }}
           </option>
         </select>
-        <div v-else class="flex flex-col">
-          <span class="text-body-main text-n-slate-12">
+        <div class="flex flex-col items-start">
+          <button
+            v-if="customer.name"
+            v-tooltip.top="$t('HUBSOFT.COPY_NAME')"
+            type="button"
+            class="group flex items-center gap-1.5 text-start text-body-main text-n-slate-12 hover:text-n-brand"
+            @click="copyValue(customer.name)"
+          >
             {{ customer.name }}
-          </span>
-          <span class="text-label-small text-n-slate-11">
+            <span
+              class="i-lucide-copy size-3 shrink-0 text-n-slate-10 group-hover:text-n-brand"
+            />
+          </button>
+          <button
+            v-if="customer.document"
+            v-tooltip.top="$t('HUBSOFT.COPY_DOCUMENT')"
+            type="button"
+            class="group flex items-center gap-1.5 text-label-small text-n-slate-11 hover:text-n-brand"
+            @click="copyValue(customer.document)"
+          >
             {{ customer.document }}
-          </span>
+            <span
+              class="i-lucide-copy size-3 shrink-0 text-n-slate-10 group-hover:text-n-brand"
+            />
+          </button>
         </div>
 
         <p v-if="!services.length" class="text-label-small text-n-slate-11">

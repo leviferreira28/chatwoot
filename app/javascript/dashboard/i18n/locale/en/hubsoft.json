@@ -16,6 +16,8 @@
     "SEND_PIX": "Send PIX",
     "COPY_BARCODE": "Copy barcode",
     "COPIED": "Copied",
+    "COPY_NAME": "Copy full name",
+    "COPY_DOCUMENT": "Copy CPF/CNPJ",
     "SENT": "Sent to the customer",
     "SEND_ERROR": "Could not send the message",
     "BOLETO_MESSAGE": "Here is your invoice due {date}, amount {amount}:\n{link}\n\nBarcode: {barcode}",
