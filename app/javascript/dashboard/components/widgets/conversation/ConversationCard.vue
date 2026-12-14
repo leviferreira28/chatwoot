@@ -201,12 +201,12 @@ watch(
           {{ `#${chat.id}` }}
         </span>
         <span
-          class="flex items-center flex-shrink-0 gap-1 ms-auto leading-4 text-xxs"
+          class="flex items-center flex-shrink-0 gap-0.5 ms-auto leading-4 text-xxs"
         >
-          <span class="hidden items-center gap-1 group-hover:flex">
+          <span class="hidden items-center gap-0.5 group-hover:flex">
             <button
               type="button"
-              class="flex items-center text-n-slate-10 hover:text-n-slate-12"
+              class="flex items-center !p-0.5 !m-0 !min-h-0 !h-auto rounded text-n-slate-10 hover:text-n-slate-12 hover:bg-n-alpha-2"
               :title="
                 pinned
                   ? $t('CONVERSATION.CARD_CONTEXT_MENU.UNPIN')
@@ -221,7 +221,7 @@ watch(
             </button>
             <button
               type="button"
-              class="flex items-center text-n-slate-10 hover:text-n-slate-12"
+              class="flex items-center !p-0.5 !m-0 !min-h-0 !h-auto rounded text-n-slate-10 hover:text-n-slate-12 hover:bg-n-alpha-2"
               :title="
                 hasUnread
                   ? $t('CONVERSATION.CARD_CONTEXT_MENU.MARK_AS_READ')
@@ -237,7 +237,7 @@ watch(
             <button
               v-if="showCloseButton"
               type="button"
-              class="flex items-center text-n-ruby-9 hover:text-n-ruby-11"
+              class="flex items-center !p-0.5 !m-0 !min-h-0 !h-auto rounded text-n-ruby-9 hover:text-n-ruby-11 hover:bg-n-alpha-2"
               :title="$t('CONVERSATION.CLOSE_DIALOG.BUTTON')"
               @click.stop="emit('closeConversation')"
             >
@@ -287,7 +287,7 @@ watch(
           />
           <button
             type="button"
-            class="flex items-center"
+            class="flex items-center !p-0.5 !m-0 !min-h-0 !h-auto rounded hover:bg-n-alpha-2"
             :class="starred ? '' : 'hidden group-hover:flex'"
             :title="
               starred
