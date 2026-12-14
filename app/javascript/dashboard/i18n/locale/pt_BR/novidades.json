@@ -2,7 +2,7 @@
   "NOVIDADES": {
     "SIDEBAR": "Novidades",
     "TITLE": "Últimas atualizações",
-    "DESCRIPTION": "O que mudou no KzChat, organizado por função. As marcadas como “Novo” chegaram desde a sua última visita.",
+    "DESCRIPTION": "O que mudou no KzChat em cada atualização: as novidades e as correções. As marcadas como “Novo” chegaram desde a sua última visita.",
     "ALL": "Todas",
     "NEW": "Novo",
     "AREAS": {
@@ -318,7 +318,112 @@
       "PAID_INVOICES": {
         "TITLE": "Faturas pagas no Financeiro",
         "TEXT": "No lugar dos recibos (a consulta de recibos ainda não existe no HubSoft da KzNet), o botão Faturas pagas mostra as faturas do serviço pagas nos últimos 120 dias: data do pagamento, vencimento, forma e valor."
+      },
+      "REACTIONS_IN": {
+        "TITLE": "Reações dos clientes",
+        "TEXT": "Quando o cliente reage a uma mensagem no WhatsApp oficial ou no Zapo, o emoji aparece na mensagem reagida; se ele tirar a reação, ela some."
+      },
+      "AUDIT_RECORD": {
+        "TITLE": "Botão Auditar",
+        "TEXT": "Em Times, Etiquetas, Respostas prontas, Macros e Automações, o botão Auditar abre a Auditoria com o histórico só daquele registro no último ano."
+      },
+      "KZCHAT_NAME": {
+        "TITLE": "Nome KzChat",
+        "TEXT": "Os textos do sistema e o nome da instalação passam a dizer KzChat no lugar de Chatwoot."
+      },
+      "PROTOCOL_SEND": {
+        "TITLE": "Enviar protocolo",
+        "TEXT": "No cabeçalho da conversa, ao lado do protocolo, o botão Enviar manda o número ao cliente depois de confirmar o texto; o Copiar continua."
+      },
+      "MONITOR_TEAMS": {
+        "TITLE": "Monitoramento por time",
+        "TEXT": "Na aba Atendentes, sub-abas por time; um card aberto por vez, atendimentos no estilo da lista de conversas com a foto do cliente, botão Assumir e uma janela para ler a conversa. Balões de ajuda em cada aba."
+      },
+      "S3_GUIDE": {
+        "TITLE": "Tutorial do backup S3",
+        "TEXT": "Em Super Admin › Backup das mídias, um passo a passo para Cloudflare R2, AWS S3, Backblaze B2, Wasabi, DigitalOcean Spaces, MinIO e Contabo."
+      },
+      "FIX_TIMES_PT": {
+        "TITLE": "Tempos em português",
+        "TEXT": "A lista e o painel mostram agora, 5min, há 2h e 1 mês em vez de now, 5m e 1mo."
+      },
+      "FIX_CARD_ICONS": {
+        "TITLE": "Ícones do card mais juntos",
+        "TEXT": "Os ícones de fixar, lida, encerrar e favorito ficaram mais próximos e ganham destaque ao passar o mouse."
+      },
+      "FIX_CONTACT_BUTTON": {
+        "TITLE": "Botão do contato",
+        "TEXT": "No computador o botão redondo do contato saiu, pois a barra lateral já abre o painel; no celular ele ficou mais visível."
+      },
+      "FIX_MOBILE_PANEL": {
+        "TITLE": "Painel do contato no celular",
+        "TEXT": "No celular o painel do contato ocupa a tela, com as abas no topo e o botão de fechar."
+      },
+      "FIX_SIDEBAR_ARROW": {
+        "TITLE": "Seta do menu",
+        "TEXT": "Itens do menu com submenu sempre mostram a seta de abrir e fechar."
+      },
+      "FIX_TOUR": {
+        "TITLE": "Tour guiado",
+        "TEXT": "O balão do tour não sai mais da tela no passo da caixa de resposta, e a tecla Esc fecha o tour."
+      },
+      "FIX_TAB_COUNTS": {
+        "TITLE": "Contagem das abas",
+        "TEXT": "Em Fechados e Automação, os números de Andamento e Espera continuam mostrando os abertos."
+      },
+      "FIX_APPOINTMENT_BACK": {
+        "TITLE": "Agendamento concluído antes da hora",
+        "TEXT": "Concluir ou excluir um agendamento antes da hora traz a conversa de volta para a lista na hora."
+      },
+      "QUEUE_HOURS": {
+        "TITLE": "Distribuição no horário da fila",
+        "TEXT": "A distribuição respeita o horário do time (ou da caixa): fora do horário o atendimento fica na fila, e os agentes podem puxar; na abertura ele é distribuído."
+      },
+      "NEW_CONVERSATION_TEAM": {
+        "TITLE": "Nova conversa com time",
+        "TEXT": "O botão Iniciar conversa virou Nova conversa e pede o time: com um time ele já vem marcado; com dois ou mais o agente escolhe."
+      },
+      "HUBSOFT_IDENTITY": {
+        "TITLE": "Dados para confirmar identidade",
+        "TEXT": "O cartão do cliente mostra nome da mãe, data de nascimento e CPF para confirmar a identidade."
+      },
+      "HEADER_ACTIONS": {
+        "TITLE": "Devolver e Pôr em espera no cabeçalho",
+        "TEXT": "Botões Devolver para o time e Pôr em espera direto no cabeçalho da conversa, separados do Resolver."
+      },
+      "NOTIFICATION_VOLUME": {
+        "TITLE": "Volume das notificações",
+        "TEXT": "Em Perfil › Notificações, um controle de volume para o som dos alertas."
+      },
+      "COPILOT_AUDIO": {
+        "TITLE": "Copiloto lê áudios",
+        "TEXT": "O Copiloto analisa também a transcrição dos áudios do cliente."
+      },
+      "APPOINTMENT_COLORS": {
+        "TITLE": "Cores do agendamento",
+        "TEXT": "A marca do agendamento fica amarela antes da hora e vermelha quando atrasado, e sai sozinha quando o agente responde o cliente depois da hora."
+      },
+      "FIX_DATES_BR": {
+        "TITLE": "Datas no formato brasileiro",
+        "TEXT": "Datas e horas aparecem como 13/12 21:39 em vez de Dec 13, 9:39 PM; o adiamento mostra Fora da lista até 22:16."
+      },
+      "FIX_DIALOGS_MOBILE": {
+        "TITLE": "Janelas no celular",
+        "TEXT": "As janelas não cortam mais no celular e todas têm o botão de fechar."
+      },
+      "FIX_DUPLICATES_55": {
+        "TITLE": "Duplicados sem +55",
+        "TEXT": "A busca de contatos duplicados encontra também números salvos sem o +55, com botão direto na página de Contatos."
+      },
+      "FIX_LABEL_WORD": {
+        "TITLE": "Etiqueta",
+        "TEXT": "Os textos usam sempre etiqueta (antes misturavam rótulo e etiqueta)."
       }
-    }
+    },
+    "BY_UPDATE": "Por atualização",
+    "BY_AREA": "Por função",
+    "FEATURES": "Novidades",
+    "FIXES": "Correções",
+    "UPDATE_OF": "Atualização de {date}"
   }
 }

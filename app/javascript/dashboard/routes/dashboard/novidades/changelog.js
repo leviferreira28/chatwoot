@@ -1,5 +1,6 @@
-// Entries of the Novidades page, newest first within each area; the texts live in
-// novidades.json under NOVIDADES.ENTRIES.<key>
+// Entries of the Novidades page; the texts live in novidades.json under
+// NOVIDADES.ENTRIES.<key>. kind "fix" lists the entry under the update's Correções; with no
+// kind it is a new feature.
 export const CHANGELOG_AREAS = [
   'SERVICE',
   'LIST',
@@ -11,6 +12,76 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'REACTIONS_IN',
+    area: 'WHATSAPP',
+    date: '2026-12-14',
+    kind: 'feature',
+  },
+  { key: 'AUDIT_RECORD', area: 'TEAM', date: '2026-12-14', kind: 'feature' },
+  { key: 'KZCHAT_NAME', area: 'TEAM', date: '2026-12-14', kind: 'feature' },
+  {
+    key: 'PROTOCOL_SEND',
+    area: 'SERVICE',
+    date: '2026-12-14',
+    kind: 'feature',
+  },
+  { key: 'MONITOR_TEAMS', area: 'TEAM', date: '2026-12-14', kind: 'feature' },
+  { key: 'S3_GUIDE', area: 'TEAM', date: '2026-12-14', kind: 'feature' },
+  { key: 'FIX_TIMES_PT', area: 'LIST', date: '2026-12-14', kind: 'fix' },
+  { key: 'FIX_CARD_ICONS', area: 'LIST', date: '2026-12-14', kind: 'fix' },
+  {
+    key: 'FIX_CONTACT_BUTTON',
+    area: 'SERVICE',
+    date: '2026-12-14',
+    kind: 'fix',
+  },
+  { key: 'FIX_MOBILE_PANEL', area: 'SERVICE', date: '2026-12-14', kind: 'fix' },
+  { key: 'FIX_SIDEBAR_ARROW', area: 'TEAM', date: '2026-12-14', kind: 'fix' },
+  { key: 'FIX_TOUR', area: 'TEAM', date: '2026-12-14', kind: 'fix' },
+  { key: 'FIX_TAB_COUNTS', area: 'LIST', date: '2026-12-14', kind: 'fix' },
+  {
+    key: 'FIX_APPOINTMENT_BACK',
+    area: 'SERVICE',
+    date: '2026-12-14',
+    kind: 'fix',
+  },
+  { key: 'QUEUE_HOURS', area: 'TEAM', date: '2026-12-13', kind: 'feature' },
+  {
+    key: 'NEW_CONVERSATION_TEAM',
+    area: 'SERVICE',
+    date: '2026-12-13',
+    kind: 'feature',
+  },
+  {
+    key: 'HUBSOFT_IDENTITY',
+    area: 'HUBSOFT',
+    date: '2026-12-13',
+    kind: 'feature',
+  },
+  {
+    key: 'HEADER_ACTIONS',
+    area: 'SERVICE',
+    date: '2026-12-13',
+    kind: 'feature',
+  },
+  {
+    key: 'NOTIFICATION_VOLUME',
+    area: 'TEAM',
+    date: '2026-12-13',
+    kind: 'feature',
+  },
+  { key: 'COPILOT_AUDIO', area: 'AI', date: '2026-12-13', kind: 'feature' },
+  {
+    key: 'APPOINTMENT_COLORS',
+    area: 'SERVICE',
+    date: '2026-12-13',
+    kind: 'feature',
+  },
+  { key: 'FIX_DATES_BR', area: 'SERVICE', date: '2026-12-13', kind: 'fix' },
+  { key: 'FIX_DIALOGS_MOBILE', area: 'TEAM', date: '2026-12-13', kind: 'fix' },
+  { key: 'FIX_DUPLICATES_55', area: 'TEAM', date: '2026-12-13', kind: 'fix' },
+  { key: 'FIX_LABEL_WORD', area: 'SERVICE', date: '2026-12-13', kind: 'fix' },
   { key: 'PAID_INVOICES', area: 'HUBSOFT', date: '2026-12-14' },
   { key: 'LIVE_MONITOR', area: 'TEAM', date: '2026-12-14' },
   { key: 'CUSTOMER_COPY', area: 'HUBSOFT', date: '2026-12-14' },
@@ -98,3 +169,23 @@ export const latestChangelogDate = entries =>
 // Entries after the last visit are new; on the first visit nothing is marked
 export const isNewEntry = (entry, lastSeen) =>
   Boolean(lastSeen) && entry.date > lastSeen;
+
+export const CHANGELOG_KINDS = Object.freeze({
+  FEATURE: 'feature',
+  FIX: 'fix',
+});
+
+// One group per update (date), newest first, with its new features and its fixes
+export const groupByUpdate = entries => {
+  const dates = [...new Set(entries.map(entry => entry.date))].sort((a, b) =>
+    b.localeCompare(a)
+  );
+  return dates.map(date => {
+    const sameDay = entries.filter(entry => entry.date === date);
+    return {
+      date,
+      features: sameDay.filter(entry => entry.kind !== CHANGELOG_KINDS.FIX),
+      fixes: sameDay.filter(entry => entry.kind === CHANGELOG_KINDS.FIX),
+    };
+  });
+};

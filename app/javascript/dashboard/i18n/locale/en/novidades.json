@@ -2,7 +2,7 @@
   "NOVIDADES": {
     "SIDEBAR": "What’s new",
     "TITLE": "Latest updates",
-    "DESCRIPTION": "What changed in KzChat, by area. Items marked “New” arrived since your last visit.",
+    "DESCRIPTION": "What changed in KzChat in each update: new features and fixes. Entries marked “New” arrived since your last visit.",
     "ALL": "All",
     "NEW": "New",
     "AREAS": {
@@ -318,7 +318,112 @@
       "PAID_INVOICES": {
         "TITLE": "Paid invoices in Finance",
         "TEXT": "Instead of receipts (not yet available in this HubSoft), the Paid invoices button lists the service invoices paid in the last 120 days: payment date, due date, kind and amount."
+      },
+      "REACTIONS_IN": {
+        "TITLE": "Customer reactions",
+        "TEXT": "When the customer reacts to a message on the official WhatsApp or Zapo, the emoji shows on that message; removing the reaction removes it."
+      },
+      "AUDIT_RECORD": {
+        "TITLE": "Audit button",
+        "TEXT": "In Teams, Labels, Canned responses, Macros and Automations, the Audit button opens Auditoria with the history of that record over the last year."
+      },
+      "KZCHAT_NAME": {
+        "TITLE": "KzChat name",
+        "TEXT": "System texts and the installation name now say KzChat instead of Chatwoot."
+      },
+      "PROTOCOL_SEND": {
+        "TITLE": "Send protocol",
+        "TEXT": "In the conversation header, next to the protocol, Send gives the number to the customer after you confirm the text; Copy stays."
+      },
+      "MONITOR_TEAMS": {
+        "TITLE": "Monitor by team",
+        "TEXT": "In the Agents tab, sub tabs per team; one card open at a time, conversations laid out like the chat list with the customer photo, a Take over button and a window to read the conversation. Help balloons on each tab."
+      },
+      "S3_GUIDE": {
+        "TITLE": "S3 backup guide",
+        "TEXT": "In Super Admin › Media backup, a step by step for Cloudflare R2, AWS S3, Backblaze B2, Wasabi, DigitalOcean Spaces, MinIO and Contabo."
+      },
+      "FIX_TIMES_PT": {
+        "TITLE": "Times in Portuguese",
+        "TEXT": "The list and the dashboard show relative times in Portuguese."
+      },
+      "FIX_CARD_ICONS": {
+        "TITLE": "Card icons closer",
+        "TEXT": "The pin, read, close and star icons sit closer and highlight on hover."
+      },
+      "FIX_CONTACT_BUTTON": {
+        "TITLE": "Contact button",
+        "TEXT": "On a computer the round contact button is gone, as the side rail opens the panel; on a phone it is easier to see."
+      },
+      "FIX_MOBILE_PANEL": {
+        "TITLE": "Contact panel on phones",
+        "TEXT": "On a phone the contact panel fills the screen, with its tabs on top and a close button."
+      },
+      "FIX_SIDEBAR_ARROW": {
+        "TITLE": "Menu arrow",
+        "TEXT": "Menu items with a submenu always show the open and close arrow."
+      },
+      "FIX_TOUR": {
+        "TITLE": "Guided tour",
+        "TEXT": "The tour balloon no longer leaves the screen at the reply box step, and Esc closes the tour."
+      },
+      "FIX_TAB_COUNTS": {
+        "TITLE": "Tab counts",
+        "TEXT": "In Closed and Automation, the In progress and Waiting numbers keep showing the open conversations."
+      },
+      "FIX_APPOINTMENT_BACK": {
+        "TITLE": "Appointment done early",
+        "TEXT": "Finishing or removing an appointment before its time brings the conversation back to the list at once."
+      },
+      "QUEUE_HOURS": {
+        "TITLE": "Distribution within queue hours",
+        "TEXT": "Distribution follows the team hours (or the inbox): outside hours the conversation waits in the queue, agents may pull it; it is handed out when the queue opens."
+      },
+      "NEW_CONVERSATION_TEAM": {
+        "TITLE": "New conversation with team",
+        "TEXT": "Start conversation became New conversation and asks for the team: with one team it comes selected; with two or more the agent picks."
+      },
+      "HUBSOFT_IDENTITY": {
+        "TITLE": "Identity details",
+        "TEXT": "The customer card shows mother's name, birth date and CPF to confirm identity."
+      },
+      "HEADER_ACTIONS": {
+        "TITLE": "Return and hold in the header",
+        "TEXT": "Return to team and Put on hold buttons right in the conversation header, apart from Resolve."
+      },
+      "NOTIFICATION_VOLUME": {
+        "TITLE": "Notification volume",
+        "TEXT": "In Profile › Notifications, a volume control for alert sounds."
+      },
+      "COPILOT_AUDIO": {
+        "TITLE": "Copilot reads audio",
+        "TEXT": "Copilot also reads the transcription of customer audio messages."
+      },
+      "APPOINTMENT_COLORS": {
+        "TITLE": "Appointment colors",
+        "TEXT": "The appointment mark is yellow before the time and red when late, and clears by itself when the agent replies after the time."
+      },
+      "FIX_DATES_BR": {
+        "TITLE": "Brazilian dates",
+        "TEXT": "Dates and times show as 13/12 21:39 instead of Dec 13, 9:39 PM; snoozing shows Out of the list until 22:16."
+      },
+      "FIX_DIALOGS_MOBILE": {
+        "TITLE": "Dialogs on phones",
+        "TEXT": "Dialogs no longer get cut on phones and all have a close button."
+      },
+      "FIX_DUPLICATES_55": {
+        "TITLE": "Duplicates without +55",
+        "TEXT": "The duplicate contact search also finds numbers saved without +55, with a button on the Contacts page."
+      },
+      "FIX_LABEL_WORD": {
+        "TITLE": "Label wording",
+        "TEXT": "Texts always say label (they mixed two words before)."
       }
-    }
+    },
+    "BY_UPDATE": "By update",
+    "BY_AREA": "By area",
+    "FEATURES": "New",
+    "FIXES": "Fixes",
+    "UPDATE_OF": "Update of {date}"
   }
 }
