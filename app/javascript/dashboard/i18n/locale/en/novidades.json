@@ -422,6 +422,10 @@
       "COLLEAGUE_INVITE": {
         "TITLE": "Invite colleague",
         "TEXT": "Add colleague became Invite colleague: the colleague gets a notice with a sound and accepts or declines. With no answer in time (30 minutes, adjustable in Settings) the invitation is cancelled by itself. Each step is noted in the conversation."
+      },
+      "FIX_QR_INBOX_HMAC": {
+        "TITLE": "API options hidden on Zapo",
+        "TEXT": "Unofficial WhatsApp inboxes (Zapo, Evolution) no longer show the API identifier and identity validation, which do not apply to them."
       }
     },
     "BY_UPDATE": "By update",

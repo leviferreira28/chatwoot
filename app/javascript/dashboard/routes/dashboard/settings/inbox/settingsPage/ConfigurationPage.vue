@@ -365,35 +365,40 @@ export default {
   </div>
   <div v-else-if="isAPIInbox">
     <WhatsappQrConnection :inbox-id="inbox.id" />
-    <SettingsFieldSection
-      :label="$t('INBOX_MGMT.SETTINGS_POPUP.INBOX_IDENTIFIER')"
-      :help-text="$t('INBOX_MGMT.SETTINGS_POPUP.INBOX_IDENTIFIER_SUB_TEXT')"
-    >
-      <woot-code :script="inbox.inbox_identifier" />
-    </SettingsFieldSection>
+    <!-- KzNet: an unofficial WhatsApp inbox (Zapo, Evolution) is an API channel underneath,
+         but its messages come through the gateway: the public API identifier and its HMAC
+         identity check do not apply to it -->
+    <template v-if="!inbox.whatsapp_qr_provider">
+      <SettingsFieldSection
+        :label="$t('INBOX_MGMT.SETTINGS_POPUP.INBOX_IDENTIFIER')"
+        :help-text="$t('INBOX_MGMT.SETTINGS_POPUP.INBOX_IDENTIFIER_SUB_TEXT')"
+      >
+        <woot-code :script="inbox.inbox_identifier" />
+      </SettingsFieldSection>
 
-    <SettingsFieldSection
-      :label="$t('INBOX_MGMT.SETTINGS_POPUP.HMAC_VERIFICATION')"
-      :help-text="$t('INBOX_MGMT.SETTINGS_POPUP.HMAC_DESCRIPTION')"
-    >
-      <HmacSecretKey :inbox="inbox" />
-    </SettingsFieldSection>
-    <SettingsFieldSection
-      :label="$t('INBOX_MGMT.SETTINGS_POPUP.HMAC_MANDATORY_VERIFICATION')"
-      :help-text="$t('INBOX_MGMT.SETTINGS_POPUP.HMAC_MANDATORY_DESCRIPTION')"
-    >
-      <div class="flex gap-2 items-center">
-        <input
-          id="hmacMandatory"
-          v-model="hmacMandatory"
-          type="checkbox"
-          @change="handleHmacFlag"
-        />
-        <label for="hmacMandatory" class="text-body-main text-n-slate-12">
-          {{ $t('INBOX_MGMT.EDIT.ENABLE_HMAC.LABEL') }}
-        </label>
-      </div>
-    </SettingsFieldSection>
+      <SettingsFieldSection
+        :label="$t('INBOX_MGMT.SETTINGS_POPUP.HMAC_VERIFICATION')"
+        :help-text="$t('INBOX_MGMT.SETTINGS_POPUP.HMAC_DESCRIPTION')"
+      >
+        <HmacSecretKey :inbox="inbox" />
+      </SettingsFieldSection>
+      <SettingsFieldSection
+        :label="$t('INBOX_MGMT.SETTINGS_POPUP.HMAC_MANDATORY_VERIFICATION')"
+        :help-text="$t('INBOX_MGMT.SETTINGS_POPUP.HMAC_MANDATORY_DESCRIPTION')"
+      >
+        <div class="flex gap-2 items-center">
+          <input
+            id="hmacMandatory"
+            v-model="hmacMandatory"
+            type="checkbox"
+            @change="handleHmacFlag"
+          />
+          <label for="hmacMandatory" class="text-body-main text-n-slate-12">
+            {{ $t('INBOX_MGMT.EDIT.ENABLE_HMAC.LABEL') }}
+          </label>
+        </div>
+      </SettingsFieldSection>
+    </template>
   </div>
   <div v-else-if="isAnEmailChannel">
     <div>

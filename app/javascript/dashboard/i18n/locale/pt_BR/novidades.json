@@ -422,6 +422,10 @@
       "COLLEAGUE_INVITE": {
         "TITLE": "Convidar colega",
         "TEXT": "Adicionar colega virou Convidar colega: o colega recebe um aviso com som e aceita ou recusa. Sem resposta no prazo (30 minutos, ajustável em Configuração › Fluxo de conversa) o convite é cancelado sozinho. Cada passo fica anotado na conversa."
+      },
+      "FIX_QR_INBOX_HMAC": {
+        "TITLE": "Opções de API escondidas no Zapo",
+        "TEXT": "As caixas do WhatsApp não oficial (Zapo, Evolution) não mostram mais o identificador da API nem a validação de identidade, que não se aplicam a elas."
       }
     },
     "BY_UPDATE": "Por atualização",

@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'FIX_QR_INBOX_HMAC',
+    area: 'WHATSAPP',
+    date: '2026-12-14',
+    kind: 'fix',
+  },
+  {
     key: 'COLLEAGUE_INVITE',
     area: 'SERVICE',
     date: '2026-12-14',
