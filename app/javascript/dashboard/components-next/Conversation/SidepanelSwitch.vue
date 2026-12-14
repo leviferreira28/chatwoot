@@ -71,8 +71,11 @@ useKeyboardEvents(keyboardEvents);
 </script>
 
 <template>
+  <!-- On a computer the side rail already opens the contact panel; the floating switch
+       stays for phones and for the copilot -->
   <ButtonGroup
     data-sidepanel-switch
+    :class="{ 'md:hidden': !showCopilotTab }"
     class="flex flex-col justify-center items-center absolute top-36 xl:top-24 ltr:right-2 rtl:left-2 bg-n-solid-1 border border-n-strong rounded-full gap-1.5 p-1.5 shadow-md transition-shadow duration-200 hover:shadow-lg !z-20"
   >
     <Button
@@ -83,8 +86,8 @@ useKeyboardEvents(keyboardEvents);
       class="!rounded-full transition-all duration-[250ms] ease-out active:!scale-95 active:!brightness-105 active:duration-75"
       :class="
         isContactSidebarOpen
-          ? '!bg-n-brand !text-white active:shadow-sm'
-          : '!text-n-brand hover:!bg-n-brand/10'
+          ? '!bg-n-brand !text-white active:shadow-sm md:hidden'
+          : '!text-n-brand hover:!bg-n-brand/10 md:hidden'
       "
       icon="i-ph-user-bold"
       @click="handleConversationSidebarToggle"
