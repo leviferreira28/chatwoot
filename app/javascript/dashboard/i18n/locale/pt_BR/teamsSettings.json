@@ -77,7 +77,8 @@
       "RECEIVES_AUTO_ASSIGNMENT": "Recebe da distribuição",
       "DISTRIBUTION_WEIGHT": "Peso",
       "ASSIGNMENT_LIMIT": "Limite",
-      "ASSIGNMENT_LIMIT_PLACEHOLDER": "Caixa"
+      "ASSIGNMENT_LIMIT_PLACEHOLDER": "Caixa",
+      "SUPERVISOR": "Supervisor"
     },
     "ADD": {
       "TITLE": "Adicionar agentes ao time: {teamName}",

@@ -1,0 +1,317 @@
+<script setup>
+import { computed, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { dynamicTime } from 'shared/helpers/timeHelper';
+import {
+  AGENT_STATES,
+  LONG_WAIT_MINUTES,
+  formatMinutes,
+  formatSeconds,
+  minutesSince,
+} from 'dashboard/helper/liveMonitor';
+import Avatar from 'dashboard/components-next/avatar/Avatar.vue';
+import Button from 'dashboard/components-next/button/Button.vue';
+
+// One collapsed card per agent: state, pause and the day's numbers. A click opens the
+// card with the agent's open conversations; the supervisor takes the agent out of the
+// pause, transfers or returns all their conversations.
+const props = defineProps({
+  cards: {
+    type: Array,
+    required: true,
+  },
+  now: {
+    type: Number,
+    required: true,
+  },
+  busyAction: {
+    type: String,
+    default: '',
+  },
+});
+
+const emit = defineEmits([
+  'endPause',
+  'transferAll',
+  'returnAll',
+  'transferOne',
+  'selectConversation',
+]);
+
+const STATE_CLASSES = {
+  [AGENT_STATES.PAUSED]: 'bg-n-amber-9/10 text-n-amber-11',
+  [AGENT_STATES.ONLINE]: 'bg-n-teal-9/10 text-n-teal-11',
+  [AGENT_STATES.BUSY]: 'bg-n-ruby-9/10 text-n-ruby-11',
+  [AGENT_STATES.OFFLINE]: 'bg-n-alpha-2 text-n-slate-11',
+};
+
+const { t } = useI18n();
+const expandedIds = ref(new Set());
+
+const stateLabels = computed(() => ({
+  [AGENT_STATES.PAUSED]: t('SUPERVISION.STATES.PAUSED'),
+  [AGENT_STATES.ONLINE]: t('SUPERVISION.STATES.ONLINE'),
+  [AGENT_STATES.BUSY]: t('SUPERVISION.STATES.BUSY'),
+  [AGENT_STATES.OFFLINE]: t('SUPERVISION.STATES.OFFLINE'),
+}));
+
+const isExpanded = id => expandedIds.value.has(id);
+
+const toggle = id => {
+  const next = new Set(expandedIds.value);
+  if (next.has(id)) next.delete(id);
+  else next.add(id);
+  expandedIds.value = next;
+};
+
+const expandAll = () => {
+  expandedIds.value = new Set(props.cards.map(card => card.id));
+};
+
+const collapseAll = () => {
+  expandedIds.value = new Set();
+};
+
+const waitLabel = conversation =>
+  formatMinutes(minutesSince(conversation.waiting_since, props.now));
+
+const isLongWait = conversation =>
+  minutesSince(conversation.waiting_since, props.now) >= LONG_WAIT_MINUTES;
+</script>
+
+<template>
+  <div class="flex flex-col flex-1 min-h-0">
+    <div class="flex items-center justify-end gap-2 px-4 py-2">
+      <Button
+        :label="$t('SUPERVISION.AGENTS.EXPAND_ALL')"
+        icon="i-lucide-chevrons-up-down"
+        slate
+        ghost
+        xs
+        @click="expandAll"
+      />
+      <Button
+        :label="$t('SUPERVISION.AGENTS.COLLAPSE_ALL')"
+        icon="i-lucide-chevrons-down-up"
+        slate
+        ghost
+        xs
+        @click="collapseAll"
+      />
+    </div>
+
+    <p
+      v-if="!cards.length"
+      class="m-auto p-6 text-body-main text-n-slate-11 text-center"
+    >
+      {{ $t('SUPERVISION.AGENTS.EMPTY') }}
+    </p>
+
+    <div
+      v-else
+      class="grid content-start gap-3 px-4 pb-4 overflow-y-auto min-h-0 grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3"
+    >
+      <article
+        v-for="card in cards"
+        :key="card.id"
+        class="flex flex-col rounded-xl bg-n-solid-1 outline outline-1 -outline-offset-1"
+        :class="card.pauseExceeded ? 'outline-n-ruby-9' : 'outline-n-weak'"
+      >
+        <button
+          type="button"
+          class="flex items-start gap-3 p-3 text-start"
+          :aria-expanded="isExpanded(card.id)"
+          @click="toggle(card.id)"
+        >
+          <Avatar
+            :name="card.name"
+            :src="card.thumbnail"
+            :size="32"
+            rounded-full
+          />
+          <span class="flex flex-col flex-1 min-w-0 gap-1">
+            <span class="flex items-center justify-between gap-2">
+              <span class="text-body-main font-medium text-n-slate-12 truncate">
+                {{ card.name }}
+              </span>
+              <span
+                class="flex-shrink-0 px-1.5 py-0.5 rounded text-label-small"
+                :class="STATE_CLASSES[card.state]"
+              >
+                {{ stateLabels[card.state] }}
+              </span>
+            </span>
+            <span
+              v-if="card.pause"
+              class="text-label-small"
+              :class="card.pauseExceeded ? 'text-n-ruby-11' : 'text-n-slate-11'"
+            >
+              {{
+                $t('SUPERVISION.AGENTS.PAUSE_INFO', {
+                  reason: card.pause.reason_name,
+                  minutes: minutesSince(card.pause.started_at, now),
+                })
+              }}
+              <template v-if="card.pause.max_duration_minutes">
+                {{
+                  $t('SUPERVISION.AGENTS.PAUSE_LIMIT', {
+                    limit: card.pause.max_duration_minutes,
+                  })
+                }}
+              </template>
+            </span>
+            <span
+              class="grid grid-cols-3 gap-x-3 gap-y-1 text-label-small text-n-slate-11"
+            >
+              <span>
+                {{ $t('SUPERVISION.AGENTS.OPEN') }}
+                <strong class="text-n-slate-12 tabular-nums">
+                  {{ card.open }}
+                </strong>
+              </span>
+              <span>
+                {{ $t('SUPERVISION.AGENTS.WAITING') }}
+                <strong
+                  class="tabular-nums"
+                  :class="card.waiting ? 'text-n-amber-11' : 'text-n-slate-12'"
+                >
+                  {{ card.waiting }}
+                </strong>
+              </span>
+              <span>
+                {{ $t('SUPERVISION.AGENTS.LONGEST_WAIT') }}
+                <strong
+                  class="tabular-nums"
+                  :class="
+                    card.longestWait >= LONG_WAIT_MINUTES
+                      ? 'text-n-ruby-11'
+                      : 'text-n-slate-12'
+                  "
+                >
+                  {{
+                    card.longestWait
+                      ? formatMinutes(card.longestWait)
+                      : $t('SUPERVISION.AGENTS.NONE')
+                  }}
+                </strong>
+              </span>
+              <span>
+                {{ $t('SUPERVISION.AGENTS.RESOLVED_TODAY') }}
+                <strong class="text-n-slate-12 tabular-nums">
+                  {{ card.resolved_today }}
+                </strong>
+              </span>
+              <span>
+                {{ $t('SUPERVISION.AGENTS.FIRST_RESPONSE') }}
+                <strong class="text-n-slate-12 tabular-nums">
+                  {{ formatSeconds(card.avg_first_response_seconds) }}
+                </strong>
+              </span>
+              <span class="truncate">
+                {{ $t('SUPERVISION.AGENTS.LAST_ACTIVITY') }}
+                <strong class="text-n-slate-12">
+                  {{
+                    card.last_activity_at
+                      ? dynamicTime(card.last_activity_at)
+                      : $t('SUPERVISION.AGENTS.NONE')
+                  }}
+                </strong>
+              </span>
+            </span>
+          </span>
+          <span
+            class="flex-shrink-0 size-4 mt-1 text-n-slate-11"
+            :class="
+              isExpanded(card.id)
+                ? 'i-lucide-chevron-up'
+                : 'i-lucide-chevron-down'
+            "
+          />
+        </button>
+
+        <div
+          v-if="isExpanded(card.id)"
+          class="flex flex-col gap-2 px-3 pb-3 border-t border-n-weak"
+        >
+          <div class="flex flex-wrap gap-2 pt-3">
+            <Button
+              v-if="card.pause"
+              :label="$t('SUPERVISION.AGENTS.END_PAUSE')"
+              :is-loading="busyAction === `pause-${card.id}`"
+              icon="i-lucide-play"
+              amber
+              faded
+              xs
+              @click="emit('endPause', card)"
+            />
+            <Button
+              :label="$t('SUPERVISION.AGENTS.TRANSFER_ALL')"
+              :disabled="!card.open"
+              icon="i-lucide-arrow-right-left"
+              slate
+              faded
+              xs
+              @click="emit('transferAll', card)"
+            />
+            <Button
+              :label="$t('SUPERVISION.AGENTS.RETURN_ALL')"
+              :disabled="!card.open"
+              icon="i-lucide-undo-2"
+              slate
+              faded
+              xs
+              @click="emit('returnAll', card)"
+            />
+          </div>
+          <p
+            v-if="!card.conversations.length"
+            class="mb-0 text-label-small text-n-slate-11"
+          >
+            {{ $t('SUPERVISION.AGENTS.NO_CONVERSATIONS') }}
+          </p>
+          <div
+            v-for="conversation in card.conversations"
+            :key="conversation.id"
+            class="flex items-center justify-between gap-2 py-1.5 border-b border-n-weak last:border-b-0"
+          >
+            <button
+              type="button"
+              class="flex flex-col min-w-0 text-start hover:text-n-brand"
+              @click="emit('selectConversation', conversation.id)"
+            >
+              <span class="text-body-main text-n-slate-12 truncate">
+                {{ conversation.contact_name }}
+                <span class="text-n-slate-10">#{{ conversation.id }}</span>
+              </span>
+            </button>
+            <div class="flex flex-shrink-0 items-center gap-2">
+              <span
+                v-if="conversation.waiting_since"
+                class="text-label-small tabular-nums"
+                :class="
+                  isLongWait(conversation)
+                    ? 'text-n-ruby-11'
+                    : 'text-n-slate-11'
+                "
+              >
+                {{
+                  $t('SUPERVISION.CONVERSATIONS.WAITING', {
+                    time: waitLabel(conversation),
+                  })
+                }}
+              </span>
+              <Button
+                v-tooltip.top="$t('SUPERVISION.WATCH.TRANSFER')"
+                icon="i-lucide-arrow-right-left"
+                slate
+                ghost
+                xs
+                @click="emit('transferOne', conversation, card)"
+              />
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</template>

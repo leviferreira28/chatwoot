@@ -306,6 +306,14 @@
       "SIDEBAR_GROUPS": {
         "TITLE": "Grouped sidebar",
         "TEXT": "The sidebar is organized in colored groups that fold, as in ZPRO. Settings pages moved to the group of their subject."
+      },
+      "LIVE_MONITOR": {
+        "TITLE": "Live monitor",
+        "TEXT": "Replaces Supervision. Numbers and alerts on top; Agents (cards that open with their conversations), Teams and queues (who waits, who is online, distribute now) and Conversations (list with the conversation beside it). Administrators see everything; agents marked as Supervisor in Settings → Teams → Agents see their teams."
+      },
+      "CUSTOMER_COPY": {
+        "TITLE": "Copy customer name and CPF",
+        "TEXT": "On the identified customer card, one click copies the full name or the CPF/CNPJ."
       }
     }
   }

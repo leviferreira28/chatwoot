@@ -7,6 +7,7 @@
 #  assignment_limit         :integer
 #  distribution_weight      :integer          default(1), not null
 #  receives_auto_assignment :boolean          default(TRUE), not null
+#  supervisor               :boolean          default(FALSE), not null
 #  updated_at :datetime         not null
 #  team_id    :bigint           not null
 #  user_id    :bigint           not null
@@ -31,6 +32,8 @@ class TeamMember < ApplicationRecord
   validates :assignment_limit, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
 
   scope :receiving_auto_assignment, -> { where(receives_auto_assignment: true) }
+  # Supervisors follow their team on the live monitor
+  scope :supervisors, -> { where(supervisor: true) }
 
   after_commit :invalidate_filtered_unread_count_visibility, on: [:create, :destroy]
 

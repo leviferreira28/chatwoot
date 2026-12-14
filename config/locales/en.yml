@@ -958,6 +958,11 @@ en:
   conversation_returns:
     errors:
       invalid_range: 'The report range must be at most 92 days'
+  live_monitor:
+    returned_reason: 'Returned by the supervisor'
+    errors:
+      forbidden: 'The monitor is only for administrators and team supervisors'
+      invalid_transfer: 'Pick the conversations and where to move them'
   agent_pauses:
     errors:
       already_paused: 'This agent is already on a pause'

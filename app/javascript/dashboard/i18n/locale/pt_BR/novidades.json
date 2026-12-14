@@ -306,6 +306,14 @@
       "SIDEBAR_GROUPS": {
         "TITLE": "Menu lateral em grupos",
         "TEXT": "O menu ficou organizado em grupos coloridos que abrem e fecham, como no ZPRO. Os itens de Configurações foram para o grupo de cada assunto."
+      },
+      "LIVE_MONITOR": {
+        "TITLE": "Monitoramento ao vivo",
+        "TEXT": "Substitui a Supervisão. Números e alertas no topo; abas Atendentes (cards que abrem com os atendimentos), Times e filas (quem espera, quem está online, distribuir agora) e Atendimentos (lista com a conversa ao lado). O administrador vê tudo; quem é marcado como Supervisor em Configurações → Times → Agentes vê os seus times."
+      },
+      "CUSTOMER_COPY": {
+        "TITLE": "Copiar nome e CPF do cliente",
+        "TEXT": "No cartão Cliente identificado, um clique copia o nome completo ou o CPF/CNPJ."
       }
     }
   }

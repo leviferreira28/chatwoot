@@ -2,18 +2,16 @@
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
-import BulkActionsAPI from 'dashboard/api/bulkActions';
-import { TRANSFER_TARGETS, transferFields } from 'dashboard/helper/supervision';
+import { useMapGetter } from 'dashboard/composables/store';
+import LiveMonitorAPI from 'dashboard/api/liveMonitor';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 
-// Moves one or many conversations to another agent, to a team's queue or back to the
-// queue. The move runs in the background, so the page refreshes shortly after.
+// Moves one or many conversations to an agent, to a team's queue or back to the queue
+// they came from. Any agent or team of the account can receive them; the agents the
+// supervisor follows show their state and load.
 const props = defineProps({
-  agents: {
-    type: Array,
-    default: () => [],
-  },
-  teams: {
+  // Agent cards of the monitor (state and open conversations)
+  agentCards: {
     type: Array,
     default: () => [],
   },
@@ -21,42 +19,64 @@ const props = defineProps({
 
 const emit = defineEmits(['transferred']);
 
+const TARGETS = Object.freeze({ AGENT: 'agent', TEAM: 'team', QUEUE: 'queue' });
+
 const { t } = useI18n();
+const agents = useMapGetter('agents/getAgents');
+const teams = useMapGetter('teams/getTeams');
 
 const dialogRef = ref(null);
 const conversationIds = ref([]);
 const excludedAgentId = ref(null);
-const target = ref(TRANSFER_TARGETS.AGENT);
+const target = ref(TARGETS.AGENT);
 const agentId = ref(null);
 const teamId = ref(null);
 const isSaving = ref(false);
 
 const targetLabels = computed(() => ({
-  [TRANSFER_TARGETS.AGENT]: t('SUPERVISION.TRANSFER.TO_AGENT'),
-  [TRANSFER_TARGETS.TEAM]: t('SUPERVISION.TRANSFER.TO_TEAM'),
-  [TRANSFER_TARGETS.QUEUE]: t('SUPERVISION.TRANSFER.TO_QUEUE'),
+  [TARGETS.AGENT]: t('SUPERVISION.TRANSFER.TO_AGENT'),
+  [TARGETS.TEAM]: t('SUPERVISION.TRANSFER.TO_TEAM'),
+  [TARGETS.QUEUE]: t('SUPERVISION.TRANSFER.TO_QUEUE'),
 }));
 const stateLabels = computed(() => ({
-  paused: t('SUPERVISION.AGENTS.STATES.PAUSED'),
-  online: t('SUPERVISION.AGENTS.STATES.ONLINE'),
-  busy: t('SUPERVISION.AGENTS.STATES.BUSY'),
-  offline: t('SUPERVISION.AGENTS.STATES.OFFLINE'),
+  paused: t('SUPERVISION.STATES.PAUSED'),
+  online: t('SUPERVISION.STATES.ONLINE'),
+  busy: t('SUPERVISION.STATES.BUSY'),
+  offline: t('SUPERVISION.STATES.OFFLINE'),
 }));
 
+const agentOptionLabel = agent => {
+  const card = props.agentCards.find(item => item.id === agent.id);
+  if (card) {
+    return t('SUPERVISION.TRANSFER.AGENT_OPTION_LOAD', {
+      name: agent.name,
+      state: stateLabels.value[card.state],
+      open: card.open,
+    });
+  }
+  return t('SUPERVISION.TRANSFER.AGENT_OPTION', {
+    name: agent.name,
+    state: stateLabels.value[agent.availability_status] || '',
+  });
+};
+
 const agentOptions = computed(() =>
-  props.agents.filter(agent => agent.id !== excludedAgentId.value)
+  agents.value
+    .filter(agent => agent.id !== excludedAgentId.value)
+    .map(agent => ({ id: agent.id, label: agentOptionLabel(agent) }))
 );
+
 const isReady = computed(() => {
   if (!conversationIds.value.length) return false;
-  if (target.value === TRANSFER_TARGETS.AGENT) return !!agentId.value;
-  if (target.value === TRANSFER_TARGETS.TEAM) return !!teamId.value;
+  if (target.value === TARGETS.AGENT) return !!agentId.value;
+  if (target.value === TARGETS.TEAM) return !!teamId.value;
   return true;
 });
 
-const open = ({ ids, fromAgentId = null }) => {
+const open = ({ ids, fromAgentId = null, startOn = TARGETS.AGENT }) => {
   conversationIds.value = ids;
   excludedAgentId.value = fromAgentId;
-  target.value = TRANSFER_TARGETS.AGENT;
+  target.value = startOn;
   agentId.value = null;
   teamId.value = null;
   dialogRef.value.open();
@@ -66,14 +86,11 @@ const transfer = async () => {
   if (!isReady.value) return;
   isSaving.value = true;
   try {
-    await BulkActionsAPI.create({
-      type: 'Conversation',
-      ids: conversationIds.value,
-      fields: transferFields({
-        target: target.value,
-        agentId: agentId.value,
-        teamId: teamId.value,
-      }),
+    await LiveMonitorAPI.transfer({
+      conversationIds: conversationIds.value,
+      target: target.value,
+      agentId: agentId.value,
+      teamId: teamId.value,
     });
     useAlert(
       t('SUPERVISION.TRANSFER.DONE', { count: conversationIds.value.length })
@@ -87,7 +104,7 @@ const transfer = async () => {
   }
 };
 
-defineExpose({ open });
+defineExpose({ open, TARGETS });
 </script>
 
 <template>
@@ -103,7 +120,7 @@ defineExpose({ open });
     <div class="flex flex-col gap-4">
       <div class="flex gap-1 p-0.5 rounded-lg bg-n-alpha-2">
         <button
-          v-for="option in Object.values(TRANSFER_TARGETS)"
+          v-for="option in Object.values(TARGETS)"
           :key="option"
           type="button"
           class="flex-1 py-1.5 rounded-md text-label-small"
@@ -118,26 +135,20 @@ defineExpose({ open });
         </button>
       </div>
 
-      <select
-        v-if="target === TRANSFER_TARGETS.AGENT"
-        v-model="agentId"
-        class="!mb-0"
-      >
+      <select v-if="target === TARGETS.AGENT" v-model="agentId" class="!mb-0">
         <option :value="null" disabled>
           {{ $t('SUPERVISION.TRANSFER.PICK_AGENT') }}
         </option>
-        <option v-for="agent in agentOptions" :key="agent.id" :value="agent.id">
-          {{
-            $t('SUPERVISION.TRANSFER.AGENT_OPTION', {
-              name: agent.name,
-              state: stateLabels[agent.state],
-              open: agent.open,
-            })
-          }}
+        <option
+          v-for="option in agentOptions"
+          :key="option.id"
+          :value="option.id"
+        >
+          {{ option.label }}
         </option>
       </select>
       <select
-        v-else-if="target === TRANSFER_TARGETS.TEAM"
+        v-else-if="target === TARGETS.TEAM"
         v-model="teamId"
         class="!mb-0"
       >

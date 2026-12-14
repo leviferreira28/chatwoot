@@ -249,7 +249,12 @@ Rails.application.routes.draw do
               end
             end
           end
-          resources :supervision_agents, only: [:index]
+          resource :live_monitor, only: [:show], controller: 'live_monitor' do
+            get :messages
+            post :end_pause
+            post :transfer
+            post :distribute
+          end
           resources :whatsapp_connections, only: [:index]
           resources :channel_sessions, only: [:index]
           resource :painel, only: [:show], controller: 'painel' do

@@ -7,12 +7,11 @@ import format from 'date-fns/format';
 import fromUnixTime from 'date-fns/fromUnixTime';
 import { useAlert } from 'dashboard/composables';
 import { useMapGetter } from 'dashboard/composables/store';
-import ConversationAPI from 'dashboard/api/inbox/conversation';
-import MessageAPI from 'dashboard/api/inbox/message';
+import LiveMonitorAPI from 'dashboard/api/liveMonitor';
 import Button from 'dashboard/components-next/button/Button.vue';
 
-// Live, read-only view of one conversation for a supervisor. Private notes are always
-// allowed; replying to the customer needs the supervisor to take the conversation over.
+// Read-only view of one conversation for the supervisor, refreshed every few seconds,
+// with the moves: take it over, transfer it, return it to the queue or open it.
 const props = defineProps({
   conversation: {
     type: Object,
@@ -22,11 +21,19 @@ const props = defineProps({
     type: String,
     default: '',
   },
+  teamName: {
+    type: String,
+    default: '',
+  },
+  assigneeName: {
+    type: String,
+    default: '',
+  },
 });
 
-const emit = defineEmits(['assigned', 'close', 'transfer']);
+const emit = defineEmits(['changed', 'close', 'transfer']);
 
-const MESSAGES_REFRESH_MS = 3000;
+const MESSAGES_REFRESH_MS = 4000;
 const TIME_FORMAT = 'dd/MM HH:mm';
 const MESSAGE_TYPES = { INCOMING: 0, OUTGOING: 1, ACTIVITY: 2 };
 
@@ -36,13 +43,11 @@ const currentUserId = useMapGetter('getCurrentUserID');
 
 const messages = ref([]);
 const listRef = ref(null);
-const draft = ref('');
-const isPrivate = ref(true);
-const isSending = ref(false);
-const isAssigning = ref(false);
+const busyAction = ref('');
 
-const assignee = computed(() => props.conversation.meta?.assignee);
-const isMine = computed(() => assignee.value?.id === currentUserId.value);
+const isMine = computed(
+  () => props.conversation.assignee_id === currentUserId.value
+);
 
 const conversationRoute = computed(() => ({
   name: 'inbox_conversation',
@@ -68,9 +73,7 @@ const scrollToBottom = async () => {
 };
 
 const loadMessages = async () => {
-  const response = await ConversationAPI.getPreviousMessages({
-    conversationId: props.conversation.id,
-  });
+  const response = await LiveMonitorAPI.messages(props.conversation.id);
   const latest = response.data.payload;
   const changed =
     latest.length !== messages.value.length ||
@@ -80,56 +83,40 @@ const loadMessages = async () => {
   if (changed) scrollToBottom();
 };
 
-const takeOver = async () => {
-  isAssigning.value = true;
+const runMove = async (key, payload, successMessage) => {
+  busyAction.value = key;
   try {
-    await ConversationAPI.assignAgent({
-      conversationId: props.conversation.id,
-      agentId: currentUserId.value,
+    await LiveMonitorAPI.transfer({
+      conversationIds: [props.conversation.id],
+      ...payload,
     });
-    isPrivate.value = false;
-    emit('assigned');
-    useAlert(t('SUPERVISION.ASSIGNED'));
+    useAlert(successMessage);
+    emit('changed');
   } catch (error) {
-    useAlert(t('SUPERVISION.ASSIGN_ERROR'));
+    useAlert(t('SUPERVISION.WATCH.ERROR'));
   } finally {
-    isAssigning.value = false;
+    busyAction.value = '';
   }
 };
 
-const send = async () => {
-  const message = draft.value.trim();
-  if (!message) return;
-  isSending.value = true;
-  try {
-    await MessageAPI.create({
-      conversationId: props.conversation.id,
-      message,
-      private: isPrivate.value || !isMine.value,
-    });
-    draft.value = '';
-    await loadMessages();
-  } catch (error) {
-    useAlert(t('SUPERVISION.SEND_ERROR'));
-  } finally {
-    isSending.value = false;
-  }
-};
+const takeOver = () =>
+  runMove(
+    'take',
+    { target: 'agent', agentId: currentUserId.value },
+    t('SUPERVISION.WATCH.TAKEN')
+  );
+
+const returnToQueue = () =>
+  runMove('return', { target: 'queue' }, t('SUPERVISION.WATCH.RETURNED'));
 
 watch(
   () => props.conversation.id,
   () => {
     messages.value = [];
-    draft.value = '';
-    isPrivate.value = true;
-    loadMessages().catch(() => {});
+    loadMessages().catch(() => useAlert(t('SUPERVISION.WATCH.LOAD_ERROR')));
   },
   { immediate: true }
 );
-
-watch(isMine, mine => {
-  if (!mine) isPrivate.value = true;
-});
 
 useIntervalFn(() => {
   loadMessages().catch(() => {});
@@ -143,51 +130,64 @@ useIntervalFn(() => {
     >
       <div class="flex flex-col min-w-0">
         <h2 class="text-heading-3 text-n-slate-12 truncate">
-          {{ conversation.meta?.sender?.name }}
+          {{ conversation.contact_name }}
           <span class="text-n-slate-10">#{{ conversation.id }}</span>
         </h2>
         <span class="text-label-small text-n-slate-11 truncate">
           {{ inboxName }}
-          <template v-if="conversation.meta?.team">
-            · {{ conversation.meta.team.name }}
-          </template>
+          <template v-if="teamName"> · {{ teamName }} </template>
           ·
           {{
-            assignee
-              ? $t('SUPERVISION.ASSIGNED_TO', {
-                  name: assignee.available_name || assignee.name,
-                })
-              : $t('SUPERVISION.UNASSIGNED')
+            assigneeName
+              ? $t('SUPERVISION.WATCH.WITH', { name: assigneeName })
+              : $t('SUPERVISION.CONVERSATIONS.UNASSIGNED')
           }}
         </span>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <Button
           v-if="!isMine"
-          :label="$t('SUPERVISION.TAKE_OVER')"
-          :is-loading="isAssigning"
+          :label="$t('SUPERVISION.WATCH.TAKE_OVER')"
+          :is-loading="busyAction === 'take'"
           icon="i-lucide-user-check"
           sm
           @click="takeOver"
         />
         <Button
-          :label="$t('SUPERVISION.AGENTS.TRANSFER')"
+          :label="$t('SUPERVISION.WATCH.TRANSFER')"
           icon="i-lucide-arrow-right-left"
           slate
           faded
           sm
           @click="emit('transfer', conversation)"
         />
+        <Button
+          v-if="conversation.assignee_id"
+          :label="$t('SUPERVISION.WATCH.RETURN')"
+          :is-loading="busyAction === 'return'"
+          icon="i-lucide-undo-2"
+          slate
+          faded
+          sm
+          @click="returnToQueue"
+        />
         <router-link :to="conversationRoute">
           <Button
-            v-tooltip.top="$t('SUPERVISION.OPEN_CONVERSATION')"
+            v-tooltip.top="$t('SUPERVISION.WATCH.OPEN')"
             icon="i-lucide-external-link"
             slate
             faded
             sm
           />
         </router-link>
-        <Button icon="i-lucide-x" slate ghost sm @click="emit('close')" />
+        <Button
+          v-tooltip.top="$t('SUPERVISION.WATCH.CLOSE')"
+          icon="i-lucide-x"
+          slate
+          ghost
+          sm
+          @click="emit('close')"
+        />
       </div>
     </header>
 
@@ -208,73 +208,38 @@ useIntervalFn(() => {
           :class="bubbleClass(message)"
         >
           <span class="text-label-small text-n-slate-11">
-            {{ message.sender?.available_name || message.sender?.name }}
+            {{ message.sender_name }}
             · {{ formatTime(message.created_at) }}
             <template v-if="message.private">
-              · {{ $t('SUPERVISION.PRIVATE_NOTE') }}
+              · {{ $t('SUPERVISION.WATCH.PRIVATE_NOTE') }}
             </template>
           </span>
           <p
             v-if="message.content"
-            class="text-body-main text-n-slate-12 whitespace-pre-wrap break-words"
+            class="mb-0 text-body-main text-n-slate-12 whitespace-pre-wrap break-words"
           >
             {{ message.content }}
           </p>
           <a
-            v-for="attachment in message.attachments || []"
+            v-for="attachment in message.attachments"
             :key="attachment.id"
             :href="attachment.data_url"
             target="_blank"
             rel="noopener noreferrer"
             class="text-label-small text-n-blue-11 hover:underline"
           >
-            {{ $t('SUPERVISION.ATTACHMENT', { type: attachment.file_type }) }}
+            {{
+              $t('SUPERVISION.WATCH.ATTACHMENT', { type: attachment.file_type })
+            }}
           </a>
         </div>
       </template>
     </div>
 
-    <footer class="flex flex-col gap-2 p-3 border-t border-n-weak">
-      <div class="flex gap-2">
-        <Button
-          :label="$t('SUPERVISION.MODE_PRIVATE')"
-          :faded="!isPrivate"
-          :slate="!isPrivate"
-          xs
-          @click="isPrivate = true"
-        />
-        <Button
-          v-tooltip.top="
-            isMine ? null : $t('SUPERVISION.REPLY_NEEDS_TAKE_OVER')
-          "
-          :label="$t('SUPERVISION.MODE_REPLY')"
-          :disabled="!isMine"
-          :faded="isPrivate"
-          :slate="isPrivate"
-          xs
-          @click="isPrivate = false"
-        />
-      </div>
-      <div class="flex items-end gap-2">
-        <textarea
-          v-model="draft"
-          rows="2"
-          class="!mb-0 flex-1 resize-none"
-          :class="{ '!bg-n-amber-9/10': isPrivate }"
-          :placeholder="
-            isPrivate
-              ? $t('SUPERVISION.PRIVATE_PLACEHOLDER')
-              : $t('SUPERVISION.REPLY_PLACEHOLDER')
-          "
-          @keydown.enter.exact.prevent="send"
-        />
-        <Button
-          icon="i-lucide-send"
-          :is-loading="isSending"
-          :disabled="!draft.trim()"
-          @click="send"
-        />
-      </div>
-    </footer>
+    <p
+      class="mb-0 px-4 py-2 border-t border-n-weak text-label-small text-n-slate-11"
+    >
+      {{ $t('SUPERVISION.WATCH.READ_ONLY') }}
+    </p>
   </section>
 </template>

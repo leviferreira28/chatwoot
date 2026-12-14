@@ -42,6 +42,8 @@ json.accounts do
     json.active_at account_user.active_at
     json.role account_user.role
     json.permissions account_user.permissions
+    # Supervises a team: opens the live monitor for that team (administrators see everything)
+    json.team_supervisor account_user.team_supervisor?
     # the actual availability user has configured
     json.availability account_user.availability
     # availability derived from presence

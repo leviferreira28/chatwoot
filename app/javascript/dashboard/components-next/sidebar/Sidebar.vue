@@ -175,6 +175,14 @@ const {
 // On mobile, sidebar is always expanded (flyout mode)
 const { sidebarStyle: appearanceSidebarStyle } = useAccountAppearance();
 const { isAdmin } = useAdmin();
+const currentUser = useMapGetter('getCurrentUser');
+// Supervisors of a team open the live monitor for their teams
+const isTeamSupervisor = computed(
+  () =>
+    !!currentUser.value?.accounts?.find(
+      account => account.id === accountId.value
+    )?.team_supervisor
+);
 
 const isEffectivelyCollapsed = computed(
   () => !isMobile.value && isCollapsed.value
@@ -697,7 +705,7 @@ const menuItems = computed(() => {
       to: accountScopedRoute('kz_painel'),
       activeOn: ['kz_painel'],
     },
-    ...(isAdmin.value
+    ...(isAdmin.value || isTeamSupervisor.value
       ? [
           {
             name: 'Supervision',

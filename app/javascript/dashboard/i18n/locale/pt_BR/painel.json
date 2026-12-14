@@ -62,8 +62,8 @@
         "DESCRIPTION": "Métricas e gráficos"
       },
       "SUPERVISION": {
-        "TITLE": "Supervisão",
-        "DESCRIPTION": "Equipe e conversas ao vivo"
+        "TITLE": "Monitoramento",
+        "DESCRIPTION": "Atendentes, filas e atendimentos ao vivo"
       },
       "REPORTS": {
         "TITLE": "Relatórios",
@@ -82,7 +82,7 @@
       "home": "Conversas",
       "kz_painel": "Painel",
       "internal_chat_index": "Chat interno",
-      "supervision_index": "Supervisão",
+      "supervision_index": "Monitoramento",
       "contacts_dashboard_index": "Contatos",
       "account_overview_reports": "Relatórios",
       "settings_teams_list": "Times",

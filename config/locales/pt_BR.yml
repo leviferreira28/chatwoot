@@ -1032,6 +1032,11 @@ pt_BR:
   conversation_returns:
     errors:
       invalid_range: 'O período do relatório deve ter no máximo 92 dias'
+  live_monitor:
+    returned_reason: 'Devolvida pela supervisão'
+    errors:
+      forbidden: 'O monitoramento é só para administradores e supervisores de time'
+      invalid_transfer: 'Escolha as conversas e para onde movê-las'
   agent_pauses:
     errors:
       already_paused: 'Este atendente já está em pausa'

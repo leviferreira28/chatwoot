@@ -62,7 +62,7 @@
         "DESCRIPTION": "Metrics and charts"
       },
       "SUPERVISION": {
-        "TITLE": "Supervision",
+        "TITLE": "Monitor",
         "DESCRIPTION": "Live team and conversations"
       },
       "REPORTS": {
@@ -82,7 +82,7 @@
       "home": "Conversations",
       "kz_painel": "Dashboard",
       "internal_chat_index": "Internal chat",
-      "supervision_index": "Supervision",
+      "supervision_index": "Monitor",
       "contacts_dashboard_index": "Contacts",
       "account_overview_reports": "Reports",
       "settings_teams_list": "Teams",

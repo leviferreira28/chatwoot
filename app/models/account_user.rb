@@ -68,6 +68,10 @@ class AccountUser < ApplicationRecord
     administrator? ? ['administrator'] : ['agent']
   end
 
+  def team_supervisor?
+    TeamMember.supervisors.joins(:team).exists?(user_id: user_id, teams: { account_id: account_id })
+  end
+
   def push_event_data
     {
       id: id,

@@ -74,6 +74,7 @@ export default {
             receives_auto_assignment: member.receives_auto_assignment !== false,
             distribution_weight: member.distribution_weight || 1,
             assignment_limit: member.assignment_limit ?? null,
+            supervisor: !!member.supervisor,
           },
         ])
       );

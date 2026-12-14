@@ -77,7 +77,8 @@
       "RECEIVES_AUTO_ASSIGNMENT": "Receives from distribution",
       "DISTRIBUTION_WEIGHT": "Weight",
       "ASSIGNMENT_LIMIT": "Limit",
-      "ASSIGNMENT_LIMIT_PLACEHOLDER": "Inbox"
+      "ASSIGNMENT_LIMIT_PLACEHOLDER": "Inbox",
+      "SUPERVISOR": "Supervisor"
     },
     "ADD": {
       "TITLE": "Add agents to team - {teamName}",
