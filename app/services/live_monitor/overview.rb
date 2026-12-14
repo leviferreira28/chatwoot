@@ -75,7 +75,8 @@ class LiveMonitor::Overview
   def last_messages
     @last_messages ||= begin
       conversation_ids = open_conversations.first(CONVERSATION_LIMIT).map(&:id)
-      latest_ids = Message.where(conversation_id: conversation_ids, message_type: %i[incoming outgoing], private: false)
+      # Message orders by created_at by default, which Postgres refuses next to GROUP BY
+      latest_ids = Message.unscope(:order).where(conversation_id: conversation_ids, message_type: %i[incoming outgoing], private: false)
                           .group(:conversation_id).maximum(:id).values
       Message.where(id: latest_ids).includes(:attachments).to_h do |message|
         [message.conversation_id, present_last_message(message)]
