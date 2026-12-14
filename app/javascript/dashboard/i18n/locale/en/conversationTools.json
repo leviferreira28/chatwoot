@@ -14,7 +14,13 @@
     "PROTOCOL_COPIED": "Protocol copied",
     "WINDOW": "24h: {time}",
     "WINDOW_CLOSED": "24h window closed",
-    "WINDOW_HINT": "Time left to reply freely through the official API. After it, only approved templates."
+    "WINDOW_HINT": "Time left to reply freely through the official API. After it, only approved templates.",
+    "SEND_PROTOCOL": "Send",
+    "SEND_PROTOCOL_TITLE": "Send the protocol to the customer?",
+    "SEND_PROTOCOL_DESCRIPTION": "This message goes to the customer in the conversation:",
+    "SEND_PROTOCOL_CONFIRM": "Send protocol",
+    "PROTOCOL_MESSAGE": "Your service protocol is: {protocol}",
+    "PROTOCOL_SENT": "Protocol sent"
   },
   "COPILOT_SUGGESTION": {
     "TITLE": "Copilot suggestion",

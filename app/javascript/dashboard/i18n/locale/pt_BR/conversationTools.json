@@ -14,7 +14,13 @@
     "PROTOCOL_COPIED": "Protocolo copiado",
     "WINDOW": "24h: {time}",
     "WINDOW_CLOSED": "Janela 24h fechada",
-    "WINDOW_HINT": "Tempo restante para responder livremente pela API oficial. Depois dele, só modelos aprovados."
+    "WINDOW_HINT": "Tempo restante para responder livremente pela API oficial. Depois dele, só modelos aprovados.",
+    "SEND_PROTOCOL": "Enviar",
+    "SEND_PROTOCOL_TITLE": "Enviar o protocolo ao cliente?",
+    "SEND_PROTOCOL_DESCRIPTION": "Esta mensagem vai para o cliente na conversa:",
+    "SEND_PROTOCOL_CONFIRM": "Enviar protocolo",
+    "PROTOCOL_MESSAGE": "Seu protocolo de atendimento é: {protocol}",
+    "PROTOCOL_SENT": "Protocolo enviado"
   },
   "COPILOT_SUGGESTION": {
     "TITLE": "Sugestão do Copiloto",

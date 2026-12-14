@@ -1,8 +1,9 @@
 <script setup>
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useNow } from '@vueuse/core';
 import { useAlert } from 'dashboard/composables';
+import { useStore } from 'dashboard/composables/store';
 import { copyTextToClipboard } from 'shared/helpers/clipboard';
 import {
   conversationProtocol,
@@ -11,9 +12,11 @@ import {
   WINDOW_LEVELS,
 } from 'dashboard/helper/conversationTimer';
 import { MESSAGE_TYPE } from 'shared/constants/messages';
+import Button from 'dashboard/components-next/button/Button.vue';
+import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 
 // Elapsed time since the conversation started, ticking every second, and its
-// protocol number (click to copy) for the agent to give the customer. On official
+// protocol number, which the agent copies or sends to the customer after confirming. On official
 // WhatsApp channels it also counts down Meta's 24 hour window. The header shows the
 // elapsed time and the protocol; the reply box shows the window, where the agent writes.
 const props = defineProps({
@@ -60,6 +63,23 @@ const copyProtocol = async () => {
   await copyTextToClipboard(protocol.value);
   useAlert(t('CONVERSATION_TIMER.PROTOCOL_COPIED'));
 };
+
+// Sends the protocol to the customer, after the agent confirms the text
+const store = useStore();
+const sendDialogRef = ref(null);
+const protocolMessage = computed(() =>
+  t('CONVERSATION_TIMER.PROTOCOL_MESSAGE', { protocol: protocol.value })
+);
+
+const sendProtocol = () => {
+  store.dispatch('createPendingMessageAndSend', {
+    conversationId: props.chat.id,
+    message: protocolMessage.value,
+    private: false,
+  });
+  sendDialogRef.value.close();
+  useAlert(t('CONVERSATION_TIMER.PROTOCOL_SENT'));
+};
 </script>
 
 <template>
@@ -89,15 +109,39 @@ const copyProtocol = async () => {
       <span class="i-lucide-timer size-3.5 text-n-slate-11" />
       {{ elapsed }}
     </span>
-    <button
-      v-if="protocol"
-      v-tooltip.bottom="$t('CONVERSATION_TIMER.COPY_PROTOCOL')"
-      type="button"
-      class="flex flex-col items-start leading-tight text-n-slate-11 hover:text-n-slate-12"
-      @click="copyProtocol"
+    <div v-if="protocol" class="flex items-center gap-2">
+      <span class="flex flex-col items-start leading-tight text-n-slate-11">
+        <span>{{ $t('CONVERSATION_TIMER.PROTOCOL') }}</span>
+        <span class="text-n-slate-12 tabular-nums">{{ protocol }}</span>
+      </span>
+      <Button
+        v-tooltip.bottom="$t('CONVERSATION_TIMER.COPY_PROTOCOL')"
+        icon="i-lucide-copy"
+        slate
+        faded
+        xs
+        @click="copyProtocol"
+      />
+      <Button
+        :label="$t('CONVERSATION_TIMER.SEND_PROTOCOL')"
+        icon="i-lucide-send"
+        faded
+        xs
+        @click="sendDialogRef.open()"
+      />
+    </div>
+    <Dialog
+      ref="sendDialogRef"
+      :title="$t('CONVERSATION_TIMER.SEND_PROTOCOL_TITLE')"
+      :description="$t('CONVERSATION_TIMER.SEND_PROTOCOL_DESCRIPTION')"
+      :confirm-button-label="$t('CONVERSATION_TIMER.SEND_PROTOCOL_CONFIRM')"
+      @confirm="sendProtocol"
     >
-      <span>{{ $t('CONVERSATION_TIMER.PROTOCOL') }}</span>
-      <span class="text-n-slate-12 tabular-nums">{{ protocol }}</span>
-    </button>
+      <p
+        class="mb-0 px-3 py-2 rounded-lg bg-n-alpha-2 text-body-main text-n-slate-12 whitespace-pre-wrap"
+      >
+        {{ protocolMessage }}
+      </p>
+    </Dialog>
   </div>
 </template>
