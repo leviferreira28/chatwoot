@@ -9,7 +9,7 @@
     "BACK": "Voltar para Integração",
     "PHONE": {
       "TITLE": "Telefone (PABX)",
-      "DESCRIPTION": "Faça e receba ligações no Chatwoot pelo seu PABX: Asterisk, Issabel, VMix ou qualquer servidor SIP com WebRTC.",
+      "DESCRIPTION": "Faça e receba ligações no KzChat pelo seu PABX: Asterisk, Issabel, VMix ou qualquer servidor SIP com WebRTC.",
       "PAGE_DESCRIPTION": "PABX ao qual os telefones dos atendentes desta conta se conectam. Depois, cada atendente salva o próprio ramal no perfil.",
       "PROVIDER_NAME": "Nome do PABX",
       "PROVIDER_PLACEHOLDER": "Ex.: Issabel KzNet",
@@ -59,7 +59,7 @@
     },
     "APPS": {
       "TITLE": "Outros aplicativos",
-      "DESCRIPTION": "Webhooks, apps do painel, Slack, Linear, Notion, Shopify e outras integrações do Chatwoot."
+      "DESCRIPTION": "Webhooks, apps do painel, Slack, Linear, Notion, Shopify e outras integrações do KzChat."
     },
     "COPILOT": {
       "TITLE": "Copiloto de IA",

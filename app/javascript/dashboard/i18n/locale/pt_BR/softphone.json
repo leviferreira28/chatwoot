@@ -3,7 +3,7 @@
     "TITLE": "Telefone",
     "SIDEBAR": "Telefone",
     "DIAL_PLACEHOLDER": "Número ou ramal",
-    "CALL_CONTACT": "Ligar pelo telefone do Chatwoot",
+    "CALL_CONTACT": "Ligar pelo telefone do KzChat",
     "STATUS": {
       "NOT_CONFIGURED": "Ramal não configurado",
       "CONNECTING": "Conectando…",
@@ -49,7 +49,7 @@
     "REPORT": {
       "SIDEBAR": "Ligações",
       "HEADER": "Ligações",
-      "DESCRIPTION": "Ligações feitas e recebidas pelo telefone do Chatwoot, inclusive de números que não estão salvos como contato.",
+      "DESCRIPTION": "Ligações feitas e recebidas pelo telefone do KzChat, inclusive de números que não estão salvos como contato.",
       "FROM": "De",
       "TO": "Até",
       "ALL_AGENTS": "Todos os atendentes",
