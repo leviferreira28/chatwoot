@@ -22,13 +22,17 @@ class Api::V1::Accounts::Conversations::LoyaltyMarksController < Api::V1::Accoun
 
   def ensure_allowed
     return render_could_not_create_error(I18n.t('conversations.loyalty.disabled')) if Current.account.loyalty_days.blank?
-    return if Current.account_user.administrator?
-    # A permission group with "Fidelizar" keeps any customer; with no group, agents keep
-    # their own customers when the account lets them
-    return if Current.account_user.permission_group&.allows?('mark_loyalty')
-    return if Current.account_user.permission_group.nil? && Current.account_user.kz_allowed?('mark_loyalty') &&
-              @conversation.assignee_id == Current.user.id
+    return if loyalty_allowed?
 
     render_could_not_create_error(I18n.t('conversations.loyalty.not_allowed'))
+  end
+
+  # Administrators and a permission group with "Fidelizar" keep any customer; with no group,
+  # agents keep their own customers when the account lets them
+  def loyalty_allowed?
+    account_user = Current.account_user
+    return account_user.kz_allowed?('mark_loyalty') if account_user.administrator? || account_user.permission_group
+
+    account_user.kz_allowed?('mark_loyalty') && @conversation.assignee_id == Current.user.id
   end
 end

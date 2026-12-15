@@ -1,4 +1,6 @@
 class Whatsapp::FacebookApiClient
+  include Whatsapp::MetaAppCredentials
+
   BASE_URI = 'https://graph.facebook.com'.freeze
   # Meta refused the phone-level callback URL; the app's own callback URL still applies
   class CallbackOverrideError < StandardError; end
@@ -216,14 +218,6 @@ class Whatsapp::FacebookApiClient
 
   def build_app_access_token
     "#{app_id}|#{app_secret}"
-  end
-
-  def app_id
-    @meta_app ? @meta_app.app_id : GlobalConfigService.load('WHATSAPP_APP_ID', '')
-  end
-
-  def app_secret
-    @meta_app ? @meta_app.app_secret : GlobalConfigService.load('WHATSAPP_APP_SECRET', '')
   end
 
   def handle_response(response, error_message)
