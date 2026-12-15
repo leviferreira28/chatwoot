@@ -1007,6 +1007,10 @@ en:
   whatsapp:
     meta_apps:
       installation: 'Main'
+  kz_voice:
+    not_configured: 'The ElevenLabs voice is not set up'
+    invalid_text: 'Text is empty or too long to speak'
+    failed: 'ElevenLabs did not answer (%{status})'
   colleague_invitations:
     accept_first: 'Accept the invitation to take part in this conversation'
     activity:
@@ -1533,6 +1537,8 @@ en:
       time_ago: '%{time} ago'
     settings:
       pages:
+        elevenlabs: 'Voice (ElevenLabs)'
+        elevenlabs_description: 'Natural voice for the KzChat tour and spoken texts'
         general: 'General'
         internal: 'Internal'
         internal_description: 'Keys and switches used by Chatwoot Cloud'

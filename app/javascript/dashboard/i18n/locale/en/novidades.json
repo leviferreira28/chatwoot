@@ -478,6 +478,10 @@
       "META_APPS": {
         "TITLE": "Several Meta apps",
         "TEXT": "The Super Admin can register other Meta apps and choose which accounts may use each. When creating an official WhatsApp channel with more than one app allowed, you pick which one to use. If Meta blocks one app, the channels made with the others keep working."
+      },
+      "ELEVENLABS_VOICE": {
+        "TITLE": "Natural ElevenLabs voice",
+        "TEXT": "With the ElevenLabs key and voice set by the Super Admin (Settings › Voice), the KzChat tour speaks in a natural Portuguese voice instead of the browser's. Without the key, the browser voice stays."
       }
     },
     "BY_UPDATE": "By update",

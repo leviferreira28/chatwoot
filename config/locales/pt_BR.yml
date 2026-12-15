@@ -1092,6 +1092,10 @@ pt_BR:
   whatsapp:
     meta_apps:
       installation: 'Principal'
+  kz_voice:
+    not_configured: 'A voz da ElevenLabs não está configurada'
+    invalid_text: 'Texto vazio ou longo demais para falar'
+    failed: 'A ElevenLabs não respondeu (%{status})'
   colleague_invitations:
     accept_first: 'Aceite o convite para participar deste atendimento'
     activity:
@@ -1801,6 +1805,8 @@ pt_BR:
       time_ago: 'Há %{time}'
     settings:
       pages:
+        elevenlabs: 'Voz (ElevenLabs)'
+        elevenlabs_description: 'Voz natural para o tour e os textos falados do KzChat'
         general: 'Geral'
         internal: 'Interno'
         internal_description: 'Chaves e opções usadas pelo Chatwoot Cloud'

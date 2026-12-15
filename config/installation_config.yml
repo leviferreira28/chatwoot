@@ -764,3 +764,18 @@
   value: 'production'
   locked: false
 ## ---- End of mobile incoming-call push ---- ##
+# KzNet: natural voice for KzChat (guided tour and spoken texts), by ElevenLabs
+- name: ELEVENLABS_API_KEY
+  display_title: 'ElevenLabs API key'
+  description: 'Key from elevenlabs.io (Profile › API keys). Blank keeps the browser voice.'
+  locked: false
+  type: secret
+- name: ELEVENLABS_VOICE_ID
+  display_title: 'ElevenLabs voice ID'
+  description: 'The voice to use: copy its ID in elevenlabs.io › Voices (it must speak Portuguese).'
+  locked: false
+- name: ELEVENLABS_MODEL_ID
+  display_title: 'ElevenLabs model'
+  description: 'Default: eleven_multilingual_v2 (natural Portuguese).'
+  value: 'eleven_multilingual_v2'
+  locked: false

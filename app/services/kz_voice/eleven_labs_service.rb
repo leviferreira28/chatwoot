@@ -1,0 +1,53 @@
+# Turns a short text into speech with ElevenLabs (Super Admin › Settings › Voice), for the
+# guided tour and other spoken texts. The same text is spoken the same way, so the audio is
+# kept for a while instead of asked for again. Without the key, KzChat keeps the browser voice.
+class KzVoice::ElevenLabsService
+  API_URL = 'https://api.elevenlabs.io/v1/text-to-speech'.freeze
+  DEFAULT_MODEL = 'eleven_multilingual_v2'.freeze
+  MAX_TEXT_LENGTH = 1000
+  CACHE_FOR = 30.days
+  TIMEOUT_SECONDS = 20
+
+  class Error < StandardError; end
+
+  def self.configured?
+    GlobalConfigService.load('ELEVENLABS_API_KEY', nil).present? && GlobalConfigService.load('ELEVENLABS_VOICE_ID', nil).present?
+  end
+
+  pattr_initialize :text
+
+  def perform
+    raise Error, I18n.t('kz_voice.not_configured') unless self.class.configured?
+    raise Error, I18n.t('kz_voice.invalid_text') if text.blank? || text.length > MAX_TEXT_LENGTH
+
+    Rails.cache.fetch(cache_key, expires_in: CACHE_FOR) { synthesize }
+  end
+
+  private
+
+  def synthesize
+    response = HTTParty.post(
+      "#{API_URL}/#{voice_id}?output_format=mp3_44100_128",
+      headers: { 'xi-api-key' => GlobalConfigService.load('ELEVENLABS_API_KEY', nil), 'Content-Type' => 'application/json',
+                 'Accept' => 'audio/mpeg' },
+      body: { text: text, model_id: model_id }.to_json, timeout: TIMEOUT_SECONDS
+    )
+    raise Error, I18n.t('kz_voice.failed', status: response.code) unless response.success?
+
+    response.body
+  rescue HTTParty::Error, SocketError, SystemCallError, Timeout::Error, OpenSSL::SSL::SSLError => e
+    raise Error, I18n.t('kz_voice.failed', status: e.class.name)
+  end
+
+  def voice_id
+    GlobalConfigService.load('ELEVENLABS_VOICE_ID', nil)
+  end
+
+  def model_id
+    GlobalConfigService.load('ELEVENLABS_MODEL_ID', nil).presence || DEFAULT_MODEL
+  end
+
+  def cache_key
+    "kz_voice:#{voice_id}:#{model_id}:#{Digest::SHA256.hexdigest(text)}"
+  end
+end

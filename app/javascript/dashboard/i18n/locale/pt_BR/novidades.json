@@ -478,6 +478,10 @@
       "META_APPS": {
         "TITLE": "Vários apps da Meta",
         "TEXT": "O Super Admin pode cadastrar outros apps da Meta (Apps Meta) e dizer quais contas podem usar cada um. Ao criar um canal do WhatsApp oficial, se houver mais de um app liberado, você escolhe qual usar. Se um app for bloqueado pela Meta, os canais criados com os outros continuam funcionando."
+      },
+      "ELEVENLABS_VOICE": {
+        "TITLE": "Voz natural da ElevenLabs",
+        "TEXT": "Com a chave e a voz da ElevenLabs configuradas pelo Super Admin (Configurações › Voz), o tour do KzChat fala com uma voz natural em português no lugar da voz do navegador. Sem a chave, continua a voz do navegador."
       }
     },
     "BY_UPDATE": "Por atualização",
