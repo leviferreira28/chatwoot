@@ -433,7 +433,7 @@
       },
       "PROTOCOL_CLICK_COPY": {
         "TITLE": "Copiar protocolo com um clique",
-        "TEXT": "Clique no número do protocolo, no topo da conversa, para copiá-lo. O botão de copiar e o Enviar continuam ao lado."
+        "TEXT": "Clique no número do protocolo, no topo da conversa, para copiá-lo. O botão de enviar virou \"Enviar ao cliente\", com ícone de mensagem, para deixar claro que manda o protocolo na conversa."
       }
     },
     "BY_UPDATE": "Por atualização",

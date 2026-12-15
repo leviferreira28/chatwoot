@@ -128,8 +128,9 @@ const sendProtocol = () => {
         @click="copyProtocol"
       />
       <Button
+        v-tooltip.bottom="$t('CONVERSATION_TIMER.SEND_PROTOCOL_HINT')"
         :label="$t('CONVERSATION_TIMER.SEND_PROTOCOL')"
-        icon="i-lucide-send"
+        icon="i-lucide-message-square-share"
         faded
         xs
         @click="sendDialogRef.open()"

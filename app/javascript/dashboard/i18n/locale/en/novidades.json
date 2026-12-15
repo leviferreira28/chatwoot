@@ -433,7 +433,7 @@
       },
       "PROTOCOL_CLICK_COPY": {
         "TITLE": "Copy the protocol with one click",
-        "TEXT": "Click the protocol number at the top of the conversation to copy it. The copy button and Send stay next to it."
+        "TEXT": "Click the protocol number at the top of the conversation to copy it. The send button is now \"Send to customer\", with a message icon, making clear it sends the protocol in the conversation."
       }
     },
     "BY_UPDATE": "By update",
