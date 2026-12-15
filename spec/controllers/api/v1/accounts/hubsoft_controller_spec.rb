@@ -46,7 +46,8 @@ RSpec.describe 'HubSoft API', type: :request do
     expect(response.parsed_body['payload'].size).to eq(1)
     service = response.parsed_body['payload'].first['services'].first
     expect(service).to include('id' => 11_000, 'plan' => 'Fibra 500', 'connected' => true, 'address' => 'Rua A, 1 - Centro')
-    expect(response.parsed_body['payload'].first['identity']).to eq('birth_date' => '1990-05-20', 'mother_name' => 'Ana Silva')
+    expect(response.parsed_body['payload'].first['identity'])
+      .to eq('birth_date' => '1990-05-20', 'document' => '123.456.789-00', 'mother_name' => 'Ana Silva')
   end
 
   it 'searches by the CPF saved on the contact' do

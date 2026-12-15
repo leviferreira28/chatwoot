@@ -23,8 +23,9 @@ module AutoAssignmentHandler
 
   def run_auto_assignment
     # Assignment V2: Also trigger assignment when conversation is resolved or snoozed,
-    # bypassing the open-only condition so the AssignmentJob can redistribute capacity.
-    return unless conversation_status_changed_to_open? || conversation_status_changed_to_resolved_or_snoozed?
+    # bypassing the open-only condition so the AssignmentJob can redistribute capacity, and
+    # when an open conversation moves to another team, whose rules then distribute it.
+    return unless conversation_status_changed_to_open? || conversation_status_changed_to_resolved_or_snoozed? || moved_to_team_v2?
     return unless should_run_auto_assignment?
 
     if inbox.auto_assignment_v2_enabled?
@@ -46,6 +47,10 @@ module AutoAssignmentHandler
 
     # Outside the inbox's working hours the conversation waits in the queue
     inbox.out_of_office? ? [] : inbox.member_ids_with_assignment_capacity
+  end
+
+  def moved_to_team_v2?
+    inbox.auto_assignment_v2_enabled? && saved_change_to_team_id? && open?
   end
 
   def conversation_status_changed_to_resolved_or_snoozed?

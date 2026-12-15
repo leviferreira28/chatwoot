@@ -14,6 +14,10 @@ module AssignmentHandler
     return if ai_assignee_type.present?
 
     validate_current_assignee_team
+    # With the queue distribution (V2) the team's own rules pick the agent: the job runs
+    # after the change (AutoAssignmentHandler), instead of a round robin here
+    return if inbox.auto_assignment_v2_enabled?
+
     self.assignee ||= find_assignee_from_team
   end
 

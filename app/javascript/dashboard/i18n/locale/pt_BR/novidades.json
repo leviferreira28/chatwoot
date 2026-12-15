@@ -429,7 +429,7 @@
       },
       "TEAM_DISTRIBUTION": {
         "TITLE": "Distribuição automática no cadastro do time",
-        "TEXT": "Como no Opa! Suite, a distribuição automática agora fica em cada time (Times › ícone de distribuição): lá você liga ou desliga e define o formato, o limite simultâneo, o tempo para iniciar e o limite de conversas seguidas. O limite soma os atendimentos de todos os times do atendente e vale o menor. No canal ficam só o time padrão, para conversas que chegam sem time, e a chave \"Distribuir conversas sem time\". Os times começaram com as regras do canal onde têm mais conversas."
+        "TEXT": "Como no Opa! Suite, a distribuição automática agora fica em cada time (Times › ícone de distribuição): lá você liga ou desliga e define o formato, o limite simultâneo, o tempo para iniciar e o limite de conversas seguidas. O limite soma os atendimentos de todos os times do atendente e vale o menor. No canal ficam só o time padrão, para conversas que chegam sem time, e a chave \"Distribuir conversas sem time\". Os times começaram com as regras do canal onde têm mais conversas. Ao mover uma conversa aberta para outro time, quem escolhe o atendente são as regras desse time."
       },
       "PROTOCOL_CLICK_COPY": {
         "TITLE": "Protocolo: copiar e enviar num bloco só",
