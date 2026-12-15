@@ -24,10 +24,17 @@ export function useSoundMode() {
     initializeAudioAlerts(currentUser.value);
   };
 
-  const playInternalChatSound = roomType => {
-    if (!shouldRingInternalChat(mode.value, roomType)) return;
-    const tone = uiSettings.value.notification_tone || DEFAULT_TONE;
-    new Audio(`${ALERT_PATH_PREFIX}${tone}.mp3`).play().catch(() => {});
+  // The internal chat has a tone of its own (Perfil › Notificações), the conversations' one
+  // by default, at the same volume
+  const playInternalChatSound = (roomType, mentionsMe = false) => {
+    if (!shouldRingInternalChat(mode.value, roomType, mentionsMe)) return;
+    const tone =
+      uiSettings.value.internal_chat_tone ||
+      uiSettings.value.notification_tone ||
+      DEFAULT_TONE;
+    const audio = new Audio(`${ALERT_PATH_PREFIX}${tone}.mp3`);
+    audio.volume = (uiSettings.value.notification_volume ?? 100) / 100;
+    audio.play().catch(() => {});
   };
 
   return { mode, setMode, playInternalChatSound };

@@ -12,6 +12,12 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'INTERNAL_CHAT_TOAST',
+    area: 'TEAM',
+    date: '2026-12-15',
+    kind: 'feature',
+  },
   { key: 'GROUP_REPORTS', area: 'TEAM', date: '2026-12-15', kind: 'feature' },
   { key: 'FIX_HELP_TIP_DIALOG', area: 'TEAM', date: '2026-12-15', kind: 'fix' },
   { key: 'LOGO_HOME', area: 'TEAM', date: '2026-12-15', kind: 'feature' },

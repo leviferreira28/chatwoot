@@ -22,6 +22,8 @@ const audioAlert = ref('');
 const playAudioWhenTabIsInactive = ref(false);
 const alertIfUnreadConversationExist = ref(false);
 const alertTone = ref('ding');
+// The internal chat's own tone; blank follows the conversations'
+const internalChatTone = ref('ding');
 const alertVolume = ref(100);
 const audioAlertConditions = ref([]);
 const i18nKeyPrefix = 'PROFILE_SETTINGS.FORM.AUDIO_NOTIFICATIONS_SECTION';
@@ -48,6 +50,8 @@ const initializeNotificationUISettings = newUISettings => {
     },
   ];
   alertTone.value = updatedUISettings.notificationTone || 'ding';
+  internalChatTone.value =
+    updatedUISettings.internalChatTone || alertTone.value;
   alertVolume.value = updatedUISettings.notificationVolume ?? 100;
 };
 
@@ -89,6 +93,9 @@ const handleAudioAlertConditions = (id, value) => {
 const handleAudioToneChange = value => {
   handleAudioConfigChange({ notification_tone: value });
 };
+const handleInternalChatToneChange = value => {
+  handleAudioConfigChange({ internal_chat_tone: value });
+};
 const handleVolumeChange = async value => {
   alertVolume.value = value;
   await updateUISettings({ notification_volume: value });
@@ -105,6 +112,14 @@ const handleVolumeChange = async value => {
       :label="$t(`${i18nKeyPrefix}.DEFAULT_TONE.TITLE`)"
       @change="handleAudioToneChange"
       @volume="handleVolumeChange"
+    />
+
+    <AudioAlertTone
+      :value="internalChatTone"
+      :volume="alertVolume"
+      hide-volume
+      :label="$t(`${i18nKeyPrefix}.INTERNAL_CHAT_TONE`)"
+      @change="handleInternalChatToneChange"
     />
 
     <AudioAlertEvent

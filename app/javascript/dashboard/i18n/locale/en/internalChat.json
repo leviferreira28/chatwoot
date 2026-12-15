@@ -65,6 +65,11 @@
     "NO_RESULTS": "No message found",
     "DELETE_TITLE": "Delete message?",
     "DELETE_DESCRIPTION": "The message disappears for everyone, leaving “Message deleted” in its place.",
-    "MENTIONED": "You were mentioned"
+    "MENTIONED": "You were mentioned",
+    "TOAST": {
+      "IN_GROUP": "{name} in {group}",
+      "MENTION": "{'@'} you",
+      "CLOSE": "Close"
+    }
   }
 }

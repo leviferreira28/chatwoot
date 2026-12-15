@@ -65,6 +65,11 @@
     "NO_RESULTS": "Nenhuma mensagem encontrada",
     "DELETE_TITLE": "Apagar mensagem?",
     "DELETE_DESCRIPTION": "A mensagem some para todos e fica “Mensagem apagada” no lugar.",
-    "MENTIONED": "Você foi mencionado"
+    "MENTIONED": "Você foi mencionado",
+    "TOAST": {
+      "IN_GROUP": "{name} em {group}",
+      "MENTION": "{'@'} você",
+      "CLOSE": "Fechar"
+    }
   }
 }

@@ -40,10 +40,11 @@ export const soundModeSettings = (mode, uiSettings) => {
 };
 
 // Internal chat rooms: direct messages, groups and the company-wide channel
-export const shouldRingInternalChat = (mode, roomType) => {
-  if (mode === SOUND_MODES.NONE || mode === SOUND_MODES.NO_INTERNAL_CHAT) {
-    return false;
-  }
+// A mention (@) rings unless everything is quiet
+export const shouldRingInternalChat = (mode, roomType, mentionsMe = false) => {
+  if (mode === SOUND_MODES.NONE) return false;
+  if (mentionsMe) return true;
+  if (mode === SOUND_MODES.NO_INTERNAL_CHAT) return false;
   if (mode === SOUND_MODES.QUIET_GROUPS) return roomType === 'direct';
   return true;
 };

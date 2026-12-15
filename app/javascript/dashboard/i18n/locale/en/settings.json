@@ -148,7 +148,21 @@
         "SOUND_PERMISSION_ERROR": "Autoplay is disabled in your browser. To hear alerts automatically, enable sound permission in your browser settings or interact with the page.",
         "READ_MORE": "Read more",
         "VOLUME": "Notification volume",
-        "VOLUME_VALUE": "{value}%"
+        "VOLUME_VALUE": "{value}%",
+        "TONES": {
+          "ding": "Ding",
+          "bell": "Bell",
+          "chime": "Chime",
+          "magic": "Magic",
+          "ping": "Ping",
+          "pop": "Pop",
+          "gota": "Drop",
+          "duplo": "Double",
+          "suave": "Soft",
+          "alerta": "Alert",
+          "marimba": "Marimba"
+        },
+        "INTERNAL_CHAT_TONE": "Internal chat sound"
       },
       "EMAIL_NOTIFICATIONS_SECTION": {
         "TITLE": "Email Notifications",

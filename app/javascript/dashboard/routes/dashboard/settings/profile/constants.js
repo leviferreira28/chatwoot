@@ -60,3 +60,18 @@ export const ALERT_EVENTS = [
     label: 'notme',
   },
 ];
+
+// Notification tones in /audio/dashboard: Chatwoot's and KzChat's own
+export const ALERT_TONES = [
+  'ding',
+  'bell',
+  'chime',
+  'magic',
+  'ping',
+  'pop',
+  'gota',
+  'duplo',
+  'suave',
+  'alerta',
+  'marimba',
+];

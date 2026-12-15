@@ -1,15 +1,16 @@
 <script setup>
 import { computed } from 'vue';
+import { useI18n } from 'vue-i18n';
 import Icon from 'next/icon/Icon.vue';
 import * as Sentry from '@sentry/vue';
 import FormSelect from 'v3/components/Form/Select.vue';
+import { ALERT_TONES } from './constants';
 
 const props = defineProps({
   value: {
     type: String,
     required: true,
-    validator: value =>
-      ['ding', 'bell', 'chime', 'magic', 'ping'].includes(value),
+    validator: value => ALERT_TONES.includes(value),
   },
   label: {
     type: String,
@@ -20,32 +21,23 @@ const props = defineProps({
     type: Number,
     default: 100,
   },
+  // A second tone (the internal chat's) shares the volume set beside the first one
+  hideVolume: {
+    type: Boolean,
+    default: false,
+  },
 });
 
 const emit = defineEmits(['change', 'volume']);
+const { t } = useI18n();
 
-const alertTones = computed(() => [
-  {
-    value: 'ding',
-    label: 'Ding',
-  },
-  {
-    value: 'bell',
-    label: 'Bell',
-  },
-  {
-    value: 'chime',
-    label: 'Chime',
-  },
-  {
-    value: 'magic',
-    label: 'Magic',
-  },
-  {
-    value: 'ping',
-    label: 'Ping',
-  },
-]);
+// KzChat's own tones (pop to marimba) come after the original ones
+const alertTones = computed(() =>
+  ALERT_TONES.map(tone => ({
+    value: tone,
+    label: t(`PROFILE_SETTINGS.FORM.AUDIO_NOTIFICATIONS_SECTION.TONES.${tone}`),
+  }))
+);
 
 const selectedValue = computed({
   get: () => props.value,
@@ -104,7 +96,7 @@ const playAudio = async () => {
         <Icon icon="i-lucide-volume-2" />
       </button>
     </div>
-    <label class="flex flex-col gap-2">
+    <label v-if="!hideVolume" class="flex flex-col gap-2">
       <span class="text-sm font-medium text-n-slate-12">
         {{ $t('PROFILE_SETTINGS.FORM.AUDIO_NOTIFICATIONS_SECTION.VOLUME') }}
         <span class="text-n-slate-11">

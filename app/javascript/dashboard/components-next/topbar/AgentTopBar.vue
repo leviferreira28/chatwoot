@@ -7,6 +7,7 @@ import { CALL_STATES, CONNECTION_STATES } from 'dashboard/helper/softphone';
 import { useSoundMode } from 'dashboard/composables/useSoundMode';
 import SoundModeMenu from './SoundModeMenu.vue';
 import NotificationBell from './NotificationBell.vue';
+import InternalChatToasts from 'dashboard/components-next/internalChat/InternalChatToasts.vue';
 import { useGuidedTour } from 'dashboard/composables/useGuidedTour';
 import QuickConversationDialog from 'dashboard/components/widgets/conversation/tools/QuickConversationDialog.vue';
 import { emitter } from 'shared/helpers/mitt';
@@ -37,9 +38,31 @@ let pulseTimer = null;
 
 const { playInternalChatSound } = useSoundMode();
 
+// Balloons of the latest messages, under the Chat button, for a few seconds each
+const TOAST_MS = 7000;
+const MAX_TOASTS = 3;
+const toasts = ref([]);
+const dismissToast = id => {
+  toasts.value = toasts.value.filter(item => item.id !== id);
+};
+const showToast = message => {
+  toasts.value = [
+    message,
+    ...toasts.value.filter(item => item.id !== message.id),
+  ].slice(0, MAX_TOASTS);
+  setTimeout(() => dismissToast(message.id), TOAST_MS);
+};
+const openToast = message => {
+  dismissToast(message.id);
+  isWindowOpen.value = true;
+  isChatPulsing.value = false;
+  openRoom(message.room_id);
+};
+
 watch(lastIncoming, message => {
   if (!message) return;
-  playInternalChatSound(message.roomType);
+  playInternalChatSound(message.roomType, message.mentionsMe);
+  showToast(message);
   if (isWindowOpen.value) return;
   isChatPulsing.value = true;
   clearTimeout(pulseTimer);
@@ -194,5 +217,10 @@ const toggleChat = () => {
         {{ totalUnread }}
       </span>
     </button>
+    <InternalChatToasts
+      :messages="toasts"
+      @open="openToast"
+      @dismiss="dismissToast"
+    />
   </header>
 </template>

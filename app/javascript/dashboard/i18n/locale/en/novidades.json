@@ -494,6 +494,10 @@
       "GROUP_REPORTS": {
         "TITLE": "Reports in permission groups",
         "TEXT": "Permission groups have \"See reports\": tick it and pick which reports the group sees."
+      },
+      "INTERNAL_CHAT_TOAST": {
+        "TITLE": "Internal chat balloon and new sounds",
+        "TEXT": "Internal chat messages show in a small balloon under the Chat button; a click opens the room. Profile › Notifications has 6 new sounds and a separate internal chat sound. Mentions ({'@'}) ring even with the internal chat muted."
       }
     },
     "BY_UPDATE": "By update",

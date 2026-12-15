@@ -494,6 +494,10 @@
       "GROUP_REPORTS": {
         "TITLE": "Relatórios nos grupos de permissão",
         "TEXT": "Os grupos de permissão ganharam \"Ver relatórios\": marque a opção e escolha quais relatórios o grupo vê (visão geral, conversas, agentes, caixas, times, etiquetas, CSAT, SLA, robô, pausas, devoluções e ligações)."
+      },
+      "INTERNAL_CHAT_TOAST": {
+        "TITLE": "Balão de mensagem do chat interno e novos sons",
+        "TEXT": "Mensagens do chat interno aparecem num balão pequeno embaixo do botão Chat, com quem mandou e o começo da mensagem; clicar abre a conversa. Em Perfil › Notificações há 6 sons novos (Pop, Gota, Duplo, Suave, Alerta, Marimba) e um som separado para o chat interno. Menções ({'@'}) tocam mesmo com o chat interno em silêncio."
       }
     },
     "BY_UPDATE": "Por atualização",
