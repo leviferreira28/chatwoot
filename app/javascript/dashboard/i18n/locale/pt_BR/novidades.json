@@ -449,7 +449,7 @@
       },
       "TOP_USER_MENU": {
         "TITLE": "Meu menu no canto superior",
-        "TEXT": "Sua foto no canto superior direito abre um menu com nome, e-mail, função e versão, o status (Online, Ocupado, Offline), Pausa, Meu perfil e Sair."
+        "TEXT": "Sua foto no canto superior direito abre um menu com nome, e-mail, função e versão, a disponibilidade, Pausar atendimento, Meu perfil e Sair."
       },
       "EMAILS_PT": {
         "TITLE": "E-mails da conta em português",
@@ -458,6 +458,10 @@
       "FIX_STUCK_CACHE": {
         "TITLE": "Canais, times e etiquetas não ficam mais carregando",
         "TEXT": "Quando o armazenamento local do navegador travava, canais, times e etiquetas ficavam girando para sempre. Agora, se ele não responder em 3 segundos, o KzChat busca direto do servidor."
+      },
+      "FIX_DUPLICATE_PAUSE": {
+        "TITLE": "Pausar não aparece mais duas vezes",
+        "TEXT": "No menu da sua foto, no canto superior, \"Pausar atendimento\" aparecia duas vezes. Agora aparece uma só, junto da disponibilidade."
       }
     },
     "BY_UPDATE": "Por atualização",

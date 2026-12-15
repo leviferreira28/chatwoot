@@ -3,7 +3,6 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import Auth from 'dashboard/api/auth';
 import { useMapGetter } from 'dashboard/composables/store';
-import { useAgentPause } from 'dashboard/composables/useAgentPause';
 import { isVoiceCallEnabled } from 'dashboard/helper/inbox';
 import Avatar from 'next/avatar/Avatar.vue';
 import SidebarProfileMenuStatus from 'dashboard/components-next/sidebar/SidebarProfileMenuStatus.vue';
@@ -14,10 +13,9 @@ import {
   DropdownItem,
 } from 'next/dropdown-menu/base';
 
-// The agent's menu at the top right, like ZPRO's: who is signed in, their status, a pause,
-// their profile, the version, and signing out
+// The agent's menu at the top right, like ZPRO's: who is signed in, their status and pause
+// (from the status block), their profile, the version, and signing out
 const { t } = useI18n();
-const { openStartDialog } = useAgentPause();
 
 const currentUser = useMapGetter('getCurrentUser');
 const currentUserAvailability = useMapGetter('getCurrentUserAvailability');
@@ -35,12 +33,6 @@ const roleLabel = computed(() =>
 
 const menuItems = computed(() =>
   [
-    {
-      show: true,
-      label: t('AGENT_PAUSE.MENU_ITEM'),
-      icon: 'i-lucide-coffee',
-      click: openStartDialog,
-    },
     {
       show: true,
       label: t('USER_MENU.PROFILE'),
