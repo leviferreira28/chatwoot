@@ -434,6 +434,10 @@
       "PROTOCOL_CLICK_COPY": {
         "TITLE": "Protocol: copy and send in one block",
         "TEXT": "Protocol and Send are now one block at the top of the conversation: click the number to copy it, or Send to send it to the customer (asks first). Both highlight with a shadow on hover."
+      },
+      "HUBSOFT_OPEN_TICKETS": {
+        "TITLE": "Open tickets in Support",
+        "TEXT": "In the HubSoft Support tab, tickets have a new Open tab with the count, listing only the service's tickets still in progress. History still shows all of them."
       }
     },
     "BY_UPDATE": "By update",

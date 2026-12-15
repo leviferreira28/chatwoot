@@ -434,6 +434,10 @@
       "PROTOCOL_CLICK_COPY": {
         "TITLE": "Protocolo: copiar e enviar num bloco só",
         "TEXT": "Protocolo e Enviar viraram um bloco só, no topo da conversa: clique no número para copiá-lo ou em Enviar para mandá-lo ao cliente (pede confirmação). Os dois destacam com sombra ao passar o mouse."
+      },
+      "HUBSOFT_OPEN_TICKETS": {
+        "TITLE": "Chamados abertos no Suporte",
+        "TEXT": "Na aba Suporte do HubSoft, os chamados ganharam a aba Abertos, com a quantidade, listando só os atendimentos ainda em andamento do serviço. O Histórico continua com todos."
       }
     },
     "BY_UPDATE": "Por atualização",

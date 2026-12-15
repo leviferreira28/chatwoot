@@ -1,9 +1,9 @@
 <script setup>
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import HubsoftAPI from 'dashboard/api/hubsoft';
-import { HUBSOFT_RESULT_ALERT } from 'dashboard/helper/hubsoft';
+import { HUBSOFT_RESULT_ALERT, isOpenTicket } from 'dashboard/helper/hubsoft';
 import TasksAPI from 'dashboard/api/captain/tasks';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
@@ -13,7 +13,8 @@ import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import CustomerRecurrence from 'dashboard/components-next/Conversation/recurrence/CustomerRecurrence.vue';
 
 // Support for the service: its connection at a glance, a CPE restart, a form that opens
-// a HubSoft atendimento (with an optional service order) and the service's ticket history.
+// a HubSoft atendimento (with an optional service order), the service's tickets still open
+// and its ticket history.
 const props = defineProps({
   service: {
     type: Object,
@@ -33,7 +34,7 @@ const props = defineProps({
   },
 });
 
-const TABS = { NEW: 'new', HISTORY: 'history' };
+const TABS = { NEW: 'new', OPEN: 'open', HISTORY: 'history' };
 
 const { t } = useI18n();
 
@@ -50,6 +51,22 @@ const isLoadingTickets = ref(false);
 const rebootDialogRef = ref(null);
 const isRebooting = ref(false);
 const isSummarizing = ref(false);
+
+const openTickets = computed(() => tickets.value.filter(isOpenTicket));
+// Each tab with its label; Abertos also shows how many there are
+const tabs = computed(() => [
+  { key: TABS.NEW, label: t('HUBSOFT.NEW_TICKET') },
+  {
+    key: TABS.OPEN,
+    label: openTickets.value.length
+      ? t('HUBSOFT.OPEN_TICKETS_COUNT', { count: openTickets.value.length })
+      : t('HUBSOFT.OPEN_TICKETS'),
+  },
+  { key: TABS.HISTORY, label: t('HUBSOFT.TICKET_HISTORY') },
+]);
+const visibleTickets = computed(() =>
+  activeTab.value === TABS.OPEN ? openTickets.value : tickets.value
+);
 
 // HubSoft keeps the description as plain text: drop the summary's markdown marks
 const plainText = text =>
@@ -140,7 +157,7 @@ const createTicket = async () => {
     description.value = '';
     openOrder.value = false;
     closed.value = false;
-    activeTab.value = TABS.HISTORY;
+    activeTab.value = TABS.OPEN;
     loadTickets();
   } catch (error) {
     useAlert(
@@ -160,12 +177,14 @@ watch(
     activeTab.value = TABS.NEW;
     tickets.value = [];
     loadTicketTypes();
+    // Loaded up front so the Abertos tab shows how many there are
+    loadTickets();
   },
   { immediate: true }
 );
 
 watch(activeTab, tab => {
-  if (tab === TABS.HISTORY) loadTickets();
+  if (tab !== TABS.NEW) loadTickets();
 });
 </script>
 
@@ -210,22 +229,18 @@ watch(activeTab, tab => {
       </span>
       <div class="flex gap-1 p-0.5 rounded-lg bg-n-alpha-2">
         <button
-          v-for="tab in [TABS.NEW, TABS.HISTORY]"
-          :key="tab"
+          v-for="tab in tabs"
+          :key="tab.key"
           type="button"
           class="flex-1 py-1 rounded-md text-label-small"
           :class="
-            activeTab === tab
+            activeTab === tab.key
               ? 'bg-n-surface-1 text-n-slate-12 shadow-sm'
               : 'text-n-slate-11 hover:text-n-slate-12'
           "
-          @click="activeTab = tab"
+          @click="activeTab = tab.key"
         >
-          {{
-            tab === TABS.NEW
-              ? $t('HUBSOFT.NEW_TICKET')
-              : $t('HUBSOFT.TICKET_HISTORY')
-          }}
+          {{ tab.label }}
         </button>
       </div>
 
@@ -292,13 +307,17 @@ watch(activeTab, tab => {
 
       <template v-else>
         <p
-          v-if="!isLoadingTickets && !tickets.length"
+          v-if="!isLoadingTickets && !visibleTickets.length"
           class="text-label-small text-n-slate-11"
         >
-          {{ $t('HUBSOFT.NO_TICKETS') }}
+          {{
+            activeTab === TABS.OPEN
+              ? $t('HUBSOFT.NO_OPEN_TICKETS')
+              : $t('HUBSOFT.NO_TICKETS')
+          }}
         </p>
         <div
-          v-for="ticket in tickets"
+          v-for="ticket in visibleTickets"
           :key="ticket.id"
           class="flex flex-col gap-1 p-2.5 rounded-lg border border-n-weak bg-n-alpha-1 text-label-small"
         >

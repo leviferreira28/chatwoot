@@ -142,6 +142,9 @@
       "BIRTH_DATE": "Birth date",
       "MOTHER_NAME": "Mother's name",
       "DOCUMENT": "CPF"
-    }
+    },
+    "OPEN_TICKETS": "Open",
+    "NO_OPEN_TICKETS": "No open tickets for this service",
+    "OPEN_TICKETS_COUNT": "Open ({count})"
   }
 }
