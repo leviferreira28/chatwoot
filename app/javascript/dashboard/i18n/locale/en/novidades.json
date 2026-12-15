@@ -466,6 +466,10 @@
       "NOVIDADES_TOUR": {
         "TITLE": "Novidades page tour",
         "TEXT": "On the first visit, the Novidades page shows a quick tour of its views, updates and the New tag. Use the Tour button to replay it."
+      },
+      "WHATSAPP_NUMBER_CHECK": {
+        "TITLE": "Checks whether the number has WhatsApp",
+        "TEXT": "In New conversation, on QR code channels (Zapo, Evolution Go and Evolution API), KzChat asks WhatsApp whether the number exists before opening the conversation. Without WhatsApp, it warns and doesn't create it. If WhatsApp doesn't answer, it goes ahead."
       }
     },
     "BY_UPDATE": "By update",

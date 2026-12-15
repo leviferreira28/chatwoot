@@ -466,6 +466,10 @@
       "NOVIDADES_TOUR": {
         "TITLE": "Tour da página Novidades",
         "TEXT": "Na primeira visita, a página Novidades mostra um tour rápido explicando as visões, as atualizações e a etiqueta Novo. Para rever, use o botão Ver tour."
+      },
+      "WHATSAPP_NUMBER_CHECK": {
+        "TITLE": "Confere se o número tem WhatsApp",
+        "TEXT": "Em Nova conversa, nos canais por QR Code (Zapo, Evolution Go e Evolution API), o KzChat pergunta ao WhatsApp se o número existe antes de abrir a conversa. Se não tiver WhatsApp, avisa e não cria a conversa. Se o WhatsApp não responder, segue normalmente."
       }
     },
     "BY_UPDATE": "Por atualização",

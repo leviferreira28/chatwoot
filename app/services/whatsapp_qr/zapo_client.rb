@@ -71,6 +71,11 @@ class WhatsappQr::ZapoClient < WhatsappQr::Client
 
   private
 
+  # The gateway asks WhatsApp (usync); exists is null when the server gave no verdict
+  def check_number(number)
+    request(:post, "#{instance_path}/check-number", { number: number }, key: server_key)['exists']
+  end
+
   def instance_path
     "/instances/#{connection.instance_id}"
   end

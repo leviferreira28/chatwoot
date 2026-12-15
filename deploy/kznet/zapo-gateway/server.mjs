@@ -393,6 +393,15 @@ const routes = [
     }
   }],
 
+  // Whether a number has WhatsApp (usync). exists is null when the server gave no verdict,
+  // and the corrected number comes back (Brazilian 9th digit added)
+  ['POST', /^\/instances\/([\w-]+)\/check-number$/, async ({ params: [id], body }) => {
+    const session = requireOpenSession(id);
+    const [result] = await session.client.profile.getLidsByPhoneNumbers([String(body.number || '').replace(/\D/g, '')]);
+    if (!result || result.status === 'unanswered' || result.status === 'error') return { exists: null };
+    return { exists: result.exists === true, number: phoneFromJid(result.phoneJid) };
+  }],
+
   ['POST', /^\/instances\/([\w-]+)\/pairing-code$/, async ({ params: [id], body }) => {
     const session = sessions.get(id) || (await startSession(id));
     await waitForPairing(session);

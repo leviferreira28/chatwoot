@@ -130,6 +130,7 @@ en:
       same_inbox: The conversation is already in this inbox
       no_phone: The contact has no phone number for this inbox
       invalid_phone: Type the number with country and area code, for example +5577999999999
+      not_on_whatsapp: This number has no WhatsApp account. Check the number and try again
       no_messages: Choose the messages to forward
     installation_config:
       invalid_dpa_signing_url: 'DPA Signing URL must be an HTTPS link to %{host}.'

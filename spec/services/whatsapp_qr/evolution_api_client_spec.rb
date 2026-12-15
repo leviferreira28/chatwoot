@@ -90,4 +90,12 @@ describe WhatsappQr::EvolutionApiClient do
 
     expect { client.send_text(number: '5575999990000', text: 'Olá') }.to raise_error(WhatsappQr::Error, 'Connection Closed')
   end
+
+  it 'checks whether a number has WhatsApp' do
+    stub_request(:post, "http://evo-api.test/chat/whatsappNumbers/#{name}")
+      .with(body: { numbers: ['5575999990000'] }.to_json)
+      .to_return(status: 200, body: [{ exists: true, jid: '5575999990000@s.whatsapp.net' }].to_json, headers: json)
+
+    expect(client.on_whatsapp?(number: '5575999990000')).to be(true)
+  end
 end

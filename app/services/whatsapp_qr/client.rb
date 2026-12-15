@@ -42,12 +42,24 @@ class WhatsappQr::Client
     raise WhatsappQr::Error, I18n.t('whatsapp_qr.errors.pairing_unsupported')
   end
 
+  # Whether the number has a WhatsApp account: true, false, or nil when the engine can't
+  # tell (no such query, session down, no verdict), which never blocks the agent
+  def on_whatsapp?(number:)
+    check_number(number)
+  rescue WhatsappQr::Error
+    nil
+  end
+
   def initialize(connection, provider: connection&.provider)
     @connection = connection
     @provider = provider
   end
 
   private
+
+  def check_number(_number)
+    nil
+  end
 
   def request(method, path, body = nil, key:)
     response = HTTParty.public_send(

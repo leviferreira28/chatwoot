@@ -210,6 +210,7 @@ pt_BR:
       same_inbox: O atendimento já está nesta caixa
       no_phone: O contato não tem telefone para esta caixa
       invalid_phone: Digite o número com DDI e DDD, por exemplo +5577999999999
+      not_on_whatsapp: Este número não tem WhatsApp. Confira o número e tente de novo
       no_messages: Escolha as mensagens para encaminhar
     installation_config:
       invalid_dpa_signing_url: 'A URL para assinar o DPA deve ser um link HTTPS para %{host}.'

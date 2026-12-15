@@ -12,6 +12,12 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'WHATSAPP_NUMBER_CHECK',
+    area: 'WHATSAPP',
+    date: '2026-12-15',
+    kind: 'feature',
+  },
   { key: 'NOVIDADES_TOUR', area: 'TEAM', date: '2026-12-15', kind: 'feature' },
   {
     key: 'EVOLUTION_REACTIONS',

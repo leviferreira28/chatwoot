@@ -11,6 +11,7 @@ class ConversationTools::QuickStartService
   def perform
     raise ConversationTools::Error, I18n.t('errors.conversation_tools.invalid_phone') unless PHONE_FORMAT.match?(e164)
     raise ConversationTools::Error, I18n.t('errors.conversation_tools.hybrid_transport') if inbox.whatsapp_qr_connection&.hybrid_transport?
+    raise ConversationTools::Error, I18n.t('errors.conversation_tools.not_on_whatsapp') if not_on_whatsapp?
     unless ConversationTools::StartService::STATUSES.include?(status)
       raise ConversationTools::Error, I18n.t('errors.conversation_tools.invalid_status')
     end
@@ -32,6 +33,15 @@ class ConversationTools::QuickStartService
   end
 
   private
+
+  # On WhatsApp by QR code, the engine is asked whether the number has WhatsApp before the
+  # conversation starts; only a clear "no" stops it
+  def not_on_whatsapp?
+    connection = inbox.whatsapp_qr_connection
+    return false unless connection
+
+    WhatsappQr::Client.for(connection).on_whatsapp?(number: e164.delete('+')) == false
+  end
 
   def contact
     @contact ||= account.contacts.find_by(phone_number: e164) ||

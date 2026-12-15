@@ -81,6 +81,13 @@ class WhatsappQr::EvolutionGoClient < WhatsappQr::Client
 
   private
 
+  def check_number(number)
+    data = request(:post, '/user/check', { number: [number] }, key: token)['data']
+    users = data.is_a?(Hash) ? data['Users'] : data
+    user = Array(users).first
+    user.is_a?(Hash) && user.key?('IsInWhatsapp') ? user['IsInWhatsapp'] == true : nil
+  end
+
   def token
     connection.instance_token
   end

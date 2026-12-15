@@ -147,6 +147,18 @@ RSpec.describe 'Conversation tools', type: :request do
       expect(response).to have_http_status(:unprocessable_entity)
     end
 
+    it 'does not start a conversation with a number that has no WhatsApp, on a QR code inbox' do
+      qr = create(:whatsapp_qr_connection, inbox: create(:channel_api, account: account, webhook_url: nil).inbox)
+      create(:inbox_member, user: agent, inbox: qr.inbox)
+      allow(WhatsappQr::Client).to receive(:for).and_return(instance_double(WhatsappQr::ZapoClient, on_whatsapp?: false))
+
+      post url, params: { inbox_id: qr.inbox_id, phone_number: '+5577999991234' }, headers: agent.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response.parsed_body['error']).to include('WhatsApp')
+      expect(account.conversations.count).to eq(0)
+    end
+
     it 'reuses the open conversation of a known number' do
       conversation
 

@@ -90,6 +90,11 @@ class WhatsappQr::EvolutionApiClient < WhatsappQr::Client
 
   private
 
+  def check_number(number)
+    result = Array(request(:post, "/chat/whatsappNumbers/#{name}", { numbers: [number] }, key: server_key)).first
+    result.is_a?(Hash) && result.key?('exists') ? result['exists'] == true : nil
+  end
+
   def name
     connection.instance_name
   end

@@ -71,4 +71,12 @@ describe WhatsappQr::EvolutionGoClient do
 
     expect(client.create_instance).to eq('go-uuid')
   end
+
+  it 'checks whether a number has WhatsApp' do
+    stub_request(:post, 'http://evo-go.test/user/check')
+      .with(body: { number: ['5575999990000'] }.to_json)
+      .to_return(status: 200, body: { data: { Users: [{ Query: '5575999990000', IsInWhatsapp: false }] } }.to_json, headers: json)
+
+    expect(client.on_whatsapp?(number: '5575999990000')).to be(false)
+  end
 end
