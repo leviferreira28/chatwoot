@@ -1093,6 +1093,7 @@ pt_BR:
     meta_apps:
       installation: 'Principal'
   kz_voice:
+    test_phrase: 'Olá! A voz do KzChat está funcionando.'
     not_configured: 'A voz da ElevenLabs não está configurada'
     invalid_text: 'Texto vazio ou longo demais para falar'
     failed: 'A ElevenLabs não respondeu (%{status})'
@@ -1179,6 +1180,9 @@ pt_BR:
       subscribe: 'Assine as notas de versão e newsletters e participe de pesquisas de opinião sobre o produto.'
       submit: 'Concluir Configuração'
   super_admin:
+    voice_test:
+      button: 'Testar voz'
+      help: 'Fala uma frase curta com a chave e a voz salvas, numa aba nova. Salve antes de testar. Se falhar, o motivo dado pela ElevenLabs aparece aqui em cima.'
     app_config_fields:
       ENABLE_ACCOUNT_SIGNUP:
         title: 'Permitir cadastro de contas'

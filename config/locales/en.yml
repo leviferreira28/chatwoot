@@ -1008,6 +1008,7 @@ en:
     meta_apps:
       installation: 'Main'
   kz_voice:
+    test_phrase: 'Hello! The KzChat voice is working.'
     not_configured: 'The ElevenLabs voice is not set up'
     invalid_text: 'Text is empty or too long to speak'
     failed: 'ElevenLabs did not answer (%{status})'
@@ -1095,6 +1096,9 @@ en:
       submit: 'Finish Setup'
 
   super_admin:
+    voice_test:
+      button: 'Test voice'
+      help: 'Speaks a short phrase with the saved key and voice in a new tab. Save first. If it fails, the ElevenLabs reason shows above.'
     app_config_values:
       'true': 'True'
       'false': 'False'

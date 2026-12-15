@@ -156,7 +156,7 @@ const toggleChat = () => {
       type="button"
       class="grid place-content-center h-8 w-9 rounded-xl text-n-slate-11 hover:bg-n-alpha-2 hover:text-n-slate-12"
       :aria-label="$t('TOUR.REPLAY')"
-      @click="startTour"
+      @click="startTour()"
     >
       <span class="i-lucide-circle-help size-[1.125rem]" />
     </button>

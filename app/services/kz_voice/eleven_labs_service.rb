@@ -23,6 +23,13 @@ class KzVoice::ElevenLabsService
     Rails.cache.fetch(cache_key, expires_in: CACHE_FOR) { synthesize }
   end
 
+  # Super Admin's "Testar voz": always asks ElevenLabs, so a fixed key or voice shows at once
+  def test
+    raise Error, I18n.t('kz_voice.not_configured') unless self.class.configured?
+
+    synthesize
+  end
+
   private
 
   def synthesize
@@ -32,11 +39,21 @@ class KzVoice::ElevenLabsService
                  'Accept' => 'audio/mpeg' },
       body: { text: text, model_id: model_id }.to_json, timeout: TIMEOUT_SECONDS
     )
-    raise Error, I18n.t('kz_voice.failed', status: response.code) unless response.success?
+    raise Error, I18n.t('kz_voice.failed', status: failure_reason(response)) unless response.success?
 
     response.body
   rescue HTTParty::Error, SocketError, SystemCallError, Timeout::Error, OpenSSL::SSL::SSLError => e
     raise Error, I18n.t('kz_voice.failed', status: e.class.name)
+  end
+
+  # ElevenLabs explains a refusal in detail.message (or detail as text); the HTTP code alone
+  # doesn't say whether it was the key, the voice, the plan or the credits
+  def failure_reason(response)
+    detail = JSON.parse(response.body.to_s)['detail']
+    message = detail.is_a?(Hash) ? detail['message'] : detail
+    message.is_a?(String) && message.present? ? "#{response.code}: #{message.truncate(200)}" : response.code
+  rescue JSON::ParserError
+    response.code
   end
 
   def voice_id

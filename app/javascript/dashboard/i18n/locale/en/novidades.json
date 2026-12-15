@@ -498,6 +498,14 @@
       "INTERNAL_CHAT_TOAST": {
         "TITLE": "Internal chat balloon and new sounds",
         "TEXT": "Internal chat messages show in a small balloon under the Chat button; a click opens the room. Profile › Notifications has 6 new sounds and a separate internal chat sound. Mentions ({'@'}) ring even with the internal chat muted."
+      },
+      "FIX_TOUR_BUTTON": {
+        "TITLE": "Help (?) button opens the tour again",
+        "TEXT": "The top bar ? button and Home \"Ver tour\" stopped opening the tour. Fixed."
+      },
+      "VOICE_TEST": {
+        "TITLE": "ElevenLabs \"Test voice\" button",
+        "TEXT": "Super Admin › Settings › Voice has a Test voice button that speaks a phrase, or shows the ElevenLabs reason when it fails."
       }
     },
     "BY_UPDATE": "By update",

@@ -208,7 +208,7 @@ onMounted(async () => {
           slate
           faded
           sm
-          @click="startTour"
+          @click="startTour()"
         />
       </div>
       <DailyMessageCard v-if="showDailyMessage" />

@@ -498,6 +498,14 @@
       "INTERNAL_CHAT_TOAST": {
         "TITLE": "Balão de mensagem do chat interno e novos sons",
         "TEXT": "Mensagens do chat interno aparecem num balão pequeno embaixo do botão Chat, com quem mandou e o começo da mensagem; clicar abre a conversa. Em Perfil › Notificações há 6 sons novos (Pop, Gota, Duplo, Suave, Alerta, Marimba) e um som separado para o chat interno. Menções ({'@'}) tocam mesmo com o chat interno em silêncio."
+      },
+      "FIX_TOUR_BUTTON": {
+        "TITLE": "Botão de ajuda (?) voltou a abrir o tour",
+        "TEXT": "O botão ? da barra de cima e o \"Ver tour\" do Início pararam de abrir o tour depois do tour da página Novidades. Voltaram a funcionar."
+      },
+      "VOICE_TEST": {
+        "TITLE": "Botão \"Testar voz\" da ElevenLabs",
+        "TEXT": "No Super Admin › Configurações › Voz (ElevenLabs), o botão Testar voz fala uma frase com a chave e a voz salvas. Se der erro, mostra o motivo dado pela ElevenLabs (chave errada, voz não encontrada, plano ou créditos)."
       }
     },
     "BY_UPDATE": "Por atualização",
