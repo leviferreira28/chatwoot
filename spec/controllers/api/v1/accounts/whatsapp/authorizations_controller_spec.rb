@@ -127,7 +127,8 @@ RSpec.describe 'WhatsApp Authorization API', type: :request do
               waba_id: 'test_waba_id',
               phone_number_id: 'test_phone_id'
             },
-            inbox_id: nil
+            inbox_id: nil,
+            meta_app: nil
           ).and_return(embedded_signup_service)
 
           allow(embedded_signup_service).to receive(:perform).and_return(whatsapp_channel)
@@ -157,7 +158,8 @@ RSpec.describe 'WhatsApp Authorization API', type: :request do
               business_id: 'test_business_id',
               waba_id: 'test_waba_id'
             },
-            inbox_id: nil
+            inbox_id: nil,
+            meta_app: nil
           ).and_return(embedded_signup_service)
 
           allow(embedded_signup_service).to receive(:perform).and_return(whatsapp_channel)
@@ -354,7 +356,8 @@ RSpec.describe 'WhatsApp Authorization API', type: :request do
               waba_id: 'waba_123',
               phone_number_id: 'phone_123'
             },
-            inbox_id: whatsapp_inbox.id
+            inbox_id: whatsapp_inbox.id,
+            meta_app: nil
           ).and_return(embedded_signup_service)
           allow(embedded_signup_service).to receive(:perform).and_return(whatsapp_channel)
           allow(whatsapp_channel).to receive(:inbox).and_return(whatsapp_inbox)
@@ -384,7 +387,8 @@ RSpec.describe 'WhatsApp Authorization API', type: :request do
               waba_id: 'waba_123',
               phone_number_id: 'phone_123'
             },
-            inbox_id: whatsapp_inbox.id
+            inbox_id: whatsapp_inbox.id,
+            meta_app: nil
           ).and_return(embedded_signup_service)
           allow(embedded_signup_service).to receive(:perform).and_return(whatsapp_channel)
           allow(whatsapp_channel).to receive(:inbox).and_return(whatsapp_inbox)
@@ -408,7 +412,8 @@ RSpec.describe 'WhatsApp Authorization API', type: :request do
               waba_id: 'waba_123',
               phone_number_id: 'phone_123'
             },
-            inbox_id: whatsapp_inbox.id
+            inbox_id: whatsapp_inbox.id,
+            meta_app: nil
           ).and_return(embedded_signup_service)
           allow(embedded_signup_service).to receive(:perform)
             .and_raise(StandardError, 'Token exchange failed')
@@ -434,7 +439,8 @@ RSpec.describe 'WhatsApp Authorization API', type: :request do
               waba_id: 'waba_123',
               phone_number_id: 'phone_123'
             },
-            inbox_id: whatsapp_inbox.id
+            inbox_id: whatsapp_inbox.id,
+            meta_app: nil
           ).and_return(embedded_signup_service)
           allow(embedded_signup_service).to receive(:perform)
             .and_raise(StandardError, 'Phone number mismatch. The new phone number (+1234567890) does not match ' \
@@ -495,7 +501,8 @@ RSpec.describe 'WhatsApp Authorization API', type: :request do
           allow(Whatsapp::EmbeddedSignupService).to receive(:new).with(
             account: account,
             params: reconfigure_params,
-            inbox_id: fresh_inbox.id
+            inbox_id: fresh_inbox.id,
+            meta_app: nil
           ).and_return(embedded_signup_service)
           allow(embedded_signup_service).to receive(:perform).and_return(fresh_channel)
           allow(fresh_channel).to receive(:inbox).and_return(fresh_inbox)

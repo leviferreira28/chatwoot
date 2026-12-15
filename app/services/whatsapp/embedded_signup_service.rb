@@ -39,11 +39,12 @@ class Whatsapp::EmbeddedSignupService
     Whatsapp::TokenExchangeService.new(@code, meta_app: @meta_app).perform
   end
 
-  # The channel keeps which app it was made with: its webhooks are signed with that app's secret
+  # A channel made with another Meta app keeps which one: its webhooks are signed with that
+  # app's secret, and reconnecting uses it again (Reconectar sends it back)
   def remember_meta_app(channel)
-    config = (channel.provider_config || {}).except('meta_app_id')
-    config['meta_app_id'] = @meta_app.id if @meta_app
-    channel.update!(provider_config: config) if config != channel.provider_config
+    return unless @meta_app
+
+    channel.update!(provider_config: (channel.provider_config || {}).merge('meta_app_id' => @meta_app.id))
   end
 
   def fetch_phone_info(access_token)

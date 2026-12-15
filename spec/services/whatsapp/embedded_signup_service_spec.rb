@@ -28,7 +28,7 @@ describe Whatsapp::EmbeddedSignupService do
 
       # Mock service dependencies
       token_exchange = instance_double(Whatsapp::TokenExchangeService)
-      allow(Whatsapp::TokenExchangeService).to receive(:new).with(params[:code]).and_return(token_exchange)
+      allow(Whatsapp::TokenExchangeService).to receive(:new).with(params[:code], meta_app: nil).and_return(token_exchange)
       allow(token_exchange).to receive(:perform).and_return(access_token)
 
       phone_service = instance_double(Whatsapp::PhoneInfoService)

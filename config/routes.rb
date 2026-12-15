@@ -555,7 +555,6 @@ Rails.application.routes.draw do
 
           namespace :twitter do
             resource :authorization, only: [:create]
-            resources :meta_apps, only: [:index]
           end
 
           namespace :microsoft do
@@ -582,6 +581,7 @@ Rails.application.routes.draw do
 
           namespace :whatsapp do
             resource :authorization, only: [:create]
+            resources :meta_apps, only: [:index]
             post 'manual/preview', to: 'manual_setup#preview'
             post 'manual/connect', to: 'manual_setup#connect'
             get 'manual/:inbox_id/webhook_status', to: 'manual_setup#webhook_status'
