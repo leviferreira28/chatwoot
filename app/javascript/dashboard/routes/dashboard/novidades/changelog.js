@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'META_APPS', area: 'WHATSAPP', date: '2026-12-15', kind: 'feature' },
   {
     key: 'PERMISSION_GROUPS',
     area: 'TEAM',

@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted } from 'vue';
 import { useStore } from 'vuex';
 import { useRouter } from 'vue-router';
 import { useI18n, I18nT } from 'vue-i18n';
@@ -10,6 +10,8 @@ import NextButton from 'next/button/Button.vue';
 import Banner from 'next/banner/Banner.vue';
 import LoadingState from 'dashboard/components/widgets/LoadingState.vue';
 import InboxesAPI from 'dashboard/api/inboxes';
+import WhatsappChannelAPI from 'dashboard/api/channel/whatsappChannel';
+import Select from 'dashboard/components-next/select/Select.vue';
 import { parseAPIErrorResponse } from 'dashboard/store/utils/api';
 import globalConstants from 'dashboard/constants/globals.js';
 
@@ -38,6 +40,26 @@ const { t } = useI18n();
 const { isAuthenticating, runEmbeddedSignup } = useWhatsappEmbeddedSignup();
 
 const isProcessing = ref(false);
+// With more than one Meta app allowed, the admin picks which one the channel is made with
+const metaApps = ref([]);
+const selectedAppKey = ref('');
+const appKey = app => (app.id ? String(app.id) : 'installation');
+const appOptions = computed(() =>
+  metaApps.value.map(app => ({ value: appKey(app), label: app.name }))
+);
+const selectedApp = computed(() =>
+  metaApps.value.find(app => appKey(app) === selectedAppKey.value)
+);
+
+onMounted(async () => {
+  try {
+    const { data } = await WhatsappChannelAPI.getMetaApps();
+    metaApps.value = data.payload;
+    selectedAppKey.value = metaApps.value[0] ? appKey(metaApps.value[0]) : '';
+  } catch {
+    metaApps.value = [];
+  }
+});
 const processingMessage = ref('');
 
 const benefits = computed(() => [
@@ -98,7 +120,9 @@ const launchEmbeddedSignup = async () => {
 
   let credentials;
   try {
-    credentials = await runEmbeddedSignup();
+    credentials = await runEmbeddedSignup(
+      selectedApp.value?.id ? selectedApp.value : null
+    );
   } catch (error) {
     useAlert(
       error.message ||
@@ -120,7 +144,7 @@ const launchEmbeddedSignup = async () => {
   try {
     const inboxData = await store.dispatch(
       'inboxes/createWhatsAppEmbeddedSignup',
-      credentials
+      { ...credentials, meta_app_id: selectedApp.value?.id || null }
     );
     await handleSignupSuccess(inboxData);
   } catch (error) {
@@ -211,6 +235,13 @@ const launchEmbeddedSignup = async () => {
           </span>
         </div>
       </Banner>
+
+      <div v-if="appOptions.length > 1" class="flex flex-col gap-1 mt-4">
+        <span class="text-label-small text-n-slate-11">
+          {{ $t('INBOX_MGMT.ADD.WHATSAPP.EMBEDDED_SIGNUP.META_APP') }}
+        </span>
+        <Select v-model="selectedAppKey" :options="appOptions" />
+      </div>
 
       <div class="flex mt-4">
         <NextButton

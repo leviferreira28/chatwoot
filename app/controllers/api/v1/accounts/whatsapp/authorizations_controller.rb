@@ -30,9 +30,15 @@ class Api::V1::Accounts::Whatsapp::AuthorizationsController < Api::V1::Accounts:
     service = Whatsapp::EmbeddedSignupService.new(
       account: Current.account,
       params: params.permit(:code, :business_id, :waba_id, :phone_number_id, :is_coexistence).to_h.symbolize_keys,
-      inbox_id: params[:inbox_id]
+      inbox_id: params[:inbox_id],
+      meta_app: meta_app
     )
     service.perform
+  end
+
+  # Another Meta app the Super Admin allowed for this account; blank is the installation's own
+  def meta_app
+    params[:meta_app_id].present? ? Current.account.meta_apps.find(params[:meta_app_id]) : nil
   end
 
   def fetch_and_validate_inbox

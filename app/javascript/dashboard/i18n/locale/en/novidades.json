@@ -474,6 +474,10 @@
       "PERMISSION_GROUPS": {
         "TITLE": "Permission groups",
         "TEXT": "In Settings › Permission groups you create groups and pick what each may do: see the audit, return conversations, keep customers and monitor their teams. Each agent is in one group. The old team \"Supervisor\" marker became the \"Supervisor\" group, with Monitor and Return."
+      },
+      "META_APPS": {
+        "TITLE": "Several Meta apps",
+        "TEXT": "The Super Admin can register other Meta apps and choose which accounts may use each. When creating an official WhatsApp channel with more than one app allowed, you pick which one to use. If Meta blocks one app, the channels made with the others keep working."
       }
     },
     "BY_UPDATE": "By update",

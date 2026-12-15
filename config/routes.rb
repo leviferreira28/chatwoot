@@ -554,6 +554,7 @@ Rails.application.routes.draw do
 
           namespace :twitter do
             resource :authorization, only: [:create]
+            resources :meta_apps, only: [:index]
           end
 
           namespace :microsoft do
@@ -982,6 +983,7 @@ Rails.application.routes.draw do
         delete :avatar, on: :member, action: :destroy_avatar
       end
       resources :platform_apps, only: [:index, :new, :create, :show, :edit, :update, :destroy]
+      resources :meta_apps, only: [:index, :new, :create, :show, :edit, :update, :destroy]
       resources :platform_banners
       # KzNet: the installation's mail server (Configurações › E-mail do sistema)
       resource :smtp_setting, only: [:show, :update] do

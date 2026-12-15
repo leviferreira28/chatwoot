@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_15_155708) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_15_160444) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1850,6 +1850,25 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_15_155708) do
     t.index ["sender_type", "sender_id", "created_at"], name: "index_messages_on_sender_and_created"
     t.index ["sender_type", "sender_id"], name: "index_messages_on_sender_type_and_sender_id"
     t.index ["source_id"], name: "index_messages_on_source_id"
+  end
+
+  create_table "meta_app_accounts", force: :cascade do |t|
+    t.bigint "meta_app_id", null: false
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_meta_app_accounts_on_account_id"
+    t.index ["meta_app_id", "account_id"], name: "index_meta_app_accounts_on_meta_app_id_and_account_id", unique: true
+  end
+
+  create_table "meta_apps", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "app_id", null: false
+    t.text "app_secret", null: false
+    t.string "configuration_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["app_id"], name: "index_meta_apps_on_app_id", unique: true
   end
 
   create_table "notes", force: :cascade do |t|

@@ -216,13 +216,21 @@ export default {
     async reconfigureWhatsApp() {
       this.isReconfiguring = true;
       try {
-        const credentials = await this.runEmbeddedSignup();
+        // A channel made with another Meta app reconnects with that same app
+        const metaAppId = this.inbox.provider_config?.meta_app_id;
+        let metaApp = null;
+        if (metaAppId) {
+          const { data } = await whatsappChannel.getMetaApps();
+          metaApp = data.payload.find(app => app.id === metaAppId) || null;
+        }
+        const credentials = await this.runEmbeddedSignup(metaApp);
         // User dismissed the Meta popup without completing signup.
         if (!credentials) return;
 
         await whatsappChannel.reauthorizeWhatsApp({
           inboxId: this.inbox.id,
           ...credentials,
+          meta_app_id: metaApp?.id || null,
         });
         useAlert(
           this.$t('INBOX_MGMT.SETTINGS_POPUP.WHATSAPP_RECONFIGURE_SUCCESS')

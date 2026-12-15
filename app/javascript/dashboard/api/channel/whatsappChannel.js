@@ -6,6 +6,12 @@ class WhatsappChannel extends ApiClient {
     super('whatsapp', { accountScoped: true });
   }
 
+  // The Meta apps this account may sign up with: the installation's own and the ones the
+  // Super Admin allowed (MetaApp)
+  getMetaApps() {
+    return axios.get(`${this.baseUrl()}/whatsapp/meta_apps`);
+  }
+
   createEmbeddedSignup(params) {
     return axios.post(`${this.baseUrl()}/whatsapp/authorization`, params);
   }

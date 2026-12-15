@@ -64,6 +64,8 @@ module MetaTokenVerifyConcern
     secrets = []
     secrets << channel.app_secret if channel.respond_to?(:app_secret)
     secrets.concat(provider_config_meta_app_secrets(channel))
+    # A channel made with another Meta app (MetaApp) is signed with that app's secret
+    secrets << MetaApp.for_channel(channel)&.app_secret
     secrets.compact_blank.uniq
   end
 

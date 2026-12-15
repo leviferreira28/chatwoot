@@ -24,7 +24,8 @@ export function useWhatsappEmbeddedSignup() {
   const { t } = useI18n();
   const isAuthenticating = ref(false);
 
-  const runEmbeddedSignup = () => {
+  // metaApp: { app_id, configuration_id } of another Meta app; the installation's by default
+  const runEmbeddedSignup = (metaApp = null) => {
     if (isAuthenticating.value) return Promise.resolve(null);
     isAuthenticating.value = true;
 
@@ -93,11 +94,12 @@ export function useWhatsappEmbeddedSignup() {
       (async () => {
         try {
           await setupFacebookSdk(
-            window.chatwootConfig?.whatsappAppId,
+            metaApp?.app_id || window.chatwootConfig?.whatsappAppId,
             window.chatwootConfig?.whatsappApiVersion
           );
           authCode = await initWhatsAppEmbeddedSignup(
-            window.chatwootConfig?.whatsappConfigurationId
+            metaApp?.configuration_id ||
+              window.chatwootConfig?.whatsappConfigurationId
           );
           resolveIfReady();
         } catch (error) {

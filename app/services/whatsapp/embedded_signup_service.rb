@@ -1,6 +1,8 @@
 class Whatsapp::EmbeddedSignupService
-  def initialize(account:, params:, inbox_id: nil)
+  # meta_app: the Meta app the signup ran with, when it isn't the installation's own
+  def initialize(account:, params:, inbox_id: nil, meta_app: nil)
     @account = account
+    @meta_app = meta_app
     @code = params[:code]
     @waba_id = params[:waba_id]
     @phone_number_id = params[:phone_number_id]
@@ -15,6 +17,7 @@ class Whatsapp::EmbeddedSignupService
     phone_info = fetch_phone_info(access_token)
 
     channel = create_or_reauthorize_channel(access_token, phone_info)
+    remember_meta_app(channel)
     # NOTE: We call setup_webhooks explicitly here instead of relying on after_commit callback because:
     # 1. Reauthorization flow updates an existing channel (not a create), so after_commit on: :create won't trigger
     # 2. We need to run check_channel_health_and_prompt_reauth after webhook setup completes
@@ -33,7 +36,14 @@ class Whatsapp::EmbeddedSignupService
   private
 
   def exchange_code_for_token
-    Whatsapp::TokenExchangeService.new(@code).perform
+    Whatsapp::TokenExchangeService.new(@code, meta_app: @meta_app).perform
+  end
+
+  # The channel keeps which app it was made with: its webhooks are signed with that app's secret
+  def remember_meta_app(channel)
+    config = (channel.provider_config || {}).except('meta_app_id')
+    config['meta_app_id'] = @meta_app.id if @meta_app
+    channel.update!(provider_config: config) if config != channel.provider_config
   end
 
   def fetch_phone_info(access_token)

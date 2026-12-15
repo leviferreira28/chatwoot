@@ -35,6 +35,9 @@ pt_BR:
       platform_banner:
         one: 'Banner'
         other: 'Banners'
+      meta_app:
+        one: 'App da Meta'
+        other: 'Apps da Meta (WhatsApp oficial)'
       installation_config:
         one: 'Configuração da instalação'
         other: 'Configurações da instalação'
@@ -104,6 +107,14 @@ pt_BR:
       platform_app:
         access_token: 'Token de acesso'
         name: 'Nome'
+        created_at: 'Criado em'
+        updated_at: 'Atualizado em'
+      meta_app:
+        name: 'Nome'
+        app_id: 'ID do app'
+        app_secret: 'Chave secreta do app'
+        configuration_id: 'ID da configuração (cadastro incorporado)'
+        accounts: 'Contas que podem usar'
         created_at: 'Criado em'
         updated_at: 'Atualizado em'
       platform_banner:
@@ -1078,6 +1089,9 @@ pt_BR:
     footer_sent_by: 'Este e-mail foi enviado por'
     footer_notifications: 'Você recebe este e-mail porque as notificações por e-mail estão ligadas na sua conta.'
     footer_manage: 'Gerenciar notificações'
+  whatsapp:
+    meta_apps:
+      installation: 'Principal'
   colleague_invitations:
     accept_first: 'Aceite o convite para participar deste atendimento'
     activity:
@@ -1620,6 +1634,7 @@ pt_BR:
       tabs:
         agent_bots: 'Robôs'
         platform_apps: 'Aplicativos'
+        meta_apps: 'Apps Meta'
         platform_banners: 'Banners'
       settings_groups:
         installation: 'Instalação'

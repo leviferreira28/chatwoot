@@ -1004,6 +1004,9 @@ en:
     footer_sent_by: 'This email was sent by'
     footer_notifications: 'You''re receiving this email because email notifications are enabled for your account.'
     footer_manage: 'Manage notification preferences'
+  whatsapp:
+    meta_apps:
+      installation: 'Main'
   colleague_invitations:
     accept_first: 'Accept the invitation to take part in this conversation'
     activity:
@@ -1363,6 +1366,7 @@ en:
       tabs:
         agent_bots: 'Bots'
         platform_apps: 'Apps'
+        meta_apps: 'Meta apps'
         platform_banners: 'Banners'
       settings_groups:
         installation: 'Installation'

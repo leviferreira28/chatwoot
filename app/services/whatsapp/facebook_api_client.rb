@@ -5,8 +5,10 @@ class Whatsapp::FacebookApiClient
   # Base webhook fields resent on every subscribe so Meta won't reset to defaults. `calls` is added by callers only when voice is enabled.
   WEBHOOK_DEFAULT_FIELDS = %w[messages smb_message_echoes].freeze
 
-  def initialize(access_token = nil)
+  # meta_app: another Meta app (MetaApp) instead of the installation's own WHATSAPP_APP_*
+  def initialize(access_token = nil, meta_app: nil)
     @access_token = access_token
+    @meta_app = meta_app
     @api_version = GlobalConfigService.load('WHATSAPP_API_VERSION', 'v22.0')
   end
 
@@ -14,8 +16,8 @@ class Whatsapp::FacebookApiClient
     response = HTTParty.get(
       "#{BASE_URI}/#{@api_version}/oauth/access_token",
       query: {
-        client_id: GlobalConfigService.load('WHATSAPP_APP_ID', ''),
-        client_secret: GlobalConfigService.load('WHATSAPP_APP_SECRET', ''),
+        client_id: app_id,
+        client_secret: app_secret,
         code: code
       }
     )
@@ -213,9 +215,15 @@ class Whatsapp::FacebookApiClient
   end
 
   def build_app_access_token
-    app_id = GlobalConfigService.load('WHATSAPP_APP_ID', '')
-    app_secret = GlobalConfigService.load('WHATSAPP_APP_SECRET', '')
     "#{app_id}|#{app_secret}"
+  end
+
+  def app_id
+    @meta_app ? @meta_app.app_id : GlobalConfigService.load('WHATSAPP_APP_ID', '')
+  end
+
+  def app_secret
+    @meta_app ? @meta_app.app_secret : GlobalConfigService.load('WHATSAPP_APP_SECRET', '')
   end
 
   def handle_response(response, error_message)

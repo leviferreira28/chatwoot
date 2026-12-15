@@ -1,7 +1,7 @@
 class Whatsapp::TokenExchangeService
-  def initialize(code)
+  def initialize(code, meta_app: nil)
     @code = code
-    @api_client = Whatsapp::FacebookApiClient.new
+    @api_client = Whatsapp::FacebookApiClient.new(meta_app: meta_app)
   end
 
   def perform

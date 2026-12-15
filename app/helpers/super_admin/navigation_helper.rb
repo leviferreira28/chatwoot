@@ -4,6 +4,7 @@ module SuperAdmin::NavigationHelper
     'users' => 'i-lucide-users',
     'agent_bots' => 'i-lucide-bot',
     'platform_apps' => 'i-lucide-blocks',
+    'meta_apps' => 'i-lucide-message-circle',
     'platform_banners' => 'i-lucide-megaphone'
   }.freeze
 
@@ -17,6 +18,7 @@ module SuperAdmin::NavigationHelper
   TAB_LABELS = {
     'agent_bots' => 'super_admin.navigation.tabs.agent_bots',
     'platform_apps' => 'super_admin.navigation.tabs.platform_apps',
+    'meta_apps' => 'super_admin.navigation.tabs.meta_apps',
     'platform_banners' => 'super_admin.navigation.tabs.platform_banners'
   }.freeze
 
