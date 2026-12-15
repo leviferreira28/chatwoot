@@ -230,6 +230,26 @@
       "DONE": {
         "TITLE": "Tudo pronto!",
         "DESCRIPTION": "Para rever este tour, clique no ponto de interrogação no topo da tela."
+      },
+      "NOVIDADES_WELCOME": {
+        "TITLE": "Esta é a página Novidades",
+        "DESCRIPTION": "Aqui você acompanha tudo o que mudou no KzChat a cada atualização: as funções novas e as correções. Vou mostrar rapidinho como ela funciona."
+      },
+      "NOVIDADES_VIEWS": {
+        "TITLE": "Por atualização ou por função",
+        "DESCRIPTION": "Por atualização mostra o que chegou em cada dia. Por função junta tudo de um mesmo assunto, como HubSoft ou WhatsApp."
+      },
+      "NOVIDADES_LATEST": {
+        "TITLE": "A atualização mais recente",
+        "DESCRIPTION": "Cada atualização fica separada em Novidades, o que é novo, e Correções, o que foi consertado."
+      },
+      "NOVIDADES_NEW": {
+        "TITLE": "O que você ainda não viu",
+        "DESCRIPTION": "A etiqueta Novo marca o que chegou desde a sua última visita a esta página."
+      },
+      "NOVIDADES_REPLAY": {
+        "TITLE": "Ver de novo",
+        "DESCRIPTION": "Quando quiser rever este tour, clique aqui."
       }
     },
     "VOICE_ON": "Ligar a voz",

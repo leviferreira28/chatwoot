@@ -2,6 +2,8 @@ import { computed, ref } from 'vue';
 import { useUISettings } from 'dashboard/composables/useUISettings';
 import { TOUR_DONE_KEY } from 'dashboard/helper/painel';
 
+export const NOVIDADES_TOUR_DONE_KEY = 'kz_novidades_tour_done';
+
 // Steps of the tour, in screen order, one per function. A step without a target is shown
 // in the middle of the page; a step whose target isn't on the screen is left out (the
 // conversation tools only appear with a conversation open).
@@ -23,6 +25,15 @@ export const TOUR_STEPS = [
   { key: 'DONE' },
 ];
 
+// Tour of the Novidades page, shown on its first visit and replayable from its header
+export const NOVIDADES_TOUR_STEPS = [
+  { key: 'NOVIDADES_WELCOME' },
+  { key: 'NOVIDADES_VIEWS', target: '[data-tour="novidades-views"]' },
+  { key: 'NOVIDADES_LATEST', target: '[data-tour="novidades-latest"]' },
+  { key: 'NOVIDADES_NEW', target: '[data-tour="novidades-new"]' },
+  { key: 'NOVIDADES_REPLAY', target: '[data-tour="novidades-replay"]' },
+];
+
 export const isTargetVisible = selector => {
   const rect = document.querySelector(selector)?.getBoundingClientRect();
   return !!rect && rect.width > 0 && rect.height > 0;
@@ -31,6 +42,8 @@ export const isTargetVisible = selector => {
 const isOpen = ref(false);
 const stepIndex = ref(0);
 const steps = ref(TOUR_STEPS);
+// The setting that remembers the open tour was seen
+const doneKey = ref(TOUR_DONE_KEY);
 
 export function useGuidedTour() {
   const { uiSettings, updateUISettings } = useUISettings();
@@ -42,8 +55,9 @@ export function useGuidedTour() {
     () => uiSettings.value?.[TOUR_DONE_KEY] === true
   );
 
-  const startTour = () => {
-    steps.value = TOUR_STEPS.filter(
+  const startTour = (tourSteps = TOUR_STEPS, tourDoneKey = TOUR_DONE_KEY) => {
+    doneKey.value = tourDoneKey;
+    steps.value = tourSteps.filter(
       item => !item.target || isTargetVisible(item.target)
     );
     stepIndex.value = 0;
@@ -52,7 +66,9 @@ export function useGuidedTour() {
 
   const finishTour = () => {
     isOpen.value = false;
-    if (!hasSeenTour.value) updateUISettings({ [TOUR_DONE_KEY]: true });
+    if (uiSettings.value?.[doneKey.value] !== true) {
+      updateUISettings({ [doneKey.value]: true });
+    }
   };
 
   const next = () => {

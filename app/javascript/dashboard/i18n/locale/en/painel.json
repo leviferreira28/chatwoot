@@ -230,6 +230,26 @@
       "DONE": {
         "TITLE": "All set!",
         "DESCRIPTION": "To see this tour again, click the question mark at the top of the screen."
+      },
+      "NOVIDADES_WELCOME": {
+        "TITLE": "This is the Novidades page",
+        "DESCRIPTION": "Here you follow everything that changed in KzChat on each update: new features and fixes. A quick look at how it works."
+      },
+      "NOVIDADES_VIEWS": {
+        "TITLE": "By update or by area",
+        "DESCRIPTION": "By update shows what arrived each day. By area groups everything on one subject, such as HubSoft or WhatsApp."
+      },
+      "NOVIDADES_LATEST": {
+        "TITLE": "The latest update",
+        "DESCRIPTION": "Each update is split into new features and fixes."
+      },
+      "NOVIDADES_NEW": {
+        "TITLE": "What you haven't seen yet",
+        "DESCRIPTION": "The New tag marks what arrived since your last visit to this page."
+      },
+      "NOVIDADES_REPLAY": {
+        "TITLE": "See it again",
+        "DESCRIPTION": "Click here whenever you want to replay this tour."
       }
     },
     "VOICE_ON": "Turn voice on",

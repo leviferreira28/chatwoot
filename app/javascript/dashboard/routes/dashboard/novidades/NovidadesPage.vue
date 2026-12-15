@@ -1,6 +1,12 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, nextTick, onMounted, ref } from 'vue';
 import { useUISettings } from 'dashboard/composables/useUISettings';
+import {
+  NOVIDADES_TOUR_DONE_KEY,
+  NOVIDADES_TOUR_STEPS,
+  useGuidedTour,
+} from 'dashboard/composables/useGuidedTour';
+import Button from 'dashboard/components-next/button/Button.vue';
 import {
   CHANGELOG,
   CHANGELOG_AREAS,
@@ -15,6 +21,7 @@ const SEEN_SETTING = 'kz_changelog_seen';
 const VIEWS = Object.freeze({ UPDATE: 'update', AREA: 'area' });
 
 const { uiSettings, updateUISettings } = useUISettings();
+const { startTour, isOpen: isTourOpen } = useGuidedTour();
 const lastSeen = ref('');
 const selectedArea = ref('');
 const view = ref(VIEWS.UPDATE);
@@ -36,10 +43,19 @@ const areas = computed(() =>
 
 const formatDate = date => date.split('-').reverse().join('/');
 
+const startNovidadesTour = () => {
+  view.value = VIEWS.UPDATE;
+  nextTick(() => startTour(NOVIDADES_TOUR_STEPS, NOVIDADES_TOUR_DONE_KEY));
+};
+
 onMounted(() => {
   lastSeen.value = uiSettings.value[SEEN_SETTING] || '';
   const latest = latestChangelogDate(CHANGELOG);
   if (latest !== lastSeen.value) updateUISettings({ [SEEN_SETTING]: latest });
+  // First visit: a short tour of the page, unless the main tour is still on screen
+  if (uiSettings.value[NOVIDADES_TOUR_DONE_KEY] !== true && !isTourOpen.value) {
+    startNovidadesTour();
+  }
 });
 </script>
 
@@ -47,14 +63,28 @@ onMounted(() => {
   <section class="flex-1 overflow-y-auto">
     <div class="max-w-3xl px-6 py-8 mx-auto flex flex-col gap-6">
       <header class="flex flex-col gap-1">
-        <h1 class="text-heading-1 text-n-slate-12">
-          {{ $t('NOVIDADES.TITLE') }}
-        </h1>
+        <div class="flex items-center justify-between gap-3">
+          <h1 class="text-heading-1 text-n-slate-12">
+            {{ $t('NOVIDADES.TITLE') }}
+          </h1>
+          <Button
+            data-tour="novidades-replay"
+            :label="$t('NOVIDADES.TOUR')"
+            icon="i-lucide-route"
+            slate
+            faded
+            sm
+            @click="startNovidadesTour"
+          />
+        </div>
         <p class="text-body-main text-n-slate-11">
           {{ $t('NOVIDADES.DESCRIPTION') }}
         </p>
       </header>
-      <div class="flex gap-1 p-0.5 self-start rounded-lg bg-n-alpha-2">
+      <div
+        data-tour="novidades-views"
+        class="flex gap-1 p-0.5 self-start rounded-lg bg-n-alpha-2"
+      >
         <button
           v-for="option in [VIEWS.UPDATE, VIEWS.AREA]"
           :key="option"
@@ -77,8 +107,9 @@ onMounted(() => {
 
       <template v-if="view === VIEWS.UPDATE">
         <section
-          v-for="update in updates"
+          v-for="(update, index) in updates"
           :key="update.date"
+          :data-tour="index === 0 ? 'novidades-latest' : undefined"
           class="flex flex-col gap-3"
         >
           <h2 class="text-heading-3 text-n-slate-12">
@@ -119,6 +150,7 @@ onMounted(() => {
                   </h4>
                   <span
                     v-if="isNewEntry(entry, lastSeen)"
+                    data-tour="novidades-new"
                     class="px-1.5 py-px rounded-md bg-n-teal-3 text-n-teal-11 text-xxs font-medium"
                   >
                     {{ $t('NOVIDADES.NEW') }}

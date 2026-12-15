@@ -462,12 +462,17 @@
       "EVOLUTION_REACTIONS": {
         "TITLE": "Reações dos clientes no Evolution",
         "TEXT": "As reações dos clientes (👍❤️) agora aparecem também nos canais Evolution Go e Evolution API, como já acontecia no WhatsApp oficial e no Zapo."
+      },
+      "NOVIDADES_TOUR": {
+        "TITLE": "Tour da página Novidades",
+        "TEXT": "Na primeira visita, a página Novidades mostra um tour rápido explicando as visões, as atualizações e a etiqueta Novo. Para rever, use o botão Ver tour."
       }
     },
     "BY_UPDATE": "Por atualização",
     "BY_AREA": "Por função",
     "FEATURES": "Novidades",
     "FIXES": "Correções",
-    "UPDATE_OF": "Atualização de {date}"
+    "UPDATE_OF": "Atualização de {date}",
+    "TOUR": "Ver tour"
   }
 }
