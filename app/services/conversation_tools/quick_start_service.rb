@@ -31,6 +31,7 @@ class ConversationTools::QuickStartService
   def validate!
     raise ConversationTools::Error, I18n.t('errors.conversation_tools.invalid_phone') unless PHONE_FORMAT.match?(e164)
     raise ConversationTools::Error, I18n.t('errors.conversation_tools.hybrid_transport') if inbox.whatsapp_qr_connection&.hybrid_transport?
+
     valid_status = ConversationTools::StartService::STATUSES.include?(status)
     raise ConversationTools::Error, I18n.t('errors.conversation_tools.invalid_status') unless valid_status
     raise ConversationTools::Error, I18n.t('errors.conversation_tools.not_on_whatsapp') if not_on_whatsapp?
