@@ -18,10 +18,8 @@ export const CHANGELOG = [
     date: '2026-12-15',
     kind: 'fix',
   },
-  { key: 'FIX_DUPLICATE_PAUSE', area: 'TEAM', date: '2026-12-15', kind: 'fix' },
   { key: 'FIX_STUCK_CACHE', area: 'TEAM', date: '2026-12-14', kind: 'fix' },
   { key: 'EMAILS_PT', area: 'TEAM', date: '2026-12-14', kind: 'fix' },
-  { key: 'TOP_USER_MENU', area: 'TEAM', date: '2026-12-14', kind: 'feature' },
   { key: 'LOGIN_CAPTCHA', area: 'TEAM', date: '2026-12-14', kind: 'feature' },
   {
     key: 'COLLEAGUE_GUEST',

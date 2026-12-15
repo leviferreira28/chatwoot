@@ -655,10 +655,5 @@
     "CLOSE": "Close",
     "ALERT_TITLE": "Appointment at {time}",
     "MORE_ALERTS": "+{count} appointments"
-  },
-  "USER_MENU": {
-    "OPEN": "My menu",
-    "PROFILE": "My profile",
-    "VERSION": "Version {version}"
   }
 }
