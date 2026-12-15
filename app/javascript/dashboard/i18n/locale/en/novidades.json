@@ -437,7 +437,7 @@
       },
       "HUBSOFT_OPEN_TICKETS": {
         "TITLE": "Open tickets in Support",
-        "TEXT": "In the HubSoft Support tab, tickets have a new Open tab with the count, listing only the service's tickets still in progress. History still shows all of them."
+        "TEXT": "In the HubSoft Support tab, tickets have a new Open tab with the count, listing the service's tickets HubSoft still keeps pending by their status. History still shows all of them."
       }
     },
     "BY_UPDATE": "By update",

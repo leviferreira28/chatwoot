@@ -22,9 +22,9 @@ class HubsoftAPI extends ApiClient {
     return axios.get(`${this.url}/status`);
   }
 
-  tickets(serviceId) {
+  tickets(serviceId, { open = false } = {}) {
     return axios.get(`${this.url}/tickets`, {
-      params: { service_id: serviceId },
+      params: { service_id: serviceId, open },
     });
   }
 

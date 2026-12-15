@@ -437,7 +437,7 @@
       },
       "HUBSOFT_OPEN_TICKETS": {
         "TITLE": "Chamados abertos no Suporte",
-        "TEXT": "Na aba Suporte do HubSoft, os chamados ganharam a aba Abertos, com a quantidade, listando só os atendimentos ainda em andamento do serviço. O Histórico continua com todos."
+        "TEXT": "Na aba Suporte do HubSoft, os chamados ganharam a aba Abertos, com a quantidade, listando os atendimentos do serviço que o HubSoft ainda mantém pendentes pelo status do atendimento. O Histórico continua com todos."
       }
     },
     "BY_UPDATE": "Por atualização",

@@ -53,9 +53,11 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
     render json: { enabled: Current.account.hubsoft_setting&.enabled? || false }
   end
 
+  # open=true lists only the atendimentos HubSoft still keeps pending (by their status there)
   def tickets
+    pending = ActiveModel::Type::Boolean.new.cast(params[:open]) ? 'sim' : 'nao'
     response = client.get('cliente/atendimento', busca: 'id_cliente_servico', termo_busca: params.require(:service_id).to_i,
-                                                 apenas_pendente: 'nao', order_by: 'data_cadastro', order_type: 'desc', limit: TICKET_LIMIT)
+                                                 apenas_pendente: pending, order_by: 'data_cadastro', order_type: 'desc', limit: TICKET_LIMIT)
     render json: { payload: Array(response['atendimentos']).map { |ticket| present_ticket(ticket) } }
   end
 

@@ -3,7 +3,7 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import HubsoftAPI from 'dashboard/api/hubsoft';
-import { HUBSOFT_RESULT_ALERT, isOpenTicket } from 'dashboard/helper/hubsoft';
+import { HUBSOFT_RESULT_ALERT } from 'dashboard/helper/hubsoft';
 import TasksAPI from 'dashboard/api/captain/tasks';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
@@ -52,7 +52,7 @@ const rebootDialogRef = ref(null);
 const isRebooting = ref(false);
 const isSummarizing = ref(false);
 
-const openTickets = computed(() => tickets.value.filter(isOpenTicket));
+const openTickets = ref([]);
 // Each tab with its label; Abertos also shows how many there are
 const tabs = computed(() => [
   { key: TABS.NEW, label: t('HUBSOFT.NEW_TICKET') },
@@ -124,13 +124,19 @@ const loadTicketTypes = async () => {
   }
 };
 
+// The history lists every ticket; Abertos only those HubSoft keeps pending by their status
 const loadTickets = async () => {
   isLoadingTickets.value = true;
   try {
-    const response = await HubsoftAPI.tickets(props.service.id);
-    tickets.value = response.data.payload;
+    const [all, open] = await Promise.all([
+      HubsoftAPI.tickets(props.service.id),
+      HubsoftAPI.tickets(props.service.id, { open: true }),
+    ]);
+    tickets.value = all.data.payload;
+    openTickets.value = open.data.payload;
   } catch (error) {
     tickets.value = [];
+    openTickets.value = [];
     useAlert(
       error?.response?.data?.error ||
         error?.response?.data?.message ||
@@ -176,6 +182,7 @@ watch(
   () => {
     activeTab.value = TABS.NEW;
     tickets.value = [];
+    openTickets.value = [];
     loadTicketTypes();
     // Loaded up front so the Abertos tab shows how many there are
     loadTickets();

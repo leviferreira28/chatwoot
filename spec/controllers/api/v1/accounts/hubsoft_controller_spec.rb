@@ -138,6 +138,17 @@ RSpec.describe 'HubSoft API', type: :request do
     expect(ticket['orders']).to eq([{ 'number' => '320', 'status' => 'aguardando_agendamento' }])
   end
 
+  it 'lists only the tickets HubSoft keeps pending when asked for the open ones' do
+    stub_request(:get, "#{base}/api/v1/integracao/cliente/atendimento")
+      .with(query: hash_including(termo_busca: '11000', apenas_pendente: 'sim'))
+      .to_return(status: 200, body: { atendimentos: [{ id_atendimento: 301, protocolo: '2026121401', status: 'Pendente' }] }.to_json,
+                 headers: { 'Content-Type' => 'application/json' })
+
+    get "#{url}/tickets", params: { service_id: 11_000, open: true }, headers: agent.create_new_auth_token, as: :json
+
+    expect(response.parsed_body['payload'].pluck('protocol')).to eq(['2026121401'])
+  end
+
   it 'lists the ticket types' do
     stub_request(:get, "#{base}/api/v1/integracao/configuracao/tipo_atendimento")
       .to_return(status: 200, body: { tipos_atendimento: [{ id_tipo_atendimento: 109, descricao: 'SEM ACESSO A INTERNET' }] }.to_json,

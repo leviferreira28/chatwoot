@@ -1,7 +1,6 @@
 import {
   formatCurrency,
   formatDueDate,
-  isOpenTicket,
   isOverdue,
   serviceOptionLabel,
   statusClass,
@@ -40,18 +39,5 @@ describe('hubsoft helper', () => {
 
   it('keeps dates HubSoft already sends as DD/MM/YYYY', () => {
     expect(formatDueDate('10/12/2026')).toBe('10/12/2026');
-  });
-});
-
-describe('isOpenTicket', () => {
-  it('keeps tickets still in progress', () => {
-    expect(isOpenTicket({ status: 'Aguardando Análise' })).toBe(true);
-    expect(isOpenTicket({ status: 'Pendente' })).toBe(true);
-  });
-
-  it('drops closed tickets', () => {
-    expect(isOpenTicket({ status: 'Fechado' })).toBe(false);
-    expect(isOpenTicket({ status: 'Finalizado' })).toBe(false);
-    expect(isOpenTicket({ status: 'Cancelado' })).toBe(false);
   });
 });

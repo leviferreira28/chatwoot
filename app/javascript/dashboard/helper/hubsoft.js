@@ -57,8 +57,3 @@ export const isSuspended = service =>
 // HubSoft answers (unlock, CPE restart, ticket) stay longer and can be closed, so the agent
 // has time to read them
 export const HUBSOFT_RESULT_ALERT = { duration: 10000, closable: true };
-
-// A HubSoft atendimento still in progress: any status but the closing ones
-const CLOSED_TICKET_STATUS = /fechad|finaliz|conclu|resolvid|cancel|encerrad/i;
-export const isOpenTicket = ticket =>
-  !CLOSED_TICKET_STATUS.test(ticket?.status || '');
