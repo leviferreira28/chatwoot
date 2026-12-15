@@ -17,6 +17,15 @@ module InboxAssignmentSettings
     team_id && account.teams.find_by(id: team_id)
   end
 
+  # Whether a conversation of this inbox (in the given team, or with none) is distributed
+  # automatically: by its team's switch, or for one with no team by the inbox's own switch
+  # or its default team's
+  def distributes_for?(team)
+    return team.allow_auto_assign.present? if team
+
+    enable_auto_assignment? || default_team&.allow_auto_assign.present?
+  end
+
   def agent_ids_over_assignment_limit
     return [] if max_assignment_limit.blank?
 

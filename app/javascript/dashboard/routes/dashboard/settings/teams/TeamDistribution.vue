@@ -9,9 +9,10 @@ import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Select from 'dashboard/components-next/select/Select.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
+import Switch from 'dashboard/components-next/switch/Switch.vue';
 
-// How the team's queue is distributed: these rules apply to every conversation of the team,
-// whatever the channel it came from.
+// How the team's queue is distributed: on or off, and the rules that apply to every
+// conversation of the team, whatever the channel it came from.
 const DISTRIBUTION_MODES = {
   ROUND_ROBIN: 'round_robin',
   SCORE: 'score',
@@ -29,6 +30,8 @@ const team = computed(() =>
   teams.value.find(item => item.id === Number(route.params.teamId))
 );
 
+// As in Opa! Suite, each team turns its own distribution on or off
+const allowAutoAssign = ref(true);
 const distributionMode = ref(DISTRIBUTION_MODES.ROUND_ROBIN);
 const maxAssignmentLimit = ref('');
 const responseTimeoutMinutes = ref('');
@@ -68,6 +71,7 @@ const toNumberOrNull = value =>
 const loadTeam = value => {
   if (!value) return;
   const config = value.distribution_config || {};
+  allowAutoAssign.value = value.allow_auto_assign !== false;
   distributionMode.value =
     config.distribution_mode || DISTRIBUTION_MODES.ROUND_ROBIN;
   maxAssignmentLimit.value = config.max_assignment_limit ?? '';
@@ -87,6 +91,7 @@ const save = async () => {
   try {
     await store.dispatch('teams/update', {
       id: team.value.id,
+      allow_auto_assign: allowAutoAssign.value,
       distribution_config: {
         distribution_mode: distributionMode.value,
         max_assignment_limit: toNumberOrNull(maxAssignmentLimit.value),
@@ -122,6 +127,29 @@ onMounted(() => {
     </template>
     <template #body>
       <div class="flex flex-col gap-6 max-w-2xl">
+        <div
+          class="flex items-start justify-between gap-4 p-4 rounded-xl outline outline-1 outline-n-weak"
+        >
+          <div class="flex flex-col gap-1">
+            <span
+              class="flex items-center gap-1 text-body-main font-medium text-n-slate-12"
+            >
+              {{ $t('TEAM_DISTRIBUTION.ENABLED') }}
+              <HelpTip
+                :title="$t('TEAM_DISTRIBUTION.ENABLED')"
+                :text="$t('TEAM_DISTRIBUTION.HELP.ENABLED')"
+              />
+            </span>
+            <span class="text-label-small text-n-slate-11">
+              {{
+                allowAutoAssign
+                  ? $t('TEAM_DISTRIBUTION.ENABLED_ON')
+                  : $t('TEAM_DISTRIBUTION.ENABLED_OFF')
+              }}
+            </span>
+          </div>
+          <Switch v-model="allowAutoAssign" />
+        </div>
         <div class="flex flex-col gap-1">
           <span
             class="flex items-center gap-1 text-label-small text-n-slate-11"

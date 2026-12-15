@@ -123,16 +123,13 @@ const teamOptions = computed(() => [
   })),
 ]);
 
+// Each team turns its own distribution on or off; this switch covers conversations with no team
 const assignmentHeader = computed(() =>
-  hasAssignmentV2.value
-    ? t('INBOX_MGMT.ASSIGNMENT.ENABLE_AUTO_ASSIGNMENT')
-    : t('INBOX_MGMT.SETTINGS_POPUP.AUTO_ASSIGNMENT')
+  t('INBOX_MGMT.AUTO_ASSIGNMENT.NO_TEAM_SWITCH')
 );
 
 const assignmentDescription = computed(() =>
-  hasAssignmentV2.value
-    ? t('INBOX_MGMT.ASSIGNMENT.DESCRIPTION')
-    : t('INBOX_MGMT.SETTINGS_POPUP.AUTO_ASSIGNMENT_SUB_TEXT')
+  t('INBOX_MGMT.AUTO_ASSIGNMENT.NO_TEAM_SWITCH_HELP')
 );
 
 const fetchAttachedAgents = async () => {
@@ -561,34 +558,36 @@ onMounted(() => {
               </div>
             </div>
           </template>
-
-          <!-- The rules live on each team; the inbox only names the team of conversations with no team -->
-          <div v-if="!showAdvancedAssignmentUI" class="flex flex-col gap-4 p-4">
-            <div>
-              <label
-                class="flex items-center gap-1 mb-1 text-sm font-medium text-n-slate-12"
-              >
-                {{ $t('INBOX_MGMT.AUTO_ASSIGNMENT.DEFAULT_TEAM') }}
-                <HelpTip
-                  :title="$t('INBOX_MGMT.AUTO_ASSIGNMENT.DEFAULT_TEAM')"
-                  :text="$t('INBOX_MGMT.AUTO_ASSIGNMENT.DEFAULT_TEAM_HELP')"
-                />
-              </label>
-              <Select v-model="defaultTeamId" :options="teamOptions" />
-              <p class="mt-1.5 text-label-small text-n-slate-11">
-                {{ $t('INBOX_MGMT.AUTO_ASSIGNMENT.RULES_ON_TEAM') }}
-              </p>
-            </div>
-
-            <div class="flex justify-end">
-              <NextButton
-                :label="$t('INBOX_MGMT.SETTINGS_POPUP.UPDATE')"
-                @click="updateInbox"
-              />
-            </div>
-          </div>
         </template>
       </SettingsToggleSection>
+      <!-- Outside the switch: the default team is used whether or not the channel's general queue is distributed -->
+      <div
+        v-if="!showAdvancedAssignmentUI"
+        class="flex flex-col gap-4 p-4 mt-4"
+      >
+        <div>
+          <label
+            class="flex items-center gap-1 mb-1 text-sm font-medium text-n-slate-12"
+          >
+            {{ $t('INBOX_MGMT.AUTO_ASSIGNMENT.DEFAULT_TEAM') }}
+            <HelpTip
+              :title="$t('INBOX_MGMT.AUTO_ASSIGNMENT.DEFAULT_TEAM')"
+              :text="$t('INBOX_MGMT.AUTO_ASSIGNMENT.DEFAULT_TEAM_HELP')"
+            />
+          </label>
+          <Select v-model="defaultTeamId" :options="teamOptions" />
+          <p class="mt-1.5 text-label-small text-n-slate-11">
+            {{ $t('INBOX_MGMT.AUTO_ASSIGNMENT.RULES_ON_TEAM') }}
+          </p>
+        </div>
+
+        <div class="flex justify-end">
+          <NextButton
+            :label="$t('INBOX_MGMT.SETTINGS_POPUP.UPDATE')"
+            @click="updateInbox"
+          />
+        </div>
+      </div>
     </SettingsAccordion>
 
     <woot-modal

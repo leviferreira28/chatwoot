@@ -596,6 +596,27 @@ RSpec.describe AutoAssignment::AssignmentService do
         expect(waiting.assignee).to eq(agent2)
       end
 
+      it 'distributes a team conversation by the team switch, even with the inbox switch off' do
+        inbox.update!(enable_auto_assignment: false)
+        team = create(:team, account: account, allow_auto_assign: true)
+        create(:team_member, team: team, user: agent)
+        waiting = create(:conversation, account: account, inbox: inbox, team: team, assignee: nil, status: :open)
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(waiting.reload.assignee).to eq(agent)
+      end
+
+      it 'leaves a team conversation in the queue when the team distribution is off' do
+        team = create(:team, account: account, allow_auto_assign: false)
+        create(:team_member, team: team, user: agent)
+        waiting = create(:conversation, account: account, inbox: inbox, team: team, assignee: nil, status: :open)
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(waiting.reload.assignee).to be_nil
+      end
+
       it 'never gives a conversation back to the agent who returned it with a reason' do
         allow(OnlineStatusTracker).to receive(:get_available_users).and_return({ agent.id.to_s => 'online' })
         waiting = create(:conversation, account: account, inbox: inbox, assignee: nil, status: :open)

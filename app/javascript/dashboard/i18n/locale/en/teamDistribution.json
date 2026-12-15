@@ -24,7 +24,12 @@
       },
       "CONSECUTIVE": {
         "TITLE": "Conversations in a row"
-      }
-    }
+      },
+      "ENABLED": "Each team turns its own distribution on or off. It applies to conversations of any channel in this team."
+    },
+    "ENABLED": "Automatic distribution",
+    "ENABLED_ON": "On: conversations in this team's queue go to available agents by themselves.",
+    "ENABLED_OFF": "Off: conversations wait in the team's queue and agents pick them up.",
+    "FORM_HINT": "The team's automatic distribution (on/off, format and limits) is under the distribution icon in the team list."
   }
 }

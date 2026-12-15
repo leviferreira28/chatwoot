@@ -12,11 +12,11 @@ RSpec.describe AutoAssignment::AgentAvailableTrigger do
     allow(AutoAssignment::AssignmentJob).to receive(:enqueue_for_inbox)
   end
 
-  it "distributes the queue of the agent's inboxes with automatic distribution" do
+  it "distributes the queue of every inbox of the agent, since each team turns its own distribution on" do
     described_class.new(account_id: account.id, user_id: agent.id).perform
 
     expect(AutoAssignment::AssignmentJob).to have_received(:enqueue_for_inbox).with(inbox.id).once
-    expect(AutoAssignment::AssignmentJob).not_to have_received(:enqueue_for_inbox).with(manual_inbox.id)
+    expect(AutoAssignment::AssignmentJob).to have_received(:enqueue_for_inbox).with(manual_inbox.id).once
   end
 
   it 'runs when the agent goes back online' do

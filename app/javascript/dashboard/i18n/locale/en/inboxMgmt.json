@@ -1470,7 +1470,9 @@
       "DEFAULT_TEAM": "Channel default team",
       "DEFAULT_TEAM_HELP": "Conversations of this channel that arrive with no team go to this team and follow its rules. With no default team they stay in the channel's general queue.",
       "NO_DEFAULT_TEAM": "None (channel's general queue)",
-      "RULES_ON_TEAM": "The distribution format, simultaneous limit, time to start and conversations in a row now live in each team (Teams › distribution icon)."
+      "RULES_ON_TEAM": "Turning distribution on or off, the format, simultaneous limit, time to start and conversations in a row live in each team (Teams › distribution icon).",
+      "NO_TEAM_SWITCH": "Distribute conversations with no team",
+      "NO_TEAM_SWITCH_HELP": "Only for this channel's conversations that are in no team. Each team turns its own distribution on or off in its settings."
     },
     "ASSIGNMENT": {
       "TITLE": "Conversation Assignment",

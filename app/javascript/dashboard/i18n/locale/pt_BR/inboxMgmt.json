@@ -1470,7 +1470,9 @@
       "DEFAULT_TEAM": "Time padrão do canal",
       "DEFAULT_TEAM_HELP": "Conversas deste canal que chegam sem time vão para este time e são distribuídas pelas regras dele. Sem time padrão, ficam na fila geral do canal.",
       "NO_DEFAULT_TEAM": "Nenhum (fila geral do canal)",
-      "RULES_ON_TEAM": "O formato de distribuição, o limite simultâneo, o tempo para iniciar e o limite de conversas seguidas agora ficam no cadastro de cada time (Times › ícone de distribuição)."
+      "RULES_ON_TEAM": "Ligar ou desligar a distribuição, o formato, o limite simultâneo, o tempo para iniciar e o limite de conversas seguidas ficam no cadastro de cada time (Times › ícone de distribuição).",
+      "NO_TEAM_SWITCH": "Distribuir conversas sem time",
+      "NO_TEAM_SWITCH_HELP": "Vale só para conversas deste canal que não estão em nenhum time. Cada time liga ou desliga a própria distribuição no cadastro do time."
     },
     "ASSIGNMENT": {
       "TITLE": "Atribuição de conversa",

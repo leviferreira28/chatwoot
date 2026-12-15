@@ -159,12 +159,10 @@ export default {
         "
         @blur="v$.description.$touch"
       />
-      <div class="w-full flex items-center gap-2">
-        <input v-model="state.allowAutoAssign" type="checkbox" :value="true" />
-        <label for="conversation_creation">
-          {{ $t('TEAMS_SETTINGS.FORM.AUTO_ASSIGN.LABEL') }}
-        </label>
-      </div>
+      <!-- The distribution switch lives on the team's Distribuição automática page -->
+      <p class="w-full mb-0 text-label-small text-n-slate-11">
+        {{ $t('TEAM_DISTRIBUTION.FORM_HINT') }}
+      </p>
       <div class="flex flex-row justify-end gap-2 py-2 px-0 w-full">
         <div class="w-full">
           <NextButton

@@ -24,7 +24,12 @@
       },
       "CONSECUTIVE": {
         "TITLE": "Conversas seguidas"
-      }
-    }
+      },
+      "ENABLED": "Como no Opa! Suite, cada time liga ou desliga a sua distribuição. Vale para conversas de qualquer canal que estejam neste time."
+    },
+    "ENABLED": "Distribuição automática",
+    "ENABLED_ON": "Ligada: as conversas da fila deste time vão sozinhas para os atendentes disponíveis.",
+    "ENABLED_OFF": "Desligada: as conversas ficam na fila do time e os atendentes pegam por conta própria.",
+    "FORM_HINT": "A distribuição automática do time (ligar, formato e limites) fica no ícone de distribuição, na lista de times."
   }
 }

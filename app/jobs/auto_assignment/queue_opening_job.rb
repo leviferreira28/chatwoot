@@ -10,8 +10,9 @@ class AutoAssignment::QueueOpeningJob < ApplicationJob
 
   private
 
+  # Each team turns its own distribution on or off, so every inbox with a policy is checked
   def distributing_inboxes
-    Inbox.joins(:assignment_policy).where(enable_auto_assignment: true)
+    Inbox.joins(:assignment_policy)
   end
 
   def inboxes_of_teams_just_opened(now)

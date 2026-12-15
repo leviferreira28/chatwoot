@@ -5,7 +5,6 @@ class AutoAssignment::AssignmentService
 
   def perform_bulk_assignment(limit: 100)
     return 0 unless inbox.auto_assignment_v2_enabled?
-    return 0 unless inbox.enable_auto_assignment?
 
     conversations = unassigned_conversations(limit).to_a
     return 0 if conversations.empty?
@@ -24,6 +23,8 @@ class AutoAssignment::AssignmentService
     return false unless assignable?(conversation)
 
     adopt_default_team(conversation)
+    return false unless distributes?(conversation)
+
     agent = find_available_agent(conversation)
     return false unless agent
 
@@ -113,6 +114,12 @@ class AutoAssignment::AssignmentService
     return @default_team if defined?(@default_team)
 
     @default_team = inbox.default_team
+  end
+
+  # As in Opa! Suite, each team turns its own distribution on or off; the inbox's switch
+  # only covers conversations with no team (its general queue)
+  def distributes?(conversation)
+    conversation.team ? conversation.team.allow_auto_assign.present? : inbox.enable_auto_assignment?
   end
 
   # The rules of the conversation's team, or the inbox's for a conversation with no team
