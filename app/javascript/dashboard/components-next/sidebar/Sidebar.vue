@@ -1227,9 +1227,15 @@ const functionEntries = computed(() =>
           </button>
         </template>
         <template v-else>
-          <div class="grid flex-shrink-0 place-content-center size-6">
+          <!-- The logo goes to Início -->
+          <router-link
+            v-tooltip.bottom="$t('SIDEBAR.GO_HOME')"
+            :to="accountScopedRoute('kz_home')"
+            class="grid flex-shrink-0 place-content-center size-6 rounded-md hover:bg-n-alpha-2"
+            :aria-label="$t('SIDEBAR.GO_HOME')"
+          >
             <Logo class="size-4" />
-          </div>
+          </router-link>
           <div class="flex-shrink-0 w-px h-3 bg-n-strong" />
           <SidebarAccountSwitcher
             class="flex-grow -mx-1 min-w-0"

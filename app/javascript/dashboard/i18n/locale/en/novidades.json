@@ -482,6 +482,10 @@
       "ELEVENLABS_VOICE": {
         "TITLE": "Natural ElevenLabs voice",
         "TEXT": "With the ElevenLabs key and voice set by the Super Admin (Settings › Voice), the KzChat tour speaks in a natural Portuguese voice instead of the browser's. Without the key, the browser voice stays."
+      },
+      "LOGO_HOME": {
+        "TITLE": "Logo goes Home",
+        "TEXT": "Clicking the logo or the company name at the top of the sidebar goes to the Home screen."
       }
     },
     "BY_UPDATE": "By update",

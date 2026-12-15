@@ -445,7 +445,8 @@
       "SOUND_OFF": "Silenciar alertas",
       "SOUND_ON": "Ativar som dos alertas"
     },
-    "STANDARD_MESSAGES": "Mensagens padrão"
+    "STANDARD_MESSAGES": "Mensagens padrão",
+    "GO_HOME": "Ir para o Início"
   },
   "DATA_IMPORTS": {
     "HEADER": "Dados",

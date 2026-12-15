@@ -482,6 +482,10 @@
       "ELEVENLABS_VOICE": {
         "TITLE": "Voz natural da ElevenLabs",
         "TEXT": "Com a chave e a voz da ElevenLabs configuradas pelo Super Admin (Configurações › Voz), o tour do KzChat fala com uma voz natural em português no lugar da voz do navegador. Sem a chave, continua a voz do navegador."
+      },
+      "LOGO_HOME": {
+        "TITLE": "Logo leva ao Início",
+        "TEXT": "Clicar no logo ou no nome da empresa, no topo da barra lateral, leva para a tela Início."
       }
     },
     "BY_UPDATE": "Por atualização",

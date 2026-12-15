@@ -445,7 +445,8 @@
       "SOUND_OFF": "Mute alerts",
       "SOUND_ON": "Turn alert sound on"
     },
-    "STANDARD_MESSAGES": "Standard messages"
+    "STANDARD_MESSAGES": "Standard messages",
+    "GO_HOME": "Go to Home"
   },
   "DATA_IMPORTS": {
     "HEADER": "Data",

@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { useAccount } from 'dashboard/composables/useAccount';
 import { useMapGetter } from 'dashboard/composables/store';
 import { useI18n } from 'vue-i18n';
+import { useRouter } from 'vue-router';
 import ButtonNext from 'next/button/Button.vue';
 import Icon from 'next/icon/Icon.vue';
 import Logo from 'next/icon/Logo.vue';
@@ -40,6 +41,16 @@ const sortedCurrentUserAccounts = computed(() => {
   );
 });
 
+const router = useRouter();
+// With a single account the name has no switcher to open: it goes to Início instead
+const goHome = () => {
+  router.push({ name: 'kz_home', params: { accountId: accountId.value } });
+};
+const onNameClick = toggle => {
+  if (showAccountSwitcher.value) toggle();
+  else goHome();
+};
+
 const onChangeAccount = newId => {
   const accountUrl = `/app/accounts/${newId}/dashboard`;
   window.location.href = accountUrl;
@@ -70,14 +81,9 @@ const emitNewAccount = () => {
         :data-account-id="accountId"
         aria-haspopup="listbox"
         aria-controls="account-options"
-        class="flex items-center gap-2 justify-between w-full rounded-lg px-2"
-        :class="[
-          isOpen && 'bg-n-alpha-1',
-          showAccountSwitcher
-            ? 'hover:bg-n-alpha-1 cursor-pointer'
-            : 'cursor-default',
-        ]"
-        @click="() => showAccountSwitcher && toggle()"
+        class="flex items-center gap-2 justify-between w-full rounded-lg px-2 hover:bg-n-alpha-1 cursor-pointer"
+        :class="[isOpen && 'bg-n-alpha-1']"
+        @click="onNameClick(toggle)"
       >
         <span
           class="text-sm font-medium leading-5 text-n-slate-12 truncate"
