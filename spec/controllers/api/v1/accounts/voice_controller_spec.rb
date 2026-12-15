@@ -5,6 +5,10 @@ RSpec.describe 'Voice API', type: :request do
   let(:agent) { create(:user, account: account, role: :agent) }
   let(:url) { "/api/v1/accounts/#{account.id}/voice" }
 
+  # GlobalConfig keeps the ElevenLabs values in Redis, so no voice from another spec leaks in
+  before { GlobalConfig.clear_cache }
+  after { GlobalConfig.clear_cache }
+
   it 'answers 404 without an ElevenLabs voice, so the browser voice is used' do
     post url, params: { text: 'Olá' }, headers: agent.create_new_auth_token, as: :json
 

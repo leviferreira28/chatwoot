@@ -9,6 +9,9 @@ RSpec.describe 'Super Admin voice test', type: :request do
     create(:installation_config, name: 'ELEVENLABS_VOICE_ID', value: 'voz123')
   end
 
+  # GlobalConfig keeps the values in Redis, which outlives the example's database rollback
+  after { GlobalConfig.clear_cache }
+
   it 'redirects a visitor who is not a super admin' do
     post url
 
