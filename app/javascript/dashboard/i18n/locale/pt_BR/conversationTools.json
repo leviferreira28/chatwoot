@@ -15,7 +15,7 @@
     "WINDOW": "24h: {time}",
     "WINDOW_CLOSED": "Janela 24h fechada",
     "WINDOW_HINT": "Tempo restante para responder livremente pela API oficial. Depois dele, só modelos aprovados.",
-    "SEND_PROTOCOL": "Enviar ao cliente",
+    "SEND_PROTOCOL": "Enviar",
     "SEND_PROTOCOL_HINT": "Envia o número do protocolo ao cliente nesta conversa (pede confirmação antes)",
     "SEND_PROTOCOL_TITLE": "Enviar o protocolo ao cliente?",
     "SEND_PROTOCOL_DESCRIPTION": "Esta mensagem vai para o cliente na conversa:",

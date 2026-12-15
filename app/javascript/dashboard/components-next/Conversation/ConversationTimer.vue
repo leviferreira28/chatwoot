@@ -12,7 +12,6 @@ import {
   WINDOW_LEVELS,
 } from 'dashboard/helper/conversationTimer';
 import { MESSAGE_TYPE } from 'shared/constants/messages';
-import Button from 'dashboard/components-next/button/Button.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 
 // Elapsed time since the conversation started, ticking every second, and its
@@ -109,32 +108,29 @@ const sendProtocol = () => {
       <span class="i-lucide-timer size-3.5 text-n-slate-11" />
       {{ elapsed }}
     </span>
-    <div v-if="protocol" class="flex items-center gap-2">
+    <!-- One block: click the number to copy it, or send it to the customer -->
+    <div
+      v-if="protocol"
+      class="flex items-stretch rounded-lg outline outline-1 outline-n-weak"
+    >
       <button
         v-tooltip.bottom="$t('CONVERSATION_TIMER.COPY_PROTOCOL')"
         type="button"
-        class="flex flex-col items-start leading-tight text-n-slate-11 rounded px-1 -mx-1 hover:bg-n-alpha-2 cursor-copy"
+        class="flex flex-col items-start px-2 py-0.5 leading-tight rounded-s-lg text-n-slate-11 cursor-copy hover:bg-n-alpha-3 hover:shadow-sm transition-colors"
         @click="copyProtocol"
       >
         <span>{{ $t('CONVERSATION_TIMER.PROTOCOL') }}</span>
         <span class="text-n-slate-12 tabular-nums">{{ protocol }}</span>
       </button>
-      <Button
-        v-tooltip.bottom="$t('CONVERSATION_TIMER.COPY_PROTOCOL')"
-        icon="i-lucide-copy"
-        slate
-        faded
-        xs
-        @click="copyProtocol"
-      />
-      <Button
+      <button
         v-tooltip.bottom="$t('CONVERSATION_TIMER.SEND_PROTOCOL_HINT')"
-        :label="$t('CONVERSATION_TIMER.SEND_PROTOCOL')"
-        icon="i-lucide-message-square-share"
-        faded
-        xs
+        type="button"
+        class="flex items-center gap-1 px-2 border-s border-n-weak rounded-e-lg text-n-blue-11 hover:bg-n-blue-9/10 hover:shadow-sm transition-colors"
         @click="sendDialogRef.open()"
-      />
+      >
+        <span class="i-lucide-send size-3.5" />
+        <span>{{ $t('CONVERSATION_TIMER.SEND_PROTOCOL') }}</span>
+      </button>
     </div>
     <Dialog
       ref="sendDialogRef"

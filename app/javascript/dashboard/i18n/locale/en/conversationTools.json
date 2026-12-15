@@ -15,7 +15,7 @@
     "WINDOW": "24h: {time}",
     "WINDOW_CLOSED": "24h window closed",
     "WINDOW_HINT": "Time left to reply freely through the official API. After it, only approved templates.",
-    "SEND_PROTOCOL": "Send to customer",
+    "SEND_PROTOCOL": "Send",
     "SEND_PROTOCOL_HINT": "Sends the protocol number to the customer in this conversation (asks before sending)",
     "SEND_PROTOCOL_TITLE": "Send the protocol to the customer?",
     "SEND_PROTOCOL_DESCRIPTION": "This message goes to the customer in the conversation:",

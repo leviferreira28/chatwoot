@@ -432,8 +432,8 @@
         "TEXT": "O formato de distribuição, o limite simultâneo, o tempo para iniciar e o limite de conversas seguidas saíram do canal e foram para cada time (Times › ícone de distribuição). O limite soma os atendimentos de todos os times do atendente e vale o menor. No canal ficam só ligar/desligar e o time padrão para conversas que chegam sem time. Os times começaram com as regras do canal onde têm mais conversas."
       },
       "PROTOCOL_CLICK_COPY": {
-        "TITLE": "Copiar protocolo com um clique",
-        "TEXT": "Clique no número do protocolo, no topo da conversa, para copiá-lo. O botão de enviar virou \"Enviar ao cliente\", com ícone de mensagem, para deixar claro que manda o protocolo na conversa."
+        "TITLE": "Protocolo: copiar e enviar num bloco só",
+        "TEXT": "Protocolo e Enviar viraram um bloco só, no topo da conversa: clique no número para copiá-lo ou em Enviar para mandá-lo ao cliente (pede confirmação). Os dois destacam com sombra ao passar o mouse."
       }
     },
     "BY_UPDATE": "Por atualização",
