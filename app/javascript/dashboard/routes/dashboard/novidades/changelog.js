@@ -12,6 +12,12 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'TOUR_VOICE_OPTIONAL',
+    area: 'AI',
+    date: '2026-12-15',
+    kind: 'feature',
+  },
   { key: 'FIX_TOUR_BUTTON', area: 'SERVICE', date: '2026-12-15', kind: 'fix' },
   { key: 'VOICE_TEST', area: 'AI', date: '2026-12-15', kind: 'feature' },
   {

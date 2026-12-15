@@ -162,7 +162,11 @@
           "alerta": "Alert",
           "marimba": "Marimba"
         },
-        "INTERNAL_CHAT_TONE": "Internal chat sound"
+        "INTERNAL_CHAT_TONE": "Internal chat sound",
+        "TOUR_VOICE": {
+          "TITLE": "Voice in the guided tour",
+          "HELP": "Reads each tour step aloud. Off by default."
+        }
       },
       "EMAIL_NOTIFICATIONS_SECTION": {
         "TITLE": "Email Notifications",

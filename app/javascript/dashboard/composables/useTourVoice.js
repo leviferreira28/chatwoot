@@ -3,9 +3,9 @@ import { useUISettings } from 'dashboard/composables/useUISettings';
 import VoiceAPI from 'dashboard/api/voice';
 
 // Spoken explanation of the tour: in the ElevenLabs voice when the Super Admin set one up,
-// otherwise with the browser's own speech synthesis in Portuguese. On by default; the agent
-// can mute it and the choice is kept in the user's settings.
-const MUTED_KEY = 'kz_tour_voice_muted';
+// otherwise with the browser's own speech synthesis in Portuguese. Optional and off by default:
+// the agent turns it on in Perfil › Notificações de áudio (or on the tour itself).
+export const TOUR_VOICE_KEY = 'kz_tour_voice_enabled';
 const SPEECH_LANG = 'pt-BR';
 
 const synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
@@ -23,7 +23,7 @@ export function useTourVoice() {
   const { uiSettings, updateUISettings } = useUISettings();
 
   const isSupported = !!synth;
-  const isMuted = computed(() => uiSettings.value?.[MUTED_KEY] === true);
+  const isMuted = computed(() => uiSettings.value?.[TOUR_VOICE_KEY] !== true);
 
   const stop = () => {
     speechRequest += 1;
@@ -67,7 +67,7 @@ export function useTourVoice() {
 
   const toggleMute = () => {
     if (!isMuted.value) stop();
-    updateUISettings({ [MUTED_KEY]: !isMuted.value });
+    updateUISettings({ [TOUR_VOICE_KEY]: isMuted.value });
   };
 
   return { isSupported, isMuted, speak, stop, toggleMute };

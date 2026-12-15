@@ -506,6 +506,10 @@
       "VOICE_TEST": {
         "TITLE": "ElevenLabs \"Test voice\" button",
         "TEXT": "Super Admin › Settings › Voice has a Test voice button that speaks a phrase, or shows the ElevenLabs reason when it fails."
+      },
+      "TOUR_VOICE_OPTIONAL": {
+        "TITLE": "Tour voice is now optional",
+        "TEXT": "The tour voice starts off. Turn it on in Profile › Audio notifications › Voice in the guided tour."
       }
     },
     "BY_UPDATE": "By update",

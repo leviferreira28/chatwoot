@@ -4,6 +4,8 @@ import { useUISettings } from 'dashboard/composables/useUISettings';
 import AudioAlertTone from './AudioAlertTone.vue';
 import AudioAlertEvent from './AudioAlertEvent.vue';
 import AudioAlertCondition from './AudioAlertCondition.vue';
+import Switch from 'dashboard/components-next/switch/Switch.vue';
+import { TOUR_VOICE_KEY } from 'dashboard/composables/useTourVoice';
 import { computed, onMounted, ref, watch } from 'vue';
 import { useStore } from 'dashboard/composables/store';
 const store = useStore();
@@ -93,6 +95,12 @@ const handleAudioAlertConditions = (id, value) => {
 const handleAudioToneChange = value => {
   handleAudioConfigChange({ notification_tone: value });
 };
+// Spoken explanation in the guided tour: optional, off until the agent turns it on
+const tourVoice = computed({
+  get: () => uiSettings.value?.[TOUR_VOICE_KEY] === true,
+  set: value => updateUISettings({ [TOUR_VOICE_KEY]: value }),
+});
+
 const handleInternalChatToneChange = value => {
   handleAudioConfigChange({ internal_chat_tone: value });
 };
@@ -133,5 +141,17 @@ const handleVolumeChange = async value => {
       :label="$t(`${i18nKeyPrefix}.CONDITIONS.TITLE`)"
       @change="handleAudioAlertConditions"
     />
+
+    <div class="flex items-center justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <span class="text-heading-3 text-n-slate-12">
+          {{ $t(`${i18nKeyPrefix}.TOUR_VOICE.TITLE`) }}
+        </span>
+        <span class="text-body-main text-n-slate-11">
+          {{ $t(`${i18nKeyPrefix}.TOUR_VOICE.HELP`) }}
+        </span>
+      </div>
+      <Switch v-model="tourVoice" />
+    </div>
   </div>
 </template>
