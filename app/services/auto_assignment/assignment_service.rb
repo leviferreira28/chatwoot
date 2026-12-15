@@ -1,6 +1,8 @@
 class AutoAssignment::AssignmentService
   include AutoAssignment::ConversationAgentFilters
 
+  DEFAULT_TEAM_GRACE = 15.seconds
+
   pattr_initialize [:inbox!]
 
   def perform_bulk_assignment(limit: 100)
@@ -14,6 +16,7 @@ class AutoAssignment::AssignmentService
     conversations.each do |conversation|
       assigned_count += 1 if perform_for_conversation(conversation)
     end
+    retry_after_default_team_grace if @waiting_for_team
     assigned_count
   end
 
@@ -22,7 +25,7 @@ class AutoAssignment::AssignmentService
   def perform_for_conversation(conversation)
     return false unless assignable?(conversation)
 
-    adopt_default_team(conversation)
+    return false unless adopt_default_team(conversation)
     return false unless distributes?(conversation)
 
     agent = find_available_agent(conversation)
@@ -105,9 +108,21 @@ class AutoAssignment::AssignmentService
   # team change doesn't pick an agent of its own first; while nobody can take it, it waits in
   # the inbox queue and gets the team on the next run.
   def adopt_default_team(conversation)
-    return if conversation.team_id.present?
+    return true if conversation.team_id.present? || default_team.nil?
 
-    conversation.team = default_team if default_team
+    # A bot handing over (n8n) may open the conversation and set its team in two calls: a
+    # conversation that just changed waits a moment for its team before taking the default
+    if conversation.updated_at > DEFAULT_TEAM_GRACE.ago
+      @waiting_for_team = true
+      return false
+    end
+
+    conversation.team = default_team
+    true
+  end
+
+  def retry_after_default_team_grace
+    AutoAssignment::AssignmentJob.set(wait: DEFAULT_TEAM_GRACE + 5.seconds).perform_later(inbox_id: inbox.id)
   end
 
   def default_team
