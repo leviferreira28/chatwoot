@@ -450,6 +450,10 @@
       "TOP_USER_MENU": {
         "TITLE": "My menu at the top",
         "TEXT": "Your photo at the top right opens a menu with name, email, role and version, your status (Online, Busy, Offline), Pause, My profile and Sign out."
+      },
+      "EMAILS_PT": {
+        "TITLE": "Account emails in the account language",
+        "TEXT": "First access (invitation), password reset, email confirmation and unlock emails now arrive in the account's language."
       }
     },
     "BY_UPDATE": "By update",

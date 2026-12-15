@@ -45,6 +45,17 @@ RSpec.describe 'Devise::Mailer' do
       expect(mail_body).not_to include('Workspace invitation')
     end
 
+    context 'when the account is in Portuguese' do
+      let(:account) { create(:account, locale: 'pt_BR') }
+
+      it 'writes the email in Portuguese' do
+        expect(mail.subject).to eq('Instruções de Confirmação')
+        expect(mail_body).to include("Olá, #{confirmable_user.name},")
+        expect(mail_body).to include('Confirmar minha conta')
+        expect(mail_body).to include('Este e-mail foi enviado por')
+      end
+    end
+
     it 'sends a confirmation link' do
       expect(mail.body).to include("app/auth/confirmation?confirmation_token=#{confirmable_user.confirmation_token}")
       expect(mail.body).not_to include('app/auth/password/edit')

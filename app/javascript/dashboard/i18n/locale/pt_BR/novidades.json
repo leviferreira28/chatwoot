@@ -450,6 +450,10 @@
       "TOP_USER_MENU": {
         "TITLE": "Meu menu no canto superior",
         "TEXT": "Sua foto no canto superior direito abre um menu com nome, e-mail, função e versão, o status (Online, Ocupado, Offline), Pausa, Meu perfil e Sair."
+      },
+      "EMAILS_PT": {
+        "TITLE": "E-mails da conta em português",
+        "TEXT": "Os e-mails de primeiro acesso (convite), troca de senha, confirmação de e-mail e desbloqueio agora chegam em português, no idioma da conta."
       }
     },
     "BY_UPDATE": "Por atualização",

@@ -67,11 +67,20 @@ class ApplicationMailer < ActionMailer::Base
     locals = {
       global_config: GlobalConfig.get('BRAND_NAME', 'BRAND_URL'),
       action_url: @action_url
-    }
+    }.merge(footer_texts)
 
     locals.merge({ attachment_url: @attachment_url }) if @attachment_url
     locals.merge({ failed_contacts: @failed_contacts, imported_contacts: @imported_contacts })
     locals
+  end
+
+  # The mail layout's footer, in the email's language
+  def footer_texts
+    {
+      footer_sent_by: I18n.t('devise_mails.footer_sent_by'),
+      footer_notifications: I18n.t('devise_mails.footer_notifications'),
+      footer_manage: I18n.t('devise_mails.footer_manage')
+    }
   end
 
   def locale_from_account(account)
