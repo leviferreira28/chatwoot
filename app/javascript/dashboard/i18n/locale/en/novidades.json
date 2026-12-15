@@ -490,6 +490,10 @@
       "FIX_HELP_TIP_DIALOG": {
         "TITLE": "Help balloons inside dialogs",
         "TEXT": "Help balloons (?) inside dialogs, such as editing a permission group, didn't open. Now they show the explanation."
+      },
+      "GROUP_REPORTS": {
+        "TITLE": "Reports in permission groups",
+        "TEXT": "Permission groups have \"See reports\": tick it and pick which reports the group sees."
       }
     },
     "BY_UPDATE": "By update",

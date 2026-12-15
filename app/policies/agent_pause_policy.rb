@@ -1,6 +1,7 @@
 class AgentPausePolicy < ApplicationPolicy
+  # The pauses report: administrators and permission groups that may see it
   def index?
-    @account_user.administrator?
+    @account_user.kz_report_allowed?('pauses')
   end
 
   def active?

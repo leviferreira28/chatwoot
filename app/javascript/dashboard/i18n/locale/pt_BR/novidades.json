@@ -490,6 +490,10 @@
       "FIX_HELP_TIP_DIALOG": {
         "TITLE": "Balões de ajuda dentro das janelas",
         "TEXT": "Os balões de ajuda (?) dentro de janelas, como a de editar grupo de permissão, não abriam. Agora mostram a explicação."
+      },
+      "GROUP_REPORTS": {
+        "TITLE": "Relatórios nos grupos de permissão",
+        "TEXT": "Os grupos de permissão ganharam \"Ver relatórios\": marque a opção e escolha quais relatórios o grupo vê (visão geral, conversas, agentes, caixas, times, etiquetas, CSAT, SLA, robô, pausas, devoluções e ligações)."
       }
     },
     "BY_UPDATE": "Por atualização",

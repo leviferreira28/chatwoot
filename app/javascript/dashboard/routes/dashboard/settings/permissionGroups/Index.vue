@@ -18,18 +18,50 @@ const PERMISSIONS = [
   'return_to_queue',
   'mark_loyalty',
   'monitor_team',
+  'view_reports',
+];
+// The reports a group with "Ver relatórios" may open
+const REPORTS = [
+  'overview',
+  'conversations',
+  'agents',
+  'inboxes',
+  'teams',
+  'labels',
+  'csat',
+  'sla',
+  'bot',
+  'pauses',
+  'returns',
+  'calls',
 ];
 const PERMISSION_LABELS = {
   view_audit: 'PERMISSION_GROUPS.PERMISSIONS.VIEW_AUDIT',
   return_to_queue: 'PERMISSION_GROUPS.PERMISSIONS.RETURN_TO_QUEUE',
   mark_loyalty: 'PERMISSION_GROUPS.PERMISSIONS.MARK_LOYALTY',
   monitor_team: 'PERMISSION_GROUPS.PERMISSIONS.MONITOR_TEAM',
+  view_reports: 'PERMISSION_GROUPS.PERMISSIONS.VIEW_REPORTS',
 };
 const PERMISSION_HELP = {
   view_audit: 'PERMISSION_GROUPS.HELP.VIEW_AUDIT',
   return_to_queue: 'PERMISSION_GROUPS.HELP.RETURN_TO_QUEUE',
   mark_loyalty: 'PERMISSION_GROUPS.HELP.MARK_LOYALTY',
   monitor_team: 'PERMISSION_GROUPS.HELP.MONITOR_TEAM',
+  view_reports: 'PERMISSION_GROUPS.HELP.VIEW_REPORTS',
+};
+const REPORT_LABELS = {
+  overview: 'PERMISSION_GROUPS.REPORTS.OVERVIEW',
+  conversations: 'PERMISSION_GROUPS.REPORTS.CONVERSATIONS',
+  agents: 'PERMISSION_GROUPS.REPORTS.AGENTS',
+  inboxes: 'PERMISSION_GROUPS.REPORTS.INBOXES',
+  teams: 'PERMISSION_GROUPS.REPORTS.TEAMS',
+  labels: 'PERMISSION_GROUPS.REPORTS.LABELS',
+  csat: 'PERMISSION_GROUPS.REPORTS.CSAT',
+  sla: 'PERMISSION_GROUPS.REPORTS.SLA',
+  bot: 'PERMISSION_GROUPS.REPORTS.BOT',
+  pauses: 'PERMISSION_GROUPS.REPORTS.PAUSES',
+  returns: 'PERMISSION_GROUPS.REPORTS.RETURNS',
+  calls: 'PERMISSION_GROUPS.REPORTS.CALLS',
 };
 
 const { t } = useI18n();
@@ -41,7 +73,7 @@ const isLoading = ref(true);
 const isSaving = ref(false);
 const dialogRef = ref(null);
 const editing = ref(null);
-const form = ref({ name: '', permissions: [], user_ids: [] });
+const form = ref({ name: '', permissions: [], report_keys: [], user_ids: [] });
 
 // Administrators may do everything, so only agents go into groups
 const agentMembers = computed(() =>
@@ -73,9 +105,10 @@ const openForm = group => {
     ? {
         name: group.name,
         permissions: [...group.permissions],
+        report_keys: [...(group.report_keys || [])],
         user_ids: [...group.user_ids],
       }
-    : { name: '', permissions: [], user_ids: [] };
+    : { name: '', permissions: [], report_keys: [], user_ids: [] };
   dialogRef.value.open();
 };
 
@@ -91,7 +124,13 @@ const save = async () => {
   }
   isSaving.value = true;
   try {
-    const payload = { ...form.value, name: form.value.name.trim() };
+    const payload = {
+      ...form.value,
+      name: form.value.name.trim(),
+      report_keys: form.value.permissions.includes('view_reports')
+        ? form.value.report_keys
+        : [],
+    };
     if (editing.value) {
       await PermissionGroupsAPI.update(editing.value.id, payload);
     } else {
@@ -184,6 +223,15 @@ onMounted(() => {
               {{ $t(PERMISSION_LABELS[permission]) }}
             </span>
             <span
+              v-for="report in group.permissions.includes('view_reports')
+                ? group.report_keys
+                : []"
+              :key="report"
+              class="px-2 py-0.5 rounded-md bg-n-teal-3 text-label-small text-n-teal-11"
+            >
+              {{ $t(REPORT_LABELS[report]) }}
+            </span>
+            <span
               v-if="!group.permissions.length"
               class="text-label-small text-n-slate-11"
             >
@@ -248,6 +296,30 @@ onMounted(() => {
             :text="$t(PERMISSION_HELP[permission])"
           />
         </label>
+      </div>
+
+      <div
+        v-if="form.permissions.includes('view_reports')"
+        class="flex flex-col gap-2"
+      >
+        <span class="text-label-small text-n-slate-11">
+          {{ $t('PERMISSION_GROUPS.WHICH_REPORTS') }}
+        </span>
+        <div class="grid grid-cols-2 gap-1.5">
+          <label
+            v-for="report in REPORTS"
+            :key="report"
+            class="flex items-center gap-2 text-body-main text-n-slate-12"
+          >
+            <Checkbox
+              :model-value="form.report_keys.includes(report)"
+              @update:model-value="
+                checked => toggle('report_keys', report, checked)
+              "
+            />
+            {{ $t(REPORT_LABELS[report]) }}
+          </label>
+        </div>
       </div>
 
       <div class="flex flex-col gap-2">

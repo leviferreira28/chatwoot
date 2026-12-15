@@ -83,9 +83,15 @@ class AccountUser < ApplicationRecord
     end
   end
 
-  # What the dashboard's route guards read besides the role (kz_view_audit and the others)
+  # A report: administrators see all; an agent, those their group's "Ver relatórios" lists
+  def kz_report_allowed?(key)
+    administrator? || permission_group&.allows_report?(key) || false
+  end
+
+  # What the dashboard's route guards read besides the role (kz_view_audit, kz_report_csat...)
   def kz_permission_keys
-    PermissionGroup::KEYS.select { |key| kz_allowed?(key) }.map { |key| "kz_#{key}" }
+    keys = PermissionGroup::KEYS.select { |key| kz_allowed?(key) }.map { |key| "kz_#{key}" }
+    keys + PermissionGroup::REPORT_KEYS.select { |key| kz_report_allowed?(key) }.map { |key| "kz_report_#{key}" }
   end
 
   def push_event_data

@@ -32,7 +32,8 @@ class Api::V1::Accounts::PermissionGroupsController < Api::V1::Accounts::BaseCon
 
   def save_group(group)
     ActiveRecord::Base.transaction do
-      group.update!(name: params.require(:name), permissions: Array(params[:permissions]).map(&:to_s).uniq)
+      group.update!(name: params.require(:name), permissions: Array(params[:permissions]).map(&:to_s).uniq,
+                    report_keys: Array(params[:report_keys]).map(&:to_s).uniq)
       assign_members(group) if params.key?(:user_ids)
     end
     members = Current.account.account_users.where(permission_group: group).pluck(:permission_group_id, :user_id)
@@ -50,7 +51,7 @@ class Api::V1::Accounts::PermissionGroupsController < Api::V1::Accounts::BaseCon
   end
 
   def present(group, members)
-    { id: group.id, name: group.name, permissions: group.permissions,
+    { id: group.id, name: group.name, permissions: group.permissions, report_keys: group.report_keys,
       user_ids: members.filter_map { |group_id, user_id| user_id if group_id == group.id } }
   end
 end

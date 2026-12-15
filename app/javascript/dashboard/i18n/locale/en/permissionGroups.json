@@ -24,13 +24,30 @@
       "VIEW_AUDIT": "See the audit",
       "RETURN_TO_QUEUE": "Return conversations",
       "MARK_LOYALTY": "Keep customers",
-      "MONITOR_TEAM": "Monitor their teams"
+      "MONITOR_TEAM": "Monitor their teams",
+      "VIEW_REPORTS": "See reports"
     },
     "HELP": {
       "VIEW_AUDIT": "Opens Settings › Audit (changes and access), which only administrators see today.",
       "RETURN_TO_QUEUE": "May return conversations to the queue, with a reason. Without it, the Return buttons are hidden.",
       "MARK_LOYALTY": "May keep the customer of any conversation they see, so it comes back to the same agent.",
-      "MONITOR_TEAM": "Opens Monitoring with the queues, agents and conversations of their teams."
+      "MONITOR_TEAM": "Opens Monitoring with the queues, agents and conversations of their teams.",
+      "VIEW_REPORTS": "Opens the Reports picked below, which only administrators see today."
+    },
+    "WHICH_REPORTS": "Which reports",
+    "REPORTS": {
+      "OVERVIEW": "Overview",
+      "CONVERSATIONS": "Conversations",
+      "AGENTS": "Agents",
+      "INBOXES": "Inboxes",
+      "TEAMS": "Teams",
+      "LABELS": "Labels",
+      "CSAT": "Satisfaction (CSAT)",
+      "SLA": "SLA",
+      "BOT": "Bot",
+      "PAUSES": "Pauses",
+      "RETURNS": "Returns",
+      "CALLS": "Calls"
     }
   }
 }

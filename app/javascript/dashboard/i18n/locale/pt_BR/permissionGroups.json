@@ -24,13 +24,30 @@
       "VIEW_AUDIT": "Ver auditoria",
       "RETURN_TO_QUEUE": "Devolver atendimento",
       "MARK_LOYALTY": "Fidelizar cliente",
-      "MONITOR_TEAM": "Monitorar o setor"
+      "MONITOR_TEAM": "Monitorar o setor",
+      "VIEW_REPORTS": "Ver relatórios"
     },
     "HELP": {
       "VIEW_AUDIT": "Abre Configurações › Auditoria (alterações e acessos), que hoje só administradores veem.",
       "RETURN_TO_QUEUE": "Pode devolver atendimentos para a fila, com o motivo. Sem isso, os botões Devolver somem.",
       "MARK_LOYALTY": "Pode fidelizar o cliente de qualquer atendimento que vê, para que volte ao mesmo atendente.",
-      "MONITOR_TEAM": "Abre o Monitoramento com as filas, os atendentes e os atendimentos dos times de que faz parte."
+      "MONITOR_TEAM": "Abre o Monitoramento com as filas, os atendentes e os atendimentos dos times de que faz parte.",
+      "VIEW_REPORTS": "Abre os Relatórios escolhidos abaixo, que hoje só administradores veem."
+    },
+    "WHICH_REPORTS": "Quais relatórios",
+    "REPORTS": {
+      "OVERVIEW": "Visão geral",
+      "CONVERSATIONS": "Conversas",
+      "AGENTS": "Agentes",
+      "INBOXES": "Caixas de entrada",
+      "TEAMS": "Times",
+      "LABELS": "Etiquetas",
+      "CSAT": "Satisfação (CSAT)",
+      "SLA": "SLA",
+      "BOT": "Robô",
+      "PAUSES": "Pausas",
+      "RETURNS": "Devoluções",
+      "CALLS": "Ligações"
     }
   }
 }
