@@ -58,6 +58,23 @@ RSpec.describe 'Colleague invitations API', type: :request do
     expect(response).to have_http_status(:ok)
   end
 
+  it 'keeps the accepted conversation in the guest Andamento list, until they leave it' do
+    invitation = invite
+    post "#{mine_url}/#{invitation.id}/accept", headers: colleague.create_new_auth_token, as: :json
+
+    expect(conversation.reload.additional_attributes['invited_agent_ids']).to eq([colleague.id])
+    get "/api/v1/accounts/#{account.id}/conversations", params: { assignee_type: 'me', status: 'open' },
+                                                         headers: colleague.create_new_auth_token, as: :json
+    expect(response.parsed_body['data']['payload'].pluck('id')).to eq([conversation.display_id])
+    expect(response.parsed_body['data']['meta']['mine_count']).to eq(1)
+
+    conversation.conversation_participants.find_by(user_id: colleague.id).destroy!
+    expect(conversation.reload.additional_attributes['invited_agent_ids']).to eq([])
+    get "/api/v1/accounts/#{account.id}/conversations", params: { assignee_type: 'me', status: 'open' },
+                                                         headers: colleague.create_new_auth_token, as: :json
+    expect(response.parsed_body['data']['payload']).to be_empty
+  end
+
   it 'lets the colleague decline, without joining' do
     invitation = invite
 

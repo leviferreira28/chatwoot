@@ -270,6 +270,31 @@ describe('#getters', () => {
       expect(result).toEqual(participantConversations);
     });
   });
+  describe('#getMineChats', () => {
+    it('includes conversations joined as an invited guest', () => {
+      const state = {
+        allConversations: [
+          { id: 1, status: 'open', meta: { assignee: { id: 1 } } },
+          {
+            id: 2,
+            status: 'open',
+            meta: { assignee: { id: 2 } },
+            additional_attributes: { invited_agent_ids: [1] },
+          },
+          { id: 3, status: 'open', meta: { assignee: { id: 2 } } },
+        ],
+      };
+      const rootGetters = { getCurrentUser: { id: 1 } };
+      const result = getters.getMineChats(
+        state,
+        {},
+        {},
+        rootGetters
+      )({ status: 'open' });
+      expect(result.map(chat => chat.id)).toEqual([1, 2]);
+    });
+  });
+
   describe('#getParticipatingChats', () => {
     const conversationList = [
       { id: 1, inbox_id: 2, status: 1, meta: { assignee: { id: 1 } } },

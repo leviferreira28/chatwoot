@@ -103,7 +103,8 @@ class ConversationFinder
   def filter_by_assignee_type
     case @assignee_type
     when 'me'
-      @conversations = @conversations.assigned_to(current_user)
+      # Andamento also lists the conversations the agent joined as a guest by invitation
+      @conversations = @conversations.assigned_to(current_user).or(invited_conversations)
     when 'unassigned'
       @conversations = @conversations.unassigned
     when 'assigned'
@@ -169,12 +170,21 @@ class ConversationFinder
       Arel.sql('COUNT(*) FILTER (WHERE assignee_id IS NULL AND assignee_agent_bot_id IS NULL)'),
       Arel.sql('COUNT(*)')
     )
-    counts || [0, 0, 0]
+    mine_count, unassigned_count, all_count = counts || [0, 0, 0]
+    [mine_count + invited_not_mine_count, unassigned_count, all_count]
+  end
+
+  def invited_conversations
+    @conversations.where(id: Conversation.invited_for(current_user).select(:id))
+  end
+
+  def invited_not_mine_count
+    invited_conversations.where.not(assignee_id: current_user.id).or(invited_conversations.where(assignee_id: nil)).unscope(:order).count
   end
 
   def legacy_count_for_all_conversations
     [
-      @conversations.assigned_to(current_user).count,
+      @conversations.assigned_to(current_user).or(invited_conversations).count,
       @conversations.unassigned.count,
       @conversations.count
     ]

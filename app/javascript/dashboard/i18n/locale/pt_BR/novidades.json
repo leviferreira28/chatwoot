@@ -438,6 +438,10 @@
       "HUBSOFT_OPEN_TICKETS": {
         "TITLE": "Chamados abertos no Suporte",
         "TEXT": "Na aba Suporte do HubSoft, os chamados ganharam a aba Abertos, com a quantidade, listando os atendimentos do serviço que o HubSoft ainda mantém pendentes pelo status do atendimento. O Histórico continua com todos."
+      },
+      "COLLEAGUE_GUEST": {
+        "TITLE": "Convidado em Andamento",
+        "TEXT": "Quem aceita um convite passa a ver a conversa na aba Andamento, com a etiqueta Convidado, mesmo depois de atualizar a página e mesmo sem acesso ao canal; o responsável continua o mesmo. Ao enviar o convite, a janela fecha sozinha."
       }
     },
     "BY_UPDATE": "Por atualização",

@@ -438,6 +438,10 @@
       "HUBSOFT_OPEN_TICKETS": {
         "TITLE": "Open tickets in Support",
         "TEXT": "In the HubSoft Support tab, tickets have a new Open tab with the count, listing the service's tickets HubSoft still keeps pending by their status. History still shows all of them."
+      },
+      "COLLEAGUE_GUEST": {
+        "TITLE": "Guest in In progress",
+        "TEXT": "Whoever accepts an invitation sees the conversation in the In progress tab, tagged Guest, even after reloading and without access to the channel; the responsible agent stays the same. Sending an invitation closes the window."
       }
     },
     "BY_UPDATE": "By update",

@@ -33,6 +33,7 @@ class ConversationParticipant < ApplicationRecord
 
   before_validation :ensure_account_id
   after_commit :invalidate_filtered_unread_count_visibility, on: [:create, :destroy]
+  after_destroy_commit :forget_invited_agent
 
   private
 
@@ -42,6 +43,11 @@ class ConversationParticipant < ApplicationRecord
 
   def ensure_inbox_access
     errors.add(:user, 'must have inbox access') if conversation && conversation.inbox.assignable_agents.exclude?(user)
+  end
+
+  # Leaving the conversation also takes it off the guest's Andamento tab
+  def forget_invited_agent
+    conversation&.remove_invited_agent!(user_id)
   end
 
   def invalidate_filtered_unread_count_visibility

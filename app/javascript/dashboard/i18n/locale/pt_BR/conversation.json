@@ -943,6 +943,8 @@
       "SAVE": "Salvar",
       "SAVED": "Tempo do convite salvo",
       "ERROR": "Não foi possível salvar"
-    }
+    },
+    "GUEST": "Convidado",
+    "GUEST_HINT": "Você entrou nesta conversa como convidado; o responsável continua sendo outro atendente"
   }
 }

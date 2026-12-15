@@ -16,10 +16,15 @@ class Conversations::PermissionFilterService
 
   private
 
+  # Plus the conversations the user joined by accepting a colleague's invitation
   def accessible_conversations
-    return hinted_accessible_conversations if @plan_hint_selective_filter
+    return hinted_accessible_conversations.or(invited_conversations) if @plan_hint_selective_filter
 
-    conversations.where(inbox: user.inboxes.where(account_id: account.id))
+    conversations.where(inbox: user.inboxes.where(account_id: account.id)).or(invited_conversations)
+  end
+
+  def invited_conversations
+    conversations.where(id: Conversation.invited_for(user).select(:id))
   end
 
   # Same rows as accessible_conversations. `inbox_id + 0` keeps the planner from

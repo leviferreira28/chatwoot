@@ -43,11 +43,14 @@ class ColleagueInvitation < ApplicationRecord
 
   after_create_commit :announce
 
+  # The colleague joins as a participant and the conversation keeps them in its invited agents,
+  # so it stays in their Andamento tab (marked as guest) while it is open
   def accept!
     respond!(:accepted) do
       participant = conversation.conversation_participants.find_or_initialize_by(user_id: invitee_id)
       participant.invited = true
       participant.save!
+      conversation.add_invited_agent!(invitee_id)
     end
   end
 

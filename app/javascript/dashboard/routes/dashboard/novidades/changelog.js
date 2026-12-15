@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'COLLEAGUE_GUEST',
+    area: 'SERVICE',
+    date: '2026-12-14',
+    kind: 'feature',
+  },
+  {
     key: 'HUBSOFT_OPEN_TICKETS',
     area: 'HUBSOFT',
     date: '2026-12-14',

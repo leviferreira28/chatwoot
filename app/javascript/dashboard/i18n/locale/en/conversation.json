@@ -957,6 +957,8 @@
       "SAVE": "Save",
       "SAVED": "Invitation time saved",
       "ERROR": "Could not save"
-    }
+    },
+    "GUEST": "Guest",
+    "GUEST_HINT": "You joined this conversation as a guest; another agent remains responsible"
   }
 }

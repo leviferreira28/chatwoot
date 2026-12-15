@@ -92,6 +92,8 @@ const invite = async () => {
     pending.value = data.payload;
     selectedIds.value = [];
     useAlert(t('ADD_COLLEAGUE.SENT', { minutes: minutes.value }));
+    // Sent: nothing left to do here; reopening shows the invitations still waiting
+    dialogRef.value?.close();
   } catch (error) {
     useAlert(t('ADD_COLLEAGUE.ERROR'));
   } finally {

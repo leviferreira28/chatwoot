@@ -63,6 +63,13 @@ const loyaltyMark = computed(
 const callback = computed(() => conversationCallback(props.chat));
 const starred = computed(() => isStarred(props.chat.id));
 const teamName = computed(() => props.chat.meta?.team?.name);
+const currentUser = useMapGetter('getCurrentUser');
+// The current agent joined this conversation as a guest, by accepting an invitation
+const isInvitedGuest = computed(() =>
+  (props.chat.additional_attributes?.invited_agent_ids || []).includes(
+    currentUser.value?.id
+  )
+);
 
 const unreadCount = computed(() => props.chat.unread_count);
 const hasUnread = computed(() => unreadCount.value > 0);
@@ -338,6 +345,14 @@ watch(
         >
           <Icon icon="i-lucide-users" class="size-3 flex-shrink-0" />
           <span class="truncate">{{ teamName }}</span>
+        </span>
+        <span
+          v-if="isInvitedGuest"
+          v-tooltip.top="$t('COLLEAGUE_INVITATIONS.GUEST_HINT')"
+          class="inline-flex items-center flex-shrink-0 gap-0.5 px-1.5 py-px rounded-md bg-n-iris-3 text-n-iris-11 text-xxs font-medium"
+        >
+          <Icon icon="i-lucide-user-plus" class="size-3 flex-shrink-0" />
+          {{ $t('COLLEAGUE_INVITATIONS.GUEST') }}
         </span>
         <span
           v-if="showAssignee && assignee.name"

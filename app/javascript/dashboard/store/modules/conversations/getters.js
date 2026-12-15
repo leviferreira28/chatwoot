@@ -112,8 +112,12 @@ const getters = {
     return _state.allConversations.filter(conversation => {
       const { assignee } = conversation.meta;
       const isAssignedToMe = assignee && assignee.id === currentUserID;
+      // Joined as a guest by accepting a colleague's invitation
+      const isInvited = (
+        conversation.additional_attributes?.invited_agent_ids || []
+      ).includes(currentUserID);
       const shouldFilter = applyPageFilters(conversation, activeFilters);
-      const isChatMine = isAssignedToMe && shouldFilter;
+      const isChatMine = (isAssignedToMe || isInvited) && shouldFilter;
 
       return isChatMine;
     });
