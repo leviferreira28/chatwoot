@@ -537,6 +537,7 @@ pt_BR:
       limit: 'Você pode ter até %{count} pastas'
       owner_only: 'Só quem criou a pasta pode alterar ou excluir'
     queue_return:
+      not_allowed: Seu grupo de permissão não pode devolver atendimentos
       invalid_reason: 'Escreva o motivo da devolução (até 200 caracteres)'
       activity: '↩️ %{agent} devolveu o atendimento para a fila: %{reason}'
       activity_by: '↩️ %{by} devolveu para a fila o atendimento de %{agent}: %{reason}'

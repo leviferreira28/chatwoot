@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'PERMISSION_GROUPS',
+    area: 'TEAM',
+    date: '2026-12-15',
+    kind: 'feature',
+  },
+  {
     key: 'WHATSAPP_NUMBER_CHECK',
     area: 'WHATSAPP',
     date: '2026-12-15',

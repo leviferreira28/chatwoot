@@ -1,4 +1,5 @@
 <script setup>
+import { useKzPermissions } from 'dashboard/composables/useKzPermissions';
 import { computed, ref } from 'vue';
 import { useIntervalFn } from '@vueuse/core';
 import { useI18n } from 'vue-i18n';
@@ -30,6 +31,7 @@ const { t } = useI18n();
 const store = useStore();
 const currentUser = useMapGetter('getCurrentUser');
 const { requestReturn } = useReturnToQueue();
+const { can } = useKzPermissions();
 const { template: greetingTemplate, greetingText } = useStandardGreeting(
   () => props.conversation
 );
@@ -149,6 +151,7 @@ const openForward = () => transferRef.value.open();
     </div>
     <div v-if="isAwaitingAccept && isMine" class="flex items-center gap-2">
       <Button
+        v-if="can('return_to_queue')"
         :label="$t('CONVERSATION_QUEUE.GIVE_BACK')"
         icon="i-lucide-undo-2"
         slate

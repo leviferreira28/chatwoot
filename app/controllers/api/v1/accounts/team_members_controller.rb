@@ -33,17 +33,18 @@ class Api::V1::Accounts::TeamMembersController < Api::V1::Accounts::BaseControll
   private
 
   # Per agent: takes part in the automatic distribution or not, the weight for "por peso",
-  # their own simultaneous limit (blank uses the inbox's) and whether they supervise the team
+  # and their own simultaneous limit (blank uses the team's). Following the team on the
+  # monitor comes from the agent's permission group ("Monitorar setor").
   def update_distribution_settings
     distribution_settings_params.each do |setting|
       @team.team_members.find_by!(user_id: setting[:user_id])
-           .update!(setting.slice(:receives_auto_assignment, :distribution_weight, :assignment_limit, :supervisor))
+           .update!(setting.slice(:receives_auto_assignment, :distribution_weight, :assignment_limit))
     end
   end
 
   def distribution_settings_params
     Array(params[:members]).map do |setting|
-      setting.permit(:user_id, :receives_auto_assignment, :distribution_weight, :assignment_limit, :supervisor)
+      setting.permit(:user_id, :receives_auto_assignment, :distribution_weight, :assignment_limit)
     end
   end
 

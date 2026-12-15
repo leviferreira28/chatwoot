@@ -268,6 +268,7 @@ Rails.application.routes.draw do
           end
           resources :conversation_returns, only: [:index]
           resources :audit_entries, only: [:index]
+          resources :permission_groups, only: [:index, :create, :update, :destroy]
           resources :access_logs, only: [:index]
           resources :agent_pauses, only: [:index, :create] do
             collection do

@@ -1,0 +1,36 @@
+{
+  "PERMISSION_GROUPS": {
+    "SIDEBAR": "Permission groups",
+    "TITLE": "Permission groups",
+    "DESCRIPTION": "What agents in each group may do beyond answering. Administrators may do everything. Agents in no group may return conversations and, when the account allows it, keep their own customers.",
+    "NEW": "New group",
+    "EDIT": "Edit group",
+    "REMOVE": "Delete group",
+    "SAVE": "Save",
+    "NAME": "Group name",
+    "NAME_PLACEHOLDER": "E.g. Supervisor",
+    "NAME_REQUIRED": "Give the group a name",
+    "CAN": "What the group may do",
+    "WHO": "Who is in the group (agents only; one group each)",
+    "IN_OTHER": "(now in {group})",
+    "EMPTY": "No groups yet. Create one to give agents permissions.",
+    "NO_PERMISSIONS": "No extra permissions",
+    "MEMBERS": "Members: {names}",
+    "NO_MEMBERS": "No members",
+    "SAVED": "Group saved",
+    "REMOVED": "Group deleted; its members go back to the defaults",
+    "ERROR": "Could not save the group",
+    "PERMISSIONS": {
+      "VIEW_AUDIT": "See the audit",
+      "RETURN_TO_QUEUE": "Return conversations",
+      "MARK_LOYALTY": "Keep customers",
+      "MONITOR_TEAM": "Monitor their teams"
+    },
+    "HELP": {
+      "VIEW_AUDIT": "Opens Settings › Audit (changes and access), which only administrators see today.",
+      "RETURN_TO_QUEUE": "May return conversations to the queue, with a reason. Without it, the Return buttons are hidden.",
+      "MARK_LOYALTY": "May keep the customer of any conversation they see, so it comes back to the same agent.",
+      "MONITOR_TEAM": "Opens Monitoring with the queues, agents and conversations of their teams."
+    }
+  }
+}

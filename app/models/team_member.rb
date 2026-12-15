@@ -33,7 +33,6 @@ class TeamMember < ApplicationRecord
 
   scope :receiving_auto_assignment, -> { where(receives_auto_assignment: true) }
   # Supervisors follow their team on the live monitor
-  scope :supervisors, -> { where(supervisor: true) }
 
   after_commit :invalidate_filtered_unread_count_visibility, on: [:create, :destroy]
 

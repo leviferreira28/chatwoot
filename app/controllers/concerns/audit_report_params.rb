@@ -1,4 +1,5 @@
-# Period, paging and access of the audit screens: administrators only, up to MAX_RANGE per
+# Period, paging and access of the audit screens: administrators and the permission groups
+# that may see the audit ("Ver auditoria"), up to MAX_RANGE per
 # query, PER_PAGE rows a page and up to EXPORT_LIMIT rows for the CSV export
 module AuditReportParams
   extend ActiveSupport::Concern
@@ -9,11 +10,15 @@ module AuditReportParams
   EXPORT_LIMIT = 5000
 
   included do
-    before_action :check_admin_authorization?
+    before_action :check_audit_access
     before_action :validate_report_range
   end
 
   private
+
+  def check_audit_access
+    raise Pundit::NotAuthorizedError unless Current.account_user&.kz_allowed?('view_audit')
+  end
 
   def render_page(scope)
     limit = params[:export].present? ? EXPORT_LIMIT : PER_PAGE

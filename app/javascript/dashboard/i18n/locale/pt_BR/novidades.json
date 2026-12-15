@@ -470,6 +470,10 @@
       "WHATSAPP_NUMBER_CHECK": {
         "TITLE": "Confere se o número tem WhatsApp",
         "TEXT": "Em Nova conversa, nos canais por QR Code (Zapo, Evolution Go e Evolution API), o KzChat pergunta ao WhatsApp se o número existe antes de abrir a conversa. Se não tiver WhatsApp, avisa e não cria a conversa. Se o WhatsApp não responder, segue normalmente."
+      },
+      "PERMISSION_GROUPS": {
+        "TITLE": "Grupos de permissão",
+        "TEXT": "Em Configurações › Grupos de permissão você cria grupos e escolhe o que cada um pode fazer: ver a auditoria, devolver atendimentos, fidelizar clientes e monitorar o setor. Cada agente fica em um grupo. O antigo marcador \"Supervisor\" do time virou o grupo \"Supervisor\", com Monitorar o setor e Devolver."
       }
     },
     "BY_UPDATE": "Por atualização",

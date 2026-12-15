@@ -403,7 +403,8 @@
       "appearance": "Appearance",
       "transcription": "Transcription",
       "whatsapp_session": "WhatsApp sessions",
-      "conversation": "Conversations"
+      "conversation": "Conversations",
+      "permission_group": "Permission groups"
     },
     "ACCESS": {
       "EMAIL": "Email",

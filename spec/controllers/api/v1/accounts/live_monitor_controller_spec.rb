@@ -12,7 +12,9 @@ RSpec.describe 'Live monitor API', type: :request do
   let(:url) { "/api/v1/accounts/#{account.id}/live_monitor" }
 
   before do
-    create(:team_member, team: support, user: supervisor, supervisor: true)
+    group = create(:permission_group, account: account, permissions: %w[monitor_team])
+    account.account_users.find_by(user: supervisor).update!(permission_group: group)
+    create(:team_member, team: support, user: supervisor)
     create(:team_member, team: support, user: agent)
     create(:team_member, team: sales, user: outsider)
   end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_14_211528) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_15_155708) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -109,10 +109,12 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_14_211528) do
     t.bigint "agent_capacity_policy_id"
     t.boolean "accepts_conversations", default: true, null: false
     t.boolean "accepts_calls", default: true, null: false
+    t.bigint "permission_group_id"
     t.index ["account_id", "user_id"], name: "uniq_user_id_per_account_id", unique: true
     t.index ["account_id"], name: "index_account_users_on_account_id"
     t.index ["agent_capacity_policy_id"], name: "index_account_users_on_agent_capacity_policy_id"
     t.index ["custom_role_id"], name: "index_account_users_on_custom_role_id"
+    t.index ["permission_group_id"], name: "index_account_users_on_permission_group_id"
     t.index ["user_id"], name: "index_account_users_on_user_id"
   end
 
@@ -1913,6 +1915,15 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_14_211528) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_pause_reasons_on_account_id"
+  end
+
+  create_table "permission_groups", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.jsonb "permissions", default: [], null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "name"], name: "index_permission_groups_on_account_id_and_name", unique: true
   end
 
   create_table "platform_app_permissibles", force: :cascade do |t|

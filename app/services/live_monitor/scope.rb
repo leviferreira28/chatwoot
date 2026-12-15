@@ -1,6 +1,6 @@
 # What a supervisor follows on the live monitor. Administrators see the whole account; an
-# agent marked as supervisor of a team sees that team's queue, its members and the open
-# conversations of the team or held by those members.
+# agent whose permission group has "Monitorar setor" sees the queues of their own teams,
+# their members and the open conversations of those teams or held by those members.
 class LiveMonitor::Scope
   attr_reader :account
 
@@ -21,8 +21,13 @@ class LiveMonitor::Scope
     administrator? ? account.teams : account.teams.where(id: team_ids)
   end
 
+  # The teams of an agent whose permission group may follow them ("Monitorar setor")
   def team_ids
-    @team_ids ||= TeamMember.supervisors.joins(:team).where(user_id: @account_user.user_id, teams: { account_id: account.id }).pluck(:team_id)
+    @team_ids ||= if @account_user.kz_allowed?('monitor_team')
+                    TeamMember.joins(:team).where(user_id: @account_user.user_id, teams: { account_id: account.id }).pluck(:team_id)
+                  else
+                    []
+                  end
   end
 
   def agent_ids

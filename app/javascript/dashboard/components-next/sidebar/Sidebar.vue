@@ -176,7 +176,7 @@ const {
 const { sidebarStyle: appearanceSidebarStyle } = useAccountAppearance();
 const { isAdmin } = useAdmin();
 const currentUser = useMapGetter('getCurrentUser');
-// Supervisors of a team open the live monitor for their teams
+// Agents whose permission group has "Monitorar setor" open the live monitor for their teams
 const isTeamSupervisor = computed(
   () =>
     !!currentUser.value?.accounts?.find(
@@ -1086,6 +1086,12 @@ const menuItems = computed(() => {
         label: t('KZ_AUDIT.TITLE'),
         icon: 'i-lucide-file-search',
         to: accountScopedRoute('kz_audit_index'),
+      },
+      {
+        name: 'Settings Permission Groups',
+        label: t('PERMISSION_GROUPS.SIDEBAR'),
+        icon: 'i-lucide-shield-check',
+        to: accountScopedRoute('permission_groups_index'),
       },
       {
         name: 'Settings Custom Roles',

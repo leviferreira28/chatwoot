@@ -41,9 +41,10 @@ json.accounts do
     json.partial! 'enterprise/api/v1/models/account_billing', account: account if ChatwootApp.enterprise?
     json.active_at account_user.active_at
     json.role account_user.role
-    json.permissions account_user.permissions
-    # Supervises a team: opens the live monitor for that team (administrators see everything)
-    json.team_supervisor account_user.team_supervisor?
+    json.permissions account_user.permissions + account_user.kz_permission_keys
+    json.permission_group_id account_user.permission_group_id
+    # Follows their teams on the live monitor (administrators see everything)
+    json.team_supervisor account_user.kz_allowed?('monitor_team')
     # the actual availability user has configured
     json.availability account_user.availability
     # availability derived from presence

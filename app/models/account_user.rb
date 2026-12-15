@@ -36,6 +36,7 @@ class AccountUser < ApplicationRecord
   belongs_to :account
   belongs_to :user
   belongs_to :inviter, class_name: 'User', optional: true
+  belongs_to :permission_group, optional: true
 
   enum :role, { agent: 0, administrator: 1 }
   enum :availability, { online: 0, offline: 1, busy: 2 }
@@ -68,8 +69,23 @@ class AccountUser < ApplicationRecord
     administrator? ? ['administrator'] : ['agent']
   end
 
-  def team_supervisor?
-    TeamMember.supervisors.joins(:team).exists?(user_id: user_id, teams: { account_id: account_id })
+  # "Grupos de permissão": administrators may do everything; an agent in a group, what the
+  # group allows; an agent in no group keeps the defaults: return conversations to the
+  # queue, and keep customers only when the account lets agents do it
+  def kz_allowed?(key)
+    return true if administrator?
+    return permission_group.allows?(key) if permission_group
+
+    case key
+    when 'return_to_queue' then true
+    when 'mark_loyalty' then account.agents_mark_loyalty == true
+    else false
+    end
+  end
+
+  # What the dashboard's route guards read besides the role (kz_view_audit and the others)
+  def kz_permission_keys
+    PermissionGroup::KEYS.select { |key| kz_allowed?(key) }.map { |key| "kz_#{key}" }
   end
 
   def push_event_data

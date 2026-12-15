@@ -1,4 +1,5 @@
 <script setup>
+import { useKzPermissions } from 'dashboard/composables/useKzPermissions';
 import { computed, onUnmounted, ref } from 'vue';
 import { useToggle } from '@vueuse/core';
 import { useStore } from 'vuex';
@@ -34,6 +35,7 @@ const folderPickerRef = ref(null);
 const currentChat = computed(() => store.getters.getSelectedChat);
 const currentUserId = computed(() => store.getters.getCurrentUserID);
 const { startTour } = useGuidedTour();
+const { can } = useKzPermissions();
 const { canMark, isMarked, toggleLoyalty } = useCustomerLoyalty(currentChat);
 
 const assignToMe = async () => {
@@ -77,7 +79,7 @@ const toolMenuItems = computed(() => {
       )
     );
   }
-  if (isOpen && assigneeId) {
+  if (isOpen && assigneeId && can('return_to_queue')) {
     items.push(
       item(
         'i-lucide-undo-2',

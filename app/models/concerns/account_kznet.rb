@@ -31,6 +31,7 @@ module AccountKznet
     has_many :conversation_folders, dependent: :destroy_async
     has_many :appointments, dependent: :destroy_async
     has_many :colleague_invitations, dependent: :destroy_async
+    has_many :permission_groups, dependent: :destroy_async
     has_one :appearance, class_name: 'AccountAppearance', dependent: :destroy_async
     has_one :voip_setting, class_name: 'AccountVoipSetting', dependent: :destroy_async
     has_one :hubsoft_setting, class_name: 'AccountHubsoftSetting', dependent: :destroy_async

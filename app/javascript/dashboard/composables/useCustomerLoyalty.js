@@ -4,18 +4,21 @@ import { useAlert } from 'dashboard/composables';
 import { useStore } from 'dashboard/composables/store';
 import { useAdmin } from 'dashboard/composables/useAdmin';
 import { useAccount } from 'dashboard/composables/useAccount';
+import { useKzPermissions } from 'dashboard/composables/useKzPermissions';
 import ConversationToolsAPI from 'dashboard/api/conversationTools';
 
 export const LOYALTY_MARK_KEY = 'loyalty_mark';
 
 // "Fidelizar cliente" (carteirização) in the conversation's ⋮ menu: with the account's loyalty
-// period set, administrators, and the conversation's agent when the account allows it, mark the
-// customer to be kept for that agent when the conversation closes.
+// period set, administrators, agents whose permission group has "Fidelizar", and (with no group)
+// the conversation's agent when the account allows it, mark the customer to be kept for that
+// agent when the conversation closes.
 export function useCustomerLoyalty(conversation) {
   const { t } = useI18n();
   const store = useStore();
   const { isAdmin } = useAdmin();
   const { currentAccount } = useAccount();
+  const { can, hasGroup } = useKzPermissions();
   const currentUserId = computed(() => store.getters.getCurrentUserID);
 
   const loyaltyDays = computed(
@@ -33,6 +36,8 @@ export function useCustomerLoyalty(conversation) {
       return false;
     }
     if (isAdmin.value) return true;
+    // A permission group with "Fidelizar" keeps any customer
+    if (hasGroup.value) return can('mark_loyalty');
     return (
       currentAccount.value?.settings?.agents_mark_loyalty === true &&
       assigneeId === currentUserId.value

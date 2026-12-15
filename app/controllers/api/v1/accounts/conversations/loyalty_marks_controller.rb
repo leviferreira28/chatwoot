@@ -1,5 +1,6 @@
 # "Fidelizar cliente": marks the customer to be kept for the conversation's agent when it
-# closes. Needs the account's loyalty period; agents need the account to allow it.
+# closes. Needs the account's loyalty period; agents need the account to allow it, or a
+# permission group with "Fidelizar".
 class Api::V1::Accounts::Conversations::LoyaltyMarksController < Api::V1::Accounts::Conversations::BaseController
   before_action :ensure_allowed
 
@@ -22,7 +23,11 @@ class Api::V1::Accounts::Conversations::LoyaltyMarksController < Api::V1::Accoun
   def ensure_allowed
     return render_could_not_create_error(I18n.t('conversations.loyalty.disabled')) if Current.account.loyalty_days.blank?
     return if Current.account_user.administrator?
-    return if Current.account.agents_mark_loyalty == true && @conversation.assignee_id == Current.user.id
+    # A permission group with "Fidelizar" keeps any customer; with no group, agents keep
+    # their own customers when the account lets them
+    return if Current.account_user.permission_group&.allows?('mark_loyalty')
+    return if Current.account_user.permission_group.nil? && Current.account_user.kz_allowed?('mark_loyalty') &&
+              @conversation.assignee_id == Current.user.id
 
     render_could_not_create_error(I18n.t('conversations.loyalty.not_allowed'))
   end

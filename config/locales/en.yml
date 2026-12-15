@@ -462,6 +462,7 @@ en:
       limit: 'You can have up to %{count} folders'
       owner_only: 'Only whoever created the folder can change or delete it'
     queue_return:
+      not_allowed: Your permission group can't return conversations to the queue
       invalid_reason: 'Write the reason for returning it (up to 200 characters)'
       activity: '↩️ %{agent} returned the conversation to the queue: %{reason}'
       activity_by: '↩️ %{by} returned %{agent}''s conversation to the queue: %{reason}'

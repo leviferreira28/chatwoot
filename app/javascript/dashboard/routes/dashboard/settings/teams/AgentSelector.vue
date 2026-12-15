@@ -30,7 +30,7 @@ const props = defineProps({
     type: String,
     default: '',
   },
-  // { [agentId]: { receives_auto_assignment, distribution_weight, assignment_limit, supervisor } }; when
+  // { [agentId]: { receives_auto_assignment, distribution_weight, assignment_limit } }; when
   // given, each selected agent shows whether they take part in the automatic distribution,
   // their weight for the "Por peso" mode and their own simultaneous limit (blank: the inbox's)
   distributionSettings: {
@@ -99,7 +99,6 @@ const headers = computed(() => [
         t('TEAMS_SETTINGS.AGENTS.RECEIVES_AUTO_ASSIGNMENT'),
         t('TEAMS_SETTINGS.AGENTS.DISTRIBUTION_WEIGHT'),
         t('TEAMS_SETTINGS.AGENTS.ASSIGNMENT_LIMIT'),
-        t('TEAMS_SETTINGS.AGENTS.SUPERVISOR'),
       ]
     : []),
 ]);
@@ -123,11 +122,6 @@ const setWeight = (agentId, event) => {
   );
   event.target.value = weight;
   props.updateDistributionSetting(agentId, { distribution_weight: weight });
-};
-
-// A supervisor follows the team on the live monitor
-const setSupervisor = (agentId, value) => {
-  props.updateDistributionSetting(agentId, { supervisor: value });
 };
 
 // Blank keeps the inbox's limit
@@ -218,13 +212,6 @@ const setLimit = (agentId, event) => {
                 "
                 :value="settingFor(agent.id).assignment_limit ?? ''"
                 @change="event => setLimit(agent.id, event)"
-              />
-            </BaseTableCell>
-            <BaseTableCell class="w-28">
-              <Switch
-                v-if="isAgentSelected(agent.id)"
-                :model-value="!!settingFor(agent.id).supervisor"
-                @update:model-value="value => setSupervisor(agent.id, value)"
               />
             </BaseTableCell>
           </template>

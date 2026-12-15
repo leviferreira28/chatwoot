@@ -2,7 +2,7 @@ import { frontendURL } from '../../../../helper/URLHelper';
 import SettingsWrapper from '../SettingsWrapper.vue';
 import KzAuditIndex from './Index.vue';
 
-// "Auditoria": administrators only (a permission of its own comes with the permission groups)
+// "Auditoria": administrators and the permission groups with "Ver auditoria"
 export default {
   routes: [
     {
@@ -14,7 +14,7 @@ export default {
           name: 'kz_audit_index',
           component: KzAuditIndex,
           meta: {
-            permissions: ['administrator'],
+            permissions: ['administrator', 'kz_view_audit'],
           },
         },
       ],

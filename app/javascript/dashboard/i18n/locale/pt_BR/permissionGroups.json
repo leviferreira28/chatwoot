@@ -1,0 +1,36 @@
+{
+  "PERMISSION_GROUPS": {
+    "SIDEBAR": "Grupos de permissão",
+    "TITLE": "Grupos de permissão",
+    "DESCRIPTION": "O que os atendentes de cada grupo podem fazer além de atender. Administradores podem tudo. Quem não está em nenhum grupo pode devolver atendimentos e, se a conta permitir, fidelizar os próprios clientes.",
+    "NEW": "Novo grupo",
+    "EDIT": "Editar grupo",
+    "REMOVE": "Excluir grupo",
+    "SAVE": "Salvar",
+    "NAME": "Nome do grupo",
+    "NAME_PLACEHOLDER": "Ex.: Supervisor",
+    "NAME_REQUIRED": "Dê um nome ao grupo",
+    "CAN": "O que o grupo pode fazer",
+    "WHO": "Quem está no grupo (só agentes; cada um fica em um grupo)",
+    "IN_OTHER": "(hoje em {group})",
+    "EMPTY": "Nenhum grupo ainda. Crie um para dar permissões aos atendentes.",
+    "NO_PERMISSIONS": "Sem permissões extras",
+    "MEMBERS": "Membros: {names}",
+    "NO_MEMBERS": "Sem membros",
+    "SAVED": "Grupo salvo",
+    "REMOVED": "Grupo excluído; os membros voltam ao padrão",
+    "ERROR": "Não foi possível salvar o grupo",
+    "PERMISSIONS": {
+      "VIEW_AUDIT": "Ver auditoria",
+      "RETURN_TO_QUEUE": "Devolver atendimento",
+      "MARK_LOYALTY": "Fidelizar cliente",
+      "MONITOR_TEAM": "Monitorar o setor"
+    },
+    "HELP": {
+      "VIEW_AUDIT": "Abre Configurações › Auditoria (alterações e acessos), que hoje só administradores veem.",
+      "RETURN_TO_QUEUE": "Pode devolver atendimentos para a fila, com o motivo. Sem isso, os botões Devolver somem.",
+      "MARK_LOYALTY": "Pode fidelizar o cliente de qualquer atendimento que vê, para que volte ao mesmo atendente.",
+      "MONITOR_TEAM": "Abre o Monitoramento com as filas, os atendentes e os atendimentos dos times de que faz parte."
+    }
+  }
+}

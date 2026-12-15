@@ -1,4 +1,5 @@
 <script setup>
+import { useKzPermissions } from 'dashboard/composables/useKzPermissions';
 import { computed, ref } from 'vue';
 import SoftphoneCallButton from 'dashboard/components-next/softphone/SoftphoneCallButton.vue';
 import TransferConversationDialog from '../TransferConversationDialog.vue';
@@ -21,8 +22,13 @@ const showSearch = ref(false);
 const isOpen = computed(() => props.conversation.status !== 'resolved');
 const { returnToQueue } = useConversationQueueActions();
 // Same rule as the ⋮ menu: an open conversation someone is handling
+const { can } = useKzPermissions();
+// "Devolver" also depends on the agent's permission group
 const canReturn = computed(
-  () => isOpen.value && Boolean(props.conversation.meta?.assignee)
+  () =>
+    isOpen.value &&
+    Boolean(props.conversation.meta?.assignee) &&
+    can('return_to_queue')
 );
 // "Pôr em espera": opens the hold dialog; while on hold the header shows the resume chip
 const canHold = computed(

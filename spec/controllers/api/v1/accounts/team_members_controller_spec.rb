@@ -170,20 +170,6 @@ RSpec.describe 'Team Members API', type: :request do
         expect(listed[user_ids.last]).to include('receives_auto_assignment' => true, 'distribution_weight' => 3)
       end
 
-      it 'marks the team supervisors' do
-        user_ids = (1..2).map { create(:user, account: account, role: :agent).id }
-        members = [{ user_id: user_ids.first, supervisor: true }, { user_id: user_ids.last, supervisor: false }]
-
-        patch "/api/v1/accounts/#{account.id}/teams/#{team.id}/team_members",
-              params: { user_ids: user_ids, members: members },
-              headers: administrator.create_new_auth_token,
-              as: :json
-
-        expect(response).to have_http_status(:success)
-        expect(team.team_members.supervisors.pluck(:user_id)).to eq([user_ids.first])
-        expect(AccountUser.find_by(account: account, user_id: user_ids.first)).to be_team_supervisor
-      end
-
       it 'ignores the user ids when its not a valid account user id' do
         params = { user_ids: [agent_2.id] }
 
