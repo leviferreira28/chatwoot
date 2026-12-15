@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'EVOLUTION_REACTIONS',
+    area: 'WHATSAPP',
+    date: '2026-12-15',
+    kind: 'feature',
+  },
+  {
     key: 'FIX_MONITOR_MARKDOWN',
     area: 'TEAM',
     date: '2026-12-15',

@@ -23,6 +23,16 @@ describe WhatsappQr::EvolutionApiClient do
     expect(event.message[:media]).to include(file_type: :image, base64: 'anBn', mime_type: 'image/jpeg', filename: start_with('BAE5.'))
   end
 
+  it "reads a customer's reaction, empty when taken back" do
+    event = client.parse_event(
+      'event' => 'messages.upsert',
+      'data' => { 'key' => { 'id' => 'BAE6', 'remoteJid' => '5575999990000@s.whatsapp.net', 'fromMe' => false },
+                  'message' => { 'reactionMessage' => { 'key' => { 'id' => 'BAE5' }, 'text' => '' } } }
+    )
+
+    expect(event.message[:reaction]).to eq(emoji: '', target_id: 'BAE5')
+  end
+
   it 'ignores groups and follows the connection state' do
     group = client.parse_event('event' => 'messages.upsert', 'data' => { 'key' => { 'remoteJid' => '1203@g.us' } })
     expect(group.kind).to eq(:ignored)

@@ -98,7 +98,17 @@ class WhatsappQr::Client
     media_key = MEDIA_MESSAGES.keys.find { |key| message[key].present? }
     media = message[media_key] || {}
     text = message['conversation'].presence || message.dig('extendedTextMessage', 'text').presence || media['caption'].presence
-    { text: text, media: media_key && parsed_media(message, media, MEDIA_MESSAGES[media_key], id) }
+    { text: text, media: media_key && parsed_media(message, media, MEDIA_MESSAGES[media_key], id), reaction: parsed_reaction(message) }
+  end
+
+  # A customer's reaction: the emoji (empty when they take it back) and the message it points
+  # at. Evolution API (Baileys) names the key's id "id"; Evolution Go (whatsmeow) "ID".
+  def parsed_reaction(message)
+    reaction = message['reactionMessage']
+    return if reaction.blank?
+
+    key = reaction['key'] || {}
+    { emoji: reaction['text'].to_s, target_id: key['id'].presence || key['ID'] }
   end
 
   def parsed_media(message, media, file_type, id)

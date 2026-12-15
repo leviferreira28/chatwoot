@@ -458,6 +458,10 @@
       "FIX_MONITOR_MARKDOWN": {
         "TITLE": "Monitoring without asterisks",
         "TEXT": "In Monitoring, the cards' last message and the watch window showed the formatting asterisks (**Levi:**). Now they show as in the conversation, in bold."
+      },
+      "EVOLUTION_REACTIONS": {
+        "TITLE": "Customer reactions on Evolution",
+        "TEXT": "Customer reactions (👍❤️) now also show on Evolution Go and Evolution API channels, as they already did on official WhatsApp and Zapo."
       }
     },
     "BY_UPDATE": "By update",

@@ -458,6 +458,10 @@
       "FIX_MONITOR_MARKDOWN": {
         "TITLE": "Monitoramento sem asteriscos",
         "TEXT": "No Monitoramento, a última mensagem dos cards e a janela de acompanhar mostravam os asteriscos da formatação (**Levi:**). Agora aparecem como na conversa, com o negrito."
+      },
+      "EVOLUTION_REACTIONS": {
+        "TITLE": "Reações dos clientes no Evolution",
+        "TEXT": "As reações dos clientes (👍❤️) agora aparecem também nos canais Evolution Go e Evolution API, como já acontecia no WhatsApp oficial e no Zapo."
       }
     },
     "BY_UPDATE": "Por atualização",

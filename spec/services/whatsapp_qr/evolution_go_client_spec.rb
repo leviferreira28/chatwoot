@@ -24,6 +24,16 @@ describe WhatsappQr::EvolutionGoClient do
     expect(event.message[:media]).to include(file_type: :audio, base64: 'b2dn', mime_type: 'audio/ogg')
   end
 
+  it "reads a customer's reaction and the message it points at" do
+    event = client.parse_event(
+      'event' => 'Message',
+      'data' => { 'Info' => { 'ID' => 'XYZ2', 'Chat' => '5575999990000@s.whatsapp.net', 'IsFromMe' => false },
+                  'Message' => { 'reactionMessage' => { 'key' => { 'ID' => '3EB0OUT' }, 'text' => '👍' } } }
+    )
+
+    expect(event.message[:reaction]).to eq(emoji: '👍', target_id: '3EB0OUT')
+  end
+
   it 'ignores group messages and reads the session number when it pairs' do
     expect(client.parse_event('event' => 'Message', 'data' => { 'Info' => { 'IsGroup' => true } }).kind).to eq(:ignored)
 
