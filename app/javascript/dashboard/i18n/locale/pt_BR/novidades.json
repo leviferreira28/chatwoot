@@ -514,6 +514,10 @@
       "HCAPTCHA_PAGE": {
         "TITLE": "Página do \"Sou humano\" no Super Admin",
         "TEXT": "As chaves do hCaptcha, que ligam o \"Sou humano\" no login, agora têm página própria: Super Admin › Configurações › Login (hCaptcha)."
+      },
+      "FIX_CAPTCHA_LOCKOUT": {
+        "TITLE": "Login não trava mais com o \"Sou humano\" pela metade",
+        "TEXT": "Com só a chave secreta do hCaptcha cadastrada, o login pedia o \"Sou humano\" sem mostrar o quadradinho e ninguém entrava. Agora ele só é exigido com as duas chaves."
       }
     },
     "BY_UPDATE": "Por atualização",

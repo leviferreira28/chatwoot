@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'FIX_CAPTCHA_LOCKOUT',
+    area: 'SERVICE',
+    date: '2026-12-15',
+    kind: 'fix',
+  },
+  {
     key: 'HCAPTCHA_PAGE',
     area: 'SERVICE',
     date: '2026-12-15',

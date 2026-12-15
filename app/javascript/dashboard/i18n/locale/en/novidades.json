@@ -514,6 +514,10 @@
       "HCAPTCHA_PAGE": {
         "TITLE": "\"I am human\" page in Super Admin",
         "TEXT": "The hCaptcha keys for the login check now have their own page: Super Admin › Settings › Login (hCaptcha)."
+      },
+      "FIX_CAPTCHA_LOCKOUT": {
+        "TITLE": "Login no longer locks with half the captcha set",
+        "TEXT": "With only the hCaptcha secret key set, nobody could sign in. Now both keys are needed."
       }
     },
     "BY_UPDATE": "By update",

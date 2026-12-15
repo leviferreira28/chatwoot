@@ -25,8 +25,11 @@ RSpec.describe DeviseOverrides::SessionsController, type: :controller do
 
       context 'when the human check is on' do
         before do
+          create(:installation_config, { name: 'HCAPTCHA_SITE_KEY', value: 'hcaptcha_site_key' })
           create(:installation_config, { name: 'HCAPTCHA_SERVER_KEY', value: 'hcaptcha_server_key' })
         end
+
+        after { GlobalConfig.clear_cache }
 
         it 'refuses the login without a solved captcha' do
           post :create, params: { email: user.email, password: 'Test@123456' }
@@ -45,6 +48,16 @@ RSpec.describe DeviseOverrides::SessionsController, type: :controller do
           expect(response).to have_http_status(:success)
           expect(Rails.cache).to have_received(:write).with(a_string_starting_with('login_captcha_verified:'), true, expires_in: 5.minutes)
         end
+      end
+
+      it "doesn't lock everyone out when only the secret key is set, since the login page has no box to show" do
+        create(:installation_config, { name: 'HCAPTCHA_SERVER_KEY', value: 'hcaptcha_server_key' })
+
+        post :create, params: { email: user.email, password: 'Test@123456' }
+
+        expect(response).to have_http_status(:success)
+      ensure
+        GlobalConfig.clear_cache
       end
 
       it 'authenticates with valid credentials supplied as request headers' do

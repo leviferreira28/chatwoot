@@ -1,6 +1,7 @@
 # "Sou humano" on the password login: with the hCaptcha keys set (HCAPTCHA_SITE_KEY and
 # HCAPTCHA_SERVER_KEY), the first password step needs a solved captcha; without them the
-# login works as before. The MFA and SSO steps that follow don't ask again. hCaptcha checks
+# login works as before. Only the secret key, with no site key, would lock everyone out (the
+# login page shows the box only with the site key), so the check needs both. The MFA and SSO steps that follow don't ask again. hCaptcha checks
 # a token only once, so a verified token is remembered for a few minutes: the session-limit
 # retry of the same login sends it again.
 module LoginCaptchaGuard
@@ -17,6 +18,8 @@ module LoginCaptchaGuard
   end
 
   def login_captcha_verified?
+    return true if GlobalConfig.get_value('HCAPTCHA_SITE_KEY').blank?
+
     token = params[:h_captcha_client_response].to_s
     cache_key = "login_captcha_verified:#{Digest::SHA256.hexdigest(token)}"
     return true if token.present? && Rails.cache.read(cache_key)
