@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import { useMessageFormatter } from 'shared/composables/useMessageFormatter';
 import {
   LONG_WAIT_MINUTES,
   formatMinutes,
@@ -34,6 +35,11 @@ const waitMinutes = computed(() =>
   minutesSince(props.conversation.waiting_since, props.now)
 );
 const lastMessage = computed(() => props.conversation.last_message);
+// Like the chat list: the formatting marks (**bold**, _italic_) don't show as text
+const { getPlainText } = useMessageFormatter();
+const lastMessageText = computed(() =>
+  getPlainText(lastMessage.value?.content || '').trim()
+);
 </script>
 
 <template>
@@ -90,7 +96,7 @@ const lastMessage = computed(() => props.conversation.last_message);
           />
           <span class="truncate">
             {{
-              lastMessage.content ||
+              lastMessageText ||
               $t('SUPERVISION.WATCH.ATTACHMENT', {
                 type: lastMessage.attachment_type,
               })

@@ -462,6 +462,10 @@
       "FIX_DUPLICATE_PAUSE": {
         "TITLE": "Pausar não aparece mais duas vezes",
         "TEXT": "No menu da sua foto, no canto superior, \"Pausar atendimento\" aparecia duas vezes. Agora aparece uma só, junto da disponibilidade."
+      },
+      "FIX_MONITOR_MARKDOWN": {
+        "TITLE": "Monitoramento sem asteriscos",
+        "TEXT": "No Monitoramento, a última mensagem dos cards e a janela de acompanhar mostravam os asteriscos da formatação (**Levi:**). Agora aparecem como na conversa, com o negrito."
       }
     },
     "BY_UPDATE": "Por atualização",

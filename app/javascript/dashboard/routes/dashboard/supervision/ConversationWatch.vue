@@ -8,6 +8,7 @@ import fromUnixTime from 'date-fns/fromUnixTime';
 import { useAlert } from 'dashboard/composables';
 import { useMapGetter } from 'dashboard/composables/store';
 import LiveMonitorAPI from 'dashboard/api/liveMonitor';
+import { useMessageFormatter } from 'shared/composables/useMessageFormatter';
 import Button from 'dashboard/components-next/button/Button.vue';
 
 // Read-only view of one conversation for the supervisor, refreshed every few seconds,
@@ -37,6 +38,8 @@ const MESSAGES_REFRESH_MS = 4000;
 const TIME_FORMAT = 'dd/MM HH:mm';
 const MESSAGE_TYPES = { INCOMING: 0, OUTGOING: 1, ACTIVITY: 2 };
 
+// Messages as the agents see them: **bold** and _italic_ formatted, not as marks
+const { formatMessage } = useMessageFormatter();
 const { t } = useI18n();
 const route = useRoute();
 const currentUserId = useMapGetter('getCurrentUserID');
@@ -214,12 +217,13 @@ useIntervalFn(() => {
               · {{ $t('SUPERVISION.WATCH.PRIVATE_NOTE') }}
             </template>
           </span>
-          <p
+          <div
             v-if="message.content"
-            class="mb-0 text-body-main text-n-slate-12 whitespace-pre-wrap break-words"
-          >
-            {{ message.content }}
-          </p>
+            v-dompurify-html="
+              formatMessage(message.content, false, message.private)
+            "
+            class="text-body-main text-n-slate-12 break-words [&_p]:mb-0"
+          />
           <a
             v-for="attachment in message.attachments"
             :key="attachment.id"

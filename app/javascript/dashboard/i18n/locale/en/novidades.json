@@ -462,6 +462,10 @@
       "FIX_DUPLICATE_PAUSE": {
         "TITLE": "Pause no longer shows twice",
         "TEXT": "In the menu under your photo at the top, \"Pause\" showed twice. Now it shows once, next to your availability."
+      },
+      "FIX_MONITOR_MARKDOWN": {
+        "TITLE": "Monitoring without asterisks",
+        "TEXT": "In Monitoring, the cards' last message and the watch window showed the formatting asterisks (**Levi:**). Now they show as in the conversation, in bold."
       }
     },
     "BY_UPDATE": "By update",
