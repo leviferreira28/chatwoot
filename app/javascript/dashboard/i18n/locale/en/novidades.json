@@ -429,7 +429,7 @@
       },
       "TEAM_DISTRIBUTION": {
         "TITLE": "Automatic distribution in the team settings",
-        "TEXT": "As in Opa! Suite, automatic distribution now lives in each team (Teams › distribution icon): turn it on or off there and set the format, simultaneous limit, time to start and conversations in a row. The limit adds up the agent's conversations in every team and the smallest applies. The channel keeps only the default team for conversations with no team and the \"Distribute conversations with no team\" switch. Teams started with the rules of the channel where most of their conversations are. When a bot (n8n) hands over, a conversation with no team waits 15 seconds before going to the default team, so the bot can set the right team."
+        "TEXT": "As in Opa! Suite, automatic distribution now lives in each team (Teams › distribution icon): turn it on or off there and set the format, simultaneous limit, time to start and conversations in a row. The limit adds up the agent's conversations in every team and the smallest applies. The channel keeps only the default team for conversations with no team and the \"Distribute conversations with no team\" switch. Teams started with the rules of the channel where most of their conversations are."
       },
       "PROTOCOL_CLICK_COPY": {
         "TITLE": "Protocol: copy and send in one block",

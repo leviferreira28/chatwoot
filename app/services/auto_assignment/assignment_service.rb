@@ -1,8 +1,6 @@
 class AutoAssignment::AssignmentService
   include AutoAssignment::ConversationAgentFilters
 
-  DEFAULT_TEAM_GRACE = 15.seconds
-
   pattr_initialize [:inbox!]
 
   def perform_bulk_assignment(limit: 100)
@@ -16,7 +14,6 @@ class AutoAssignment::AssignmentService
     conversations.each do |conversation|
       assigned_count += 1 if perform_for_conversation(conversation)
     end
-    retry_after_default_team_grace if @waiting_for_team
     assigned_count
   end
 
@@ -25,7 +22,7 @@ class AutoAssignment::AssignmentService
   def perform_for_conversation(conversation)
     return false unless assignable?(conversation)
 
-    return false unless adopt_default_team(conversation)
+    adopt_default_team(conversation)
     return false unless distributes?(conversation)
 
     agent = find_available_agent(conversation)
@@ -106,23 +103,12 @@ class AutoAssignment::AssignmentService
   # A conversation that arrives with no team goes to the inbox's default team, whose rules
   # then distribute it. The team is saved together with the agent (claim_and_assign), so the
   # team change doesn't pick an agent of its own first; while nobody can take it, it waits in
-  # the inbox queue and gets the team on the next run.
+  # the inbox queue and gets the team on the next run. Bots (n8n) set the team before
+  # opening the conversation, so it never reaches here without one.
   def adopt_default_team(conversation)
-    return true if conversation.team_id.present? || default_team.nil?
+    return if conversation.team_id.present?
 
-    # A bot handing over (n8n) may open the conversation and set its team in two calls: a
-    # conversation that just changed waits a moment for its team before taking the default
-    if conversation.updated_at > DEFAULT_TEAM_GRACE.ago
-      @waiting_for_team = true
-      return false
-    end
-
-    conversation.team = default_team
-    true
-  end
-
-  def retry_after_default_team_grace
-    AutoAssignment::AssignmentJob.set(wait: DEFAULT_TEAM_GRACE + 5.seconds).perform_later(inbox_id: inbox.id)
+    conversation.team = default_team if default_team
   end
 
   def default_team

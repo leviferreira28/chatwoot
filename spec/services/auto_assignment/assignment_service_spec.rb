@@ -589,23 +589,11 @@ RSpec.describe AutoAssignment::AssignmentService do
         inbox.update!(auto_assignment_config: { 'default_team_id' => team.id })
         create(:conversation, account: account, inbox: inbox, assignee: agent, status: :open)
         waiting = create(:conversation, account: account, inbox: inbox, assignee: nil, status: :open)
-        waiting.update_column(:updated_at, 1.minute.ago) # rubocop:disable Rails/SkipsModelValidations
 
         service.perform_bulk_assignment(limit: 1)
 
         expect(waiting.reload.team).to eq(team)
         expect(waiting.assignee).to eq(agent2)
-      end
-
-      it 'waits a moment for a bot to set the team before using the inbox default team' do
-        team = create(:team, account: account)
-        create(:team_member, team: team, user: agent)
-        inbox.update!(auto_assignment_config: { 'default_team_id' => team.id })
-        waiting = create(:conversation, account: account, inbox: inbox, assignee: nil, status: :open)
-
-        expect { service.perform_bulk_assignment(limit: 1) }.to have_enqueued_job(AutoAssignment::AssignmentJob)
-        expect(waiting.reload.team).to be_nil
-        expect(waiting.assignee).to be_nil
       end
 
       it 'distributes a team conversation by the team switch, even with the inbox switch off' do
