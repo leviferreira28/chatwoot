@@ -454,6 +454,10 @@
       "EMAILS_PT": {
         "TITLE": "E-mails da conta em português",
         "TEXT": "Os e-mails de primeiro acesso (convite), troca de senha, confirmação de e-mail e desbloqueio agora chegam em português, no idioma da conta."
+      },
+      "FIX_STUCK_CACHE": {
+        "TITLE": "Canais, times e etiquetas não ficam mais carregando",
+        "TEXT": "Quando o armazenamento local do navegador travava, canais, times e etiquetas ficavam girando para sempre. Agora, se ele não responder em 3 segundos, o KzChat busca direto do servidor."
       }
     },
     "BY_UPDATE": "Por atualização",

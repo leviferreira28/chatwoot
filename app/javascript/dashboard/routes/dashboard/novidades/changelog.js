@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'FIX_STUCK_CACHE', area: 'TEAM', date: '2026-12-14', kind: 'fix' },
   { key: 'EMAILS_PT', area: 'TEAM', date: '2026-12-14', kind: 'fix' },
   { key: 'TOP_USER_MENU', area: 'TEAM', date: '2026-12-14', kind: 'feature' },
   { key: 'LOGIN_CAPTCHA', area: 'TEAM', date: '2026-12-14', kind: 'feature' },

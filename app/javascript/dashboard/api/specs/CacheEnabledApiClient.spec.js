@@ -220,4 +220,23 @@ describe('CacheEnabledApiClient', () => {
 
     expect(response.data.payload).toEqual(inboxes);
   });
+
+  it('falls back to the network when IndexedDB never opens', async () => {
+    vi.useFakeTimers();
+    stubEndpoints({
+      cacheKeys: { inbox: 'key-1' },
+      payload: { payload: inboxes },
+    });
+    const client = buildClient(WrappedClient);
+    vi.spyOn(client.dataManager, 'initDb').mockReturnValue(
+      new Promise(() => {})
+    );
+
+    const pending = client.get(true);
+    await vi.advanceTimersByTimeAsync(3000);
+    const response = await pending;
+
+    expect(response.data.payload).toEqual(inboxes);
+    vi.useRealTimers();
+  });
 });

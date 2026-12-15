@@ -2,6 +2,8 @@
 import { DataManager } from '../helper/CacheHelper/DataManager';
 import ApiClient from './ApiClient';
 
+const IDB_OPEN_TIMEOUT_MS = 3000;
+
 class CacheEnabledApiClient extends ApiClient {
   constructor(resource, options = {}) {
     super(resource, options);
@@ -53,8 +55,19 @@ class CacheEnabledApiClient extends ApiClient {
   async getFromCache() {
     try {
       // IDB is not supported in Firefox private mode: https://bugzilla.mozilla.org/show_bug.cgi?id=781982
-      await this.dataManager.initDb();
+      // and the browser can leave its open request hanging (a stuck database), which kept
+      // channels, teams and labels loading forever: past a few seconds, go to the network.
+      await Promise.race([
+        this.dataManager.initDb(),
+        new Promise((_, reject) => {
+          setTimeout(
+            () => reject(new Error('IndexedDB did not open')),
+            IDB_OPEN_TIMEOUT_MS
+          );
+        }),
+      ]);
     } catch {
+      this.accountDataManager = null;
       return this.getFromNetwork();
     }
 

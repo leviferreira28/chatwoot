@@ -454,6 +454,10 @@
       "EMAILS_PT": {
         "TITLE": "Account emails in the account language",
         "TEXT": "First access (invitation), password reset, email confirmation and unlock emails now arrive in the account's language."
+      },
+      "FIX_STUCK_CACHE": {
+        "TITLE": "Channels, teams and labels no longer stuck loading",
+        "TEXT": "When the browser's local storage got stuck, channels, teams and labels kept loading forever. Now, if it doesn't answer within 3 seconds, KzChat loads them from the server."
       }
     },
     "BY_UPDATE": "By update",
