@@ -945,6 +945,8 @@
       "ERROR": "Não foi possível salvar"
     },
     "GUEST": "Convidado",
-    "GUEST_HINT": "Você entrou nesta conversa como convidado; o responsável continua sendo outro atendente"
+    "GUEST_HINT": "Você entrou nesta conversa como convidado; o responsável continua sendo outro atendente",
+    "GATE_TITLE": "Você foi convidado para este atendimento",
+    "GATE_TEXT": "{inviter} convidou você. Aceite para ver a conversa e ajudar; o atendimento continua com quem convidou."
   }
 }

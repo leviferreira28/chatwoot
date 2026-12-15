@@ -1032,7 +1032,11 @@ pt_BR:
   conversation_returns:
     errors:
       invalid_range: 'O período do relatório deve ter no máximo 92 dias'
+  devise_token_auth:
+    sessions:
+      captcha_failed: 'Confirme que você é humano antes de entrar'
   colleague_invitations:
+    accept_first: 'Aceite o convite para participar deste atendimento'
     activity:
       pending: "%{inviter} convidou %{invitee} para o atendimento"
       accepted: "%{invitee} aceitou o convite e entrou no atendimento"

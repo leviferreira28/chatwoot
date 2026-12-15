@@ -17,6 +17,7 @@ import SimpleDivider from '../../components/Divider/SimpleDivider.vue';
 import FormInput from '../../components/Form/Input.vue';
 import GoogleOAuthButton from '../../components/GoogleOauth/Button.vue';
 import Spinner from 'shared/components/Spinner.vue';
+import VueHcaptcha from '@hcaptcha/vue3-hcaptcha';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
 import NextButton from 'dashboard/components-next/button/Button.vue';
 import MfaVerification from 'dashboard/components/auth/MfaVerification.vue';
@@ -41,6 +42,7 @@ export default {
     GoogleOAuthButton,
     Spinner,
     NextButton,
+    VueHcaptcha,
     SimpleDivider,
     MfaVerification,
     MfaEnforcedSetup,
@@ -85,6 +87,8 @@ export default {
       verificationChannel: null,
       sessionsLimitReached: false,
       limitedSessions: [],
+      // "Sou humano": shown when the hCaptcha keys are set; the login waits for it
+      hCaptchaToken: '',
     };
   },
   validations() {
@@ -216,6 +220,17 @@ export default {
         SessionStorage.set(SESSION_STORAGE_KEYS.IMPERSONATION_USER, true);
       }
     },
+    onCaptchaVerified(token) {
+      this.hCaptchaToken = token;
+    },
+    onCaptchaReset() {
+      this.hCaptchaToken = '';
+    },
+    // A token is good for one login: after a failed one, the agent checks the box again
+    resetCaptcha() {
+      this.hCaptchaToken = '';
+      this.$refs.hCaptcha?.reset();
+    },
     submitLogin() {
       this.loginApi.hasErrored = false;
       this.loginApi.showLoading = true;
@@ -225,6 +240,7 @@ export default {
           ? decodeURIComponent(this.email)
           : this.credentials.email,
         password: this.credentials.password,
+        h_captcha_client_response: this.hCaptchaToken,
         sso_auth_token: this.ssoAuthToken,
         ssoAccountId: this.ssoAccountId,
         ssoConversationId: this.ssoConversationId,
@@ -282,6 +298,7 @@ export default {
             window.location = '/app/login';
           }
           this.loginApi.hasErrored = true;
+          this.resetCaptcha();
           this.showAlertMessage(
             response?.message || this.$t('LOGIN.API.UNAUTH')
           );
@@ -290,6 +307,10 @@ export default {
     submitFormLogin() {
       if (this.v$.credentials.email.$invalid && !this.email) {
         this.showAlertMessage(this.$t('LOGIN.EMAIL.ERROR'));
+        return;
+      }
+      if (this.globalConfig.hCaptchaSiteKey && !this.hCaptchaToken) {
+        this.showAlertMessage(this.$t('LOGIN.CAPTCHA_REQUIRED'));
         return;
       }
 
@@ -345,6 +366,7 @@ export default {
           ? decodeURIComponent(this.email)
           : this.credentials.email,
         password: this.credentials.password,
+        h_captcha_client_response: this.hCaptchaToken,
         sso_auth_token: this.ssoAuthToken,
         ssoAccountId: this.ssoAccountId,
         ssoConversationId: this.ssoConversationId,
@@ -526,6 +548,17 @@ export default {
               </router-link>
             </p>
           </FormInput>
+          <div v-if="globalConfig.hCaptchaSiteKey" class="flex justify-center">
+            <VueHcaptcha
+              ref="hCaptcha"
+              :sitekey="globalConfig.hCaptchaSiteKey"
+              language="pt"
+              @verify="onCaptchaVerified"
+              @expired="onCaptchaReset"
+              @challenge-expired="onCaptchaReset"
+              @error="onCaptchaReset"
+            />
+          </div>
           <NextButton
             lg
             type="submit"

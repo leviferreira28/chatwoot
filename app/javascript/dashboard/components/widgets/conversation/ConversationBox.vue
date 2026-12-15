@@ -4,9 +4,11 @@ import ConversationHeader from './ConversationHeader.vue';
 import DashboardAppFrame from '../DashboardApp/Frame.vue';
 import EmptyState from './EmptyState/EmptyState.vue';
 import MessagesView from './MessagesView.vue';
+import PendingInvitationGate from 'dashboard/components-next/colleagueInvitations/PendingInvitationGate.vue';
 
 export default {
   components: {
+    PendingInvitationGate,
     ConversationHeader,
     DashboardAppFrame,
     EmptyState,
@@ -142,6 +144,10 @@ export default {
       :config="dashboardApps[index].content"
       :position="index"
       :current-chat="currentChat"
+    />
+    <PendingInvitationGate
+      v-if="currentChat.id"
+      :conversation-id="currentChat.id"
     />
   </div>
 </template>

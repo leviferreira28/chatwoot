@@ -1,6 +1,7 @@
 class DeviseOverrides::SessionsController < DeviseTokenAuth::SessionsController
   include MfaAuthenticationHelper
   include DeviceVerificationGuard
+  include LoginCaptchaGuard
   include ImpersonationLogging
 
   # Prevent session parameter from being passed
@@ -20,6 +21,7 @@ class DeviseOverrides::SessionsController < DeviseTokenAuth::SessionsController
     return handle_mfa_setup_verification if mfa_setup_verification_request?
     return handle_mfa_verification if mfa_verification_request?
     return handle_sso_authentication if sso_authentication_request?
+    return if login_captcha_failed?
     return if password_pre_auth_intercepted?
 
     # Only proceed with standard authentication if no MFA is required

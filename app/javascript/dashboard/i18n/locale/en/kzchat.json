@@ -422,7 +422,8 @@
       },
       "REASONS": {
         "bad_credentials": "Wrong email or password",
-        "not_confirmed": "Account not confirmed"
+        "not_confirmed": "Account not confirmed",
+        "captcha": "Human check not done"
       }
     },
     "RECORD_BUTTON": "Audit",

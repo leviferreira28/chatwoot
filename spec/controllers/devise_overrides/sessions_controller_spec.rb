@@ -23,6 +23,30 @@ RSpec.describe DeviseOverrides::SessionsController, type: :controller do
         expect(response).to have_http_status(:unauthorized)
       end
 
+      context 'when the human check is on' do
+        before do
+          create(:installation_config, { name: 'HCAPTCHA_SERVER_KEY', value: 'hcaptcha_server_key' })
+        end
+
+        it 'refuses the login without a solved captcha' do
+          post :create, params: { email: user.email, password: 'Test@123456' }
+
+          expect(response).to have_http_status(:unauthorized)
+          expect(response.parsed_body['error_code']).to eq('captcha_failed')
+        end
+
+        it 'signs in with a solved captcha and remembers the token for the session-limit retry' do
+          captcha_check = instance_double(ChatwootCaptcha, valid?: true)
+          allow(ChatwootCaptcha).to receive(:new).and_return(captcha_check)
+          allow(Rails.cache).to receive(:write).and_call_original
+
+          post :create, params: { email: user.email, password: 'Test@123456', h_captcha_client_response: 'solved' }
+
+          expect(response).to have_http_status(:success)
+          expect(Rails.cache).to have_received(:write).with(a_string_starting_with('login_captcha_verified:'), true, expires_in: 5.minutes)
+        end
+      end
+
       it 'authenticates with valid credentials supplied as request headers' do
         request.headers['email'] = user.email
         request.headers['password'] = 'Test@123456'

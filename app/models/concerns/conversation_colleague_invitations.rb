@@ -18,6 +18,11 @@ module ConversationColleagueInvitations
     end
   end
 
+  # Invited and not answered yet, and not the agent in charge: they wait to take part
+  def pending_invitation_for?(user)
+    assignee_id != user.id && colleague_invitations.pending.exists?(invitee_id: user.id)
+  end
+
   def invited_agent_ids
     Array(additional_attributes&.dig('invited_agent_ids'))
   end

@@ -75,6 +75,19 @@ RSpec.describe 'Colleague invitations API', type: :request do
     expect(response.parsed_body['data']['payload']).to be_empty
   end
 
+  it 'keeps an invited colleague with inbox access from writing until they accept' do
+    create(:inbox_member, user: colleague, inbox: inbox)
+    invitation = invite
+    messages_url = "/api/v1/accounts/#{account.id}/conversations/#{conversation.display_id}/messages"
+
+    post messages_url, params: { content: 'Oi', private: true }, headers: colleague.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:forbidden)
+
+    post "#{mine_url}/#{invitation.id}/accept", headers: colleague.create_new_auth_token, as: :json
+    post messages_url, params: { content: 'Oi', private: true }, headers: colleague.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:ok)
+  end
+
   it 'lets the colleague decline, without joining' do
     invitation = invite
 

@@ -8,6 +8,7 @@ import { useMapGetter } from 'dashboard/composables/store';
 import { emitter } from 'shared/helpers/mitt';
 import { BUS_EVENTS } from 'shared/constants/busEvents';
 import ColleagueInvitationsAPI from 'dashboard/api/colleagueInvitations';
+import { useColleagueInvitations } from 'dashboard/composables/useColleagueInvitations';
 import Button from 'dashboard/components-next/button/Button.vue';
 
 // "Convidar colega": the invitations this agent received, in the corner with a sound, to
@@ -22,7 +23,7 @@ const router = useRouter();
 const currentUserId = useMapGetter('getCurrentUserID');
 const currentUser = useMapGetter('getCurrentUser');
 
-const invitations = ref([]);
+const { invitations, remove, add, loadMine } = useColleagueInvitations();
 const now = ref(Date.now());
 const busyId = ref(null);
 
@@ -36,15 +37,6 @@ const playSound = () => {
 const minutesLeft = invitation =>
   Math.max(0, Math.ceil((invitation.expires_at * 1000 - now.value) / 60000));
 
-const remove = id => {
-  invitations.value = invitations.value.filter(item => item.id !== id);
-};
-
-const loadMine = async () => {
-  const { data } = await ColleagueInvitationsAPI.mine();
-  invitations.value = data.payload;
-};
-
 // How an invitation this agent sent ended, as a short notice
 const OUTCOME_MESSAGES = {
   accepted: 'COLLEAGUE_INVITATIONS.OUTCOME.ACCEPTED',
@@ -55,8 +47,7 @@ const OUTCOME_MESSAGES = {
 const onInvitation = invitation => {
   const isMine = invitation.invitee.id === currentUserId.value;
   if (isMine && invitation.status === PENDING) {
-    remove(invitation.id);
-    invitations.value = [...invitations.value, invitation];
+    add(invitation);
     playSound();
     return;
   }

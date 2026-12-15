@@ -37,6 +37,7 @@
       "API": {
         "ERROR_MESSAGE": "A autenticação SSO falhou. Verifique suas credenciais e tente novamente."
       }
-    }
+    },
+    "CAPTCHA_REQUIRED": "Marque \"Sou humano\" antes de entrar"
   }
 }

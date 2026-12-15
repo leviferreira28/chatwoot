@@ -422,7 +422,8 @@
       },
       "REASONS": {
         "bad_credentials": "E-mail ou senha incorretos",
-        "not_confirmed": "Conta não confirmada"
+        "not_confirmed": "Conta não confirmada",
+        "captcha": "Verificação \"sou humano\" não feita"
       }
     },
     "RECORD_BUTTON": "Auditar",

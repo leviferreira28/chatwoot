@@ -441,7 +441,11 @@
       },
       "COLLEAGUE_GUEST": {
         "TITLE": "Guest in In progress",
-        "TEXT": "Whoever accepts an invitation sees the conversation in the In progress tab, tagged Guest, even after reloading and without access to the channel; the responsible agent stays the same. Sending an invitation closes the window."
+        "TEXT": "Whoever accepts an invitation sees the conversation in the In progress tab, tagged Guest, even after reloading and without access to the channel. Before accepting, the guest can't see or write in it: it stays covered with Accept and Decline. Sending an invitation closes the window."
+      },
+      "LOGIN_CAPTCHA": {
+        "TITLE": "\"I am human\" on sign in",
+        "TEXT": "With the hCaptcha keys set, the sign-in page shows the \"I am human\" box and only signs in after it is checked. Attempts without it show in Audit › Access."
       }
     },
     "BY_UPDATE": "By update",

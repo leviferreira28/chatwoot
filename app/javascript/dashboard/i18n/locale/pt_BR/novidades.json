@@ -441,7 +441,11 @@
       },
       "COLLEAGUE_GUEST": {
         "TITLE": "Convidado em Andamento",
-        "TEXT": "Quem aceita um convite passa a ver a conversa na aba Andamento, com a etiqueta Convidado, mesmo depois de atualizar a página e mesmo sem acesso ao canal; o responsável continua o mesmo. Ao enviar o convite, a janela fecha sozinha."
+        "TEXT": "Quem aceita um convite passa a ver a conversa na aba Andamento, com a etiqueta Convidado, mesmo depois de atualizar a página e mesmo sem acesso ao canal; o responsável continua o mesmo. Antes de aceitar, o convidado não vê nem escreve na conversa: ela fica coberta com Aceitar e Recusar. Ao enviar o convite, a janela fecha sozinha."
+      },
+      "LOGIN_CAPTCHA": {
+        "TITLE": "\"Sou humano\" no login",
+        "TEXT": "Com as chaves do hCaptcha configuradas, a tela de entrar mostra a caixa \"Sou humano\" e só deixa entrar depois de marcá-la. Tentativas sem a verificação aparecem em Auditoria › Acessos."
       }
     },
     "BY_UPDATE": "Por atualização",

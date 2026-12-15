@@ -1,5 +1,6 @@
 class Api::V1::Accounts::Conversations::MessagesController < Api::V1::Accounts::Conversations::BaseController
   before_action :ensure_api_inbox, only: :update
+  before_action :ensure_invitation_answered, only: :create
 
   def index
     @messages = message_finder.perform
@@ -54,6 +55,13 @@ class Api::V1::Accounts::Conversations::MessagesController < Api::V1::Accounts::
   end
 
   private
+
+  # An agent invited into the conversation only takes part after accepting the invitation
+  def ensure_invitation_answered
+    return unless Current.user && @conversation.pending_invitation_for?(Current.user)
+
+    render json: { error: I18n.t('colleague_invitations.accept_first') }, status: :forbidden
+  end
 
   def translation_provider
     'google_translate'

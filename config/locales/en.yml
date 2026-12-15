@@ -958,7 +958,11 @@ en:
   conversation_returns:
     errors:
       invalid_range: 'The report range must be at most 92 days'
+  devise_token_auth:
+    sessions:
+      captcha_failed: 'Confirm you are human before signing in'
   colleague_invitations:
+    accept_first: 'Accept the invitation to take part in this conversation'
     activity:
       pending: "%{inviter} invited %{invitee} into the conversation"
       accepted: "%{invitee} accepted the invitation and joined"

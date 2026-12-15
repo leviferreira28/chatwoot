@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'LOGIN_CAPTCHA', area: 'TEAM', date: '2026-12-14', kind: 'feature' },
   {
     key: 'COLLEAGUE_GUEST',
     area: 'SERVICE',

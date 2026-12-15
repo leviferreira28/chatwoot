@@ -24,7 +24,7 @@
 # AuditEntry::RETENTION. An account sees the attempts of its own users.
 class AccessLog < ApplicationRecord
   METHODS = %w[password sso].freeze
-  FAILURE_REASONS = %w[bad_credentials not_confirmed].freeze
+  FAILURE_REASONS = %w[bad_credentials not_confirmed captcha].freeze
 
   belongs_to :user, optional: true
 
