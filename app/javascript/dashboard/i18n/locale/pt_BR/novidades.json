@@ -430,6 +430,10 @@
       "TEAM_DISTRIBUTION": {
         "TITLE": "Distribuição automática no cadastro do time",
         "TEXT": "O formato de distribuição, o limite simultâneo, o tempo para iniciar e o limite de conversas seguidas saíram do canal e foram para cada time (Times › ícone de distribuição). O limite soma os atendimentos de todos os times do atendente e vale o menor. No canal ficam só ligar/desligar e o time padrão para conversas que chegam sem time. Os times começaram com as regras do canal onde têm mais conversas."
+      },
+      "PROTOCOL_CLICK_COPY": {
+        "TITLE": "Copiar protocolo com um clique",
+        "TEXT": "Clique no número do protocolo, no topo da conversa, para copiá-lo. O botão de copiar e o Enviar continuam ao lado."
       }
     },
     "BY_UPDATE": "Por atualização",

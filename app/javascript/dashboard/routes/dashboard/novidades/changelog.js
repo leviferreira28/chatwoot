@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'PROTOCOL_CLICK_COPY',
+    area: 'SERVICE',
+    date: '2026-12-14',
+    kind: 'feature',
+  },
+  {
     key: 'TEAM_DISTRIBUTION',
     area: 'TEAM',
     date: '2026-12-14',

@@ -430,6 +430,10 @@
       "TEAM_DISTRIBUTION": {
         "TITLE": "Automatic distribution in the team settings",
         "TEXT": "The distribution format, simultaneous limit, time to start and conversations in a row moved from the channel to each team (Teams › distribution icon). The limit adds up the agent's conversations in every team and the smallest one applies. The channel keeps only the on/off switch and the default team for conversations with no team. Teams started with the rules of the channel where most of their conversations are."
+      },
+      "PROTOCOL_CLICK_COPY": {
+        "TITLE": "Copy the protocol with one click",
+        "TEXT": "Click the protocol number at the top of the conversation to copy it. The copy button and Send stay next to it."
       }
     },
     "BY_UPDATE": "By update",

@@ -110,10 +110,15 @@ const sendProtocol = () => {
       {{ elapsed }}
     </span>
     <div v-if="protocol" class="flex items-center gap-2">
-      <span class="flex flex-col items-start leading-tight text-n-slate-11">
+      <button
+        v-tooltip.bottom="$t('CONVERSATION_TIMER.COPY_PROTOCOL')"
+        type="button"
+        class="flex flex-col items-start leading-tight text-n-slate-11 rounded px-1 -mx-1 hover:bg-n-alpha-2 cursor-copy"
+        @click="copyProtocol"
+      >
         <span>{{ $t('CONVERSATION_TIMER.PROTOCOL') }}</span>
         <span class="text-n-slate-12 tabular-nums">{{ protocol }}</span>
-      </span>
+      </button>
       <Button
         v-tooltip.bottom="$t('CONVERSATION_TIMER.COPY_PROTOCOL')"
         icon="i-lucide-copy"
