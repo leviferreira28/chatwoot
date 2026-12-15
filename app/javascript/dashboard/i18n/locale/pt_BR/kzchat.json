@@ -655,5 +655,10 @@
     "CLOSE": "Fechar",
     "ALERT_TITLE": "Agendamento das {time}",
     "MORE_ALERTS": "+{count} agendamentos"
+  },
+  "USER_MENU": {
+    "OPEN": "Meu menu",
+    "PROFILE": "Meu perfil",
+    "VERSION": "Versão {version}"
   }
 }

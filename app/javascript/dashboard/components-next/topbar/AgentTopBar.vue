@@ -7,6 +7,7 @@ import { CALL_STATES, CONNECTION_STATES } from 'dashboard/helper/softphone';
 import { useSoundMode } from 'dashboard/composables/useSoundMode';
 import SoundModeMenu from './SoundModeMenu.vue';
 import NotificationBell from './NotificationBell.vue';
+import TopBarUserMenu from './TopBarUserMenu.vue';
 import { useGuidedTour } from 'dashboard/composables/useGuidedTour';
 import QuickConversationDialog from 'dashboard/components/widgets/conversation/tools/QuickConversationDialog.vue';
 import { emitter } from 'shared/helpers/mitt';
@@ -194,5 +195,8 @@ const toggleChat = () => {
         {{ totalUnread }}
       </span>
     </button>
+
+    <span class="w-px h-6 mx-1 bg-n-weak" />
+    <TopBarUserMenu />
   </header>
 </template>

@@ -446,6 +446,10 @@
       "LOGIN_CAPTCHA": {
         "TITLE": "\"I am human\" on sign in",
         "TEXT": "With the hCaptcha keys set, the sign-in page shows the \"I am human\" box and only signs in after it is checked. Attempts without it show in Audit › Access."
+      },
+      "TOP_USER_MENU": {
+        "TITLE": "My menu at the top",
+        "TEXT": "Your photo at the top right opens a menu with name, email, role and version, your status (Online, Busy, Offline), Pause, My profile and Sign out."
       }
     },
     "BY_UPDATE": "By update",

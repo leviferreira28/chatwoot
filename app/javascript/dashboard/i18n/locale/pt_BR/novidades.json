@@ -446,6 +446,10 @@
       "LOGIN_CAPTCHA": {
         "TITLE": "\"Sou humano\" no login",
         "TEXT": "Com as chaves do hCaptcha configuradas, a tela de entrar mostra a caixa \"Sou humano\" e só deixa entrar depois de marcá-la. Tentativas sem a verificação aparecem em Auditoria › Acessos."
+      },
+      "TOP_USER_MENU": {
+        "TITLE": "Meu menu no canto superior",
+        "TEXT": "Sua foto no canto superior direito abre um menu com nome, e-mail, função e versão, o status (Online, Ocupado, Offline), Pausa, Meu perfil e Sair."
       }
     },
     "BY_UPDATE": "Por atualização",
