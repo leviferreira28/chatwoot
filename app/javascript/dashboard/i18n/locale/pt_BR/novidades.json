@@ -486,6 +486,10 @@
       "LOGO_HOME": {
         "TITLE": "Logo leva ao Início",
         "TEXT": "Clicar no logo ou no nome da empresa, no topo da barra lateral, leva para a tela Início."
+      },
+      "FIX_HELP_TIP_DIALOG": {
+        "TITLE": "Balões de ajuda dentro das janelas",
+        "TEXT": "Os balões de ajuda (?) dentro de janelas, como a de editar grupo de permissão, não abriam. Agora mostram a explicação."
       }
     },
     "BY_UPDATE": "Por atualização",
