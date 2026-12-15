@@ -46,6 +46,18 @@ RSpec.describe 'Super Admin Application Config API', type: :request do
         expect(config['FB_APP_ID']).to eq('FB_APP_ID')
       end
 
+      it 'saves the hCaptcha keys of the login "Sou humano" from their own page' do
+        sign_in(super_admin, scope: :super_admin)
+        post '/super_admin/app_config?config=hcaptcha',
+             params: { app_config: { HCAPTCHA_SITE_KEY: 'site-key', HCAPTCHA_SERVER_KEY: 'secret-key' } }
+
+        expect(response).to redirect_to(super_admin_app_config_path(config: 'hcaptcha'))
+        expect(InstallationConfig.find_by(name: 'HCAPTCHA_SITE_KEY').value).to eq('site-key')
+        expect(InstallationConfig.find_by(name: 'HCAPTCHA_SERVER_KEY').value).to eq('secret-key')
+      ensure
+        GlobalConfig.clear_cache
+      end
+
       it 'asks admins to restart web and worker processes for runtime config changes' do
         sign_in(super_admin, scope: :super_admin)
         post '/super_admin/app_config?config=captain', params: { app_config: { CAPTAIN_OPEN_AI_ENDPOINT: 'https://api.openai.com' } }

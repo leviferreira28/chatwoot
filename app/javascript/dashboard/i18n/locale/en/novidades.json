@@ -510,6 +510,10 @@
       "TOUR_VOICE_OPTIONAL": {
         "TITLE": "Tour voice is now optional",
         "TEXT": "The tour voice starts off. Turn it on in Profile › Audio notifications › Voice in the guided tour."
+      },
+      "HCAPTCHA_PAGE": {
+        "TITLE": "\"I am human\" page in Super Admin",
+        "TEXT": "The hCaptcha keys for the login check now have their own page: Super Admin › Settings › Login (hCaptcha)."
       }
     },
     "BY_UPDATE": "By update",

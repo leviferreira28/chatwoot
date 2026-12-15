@@ -1543,6 +1543,8 @@ en:
       pages:
         elevenlabs: 'Voice (ElevenLabs)'
         elevenlabs_description: 'Natural voice for the KzChat tour and spoken texts'
+        hcaptcha: 'Login (hCaptcha)'
+        hcaptcha_description: '"I am human" check on the login screen'
         general: 'General'
         internal: 'Internal'
         internal_description: 'Keys and switches used by Chatwoot Cloud'

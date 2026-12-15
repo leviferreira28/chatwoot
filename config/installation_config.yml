@@ -70,10 +70,15 @@
   locked: false
 - name: HCAPTCHA_SITE_KEY
   value:
+  display_title: 'hCaptcha site key'
+  description: 'Sitekey of the site created in dashboard.hcaptcha.com for this domain. With both keys, the login asks "Sou humano"; blank turns it off.'
   locked: false
 - name: HCAPTCHA_SERVER_KEY
   value:
+  display_title: 'hCaptcha secret key'
+  description: 'Secret Key from dashboard.hcaptcha.com › Account Settings.'
   locked: false
+  type: secret
 - name: INSTALLATION_EVENTS_WEBHOOK_URL
   value:
   display_title: 'System events Webhook URL'

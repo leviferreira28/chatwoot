@@ -5,7 +5,7 @@ module SuperAdmin::SettingsNavigationHelper
   SETTINGS_GROUPS = {
     'super_admin.navigation.settings_groups.installation' => %w[general internal smtp media_backup],
     'super_admin.navigation.settings_groups.channels' => %w[email messenger instagram whatsapp_embedded tiktok],
-    'super_admin.navigation.settings_groups.authentication' => %w[google microsoft],
+    'super_admin.navigation.settings_groups.authentication' => %w[google microsoft hcaptcha],
     'super_admin.navigation.settings_groups.product' => %w[saml custom_branding captain elevenlabs],
     'super_admin.navigation.settings_groups.integrations' => %w[stripe linear notion slack shopify]
   }.freeze
@@ -21,17 +21,25 @@ module SuperAdmin::SettingsNavigationHelper
         pages << ['internal', { 'config_key' => 'internal', 'name' => t('super_admin.settings.pages.internal'),
                                 'description' => t('super_admin.settings.pages.internal_description'), 'icon' => 'i-lucide-lock-keyhole' }]
       end
-      pages << ['smtp', { 'config_key' => 'smtp', 'name' => t('super_admin.smtp.title'), 'description' => t('super_admin.smtp.description'),
-                          'icon' => 'i-lucide-mail-check', 'url' => super_admin_smtp_setting_path }]
-      pages << ['media_backup', { 'config_key' => 'media_backup', 'name' => t('super_admin.media_backup.title'),
-                                  'description' => t('super_admin.media_backup.description'),
-                                  'icon' => 'i-lucide-hard-drive-upload', 'url' => super_admin_media_backup_setting_path }]
-
-      pages << ['elevenlabs', { 'config_key' => 'elevenlabs', 'name' => t('super_admin.settings.pages.elevenlabs'),
-                                'description' => t('super_admin.settings.pages.elevenlabs_description'), 'icon' => 'i-lucide-audio-lines' }]
+      pages.concat(kz_settings_pages)
 
       pages + features.map { |key, attrs| [key, translated_feature(key, attrs)] }
     end
+  end
+
+  # KzNet's own settings pages, which no Chatwoot feature flag lists
+  def kz_settings_pages
+    [
+      ['smtp', { 'config_key' => 'smtp', 'name' => t('super_admin.smtp.title'), 'description' => t('super_admin.smtp.description'),
+                 'icon' => 'i-lucide-mail-check', 'url' => super_admin_smtp_setting_path }],
+      ['media_backup', { 'config_key' => 'media_backup', 'name' => t('super_admin.media_backup.title'),
+                         'description' => t('super_admin.media_backup.description'),
+                         'icon' => 'i-lucide-hard-drive-upload', 'url' => super_admin_media_backup_setting_path }],
+      ['elevenlabs', { 'config_key' => 'elevenlabs', 'name' => t('super_admin.settings.pages.elevenlabs'),
+                       'description' => t('super_admin.settings.pages.elevenlabs_description'), 'icon' => 'i-lucide-audio-lines' }],
+      ['hcaptcha', { 'config_key' => 'hcaptcha', 'name' => t('super_admin.settings.pages.hcaptcha'),
+                     'description' => t('super_admin.settings.pages.hcaptcha_description'), 'icon' => 'i-lucide-shield-check' }]
+    ]
   end
 
   # The settings pages under their headings, in the order of SETTINGS_GROUPS; a page in no

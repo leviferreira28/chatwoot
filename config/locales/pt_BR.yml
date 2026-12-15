@@ -1811,6 +1811,8 @@ pt_BR:
       pages:
         elevenlabs: 'Voz (ElevenLabs)'
         elevenlabs_description: 'Voz natural para o tour e os textos falados do KzChat'
+        hcaptcha: 'Login (hCaptcha)'
+        hcaptcha_description: 'Botão "Sou humano" na tela de login'
         general: 'Geral'
         internal: 'Interno'
         internal_description: 'Chaves e opções usadas pelo Chatwoot Cloud'

@@ -510,6 +510,10 @@
       "TOUR_VOICE_OPTIONAL": {
         "TITLE": "Voz do tour agora é opcional",
         "TEXT": "A voz que lê o tour vem desligada. Para ligar: Perfil › Notificações de áudio › Voz no tour guiado (ou o botão de som no próprio tour)."
+      },
+      "HCAPTCHA_PAGE": {
+        "TITLE": "Página do \"Sou humano\" no Super Admin",
+        "TEXT": "As chaves do hCaptcha, que ligam o \"Sou humano\" no login, agora têm página própria: Super Admin › Configurações › Login (hCaptcha)."
       }
     },
     "BY_UPDATE": "Por atualização",

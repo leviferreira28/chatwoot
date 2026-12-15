@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'HCAPTCHA_PAGE',
+    area: 'SERVICE',
+    date: '2026-12-15',
+    kind: 'feature',
+  },
+  {
     key: 'TOUR_VOICE_OPTIONAL',
     area: 'AI',
     date: '2026-12-15',
