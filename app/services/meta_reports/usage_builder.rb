@@ -60,7 +60,15 @@ class MetaReports::UsageBuilder
   end
 
   def state_node
-    Arel::Nodes::InfixOperation.new('->>', table[:content_attributes], Arel::Nodes.build_quoted('hybrid_state'))
+    content_attribute('hybrid_state')
+  end
+
+  # content_attributes is a json column holding the hash serialized as a JSON string (Message
+  # stores it), so it is read back as jsonb before taking a key, as Message.not_forwarded does
+  def content_attribute(key)
+    as_text = Arel::Nodes::InfixOperation.new('#>>', table[:content_attributes], Arel::Nodes.build_quoted('{}'))
+    as_jsonb = Arel::Nodes::NamedFunction.new('CAST', [Arel::Nodes::As.new(as_text, Arel.sql('jsonb'))])
+    Arel::Nodes::InfixOperation.new('->>', as_jsonb, Arel::Nodes.build_quoted(key))
   end
 
   def category_node
@@ -88,7 +96,7 @@ class MetaReports::UsageBuilder
   # Failed messages, and those Meta couldn't deliver to the number (Whatsapp::DeliveryError)
   def failed_counts
     failed = sent.where(status: :failed)
-    error = Arel::Nodes::InfixOperation.new('->>', table[:content_attributes], Arel::Nodes.build_quoted('external_error'))
+    error = content_attribute('external_error')
     { total: failed.count, undeliverable: failed.where(error.matches("#{Whatsapp::DeliveryError::UNDELIVERABLE}:%")).count }
   end
 
