@@ -1,4 +1,5 @@
-# Turns a short text into speech with ElevenLabs (Super Admin › Settings › Voice), for the
+# Turns a short text into speech with ElevenLabs (the global ElevenLabs credential in Super
+# Admin › Credenciais, with its voice ID), for the
 # guided tour and other spoken texts. The same text is spoken the same way, so the audio is
 # kept for a while instead of asked for again. Without the key, KzChat keeps the browser voice.
 class KzVoice::ElevenLabsService
@@ -10,8 +11,12 @@ class KzVoice::ElevenLabsService
 
   class Error < StandardError; end
 
+  def self.credential
+    Credential.global.where(provider: 'elevenlabs').order(:id).first
+  end
+
   def self.configured?
-    GlobalConfigService.load('ELEVENLABS_API_KEY', nil).present? && GlobalConfigService.load('ELEVENLABS_VOICE_ID', nil).present?
+    credential&.voice_id.present?
   end
 
   pattr_initialize :text
@@ -35,7 +40,7 @@ class KzVoice::ElevenLabsService
   def synthesize
     response = HTTParty.post(
       "#{API_URL}/#{voice_id}?output_format=mp3_44100_128",
-      headers: { 'xi-api-key' => GlobalConfigService.load('ELEVENLABS_API_KEY', nil), 'Content-Type' => 'application/json',
+      headers: { 'xi-api-key' => credential.api_key, 'Content-Type' => 'application/json',
                  'Accept' => 'audio/mpeg' },
       body: { text: text, model_id: model_id }.to_json, timeout: TIMEOUT_SECONDS
     )
@@ -56,12 +61,16 @@ class KzVoice::ElevenLabsService
     response.code
   end
 
+  def credential
+    @credential ||= self.class.credential
+  end
+
   def voice_id
-    GlobalConfigService.load('ELEVENLABS_VOICE_ID', nil)
+    credential.voice_id
   end
 
   def model_id
-    GlobalConfigService.load('ELEVENLABS_MODEL_ID', nil).presence || DEFAULT_MODEL
+    credential.default_model.presence || DEFAULT_MODEL
   end
 
   def cache_key

@@ -1,4 +1,4 @@
-# "Testar voz" on Super Admin › Settings › Voz (ElevenLabs): asks ElevenLabs for a short phrase
+# "Testar voz" on the global ElevenLabs credential (Super Admin › Credenciais): asks ElevenLabs for a short phrase
 # with the saved key and voice, skipping the cache, and plays it in a new tab. When it fails,
 # the settings page shows ElevenLabs' own reason (wrong key, voice not found, plan, credits).
 class SuperAdmin::VoiceTestsController < SuperAdmin::ApplicationController
@@ -6,7 +6,8 @@ class SuperAdmin::VoiceTestsController < SuperAdmin::ApplicationController
     audio = KzVoice::ElevenLabsService.new(I18n.t('kz_voice.test_phrase')).test
     render html: test_page(audio)
   rescue KzVoice::ElevenLabsService::Error => e
-    redirect_to super_admin_app_config_path(config: 'elevenlabs'), flash: { alert: e.message }
+    credential = KzVoice::ElevenLabsService.credential
+    redirect_to credential ? super_admin_credential_path(credential) : super_admin_credentials_path, flash: { alert: e.message }
   end
 
   private

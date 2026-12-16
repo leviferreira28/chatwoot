@@ -270,6 +270,10 @@ Rails.application.routes.draw do
           resource :meta_report, only: [:show]
           resources :audit_entries, only: [:index]
           resources :permission_groups, only: [:index, :create, :update, :destroy]
+          resources :credentials, only: [:index, :create, :update, :destroy] do
+            post :test, on: :member
+          end
+          resources :ai_feature_settings, only: [:index, :update, :destroy]
           resource :voice, only: [:create], controller: 'voice'
           resources :access_logs, only: [:index]
           resources :agent_pauses, only: [:index, :create] do
@@ -987,6 +991,9 @@ Rails.application.routes.draw do
       end
       resources :platform_apps, only: [:index, :new, :create, :show, :edit, :update, :destroy]
       resources :meta_apps, only: [:index, :new, :create, :show, :edit, :update, :destroy]
+      resources :credentials, only: [:index, :new, :create, :show, :edit, :update, :destroy] do
+        post :test, on: :member
+      end
       resources :platform_banners
       # KzNet: the installation's mail server (Configurações › E-mail do sistema)
       resource :smtp_setting, only: [:show, :update] do

@@ -38,6 +38,9 @@ pt_BR:
       meta_app:
         one: 'App da Meta'
         other: 'Apps da Meta (WhatsApp oficial)'
+      credential:
+        one: 'Credencial'
+        other: 'Credenciais globais'
       installation_config:
         one: 'Configuração da instalação'
         other: 'Configurações da instalação'
@@ -107,6 +110,16 @@ pt_BR:
       platform_app:
         access_token: 'Token de acesso'
         name: 'Nome'
+        created_at: 'Criado em'
+        updated_at: 'Atualizado em'
+      credential:
+        name: 'Nome'
+        provider: 'Serviço'
+        api_key: 'Chave de API'
+        base_url: 'Endereço da API (só para compatível com OpenAI)'
+        default_model: 'Modelo padrão'
+        voice_id: 'ID da voz (só ElevenLabs)'
+        shared_accounts: 'Contas que podem usar'
         created_at: 'Criado em'
         updated_at: 'Atualizado em'
       meta_app:
@@ -1093,6 +1106,11 @@ pt_BR:
   whatsapp:
     meta_apps:
       installation: 'Principal'
+  credentials:
+    errors:
+      empty_answer: 'A IA respondeu sem texto. Tente de novo.'
+      unknown_feature: 'Recurso de IA desconhecido.'
+      feature_not_linked: 'Este recurso de IA não tem credencial vinculada. Vincule em Configurações › IA.'
   kz_voice:
     test_ok: 'A ElevenLabs respondeu. Se não tocar sozinho, clique no play.'
     test_phrase: 'Olá! A voz do KzChat está funcionando.'
@@ -1182,6 +1200,10 @@ pt_BR:
       subscribe: 'Assine as notas de versão e newsletters e participe de pesquisas de opinião sobre o produto.'
       submit: 'Concluir Configuração'
   super_admin:
+    credentials:
+      test_ok: 'Credencial funcionando.'
+      test_failed: 'A credencial não funcionou: %{error}'
+      test: 'Testar'
     voice_test:
       button: 'Testar voz'
       help: 'Fala uma frase curta com a chave e a voz salvas, numa aba nova. Salve antes de testar. Se falhar, o motivo dado pela ElevenLabs aparece aqui em cima.'
@@ -1645,6 +1667,7 @@ pt_BR:
         agent_bots: 'Robôs'
         platform_apps: 'Aplicativos'
         meta_apps: 'Apps Meta'
+        credentials: 'Credenciais'
         platform_banners: 'Banners'
       settings_groups:
         installation: 'Instalação'

@@ -1099,6 +1099,18 @@ const menuItems = computed(() => {
         to: accountScopedRoute('permission_groups_index'),
       },
       {
+        name: 'Settings Credentials',
+        label: t('CREDENTIALS.SIDEBAR'),
+        icon: 'i-lucide-key-round',
+        to: accountScopedRoute('credentials_index'),
+      },
+      {
+        name: 'Settings AI Features',
+        label: t('AI_FEATURES.SIDEBAR'),
+        icon: 'i-lucide-sparkles',
+        to: accountScopedRoute('ai_features_index'),
+      },
+      {
         name: 'Settings Custom Roles',
         label: t('SIDEBAR.CUSTOM_ROLES'),
         icon: 'i-lucide-shield-plus',

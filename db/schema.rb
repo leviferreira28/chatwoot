@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_15_185940) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_16_144634) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -275,6 +275,17 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_15_185940) do
     t.datetime "updated_at", null: false
     t.index ["account_id", "user_id"], name: "index_agent_sip_credentials_on_account_id_and_user_id", unique: true
     t.index ["user_id"], name: "index_agent_sip_credentials_on_user_id"
+  end
+
+  create_table "ai_feature_settings", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "feature", null: false
+    t.bigint "credential_id", null: false
+    t.string "model"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "feature"], name: "index_ai_feature_settings_on_account_id_and_feature", unique: true
+    t.index ["credential_id"], name: "index_ai_feature_settings_on_credential_id"
   end
 
   create_table "applied_slas", force: :cascade do |t|
@@ -1412,6 +1423,28 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_15_185940) do
     t.datetime "updated_at", null: false
     t.index ["copilot_run_id", "call_id"], name: "index_copilot_tool_calls_on_copilot_run_id_and_call_id", unique: true
     t.index ["status"], name: "index_copilot_tool_calls_running", where: "((status)::text = 'running'::text)"
+  end
+
+  create_table "credential_accounts", force: :cascade do |t|
+    t.bigint "credential_id", null: false
+    t.bigint "account_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_credential_accounts_on_account_id"
+    t.index ["credential_id", "account_id"], name: "index_credential_accounts_on_credential_id_and_account_id", unique: true
+  end
+
+  create_table "credentials", force: :cascade do |t|
+    t.bigint "account_id"
+    t.string "name", null: false
+    t.string "provider", null: false
+    t.text "api_key", null: false
+    t.string "base_url"
+    t.string "default_model"
+    t.jsonb "settings", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_credentials_on_account_id"
   end
 
   create_table "csat_survey_responses", force: :cascade do |t|

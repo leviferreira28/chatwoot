@@ -1008,6 +1008,11 @@ en:
   whatsapp:
     meta_apps:
       installation: 'Main'
+  credentials:
+    errors:
+      empty_answer: 'The AI answered with no text. Try again.'
+      unknown_feature: 'Unknown AI feature.'
+      feature_not_linked: 'This AI feature has no linked credential. Link one in Settings › AI.'
   kz_voice:
     test_ok: 'ElevenLabs answered. If it does not play by itself, press play.'
     test_phrase: 'Hello! The KzChat voice is working.'
@@ -1098,6 +1103,10 @@ en:
       submit: 'Finish Setup'
 
   super_admin:
+    credentials:
+      test_ok: 'The credential works.'
+      test_failed: 'The credential failed: %{error}'
+      test: 'Test'
     voice_test:
       button: 'Test voice'
       help: 'Speaks a short phrase with the saved key and voice in a new tab. Save first. If it fails, the ElevenLabs reason shows above.'
@@ -1377,6 +1386,7 @@ en:
         agent_bots: 'Bots'
         platform_apps: 'Apps'
         meta_apps: 'Meta apps'
+        credentials: 'Credentials'
         platform_banners: 'Banners'
       settings_groups:
         installation: 'Installation'

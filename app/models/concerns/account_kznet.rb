@@ -34,6 +34,9 @@ module AccountKznet
     has_many :permission_groups, dependent: :destroy_async
     has_many :meta_app_accounts, dependent: :destroy_async
     has_many :meta_apps, through: :meta_app_accounts
+    has_many :credentials, dependent: :destroy_async
+    has_many :credential_accounts, dependent: :destroy_async
+    has_many :ai_feature_settings, dependent: :destroy_async
     has_one :appearance, class_name: 'AccountAppearance', dependent: :destroy_async
     has_one :voip_setting, class_name: 'AccountVoipSetting', dependent: :destroy_async
     has_one :hubsoft_setting, class_name: 'AccountHubsoftSetting', dependent: :destroy_async

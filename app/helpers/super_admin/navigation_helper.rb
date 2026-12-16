@@ -5,6 +5,7 @@ module SuperAdmin::NavigationHelper
     'agent_bots' => 'i-lucide-bot',
     'platform_apps' => 'i-lucide-blocks',
     'meta_apps' => 'i-lucide-message-circle',
+    'credentials' => 'i-lucide-key-round',
     'platform_banners' => 'i-lucide-megaphone'
   }.freeze
 
@@ -19,6 +20,7 @@ module SuperAdmin::NavigationHelper
     'agent_bots' => 'super_admin.navigation.tabs.agent_bots',
     'platform_apps' => 'super_admin.navigation.tabs.platform_apps',
     'meta_apps' => 'super_admin.navigation.tabs.meta_apps',
+    'credentials' => 'super_admin.navigation.tabs.credentials',
     'platform_banners' => 'super_admin.navigation.tabs.platform_banners'
   }.freeze
 

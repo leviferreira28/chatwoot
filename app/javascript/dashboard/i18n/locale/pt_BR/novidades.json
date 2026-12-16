@@ -550,6 +550,10 @@
       "NOVIDADES_NOTICE": {
         "TITLE": "Aviso de novidades ao entrar e no sino",
         "TEXT": "Ao entrar no KzChat, um aviso mostra as novidades que você ainda não viu, até você abri-las. O sino de notificações ganha um ponto azul e uma linha no topo da lista levando à página Novidades. Novidades publicadas no mesmo dia da sua última visita agora também aparecem como novas."
+      },
+      "CREDENTIALS": {
+        "TITLE": "Credenciais e IA: chaves num lugar só",
+        "TEXT": "Configurações › Credenciais guarda as chaves de API dos serviços de IA da conta (OpenAI, Groq, Anthropic ou compatível com OpenAI), com criptografia e botão Testar. Configurações › IA escolhe a credencial e o modelo de cada recurso de IA; sem isso, o recurso fica desligado. No Super Admin › Credenciais ficam as chaves globais, liberadas por conta. A chave da ElevenLabs passou para lá, e a chave da integração OpenAI do Chatwoot foi copiada para as credenciais da conta."
       }
     },
     "BY_UPDATE": "Por atualização",

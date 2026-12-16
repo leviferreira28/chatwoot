@@ -66,12 +66,4 @@
       </div>
     </div>
   <% end %>
-  <% if @config == 'elevenlabs' %>
-    <%# Separate form: a test of what is already saved, heard in a new tab %>
-    <div class="flex items-center gap-3 rounded-xl border border-n-weak bg-n-solid-1 px-5 py-4">
-      <%= render "button", label: t("super_admin.voice_test.button"), variant: :secondary, icon: "i-lucide-volume-2",
-                           post_to: super_admin_voice_test_path, form: { target: "_blank" } %>
-      <p class="text-sm text-n-slate-11"><%= t("super_admin.voice_test.help") %></p>
-    </div>
-  <% end %>
 <% end %>

@@ -550,6 +550,10 @@
       "NOVIDADES_NOTICE": {
         "TITLE": "Updates notice on sign-in and on the bell",
         "TEXT": "A notice on sign-in and a dot on the bell show unseen updates."
+      },
+      "CREDENTIALS": {
+        "TITLE": "Credentials and AI: keys in one place",
+        "TEXT": "Settings › Credentials keeps AI API keys; Settings › AI links each feature to a credential and model. Global keys live in Super Admin › Credentials."
       }
     },
     "BY_UPDATE": "By update",

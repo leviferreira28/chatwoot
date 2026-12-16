@@ -1,0 +1,86 @@
+require 'rails_helper'
+
+RSpec.describe 'Credentials API', type: :request do
+  let(:account) { create(:account) }
+  let(:admin) { create(:user, account: account, role: :administrator) }
+  let(:agent) { create(:user, account: account, role: :agent) }
+  let(:base) { "/api/v1/accounts/#{account.id}/credentials" }
+
+  it 'is only for administrators' do
+    get base, headers: agent.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:unauthorized)
+  end
+
+  it "lists the account's own and the global ones shared with it, never the key itself" do
+    own = create(:credential, account: account, name: 'Groq', provider: 'groq', api_key: 'gsk_abcdefghijklmnop')
+    shared = create(:credential, name: 'OpenAI da KzNet')
+    shared.shared_accounts << account
+    create(:credential, name: 'De outra conta')
+    create(:credential, account: create(:account), name: 'Alheia')
+
+    get base, headers: admin.create_new_auth_token, as: :json
+
+    payload = response.parsed_body['payload']
+    expect(payload.pluck('name')).to eq(['Groq', 'OpenAI da KzNet'])
+    expect(payload.first).to include('masked_key' => 'gsk_…mnop', 'global' => false)
+    expect(payload.last['global']).to be(true)
+    expect(response.body).not_to include('gsk_abcdefghijklmnop')
+    expect(own.reload.api_key).to eq('gsk_abcdefghijklmnop')
+  end
+
+  it 'creates one, keeps the key when it comes blank on edit, and refuses editing a global one' do
+    post base, params: { credential: { name: 'Claude', provider: 'anthropic', api_key: 'sk-ant-123456789012' } },
+               headers: admin.create_new_auth_token, as: :json
+    credential = account.credentials.last
+
+    put "#{base}/#{credential.id}", params: { credential: { name: 'Claude KzNet', api_key: '' } },
+                                    headers: admin.create_new_auth_token, as: :json
+
+    expect(credential.reload.name).to eq('Claude KzNet')
+    expect(credential.api_key).to eq('sk-ant-123456789012')
+
+    global = create(:credential)
+    global.shared_accounts << account
+    put "#{base}/#{global.id}", params: { credential: { name: 'Minha' } }, headers: admin.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:not_found)
+  end
+
+  it 'asks for the address of an OpenAI-compatible service' do
+    post base, params: { credential: { name: 'DeepSeek', provider: 'openai_compatible', api_key: 'sk-123456789012' } },
+               headers: admin.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:unprocessable_entity)
+  end
+
+  it "tests the key with one small call and gives the service's reason when it fails" do
+    credential = create(:credential, account: account, provider: 'groq')
+    stub_request(:get, 'https://api.groq.com/openai/v1/models')
+      .to_return(status: 401, body: { error: { message: 'Invalid API Key' } }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+    post "#{base}/#{credential.id}/test", headers: admin.create_new_auth_token, as: :json
+
+    expect(response.parsed_body).to eq('ok' => false, 'error' => '401: Invalid API Key')
+  end
+
+  describe 'AI features' do
+    let(:features) { "/api/v1/accounts/#{account.id}/ai_feature_settings" }
+
+    it 'links a feature to a credential and model, and refuses one the account may not use' do
+      own = create(:credential, account: account, provider: 'groq')
+
+      put "#{features}/template_writer", params: { ai_feature_setting: { credential_id: own.id, model: 'llama-3.3-70b-versatile' } },
+                                         headers: admin.create_new_auth_token, as: :json
+      expect(account.ai_feature_settings.find_by(feature: 'template_writer').model_to_use).to eq('llama-3.3-70b-versatile')
+
+      foreign = create(:credential)
+      put "#{features}/copilot", params: { ai_feature_setting: { credential_id: foreign.id } },
+                                 headers: admin.create_new_auth_token, as: :json
+      expect(response).to have_http_status(:unprocessable_entity)
+
+      get features, headers: admin.create_new_auth_token, as: :json
+      expect(response.parsed_body['payload']).to include({ 'feature' => 'template_writer', 'credential_id' => own.id,
+                                                            'model' => 'llama-3.3-70b-versatile' })
+    end
+  end
+end

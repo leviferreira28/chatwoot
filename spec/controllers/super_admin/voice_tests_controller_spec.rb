@@ -5,18 +5,14 @@ RSpec.describe 'Super Admin voice test', type: :request do
   let(:url) { '/super_admin/voice_test' }
 
   before do
-    create(:installation_config, name: 'ELEVENLABS_API_KEY', value: 'eleven-key')
-    create(:installation_config, name: 'ELEVENLABS_VOICE_ID', value: 'voz123')
+    create(:credential, provider: 'elevenlabs', api_key: 'eleven-key', voice_id: 'voz123')
   end
-
-  # GlobalConfig keeps the values in Redis, which outlives the example's database rollback
-  after { GlobalConfig.clear_cache }
 
   it 'redirects a visitor who is not a super admin' do
     post url
 
     expect(response).to have_http_status(:redirect)
-    expect(response.location).not_to include('config=elevenlabs')
+    expect(response.location).not_to include('/super_admin/credentials')
   end
 
   it 'plays the test phrase in the saved voice, asking ElevenLabs even when it was cached' do
@@ -41,7 +37,7 @@ RSpec.describe 'Super Admin voice test', type: :request do
 
     post url
 
-    expect(response).to redirect_to('/super_admin/app_config?config=elevenlabs')
+    expect(response).to redirect_to("/super_admin/credentials/#{Credential.global.find_by(provider: 'elevenlabs').id}")
     expect(flash[:alert]).to include('401: Invalid API key')
   end
 end
