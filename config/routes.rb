@@ -275,9 +275,7 @@ Rails.application.routes.draw do
             get :models, on: :member
             post :preview_models, on: :collection
           end
-          resources :ai_feature_settings, only: [:index, :update, :destroy] do
-            post :avatar, on: :member
-          end
+          resources :ai_feature_settings, only: [:index, :update, :destroy]
           resource :assistant, only: [], controller: 'assistant' do
             get :status
             post :chat

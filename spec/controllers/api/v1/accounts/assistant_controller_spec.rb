@@ -21,7 +21,7 @@ RSpec.describe 'Assistant API', type: :request do
 
   it 'stays off until a credential is linked in Settings › IA' do
     get "#{base}/status", headers: agent.create_new_auth_token, as: :json
-    expect(response.parsed_body).to eq('enabled' => false, 'name' => nil, 'avatar_url' => nil)
+    expect(response.parsed_body).to eq('enabled' => false, 'name' => nil)
 
     post "#{base}/chat", params: { messages: [{ role: 'user', content: 'Oi' }] }, headers: agent.create_new_auth_token, as: :json
 
@@ -34,21 +34,13 @@ RSpec.describe 'Assistant API', type: :request do
       account.knowledge_articles.create!(title: 'Horário', content: 'O suporte funciona das 8h às 22h, todos os dias.')
     end
 
-    it "shows the mascot's name and picture set in Settings › IA to every agent" do
+    it "shows the mascot's name set in Settings › IA to every agent" do
       admin = create(:user, account: account, role: :administrator)
-      settings = "/api/v1/accounts/#{account.id}/ai_feature_settings/copilot"
-      put settings, params: { ai_feature_setting: { credential_id: credential.id, assistant_name: 'K-Zé' } },
-                    headers: admin.create_new_auth_token, as: :json
-      post "#{settings}/avatar", params: { avatar: fixture_file_upload(Rails.root.join('spec/assets/avatar.png'), 'image/png') },
-                                 headers: admin.create_new_auth_token
+      put "/api/v1/accounts/#{account.id}/ai_feature_settings/copilot",
+          params: { ai_feature_setting: { credential_id: credential.id, assistant_name: 'K-Zé' } }, headers: admin.create_new_auth_token, as: :json
 
       get "#{base}/status", headers: agent.create_new_auth_token, as: :json
-      expect(response.parsed_body).to include('enabled' => true, 'name' => 'K-Zé')
-      expect(response.parsed_body['avatar_url']).to be_present
-
-      post "#{settings}/avatar", params: { avatar: fixture_file_upload(Rails.root.join('spec/assets/avatar.png'), 'image/png') },
-                                 headers: agent.create_new_auth_token
-      expect(response).to have_http_status(:unauthorized)
+      expect(response.parsed_body).to eq('enabled' => true, 'name' => 'K-Zé')
     end
 
     it 'turns reasoning off when an OpenAI reasoning model refuses function tools' do

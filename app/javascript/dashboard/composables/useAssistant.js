@@ -4,8 +4,8 @@ import AssistantAPI from 'dashboard/api/assistant';
 // Whether the account linked the assistant (asked once per page load), and one chat per
 // conversation (or the general one of the top bar), kept while the page is open
 export const isAssistantEnabled = ref(false);
-// The mascot's name and picture, set in Settings › IA
-export const assistantProfile = reactive({ name: '', avatarUrl: '' });
+// The mascot's name, set in Settings › IA
+export const assistantProfile = reactive({ name: '' });
 let statusRequest = null;
 
 const fetchStatus = () =>
@@ -13,7 +13,6 @@ const fetchStatus = () =>
     .then(({ data }) => {
       isAssistantEnabled.value = data.enabled;
       assistantProfile.name = data.name || '';
-      assistantProfile.avatarUrl = data.avatar_url || '';
     })
     .catch(() => {
       statusRequest = null;

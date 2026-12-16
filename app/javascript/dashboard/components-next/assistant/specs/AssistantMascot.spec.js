@@ -1,12 +1,10 @@
 import { mount } from '@vue/test-utils';
 import { nextTick } from 'vue';
 import AssistantMascot from '../AssistantMascot.vue';
-import { assistantProfile } from 'dashboard/composables/useAssistant';
 import { mouthPath } from 'dashboard/helper/mascotFace';
 
 describe('AssistantMascot', () => {
   beforeEach(() => {
-    assistantProfile.avatarUrl = '';
     vi.useFakeTimers();
   });
 
@@ -39,14 +37,5 @@ describe('AssistantMascot', () => {
     const wrapper = mount(AssistantMascot, { props: { isThinking: true } });
     await nextTick();
     expect(hasPath(wrapper, mouthPath('flat'))).toBe(true);
-  });
-
-  it('shows the picture sent in Settings › IA instead of the drawn face', () => {
-    assistantProfile.avatarUrl = '/rails/active_storage/mascote.png';
-    const wrapper = mount(AssistantMascot);
-    expect(wrapper.find('img').attributes('src')).toBe(
-      '/rails/active_storage/mascote.png'
-    );
-    expect(wrapper.find('svg').exists()).toBe(false);
   });
 });

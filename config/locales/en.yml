@@ -1019,8 +1019,6 @@ en:
       label_added: 'Label %{label} added.'
       team_assigned: 'Conversation moved to team %{team}.'
     errors:
-      avatar_too_big: 'The assistant picture can have at most 2 MB'
-      avatar_type: 'The assistant picture must be PNG, JPG, WEBP or GIF'
       name_too_long: 'The assistant name can have at most 40 characters'
       ai_failed: 'The AI did not answer: %{error}'
       too_many_steps: 'Could not finish in a few steps. Please rephrase.'

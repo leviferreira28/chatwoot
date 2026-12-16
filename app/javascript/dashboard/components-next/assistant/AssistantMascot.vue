@@ -20,8 +20,7 @@ import {
 // K-Zé in the assistant's chat: big on the welcome screen, small above the message box. Its
 // face lives on its screen: it blinks and looks around while idle, looks up while thinking,
 // smiles when an answer arrives, winks at the mouse and is surprised by a click. The body
-// floats and hops (Web Animations API, so no CSS is added). A picture sent in Settings › IA
-// replaces it and only moves. Framed as head and chest (bust), or only the head, with the
+// floats and hops (Web Animations API, so no CSS is added). Framed as head and chest (bust), or only the head, with the
 // cut fading out. Its eyes and head follow the mouse, like a colleague looking at the agent.
 const props = defineProps({
   size: { type: String, default: 'size-28' },
@@ -130,8 +129,6 @@ const headTransform = computed(() => {
   const { x, y } = pointer.value;
   return `translate(${x * FOLLOW_SHIFT} ${y * FOLLOW_SHIFT * 0.5}) rotate(${x * FOLLOW_TILT_DEG} ${HEAD_CENTER.x} ${HEAD_CENTER.y})`;
 });
-
-const hasOwnPicture = computed(() => Boolean(assistantProfile.avatarUrl));
 
 const expression = computed(() => {
   if (mood.value) return EXPRESSIONS[mood.value];
@@ -247,15 +244,7 @@ onBeforeUnmount(() => {
     @mouseenter="onHover"
     @click="onClick"
   >
-    <img
-      v-if="hasOwnPicture"
-      ref="bodyRef"
-      :src="assistantProfile.avatarUrl"
-      alt=""
-      class="object-contain size-full drop-shadow-md"
-    />
     <svg
-      v-else
       ref="bodyRef"
       :viewBox="frameViewBox(frame)"
       class="size-full drop-shadow-md"

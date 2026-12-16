@@ -11,7 +11,7 @@ class Api::V1::Accounts::AssistantController < Api::V1::Accounts::BaseController
   # Whether the panels show the assistant: any agent may ask
   def status
     setting = Current.account.ai_feature_settings.find_by(feature: FEATURE)
-    render json: { enabled: setting.present?, name: setting&.assistant_name, avatar_url: setting&.avatar_url }
+    render json: { enabled: setting.present?, name: setting&.assistant_name }
   end
 
   def chat

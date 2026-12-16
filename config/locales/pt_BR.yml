@@ -1117,8 +1117,6 @@ pt_BR:
       label_added: 'Etiqueta %{label} adicionada.'
       team_assigned: 'Conversa transferida para o time %{team}.'
     errors:
-      avatar_too_big: 'A imagem do assistente pode ter no máximo 2 MB'
-      avatar_type: 'A imagem do assistente deve ser PNG, JPG, WEBP ou GIF'
       name_too_long: 'O nome do assistente pode ter no máximo 40 caracteres'
       ai_failed: 'A IA não respondeu: %{error}'
       too_many_steps: 'Não consegui concluir em poucas etapas. Reformule a pergunta, por favor.'

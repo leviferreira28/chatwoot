@@ -74,26 +74,6 @@ const loadAssistantTools = async () => {
   }
 };
 
-// The mascot's picture: sent as soon as it is picked (the assistant must be linked first)
-const uploadingAvatar = ref(false);
-const changeAvatar = async (row, file) => {
-  uploadingAvatar.value = true;
-  try {
-    const { data } = await AiFeatureSettingsAPI.uploadAvatar(row.feature, file);
-    row.avatar_url = data.avatar_url || '';
-    reloadAssistantStatus();
-  } catch (error) {
-    useAlert(error?.response?.data?.message || t('AI_FEATURES.ERROR'));
-  } finally {
-    uploadingAvatar.value = false;
-  }
-};
-const onAvatarPicked = (row, event) => {
-  const [file] = event.target.files;
-  event.target.value = '';
-  if (file) changeAvatar(row, file);
-};
-
 const isToolOn = (row, name) => !row.disabled_tools.includes(name);
 const setTool = (row, name, enabled) => {
   row.disabled_tools = enabled
@@ -115,7 +95,6 @@ const load = async () => {
       model: row.model || '',
       instructions: row.instructions || '',
       assistant_name: row.assistant_name || '',
-      avatar_url: row.avatar_url || '',
       disabled_tools: row.disabled_tools || [],
     }));
     rows.value.forEach(row => loadModels(row.credential_id));
@@ -244,52 +223,6 @@ onMounted(load);
             v-if="row.feature === ASSISTANT_FEATURE && row.credential_id"
           >
             <div class="flex flex-wrap items-end gap-4">
-              <div class="flex items-center gap-3">
-                <img
-                  v-if="row.avatar_url"
-                  :src="row.avatar_url"
-                  alt=""
-                  class="size-16 object-contain rounded-lg bg-n-alpha-1"
-                />
-                <span
-                  v-else
-                  class="grid place-content-center size-16 rounded-lg bg-n-iris-3 text-n-iris-11"
-                >
-                  <span class="i-lucide-sparkles size-6" />
-                </span>
-                <div class="flex flex-col gap-1">
-                  <label
-                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-n-alpha-2 hover:bg-n-alpha-3 text-label-small text-n-slate-12 cursor-pointer"
-                  >
-                    <span
-                      class="size-3.5"
-                      :class="
-                        uploadingAvatar
-                          ? 'i-lucide-loader-circle animate-spin'
-                          : 'i-lucide-image-up'
-                      "
-                    />
-                    {{ $t('AI_FEATURES.ASSISTANT.AVATAR') }}
-                    <input
-                      type="file"
-                      accept="image/png,image/jpeg,image/webp,image/gif"
-                      class="hidden"
-                      @change="onAvatarPicked(row, $event)"
-                    />
-                  </label>
-                  <button
-                    v-if="row.avatar_url"
-                    type="button"
-                    class="text-start text-label-small text-n-ruby-11 hover:underline"
-                    @click="changeAvatar(row, null)"
-                  >
-                    {{ $t('AI_FEATURES.ASSISTANT.REMOVE_AVATAR') }}
-                  </button>
-                  <span class="text-label-small text-n-slate-10">
-                    {{ $t('AI_FEATURES.ASSISTANT.AVATAR_HELP') }}
-                  </span>
-                </div>
-              </div>
               <label
                 class="flex flex-col flex-1 min-w-[12rem] gap-1 text-label-small text-n-slate-11"
               >
