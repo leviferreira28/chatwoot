@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onMounted, ref } from 'vue';
 import { useUISettings } from 'dashboard/composables/useUISettings';
+import { NOVIDADES_SEEN_SETTING as SEEN_SETTING } from 'dashboard/composables/useNovidadesNews';
 import {
   NOVIDADES_TOUR_DONE_KEY,
   NOVIDADES_TOUR_STEPS,
@@ -12,17 +13,16 @@ import {
   CHANGELOG_AREAS,
   groupByUpdate,
   isNewEntry,
-  latestChangelogDate,
+  seenMarker,
 } from './changelog';
 
 // "Novidades": what changed in KzChat, by update (its new features and its fixes) or by
 // area, with the entries that arrived since the agent's last visit marked as new
-const SEEN_SETTING = 'kz_changelog_seen';
 const VIEWS = Object.freeze({ UPDATE: 'update', AREA: 'area' });
 
 const { uiSettings, updateUISettings } = useUISettings();
 const { startTour, isOpen: isTourOpen } = useGuidedTour();
-const lastSeen = ref('');
+const lastSeen = ref(null);
 const selectedArea = ref('');
 const view = ref(VIEWS.UPDATE);
 
@@ -49,9 +49,8 @@ const startNovidadesTour = () => {
 };
 
 onMounted(() => {
-  lastSeen.value = uiSettings.value[SEEN_SETTING] || '';
-  const latest = latestChangelogDate(CHANGELOG);
-  if (latest !== lastSeen.value) updateUISettings({ [SEEN_SETTING]: latest });
+  lastSeen.value = uiSettings.value[SEEN_SETTING] || null;
+  updateUISettings({ [SEEN_SETTING]: seenMarker(CHANGELOG) });
   // First visit: a short tour of the page, unless the main tour is still on screen
   if (uiSettings.value[NOVIDADES_TOUR_DONE_KEY] !== true && !isTourOpen.value) {
     startNovidadesTour();

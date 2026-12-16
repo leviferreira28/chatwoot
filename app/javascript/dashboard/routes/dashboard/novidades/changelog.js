@@ -12,6 +12,12 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'NOVIDADES_NOTICE',
+    area: 'SERVICE',
+    date: '2026-12-16',
+    kind: 'feature',
+  },
   { key: 'META_REPORT', area: 'WHATSAPP', date: '2026-12-16', kind: 'feature' },
   {
     key: 'FOLDER_CREATE_INLINE',
@@ -304,9 +310,30 @@ export const latestChangelogDate = entries =>
     ''
   );
 
-// Entries after the last visit are new; on the first visit nothing is marked
-export const isNewEntry = (entry, lastSeen) =>
-  Boolean(lastSeen) && entry.date > lastSeen;
+// What the agent saw last: the newest date and the entries of that date, as entries are
+// often added on a day the agent already opened the page. An older setting held only the
+// date (a string); its same-day entries then count as new once.
+export const seenMarker = entries => {
+  const date = latestChangelogDate(entries);
+  return {
+    date,
+    keys: entries.filter(entry => entry.date === date).map(entry => entry.key),
+  };
+};
+
+const normalizeSeen = seen =>
+  typeof seen === 'string' ? { date: seen, keys: [] } : seen || {};
+
+// Entries since the last visit are new; on the first visit nothing is marked
+export const isNewEntry = (entry, lastSeen) => {
+  const seen = normalizeSeen(lastSeen);
+  if (!seen.date) return false;
+  if (entry.date > seen.date) return true;
+  return entry.date === seen.date && !(seen.keys || []).includes(entry.key);
+};
+
+export const newEntries = (entries, lastSeen) =>
+  entries.filter(entry => isNewEntry(entry, lastSeen));
 
 export const CHANGELOG_KINDS = Object.freeze({
   FEATURE: 'feature',

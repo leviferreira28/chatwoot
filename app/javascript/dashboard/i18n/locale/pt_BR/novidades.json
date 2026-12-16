@@ -546,6 +546,10 @@
       "META_REPORT": {
         "TITLE": "Relatório Meta: vinculada × API oficial e economia",
         "TEXT": "Em Relatórios › Meta: quantas mensagens dos canais oficiais saíram pela conexão vinculada (modo híbrido) e quantas pela API oficial, por dia e por categoria; o custo estimado e a economia do modo híbrido, já contando a cota grátis de 1.000 mensagens de atendimento por número no mês; e a seção Dados da Meta, com a quantidade e o custo que a própria Meta cobrou. Também mostra as falhas, inclusive números sem WhatsApp. Pode ser liberado para agentes pelo grupo de permissão (relatório Meta)."
+      },
+      "NOVIDADES_NOTICE": {
+        "TITLE": "Aviso de novidades ao entrar e no sino",
+        "TEXT": "Ao entrar no KzChat, um aviso mostra as novidades que você ainda não viu, até você abri-las. O sino de notificações ganha um ponto azul e uma linha no topo da lista levando à página Novidades. Novidades publicadas no mesmo dia da sua última visita agora também aparecem como novas."
       }
     },
     "BY_UPDATE": "Por atualização",
@@ -553,6 +557,13 @@
     "FEATURES": "Novidades",
     "FIXES": "Correções",
     "UPDATE_OF": "Atualização de {date}",
-    "TOUR": "Ver tour"
+    "TOUR": "Ver tour",
+    "NOTICE": {
+      "TITLE": "{count} novidade(s) desde seu último acesso",
+      "DESCRIPTION": "O KzChat recebeu atualizações. Veja o que mudou:",
+      "OPEN": "Ver novidades",
+      "LATER": "Depois",
+      "MORE": "E mais {count} na página Novidades."
+    }
   }
 }

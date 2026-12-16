@@ -2,6 +2,8 @@ import {
   CHANGELOG,
   groupByUpdate,
   isNewEntry,
+  newEntries,
+  seenMarker,
   latestChangelogDate,
 } from '../changelog';
 import ptBR from 'dashboard/i18n/locale/pt_BR/novidades.json';
@@ -28,11 +30,39 @@ describe('changelog', () => {
     });
   });
 
-  it('marks only entries after the last visit as new', () => {
-    const entry = { date: '2026-12-12' };
-    expect(isNewEntry(entry, '2026-12-11')).toBe(true);
-    expect(isNewEntry(entry, '2026-12-12')).toBe(false);
-    expect(isNewEntry(entry, '')).toBe(false);
+  it('marks entries after the last visit as new, also those added later the same day', () => {
+    const entry = { key: 'B', date: '2026-12-12' };
+    expect(isNewEntry(entry, { date: '2026-12-11', keys: ['A'] })).toBe(true);
+    expect(isNewEntry(entry, { date: '2026-12-12', keys: ['A'] })).toBe(true);
+    expect(isNewEntry(entry, { date: '2026-12-12', keys: ['A', 'B'] })).toBe(
+      false
+    );
+    expect(isNewEntry(entry, null)).toBe(false);
+  });
+
+  it('reads the older setting, a date alone, counting its same-day entries once', () => {
+    expect(isNewEntry({ key: 'B', date: '2026-12-12' }, '2026-12-12')).toBe(
+      true
+    );
+    expect(isNewEntry({ key: 'A', date: '2026-12-11' }, '2026-12-12')).toBe(
+      false
+    );
+  });
+
+  it('remembers the newest date and its entries as seen', () => {
+    const entries = [
+      { key: 'A', date: '2026-12-11' },
+      { key: 'B', date: '2026-12-12' },
+      { key: 'C', date: '2026-12-12' },
+    ];
+    const seen = seenMarker(entries);
+    expect(seen).toEqual({ date: '2026-12-12', keys: ['B', 'C'] });
+    expect(newEntries(entries, seen)).toEqual([]);
+    expect(
+      newEntries([...entries, { key: 'D', date: '2026-12-12' }], seen).map(
+        entry => entry.key
+      )
+    ).toEqual(['D']);
   });
 
   it('groups entries by update, newest first, splitting new features and fixes', () => {

@@ -124,6 +124,7 @@ describe('Dashboard', () => {
           ReturnToQueueDialog: true,
           AgentPauseOverlay: true,
           GuidedTour: true,
+          NovidadesNotice: true,
           Softphone: true,
           CustomerCallDialog: true,
           InternalChatWindow: true,

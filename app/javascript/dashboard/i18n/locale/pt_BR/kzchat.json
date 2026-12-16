@@ -17,7 +17,8 @@
     "READ_ALL": "Marcar todas como lidas",
     "EMPTY": "Nenhuma notificação",
     "SEE_ALL": "Ver todas as notificações",
-    "META": "#{id} · {time}"
+    "META": "#{id} · {time}",
+    "NOVIDADES": "{count} novidade(s) no KzChat: ver o que mudou"
   },
   "LIST_QUICK_ACTIONS": {
     "SEARCH": "Buscar mensagem em todas as conversas",

@@ -546,6 +546,10 @@
       "META_REPORT": {
         "TITLE": "Meta report: linked × official API and savings",
         "TEXT": "Reports › Meta shows official inbox messages by route, the estimated Meta cost and the hybrid saving."
+      },
+      "NOVIDADES_NOTICE": {
+        "TITLE": "Updates notice on sign-in and on the bell",
+        "TEXT": "A notice on sign-in and a dot on the bell show unseen updates."
       }
     },
     "BY_UPDATE": "By update",
@@ -553,6 +557,13 @@
     "FEATURES": "New",
     "FIXES": "Fixes",
     "UPDATE_OF": "Update of {date}",
-    "TOUR": "Tour"
+    "TOUR": "Tour",
+    "NOTICE": {
+      "TITLE": "{count} update(s) since your last visit",
+      "DESCRIPTION": "KzChat was updated. See what changed:",
+      "OPEN": "See updates",
+      "LATER": "Later",
+      "MORE": "And {count} more on the Updates page."
+    }
   }
 }

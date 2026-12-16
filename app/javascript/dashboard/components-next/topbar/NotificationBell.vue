@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router';
 import { onClickOutside } from '@vueuse/core';
 import { useMapGetter, useStore } from 'dashboard/composables/store';
 import { dynamicTime } from 'shared/helpers/timeHelper';
+import { useNovidadesNews } from 'dashboard/composables/useNovidadesNews';
 
 // Top bar bell, like ZPRO: the latest notifications, and a click opens the conversation
 // itself in Conversas (not the notification page)
@@ -29,6 +30,13 @@ const notifications = computed(() =>
 const badge = computed(() =>
   unreadCount.value > 99 ? '99+' : unreadCount.value
 );
+
+// Unseen "Novidades" show on the bell too: a blue dot, and a line at the top of the list
+const { unseen: unseenNews } = useNovidadesNews();
+const openNovidades = () => {
+  isOpen.value = false;
+  router.push({ name: 'kz_novidades', params: { accountId: accountId.value } });
+};
 
 const toggle = () => {
   isOpen.value = !isOpen.value;
@@ -87,6 +95,10 @@ onMounted(() => store.dispatch('notifications/unReadCount'));
       >
         {{ badge }}
       </span>
+      <span
+        v-else-if="unseenNews.length"
+        class="absolute top-0.5 end-0.5 size-2.5 rounded-full bg-n-blue-9 outline outline-2 outline-n-surface-1"
+      />
     </button>
     <div
       v-if="isOpen"
@@ -108,6 +120,22 @@ onMounted(() => store.dispatch('notifications/unReadCount'));
         </button>
       </div>
       <ul class="flex flex-col m-0 p-1 list-none max-h-96 overflow-y-auto">
+        <li v-if="unseenNews.length">
+          <button
+            type="button"
+            class="flex items-center w-full gap-2 px-3 py-2 rounded-lg text-start bg-n-blue-2 hover:bg-n-blue-3"
+            @click="openNovidades"
+          >
+            <span
+              class="i-lucide-sparkles size-4 flex-shrink-0 text-n-blue-11"
+            />
+            <span class="text-sm text-n-slate-12">
+              {{
+                $t('NOTIFICATION_BELL.NOVIDADES', { count: unseenNews.length })
+              }}
+            </span>
+          </button>
+        </li>
         <li v-for="notification in notifications" :key="notification.id">
           <button
             type="button"
