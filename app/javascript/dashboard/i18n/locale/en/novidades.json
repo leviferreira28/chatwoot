@@ -522,6 +522,14 @@
       "FIX_CALLBACK_COUNT": {
         "TITLE": "Appointments count updates when a return is done",
         "TEXT": "Finishing a return from the conversation header now updates the top bar count at once."
+      },
+      "INTERNAL_CHAT_BROWSER": {
+        "TITLE": "Internal chat notifies with the tab in the background",
+        "TEXT": "Internal chat messages show as a system notification when KzChat is not in view, and the tab title shows 💬 with the unread count."
+      },
+      "AGENT_PERMISSION_GROUP": {
+        "TITLE": "Permission group on the agent dialogs",
+        "TEXT": "The add and edit agent dialogs have a Permission group field for agents."
       }
     },
     "BY_UPDATE": "By update",

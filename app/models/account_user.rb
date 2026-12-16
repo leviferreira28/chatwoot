@@ -53,6 +53,7 @@ class AccountUser < ApplicationRecord
 
   validates :user_id, uniqueness: { scope: :account_id }
   validate :accepts_conversations_or_calls
+  validate :permission_group_in_account
 
   def create_notification_setting
     setting = user.notification_settings.new(account_id: account.id)
@@ -146,6 +147,13 @@ class AccountUser < ApplicationRecord
     return if accepts_conversations || accepts_calls
 
     errors.add(:base, I18n.t('errors.account_user.no_work_preference'))
+  end
+
+  # A group from another account would hand out permissions this account never set
+  def permission_group_in_account
+    return if permission_group.nil? || permission_group.account_id == account_id
+
+    errors.add(:permission_group, :invalid)
   end
 end
 

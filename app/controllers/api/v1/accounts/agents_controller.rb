@@ -18,13 +18,14 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
     )
 
     @agent = builder.perform
+    assign_permission_group if new_agent_params.key?(:permission_group_id)
   rescue AgentBuilder::LimitExceededError => e
     render_payment_required(e.message)
   end
 
   def update
     @agent.update!(agent_params.slice(:name).compact)
-    @agent.current_account_user.update!(agent_params.slice(*account_user_attributes).compact)
+    @agent.current_account_user.update!(account_user_params)
   end
 
   def destroy
@@ -56,11 +57,22 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
   end
 
   def account_user_attributes
-    [:role, :availability, :auto_offline]
+    [:role, :availability, :auto_offline, :permission_group_id]
+  end
+
+  # A blank group is kept, since it takes the agent out of the group (back to the defaults)
+  def account_user_params
+    attributes = agent_params.slice(*account_user_attributes).to_h
+    attributes.compact.merge(attributes.slice('permission_group_id'))
+  end
+
+  # "Grupo de permissão" chosen when adding the agent
+  def assign_permission_group
+    Current.account.account_users.find_by!(user: @agent).update!(permission_group_id: new_agent_params[:permission_group_id])
   end
 
   def allowed_agent_params
-    [:name, :email, :role, :availability, :auto_offline]
+    [:name, :email, :role, :availability, :auto_offline, :permission_group_id]
   end
 
   def agent_params
@@ -68,7 +80,7 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
   end
 
   def new_agent_params
-    params.require(:agent).permit(:email, :name, :role, :availability, :auto_offline)
+    params.require(:agent).permit(:email, :name, :role, :availability, :auto_offline, :permission_group_id)
   end
 
   def agents

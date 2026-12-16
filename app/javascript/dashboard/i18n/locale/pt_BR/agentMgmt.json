@@ -127,6 +127,11 @@
           "INPUT": "Pesquisar por agentes"
         }
       }
+    },
+    "PERMISSION_GROUP": {
+      "LABEL": "Grupo de permissão",
+      "NONE": "Nenhum (padrão do agente)",
+      "HELP": "Dá ao agente as permissões do grupo, como ver auditoria, monitorar o time ou ver relatórios. Os grupos são criados em Configurações › Grupos de permissão. Administradores já podem tudo."
     }
   }
 }

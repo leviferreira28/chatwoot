@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onUnmounted, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
 import { useAgentPause } from 'dashboard/composables/useAgentPause';
 import { useSoftphone } from 'dashboard/composables/useSoftphone';
 import { useInternalChat } from 'dashboard/composables/useInternalChat';
@@ -7,6 +8,11 @@ import { CALL_STATES, CONNECTION_STATES } from 'dashboard/helper/softphone';
 import { useSoundMode } from 'dashboard/composables/useSoundMode';
 import SoundModeMenu from './SoundModeMenu.vue';
 import NotificationBell from './NotificationBell.vue';
+import { setInternalChatUnread } from 'dashboard/helper/AudioAlerts/faviconHelper';
+import {
+  askInternalChatNoticePermission,
+  showInternalChatNotice,
+} from 'dashboard/helper/internalChatBrowserNotice';
 import InternalChatToasts from 'dashboard/components-next/internalChat/InternalChatToasts.vue';
 import { useGuidedTour } from 'dashboard/composables/useGuidedTour';
 import QuickConversationDialog from 'dashboard/components/widgets/conversation/tools/QuickConversationDialog.vue';
@@ -33,6 +39,7 @@ const { totalUnread, isWindowOpen, openRoom, lastIncoming } = useInternalChat();
 
 // The Chat badge pulses for a moment when a message arrives with the panel closed
 const NEW_MESSAGE_PULSE_MS = 5000;
+const { t } = useI18n();
 const isChatPulsing = ref(false);
 let pulseTimer = null;
 
@@ -59,10 +66,27 @@ const openToast = message => {
   openRoom(message.room_id);
 };
 
+// Title of the system notification: who sent it, the group and "@ você" on a mention
+const noticeTitle = message => {
+  const name = message.sender?.name || '';
+  const from =
+    message.roomType && message.roomType !== 'direct'
+      ? t('INTERNAL_CHAT.TOAST.IN_GROUP', { name, group: message.roomName })
+      : name;
+  return message.mentionsMe
+    ? `${from} · ${t('INTERNAL_CHAT.TOAST.MENTION')}`
+    : from;
+};
+
 watch(lastIncoming, message => {
   if (!message) return;
   playInternalChatSound(message.roomType, message.mentionsMe);
   showToast(message);
+  showInternalChatNotice({
+    title: noticeTitle(message),
+    message,
+    onOpen: () => openToast(message),
+  });
   if (isWindowOpen.value) return;
   isChatPulsing.value = true;
   clearTimeout(pulseTimer);
@@ -87,7 +111,13 @@ const togglePhone = () => {
   isPanelOpen.value = !isPanelOpen.value;
 };
 
+// Unread internal chat messages also show on the browser tab ("💬2")
+watch(totalUnread, count => setInternalChatUnread(count || 0), {
+  immediate: true,
+});
+
 const toggleChat = () => {
+  askInternalChatNoticePermission();
   if (isWindowOpen.value) openRoom(null);
   isWindowOpen.value = !isWindowOpen.value;
   isChatPulsing.value = false;

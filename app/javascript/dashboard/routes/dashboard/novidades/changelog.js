@@ -13,6 +13,18 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'INTERNAL_CHAT_BROWSER',
+    area: 'TEAM',
+    date: '2026-12-16',
+    kind: 'feature',
+  },
+  {
+    key: 'AGENT_PERMISSION_GROUP',
+    area: 'TEAM',
+    date: '2026-12-16',
+    kind: 'feature',
+  },
+  {
     key: 'FIX_CALLBACK_COUNT',
     area: 'SERVICE',
     date: '2026-12-15',

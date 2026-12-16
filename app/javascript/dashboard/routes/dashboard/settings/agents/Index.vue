@@ -328,6 +328,7 @@ usePageCommands(() => [
         :availability="currentAgent.availability_status"
         :custom-role-id="currentAgent.custom_role_id"
         :thumbnail="currentAgent.thumbnail"
+        :permission-group-id="currentAgent.permission_group_id"
         @close="hideEditPopup"
       />
     </woot-modal>

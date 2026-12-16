@@ -20,14 +20,31 @@ const defaultFavicon = favicon =>
 const baseFavicon = favicon => customFaviconUrl || defaultFavicon(favicon);
 
 const TITLE_COUNT_PREFIX = /^\(\d+\+?\) /;
+// Unread internal chat messages, shown after the conversations count: "(3) 💬2 KzChat"
+const CHAT_COUNT_PREFIX = /^💬\d+\+? /;
+let internalChatUnread = 0;
 
 export const badgeLabel = count =>
   count > MAX_BADGE_COUNT ? `${MAX_BADGE_COUNT}+` : String(count);
 
-// "(3) KzChat": the tab title with the unread counter in front
-export const titleWithCount = (title, count = unreadCount) => {
-  const base = title.replace(TITLE_COUNT_PREFIX, '');
-  return count > 0 ? `(${badgeLabel(count)}) ${base}` : base;
+// "(3) KzChat": the tab title with the unread counter in front, plus "💬2" when the
+// internal chat has unread messages
+export const titleWithCount = (
+  title,
+  count = unreadCount,
+  chatCount = internalChatUnread
+) => {
+  const base = title
+    .replace(TITLE_COUNT_PREFIX, '')
+    .replace(CHAT_COUNT_PREFIX, '');
+  const chat = chatCount > 0 ? `💬${badgeLabel(chatCount)} ` : '';
+  const withChat = `${chat}${base}`;
+  return count > 0 ? `(${badgeLabel(count)}) ${withChat}` : withChat;
+};
+
+export const setInternalChatUnread = count => {
+  internalChatUnread = count;
+  document.title = titleWithCount(document.title);
 };
 
 const drawCounter = (context, count) => {

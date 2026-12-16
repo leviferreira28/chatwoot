@@ -522,6 +522,14 @@
       "FIX_CALLBACK_COUNT": {
         "TITLE": "Contador de agendamentos atualiza ao concluir o retorno",
         "TEXT": "Ao concluir um retorno pelo botão no topo da conversa, o número no ícone de agendamentos da barra de cima só sumia depois de recarregar a página. Agora some na hora."
+      },
+      "INTERNAL_CHAT_BROWSER": {
+        "TITLE": "Chat interno avisa com a aba em segundo plano",
+        "TEXT": "Com o KzChat em outra aba ou minimizado, mensagens do chat interno aparecem como notificação do computador; clicar abre a conversa. O navegador pede permissão na primeira vez que você clica no botão Chat. O título da aba mostra 💬 com quantas mensagens do chat interno estão sem ler."
+      },
+      "AGENT_PERMISSION_GROUP": {
+        "TITLE": "Grupo de permissão ao adicionar ou editar agente",
+        "TEXT": "As janelas de adicionar e editar agente têm o campo Grupo de permissão, para agentes. Não precisa mais ir em Grupos de permissão para colocar cada pessoa."
       }
     },
     "BY_UPDATE": "Por atualização",

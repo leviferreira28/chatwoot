@@ -10,6 +10,7 @@ import Auth from '../../../../api/auth';
 import AgentAPI from 'dashboard/api/agents';
 import Avatar from 'dashboard/components-next/avatar/Avatar.vue';
 import wootConstants from 'dashboard/constants/globals';
+import PermissionGroupField from './PermissionGroupField.vue';
 
 const props = defineProps({
   id: {
@@ -44,6 +45,10 @@ const props = defineProps({
     type: String,
     default: '',
   },
+  permissionGroupId: {
+    type: Number,
+    default: null,
+  },
 });
 
 const emit = defineEmits(['close']);
@@ -58,6 +63,7 @@ const agentAvailability = ref(props.availability);
 const selectedRoleId = ref(props.customRoleId || props.type);
 const agentCredentials = ref({ email: props.email });
 const avatarUrl = ref(props.thumbnail);
+const permissionGroupId = ref(props.permissionGroupId ?? '');
 
 // The photo shows next to the agent's messages in the conversation
 const updateAvatar = async ({ file, url }) => {
@@ -164,6 +170,10 @@ const editAgent = async () => {
       payload.custom_role_id = null;
     }
 
+    // Groups only add to or take from an agent's defaults; an administrator can do everything
+    payload.permission_group_id =
+      payload.role === 'agent' ? permissionGroupId.value || null : null;
+
     await store.dispatch('agents/update', payload);
     useAlert(t('AGENT_MGMT.EDIT.API.SUCCESS_MESSAGE'));
     emit('close');
@@ -224,6 +234,11 @@ const resetPassword = async () => {
           </span>
         </label>
       </div>
+
+      <PermissionGroupField
+        v-if="selectedRole?.name === 'agent'"
+        v-model="permissionGroupId"
+      />
 
       <div class="w-full">
         <label :class="{ error: v$.agentAvailability.$error }">

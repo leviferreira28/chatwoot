@@ -18,3 +18,11 @@ describe('useUnreadTabBadge helpers', () => {
     expect(titleWithCount('(99+) KzChat', 0)).toBe('KzChat');
   });
 });
+
+describe('titleWithCount with the internal chat', () => {
+  it('adds the unread internal chat messages after the conversations count', () => {
+    expect(titleWithCount('KzChat', 3, 2)).toBe('(3) 💬2 KzChat');
+    expect(titleWithCount('(3) 💬2 KzChat', 0, 4)).toBe('💬4 KzChat');
+    expect(titleWithCount('(3) 💬2 KzChat', 1, 0)).toBe('(1) KzChat');
+  });
+});

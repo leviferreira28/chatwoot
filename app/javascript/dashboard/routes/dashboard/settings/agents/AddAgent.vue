@@ -6,6 +6,7 @@ import { useAlert } from 'dashboard/composables';
 import { useVuelidate } from '@vuelidate/core';
 import { required, email } from '@vuelidate/validators';
 import Button from 'dashboard/components-next/button/Button.vue';
+import PermissionGroupField from './PermissionGroupField.vue';
 
 const emit = defineEmits(['close']);
 
@@ -15,6 +16,7 @@ const { t } = useI18n();
 const agentName = ref('');
 const agentEmail = ref('');
 const selectedRoleId = ref('agent');
+const permissionGroupId = ref('');
 
 const rules = {
   agentName: { required },
@@ -76,6 +78,9 @@ const addAgent = async () => {
     } else {
       payload.role = selectedRole.value.name;
     }
+    if (payload.role === 'agent' && permissionGroupId.value) {
+      payload.permission_group_id = permissionGroupId.value;
+    }
 
     await store.dispatch('agents/create', payload);
     useAlert(t('AGENT_MGMT.ADD.API.SUCCESS_MESSAGE'));
@@ -134,6 +139,11 @@ const addAgent = async () => {
           </span>
         </label>
       </div>
+
+      <PermissionGroupField
+        v-if="selectedRole?.name === 'agent'"
+        v-model="permissionGroupId"
+      />
 
       <div class="w-full">
         <label :class="{ error: v$.agentEmail.$error }">

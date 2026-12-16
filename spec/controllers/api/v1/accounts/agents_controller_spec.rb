@@ -143,6 +143,51 @@ RSpec.describe 'Agents API', type: :request do
     end
   end
 
+  describe 'Grupo de permissão on the agent dialogs' do
+    let(:group) { create(:permission_group, account: account) }
+    let(:other_agent) { create(:user, account: account, role: :agent) }
+    let(:membership) { other_agent.account_users.find_by(account: account) }
+
+    it 'puts a new agent in the chosen group' do
+      post "/api/v1/accounts/#{account.id}/agents",
+           params: { name: 'Nova', email: 'nova@example.com', role: :agent, permission_group_id: group.id },
+           headers: admin.create_new_auth_token,
+           as: :json
+
+      expect(response).to have_http_status(:success)
+      expect(account.account_users.joins(:user).find_by(users: { email: 'nova@example.com' }).permission_group).to eq(group)
+      expect(response.parsed_body['permission_group_id']).to eq(group.id)
+    end
+
+    it 'changes the group of an agent and takes them out of it with a blank one' do
+      put "/api/v1/accounts/#{account.id}/agents/#{other_agent.id}",
+          params: { permission_group_id: group.id },
+          headers: admin.create_new_auth_token,
+          as: :json
+
+      expect(membership.reload.permission_group).to eq(group)
+
+      put "/api/v1/accounts/#{account.id}/agents/#{other_agent.id}",
+          params: { permission_group_id: nil },
+          headers: admin.create_new_auth_token,
+          as: :json
+
+      expect(membership.reload.permission_group).to be_nil
+    end
+
+    it "refuses another account's group" do
+      foreign_group = create(:permission_group, account: create(:account))
+
+      put "/api/v1/accounts/#{account.id}/agents/#{other_agent.id}",
+          params: { permission_group_id: foreign_group.id },
+          headers: admin.create_new_auth_token,
+          as: :json
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(membership.reload.permission_group).to be_nil
+    end
+  end
+
   describe 'POST /api/v1/accounts/{account.id}/agents' do
     let(:other_agent) { create(:user, account: account, role: :agent) }
 

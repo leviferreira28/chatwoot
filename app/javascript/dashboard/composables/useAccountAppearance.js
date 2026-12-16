@@ -32,7 +32,7 @@ export function useAccountAppearance() {
     }
 
     installationTitle =
-      installationTitle || titleWithCount(document.title.trim(), 0);
+      installationTitle || titleWithCount(document.title.trim(), 0, 0);
     document.title = titleWithCount(appName || installationTitle);
     // Without its own favicon the account's logo marks the browser tab
     setCustomFavicon(appearance.value.favicon_url || appearance.value.logo_url);

@@ -127,6 +127,11 @@
           "INPUT": "Search for agents"
         }
       }
+    },
+    "PERMISSION_GROUP": {
+      "LABEL": "Permission group",
+      "NONE": "None (agent defaults)",
+      "HELP": "Gives the agent the group permissions. Groups are created in Settings › Permission groups. Administrators can do everything."
     }
   }
 }
