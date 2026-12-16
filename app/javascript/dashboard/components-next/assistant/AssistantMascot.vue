@@ -1,67 +1,94 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { assistantProfile } from 'dashboard/composables/useAssistant';
-import defaultMascot from 'dashboard/assets/images/kz-mascot.webp';
+import mascotBase from 'dashboard/assets/images/kz-mascot-base.webp';
+import {
+  EXPRESSIONS,
+  FACE_COLOR,
+  LEFT_EYE,
+  MASCOT_SIZE,
+  MASCOT_VIEWBOX,
+  MOUTH,
+  RIGHT_EYE,
+  browPath,
+  eyeLinePath,
+  mouthPath,
+} from 'dashboard/helper/mascotFace';
 
-// The mascot of the assistant's chat: big on the welcome screen, small above the message box
-// afterwards. It floats while idle, bounces while thinking, hops when an answer arrives and
-// tilts when the agent points at it. Without a picture sent in Settings › IA it is the
-// KzNet mascot, K-Zé. Animated with the Web Animations API, so no CSS is added.
+// K-Zé in the assistant's chat: big on the welcome screen, small above the message box. Its
+// face lives on its screen: it blinks and looks around while idle, looks up while thinking,
+// smiles when an answer arrives, winks at the mouse and is surprised by a click. The body
+// floats and hops (Web Animations API, so no CSS is added). A picture sent in Settings › IA
+// replaces it and only moves.
 const props = defineProps({
   size: { type: String, default: 'size-28' },
   isThinking: { type: Boolean, default: false },
-  // Changes with every new answer, to make it hop
+  // Changes with every new answer
   answerCount: { type: Number, default: 0 },
 });
+
+const BLINK_MS = 140;
+const GLANCE_RANGE = 8;
+const THINKING_GAZE = { x: 9, y: -11 };
+const MOODS = { happy: 1800, wink: 800, surprised: 900 };
 
 const FLOAT = {
   keyframes: [
     { transform: 'translateY(0) rotate(0deg)' },
-    { transform: 'translateY(-6%) rotate(-2deg)' },
+    { transform: 'translateY(-4%) rotate(-2deg)' },
     { transform: 'translateY(0) rotate(0deg)' },
-    { transform: 'translateY(-4%) rotate(2deg)' },
+    { transform: 'translateY(-3%) rotate(2deg)' },
     { transform: 'translateY(0) rotate(0deg)' },
   ],
   options: { duration: 4000, iterations: Infinity, easing: 'ease-in-out' },
 };
 const THINK = {
   keyframes: [
-    { transform: 'translateY(0) rotate(0deg)' },
-    { transform: 'translateY(-10%) rotate(-6deg)' },
-    { transform: 'translateY(0) rotate(0deg)' },
-    { transform: 'translateY(-10%) rotate(6deg)' },
-    { transform: 'translateY(0) rotate(0deg)' },
+    { transform: 'rotate(0deg)' },
+    { transform: 'rotate(-4deg)' },
+    { transform: 'rotate(0deg)' },
+    { transform: 'rotate(4deg)' },
+    { transform: 'rotate(0deg)' },
   ],
-  options: { duration: 900, iterations: Infinity, easing: 'ease-in-out' },
+  options: { duration: 1400, iterations: Infinity, easing: 'ease-in-out' },
 };
 const HOP = {
   keyframes: [
     { transform: 'translateY(0) scale(1)' },
-    { transform: 'translateY(-22%) scale(1.06)' },
-    { transform: 'translateY(0) scale(0.96, 1.04)' },
+    { transform: 'translateY(-14%) scale(1.04)' },
+    { transform: 'translateY(0) scale(0.97, 1.03)' },
     { transform: 'translateY(0) scale(1)' },
   ],
   options: { duration: 600, easing: 'ease-out' },
 };
-const TILT = {
-  keyframes: [
-    { transform: 'rotate(0deg)' },
-    { transform: 'rotate(-12deg)' },
-    { transform: 'rotate(10deg)' },
-    { transform: 'rotate(-6deg)' },
-    { transform: 'rotate(0deg)' },
-  ],
-  options: { duration: 700, easing: 'ease-in-out' },
-};
 
-const mascotRef = ref(null);
-let loop = null;
 const reducedMotion = window.matchMedia?.(
   '(prefers-reduced-motion: reduce)'
 ).matches;
 
+const bodyRef = ref(null);
+const mood = ref(null);
+const isBlinking = ref(false);
+const glance = ref({ x: 0, y: 0 });
+let loop = null;
+let blinkTimer = null;
+let glanceTimer = null;
+let moodTimer = null;
+
+const hasOwnPicture = computed(() => Boolean(assistantProfile.avatarUrl));
+
+const expression = computed(() => {
+  if (mood.value) return EXPRESSIONS[mood.value];
+  if (isBlinking.value) return EXPRESSIONS.blink;
+  if (props.isThinking) return EXPRESSIONS.thinking;
+  return EXPRESSIONS.normal;
+});
+const gaze = computed(() =>
+  props.isThinking && !mood.value ? THINKING_GAZE : glance.value
+);
+
 const play = ({ keyframes, options }) =>
-  mascotRef.value?.animate?.(keyframes, options);
+  bodyRef.value?.animate?.(keyframes, options);
 
 const startLoop = () => {
   if (reducedMotion) return;
@@ -69,24 +96,82 @@ const startLoop = () => {
   loop = play(props.isThinking ? THINK : FLOAT);
 };
 
-// A one-off move over the loop, which comes back when it ends
-const gesture = move => {
+const hop = () => {
   if (reducedMotion) return;
   loop?.pause();
-  const animation = play(move);
+  const animation = play(HOP);
   if (animation) animation.onfinish = () => loop?.play();
+};
+
+const showMood = name => {
+  clearTimeout(moodTimer);
+  mood.value = name;
+  moodTimer = setTimeout(() => {
+    mood.value = null;
+  }, MOODS[name]);
+};
+
+const randomBetween = (min, max) => min + Math.random() * (max - min);
+
+const scheduleBlink = () => {
+  blinkTimer = setTimeout(
+    () => {
+      isBlinking.value = true;
+      setTimeout(() => {
+        isBlinking.value = false;
+        scheduleBlink();
+      }, BLINK_MS);
+    },
+    randomBetween(2500, 5500)
+  );
+};
+
+const scheduleGlance = () => {
+  glanceTimer = setTimeout(
+    () => {
+      const centered = Math.random() < 0.4;
+      glance.value = centered
+        ? { x: 0, y: 0 }
+        : {
+            x: randomBetween(-GLANCE_RANGE, GLANCE_RANGE),
+            y: randomBetween(-GLANCE_RANGE / 2, GLANCE_RANGE / 2),
+          };
+      scheduleGlance();
+    },
+    randomBetween(2000, 4500)
+  );
+};
+
+const onHover = () => {
+  if (!props.isThinking) showMood('wink');
+};
+const onClick = () => {
+  showMood('surprised');
+  hop();
 };
 
 watch(() => props.isThinking, startLoop);
 watch(
   () => props.answerCount,
   (count, previous) => {
-    if (count > previous) gesture(HOP);
+    if (count <= previous) return;
+    showMood('happy');
+    hop();
   }
 );
 
-onMounted(startLoop);
-onBeforeUnmount(() => loop?.cancel());
+onMounted(() => {
+  startLoop();
+  if (reducedMotion) return;
+  scheduleBlink();
+  scheduleGlance();
+});
+onBeforeUnmount(() => {
+  loop?.cancel();
+  clearTimeout(blinkTimer);
+  clearTimeout(glanceTimer);
+  clearTimeout(moodTimer);
+});
 </script>
 
 <template>
@@ -95,14 +180,113 @@ onBeforeUnmount(() => loop?.cancel());
     class="shrink-0 cursor-pointer"
     :class="size"
     :aria-label="assistantProfile.name"
-    @mouseenter="gesture(TILT)"
-    @click="gesture(HOP)"
+    @mouseenter="onHover"
+    @click="onClick"
   >
     <img
-      ref="mascotRef"
-      :src="assistantProfile.avatarUrl || defaultMascot"
+      v-if="hasOwnPicture"
+      ref="bodyRef"
+      :src="assistantProfile.avatarUrl"
       alt=""
       class="object-contain size-full drop-shadow-md"
     />
+    <svg
+      v-else
+      ref="bodyRef"
+      :viewBox="MASCOT_VIEWBOX"
+      class="size-full drop-shadow-md"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <defs>
+        <filter
+          id="kz-mascot-glow"
+          x="-50%"
+          y="-50%"
+          width="200%"
+          height="200%"
+        >
+          <feGaussianBlur stdDeviation="5" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
+      <image
+        :href="mascotBase"
+        :width="MASCOT_SIZE.width"
+        :height="MASCOT_SIZE.height"
+      />
+      <g
+        fill="none"
+        :stroke="FACE_COLOR"
+        stroke-linecap="round"
+        filter="url(#kz-mascot-glow)"
+      >
+        <path :d="browPath(LEFT_EYE, expression.brow)" stroke-width="9" />
+        <path :d="browPath(RIGHT_EYE, expression.brow)" stroke-width="9" />
+      </g>
+      <template
+        v-for="[eye, kind] in [
+          [LEFT_EYE, expression.left],
+          [RIGHT_EYE, expression.right],
+        ]"
+        :key="eye.x"
+      >
+        <path
+          v-if="kind === 'closed' || kind === 'happy'"
+          :d="eyeLinePath(eye, kind)"
+          fill="none"
+          :stroke="FACE_COLOR"
+          stroke-width="13"
+          stroke-linecap="round"
+          filter="url(#kz-mascot-glow)"
+        />
+        <g
+          v-else
+          :transform="`translate(${eye.x} ${eye.y}) scale(${kind === 'wide' ? 1.18 : 1})`"
+        >
+          <ellipse
+            rx="44"
+            ry="48"
+            :fill="FACE_COLOR"
+            filter="url(#kz-mascot-glow)"
+          />
+          <ellipse rx="34" ry="38" fill="#0a5b86" />
+          <g :transform="`translate(${gaze.x} ${gaze.y})`">
+            <circle r="24" fill="#03162c" />
+            <circle cx="-9" cy="-11" r="8" fill="#ffffff" />
+            <circle cx="9" cy="9" r="3.5" fill="#bff3ff" />
+          </g>
+        </g>
+      </template>
+      <ellipse
+        v-if="expression.mouth === 'o'"
+        :cx="MOUTH.x"
+        :cy="MOUTH.y + 6"
+        rx="18"
+        ry="22"
+        fill="#03162c"
+        :stroke="FACE_COLOR"
+        stroke-width="10"
+        filter="url(#kz-mascot-glow)"
+      />
+      <path
+        v-else-if="expression.mouth === 'big'"
+        :d="mouthPath('big')"
+        :fill="FACE_COLOR"
+        filter="url(#kz-mascot-glow)"
+      />
+      <path
+        v-else
+        :d="mouthPath(expression.mouth)"
+        fill="none"
+        :stroke="FACE_COLOR"
+        stroke-width="13"
+        stroke-linecap="round"
+        filter="url(#kz-mascot-glow)"
+      />
+    </svg>
   </button>
 </template>
