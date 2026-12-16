@@ -1,4 +1,5 @@
 require 'rails_helper'
+require 'zip'
 
 RSpec.describe 'Knowledge base API', type: :request do
   let(:account) { create(:account) }
