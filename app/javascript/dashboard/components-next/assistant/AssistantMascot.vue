@@ -1,5 +1,6 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { useEventListener, useRafFn } from '@vueuse/core';
 import { assistantProfile } from 'dashboard/composables/useAssistant';
 import mascotBase from 'dashboard/assets/images/kz-mascot-base.webp';
 import {
@@ -20,8 +21,8 @@ import {
 // face lives on its screen: it blinks and looks around while idle, looks up while thinking,
 // smiles when an answer arrives, winks at the mouse and is surprised by a click. The body
 // floats and hops (Web Animations API, so no CSS is added). A picture sent in Settings › IA
-// replaces it and only moves. Framed as head and chest (bust), or only the head when small,
-// with the cut fading out.
+// replaces it and only moves. Framed as head and chest (bust), or only the head, with the
+// cut fading out. Its eyes and head follow the mouse, like a colleague looking at the agent.
 const props = defineProps({
   size: { type: String, default: 'size-28' },
   frame: {
@@ -35,6 +36,13 @@ const props = defineProps({
 });
 
 const BLINK_MS = 140;
+// Following the mouse: how far the pupils and the head go, and how soon it stops looking
+const FOLLOW_GAZE = { x: 12, y: 9 };
+const FOLLOW_TILT_DEG = 7;
+const FOLLOW_SHIFT = 14;
+const FOLLOW_REACH_PX = 500;
+const FOLLOW_IDLE_MS = 2500;
+const HEAD_CENTER = { x: 434, y: 360 };
 const GLANCE_RANGE = 8;
 const THINKING_GAZE = { x: 9, y: -11 };
 const MOODS = { happy: 1800, wink: 800, surprised: 900 };
@@ -89,6 +97,40 @@ const glowId = `kz-mascot-glow-${uid}`;
 const fadeId = `kz-mascot-fade-${uid}`;
 const glow = `url(#${glowId})`;
 
+// Where the mouse is, relative to the mascot (-1 to 1 on each axis), while it moves
+const pointer = ref(null);
+const lastPointerAt = ref(0);
+let pendingPointer = null;
+
+useEventListener(window, 'pointermove', event => {
+  pendingPointer = { x: event.clientX, y: event.clientY };
+});
+
+useRafFn(() => {
+  if (!pendingPointer || !bodyRef.value || reducedMotion) return;
+  const box = bodyRef.value.getBoundingClientRect();
+  const centerX = box.left + box.width / 2;
+  const centerY = box.top + box.height * 0.4;
+  const clamp = value => Math.max(-1, Math.min(1, value));
+  pointer.value = {
+    x: clamp((pendingPointer.x - centerX) / FOLLOW_REACH_PX),
+    y: clamp((pendingPointer.y - centerY) / FOLLOW_REACH_PX),
+  };
+  lastPointerAt.value = Date.now();
+  pendingPointer = null;
+});
+
+const isFollowing = () =>
+  pointer.value && Date.now() - lastPointerAt.value < FOLLOW_IDLE_MS;
+
+// The head turns a little towards the mouse
+const headTransform = computed(() => {
+  // lastPointerAt makes it settle back once the mouse stops
+  if (!lastPointerAt.value || !isFollowing()) return '';
+  const { x, y } = pointer.value;
+  return `translate(${x * FOLLOW_SHIFT} ${y * FOLLOW_SHIFT * 0.5}) rotate(${x * FOLLOW_TILT_DEG} ${HEAD_CENTER.x} ${HEAD_CENTER.y})`;
+});
+
 const hasOwnPicture = computed(() => Boolean(assistantProfile.avatarUrl));
 
 const expression = computed(() => {
@@ -97,9 +139,16 @@ const expression = computed(() => {
   if (props.isThinking) return EXPRESSIONS.thinking;
   return EXPRESSIONS.normal;
 });
-const gaze = computed(() =>
-  props.isThinking && !mood.value ? THINKING_GAZE : glance.value
-);
+const gaze = computed(() => {
+  if (props.isThinking && !mood.value) return THINKING_GAZE;
+  if (lastPointerAt.value && isFollowing()) {
+    return {
+      x: pointer.value.x * FOLLOW_GAZE.x,
+      y: pointer.value.y * FOLLOW_GAZE.y,
+    };
+  }
+  return glance.value;
+});
 
 const play = ({ keyframes, options }) =>
   bodyRef.value?.animate?.(keyframes, options);
@@ -143,6 +192,7 @@ const scheduleBlink = () => {
 const scheduleGlance = () => {
   glanceTimer = setTimeout(
     () => {
+      if (!isFollowing()) lastPointerAt.value = 0;
       const centered = Math.random() < 0.4;
       glance.value = centered
         ? { x: 0, y: 0 }
@@ -240,71 +290,78 @@ onBeforeUnmount(() => {
           />
         </mask>
       </defs>
-      <image
-        :href="mascotBase"
-        :width="MASCOT_SIZE.width"
-        :height="MASCOT_SIZE.height"
-        :mask="`url(#${fadeId}-mask)`"
-      />
-      <g fill="none" :stroke="FACE_COLOR" stroke-linecap="round" :filter="glow">
-        <path :d="browPath(LEFT_EYE, expression.brow)" stroke-width="9" />
-        <path :d="browPath(RIGHT_EYE, expression.brow)" stroke-width="9" />
-      </g>
-      <template
-        v-for="[eye, kind] in [
-          [LEFT_EYE, expression.left],
-          [RIGHT_EYE, expression.right],
-        ]"
-        :key="eye.x"
-      >
+      <g :transform="headTransform">
+        <image
+          :href="mascotBase"
+          :width="MASCOT_SIZE.width"
+          :height="MASCOT_SIZE.height"
+          :mask="`url(#${fadeId}-mask)`"
+        />
+        <g
+          fill="none"
+          :stroke="FACE_COLOR"
+          stroke-linecap="round"
+          :filter="glow"
+        >
+          <path :d="browPath(LEFT_EYE, expression.brow)" stroke-width="9" />
+          <path :d="browPath(RIGHT_EYE, expression.brow)" stroke-width="9" />
+        </g>
+        <template
+          v-for="[eye, kind] in [
+            [LEFT_EYE, expression.left],
+            [RIGHT_EYE, expression.right],
+          ]"
+          :key="eye.x"
+        >
+          <path
+            v-if="kind === 'closed' || kind === 'happy'"
+            :d="eyeLinePath(eye, kind)"
+            fill="none"
+            :stroke="FACE_COLOR"
+            stroke-width="13"
+            stroke-linecap="round"
+            :filter="glow"
+          />
+          <g
+            v-else
+            :transform="`translate(${eye.x} ${eye.y}) scale(${kind === 'wide' ? 1.18 : 1})`"
+          >
+            <ellipse rx="44" ry="48" :fill="FACE_COLOR" :filter="glow" />
+            <ellipse rx="34" ry="38" fill="#0a5b86" />
+            <g :transform="`translate(${gaze.x} ${gaze.y})`">
+              <circle r="24" fill="#03162c" />
+              <circle cx="-9" cy="-11" r="8" fill="#ffffff" />
+              <circle cx="9" cy="9" r="3.5" fill="#bff3ff" />
+            </g>
+          </g>
+        </template>
+        <ellipse
+          v-if="expression.mouth === 'o'"
+          :cx="MOUTH.x"
+          :cy="MOUTH.y + 6"
+          rx="18"
+          ry="22"
+          fill="#03162c"
+          :stroke="FACE_COLOR"
+          stroke-width="10"
+          :filter="glow"
+        />
         <path
-          v-if="kind === 'closed' || kind === 'happy'"
-          :d="eyeLinePath(eye, kind)"
+          v-else-if="expression.mouth === 'big'"
+          :d="mouthPath('big')"
+          :fill="FACE_COLOR"
+          :filter="glow"
+        />
+        <path
+          v-else
+          :d="mouthPath(expression.mouth)"
           fill="none"
           :stroke="FACE_COLOR"
           stroke-width="13"
           stroke-linecap="round"
           :filter="glow"
         />
-        <g
-          v-else
-          :transform="`translate(${eye.x} ${eye.y}) scale(${kind === 'wide' ? 1.18 : 1})`"
-        >
-          <ellipse rx="44" ry="48" :fill="FACE_COLOR" :filter="glow" />
-          <ellipse rx="34" ry="38" fill="#0a5b86" />
-          <g :transform="`translate(${gaze.x} ${gaze.y})`">
-            <circle r="24" fill="#03162c" />
-            <circle cx="-9" cy="-11" r="8" fill="#ffffff" />
-            <circle cx="9" cy="9" r="3.5" fill="#bff3ff" />
-          </g>
-        </g>
-      </template>
-      <ellipse
-        v-if="expression.mouth === 'o'"
-        :cx="MOUTH.x"
-        :cy="MOUTH.y + 6"
-        rx="18"
-        ry="22"
-        fill="#03162c"
-        :stroke="FACE_COLOR"
-        stroke-width="10"
-        :filter="glow"
-      />
-      <path
-        v-else-if="expression.mouth === 'big'"
-        :d="mouthPath('big')"
-        :fill="FACE_COLOR"
-        :filter="glow"
-      />
-      <path
-        v-else
-        :d="mouthPath(expression.mouth)"
-        fill="none"
-        :stroke="FACE_COLOR"
-        stroke-width="13"
-        stroke-linecap="round"
-        :filter="glow"
-      />
+      </g>
     </svg>
   </button>
 </template>

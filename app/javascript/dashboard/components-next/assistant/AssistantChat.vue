@@ -209,8 +209,8 @@ const onKeydown = event => {
         class="flex flex-col items-center gap-2 px-2 pt-6 text-center"
       >
         <AssistantMascot
-          size="size-36"
-          frame="bust"
+          size="size-32"
+          frame="head"
           :is-thinking="session.isLoading"
           :answer-count="answerCount"
         />
