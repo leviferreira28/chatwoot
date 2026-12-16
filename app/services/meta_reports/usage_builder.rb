@@ -2,7 +2,8 @@
 # it went out. In hybrid mode a message confirmed by the linked (unofficial) session costs
 # nothing at Meta; one sent by the official API costs Meta's rate (Whatsapp::MetaRates):
 # templates by category, non-template messages at the service rate. The saving is what the
-# linked messages would have cost at the service rate.
+# linked messages would have cost at the service rate; with Meta's own numbers
+# (MetaReports::MetaPricingFetcher), at what a service message really cost in the period.
 class MetaReports::UsageBuilder
   LINKED_STATE = Whatsapp::HybridSendService::SENT
   SERVICE = 'SERVICE'.freeze
@@ -19,11 +20,22 @@ class MetaReports::UsageBuilder
       failed: failed_counts,
       daily: daily,
       cost_usd: official_cost(counts).round(4),
-      saving_usd: (linked_count(counts) * Whatsapp::MetaRates.for(SERVICE)).round(4)
+      saving_usd: (linked_count(counts) * Whatsapp::MetaRates.for(SERVICE)).round(4),
+      meta: meta_with_saving(linked_count(counts))
     }
   end
 
   private
+
+  # Meta's own numbers; with them, the saving uses what a service message really cost
+  def meta_with_saving(linked)
+    meta = MetaReports::MetaPricingFetcher.new(channels: official_inboxes.map(&:channel), since: since, until: self.until,
+                                               time_zone: time_zone).perform
+    service = meta[:available] && meta[:by_category][SERVICE]
+    return meta unless service && service[:volume].positive?
+
+    meta.merge(service_unit_cost: (service[:cost] / service[:volume]).round(6), saving: (linked * service[:cost] / service[:volume]).round(4))
+  end
 
   def official_inboxes
     @official_inboxes ||= begin

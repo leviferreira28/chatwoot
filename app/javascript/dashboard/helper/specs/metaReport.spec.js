@@ -1,5 +1,6 @@
 import {
   dailyBars,
+  formatMoney,
   formatUsd,
   linkedShare,
   officialTotal,
@@ -14,6 +15,7 @@ describe('metaReport helpers', () => {
 
   it('formats dollars the Brazilian way', () => {
     expect(formatUsd(1.5).replace(/\s/g, ' ')).toBe('US$ 1,50');
+    expect(formatMoney(0.72, 'BRL').replace(/\s/g, ' ')).toBe('R$ 0,72');
   });
 
   it('sizes the day bars against the busiest day', () => {

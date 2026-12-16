@@ -9,6 +9,7 @@ import { useAlert } from 'dashboard/composables';
 import MetaReportsAPI from 'dashboard/api/metaReports';
 import {
   dailyBars,
+  formatMoney,
   formatUsd,
   linkedShare,
   officialTotal,
@@ -99,6 +100,18 @@ const cards = computed(() => [
   },
 ]);
 
+// Meta's own numbers: volume and cost charged per category, beside the KzChat count
+const meta = computed(() => report.value?.meta || { available: false });
+const metaRows = computed(() =>
+  CATEGORY_KEYS.map(key => ({
+    key,
+    volume: meta.value.by_category?.[key]?.volume || 0,
+    cost: meta.value.by_category?.[key]?.cost || 0,
+    counted: report.value?.official?.[key] || 0,
+  }))
+);
+const metaMoney = value => formatMoney(value, meta.value.currency);
+
 const formatDay = day => format(parseISO(day), 'dd/MM');
 
 const fetchReport = async () => {
@@ -176,6 +189,83 @@ onMounted(fetchReport);
           {{ card.value }}
         </span>
       </div>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2 class="flex items-center gap-1 text-heading-2 text-n-slate-12">
+        {{ $t('META_REPORT.META.TITLE') }}
+        <HelpTip :text="$t('META_REPORT.META.HELP')" />
+      </h2>
+      <p
+        v-if="!meta.available"
+        class="px-3 py-2 rounded-lg bg-n-amber-2 text-body-main text-n-amber-11"
+      >
+        {{
+          meta.error
+            ? $t('META_REPORT.META.ERROR', { error: meta.error })
+            : $t('META_REPORT.META.UNAVAILABLE')
+        }}
+      </p>
+      <template v-else>
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-3">
+          <div
+            class="flex flex-col gap-1 p-4 rounded-xl bg-n-solid-2 outline outline-1 -outline-offset-1 outline-n-weak"
+          >
+            <span class="text-label-small text-n-slate-11">
+              {{ $t('META_REPORT.META.COST') }}
+            </span>
+            <span class="text-heading-1 tabular-nums text-n-slate-12">
+              {{ metaMoney(meta.cost) }}
+            </span>
+          </div>
+          <div
+            v-if="meta.saving !== undefined"
+            class="flex flex-col gap-1 p-4 rounded-xl bg-n-teal-2 outline outline-1 -outline-offset-1 outline-n-teal-6"
+          >
+            <span class="text-label-small text-n-slate-11">
+              {{ $t('META_REPORT.META.SAVING') }}
+            </span>
+            <span class="text-heading-1 tabular-nums text-n-teal-11">
+              {{ metaMoney(meta.saving) }}
+            </span>
+            <span class="text-label-small text-n-slate-11">
+              {{
+                $t('META_REPORT.META.UNIT_COST', {
+                  value: formatMoney(meta.service_unit_cost, meta.currency, 4),
+                })
+              }}
+            </span>
+          </div>
+        </div>
+        <ul class="flex flex-col gap-1 m-0 p-0 list-none">
+          <li
+            class="grid grid-cols-[1fr_6rem_6rem_7rem] gap-3 px-3 text-label-small text-n-slate-11"
+          >
+            <span>{{ $t('META_REPORT.META.CATEGORY') }}</span>
+            <span class="text-end">{{
+              $t('META_REPORT.META.META_COUNT')
+            }}</span>
+            <span class="text-end">{{
+              $t('META_REPORT.META.KZCHAT_COUNT')
+            }}</span>
+            <span class="text-end">{{ $t('META_REPORT.META.CHARGED') }}</span>
+          </li>
+          <li
+            v-for="row in metaRows"
+            :key="row.key"
+            class="grid grid-cols-[1fr_6rem_6rem_7rem] gap-3 px-3 py-2 rounded-lg bg-n-solid-2 text-body-main tabular-nums"
+          >
+            <span class="text-n-slate-12">
+              {{ $t(`META_REPORT.CATEGORY.${row.key}`) }}
+            </span>
+            <span class="text-end text-n-slate-12">{{ row.volume }}</span>
+            <span class="text-end text-n-slate-11">{{ row.counted }}</span>
+            <span class="text-end text-n-slate-12">
+              {{ metaMoney(row.cost) }}
+            </span>
+          </li>
+        </ul>
+      </template>
     </section>
 
     <section class="flex flex-col gap-3">

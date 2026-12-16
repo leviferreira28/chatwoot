@@ -545,7 +545,7 @@
       },
       "META_REPORT": {
         "TITLE": "Relatório Meta: vinculada × API oficial e economia",
-        "TEXT": "Em Relatórios › Meta: quantas mensagens dos canais oficiais saíram pela conexão vinculada (modo híbrido) e quantas pela API oficial, por dia e por categoria; o custo estimado na Meta e a economia do modo híbrido, com a tabela de preços da Meta para o Brasil. Também mostra as falhas, inclusive números sem WhatsApp. Pode ser liberado para agentes pelo grupo de permissão (relatório Meta)."
+        "TEXT": "Em Relatórios › Meta: quantas mensagens dos canais oficiais saíram pela conexão vinculada (modo híbrido) e quantas pela API oficial, por dia e por categoria; o custo estimado na Meta e a economia do modo híbrido, com a tabela de preços da Meta para o Brasil. Também mostra as falhas, inclusive números sem WhatsApp. Pode ser liberado para agentes pelo grupo de permissão (relatório Meta). A seção Dados da Meta traz a quantidade e o custo que a própria Meta cobrou, por categoria, e calcula a economia com o custo real de uma mensagem de atendimento."
       }
     },
     "BY_UPDATE": "Por atualização",

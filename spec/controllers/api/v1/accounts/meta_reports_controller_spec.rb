@@ -10,6 +10,14 @@ RSpec.describe 'Meta report API', type: :request do
   let(:conversation) { create(:conversation, account: account, inbox: official.inbox) }
   let(:url) { "/api/v1/accounts/#{account.id}/meta_report" }
 
+  let(:meta_pricing) { %r{graph\.facebook\.com/v[\d.]+/123456789\?} }
+
+  before { stub_request(:get, meta_pricing).to_return(status: 400, body: { error: { message: 'Sem permissão' } }.to_json, headers: json) }
+
+  def json
+    { 'Content-Type' => 'application/json' }
+  end
+
   def outgoing(attributes = {})
     create(:message, { account: account, inbox: official.inbox, conversation: conversation, message_type: :outgoing }.merge(attributes))
   end
@@ -47,5 +55,36 @@ RSpec.describe 'Meta report API', type: :request do
     get url, headers: agent.create_new_auth_token, as: :json
 
     expect(response).to have_http_status(:success)
+  end
+
+  it "brings Meta's own volume and cost and prices the saving at what a service message really cost" do
+    2.times { outgoing(content_attributes: { 'hybrid_state' => 'sent' }) }
+    meta_answer = {
+      currency: 'BRL',
+      pricing_analytics: { data: [{ data_points: [
+        { start: 1_765_843_200, end: 1_765_929_600, pricing_category: 'SERVICE', volume: 10, cost: 0.4 },
+        { start: 1_765_843_200, end: 1_765_929_600, pricing_category: 'MARKETING', volume: 1, cost: 0.32 }
+      ] }] }
+    }
+    stub_request(:get, meta_pricing).to_return(status: 200, body: meta_answer.to_json, headers: json)
+
+    get url, headers: admin.create_new_auth_token, as: :json
+
+    meta = response.parsed_body['meta']
+    expect(meta['available']).to be(true)
+    expect(meta['currency']).to eq('BRL')
+    expect(meta['cost']).to eq(0.72)
+    expect(meta['by_category']['SERVICE']).to eq('volume' => 10, 'cost' => 0.4)
+    expect(meta['saving']).to eq(0.08)
+  end
+
+  it "keeps the KzChat count when Meta can't answer" do
+    outgoing
+
+    get url, headers: admin.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:success)
+    expect(response.parsed_body['official']).to eq('SERVICE' => 1)
+    expect(response.parsed_body['meta']).to include('available' => false, 'error' => 'Sem permissão')
   end
 end

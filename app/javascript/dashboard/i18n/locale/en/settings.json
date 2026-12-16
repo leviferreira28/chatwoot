@@ -1388,6 +1388,19 @@
     },
     "SIDEBAR": "Meta",
     "COUNT_TIMES_RATE": "{count} × {rate}",
-    "DAY_TOTALS": "{linked} / {official}"
+    "DAY_TOTALS": "{linked} / {official}",
+    "META": {
+      "TITLE": "Meta data (real billing)",
+      "HELP": "Volume and cost Meta recorded for the official inboxes, in the billing currency. Refreshed hourly.",
+      "UNAVAILABLE": "No official inbox with a WhatsApp Business account to ask.",
+      "ERROR": "Meta did not answer: {error}.",
+      "COST": "Charged by Meta",
+      "SAVING": "Saving at the real cost",
+      "UNIT_COST": "A service message cost {value} on average",
+      "CATEGORY": "Category",
+      "META_COUNT": "Meta",
+      "KZCHAT_COUNT": "KzChat",
+      "CHARGED": "Charged"
+    }
   }
 }

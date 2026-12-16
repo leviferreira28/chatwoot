@@ -1380,6 +1380,19 @@
     },
     "SIDEBAR": "Meta",
     "COUNT_TIMES_RATE": "{count} × {rate}",
-    "DAY_TOTALS": "{linked} / {official}"
+    "DAY_TOTALS": "{linked} / {official}",
+    "META": {
+      "TITLE": "Dados da Meta (cobrança real)",
+      "HELP": "Quantidade e custo que a própria Meta registrou para os canais oficiais no período, na moeda de cobrança da conta, já com descontos por volume. Os números do dia atual podem levar algumas horas para fechar. Atualiza a cada 1 hora.",
+      "UNAVAILABLE": "Nenhum canal oficial com conta do WhatsApp Business para consultar.",
+      "ERROR": "A Meta não respondeu: {error}. Os números acima, contados pelo KzChat, continuam valendo.",
+      "COST": "Custo cobrado pela Meta",
+      "SAVING": "Economia com o custo real",
+      "UNIT_COST": "Uma mensagem de atendimento custou em média {value}",
+      "CATEGORY": "Categoria",
+      "META_COUNT": "Meta",
+      "KZCHAT_COUNT": "KzChat",
+      "CHARGED": "Cobrado"
+    }
   }
 }
