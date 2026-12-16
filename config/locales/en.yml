@@ -1008,6 +1008,7 @@ en:
     meta_apps:
       installation: 'Main'
   kz_voice:
+    test_ok: 'ElevenLabs answered. If it does not play by itself, press play.'
     test_phrase: 'Hello! The KzChat voice is working.'
     not_configured: 'The ElevenLabs voice is not set up'
     invalid_text: 'Text is empty or too long to speak'

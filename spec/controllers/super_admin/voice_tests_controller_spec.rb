@@ -29,8 +29,8 @@ RSpec.describe 'Super Admin voice test', type: :request do
     post url
 
     expect(response).to have_http_status(:ok)
-    expect(response.media_type).to eq('audio/mpeg')
-    expect(response.body).to eq('MP3DATA')
+    expect(response.media_type).to eq('text/html')
+    expect(response.body).to include("data:audio/mpeg;base64,#{Base64.strict_encode64('MP3DATA')}")
     expect(speech).to have_been_requested
   end
 

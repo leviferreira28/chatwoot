@@ -1093,6 +1093,7 @@ pt_BR:
     meta_apps:
       installation: 'Principal'
   kz_voice:
+    test_ok: 'A ElevenLabs respondeu. Se não tocar sozinho, clique no play.'
     test_phrase: 'Olá! A voz do KzChat está funcionando.'
     not_configured: 'A voz da ElevenLabs não está configurada'
     invalid_text: 'Texto vazio ou longo demais para falar'
