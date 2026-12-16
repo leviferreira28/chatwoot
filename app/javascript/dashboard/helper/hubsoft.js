@@ -4,7 +4,9 @@ export const SEARCH_TYPES = [
   'nome_razaosocial',
   'codigo_cliente',
 ];
-export const TRUST_UNLOCK_DAYS = [1, 2, 3];
+// Payment promise: 1 up to the most days set in Settings › Integrations › HubSoft
+export const promiseDayOptions = maxDays =>
+  Array.from({ length: Math.max(1, maxDays || 1) }, (_, index) => index + 1);
 // Tabs of the conversation side bar that show HubSoft data
 export const HUBSOFT_SECTIONS = Object.freeze({
   CUSTOMER: 'customer',

@@ -24,6 +24,7 @@ const form = ref({
   password: '',
   pix_key: '',
   pix_key_type: '',
+  max_promise_days: 3,
 });
 
 // Types of PIX key the official WhatsApp API accepts
@@ -41,6 +42,7 @@ const fillForm = data => {
     password: '',
     pix_key: data.pix_key || '',
     pix_key_type: data.pix_key_type || '',
+    max_promise_days: data.max_promise_days || 3,
   };
 };
 
@@ -151,6 +153,30 @@ onMounted(async () => {
                 secretsSaved ? $t('INTEGRATION_HUB.HUBSOFT.SECRET_KEEP') : ''
               "
             />
+          </label>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span class="text-label text-n-slate-12">
+            {{ $t('INTEGRATION_HUB.HUBSOFT.RULES.TITLE') }}
+          </span>
+          <p class="mb-0 text-label-small text-n-slate-11">
+            {{ $t('INTEGRATION_HUB.HUBSOFT.RULES.NOTE') }}
+          </p>
+          <label
+            class="flex flex-col gap-1 max-w-[16rem] text-label-small text-n-slate-11"
+          >
+            {{ $t('INTEGRATION_HUB.HUBSOFT.RULES.MAX_PROMISE_DAYS') }}
+            <input
+              v-model.number="form.max_promise_days"
+              type="number"
+              min="1"
+              max="30"
+              class="!mb-0"
+            />
+            <span>{{
+              $t('INTEGRATION_HUB.HUBSOFT.RULES.MAX_PROMISE_DAYS_HELP')
+            }}</span>
           </label>
         </div>
 

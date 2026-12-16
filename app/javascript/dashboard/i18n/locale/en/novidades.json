@@ -602,6 +602,10 @@
       "FOLDER_ACTIONS": {
         "TITLE": "Folder actions",
         "TEXT": "Folders have a bar to select every conversation or message the whole folder, and bulk message has a folder filter."
+      },
+      "HUBSOFT_PROMISE_DAYS": {
+        "TITLE": "Adjustable payment promise days",
+        "TEXT": "Set the most days of a payment promise in the HubSoft settings."
       }
     },
     "BY_UPDATE": "By update",

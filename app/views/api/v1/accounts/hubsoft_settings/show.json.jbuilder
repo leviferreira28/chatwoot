@@ -6,3 +6,4 @@ json.username @setting.username
 json.pix_key @setting.pix_key
 json.pix_key_type @setting.pix_key_type
 json.secrets_saved @setting.client_secret.present? && @setting.password.present?
+json.max_promise_days @setting.promise_days_limit

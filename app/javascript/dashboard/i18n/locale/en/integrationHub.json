@@ -55,7 +55,13 @@
       "PIX_NOTE": "The official WhatsApp API shows the PIX code with a \"Copy Pix code\" button only with the key that receives the payments. Without it, the code goes as text.",
       "PIX_KEY_TYPE": "Key type",
       "PIX_KEY": "PIX key",
-      "PIX_KEY_NONE": "No key"
+      "PIX_KEY_NONE": "No key",
+      "RULES": {
+        "TITLE": "Rules",
+        "NOTE": "Apply to the invoices panel, the server and the assistant.",
+        "MAX_PROMISE_DAYS": "Most days of a payment promise",
+        "MAX_PROMISE_DAYS_HELP": "From 1 to 30."
+      }
     },
     "APPS": {
       "TITLE": "Other apps",

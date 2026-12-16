@@ -28,16 +28,30 @@ class AccountHubsoftSetting < ApplicationRecord
   kz_audited screen: 'hubsoft', label: ->(_record) { 'HubSoft' }
 
   PIX_KEY_TYPES = %w[CNPJ CPF EMAIL PHONE EVP].freeze
+  # Payment promise (trust unlock): the most days an agent or the assistant may give
+  DEFAULT_MAX_PROMISE_DAYS = 3
+  MAX_PROMISE_DAYS_LIMIT = 30
 
   belongs_to :account
 
   encrypts :client_secret, :password
+  store_accessor :rules, :max_promise_days
 
   validates :account_id, uniqueness: true
   validates :client_id, :client_secret, :username, :password, presence: true
   validate :base_url_uses_https
   validates :pix_key_type, inclusion: { in: PIX_KEY_TYPES }, allow_blank: true
   validates :pix_key_type, presence: true, if: -> { pix_key.present? }
+  validates :max_promise_days, numericality: { only_integer: true, in: 1..MAX_PROMISE_DAYS_LIMIT }, allow_nil: true
+
+  # The form sends the number as text; blank means the default
+  def max_promise_days=(value)
+    super(value.presence && value.to_i)
+  end
+
+  def promise_days_limit
+    max_promise_days.presence&.to_i || DEFAULT_MAX_PROMISE_DAYS
+  end
 
   def api_url
     base_url.delete_suffix('/')

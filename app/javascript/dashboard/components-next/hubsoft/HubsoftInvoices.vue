@@ -5,9 +5,10 @@ import { useClipboard } from '@vueuse/core';
 import QRCode from 'qrcode';
 import { useAlert } from 'dashboard/composables';
 import HubsoftAPI from 'dashboard/api/hubsoft';
+import { hubsoftMaxPromiseDays } from 'dashboard/composables/useConversationSideTabs';
 import MessageAPI from 'dashboard/api/inbox/message';
 import {
-  TRUST_UNLOCK_DAYS,
+  promiseDayOptions,
   formatCurrency,
   formatDueDate,
   isOverdue,
@@ -41,7 +42,10 @@ const invoices = ref([]);
 const isLoadingInvoices = ref(false);
 const isUnlocking = ref(false);
 const sendingPdfId = ref(null);
-const unlockDays = ref(TRUST_UNLOCK_DAYS[0]);
+const unlockDays = ref(1);
+const unlockDayOptions = computed(() =>
+  promiseDayOptions(hubsoftMaxPromiseDays.value)
+);
 const showUnlock = ref(false);
 
 const placeLabel = computed(
@@ -228,7 +232,7 @@ watch(
           {{ $t('HUBSOFT.TRUST_UNLOCK_DAYS') }}
         </span>
         <select v-model.number="unlockDays" class="!mb-0 !w-auto !py-1">
-          <option v-for="days in TRUST_UNLOCK_DAYS" :key="days" :value="days">
+          <option v-for="days in unlockDayOptions" :key="days" :value="days">
             {{ days }}
           </option>
         </select>

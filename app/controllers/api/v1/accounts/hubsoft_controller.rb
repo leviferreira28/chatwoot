@@ -2,7 +2,6 @@
 # invoices of a service (sent as text, PIX or PDF), trust unlock, CPE restart and support
 # tickets (atendimentos). Available to every agent of the account.
 class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
-  MAX_TRUST_UNLOCK_DAYS = 7
   TICKET_LIMIT = 10
   TICKET_TYPES_CACHE_TTL = 10.minutes
 
@@ -40,7 +39,8 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
 
   def trust_unlock
     days = params.require(:days).to_i
-    return render_could_not_create_error(I18n.t('hubsoft.errors.days', max: MAX_TRUST_UNLOCK_DAYS)) unless days.between?(1, MAX_TRUST_UNLOCK_DAYS)
+    max = @setting.promise_days_limit
+    return render_could_not_create_error(I18n.t('hubsoft.errors.days', max: max)) unless days.between?(1, max)
 
     message = Hubsoft::TrustUnlockService.new(
       client: client, user: Current.user, service_id: params.require(:service_id).to_i, days: days, conversation: @conversation
@@ -50,7 +50,8 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
 
   # Tells the conversation panel whether to show the HubSoft tabs
   def status
-    render json: { enabled: Current.account.hubsoft_setting&.enabled? || false }
+    setting = Current.account.hubsoft_setting
+    render json: { enabled: setting&.enabled? || false, max_promise_days: setting&.promise_days_limit }
   end
 
   # open=true lists only the atendimentos HubSoft still keeps pending (by their status there)

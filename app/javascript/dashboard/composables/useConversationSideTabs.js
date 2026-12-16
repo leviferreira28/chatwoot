@@ -9,12 +9,15 @@ export const CONTACT_TAB = 'contact';
 // Whether the account has HubSoft, asked once per page load and shared by the side
 // rail and the side panel
 export const isHubsoftEnabled = ref(false);
+// The most days of a payment promise, set in the HubSoft settings
+export const hubsoftMaxPromiseDays = ref(1);
 let hubsoftStatusRequest = null;
 
 const loadHubsoftStatus = () => {
   hubsoftStatusRequest ??= HubsoftAPI.status()
     .then(response => {
       isHubsoftEnabled.value = response.data.enabled;
+      hubsoftMaxPromiseDays.value = response.data.max_promise_days || 1;
     })
     .catch(() => {
       hubsoftStatusRequest = null;

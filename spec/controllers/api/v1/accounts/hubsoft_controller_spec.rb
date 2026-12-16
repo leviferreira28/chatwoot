@@ -108,10 +108,14 @@ RSpec.describe 'HubSoft API', type: :request do
     expect(response.parsed_body['error']).to eq('Dias acima do permitido')
   end
 
-  it 'limits trust unlock days' do
-    post "#{url}/trust_unlock", params: { service_id: 11_000, days: 30 }, headers: agent.create_new_auth_token, as: :json
-
+  it 'limits trust unlock days to the most set in the HubSoft settings' do
+    post "#{url}/trust_unlock", params: { service_id: 11_000, days: 4 }, headers: agent.create_new_auth_token, as: :json
     expect(response).to have_http_status(:unprocessable_entity)
+    expect(response.parsed_body['error']).to include('3')
+
+    account.hubsoft_setting.update!(max_promise_days: '5')
+    get "#{url}/status", headers: agent.create_new_auth_token, as: :json
+    expect(response.parsed_body).to include('enabled' => true, 'max_promise_days' => 5)
   end
 
   it 'tells whether HubSoft is set up, even when it is not' do
@@ -120,7 +124,7 @@ RSpec.describe 'HubSoft API', type: :request do
     get "#{url}/status", headers: agent.create_new_auth_token, as: :json
 
     expect(response).to have_http_status(:ok)
-    expect(response.parsed_body).to eq('enabled' => false)
+    expect(response.parsed_body).to eq('enabled' => false, 'max_promise_days' => nil)
   end
 
   it 'lists the tickets of a service, newest first' do

@@ -602,6 +602,10 @@
       "FOLDER_ACTIONS": {
         "TITLE": "Ações da pasta e pasta na mensagem em massa",
         "TEXT": "Ao abrir uma pasta, aparece a barra \"Ações da pasta\": \"Selecionar a pasta inteira\" carrega e marca todas as conversas para encerrar, transferir, etiquetar ou enviar mensagem de uma vez, e \"Mensagem para a pasta\" abre a mensagem em massa já filtrada pela pasta. Na Mensagem em massa também dá para escolher uma pasta no novo filtro \"Pasta\"."
+      },
+      "HUBSOFT_PROMISE_DAYS": {
+        "TITLE": "Dias de promessa de pagamento ajustáveis",
+        "TEXT": "Em Configurações › Integrações › HubSoft › Regras, o administrador define quantos dias, no máximo, a promessa de pagamento pode ter (de 1 a 30; o padrão é 3). A lista na aba Financeiro, o servidor e o assistente seguem esse número."
       }
     },
     "BY_UPDATE": "Por atualização",

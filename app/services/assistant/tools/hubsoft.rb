@@ -6,7 +6,6 @@ class Assistant::Tools::Hubsoft
   include Assistant::Tools::Schema
 
   SEARCH_TYPES = Hubsoft::CustomerLookupService::SEARCH_TYPES
-  MAX_PROMISE_DAYS = Api::V1::Accounts::HubsoftController::MAX_TRUST_UNLOCK_DAYS
   TICKET_LIMIT = 5
 
   pattr_initialize [:account!, :user!, :conversation]
@@ -55,7 +54,7 @@ class Assistant::Tools::Hubsoft
       tool('send_invoice', 'Envia ao cliente, nesta conversa, uma fatura: em texto (linha digitável, PIX e link) ou o PDF.',
            object({ service_id: service_id, invoice_id: integer('id da fatura'), format: string('Formato', enum: %w[text pdf]) },
                   required: %w[service_id invoice_id format]), :send_invoice, action: true),
-      tool('payment_promise', "Promessa de pagamento (desbloqueio em confiança) de um serviço suspenso, por 1 a #{MAX_PROMISE_DAYS} dias.",
+      tool('payment_promise', "Promessa de pagamento (desbloqueio em confiança) de um serviço suspenso, por 1 a #{max_days} dias.",
            object({ service_id: service_id, days: integer('Dias de desbloqueio') }, required: %w[service_id days]), :payment_promise,
            action: true),
       tool('open_hubsoft_ticket', 'Abre um atendimento no HubSoft para o serviço, com a descrição do problema.',
@@ -115,9 +114,14 @@ class Assistant::Tools::Hubsoft
                                         link: invoice['link'].presence || '-')
   end
 
+  # The most days of a payment promise, set in Settings › Integrations › HubSoft
+  def max_days
+    setting.promise_days_limit
+  end
+
   def payment_promise(arguments)
     days = arguments[:days].to_i
-    raise Assistant::Toolbox::Error, I18n.t('hubsoft.errors.days', max: MAX_PROMISE_DAYS) unless days.between?(1, MAX_PROMISE_DAYS)
+    raise Assistant::Toolbox::Error, I18n.t('hubsoft.errors.days', max: max_days) unless days.between?(1, max_days)
 
     Hubsoft::TrustUnlockService.new(client: client, user: user, service_id: arguments[:service_id].to_i, days: days,
                                     conversation: conversation).perform
