@@ -16,18 +16,19 @@ class Credentials::Tester
     { ok: false, error: e.message.truncate(200) }
   end
 
-  private
-
-  def test_url
-    credential.provider == 'elevenlabs' ? "#{credential.endpoint}/user" : "#{credential.endpoint}/models"
-  end
-
+  # The service's own way of sending the key (also used by Credentials::ModelLister)
   def headers
     case credential.provider
     when 'anthropic' then { 'x-api-key' => credential.api_key, 'anthropic-version' => ANTHROPIC_VERSION }
     when 'elevenlabs' then { 'xi-api-key' => credential.api_key }
     else { 'Authorization' => "Bearer #{credential.api_key}" }
     end
+  end
+
+  private
+
+  def test_url
+    credential.provider == 'elevenlabs' ? "#{credential.endpoint}/user" : "#{credential.endpoint}/models"
   end
 
   def reason(response)

@@ -63,6 +63,21 @@ RSpec.describe 'Credentials API', type: :request do
     expect(response.parsed_body).to eq('ok' => false, 'error' => '401: Invalid API Key')
   end
 
+  it "lists the service's text models for a key being typed and for a saved credential" do
+    models = { data: [{ id: 'gpt-5.1' }, { id: 'text-embedding-3-small' }, { id: 'gpt-4.1-mini' }, { id: 'whisper-1' }] }
+    stub_request(:get, 'https://api.openai.com/v1/models')
+      .with(headers: { 'Authorization' => 'Bearer sk-typed-123456' })
+      .to_return(status: 200, body: models.to_json, headers: { 'Content-Type' => 'application/json' })
+
+    post "#{base}/preview_models", params: { credential: { provider: 'openai', api_key: 'sk-typed-123456' } },
+                                   headers: admin.create_new_auth_token, as: :json
+    expect(response.parsed_body['payload']).to eq(['gpt-4.1-mini', 'gpt-5.1'])
+
+    saved = create(:credential, account: account, api_key: 'sk-typed-123456')
+    get "#{base}/#{saved.id}/models", headers: admin.create_new_auth_token, as: :json
+    expect(response.parsed_body['payload']).to eq(['gpt-4.1-mini', 'gpt-5.1'])
+  end
+
   describe 'AI features' do
     let(:features) { "/api/v1/accounts/#{account.id}/ai_feature_settings" }
 

@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, reactive, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import CredentialsAPI from 'dashboard/api/credentials';
@@ -31,6 +31,20 @@ const defaultModelOf = row =>
   credentials.value.find(item => item.id === Number(row.credential_id))
     ?.default_model || '';
 
+// Models of each credential, asked once to its service, for the model field suggestions
+const modelsByCredential = reactive({});
+const loadModels = async credentialId => {
+  if (!credentialId || modelsByCredential[credentialId]) return;
+  modelsByCredential[credentialId] = [];
+  try {
+    const { data } = await CredentialsAPI.models(credentialId);
+    modelsByCredential[credentialId] = data.payload;
+  } catch (error) {
+    modelsByCredential[credentialId] = [];
+  }
+};
+const modelsOf = row => modelsByCredential[row.credential_id] || [];
+
 const load = async () => {
   isLoading.value = true;
   try {
@@ -44,6 +58,7 @@ const load = async () => {
       credential_id: row.credential_id || '',
       model: row.model || '',
     }));
+    rows.value.forEach(row => loadModels(row.credential_id));
   } finally {
     isLoading.value = false;
   }
@@ -107,7 +122,11 @@ onMounted(load);
           >
             <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
               {{ $t('AI_FEATURES.CREDENTIAL') }}
-              <select v-model="row.credential_id" class="!mb-0">
+              <select
+                v-model="row.credential_id"
+                class="!mb-0"
+                @change="loadModels(row.credential_id)"
+              >
                 <option value="">{{ $t('AI_FEATURES.OFF') }}</option>
                 <option
                   v-for="credential in aiCredentials"
@@ -123,6 +142,7 @@ onMounted(load);
               <input
                 v-model="row.model"
                 type="text"
+                :list="`models-${row.feature}`"
                 class="!mb-0"
                 :disabled="!row.credential_id"
                 :placeholder="
@@ -133,6 +153,13 @@ onMounted(load);
                     : ''
                 "
               />
+              <datalist :id="`models-${row.feature}`">
+                <option
+                  v-for="model in modelsOf(row)"
+                  :key="model"
+                  :value="model"
+                />
+              </datalist>
             </label>
             <Button
               :label="$t('AI_FEATURES.SAVE')"

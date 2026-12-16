@@ -272,6 +272,8 @@ Rails.application.routes.draw do
           resources :permission_groups, only: [:index, :create, :update, :destroy]
           resources :credentials, only: [:index, :create, :update, :destroy] do
             post :test, on: :member
+            get :models, on: :member
+            post :preview_models, on: :collection
           end
           resources :ai_feature_settings, only: [:index, :update, :destroy]
           resource :voice, only: [:create], controller: 'voice'

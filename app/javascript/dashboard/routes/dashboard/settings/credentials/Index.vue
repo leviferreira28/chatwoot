@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import CredentialsAPI from 'dashboard/api/credentials';
@@ -34,6 +34,41 @@ const canSave = computed(
     (!isCompatible.value || form.value.base_url?.trim())
 );
 
+// Models the service offers for the key in the form: asked when the service or the key
+// changes, shown as suggestions while the field still takes any name
+const models = ref([]);
+const modelsError = ref('');
+const isLoadingModels = ref(false);
+const loadModels = async () => {
+  const hasKey = form.value.api_key?.trim() || editing.value;
+  if (!form.value.provider || !hasKey) return;
+  if (isCompatible.value && !form.value.base_url?.trim()) return;
+  isLoadingModels.value = true;
+  modelsError.value = '';
+  try {
+    const { data } = await CredentialsAPI.previewModels({
+      id: editing.value?.id,
+      provider: form.value.provider,
+      apiKey: form.value.api_key?.trim(),
+      baseUrl: isCompatible.value ? form.value.base_url.trim() : '',
+    });
+    models.value = data.payload;
+    modelsError.value = data.error || '';
+  } catch (error) {
+    models.value = [];
+    modelsError.value = t('CREDENTIALS.MODELS_ERROR');
+  } finally {
+    isLoadingModels.value = false;
+  }
+};
+watch(
+  () => form.value.provider,
+  () => {
+    models.value = [];
+    loadModels();
+  }
+);
+
 const load = async () => {
   isLoading.value = true;
   try {
@@ -55,7 +90,10 @@ const openForm = credential => {
         base_url: '',
         default_model: '',
       };
+  models.value = [];
+  modelsError.value = '';
   dialogRef.value.open();
+  if (credential) loadModels();
 };
 
 const save = async () => {
@@ -233,6 +271,7 @@ onMounted(load);
               type="url"
               class="!mb-0"
               :placeholder="$t('CREDENTIALS.PLACEHOLDERS.BASE_URL')"
+              @change="loadModels"
             />
           </label>
           <label class="flex flex-col gap-1">
@@ -250,6 +289,7 @@ onMounted(load);
                   ? $t('CREDENTIALS.KEEP_KEY', { key: editing.masked_key })
                   : ''
               "
+              @change="loadModels"
             />
           </label>
           <label class="flex flex-col gap-1">
@@ -260,9 +300,27 @@ onMounted(load);
             <input
               v-model="form.default_model"
               type="text"
+              list="credential-models"
               class="!mb-0"
               :placeholder="$t('CREDENTIALS.PLACEHOLDERS.DEFAULT_MODEL')"
             />
+            <datalist id="credential-models">
+              <option v-for="model in models" :key="model" :value="model" />
+            </datalist>
+            <span class="text-label-small text-n-slate-11">
+              <template v-if="isLoadingModels">
+                {{ $t('CREDENTIALS.MODELS_LOADING') }}
+              </template>
+              <template v-else-if="modelsError">
+                {{ $t('CREDENTIALS.MODELS_FAILED', { error: modelsError }) }}
+              </template>
+              <template v-else-if="models.length">
+                {{ $t('CREDENTIALS.MODELS_FOUND', { count: models.length }) }}
+              </template>
+              <template v-else>
+                {{ $t('CREDENTIALS.MODELS_HINT') }}
+              </template>
+            </span>
           </label>
         </div>
       </Dialog>
