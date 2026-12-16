@@ -1,10 +1,12 @@
 <script setup>
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { assistantProfile } from 'dashboard/composables/useAssistant';
+import defaultMascot from 'dashboard/assets/images/kz-mascot.webp';
 
 // The mascot of the assistant's chat: big on the welcome screen, small above the message box
 // afterwards. It floats while idle, bounces while thinking, hops when an answer arrives and
-// tilts when the agent points at it. Animated with the Web Animations API, so no CSS is added.
+// tilts when the agent points at it. Without a picture sent in Settings › IA it is the
+// KzNet mascot, K-Zé. Animated with the Web Animations API, so no CSS is added.
 const props = defineProps({
   size: { type: String, default: 'size-28' },
   isThinking: { type: Boolean, default: false },
@@ -97,18 +99,10 @@ onBeforeUnmount(() => loop?.cancel());
     @click="gesture(HOP)"
   >
     <img
-      v-if="assistantProfile.avatarUrl"
       ref="mascotRef"
-      :src="assistantProfile.avatarUrl"
+      :src="assistantProfile.avatarUrl || defaultMascot"
       alt=""
       class="object-contain size-full drop-shadow-md"
     />
-    <span
-      v-else
-      ref="mascotRef"
-      class="grid place-content-center size-full rounded-full bg-n-iris-3 text-n-iris-11"
-    >
-      <span class="i-lucide-sparkles size-1/2" />
-    </span>
   </button>
 </template>
