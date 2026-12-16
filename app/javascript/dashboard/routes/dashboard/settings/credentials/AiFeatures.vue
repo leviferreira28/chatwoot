@@ -10,6 +10,8 @@ import Button from 'dashboard/components-next/button/Button.vue';
 
 // "IA": the credential and model each AI feature uses; a feature without one stays off
 const AI_PROVIDERS = ['openai', 'groq', 'anthropic', 'openai_compatible'];
+// The kind of model each feature needs; the field only suggests models of that kind
+const FEATURE_MODEL_KINDS = { template_writer: 'text', copilot: 'text' };
 
 const { t } = useI18n();
 
@@ -43,7 +45,10 @@ const loadModels = async credentialId => {
     modelsByCredential[credentialId] = [];
   }
 };
-const modelsOf = row => modelsByCredential[row.credential_id] || [];
+const modelsOf = row =>
+  (modelsByCredential[row.credential_id] || []).filter(
+    model => model.kind === (FEATURE_MODEL_KINDS[row.feature] || 'text')
+  );
 
 const load = async () => {
   isLoading.value = true;
@@ -156,8 +161,8 @@ onMounted(load);
               <datalist :id="`models-${row.feature}`">
                 <option
                   v-for="model in modelsOf(row)"
-                  :key="model"
-                  :value="model"
+                  :key="model.id"
+                  :value="model.id"
                 />
               </datalist>
             </label>

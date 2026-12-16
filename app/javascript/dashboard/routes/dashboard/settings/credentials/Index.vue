@@ -25,6 +25,9 @@ const editing = ref(null);
 const form = ref({});
 
 const providerLabel = provider => t(`CREDENTIALS.PROVIDERS.${provider}`);
+// Every model the key reaches, with its kind (text, transcription, speech, image…)
+const kindLabel = model =>
+  `${model.id} · ${t(`CREDENTIALS.MODEL_KINDS.${model.kind}`)}`;
 const isCompatible = computed(() => form.value.provider === COMPATIBLE);
 const canSave = computed(
   () =>
@@ -305,7 +308,12 @@ onMounted(load);
               :placeholder="$t('CREDENTIALS.PLACEHOLDERS.DEFAULT_MODEL')"
             />
             <datalist id="credential-models">
-              <option v-for="model in models" :key="model" :value="model" />
+              <option
+                v-for="model in models"
+                :key="model.id"
+                :value="model.id"
+                :label="kindLabel(model)"
+              />
             </datalist>
             <span class="text-label-small text-n-slate-11">
               <template v-if="isLoadingModels">
