@@ -9,19 +9,26 @@ class MetaReports::MetaPricingFetcher
 
   pattr_initialize [:channels!, :since!, :until!, { time_zone: 'UTC' }]
 
-  def perform
-    accounts = channels.select { |channel| channel.provider_config['business_account_id'].present? }
-                       .uniq { |channel| channel.provider_config['business_account_id'] }
-    return { available: false } if accounts.empty?
+  # Meta refused the request (no permission, bad token); its message says why
+  class Error < StandardError; end
 
-    answers = accounts.map { |channel| cached_answer(channel) }
+  def perform
+    return { available: false } if business_accounts.empty?
+
+    answers = business_accounts.map { |channel| cached_answer(channel) }
     summarize(answers.flat_map { |answer| answer[:points] }, answers.filter_map { |answer| answer[:currency] }.first)
-  rescue HTTParty::Error, Net::OpenTimeout, Net::ReadTimeout, SocketError, Errno::ECONNREFUSED, RuntimeError => e
+  rescue Error, HTTParty::Error, Net::OpenTimeout, Net::ReadTimeout, SocketError, Errno::ECONNREFUSED => e
     Rails.logger.warn "[Meta report] pricing analytics unavailable: #{e.message}"
     { available: false, error: e.message.truncate(200) }
   end
 
   private
+
+  # One channel per WhatsApp Business account: its inboxes share the same numbers at Meta
+  def business_accounts
+    @business_accounts ||= channels.select { |channel| channel.provider_config['business_account_id'].present? }
+                                   .uniq { |channel| channel.provider_config['business_account_id'] }
+  end
 
   def cached_answer(channel)
     waba_id = channel.provider_config['business_account_id']
@@ -31,7 +38,7 @@ class MetaReports::MetaPricingFetcher
   def ask_meta(channel, waba_id)
     response = HTTParty.get("#{base_url}/#{api_version}/#{waba_id}", query: { fields: fields }, timeout: TIMEOUT_SECONDS,
                                                                      headers: { 'Authorization' => "Bearer #{channel.template_access_token}" })
-    raise response.parsed_response.dig('error', 'message').presence || "HTTP #{response.code}" unless response.success?
+    raise Error, response.parsed_response.dig('error', 'message').presence || "HTTP #{response.code}" unless response.success?
 
     points = Array(response.parsed_response.dig('pricing_analytics', 'data')).flat_map { |data| Array(data['data_points']) }
     { points: points, currency: response.parsed_response['currency'] }
