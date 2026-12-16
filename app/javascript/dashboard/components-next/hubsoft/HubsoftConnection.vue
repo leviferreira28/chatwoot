@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useClipboard } from '@vueuse/core';
 import { useAlert } from 'dashboard/composables';
+import HubsoftAPI from 'dashboard/api/hubsoft';
 import HubsoftNetworkAPI from 'dashboard/api/hubsoftNetwork';
 import { hubsoftShowPppoePassword } from 'dashboard/composables/useConversationSideTabs';
 import { formatCurrency, statusClass } from 'dashboard/helper/hubsoft';
@@ -10,9 +11,11 @@ import Button from 'dashboard/components-next/button/Button.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import HubsoftConnectionLog from './HubsoftConnectionLog.vue';
 
-// "Rede" tab: contract and connection of the service, what the agent checks first when the
-// customer says the internet is down; the PPPoE login and password to copy (the password is
-// asked to HubSoft only on click, never kept); and the actions that fix a stuck connection.
+// "Rede" tab, everything about the connection in one place: contract and connection of the
+// service, what the agent checks first when the customer says the internet is down; the
+// PPPoE login and password to copy (the password is asked to HubSoft only on click, never
+// kept); the actions that fix it (restart the CPE, drop the connection, clear the MAC); and
+// the connection log. The "Suporte" tab keeps the tickets.
 const props = defineProps({
   service: {
     type: Object,
@@ -25,6 +28,7 @@ const props = defineProps({
 });
 
 const NETWORK_ACTIONS = [
+  { key: 'reboot', icon: 'i-lucide-refresh-ccw' },
   { key: 'disconnect', icon: 'i-lucide-unplug' },
   { key: 'reset_mac', icon: 'i-lucide-eraser' },
   { key: 'reset_mac_layer2', icon: 'i-lucide-router' },
@@ -54,7 +58,9 @@ const connectionClass = computed(() => {
 const canAct = computed(() => Boolean(props.conversationId));
 
 const errorOf = error =>
-  error?.response?.data?.message || t('HUBSOFT.NETWORK.ERROR');
+  error?.response?.data?.error ||
+  error?.response?.data?.message ||
+  t('HUBSOFT.NETWORK.ERROR');
 
 const copyText = async text => {
   await copy(text);
@@ -84,11 +90,15 @@ const runAction = async action => {
   if (!window.confirm(question)) return;
   runningAction.value = action;
   try {
-    const { data } = await HubsoftNetworkAPI.run({
+    const target = {
       conversationId: props.conversationId,
       serviceId: props.service.id,
-      action,
-    });
+    };
+    // Restarting the CPE runs in a job; its result arrives in the conversation
+    const { data } =
+      action === 'reboot'
+        ? await HubsoftAPI.rebootCpe(target)
+        : await HubsoftNetworkAPI.run({ ...target, action });
     useAlert(data.message);
   } catch (error) {
     useAlert(errorOf(error));
@@ -221,7 +231,10 @@ const runAction = async action => {
           :label="$t(`HUBSOFT.NETWORK.ACTIONS.${action.key}.LABEL`)"
           :icon="action.icon"
           :is-loading="runningAction === action.key"
-          :disabled="Boolean(runningAction) || !service.login"
+          :disabled="
+            Boolean(runningAction) ||
+            (action.key !== 'reboot' && !service.login)
+          "
           slate
           faded
           xs

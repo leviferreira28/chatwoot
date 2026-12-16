@@ -6,8 +6,6 @@ import HubsoftAPI from 'dashboard/api/hubsoft';
 import { HUBSOFT_RESULT_ALERT } from 'dashboard/helper/hubsoft';
 import TasksAPI from 'dashboard/api/captain/tasks';
 import Button from 'dashboard/components-next/button/Button.vue';
-import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
-import HubsoftConnection from './HubsoftConnection.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import CustomerRecurrence from 'dashboard/components-next/Conversation/recurrence/CustomerRecurrence.vue';
 
@@ -47,8 +45,6 @@ const closed = ref(false);
 const isCreating = ref(false);
 const tickets = ref([]);
 const isLoadingTickets = ref(false);
-const rebootDialogRef = ref(null);
-const isRebooting = ref(false);
 const isSummarizing = ref(false);
 
 const openTickets = ref([]);
@@ -85,27 +81,6 @@ const summarizeIntoDescription = async () => {
     useAlert(error?.response?.data?.error || t('HUBSOFT.SUMMARY_ERROR'));
   } finally {
     isSummarizing.value = false;
-  }
-};
-
-const rebootCpe = async () => {
-  isRebooting.value = true;
-  try {
-    const response = await HubsoftAPI.rebootCpe({
-      serviceId: props.service.id,
-      conversationId: props.conversationId,
-    });
-    rebootDialogRef.value.close();
-    useAlert(response.data.message, HUBSOFT_RESULT_ALERT);
-  } catch (error) {
-    useAlert(
-      error?.response?.data?.error ||
-        error?.response?.data?.message ||
-        t('HUBSOFT.REBOOT_CPE_ERROR'),
-      HUBSOFT_RESULT_ALERT
-    );
-  } finally {
-    isRebooting.value = false;
   }
 };
 
@@ -202,31 +177,25 @@ watch(activeTab, tab => {
       :service-id="service.id"
       :has-many-services="hasManyServices"
     />
-    <HubsoftConnection :service="service" />
-    <div class="flex items-center gap-2">
-      <Button
-        :label="$t('HUBSOFT.REBOOT_CPE')"
-        icon="i-lucide-refresh-ccw"
-        slate
-        faded
-        sm
-        class="flex-1"
-        @click="rebootDialogRef.open()"
+    <div class="flex items-center gap-2 text-label-small">
+      <span
+        class="size-2 rounded-full shrink-0"
+        :class="
+          service.connected === true
+            ? 'bg-n-teal-9'
+            : service.connected === false
+              ? 'bg-n-ruby-9'
+              : 'bg-n-slate-8'
+        "
       />
+      <span class="flex-1 min-w-0 text-n-slate-12 truncate">
+        {{ service.connection_text || $t('HUBSOFT.NO_CONNECTION_DATA') }}
+      </span>
       <HelpTip
         :title="$t('HELP_TIP.SUPPORT.TITLE')"
         :text="$t('HELP_TIP.SUPPORT.TEXT')"
       />
     </div>
-    <Dialog
-      ref="rebootDialogRef"
-      :title="$t('HUBSOFT.REBOOT_CPE')"
-      :description="$t('HUBSOFT.REBOOT_CPE_CONFIRM')"
-      :confirm-button-label="$t('HUBSOFT.REBOOT_CPE_YES')"
-      :is-loading="isRebooting"
-      width="sm"
-      @confirm="rebootCpe"
-    />
 
     <div class="flex flex-col gap-2 pt-3 border-t border-n-weak">
       <span class="text-label text-n-slate-12">

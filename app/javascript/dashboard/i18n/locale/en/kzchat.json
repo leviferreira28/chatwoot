@@ -166,7 +166,7 @@
     },
     "SUPPORT": {
       "TITLE": "Support",
-      "TEXT": "Restart CPE restarts the customer's equipment (the internet drops for a few minutes).\nNew ticket opens a HubSoft ticket; Summarize with AI fills the description with the conversation summary.\nHistory shows the service's previous tickets."
+      "TEXT": "Connection status in one line; details and actions are in the Network tab.\nNew ticket opens a HubSoft ticket. History lists past tickets."
     },
     "REPLY": {
       "TITLE": "Reply",

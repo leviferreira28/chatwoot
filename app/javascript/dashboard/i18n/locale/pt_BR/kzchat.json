@@ -166,7 +166,7 @@
     },
     "SUPPORT": {
       "TITLE": "Suporte",
-      "TEXT": "Reiniciar CPE reinicia o equipamento do cliente (a internet cai por alguns minutos).\nNovo chamado abre um atendimento no HubSoft; Resumo com IA preenche a descrição com o resumo da conversa.\nHistórico mostra os chamados anteriores do serviço."
+      "TEXT": "Situação da conexão em uma linha; os detalhes, o PPPoE, reiniciar o equipamento e as outras ações ficam na aba Rede.\nNovo chamado abre um atendimento no HubSoft; Resumo com IA preenche a descrição com o resumo da conversa.\nHistórico mostra os chamados anteriores do serviço."
     },
     "REPLY": {
       "TITLE": "Responder",

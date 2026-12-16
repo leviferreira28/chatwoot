@@ -176,8 +176,13 @@
       "COPY": "Copiar",
       "ERROR": "O HubSoft não respondeu",
       "ACTIONS_TITLE": "Ações de rede",
-      "ACTIONS_HELP": "Desconectar derruba a conexão para o roteador conectar de novo (resolve sessão travada). Limpar MAC libera o login para outro roteador; Limpar MAC da ONU, para outra ONU (use quando o cliente trocou o equipamento). Cada ação fica registrada na conversa.",
+      "ACTIONS_HELP": "Reiniciar equipamento reinicia a ONU/roteador (a internet cai alguns minutos; o resultado chega na conversa). Desconectar derruba a conexão para o roteador conectar de novo (resolve sessão travada). Limpar MAC libera o login para outro roteador; Limpar MAC da ONU, para outra ONU (use quando o cliente trocou o equipamento). Cada ação fica registrada na conversa.",
       "ACTIONS": {
+        "reboot": {
+          "LABEL": "Reiniciar equipamento",
+          "HINT": "Reinicia a ONU/roteador do cliente pelo HubSoft",
+          "CONFIRM": "Reiniciar o equipamento de {login}? A internet cai por alguns minutos."
+        },
         "disconnect": {
           "LABEL": "Desconectar",
           "HINT": "Derruba a sessão PPPoE para o roteador reconectar",

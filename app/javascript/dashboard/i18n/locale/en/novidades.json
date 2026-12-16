@@ -609,7 +609,7 @@
       },
       "HUBSOFT_NETWORK_TOOLS": {
         "TITLE": "Network tab: PPPoE and connection actions",
-        "TEXT": "PPPoE login and password with copy, plus disconnect and MAC reset actions."
+        "TEXT": "The Network tab has the connection, PPPoE, network actions and log; Support keeps tickets."
       },
       "HUBSOFT_PACKAGES": {
         "TITLE": "Service packages",

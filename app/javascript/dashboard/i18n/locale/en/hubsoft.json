@@ -178,6 +178,11 @@
       "ACTIONS_TITLE": "Network actions",
       "ACTIONS_HELP": "Disconnect drops the session so the router reconnects. Clear MAC frees the login for another router or ONU. Each action is recorded in the conversation.",
       "ACTIONS": {
+        "reboot": {
+          "LABEL": "Restart CPE",
+          "HINT": "Restarts the customer's ONU/router",
+          "CONFIRM": "Restart the CPE of {login}?"
+        },
         "disconnect": {
           "LABEL": "Disconnect",
           "HINT": "Drops the PPPoE session",
