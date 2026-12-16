@@ -13,14 +13,22 @@ class KnowledgeBase::PageReader
   def perform
     document = Nokogiri::HTML(download)
     document.css(NOISE).each(&:remove)
-    body = document.at_css('main, article') || document.at_css('body') || document
-    content = body.css(BLOCKS).map { |node| node.text.squish }.compact_blank.uniq.join("\n\n")
+    content = text_of(document)
     raise Error, I18n.t('knowledge_base.errors.empty_page') if content.blank?
 
-    { title: document.at_css('title')&.text&.squish.presence || url, content: content.first(KnowledgeArticle::MAX_CONTENT) }
+    { title: title_of(document), content: content.first(KnowledgeArticle::MAX_CONTENT) }
   end
 
   private
+
+  def text_of(document)
+    body = document.at_css('main, article') || document.at_css('body') || document
+    body.css(BLOCKS).map { |node| node.text.squish }.compact_blank.uniq.join("\n\n")
+  end
+
+  def title_of(document)
+    document.at_css('title')&.text&.squish.presence || url
+  end
 
   def download
     body = nil

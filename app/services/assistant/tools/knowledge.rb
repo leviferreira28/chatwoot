@@ -37,12 +37,15 @@ class Assistant::Tools::Knowledge
     words = arguments[:query].to_s.downcase.scan(/[\p{L}\p{N}]{3,}/).first(8)
     return I18n.t('assistant.results.nothing_found') if words.empty?
 
-    table = CannedResponse.arel_table
-    condition = words.map { |word| table[:content].matches("%#{word}%").or(table[:short_code].matches("%#{word}%")) }.reduce(:or)
-    found = account.canned_responses.where(condition).limit(RESULTS)
+    found = account.canned_responses.where(standard_message_condition(words)).limit(RESULTS)
     return I18n.t('assistant.results.nothing_found') if found.empty?
 
     found.map { |response| "/#{response.short_code}: #{response.content}" }.join("\n\n")
+  end
+
+  def standard_message_condition(words)
+    table = CannedResponse.arel_table
+    words.map { |word| table[:content].matches("%#{word}%").or(table[:short_code].matches("%#{word}%")) }.reduce(:or)
   end
 
   # The help texts ranked by how many of the question's words they have

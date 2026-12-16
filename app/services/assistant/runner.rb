@@ -90,7 +90,7 @@ class Assistant::Runner
     ["Conversa ##{conversation.display_id} no canal #{conversation.inbox.name}, situação #{conversation.status}.",
      "Cliente: #{contact&.name} #{contact&.phone_number}. Etiquetas: #{conversation.cached_label_list.presence || '-'}. " \
      "Time: #{conversation.team&.name || '-'}.",
-     "Últimas mensagens:", *recent_messages]
+     'Últimas mensagens:', *recent_messages]
   end
 
   def recent_messages

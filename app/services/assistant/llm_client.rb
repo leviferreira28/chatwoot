@@ -56,7 +56,10 @@ class Assistant::LlmClient
     body[:tools] = tools.map { |tool| { name: tool[:name], description: tool[:description], input_schema: tool[:parameters] } } if tools.any?
     answer = post("#{credential.endpoint}/messages", body,
                   { 'x-api-key' => credential.api_key, 'anthropic-version' => Credentials::Tester::ANTHROPIC_VERSION })
-    blocks = Array(answer['content'])
+    anthropic_answer(Array(answer['content']))
+  end
+
+  def anthropic_answer(blocks)
     calls = blocks.select { |block| block['type'] == 'tool_use' }
     { text: blocks.select { |block| block['type'] == 'text' }.pluck('text').join("\n"),
       tool_calls: calls.map { |block| { id: block['id'], name: block['name'], arguments: block['input'] || {} } } }

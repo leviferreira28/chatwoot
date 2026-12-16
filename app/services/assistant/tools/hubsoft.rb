@@ -41,8 +41,13 @@ class Assistant::Tools::Hubsoft
       tool('hubsoft_tickets', 'Lista os atendimentos do HubSoft de um serviço (os mais recentes).',
            object({ service_id: service_id, only_open: { type: 'boolean', description: 'Só os pendentes' } }, required: ['service_id']),
            :tickets)
-    ] + (conversation ? [tool('conversation_customer', 'Cliente(s) do HubSoft desta conversa, com serviços, situação e conexão.',
-                              object, :conversation_customer)] : [])
+    ] + conversation_tools
+  end
+
+  def conversation_tools
+    return [] unless conversation
+
+    [tool('conversation_customer', 'Cliente(s) do HubSoft desta conversa, com serviços, situação e conexão.', object, :conversation_customer)]
   end
 
   def action_tools

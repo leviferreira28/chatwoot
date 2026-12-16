@@ -66,10 +66,14 @@ class Mcp::Client
   def answer(response, id)
     return JSON.parse(response.body.to_s) unless response.headers['content-type'].to_s.include?('text/event-stream')
 
-    events = response.body.to_s.lines.filter_map { |line| line.delete_prefix('data:').strip if line.start_with?('data:') }
-    events.map { |event| JSON.parse(event) }.find { |message| message['id'] == id } || {}
+    stream_events(response).find { |message| message['id'] == id } || {}
   rescue JSON::ParserError
     raise Error, I18n.t('assistant.errors.mcp_unreachable')
+  end
+
+  def stream_events(response)
+    lines = response.body.to_s.lines.select { |line| line.start_with?('data:') }
+    lines.map { |line| JSON.parse(line.delete_prefix('data:').strip) }
   end
 
   def headers

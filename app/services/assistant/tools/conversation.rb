@@ -49,12 +49,16 @@ class Assistant::Tools::Conversation
     due_at = ActiveSupport::TimeZone[TIME_ZONE].parse(arguments[:due_at].to_s)
     raise Assistant::Toolbox::Error, I18n.t('assistant.errors.invalid_time') if due_at.nil? || due_at.past?
 
+    note = arguments[:note].to_s.strip
     account.appointments.create!(user: user, created_by: user, contact: conversation.contact, conversation: conversation, due_at: due_at,
-                                 description: arguments[:note].to_s.strip)
-    conversation.messages.create!(account_id: account.id, inbox_id: conversation.inbox_id, message_type: :activity,
-                                  content: I18n.t('conversations.callback.scheduled', agent: user.available_name,
-                                                                                      time: due_at.strftime('%d/%m %H:%M'), note: arguments[:note]))
+                                 description: note)
+    record_schedule_activity(due_at, note)
     I18n.t('assistant.results.return_scheduled', time: due_at.strftime('%d/%m %H:%M'))
+  end
+
+  def record_schedule_activity(due_at, note)
+    content = I18n.t('conversations.callback.scheduled', agent: user.available_name, time: due_at.strftime('%d/%m %H:%M'), note: note)
+    conversation.messages.create!(account_id: account.id, inbox_id: conversation.inbox_id, message_type: :activity, content: content)
   end
 
   def add_label(arguments)
