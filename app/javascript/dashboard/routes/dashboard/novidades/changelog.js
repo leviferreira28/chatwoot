@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'FIX_HUBSOFT_PHONE',
+    area: 'HUBSOFT',
+    date: '2026-12-16',
+    kind: 'fix',
+  },
+  {
     key: 'HUBSOFT_SUSPENDED',
     area: 'HUBSOFT',
     date: '2026-12-16',

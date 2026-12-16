@@ -68,4 +68,24 @@ describe Hubsoft::CustomerLookupService do
 
     expect(described_class.new(client: client, conversation: conversation).perform.first[:alert]).to be_nil
   end
+
+  it 'searches a typed phone as area code + number, with and without the ninth digit' do
+    allow(client).to receive(:get).with('cliente', search_for('75992511474')).and_return('clientes' => [customer])
+    allow(client).to receive(:get).with('cliente', search_for('7592511474')).and_raise(Hubsoft::Client::EmptyResult, 'Nenhum cliente')
+
+    result = described_class.new(client: client, conversation: conversation, busca: 'telefone', termo: '+55 (75) 99251-1474').perform
+
+    expect(result.pluck(:name)).to eq(['Levi'])
+    expect(described_class.national_phone('075 9251-1474')).to eq('7592511474')
+  end
+
+  it 'searches by the phone when asked, even with a service already chosen on the conversation' do
+    conversation.update!(custom_attributes: { 'hubsoft_servico_id' => 77 })
+    allow(client).to receive(:get).and_raise(Hubsoft::Client::EmptyResult, 'Nenhum cliente')
+    allow(client).to receive(:get).with('cliente', search_for('75992511474')).and_return('clientes' => [customer])
+
+    result = described_class.new(client: client, conversation: conversation, busca: 'telefone', termo: contact.phone_number).perform
+
+    expect(result.pluck(:name)).to eq(['Levi'])
+  end
 end

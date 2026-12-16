@@ -562,6 +562,10 @@
       "HUBSOFT_SUSPENDED": {
         "TITLE": "Suspended service highlighted",
         "TEXT": "A red strip and a card by the payment promise show the suspension, the overdue total and since when."
+      },
+      "FIX_HUBSOFT_PHONE": {
+        "TITLE": "Customer search by phone fixed",
+        "TEXT": "Phone searches go to HubSoft as area code + number, with and without the ninth digit."
       }
     },
     "BY_UPDATE": "By update",

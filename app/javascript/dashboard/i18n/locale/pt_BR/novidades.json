@@ -562,6 +562,10 @@
       "HUBSOFT_SUSPENDED": {
         "TITLE": "Serviço suspenso em destaque",
         "TEXT": "Quando o serviço do cliente está suspenso no HubSoft, aparece uma faixa vermelha no topo da conversa com o motivo, o valor em atraso e há quantos dias a fatura mais antiga venceu, e um botão Promessa de pagamento que abre o Financeiro. Ao lado do botão de promessa, um quadro mostra as faturas em atraso, a mais antiga e a última conexão. O HubSoft não informa a data exata do bloqueio pela API; os dias são contados pela fatura vencida mais antiga."
+      },
+      "FIX_HUBSOFT_PHONE": {
+        "TITLE": "Busca do cliente pelo telefone corrigida",
+        "TEXT": "O botão do telefone na aba Cliente agora busca sempre pelo número do contato, mesmo quando a conversa já tem um serviço ou CPF. A busca manual por telefone aceita o número de qualquer jeito, como (75) 99251-1474, +55 75 99251-1474 ou 075 99251-1474, e consulta o HubSoft no padrão DDD + número, com e sem o nono dígito."
       }
     },
     "BY_UPDATE": "Por atualização",

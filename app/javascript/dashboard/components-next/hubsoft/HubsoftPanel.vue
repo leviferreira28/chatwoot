@@ -90,7 +90,7 @@ const currentService = computed(
     services.value[0]
 );
 
-const load = async (search = {}) => {
+const load = async (search = {}, isContactLookup = !search.termo) => {
   isLoading.value = true;
   errorMessage.value = '';
   try {
@@ -101,7 +101,7 @@ const load = async (search = {}) => {
     customers.value = response.data.payload;
     // The conversation's own lookup also feeds the alert strip; a manual search may be
     // someone else, so it doesn't
-    if (!search.termo) recordAlerts(props.conversationId, customers.value);
+    if (isContactLookup) recordAlerts(props.conversationId, customers.value);
     // With more than one registration on the number, open the one of the saved service
     const savedIndex = customers.value.findIndex(item =>
       item.services.some(service => service.id === savedServiceId.value)
@@ -133,14 +133,15 @@ const selectService = async serviceId => {
   }
 };
 
-// The contact's own number, as the panel looks it up when it opens (with and without the
-// ninth digit); handy after a manual search found someone else
+// The contact's own number, always by phone (the server sends it to HubSoft as area code +
+// number, with and without the ninth digit), even when the conversation has a service or
+// CPF that the automatic lookup would use first
 const contactPhone = computed(
   () => conversation.value?.meta?.sender?.phone_number || ''
 );
 const searchByPhone = () => {
   searchTerm.value = '';
-  load();
+  load({ busca: 'telefone', termo: contactPhone.value }, true);
 };
 
 const searchManually = () => {

@@ -14,9 +14,10 @@ class Hubsoft::CustomerLookupService
 
   pattr_initialize [:client!, :conversation, :busca, :termo]
 
-  # HubSoft keeps Brazilian numbers without the +55 country code
+  # HubSoft searches phones as area code + number (DDD + número), without +55 or the 0 of a
+  # long-distance call: "+55 (75) 99251-1474" and "075 99251-1474" -> 75992511474
   def self.national_phone(phone_number)
-    digits = phone_number.to_s.gsub(/\D/, '')
+    digits = phone_number.to_s.gsub(/\D/, '').sub(/\A0+/, '')
     digits.start_with?('55') && digits.length > 11 ? digits.delete_prefix('55') : digits
   end
 
@@ -53,6 +54,7 @@ class Hubsoft::CustomerLookupService
   end
 
   def search
+    return ['telefone', self.class.national_phone(termo)] if busca == 'telefone'
     return [busca, termo.to_s.strip] if busca.present?
 
     service_id = conversation&.custom_attributes&.dig(SELECTED_SERVICE_ATTRIBUTE)
