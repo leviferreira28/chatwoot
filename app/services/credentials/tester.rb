@@ -8,6 +8,8 @@ class Credentials::Tester
 
   # { ok: true } or { ok: false, error: "401: Invalid API key" }
   def perform
+    return { ok: false, error: I18n.t('credentials.errors.no_test_address') } if test_url.nil?
+
     response = HTTParty.get(test_url, headers: headers, timeout: TIMEOUT_SECONDS)
     return { ok: true } if response.success?
 
@@ -27,7 +29,10 @@ class Credentials::Tester
 
   private
 
+  # A token has no standard address to try: its own base URL, when given
   def test_url
+    return credential.base_url.presence if credential.provider == 'token'
+
     credential.provider == 'elevenlabs' ? "#{credential.endpoint}/user" : "#{credential.endpoint}/models"
   end
 

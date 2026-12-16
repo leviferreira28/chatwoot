@@ -23,7 +23,8 @@
 # the Super Admin picks, or the system itself (ElevenLabs for the spoken tour).
 class Credential < ApplicationRecord
   AI_PROVIDERS = %w[openai groq anthropic openai_compatible].freeze
-  PROVIDERS = (AI_PROVIDERS + %w[elevenlabs]).freeze
+  # token: any other key, sent as given (MCP servers such as n8n's, other APIs)
+  PROVIDERS = (AI_PROVIDERS + %w[elevenlabs token]).freeze
   # Where each provider's OpenAI-style API lives; openai_compatible gives its own base_url
   BASE_URLS = {
     'openai' => 'https://api.openai.com/v1',

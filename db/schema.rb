@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_16_144634) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_16_193910) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -284,6 +284,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_16_144634) do
     t.string "model"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.text "instructions"
+    t.jsonb "settings", default: {}, null: false
     t.index ["account_id", "feature"], name: "index_ai_feature_settings_on_account_id_and_feature", unique: true
     t.index ["credential_id"], name: "index_ai_feature_settings_on_credential_id"
   end
@@ -1776,6 +1778,30 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_16_144634) do
     t.index ["account_id"], name: "index_internal_chat_rooms_on_account_id"
   end
 
+  create_table "knowledge_articles", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "title", null: false
+    t.text "content", default: "", null: false
+    t.string "source", default: "text", null: false
+    t.string "source_url"
+    t.string "file_name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_knowledge_articles_on_account_id"
+  end
+
+  create_table "knowledge_chunks", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "knowledge_article_id", null: false
+    t.integer "position", default: 0, null: false
+    t.text "content", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "to_tsvector('portuguese'::regconfig, content)", name: "index_knowledge_chunks_on_content_search", using: :gin
+    t.index ["account_id"], name: "index_knowledge_chunks_on_account_id"
+    t.index ["knowledge_article_id"], name: "index_knowledge_chunks_on_knowledge_article_id"
+  end
+
   create_table "labels", force: :cascade do |t|
     t.string "title"
     t.text "description"
@@ -1816,6 +1842,23 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_16_144634) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["account_id"], name: "index_macros_on_account_id"
+  end
+
+  create_table "mcp_servers", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "credential_id"
+    t.string "name", null: false
+    t.string "url", null: false
+    t.string "auth_header", default: "Authorization", null: false
+    t.boolean "enabled", default: true, null: false
+    t.jsonb "tools", default: [], null: false
+    t.jsonb "enabled_tools", default: [], null: false
+    t.string "last_error"
+    t.datetime "synced_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_mcp_servers_on_account_id"
+    t.index ["credential_id"], name: "index_mcp_servers_on_credential_id"
   end
 
   create_table "media_backup_settings", force: :cascade do |t|

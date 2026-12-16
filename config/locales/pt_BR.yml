@@ -1106,8 +1106,38 @@ pt_BR:
   whatsapp:
     meta_apps:
       installation: 'Principal'
+  assistant:
+    invoice_message: "Segue sua fatura:\nVencimento: %{due}\nValor: R$ %{amount}\nLinha digitável: %{barcode}\nPIX copia e cola: %{pix}\nLink: %{link}"
+    results:
+      nothing_found: 'Nada encontrado.'
+      waiting_confirmation: 'Aguardando a confirmação do atendente.'
+      invoice_sent: 'Fatura enviada ao cliente.'
+      message_sent: 'Mensagem enviada ao cliente.'
+      return_scheduled: 'Retorno agendado para %{time}.'
+      label_added: 'Etiqueta %{label} adicionada.'
+      team_assigned: 'Conversa transferida para o time %{team}.'
+    errors:
+      ai_failed: 'A IA não respondeu: %{error}'
+      too_many_steps: 'Não consegui concluir em poucas etapas. Reformule a pergunta, por favor.'
+      unknown_tool: 'Ferramenta indisponível.'
+      tool_error: 'Erro na ferramenta: %{error}'
+      tool_failed: 'A ferramenta externa retornou um erro.'
+      mcp_unreachable: 'O servidor MCP não respondeu no formato esperado.'
+      invoice_not_found: 'Fatura não encontrada entre as faturas em aberto do serviço.'
+      empty_message: 'A mensagem está vazia.'
+      invalid_time: 'Data e hora inválidas ou no passado.'
+      label_not_found: 'Etiqueta não encontrada.'
+      team_not_found: 'Time não encontrado.'
+  knowledge_base:
+    errors:
+      empty_page: 'A página não tem texto para a base de conhecimento.'
+      page: 'Não foi possível ler a página: %{error}'
+      too_large: 'Arquivo grande demais (máximo 15 MB).'
+      empty_file: 'O arquivo não tem texto.'
+      file_type: 'Tipo de arquivo não aceito. Use PDF, DOCX, TXT, MD ou CSV.'
   credentials:
     errors:
+      no_test_address: 'Esta credencial não tem endereço para testar. Ela será testada quando o servidor MCP for sincronizado.'
       empty_answer: 'A IA respondeu sem texto. Tente de novo.'
       unknown_feature: 'Recurso de IA desconhecido.'
       feature_not_linked: 'Este recurso de IA não tem credencial vinculada. Vincule em Configurações › IA.'

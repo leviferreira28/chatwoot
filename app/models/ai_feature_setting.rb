@@ -4,7 +4,9 @@
 #
 #  id            :bigint           not null, primary key
 #  feature       :string           not null
+#  instructions  :text
 #  model         :string
+#  settings      :jsonb            not null
 #  created_at    :datetime         not null
 #  updated_at    :datetime         not null
 #  account_id    :bigint           not null
@@ -25,7 +27,13 @@ class AiFeatureSetting < ApplicationRecord
   belongs_to :credential
 
   validates :feature, inclusion: { in: FEATURES }, uniqueness: { scope: :account_id }
+  validates :instructions, length: { maximum: 8000 }
   validate :credential_available
+
+  # The assistant's tools the administrator switched off (Settings › IA)
+  def disabled_tools
+    Array(settings['disabled_tools'])
+  end
 
   # The model to ask: the one chosen here, otherwise the credential's default
   def model_to_use

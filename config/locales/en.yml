@@ -1008,8 +1008,38 @@ en:
   whatsapp:
     meta_apps:
       installation: 'Main'
+  assistant:
+    invoice_message: "Here is your invoice:\nDue: %{due}\nAmount: R$ %{amount}\nBarcode: %{barcode}\nPIX: %{pix}\nLink: %{link}"
+    results:
+      nothing_found: 'Nothing found.'
+      waiting_confirmation: 'Waiting for the agent to confirm.'
+      invoice_sent: 'Invoice sent to the customer.'
+      message_sent: 'Message sent to the customer.'
+      return_scheduled: 'Return scheduled for %{time}.'
+      label_added: 'Label %{label} added.'
+      team_assigned: 'Conversation moved to team %{team}.'
+    errors:
+      ai_failed: 'The AI did not answer: %{error}'
+      too_many_steps: 'Could not finish in a few steps. Please rephrase.'
+      unknown_tool: 'Tool unavailable.'
+      tool_error: 'Tool error: %{error}'
+      tool_failed: 'The outside tool returned an error.'
+      mcp_unreachable: 'The MCP server did not answer as expected.'
+      invoice_not_found: 'Invoice not found among the open ones.'
+      empty_message: 'The message is empty.'
+      invalid_time: 'Invalid or past date and time.'
+      label_not_found: 'Label not found.'
+      team_not_found: 'Team not found.'
+  knowledge_base:
+    errors:
+      empty_page: 'The page has no text for the knowledge base.'
+      page: 'Could not read the page: %{error}'
+      too_large: 'File too large (15 MB max).'
+      empty_file: 'The file has no text.'
+      file_type: 'File type not accepted. Use PDF, DOCX, TXT, MD or CSV.'
   credentials:
     errors:
+      no_test_address: 'This credential has no address to test; it is tested when the MCP server syncs.'
       empty_answer: 'The AI answered with no text. Try again.'
       unknown_feature: 'Unknown AI feature.'
       feature_not_linked: 'This AI feature has no linked credential. Link one in Settings › AI.'

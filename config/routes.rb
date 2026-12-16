@@ -276,6 +276,17 @@ Rails.application.routes.draw do
             post :preview_models, on: :collection
           end
           resources :ai_feature_settings, only: [:index, :update, :destroy]
+          resource :assistant, only: [], controller: 'assistant' do
+            post :chat
+            post :execute
+            get :tools
+          end
+          resources :knowledge_articles, only: [:index, :create, :update, :destroy] do
+            post :refresh, on: :member
+          end
+          resources :mcp_servers, only: [:index, :create, :update, :destroy] do
+            post :sync, on: :member
+          end
           resource :voice, only: [:create], controller: 'voice'
           resources :access_logs, only: [:index]
           resources :agent_pauses, only: [:index, :create] do

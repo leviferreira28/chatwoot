@@ -8,15 +8,20 @@ class Api::V1::Accounts::AiFeatureSettingsController < Api::V1::Accounts::BaseCo
     settings = Current.account.ai_feature_settings.index_by(&:feature)
     render json: {
       payload: AiFeatureSetting::FEATURES.map do |feature|
-        { feature: feature, credential_id: settings[feature]&.credential_id, model: settings[feature]&.model }
+        { feature: feature, credential_id: settings[feature]&.credential_id, model: settings[feature]&.model,
+          instructions: settings[feature]&.instructions, disabled_tools: settings[feature]&.disabled_tools || [] }
       end
     }
   end
 
   def update
     setting = Current.account.ai_feature_settings.find_or_initialize_by(feature: params[:id])
-    setting.update!(params.require(:ai_feature_setting).permit(:credential_id, :model))
-    render json: { feature: setting.feature, credential_id: setting.credential_id, model: setting.model }
+    attributes = params.require(:ai_feature_setting).permit(:credential_id, :model, :instructions, disabled_tools: [])
+    disabled = attributes.delete(:disabled_tools)
+    attributes[:settings] = setting.settings.merge('disabled_tools' => disabled) unless disabled.nil?
+    setting.update!(attributes)
+    render json: { feature: setting.feature, credential_id: setting.credential_id, model: setting.model,
+                   instructions: setting.instructions, disabled_tools: setting.disabled_tools }
   end
 
   def destroy
