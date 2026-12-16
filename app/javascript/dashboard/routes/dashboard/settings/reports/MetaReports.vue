@@ -81,13 +81,17 @@ const cards = computed(() => [
     key: 'cost',
     label: t('META_REPORT.CARDS.COST'),
     value: formatUsd(report.value?.cost_usd),
-    help: t('META_REPORT.HELP.COST'),
+    help: t('META_REPORT.HELP.COST', {
+      free: report.value?.free_service_per_number || 0,
+    }),
   },
   {
     key: 'saving',
     label: t('META_REPORT.CARDS.SAVING'),
     value: formatUsd(report.value?.saving_usd),
-    help: t('META_REPORT.HELP.SAVING'),
+    help: t('META_REPORT.HELP.SAVING', {
+      free: report.value?.free_service_per_number || 0,
+    }),
     highlight: true,
   },
   {
@@ -216,24 +220,6 @@ onMounted(fetchReport);
             </span>
             <span class="text-heading-1 tabular-nums text-n-slate-12">
               {{ metaMoney(meta.cost) }}
-            </span>
-          </div>
-          <div
-            v-if="meta.saving !== undefined"
-            class="flex flex-col gap-1 p-4 rounded-xl bg-n-teal-2 outline outline-1 -outline-offset-1 outline-n-teal-6"
-          >
-            <span class="text-label-small text-n-slate-11">
-              {{ $t('META_REPORT.META.SAVING') }}
-            </span>
-            <span class="text-heading-1 tabular-nums text-n-teal-11">
-              {{ metaMoney(meta.saving) }}
-            </span>
-            <span class="text-label-small text-n-slate-11">
-              {{
-                $t('META_REPORT.META.UNIT_COST', {
-                  value: formatMoney(meta.service_unit_cost, meta.currency, 4),
-                })
-              }}
             </span>
           </div>
         </div>

@@ -43,8 +43,9 @@ RSpec.describe 'Meta report API', type: :request do
     expect(body['linked']).to eq(2)
     expect(body['official']).to eq('SERVICE' => 2, 'MARKETING' => 1)
     expect(body['failed']).to eq('total' => 1, 'undeliverable' => 1)
-    expect(body['saving_usd']).to eq((2 * Whatsapp::MetaRates.for('SERVICE')).round(4))
-    expect(body['cost_usd']).to eq(((2 * Whatsapp::MetaRates.for('SERVICE')) + Whatsapp::MetaRates.for('MARKETING')).round(4))
+    # Within the number's free tier: service messages cost nothing, templates do
+    expect(body['saving_usd']).to eq(0)
+    expect(body['cost_usd']).to eq(Whatsapp::MetaRates.for('MARKETING').round(4))
     expect(body['daily'].sum { |day| day['linked'] + day['official'] }).to eq(5)
   end
 
@@ -57,7 +58,7 @@ RSpec.describe 'Meta report API', type: :request do
     expect(response).to have_http_status(:success)
   end
 
-  it "brings Meta's own volume and cost and prices the saving at what a service message really cost" do
+  it "brings Meta's own volume and cost" do
     2.times { outgoing(content_attributes: { 'hybrid_state' => 'sent' }) }
     meta_answer = {
       currency: 'BRL',
@@ -75,7 +76,6 @@ RSpec.describe 'Meta report API', type: :request do
     expect(meta['currency']).to eq('BRL')
     expect(meta['cost']).to eq(0.72)
     expect(meta['by_category']['SERVICE']).to eq('volume' => 10, 'cost' => 0.4)
-    expect(meta['saving']).to eq(0.08)
   end
 
   it "keeps the KzChat count when Meta can't answer" do

@@ -1,9 +1,9 @@
 # "Relatórios › Meta": what the official WhatsApp inboxes sent in a period, by the way
 # it went out. In hybrid mode a message confirmed by the linked (unofficial) session costs
 # nothing at Meta; one sent by the official API costs Meta's rate (Whatsapp::MetaRates):
-# templates by category, non-template messages at the service rate. The saving is what the
-# linked messages would have cost at the service rate; with Meta's own numbers
-# (MetaReports::MetaPricingFetcher), at what a service message really cost in the period.
+# templates by category, non-template messages at the service rate after each number's free
+# tier (MetaReports::ServiceQuota). The saving is what the linked messages would have added
+# to that. Meta's own volume and cost (MetaReports::MetaPricingFetcher) come beside it.
 class MetaReports::UsageBuilder
   LINKED_STATE = Whatsapp::HybridSendService::SENT
   SERVICE = 'SERVICE'.freeze
@@ -19,22 +19,25 @@ class MetaReports::UsageBuilder
       official: official_counts(counts),
       failed: failed_counts,
       daily: daily,
-      cost_usd: official_cost(counts).round(4),
-      saving_usd: (linked_count(counts) * Whatsapp::MetaRates.for(SERVICE)).round(4),
-      meta: meta_with_saving(linked_count(counts))
+      cost_usd: (template_cost(counts) + service_quota.official_cost).round(4),
+      saving_usd: service_quota.saving.round(4),
+      free_service_per_number: Whatsapp::MetaRates::FREE_SERVICE_PER_NUMBER,
+      meta: MetaReports::MetaPricingFetcher.new(channels: official_inboxes.map(&:channel), since: since, until: self.until,
+                                                time_zone: time_zone).perform
     }
   end
 
   private
 
-  # Meta's own numbers; with them, the saving uses what a service message really cost
-  def meta_with_saving(linked)
-    meta = MetaReports::MetaPricingFetcher.new(channels: official_inboxes.map(&:channel), since: since, until: self.until,
-                                               time_zone: time_zone).perform
-    service = meta[:available] && meta[:by_category][SERVICE]
-    return meta unless service && service[:volume].positive?
+  # Service messages per number and calendar month, linked or official
+  def service_quota
+    @service_quota ||= MetaReports::ServiceQuota.new(
+      counts: delivered.where(category_node.eq(nil)).group(:inbox_id, linked_flag).group_by_month(:created_at, time_zone: time_zone).count
+    )
+  end
 
-    meta.merge(service_unit_cost: (service[:cost] / service[:volume]).round(6), saving: (linked * service[:cost] / service[:volume]).round(4))
+  def linked_flag
+    Arel::Nodes::Grouping.new(Arel::Nodes::Equality.new(state_node, Arel::Nodes.build_quoted(LINKED_STATE)))
   end
 
   def official_inboxes
@@ -89,8 +92,8 @@ class MetaReports::UsageBuilder
     end
   end
 
-  def official_cost(counts)
-    official_counts(counts).sum { |category, total| total * Whatsapp::MetaRates.for(category) }
+  def template_cost(counts)
+    official_counts(counts).except(SERVICE).sum { |category, total| total * Whatsapp::MetaRates.for(category) }
   end
 
   # Failed messages, and those Meta couldn't deliver to the number (Whatsapp::DeliveryError)
@@ -110,7 +113,6 @@ class MetaReports::UsageBuilder
   end
 
   def daily_counts
-    linked = Arel::Nodes::Grouping.new(Arel::Nodes::Equality.new(state_node, Arel::Nodes.build_quoted(LINKED_STATE)))
-    delivered.group(linked).group_by_day(:created_at, time_zone: time_zone).count
+    delivered.group(linked_flag).group_by_day(:created_at, time_zone: time_zone).count
   end
 end

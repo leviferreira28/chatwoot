@@ -1368,8 +1368,8 @@
       "LINKED": "Mensagens enviadas pela conexão não oficial ligada ao canal oficial (modo híbrido) e confirmadas pelo WhatsApp. Não são cobradas pela Meta.",
       "OFFICIAL": "Mensagens enviadas pela API oficial: modelos e mensagens comuns. Desde 01/10/2026 a Meta cobra cada mensagem entregue, inclusive as respostas dentro da janela de 24 horas.",
       "SHARE": "Quanto das mensagens entregues saiu pela conexão vinculada.",
-      "COST": "Soma das mensagens entregues pela API oficial vezes o preço de cada categoria.",
-      "SAVING": "O que as mensagens da conexão vinculada custariam pela API oficial, no preço de mensagem de atendimento. Fora da janela de 24 horas elas exigiriam um modelo, que custa mais; por isso a economia real tende a ser maior.",
+      "COST": "Modelos entregues pela API oficial vezes o preço da categoria, mais as mensagens de atendimento que passaram da cota grátis de {free} por número no mês.",
+      "SAVING": "O que as mensagens da conexão vinculada teriam somado à conta se saíssem pela API oficial. Cada número tem {free} mensagens de atendimento grátis por mês: enquanto o total do mês não passa disso, a economia é zero.",
       "FAILED": "Mensagens que não foram entregues. {count} delas a Meta recusou porque o número pode não ter WhatsApp."
     },
     "CATEGORY": {
@@ -1387,8 +1387,6 @@
       "UNAVAILABLE": "Nenhum canal oficial com conta do WhatsApp Business para consultar.",
       "ERROR": "A Meta não respondeu: {error}. Os números acima, contados pelo KzChat, continuam valendo.",
       "COST": "Custo cobrado pela Meta",
-      "SAVING": "Economia com o custo real",
-      "UNIT_COST": "Uma mensagem de atendimento custou em média {value}",
       "CATEGORY": "Categoria",
       "META_COUNT": "Meta",
       "KZCHAT_COUNT": "KzChat",
