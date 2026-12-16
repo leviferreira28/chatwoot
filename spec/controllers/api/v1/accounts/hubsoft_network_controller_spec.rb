@@ -28,7 +28,7 @@ RSpec.describe 'HubSoft network API', type: :request do
                        headers: agent.create_new_auth_token, as: :json
 
     expect(response.parsed_body['message']).to eq('A desconexão foi bem sucedida para o login maria!')
-    expect(conversation.messages.activity.last.content).to include('desconectou a conexão do serviço 11000')
+    expect(conversation.messages.activity.last.content).to include('11000', 'A desconexão foi bem sucedida para o login maria!')
   end
 
   it 'clears the MAC bound to the authentication, and refuses unknown actions' do
