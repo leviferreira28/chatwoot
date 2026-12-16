@@ -4,12 +4,14 @@ import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import { useMapGetter } from 'dashboard/composables/store';
 import { useAdmin } from 'dashboard/composables/useAdmin';
+import { useConversationFolders } from 'dashboard/composables/useConversationFolders';
 import BulkMessagesAPI from 'dashboard/api/bulkMessages';
 import { STANDARD_MESSAGE_VARIABLES } from 'dashboard/helper/standardMessages';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 
 // Mensagem em massa: one message to the conversations in progress that match the filters,
-// or to the conversations selected in the list (open(ids)), without the filters.
+// or to the conversations selected in the list (open(ids)), without the filters. A folder
+// ("Minhas pastas") replaces whose they are: open(null, folderId) starts on that folder.
 // The count comes from the server, which leaves out conversations whose WhatsApp window
 // is closed and spaces the sends out.
 const { t } = useI18n();
@@ -17,6 +19,7 @@ const { isAdmin } = useAdmin();
 const agents = useMapGetter('agents/getAgents');
 const allTeams = useMapGetter('teams/getTeams');
 const inboxes = useMapGetter('inboxes/getInboxes');
+const { folders, loadOnce: loadFolders } = useConversationFolders();
 
 const PREVIEW_DELAY_MS = 400;
 const HOLD_OPTIONS = ['include', 'only', 'exclude'];
@@ -58,11 +61,13 @@ watch(filters, loadPreview, { deep: true });
 
 const isSelection = computed(() => Boolean(filters.value.ids));
 
-const open = (ids = null) => {
+const open = (ids = null, folderId = null) => {
+  loadFolders();
   filters.value = ids
     ? { ids }
     : {
         assignee: 'me',
+        folder_id: folderId ? Number(folderId) : '',
         team_id: '',
         inbox_id: '',
         callback: false,
@@ -118,8 +123,25 @@ defineExpose({ open });
       </p>
       <div v-else class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+          {{ $t('BULK_MESSAGE.FILTERS.FOLDER') }}
+          <select v-model="filters.folder_id" class="!mb-0">
+            <option value="">{{ $t('BULK_MESSAGE.FILTERS.NO_FOLDER') }}</option>
+            <option
+              v-for="folder in folders"
+              :key="folder.id"
+              :value="folder.id"
+            >
+              {{ folder.name }}
+            </option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
           {{ $t('BULK_MESSAGE.FILTERS.ASSIGNEE') }}
-          <select v-model="filters.assignee" class="!mb-0" :disabled="!isAdmin">
+          <select
+            v-model="filters.assignee"
+            class="!mb-0"
+            :disabled="!isAdmin || Boolean(filters.folder_id)"
+          >
             <option value="me">{{ $t('BULK_MESSAGE.FILTERS.MINE') }}</option>
             <template v-if="isAdmin">
               <option value="all">{{ $t('BULK_MESSAGE.FILTERS.ALL') }}</option>

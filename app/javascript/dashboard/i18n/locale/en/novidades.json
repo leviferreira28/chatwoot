@@ -598,6 +598,10 @@
       "FIX_ASSISTANT_REASONING": {
         "TITLE": "Assistant with OpenAI reasoning models",
         "TEXT": "Reasoning models such as gpt-6-luna now work with the assistant's tools."
+      },
+      "FOLDER_ACTIONS": {
+        "TITLE": "Folder actions",
+        "TEXT": "Folders have a bar to select every conversation or message the whole folder, and bulk message has a folder filter."
       }
     },
     "BY_UPDATE": "By update",

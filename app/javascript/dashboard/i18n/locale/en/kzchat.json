@@ -289,7 +289,9 @@
         "ONLY": "Only on hold",
         "EXCLUDE": "Without on hold"
       },
-      "CALLBACK": "Only conversations with a pending return"
+      "CALLBACK": "Only conversations with a pending return",
+      "FOLDER": "Folder",
+      "NO_FOLDER": "None (use filters)"
     },
     "PLACEHOLDER": "Message to the customers…",
     "COUNTING": "Counting conversations…",
@@ -611,7 +613,15 @@
     "SEND_MESSAGE": "Message the selected ones",
     "CREATE_HERE": "New folder: type its name",
     "CREATE_AND_ADD": "Create and add",
-    "ADDED_TO": "Conversation added to {name}"
+    "ADDED_TO": "Conversation added to {name}",
+    "ACTIONS": {
+      "TITLE": "Folder actions · {count} conversations",
+      "SELECT_ALL": "Select the whole folder",
+      "MESSAGE": "Message the folder",
+      "SELECTED": "{count} folder conversations selected",
+      "HELP_TITLE": "Folder actions",
+      "HELP": "Select the whole folder to act on all its conversations, or message the folder."
+    }
   },
   "CONTACT_DUPLICATES": {
     "TITLE": "Possible duplicates",

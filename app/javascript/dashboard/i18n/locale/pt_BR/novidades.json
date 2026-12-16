@@ -598,6 +598,10 @@
       "FIX_ASSISTANT_REASONING": {
         "TITLE": "Assistente com modelos de raciocínio da OpenAI",
         "TEXT": "Modelos como o gpt-6-luna recusavam as ferramentas do assistente (\"Function tools with reasoning_effort are not supported\"). Agora o assistente desliga o raciocínio estendido nesses modelos e responde normalmente."
+      },
+      "FOLDER_ACTIONS": {
+        "TITLE": "Ações da pasta e pasta na mensagem em massa",
+        "TEXT": "Ao abrir uma pasta, aparece a barra \"Ações da pasta\": \"Selecionar a pasta inteira\" carrega e marca todas as conversas para encerrar, transferir, etiquetar ou enviar mensagem de uma vez, e \"Mensagem para a pasta\" abre a mensagem em massa já filtrada pela pasta. Na Mensagem em massa também dá para escolher uma pasta no novo filtro \"Pasta\"."
       }
     },
     "BY_UPDATE": "Por atualização",

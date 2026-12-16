@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'FOLDER_ACTIONS', area: 'LIST', date: '2026-12-16', kind: 'feature' },
   {
     key: 'FIX_ASSISTANT_REASONING',
     area: 'AI',

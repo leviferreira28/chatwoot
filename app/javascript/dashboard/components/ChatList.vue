@@ -1,5 +1,7 @@
 <script setup>
-import { ref, unref, provide, computed, watch, onMounted } from 'vue';
+import { ref, unref, provide, computed, watch, onMounted, nextTick } from 'vue';
+import { until } from '@vueuse/core';
+import NextButton from 'dashboard/components-next/button/Button.vue';
 import { useStore } from 'vuex';
 import { useRouter, useRoute } from 'vue-router';
 import {
@@ -1044,6 +1046,35 @@ const onRemoveFromKzFolder = async folderId => {
   }
 };
 
+// "Ações da pasta": loads every page of the folder and selects all its conversations, so
+// the bulk bar (close, transfer, labels, message) acts on the whole folder. A folder holds
+// at most 300 conversations, a few pages.
+const MAX_FOLDER_PAGES = 15;
+const isSelectingFolder = ref(false);
+const folderConversationCount = computed(
+  () => activeKzFolder.value?.conversation_ids?.length || 0
+);
+
+const selectWholeFolder = async () => {
+  isSelectingFolder.value = true;
+  try {
+    for (let page = 0; page < MAX_FOLDER_PAGES; page += 1) {
+      if (hasCurrentPageEndReached.value) break;
+      loadMoreConversations();
+      // eslint-disable-next-line no-await-in-loop
+      await nextTick();
+      // eslint-disable-next-line no-await-in-loop
+      await until(chatListLoading).toBe(false);
+    }
+    selectAllConversations(true, conversationList);
+    useAlert(
+      t('KZ_FOLDERS.ACTIONS.SELECTED', { count: conversationList.value.length })
+    );
+  } finally {
+    isSelectingFolder.value = false;
+  }
+};
+
 const onBulkSendMessage = () => {
   bulkMessageDialogRef.value.open([...selectedConversations.value]);
 };
@@ -1167,9 +1198,41 @@ watch(appliedFilters, () => resetBulkActions());
       v-model:callback-only="showOnlyCallback"
       :is-refreshing="chatListLoading"
       @refresh="resetAndFetchData"
-      @bulk-message="bulkMessageDialogRef.open()"
+      @bulk-message="bulkMessageDialogRef.open(null, kzFolderId || null)"
     />
     <BulkMessageDialog ref="bulkMessageDialogRef" />
+    <div
+      v-if="kzFolderId"
+      class="flex flex-wrap items-center gap-2 px-3 py-2 border-b border-n-weak"
+    >
+      <span
+        class="flex items-center gap-1 me-auto text-label-small text-n-slate-11"
+      >
+        <span class="i-lucide-folder size-3.5" />
+        {{ $t('KZ_FOLDERS.ACTIONS.TITLE', { count: folderConversationCount }) }}
+      </span>
+      <NextButton
+        :label="$t('KZ_FOLDERS.ACTIONS.SELECT_ALL')"
+        icon="i-lucide-list-checks"
+        :is-loading="isSelectingFolder"
+        :disabled="!folderConversationCount"
+        slate
+        faded
+        xs
+        @click="selectWholeFolder"
+      />
+      <NextButton
+        :label="$t('KZ_FOLDERS.ACTIONS.MESSAGE')"
+        icon="i-lucide-send"
+        :disabled="!folderConversationCount"
+        xs
+        @click="bulkMessageDialogRef.open(null, kzFolderId)"
+      />
+      <HelpTip
+        :title="$t('KZ_FOLDERS.ACTIONS.HELP_TITLE')"
+        :text="$t('KZ_FOLDERS.ACTIONS.HELP')"
+      />
+    </div>
 
     <TeleportWithDirection
       v-if="showAddFoldersModal"

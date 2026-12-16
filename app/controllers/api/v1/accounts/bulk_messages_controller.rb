@@ -23,6 +23,6 @@ class Api::V1::Accounts::BulkMessagesController < Api::V1::Accounts::BaseControl
   end
 
   def filter_params
-    params.fetch(:filters, {}).permit(:assignee, :team_id, :inbox_id, :callback, :hold, ids: [])
+    params.fetch(:filters, {}).permit(:assignee, :folder_id, :team_id, :inbox_id, :callback, :hold, ids: [])
   end
 end

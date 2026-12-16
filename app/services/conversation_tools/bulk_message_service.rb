@@ -1,7 +1,8 @@
 # One message to many conversations in progress (status open), chosen by filters: whose
-# they are, team, channel, pending return and on hold. Agents reach only their own
-# conversations. Or the conversations selected in the list (filters[:ids], display ids),
-# among those the user can see. Conversations whose WhatsApp window is closed are left out, since only a
+# they are or a folder ("Minhas pastas"), team, channel, pending return and on hold. Agents
+# reach only their own conversations; a folder reaches its conversations the user can see.
+# Or the conversations selected in the list (filters[:ids], display ids), among those the
+# user can see. Conversations whose WhatsApp window is closed are left out, since only a
 # template could reach them. The messages go out spaced, so the numbers are not flagged as spam.
 class ConversationTools::BulkMessageService
   MAX_CONVERSATIONS = 300
@@ -33,16 +34,23 @@ class ConversationTools::BulkMessageService
   def scope
     return selected_scope if filters[:ids].present?
 
-    relation = account.conversations.open.where(column_filters)
+    relation = base_scope.where(filters.to_h.symbolize_keys.slice(:team_id, :inbox_id).compact_blank)
     relation = relation.where(flag(ConversationCallback::CALLBACK_KEY)) if ActiveModel::Type::Boolean.new.cast(filters[:callback])
     hold_filter(relation)
   end
 
-  # Whose they are, team and channel
-  def column_filters
-    conditions = filters.to_h.symbolize_keys.slice(:team_id, :inbox_id).compact_blank
-    conditions[:assignee_id] = assignee_filter unless assignee_filter == :all
-    conditions
+  # A folder's conversations, otherwise whose they are
+  def base_scope
+    return folder_scope if filters[:folder_id].present?
+
+    relation = account.conversations.open
+    assignee_filter == :all ? relation : relation.where(assignee_id: assignee_filter)
+  end
+
+  def folder_scope
+    folder = ConversationFolder.visible_to(user).where(account_id: account.id).find(filters[:folder_id])
+    relation = account.conversations.open.where(id: folder.items.select(:conversation_id))
+    Conversations::PermissionFilterService.new(relation, user, account).perform
   end
 
   def selected_scope

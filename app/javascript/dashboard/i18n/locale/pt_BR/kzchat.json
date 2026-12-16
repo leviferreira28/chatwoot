@@ -289,7 +289,9 @@
         "ONLY": "Só adiadas",
         "EXCLUDE": "Sem as adiadas"
       },
-      "CALLBACK": "Só conversas com retorno pendente"
+      "CALLBACK": "Só conversas com retorno pendente",
+      "FOLDER": "Pasta",
+      "NO_FOLDER": "Nenhuma (usar filtros)"
     },
     "PLACEHOLDER": "Mensagem para os clientes…",
     "COUNTING": "Contando conversas…",
@@ -611,7 +613,15 @@
     "SEND_MESSAGE": "Enviar mensagem para as selecionadas",
     "CREATE_HERE": "Nova pasta: digite o nome",
     "CREATE_AND_ADD": "Criar e adicionar",
-    "ADDED_TO": "Conversa adicionada à pasta {name}"
+    "ADDED_TO": "Conversa adicionada à pasta {name}",
+    "ACTIONS": {
+      "TITLE": "Ações da pasta · {count} conversas",
+      "SELECT_ALL": "Selecionar a pasta inteira",
+      "MESSAGE": "Mensagem para a pasta",
+      "SELECTED": "{count} conversas da pasta selecionadas",
+      "HELP_TITLE": "Ações da pasta",
+      "HELP": "\"Selecionar a pasta inteira\" carrega e marca todas as conversas da pasta: use a barra que aparece para encerrar, transferir, etiquetar ou enviar mensagem para todas. \"Mensagem para a pasta\" abre a mensagem em massa já filtrada por esta pasta; na API oficial, quem está fora da janela de 24h fica de fora."
+    }
   },
   "CONTACT_DUPLICATES": {
     "TITLE": "Possíveis duplicados",

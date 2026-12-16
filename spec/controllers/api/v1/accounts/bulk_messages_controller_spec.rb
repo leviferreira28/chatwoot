@@ -28,6 +28,19 @@ RSpec.describe 'Bulk messages API', type: :request do
     expect(response.parsed_body['total']).to eq(2)
   end
 
+  it "reaches a folder's conversations the agent sees, and refuses a folder that is not theirs" do
+    folder = create(:conversation_folder, account: account, user: agent)
+    folder.items.create!(conversation: mine)
+    folder.items.create!(conversation: colleague_conversation)
+
+    post "#{url}/preview", params: { filters: { folder_id: folder.id } }, headers: agent.create_new_auth_token, as: :json
+    expect(response.parsed_body['total']).to eq(2)
+
+    other = create(:conversation_folder, account: account, user: admin)
+    post "#{url}/preview", params: { filters: { folder_id: other.id } }, headers: agent.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:not_found)
+  end
+
   it 'lets administrators reach everyone and filter by pending return' do
     colleague_conversation.flag_callback!(note: 'Enviar orçamento', user: admin)
 
