@@ -566,6 +566,18 @@
       "FIX_HUBSOFT_PHONE": {
         "TITLE": "Busca do cliente pelo telefone corrigida",
         "TEXT": "O botão do telefone na aba Cliente agora busca sempre pelo número do contato, mesmo quando a conversa já tem um serviço ou CPF. A busca manual por telefone aceita o número de qualquer jeito, como (75) 99251-1474, +55 75 99251-1474 ou 075 99251-1474, e consulta o HubSoft no padrão DDD + número, com e sem o nono dígito."
+      },
+      "ASSISTANT": {
+        "TITLE": "Assistente do atendente",
+        "TEXT": "Novo assistente de IA na aba ✨ Assistente da conversa e no botão ✨ da barra de cima. Ele tira dúvidas de como usar o KzChat, consulta a base de conhecimento, as mensagens padrão e o HubSoft (cliente, faturas, chamados), resume a conversa e sugere respostas (botão Usar na resposta). Também pode enviar fatura, lançar promessa de pagamento, abrir chamado, reiniciar equipamento, agendar retorno, etiquetar ou transferir de time, sempre mostrando um cartão para o atendente Confirmar antes; cada ação fica na Auditoria. O administrador liga em Configurações › IA (Assistente do atendente), com instruções próprias e escolha das ferramentas."
+      },
+      "KNOWLEDGE_BASE": {
+        "TITLE": "Base de conhecimento",
+        "TEXT": "Em Configurações › Base de conhecimento, cadastre textos, arquivos (PDF, TXT, DOCX) e páginas de site que o assistente consulta para responder: planos, procedimentos, regras de cobrança. Páginas de site podem ser lidas de novo quando mudarem."
+      },
+      "MCP_SERVERS": {
+        "TITLE": "Servidores MCP",
+        "TEXT": "Em Configurações › Servidores MCP, conecte fluxos do n8n (gatilho MCP Server) ou serviços de terceiros para o assistente usar como ferramentas. Escolha quais ferramentas ficam ligadas; a chave fica numa credencial e toda execução pede confirmação do atendente."
       }
     },
     "BY_UPDATE": "Por atualização",

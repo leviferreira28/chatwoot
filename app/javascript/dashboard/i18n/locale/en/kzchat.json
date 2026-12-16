@@ -381,7 +381,8 @@
       "accept_timeout": "Did not start in time",
       "loyalty_mark": "Kept customer",
       "loyalty_unmark": "Removed customer keeping",
-      "message_deleted": "Deleted message"
+      "message_deleted": "Deleted message",
+      "assistant_action": "Assistant action"
     },
     "SCREENS": {
       "account": "Account settings",
@@ -405,7 +406,8 @@
       "transcription": "Transcription",
       "whatsapp_session": "WhatsApp sessions",
       "conversation": "Conversations",
-      "permission_group": "Permission groups"
+      "permission_group": "Permission groups",
+      "assistant": "Assistant"
     },
     "ACCESS": {
       "EMAIL": "Email",

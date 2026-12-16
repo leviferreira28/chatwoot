@@ -277,6 +277,7 @@ Rails.application.routes.draw do
           end
           resources :ai_feature_settings, only: [:index, :update, :destroy]
           resource :assistant, only: [], controller: 'assistant' do
+            get :status
             post :chat
             post :execute
             get :tools

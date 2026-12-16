@@ -4,6 +4,8 @@ import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import CredentialsAPI from 'dashboard/api/credentials';
 import AiFeatureSettingsAPI from 'dashboard/api/aiFeatureSettings';
+import AssistantAPI from 'dashboard/api/assistant';
+import Switch from 'dashboard/components-next/switch/Switch.vue';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
@@ -12,6 +14,8 @@ import Button from 'dashboard/components-next/button/Button.vue';
 const AI_PROVIDERS = ['openai', 'groq', 'anthropic', 'openai_compatible'];
 // The kind of model each feature needs; the field only suggests models of that kind
 const FEATURE_MODEL_KINDS = { template_writer: 'text', copilot: 'text' };
+// The assistant also takes its own instructions and a choice of tools
+const ASSISTANT_FEATURE = 'copilot';
 
 const { t } = useI18n();
 
@@ -50,6 +54,26 @@ const modelsOf = row =>
     model => model.kind === (FEATURE_MODEL_KINDS[row.feature] || 'text')
   );
 
+// Tools the assistant can use; listed only once the assistant has a credential
+const assistantTools = ref([]);
+const loadAssistantTools = async () => {
+  const row = rows.value.find(item => item.feature === ASSISTANT_FEATURE);
+  if (!row?.credential_id) return;
+  try {
+    const { data } = await AssistantAPI.tools();
+    assistantTools.value = data.payload;
+  } catch (error) {
+    assistantTools.value = [];
+  }
+};
+
+const isToolOn = (row, name) => !row.disabled_tools.includes(name);
+const setTool = (row, name, enabled) => {
+  row.disabled_tools = enabled
+    ? row.disabled_tools.filter(item => item !== name)
+    : [...row.disabled_tools, name];
+};
+
 const load = async () => {
   isLoading.value = true;
   try {
@@ -62,8 +86,11 @@ const load = async () => {
       ...row,
       credential_id: row.credential_id || '',
       model: row.model || '',
+      instructions: row.instructions || '',
+      disabled_tools: row.disabled_tools || [],
     }));
     rows.value.forEach(row => loadModels(row.credential_id));
+    loadAssistantTools();
   } finally {
     isLoading.value = false;
   }
@@ -77,12 +104,19 @@ const save = async row => {
         ai_feature_setting: {
           credential_id: row.credential_id,
           model: row.model.trim(),
+          ...(row.feature === ASSISTANT_FEATURE
+            ? {
+                instructions: row.instructions,
+                disabled_tools: row.disabled_tools,
+              }
+            : {}),
         },
       });
     } else {
       await AiFeatureSettingsAPI.delete(row.feature);
     }
     useAlert(t('AI_FEATURES.SAVED'));
+    if (row.feature === ASSISTANT_FEATURE) loadAssistantTools();
   } catch (error) {
     useAlert(error?.response?.data?.message || t('AI_FEATURES.ERROR'));
   } finally {
@@ -173,6 +207,57 @@ onMounted(load);
               @click="save(row)"
             />
           </div>
+          <template
+            v-if="row.feature === ASSISTANT_FEATURE && row.credential_id"
+          >
+            <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+              {{ $t('AI_FEATURES.ASSISTANT.INSTRUCTIONS') }}
+              <textarea
+                v-model="row.instructions"
+                rows="5"
+                class="!mb-0"
+                :placeholder="
+                  $t('AI_FEATURES.ASSISTANT.INSTRUCTIONS_PLACEHOLDER')
+                "
+              />
+            </label>
+            <div v-if="assistantTools.length" class="flex flex-col gap-2">
+              <span class="text-label-small text-n-slate-11">
+                {{ $t('AI_FEATURES.ASSISTANT.TOOLS') }}
+              </span>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                <label
+                  v-for="tool in assistantTools"
+                  :key="tool.name"
+                  class="flex items-start gap-2"
+                >
+                  <Switch
+                    :model-value="isToolOn(row, tool.name)"
+                    @update:model-value="setTool(row, tool.name, $event)"
+                  />
+                  <span class="flex flex-col min-w-0">
+                    <span
+                      class="flex items-center gap-1 text-label text-n-slate-12"
+                    >
+                      {{ tool.name }}
+                      <span
+                        v-if="tool.action"
+                        class="px-1 rounded bg-n-amber-3 text-label-small text-n-amber-11"
+                      >
+                        {{ $t('AI_FEATURES.ASSISTANT.ACTION') }}
+                      </span>
+                    </span>
+                    <span class="text-label-small text-n-slate-11 line-clamp-2">
+                      {{ tool.description }}
+                    </span>
+                  </span>
+                </label>
+              </div>
+              <span class="text-label-small text-n-slate-10">
+                {{ $t('AI_FEATURES.ASSISTANT.TOOLS_HELP') }}
+              </span>
+            </div>
+          </template>
         </div>
       </div>
     </template>

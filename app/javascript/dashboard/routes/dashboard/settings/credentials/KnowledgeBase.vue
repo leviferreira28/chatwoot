@@ -1,0 +1,339 @@
+<script setup>
+import { computed, onMounted, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useAlert } from 'dashboard/composables';
+import KnowledgeArticlesAPI from 'dashboard/api/knowledgeArticles';
+import { readPdfText } from 'dashboard/helper/pdfText';
+import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
+import SettingsLayout from '../SettingsLayout.vue';
+import Button from 'dashboard/components-next/button/Button.vue';
+import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
+
+// "Base de conhecimento": what the assistant consults to answer agents. Standard messages are
+// already consulted directly, so they are not copied here.
+const SOURCE_ICONS = {
+  text: 'i-lucide-file-text',
+  file: 'i-lucide-paperclip',
+  url: 'i-lucide-globe',
+};
+const ACCEPTED_FILES = '.pdf,.txt,.md,.csv,.docx';
+
+const { t } = useI18n();
+
+const articles = ref([]);
+const isLoading = ref(false);
+const busyId = ref(null);
+const dialogRef = ref(null);
+const isSaving = ref(false);
+const mode = ref('text');
+const editing = ref(null);
+const form = ref({ title: '', content: '', url: '' });
+const selectedFile = ref(null);
+const search = ref('');
+
+const filtered = computed(() => {
+  const term = search.value.trim().toLowerCase();
+  if (!term) return articles.value;
+  return articles.value.filter(article =>
+    `${article.title} ${article.content}`.toLowerCase().includes(term)
+  );
+});
+
+const load = async () => {
+  isLoading.value = true;
+  try {
+    const { data } = await KnowledgeArticlesAPI.get();
+    articles.value = data.payload;
+  } finally {
+    isLoading.value = false;
+  }
+};
+
+const openNew = newMode => {
+  mode.value = newMode;
+  editing.value = null;
+  form.value = { title: '', content: '', url: '' };
+  selectedFile.value = null;
+  dialogRef.value.open();
+};
+
+const openEdit = article => {
+  mode.value = 'text';
+  editing.value = article;
+  form.value = { title: article.title, content: article.content, url: '' };
+  dialogRef.value.open();
+};
+
+const onFile = event => {
+  [selectedFile.value] = event.target.files;
+};
+
+const errorOf = error =>
+  error?.response?.data?.message ||
+  error?.response?.data?.error ||
+  t('KNOWLEDGE_BASE.ERROR');
+
+const createFromFile = async () => {
+  const file = selectedFile.value;
+  if (!file.name.toLowerCase().endsWith('.pdf')) {
+    return KnowledgeArticlesAPI.uploadFile({ file, title: form.value.title });
+  }
+  const content = await readPdfText(file);
+  if (!content) throw new Error(t('KNOWLEDGE_BASE.PDF_EMPTY'));
+  return KnowledgeArticlesAPI.create({
+    source: 'file',
+    file_name: file.name,
+    content,
+    title: form.value.title,
+  });
+};
+
+const save = async () => {
+  isSaving.value = true;
+  try {
+    if (editing.value) {
+      await KnowledgeArticlesAPI.update(editing.value.id, {
+        knowledge_article: {
+          title: form.value.title,
+          content: form.value.content,
+        },
+      });
+    } else if (mode.value === 'file') {
+      await createFromFile();
+    } else if (mode.value === 'url') {
+      await KnowledgeArticlesAPI.create({
+        source: 'url',
+        url: form.value.url,
+        title: form.value.title,
+      });
+    } else {
+      await KnowledgeArticlesAPI.create({
+        knowledge_article: {
+          title: form.value.title,
+          content: form.value.content,
+        },
+      });
+    }
+    dialogRef.value.close();
+    useAlert(t('KNOWLEDGE_BASE.SAVED'));
+    await load();
+  } catch (error) {
+    useAlert(error?.response ? errorOf(error) : error.message);
+  } finally {
+    isSaving.value = false;
+  }
+};
+
+const canSave = computed(() => {
+  if (editing.value || mode.value === 'text') {
+    return form.value.title.trim() && form.value.content.trim();
+  }
+  if (mode.value === 'url') return form.value.url.trim();
+  return Boolean(selectedFile.value);
+});
+
+const refresh = async article => {
+  busyId.value = article.id;
+  try {
+    await KnowledgeArticlesAPI.refresh(article.id);
+    useAlert(t('KNOWLEDGE_BASE.REFRESHED'));
+    await load();
+  } catch (error) {
+    useAlert(errorOf(error));
+  } finally {
+    busyId.value = null;
+  }
+};
+
+const remove = async article => {
+  // eslint-disable-next-line no-alert
+  if (
+    !window.confirm(
+      t('KNOWLEDGE_BASE.DELETE_CONFIRM', { title: article.title })
+    )
+  )
+    return;
+  busyId.value = article.id;
+  try {
+    await KnowledgeArticlesAPI.delete(article.id);
+    await load();
+  } finally {
+    busyId.value = null;
+  }
+};
+
+const sizeLabel = article =>
+  t('KNOWLEDGE_BASE.SIZE', { count: article.size.toLocaleString('pt-BR') });
+
+onMounted(load);
+</script>
+
+<template>
+  <SettingsLayout :is-loading="isLoading" :no-records-found="false">
+    <template #header>
+      <BaseSettingsHeader
+        :title="$t('KNOWLEDGE_BASE.TITLE')"
+        :description="$t('KNOWLEDGE_BASE.DESCRIPTION')"
+      >
+        <template #actions>
+          <div class="flex flex-wrap gap-2">
+            <Button
+              :label="$t('KNOWLEDGE_BASE.NEW_TEXT')"
+              icon="i-lucide-file-text"
+              sm
+              @click="openNew('text')"
+            />
+            <Button
+              :label="$t('KNOWLEDGE_BASE.NEW_FILE')"
+              icon="i-lucide-paperclip"
+              slate
+              faded
+              sm
+              @click="openNew('file')"
+            />
+            <Button
+              :label="$t('KNOWLEDGE_BASE.NEW_URL')"
+              icon="i-lucide-globe"
+              slate
+              faded
+              sm
+              @click="openNew('url')"
+            />
+          </div>
+        </template>
+      </BaseSettingsHeader>
+    </template>
+    <template #body>
+      <div class="flex flex-col gap-3">
+        <p
+          class="mb-0 px-3 py-2 rounded-lg bg-n-alpha-2 text-label-small text-n-slate-11"
+        >
+          {{ $t('KNOWLEDGE_BASE.CANNED_NOTE') }}
+        </p>
+        <input
+          v-model="search"
+          type="search"
+          class="!mb-0"
+          :placeholder="$t('KNOWLEDGE_BASE.SEARCH')"
+        />
+        <p v-if="!filtered.length" class="m-0 text-body-main text-n-slate-11">
+          {{ $t('KNOWLEDGE_BASE.EMPTY') }}
+        </p>
+        <div
+          v-for="article in filtered"
+          :key="article.id"
+          class="flex items-start gap-3 p-3 rounded-xl outline outline-1 outline-n-weak bg-n-solid-1"
+        >
+          <span
+            class="mt-0.5 size-4 shrink-0 text-n-slate-11"
+            :class="SOURCE_ICONS[article.source]"
+          />
+          <div class="flex flex-col flex-1 min-w-0 gap-0.5">
+            <span class="text-body-main font-medium text-n-slate-12 truncate">
+              {{ article.title }}
+            </span>
+            <span class="text-label-small text-n-slate-11 truncate">
+              {{
+                article.source_url || article.file_name || sizeLabel(article)
+              }}
+            </span>
+            <span class="text-label-small text-n-slate-10 line-clamp-2">
+              {{ article.content }}
+            </span>
+          </div>
+          <div class="flex gap-1 shrink-0">
+            <Button
+              v-if="article.source === 'url'"
+              v-tooltip.top="$t('KNOWLEDGE_BASE.REFRESH')"
+              icon="i-lucide-refresh-cw"
+              :is-loading="busyId === article.id"
+              slate
+              ghost
+              xs
+              @click="refresh(article)"
+            />
+            <Button
+              v-tooltip.top="$t('KNOWLEDGE_BASE.EDIT')"
+              icon="i-lucide-pencil"
+              slate
+              ghost
+              xs
+              @click="openEdit(article)"
+            />
+            <Button
+              v-tooltip.top="$t('KNOWLEDGE_BASE.DELETE')"
+              icon="i-lucide-trash-2"
+              ruby
+              ghost
+              xs
+              @click="remove(article)"
+            />
+          </div>
+        </div>
+      </div>
+
+      <Dialog
+        ref="dialogRef"
+        :title="
+          editing
+            ? $t('KNOWLEDGE_BASE.EDIT')
+            : $t(`KNOWLEDGE_BASE.MODES.${mode}`)
+        "
+        :confirm-button-label="$t('KNOWLEDGE_BASE.SAVE')"
+        :is-loading="isSaving"
+        :disable-confirm-button="!canSave"
+        width="2xl"
+        @confirm="save"
+      >
+        <div class="flex flex-col gap-3">
+          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+            {{ $t('KNOWLEDGE_BASE.FIELD_TITLE') }}
+            <input
+              v-model="form.title"
+              type="text"
+              class="!mb-0"
+              :placeholder="
+                mode === 'text' || editing
+                  ? ''
+                  : $t('KNOWLEDGE_BASE.TITLE_OPTIONAL')
+              "
+            />
+          </label>
+          <label
+            v-if="mode === 'text' || editing"
+            class="flex flex-col gap-1 text-label-small text-n-slate-11"
+          >
+            {{ $t('KNOWLEDGE_BASE.FIELD_CONTENT') }}
+            <textarea v-model="form.content" rows="12" class="!mb-0" />
+          </label>
+          <label
+            v-else-if="mode === 'url'"
+            class="flex flex-col gap-1 text-label-small text-n-slate-11"
+          >
+            {{ $t('KNOWLEDGE_BASE.FIELD_URL') }}
+            <input
+              v-model="form.url"
+              type="url"
+              class="!mb-0"
+              placeholder="https://"
+            />
+            <span>{{ $t('KNOWLEDGE_BASE.URL_HELP') }}</span>
+          </label>
+          <label
+            v-else
+            class="flex flex-col gap-1 text-label-small text-n-slate-11"
+          >
+            {{ $t('KNOWLEDGE_BASE.FIELD_FILE') }}
+            <input
+              type="file"
+              :accept="ACCEPTED_FILES"
+              class="!mb-0"
+              @change="onFile"
+            />
+            <span>{{ $t('KNOWLEDGE_BASE.FILE_HELP') }}</span>
+          </label>
+        </div>
+      </Dialog>
+    </template>
+  </SettingsLayout>
+</template>

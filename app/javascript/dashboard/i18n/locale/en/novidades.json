@@ -566,6 +566,18 @@
       "FIX_HUBSOFT_PHONE": {
         "TITLE": "Customer search by phone fixed",
         "TEXT": "Phone searches go to HubSoft as area code + number, with and without the ninth digit."
+      },
+      "ASSISTANT": {
+        "TITLE": "Agent assistant",
+        "TEXT": "New AI assistant in the conversation's Assistant tab and the top bar. It answers system questions, consults the knowledge base, canned responses and HubSoft, and runs actions after the agent confirms."
+      },
+      "KNOWLEDGE_BASE": {
+        "TITLE": "Knowledge base",
+        "TEXT": "Add texts, files and web pages for the assistant in Settings › Knowledge base."
+      },
+      "MCP_SERVERS": {
+        "TITLE": "MCP servers",
+        "TEXT": "Connect n8n flows or third-party MCP services as assistant tools in Settings › MCP servers."
       }
     },
     "BY_UPDATE": "By update",

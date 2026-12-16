@@ -8,6 +8,11 @@ import { CALL_STATES, CONNECTION_STATES } from 'dashboard/helper/softphone';
 import { useSoundMode } from 'dashboard/composables/useSoundMode';
 import SoundModeMenu from './SoundModeMenu.vue';
 import NotificationBell from './NotificationBell.vue';
+import AssistantChat from 'dashboard/components-next/assistant/AssistantChat.vue';
+import {
+  isAssistantEnabled,
+  loadAssistantStatus,
+} from 'dashboard/composables/useAssistant';
 import { setInternalChatUnread } from 'dashboard/helper/AudioAlerts/faviconHelper';
 import {
   askInternalChatNoticePermission,
@@ -40,6 +45,10 @@ const { totalUnread, isWindowOpen, openRoom, lastIncoming } = useInternalChat();
 // The Chat badge pulses for a moment when a message arrives with the panel closed
 const NEW_MESSAGE_PULSE_MS = 5000;
 const { t } = useI18n();
+
+// The assistant outside a conversation: system questions and customer lookups
+loadAssistantStatus();
+const isAssistantOpen = ref(false);
 const isChatPulsing = ref(false);
 let pulseTimer = null;
 
@@ -191,6 +200,20 @@ const toggleChat = () => {
       <span class="i-lucide-circle-help size-[1.125rem]" />
     </button>
 
+    <button
+      v-if="isAssistantEnabled"
+      v-tooltip.bottom="$t('ASSISTANT.TITLE')"
+      type="button"
+      class="grid place-content-center size-8 rounded-lg hover:bg-n-alpha-2"
+      :class="
+        isAssistantOpen ? 'bg-n-iris-3 text-n-iris-11' : 'text-n-slate-11'
+      "
+      :aria-label="$t('ASSISTANT.TITLE')"
+      @click="isAssistantOpen = !isAssistantOpen"
+    >
+      <span class="i-lucide-sparkles size-[1.125rem]" />
+    </button>
+
     <NotificationBell />
 
     <SoundModeMenu />
@@ -247,6 +270,13 @@ const toggleChat = () => {
         {{ totalUnread }}
       </span>
     </button>
+    <div
+      v-if="isAssistantOpen"
+      class="fixed top-12 end-3 z-50 flex w-[24rem] h-[70vh] rounded-xl bg-n-solid-2 outline outline-1 -outline-offset-1 outline-n-weak shadow-xl overflow-hidden"
+      @keydown.esc="isAssistantOpen = false"
+    >
+      <AssistantChat />
+    </div>
     <InternalChatToasts
       :messages="toasts"
       @open="openToast"

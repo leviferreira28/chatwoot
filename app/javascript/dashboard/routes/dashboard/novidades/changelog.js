@@ -12,6 +12,14 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'ASSISTANT', area: 'AI', date: '2026-12-16', kind: 'feature' },
+  {
+    key: 'KNOWLEDGE_BASE',
+    area: 'AI',
+    date: '2026-12-16',
+    kind: 'feature',
+  },
+  { key: 'MCP_SERVERS', area: 'AI', date: '2026-12-16', kind: 'feature' },
   {
     key: 'FIX_HUBSOFT_PHONE',
     area: 'HUBSOFT',

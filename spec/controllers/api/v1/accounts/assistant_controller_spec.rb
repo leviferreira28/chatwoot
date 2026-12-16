@@ -20,6 +20,9 @@ RSpec.describe 'Assistant API', type: :request do
   end
 
   it 'stays off until a credential is linked in Settings › IA' do
+    get "#{base}/status", headers: agent.create_new_auth_token, as: :json
+    expect(response.parsed_body).to eq('enabled' => false)
+
     post "#{base}/chat", params: { messages: [{ role: 'user', content: 'Oi' }] }, headers: agent.create_new_auth_token, as: :json
 
     expect(response).to have_http_status(:unprocessable_entity)

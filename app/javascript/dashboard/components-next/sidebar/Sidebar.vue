@@ -1111,6 +1111,18 @@ const menuItems = computed(() => {
         to: accountScopedRoute('ai_features_index'),
       },
       {
+        name: 'Settings Knowledge Base',
+        label: t('KNOWLEDGE_BASE.SIDEBAR'),
+        icon: 'i-lucide-book-open',
+        to: accountScopedRoute('knowledge_base_index'),
+      },
+      {
+        name: 'Settings MCP Servers',
+        label: t('MCP_SERVERS.SIDEBAR'),
+        icon: 'i-lucide-plug',
+        to: accountScopedRoute('mcp_servers_index'),
+      },
+      {
         name: 'Settings Custom Roles',
         label: t('SIDEBAR.CUSTOM_ROLES'),
         icon: 'i-lucide-shield-plus',

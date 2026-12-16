@@ -4,9 +4,14 @@
 class Api::V1::Accounts::AssistantController < Api::V1::Accounts::BaseController
   FEATURE = 'copilot'.freeze
 
-  before_action :fetch_setting
-  before_action :fetch_conversation, except: [:tools]
+  before_action :fetch_setting, except: [:status]
+  before_action :fetch_conversation, only: [:chat, :execute]
   before_action :check_admin_authorization?, only: [:tools]
+
+  # Whether the panels show the assistant: any agent may ask
+  def status
+    render json: { enabled: Current.account.ai_feature_settings.exists?(feature: FEATURE) }
+  end
 
   def chat
     render json: Assistant::Runner.new(account: Current.account, user: Current.user, setting: @setting, conversation: @conversation,

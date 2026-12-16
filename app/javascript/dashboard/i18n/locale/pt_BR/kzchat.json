@@ -381,7 +381,8 @@
       "accept_timeout": "Não iniciou a tempo",
       "loyalty_mark": "Fidelizou cliente",
       "loyalty_unmark": "Removeu fidelização",
-      "message_deleted": "Apagou mensagem"
+      "message_deleted": "Apagou mensagem",
+      "assistant_action": "Ação do assistente"
     },
     "SCREENS": {
       "account": "Configurações da conta",
@@ -405,7 +406,8 @@
       "transcription": "Transcrição",
       "whatsapp_session": "Sessões WhatsApp",
       "conversation": "Atendimentos",
-      "permission_group": "Grupos de permissão"
+      "permission_group": "Grupos de permissão",
+      "assistant": "Assistente"
     },
     "ACCESS": {
       "EMAIL": "E-mail",

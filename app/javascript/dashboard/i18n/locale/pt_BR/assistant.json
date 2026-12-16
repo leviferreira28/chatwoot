@@ -1,0 +1,25 @@
+{
+  "ASSISTANT": {
+    "TITLE": "Assistente",
+    "INTRO": "Pergunte como usar o KzChat, consulte um cliente no HubSoft ou tire dúvidas sobre planos e procedimentos.",
+    "INTRO_CONVERSATION": "Eu conheço esta conversa e o cliente. Peça um resumo, consulte faturas, peça uma sugestão de resposta ou uma ação (envio, promessa, agendamento): ações só acontecem depois do seu Confirmar.",
+    "PLACEHOLDER": "Pergunte ao assistente… (Enter envia, Shift+Enter quebra linha)",
+    "THINKING": "Pensando…",
+    "CLEAR": "Limpar conversa com o assistente",
+    "USE_AS_REPLY": "Usar na resposta",
+    "CONFIRM_TITLE": "Confirmar ação",
+    "CONFIRM": "Confirmar",
+    "CANCEL": "Cancelar",
+    "ACTION_DONE": "Feito: {result}",
+    "ACTION_FAILED": "Não foi possível: {error}",
+    "ACTION_CANCELLED": "Ação cancelada.",
+    "ERROR": "O assistente não respondeu. Tente de novo.",
+    "SUGGESTIONS": {
+      "SUMMARY": "Resuma esta conversa",
+      "INVOICES": "Quais as faturas em aberto do cliente?",
+      "REPLY": "Sugira uma resposta para o cliente",
+      "HOW_TO": "Como faço uma promessa de pagamento?",
+      "FIND": "Busque um cliente pelo CPF"
+    }
+  }
+}
