@@ -85,7 +85,7 @@ class Hubsoft::CustomerLookupService
       id: customer['id_cliente'], code: customer['codigo_cliente'], name: customer['nome_razaosocial'],
       document: customer['cpf_cnpj'], email: customer['email_principal'],
       phones: customer.values_at('telefone_primario', 'telefone_secundario', 'telefone_terciario').compact_blank,
-      alert: customer['alerta'] ? alert_text(customer['alerta_mensagens']) : nil, identity: identity(customer),
+      alert: customer['alerta'] ? alert_text(general_alerts(customer)) : nil, identity: identity(customer),
       services: Array(customer['servicos']).map { |service| present_service(service) }
     }
   end
@@ -107,6 +107,13 @@ class Hubsoft::CustomerLookupService
   def service_address(service)
     addresses = [service['endereco_instalacao'], service['endereco_cadastral']].map { |address| Array.wrap(address).first }
     addresses.find { |address| address.is_a?(Hash) && address.present? }
+  end
+
+  # HubSoft repeats each service's alerts on the customer; the customer keeps only the ones
+  # no service has, so the selected service's alert isn't shown twice
+  def general_alerts(customer)
+    from_services = Array(customer['servicos']).flat_map { |service| Array.wrap(service['alerta_mensagens']) }.map { |text| text.to_s.strip }
+    Array.wrap(customer['alerta_mensagens']).reject { |message| from_services.include?(message.to_s.strip) }
   end
 
   def alert_text(messages)

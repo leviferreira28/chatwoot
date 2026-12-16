@@ -49,8 +49,8 @@ describe Hubsoft::CustomerLookupService do
     expect(result.first[:services].pluck(:address_short)).to eq(['Rua A, 161 - Centro', 'Av. B, 20 - Kalilândia'])
   end
 
-  it "brings the customer's and the service's alerts set in HubSoft" do
-    alerted = customer.merge('alerta' => true, 'alerta_mensagens' => [{ 'mensagem' => 'Cliente com débito' }],
+  it "shows each service's alert on it and keeps on the customer only the alerts of no service" do
+    alerted = customer.merge('alerta' => true, 'alerta_mensagens' => ['Cliente com débito', 'Manutenção na rua '],
                              'servicos' => [{ 'id_cliente_servico' => 1, 'alerta' => true, 'alerta_mensagens' => ['Manutenção na rua'] },
                                             { 'id_cliente_servico' => 2, 'alerta' => false }])
     allow(client).to receive(:get).and_return('clientes' => [alerted])
@@ -59,5 +59,13 @@ describe Hubsoft::CustomerLookupService do
 
     expect(result[:alert]).to eq('Cliente com débito')
     expect(result[:services].pluck(:alert)).to eq(['Manutenção na rua', nil])
+  end
+
+  it "has no customer alert when it only repeats the services' ones, as HubSoft sends it" do
+    alerted = customer.merge('alerta' => true, 'alerta_mensagens' => ['Manutenção na rua'],
+                             'servicos' => [{ 'id_cliente_servico' => 1, 'alerta' => true, 'alerta_mensagens' => ['Manutenção na rua'] }])
+    allow(client).to receive(:get).and_return('clientes' => [alerted])
+
+    expect(described_class.new(client: client, conversation: conversation).perform.first[:alert]).to be_nil
   end
 end
