@@ -164,8 +164,8 @@
         "TEXT": "Customer and agent audios are transcribed automatically."
       },
       "HUBSOFT_ALERTS": {
-        "TITLE": "HubSoft alerts with a close button",
-        "TEXT": "HubSoft results stay longer on screen and can be closed once read."
+        "TITLE": "HubSoft alerts on the Support tab, with Send to customer",
+        "TEXT": "Customer and service alerts show on the Support tab; the button puts the text in the reply box."
       },
       "HUBSOFT_ACCOUNTS": {
         "TITLE": "Every account for the number",
@@ -534,6 +534,10 @@
       "OFFICIAL_NUMBER_CHECK": {
         "TITLE": "Number with no WhatsApp on the official API too",
         "TEXT": "Hybrid official inboxes check the number through the linked unofficial session; official-only inboxes explain the Meta refusal."
+      },
+      "CONTACT_AVATAR_MESSAGES": {
+        "TITLE": "Customer photo on messages",
+        "TEXT": "The customer photo shows by the last message of each run."
       }
     },
     "BY_UPDATE": "By update",

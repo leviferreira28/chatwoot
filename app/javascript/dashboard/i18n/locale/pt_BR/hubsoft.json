@@ -145,6 +145,11 @@
     },
     "OPEN_TICKETS": "Abertos",
     "NO_OPEN_TICKETS": "Nenhum chamado aberto para este serviço",
-    "OPEN_TICKETS_COUNT": "Abertos ({count})"
+    "OPEN_TICKETS_COUNT": "Abertos ({count})",
+    "ALERTS": {
+      "CUSTOMER": "Alerta do cliente (HubSoft)",
+      "SERVICE": "Alerta do serviço (HubSoft)",
+      "SEND": "Enviar ao cliente"
+    }
   }
 }

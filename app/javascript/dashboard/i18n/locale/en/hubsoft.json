@@ -145,6 +145,11 @@
     },
     "OPEN_TICKETS": "Open",
     "NO_OPEN_TICKETS": "No open tickets for this service",
-    "OPEN_TICKETS_COUNT": "Open ({count})"
+    "OPEN_TICKETS_COUNT": "Open ({count})",
+    "ALERTS": {
+      "CUSTOMER": "Customer alert (HubSoft)",
+      "SERVICE": "Service alert (HubSoft)",
+      "SEND": "Send to customer"
+    }
   }
 }

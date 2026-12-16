@@ -13,6 +13,18 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'HUBSOFT_ALERTS',
+    area: 'HUBSOFT',
+    date: '2026-12-16',
+    kind: 'feature',
+  },
+  {
+    key: 'CONTACT_AVATAR_MESSAGES',
+    area: 'SERVICE',
+    date: '2026-12-16',
+    kind: 'feature',
+  },
+  {
     key: 'OFFICIAL_NUMBER_CHECK',
     area: 'WHATSAPP',
     date: '2026-12-16',

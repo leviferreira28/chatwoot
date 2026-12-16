@@ -291,7 +291,7 @@ const flexOrientationClass = computed(() => {
 
 const gridClass = computed(() => {
   const map = {
-    [ORIENTATION.LEFT]: 'grid grid-cols-1fr',
+    [ORIENTATION.LEFT]: 'grid grid-cols-[24px_1fr]',
     [ORIENTATION.RIGHT]: 'grid grid-cols-[1fr_24px]',
   };
 
@@ -301,8 +301,8 @@ const gridClass = computed(() => {
 const gridTemplate = computed(() => {
   const map = {
     [ORIENTATION.LEFT]: `
-      "bubble"
-      "meta"
+      "avatar bubble"
+      "spacer meta"
     `,
     [ORIENTATION.RIGHT]: `
       "bubble avatar"
@@ -319,12 +319,10 @@ const shouldGroupWithNext = computed(() => {
   return props.groupWithNext;
 });
 
-const shouldShowAvatar = computed(() => {
-  if (props.messageType === MESSAGE_TYPES.ACTIVITY) return false;
-  if (orientation.value === ORIENTATION.LEFT) return false;
-
-  return true;
-});
+// The customer's photo too, on the last message of each run, as the agent's (KzNet)
+const shouldShowAvatar = computed(
+  () => props.messageType !== MESSAGE_TYPES.ACTIVITY
+);
 
 const componentToRender = computed(() => {
   if (props.isEmailInbox && !props.private) {

@@ -164,8 +164,8 @@
         "TEXT": "Áudios do cliente e do atendente são transcritos automaticamente."
       },
       "HUBSOFT_ALERTS": {
-        "TITLE": "Avisos do HubSoft com botão de fechar",
-        "TEXT": "Os retornos do HubSoft ficam mais tempo na tela e podem ser fechados quando terminar de ler."
+        "TITLE": "Alertas do HubSoft na aba Suporte, com Enviar ao cliente",
+        "TEXT": "Os alertas do cadastro do cliente e do serviço no HubSoft aparecem no topo da aba Suporte e no cadastro. O botão Enviar ao cliente coloca o texto na caixa de resposta para você revisar e enviar."
       },
       "HUBSOFT_ACCOUNTS": {
         "TITLE": "Todos os cadastros do número",
@@ -534,6 +534,10 @@
       "OFFICIAL_NUMBER_CHECK": {
         "TITLE": "Número sem WhatsApp também na API oficial",
         "TEXT": "Em canal oficial no modo híbrido, a nova conversa consulta o número pela conexão não oficial vinculada antes de começar. Em canal só oficial, que não permite consultar antes, a mensagem recusada pela Meta mostra que o número pode não ter WhatsApp."
+      },
+      "CONTACT_AVATAR_MESSAGES": {
+        "TITLE": "Foto do cliente nas mensagens",
+        "TEXT": "A miniatura da foto do cliente aparece ao lado da última mensagem de cada sequência dele, como já acontecia com a foto do atendente."
       }
     },
     "BY_UPDATE": "Por atualização",

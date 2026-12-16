@@ -120,7 +120,7 @@ class Hubsoft::CustomerLookupService
       status: service['status'], status_key: service['status_prefixo'], login: service['login'],
       address: service_address(service)&.dig('completo'), address_short: short_address(service_address(service)),
       connected: connection['conectado'], connection_text: connection['status_txt_resumido'],
-      last_ip: connection['ultimo_ipv4']
+      last_ip: connection['ultimo_ipv4'], alert: service['alerta'] ? alert_text(service['alerta_mensagens']) : nil
     }
   end
 end

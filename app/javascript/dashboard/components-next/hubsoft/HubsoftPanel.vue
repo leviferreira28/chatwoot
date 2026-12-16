@@ -18,6 +18,7 @@ import HubsoftSupport from './HubsoftSupport.vue';
 import HubsoftConnection from './HubsoftConnection.vue';
 import HubsoftPaidInvoices from './HubsoftPaidInvoices.vue';
 import HubsoftIdentity from './HubsoftIdentity.vue';
+import HubsoftAlerts from './HubsoftAlerts.vue';
 
 // HubSoft data next to the conversation, one section per tab of the side bar
 // (customer, finance, support, network). The customer is looked up once per
@@ -311,13 +312,11 @@ watch(
             <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.ADDRESS') }}</dt>
             <dd class="text-n-slate-12">{{ currentService.address }}</dd>
           </template>
-          <dd
-            v-if="customer.alert"
-            class="col-span-2 mt-1 px-2 py-1 rounded-md bg-n-amber-9/10 text-n-amber-11"
-          >
-            {{ customer.alert }}
-          </dd>
         </dl>
+        <HubsoftAlerts
+          :customer-alert="customer.alert || ''"
+          :service-alert="currentService?.alert || ''"
+        />
         <HubsoftIdentity :key="customer.id" :identity="customer.identity" />
       </template>
 
@@ -329,13 +328,18 @@ watch(
           />
           <HubsoftPaidInvoices :service-id="currentService.id" />
         </template>
-        <HubsoftSupport
-          v-else-if="section === HUBSOFT_SECTIONS.SUPPORT"
-          :service="currentService"
-          :conversation-id="conversationId"
-          :customer-phones="customer.phones"
-          :has-many-services="services.length > 1 && isServiceSaved"
-        />
+        <template v-else-if="section === HUBSOFT_SECTIONS.SUPPORT">
+          <HubsoftAlerts
+            :customer-alert="customer.alert || ''"
+            :service-alert="currentService.alert || ''"
+          />
+          <HubsoftSupport
+            :service="currentService"
+            :conversation-id="conversationId"
+            :customer-phones="customer.phones"
+            :has-many-services="services.length > 1 && isServiceSaved"
+          />
+        </template>
         <HubsoftConnection
           v-else-if="section === HUBSOFT_SECTIONS.NETWORK"
           :service="currentService"

@@ -48,5 +48,16 @@ describe Hubsoft::CustomerLookupService do
 
     expect(result.first[:services].pluck(:address_short)).to eq(['Rua A, 161 - Centro', 'Av. B, 20 - Kalilândia'])
   end
-end
 
+  it "brings the customer's and the service's alerts set in HubSoft" do
+    alerted = customer.merge('alerta' => true, 'alerta_mensagens' => [{ 'mensagem' => 'Cliente com débito' }],
+                             'servicos' => [{ 'id_cliente_servico' => 1, 'alerta' => true, 'alerta_mensagens' => ['Manutenção na rua'] },
+                                            { 'id_cliente_servico' => 2, 'alerta' => false }])
+    allow(client).to receive(:get).and_return('clientes' => [alerted])
+
+    result = described_class.new(client: client, conversation: conversation).perform.first
+
+    expect(result[:alert]).to eq('Cliente com débito')
+    expect(result[:services].pluck(:alert)).to eq(['Manutenção na rua', nil])
+  end
+end
