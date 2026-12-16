@@ -385,7 +385,8 @@
       "loyalty_mark": "Kept customer",
       "loyalty_unmark": "Removed customer keeping",
       "message_deleted": "Deleted message",
-      "assistant_action": "Assistant action"
+      "assistant_action": "Assistant action",
+      "pppoe_viewed": "Viewed the PPPoE password"
     },
     "SCREENS": {
       "account": "Account settings",

@@ -385,7 +385,8 @@
       "loyalty_mark": "Fidelizou cliente",
       "loyalty_unmark": "Removeu fidelização",
       "message_deleted": "Apagou mensagem",
-      "assistant_action": "Ação do assistente"
+      "assistant_action": "Ação do assistente",
+      "pppoe_viewed": "Viu a senha do PPPoE"
     },
     "SCREENS": {
       "account": "Configurações da conta",

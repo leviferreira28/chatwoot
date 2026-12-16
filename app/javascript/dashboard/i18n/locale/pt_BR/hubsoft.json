@@ -48,7 +48,8 @@
       "CONTRACT_STATUS": "Status do contrato",
       "CONNECTION_STATUS": "Status da conexão",
       "LOGIN": "Login",
-      "IP": "IP"
+      "IP": "IP",
+      "PACKAGES": "Pacotes"
     },
     "SECTIONS": {
       "CUSTOMER": "Cliente",
@@ -165,6 +166,34 @@
       "CONNECTION": "Última conexão",
       "STRIP_WITH_DEBT": "{status} · {total} em atraso · fatura vencida há {days} dias",
       "PROMISE": "Promessa de pagamento"
+    },
+    "NO_PACKAGES": "Nenhum pacote",
+    "NETWORK": {
+      "PPPOE": "Acesso PPPoE",
+      "PPPOE_HELP": "Login e senha da conexão do cliente, para configurar o roteador. A senha só é buscada no HubSoft quando você clica em \"Mostrar senha\", não fica salva no KzChat e cada vez que é mostrada fica na Auditoria.",
+      "PASSWORD": "Senha",
+      "SHOW_PASSWORD": "Mostrar senha",
+      "COPY": "Copiar",
+      "ERROR": "O HubSoft não respondeu",
+      "ACTIONS_TITLE": "Ações de rede",
+      "ACTIONS_HELP": "Desconectar derruba a conexão para o roteador conectar de novo (resolve sessão travada). Limpar MAC libera o login para outro roteador; Limpar MAC da ONU, para outra ONU (use quando o cliente trocou o equipamento). Cada ação fica registrada na conversa.",
+      "ACTIONS": {
+        "disconnect": {
+          "LABEL": "Desconectar",
+          "HINT": "Derruba a sessão PPPoE para o roteador reconectar",
+          "CONFIRM": "Desconectar a conexão de {login}? O cliente fica sem internet alguns segundos até o roteador reconectar."
+        },
+        "reset_mac": {
+          "LABEL": "Limpar MAC",
+          "HINT": "Libera o login para autenticar em outro roteador",
+          "CONFIRM": "Limpar o MAC do login {login}? Qualquer roteador com o login e a senha certos poderá conectar."
+        },
+        "reset_mac_layer2": {
+          "LABEL": "Limpar MAC da ONU",
+          "HINT": "Libera o login para outra ONU (MAC Layer2)",
+          "CONFIRM": "Limpar o MAC Layer2 (ONU) do login {login}?"
+        }
+      }
     }
   }
 }

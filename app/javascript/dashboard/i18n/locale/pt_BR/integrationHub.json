@@ -60,7 +60,8 @@
         "TITLE": "Regras",
         "NOTE": "Valem para a tela de faturas, para o servidor e para o assistente.",
         "MAX_PROMISE_DAYS": "Dias máximos da promessa de pagamento",
-        "MAX_PROMISE_DAYS_HELP": "De 1 a 30. O atendente escolhe de 1 até este número."
+        "MAX_PROMISE_DAYS_HELP": "De 1 a 30. O atendente escolhe de 1 até este número.",
+        "SHOW_PPPOE_PASSWORD": "Mostrar a senha do PPPoE aos atendentes (aba Rede)"
       }
     },
     "APPS": {

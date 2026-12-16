@@ -60,7 +60,8 @@
         "TITLE": "Rules",
         "NOTE": "Apply to the invoices panel, the server and the assistant.",
         "MAX_PROMISE_DAYS": "Most days of a payment promise",
-        "MAX_PROMISE_DAYS_HELP": "From 1 to 30."
+        "MAX_PROMISE_DAYS_HELP": "From 1 to 30.",
+        "SHOW_PPPOE_PASSWORD": "Show the PPPoE password to agents"
       }
     },
     "APPS": {

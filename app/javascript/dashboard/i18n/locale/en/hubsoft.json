@@ -48,7 +48,8 @@
       "CONTRACT_STATUS": "Contract",
       "CONNECTION_STATUS": "Connection",
       "LOGIN": "Login",
-      "IP": "IP"
+      "IP": "IP",
+      "PACKAGES": "Packages"
     },
     "SECTIONS": {
       "CUSTOMER": "Customer",
@@ -165,6 +166,34 @@
       "CONNECTION": "Last connection",
       "STRIP_WITH_DEBT": "{status} · {total} overdue · invoice overdue for {days} days",
       "PROMISE": "Payment promise"
+    },
+    "NO_PACKAGES": "No packages",
+    "NETWORK": {
+      "PPPOE": "PPPoE access",
+      "PPPOE_HELP": "The customer's connection login and password. The password is fetched only on click, never stored, and audited.",
+      "PASSWORD": "Password",
+      "SHOW_PASSWORD": "Show password",
+      "COPY": "Copy",
+      "ERROR": "HubSoft did not answer",
+      "ACTIONS_TITLE": "Network actions",
+      "ACTIONS_HELP": "Disconnect drops the session so the router reconnects. Clear MAC frees the login for another router or ONU. Each action is recorded in the conversation.",
+      "ACTIONS": {
+        "disconnect": {
+          "LABEL": "Disconnect",
+          "HINT": "Drops the PPPoE session",
+          "CONFIRM": "Disconnect {login}?"
+        },
+        "reset_mac": {
+          "LABEL": "Clear MAC",
+          "HINT": "Frees the login for another router",
+          "CONFIRM": "Clear the MAC of {login}?"
+        },
+        "reset_mac_layer2": {
+          "LABEL": "Clear ONU MAC",
+          "HINT": "Frees the login for another ONU",
+          "CONFIRM": "Clear the Layer2 MAC of {login}?"
+        }
+      }
     }
   }
 }

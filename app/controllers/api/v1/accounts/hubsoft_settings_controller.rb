@@ -31,6 +31,6 @@ class Api::V1::Accounts::HubsoftSettingsController < Api::V1::Accounts::BaseCont
 
   def setting_params
     params.require(:hubsoft_setting).permit(:enabled, :base_url, :client_id, :client_secret, :username, :password, :pix_key, :pix_key_type,
-                                            :max_promise_days)
+                                            :max_promise_days, :show_pppoe_password)
   end
 end

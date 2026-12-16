@@ -7,8 +7,8 @@ class Hubsoft::CustomerLookupService
   SEARCH_TYPES = %w[cpf_cnpj telefone nome_razaosocial codigo_cliente].freeze
   DOCUMENT_ATTRIBUTES = %w[cpf_cnpj cpf cnpj].freeze
   RESULT_LIMIT = 10
-  # HubSoft only sends the service addresses when they are asked for as relations
-  ADDRESS_RELATIONS = 'endereco_instalacao,endereco_cadastral'.freeze
+  # HubSoft only sends the service addresses and packages when they are asked for as relations
+  ADDRESS_RELATIONS = 'endereco_instalacao,endereco_cadastral,pacotes'.freeze
 
   SELECTED_SERVICE_ATTRIBUTE = 'hubsoft_servico_id'.freeze
 
@@ -123,6 +123,10 @@ class Hubsoft::CustomerLookupService
   end
 
   def present_service(service)
+    service_summary(service).merge(packages: Array(service['pacotes']).map { |package| present_package(package) })
+  end
+
+  def service_summary(service)
     connection = service['ultima_conexao'].is_a?(Hash) ? service['ultima_conexao'] : {}
     {
       id: service['id_cliente_servico'], plan: service['nome'], price: service['valor'],
@@ -131,5 +135,11 @@ class Hubsoft::CustomerLookupService
       connected: connection['conectado'], connection_text: connection['status_txt_resumido'],
       last_ip: connection['ultimo_ipv4'], alert: service['alerta'] ? alert_text(service['alerta_mensagens']) : nil
     }
+  end
+
+  # A package (SVA, TV, app) of the service; HubSoft may nest its data under "pacote"
+  def present_package(package)
+    data = package['pacote'].is_a?(Hash) ? package['pacote'].merge(package.slice('valor')) : package
+    { name: data['descricao'].presence || data['nome'], price: data['valor'] }
   end
 end

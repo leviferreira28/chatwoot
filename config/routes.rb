@@ -206,6 +206,12 @@ Rails.application.routes.draw do
               post :send_invoice_pdf
             end
           end
+          resources :hubsoft_network, only: [] do
+            collection do
+              post :run
+              post :pppoe
+            end
+          end
           resources :hubsoft_reports, only: [] do
             collection do
               get :connection_log

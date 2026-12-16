@@ -606,6 +606,14 @@
       "HUBSOFT_PROMISE_DAYS": {
         "TITLE": "Dias de promessa de pagamento ajustáveis",
         "TEXT": "Em Configurações › Integrações › HubSoft › Regras, o administrador define quantos dias, no máximo, a promessa de pagamento pode ter (de 1 a 30; o padrão é 3). A lista na aba Financeiro, o servidor e o assistente seguem esse número."
+      },
+      "HUBSOFT_NETWORK_TOOLS": {
+        "TITLE": "Aba Rede: PPPoE e ações de conexão",
+        "TEXT": "Na aba Rede do HubSoft agora aparecem o login e a senha do PPPoE com botão de copiar (a senha só aparece ao clicar em \"Mostrar senha\" e fica na Auditoria; o administrador pode ocultá-la em Integrações › HubSoft › Regras) e as ações Desconectar, Limpar MAC e Limpar MAC da ONU, registradas na conversa. O extrato de conexão saiu da aba Suporte e foi para a aba Rede."
+      },
+      "HUBSOFT_PACKAGES": {
+        "TITLE": "Pacotes do serviço",
+        "TEXT": "Na aba Cliente do HubSoft aparece a lista de pacotes do serviço (TV, apps e outros adicionais), com o valor de cada um."
       }
     },
     "BY_UPDATE": "Por atualização",

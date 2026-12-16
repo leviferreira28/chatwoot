@@ -51,7 +51,8 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
   # Tells the conversation panel whether to show the HubSoft tabs
   def status
     setting = Current.account.hubsoft_setting
-    render json: { enabled: setting&.enabled? || false, max_promise_days: setting&.promise_days_limit }
+    render json: { enabled: setting&.enabled? || false, max_promise_days: setting&.promise_days_limit,
+                   show_pppoe_password: setting&.pppoe_password_visible? }
   end
 
   # open=true lists only the atendimentos HubSoft still keeps pending (by their status there)

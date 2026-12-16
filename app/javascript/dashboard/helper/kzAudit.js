@@ -41,6 +41,7 @@ export const AUDIT_ACTIONS = [
   'loyalty_unmark',
   'message_deleted',
   'assistant_action',
+  'pppoe_viewed',
 ];
 
 // A field value as text: empty as a dash, lists and objects as JSON

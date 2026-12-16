@@ -997,7 +997,20 @@ pt_BR:
       success: 'O servidor respondeu: %{count} instância(s) de WhatsApp'
       failed: 'O servidor não respondeu: %{error}'
   hubsoft:
+    network:
+      disconnect:
+        done: 'Desconexão solicitada'
+        activity: '🔌 %{agent} desconectou a conexão do serviço %{service} pelo HubSoft: %{result}'
+      reset_mac:
+        done: 'MAC resetado'
+        activity: '🧹 %{agent} limpou o MAC do serviço %{service} pelo HubSoft: %{result}'
+      reset_mac_layer2:
+        done: 'MAC Layer2 resetado'
+        activity: '🧹 %{agent} limpou o MAC Layer2 (ONU) do serviço %{service} pelo HubSoft: %{result}'
     errors:
+      no_pppoe: 'Este serviço não tem login PPPoE no HubSoft'
+      network_action: 'Ação de rede desconhecida'
+      pppoe_hidden: 'A senha do PPPoE está oculta para os atendentes (Configurações › Integrações › HubSoft)'
       base_url: 'Use o endereço da API do HubSoft começando com https://'
       not_configured: 'Configure o HubSoft em Configuração › Integração primeiro'
       unreachable: 'Não foi possível acessar o HubSoft: %{error}'

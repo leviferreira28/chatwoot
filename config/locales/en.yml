@@ -877,7 +877,20 @@ en:
       success: 'The server answered: %{count} WhatsApp instance(s)'
       failed: 'The server did not answer: %{error}'
   hubsoft:
+    network:
+      disconnect:
+        done: 'Disconnection requested'
+        activity: '🔌 %{agent} dropped the connection of service %{service} through HubSoft: %{result}'
+      reset_mac:
+        done: 'MAC reset'
+        activity: '🧹 %{agent} cleared the MAC of service %{service} through HubSoft: %{result}'
+      reset_mac_layer2:
+        done: 'Layer2 MAC reset'
+        activity: '🧹 %{agent} cleared the Layer2 MAC of service %{service} through HubSoft: %{result}'
     errors:
+      no_pppoe: 'This service has no PPPoE login in HubSoft'
+      network_action: 'Unknown network action'
+      pppoe_hidden: 'The PPPoE password is hidden from agents'
       base_url: 'Use the HubSoft API address starting with https://'
       not_configured: 'Set up HubSoft under Setup › Integration first'
       unreachable: 'Could not reach HubSoft: %{error}'

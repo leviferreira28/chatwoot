@@ -11,6 +11,8 @@ export const CONTACT_TAB = 'contact';
 export const isHubsoftEnabled = ref(false);
 // The most days of a payment promise, set in the HubSoft settings
 export const hubsoftMaxPromiseDays = ref(1);
+// Whether agents may see the PPPoE password in the "Rede" tab
+export const hubsoftShowPppoePassword = ref(false);
 let hubsoftStatusRequest = null;
 
 const loadHubsoftStatus = () => {
@@ -18,6 +20,9 @@ const loadHubsoftStatus = () => {
     .then(response => {
       isHubsoftEnabled.value = response.data.enabled;
       hubsoftMaxPromiseDays.value = response.data.max_promise_days || 1;
+      hubsoftShowPppoePassword.value = Boolean(
+        response.data.show_pppoe_password
+      );
     })
     .catch(() => {
       hubsoftStatusRequest = null;

@@ -9,6 +9,7 @@ import {
   HUBSOFT_SECTIONS,
   SEARCH_TYPES,
   SELECTED_SERVICE_ATTRIBUTE,
+  formatCurrency,
   serviceOptionLabel,
 } from 'dashboard/helper/hubsoft';
 import Button from 'dashboard/components-next/button/Button.vue';
@@ -339,6 +340,27 @@ watch(
             <dd class="text-n-slate-12">{{ currentService.status }}</dd>
             <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.ADDRESS') }}</dt>
             <dd class="text-n-slate-12">{{ currentService.address }}</dd>
+            <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.PACKAGES') }}</dt>
+            <dd class="text-n-slate-12">
+              <ul
+                v-if="currentService.packages?.length"
+                class="flex flex-col gap-0.5 m-0 p-0 list-none"
+              >
+                <li
+                  v-for="(item, index) in currentService.packages"
+                  :key="index"
+                  class="flex justify-between gap-2"
+                >
+                  <span>{{ item.name }}</span>
+                  <span class="text-n-slate-11 tabular-nums">
+                    {{ formatCurrency(item.price) }}
+                  </span>
+                </li>
+              </ul>
+              <span v-else class="text-n-slate-11">
+                {{ $t('HUBSOFT.NO_PACKAGES') }}
+              </span>
+            </dd>
           </template>
         </dl>
         <HubsoftAlerts
@@ -370,7 +392,9 @@ watch(
         </template>
         <HubsoftConnection
           v-else-if="section === HUBSOFT_SECTIONS.NETWORK"
+          :key="currentService.id"
           :service="currentService"
+          :conversation-id="conversationId"
         />
       </template>
     </template>

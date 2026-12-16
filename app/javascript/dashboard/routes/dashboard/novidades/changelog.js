@@ -13,6 +13,18 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'HUBSOFT_NETWORK_TOOLS',
+    area: 'HUBSOFT',
+    date: '2026-12-16',
+    kind: 'feature',
+  },
+  {
+    key: 'HUBSOFT_PACKAGES',
+    area: 'HUBSOFT',
+    date: '2026-12-16',
+    kind: 'feature',
+  },
+  {
     key: 'HUBSOFT_PROMISE_DAYS',
     area: 'HUBSOFT',
     date: '2026-12-16',

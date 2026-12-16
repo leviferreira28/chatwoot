@@ -35,7 +35,7 @@ class AccountHubsoftSetting < ApplicationRecord
   belongs_to :account
 
   encrypts :client_secret, :password
-  store_accessor :rules, :max_promise_days
+  store_accessor :rules, :max_promise_days, :show_pppoe_password
 
   validates :account_id, uniqueness: true
   validates :client_id, :client_secret, :username, :password, presence: true
@@ -47,6 +47,15 @@ class AccountHubsoftSetting < ApplicationRecord
   # The form sends the number as text; blank means the default
   def max_promise_days=(value)
     super(value.presence && value.to_i)
+  end
+
+  # The PPPoE password shows in the "Rede" tab unless the administrator turned it off
+  def pppoe_password_visible?
+    show_pppoe_password.nil? || ActiveModel::Type::Boolean.new.cast(show_pppoe_password)
+  end
+
+  def show_pppoe_password=(value)
+    super(ActiveModel::Type::Boolean.new.cast(value))
   end
 
   def promise_days_limit

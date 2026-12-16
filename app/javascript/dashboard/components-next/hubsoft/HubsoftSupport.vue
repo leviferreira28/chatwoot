@@ -8,7 +8,6 @@ import TasksAPI from 'dashboard/api/captain/tasks';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import HubsoftConnection from './HubsoftConnection.vue';
-import HubsoftConnectionLog from './HubsoftConnectionLog.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import CustomerRecurrence from 'dashboard/components-next/Conversation/recurrence/CustomerRecurrence.vue';
 
@@ -204,7 +203,6 @@ watch(activeTab, tab => {
       :has-many-services="hasManyServices"
     />
     <HubsoftConnection :service="service" />
-    <HubsoftConnectionLog v-if="service.login" :login="service.login" />
     <div class="flex items-center gap-2">
       <Button
         :label="$t('HUBSOFT.REBOOT_CPE')"

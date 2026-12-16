@@ -25,6 +25,7 @@ const form = ref({
   pix_key: '',
   pix_key_type: '',
   max_promise_days: 3,
+  show_pppoe_password: true,
 });
 
 // Types of PIX key the official WhatsApp API accepts
@@ -43,6 +44,7 @@ const fillForm = data => {
     pix_key: data.pix_key || '',
     pix_key_type: data.pix_key_type || '',
     max_promise_days: data.max_promise_days || 3,
+    show_pppoe_password: data.show_pppoe_password !== false,
   };
 };
 
@@ -177,6 +179,16 @@ onMounted(async () => {
             <span>{{
               $t('INTEGRATION_HUB.HUBSOFT.RULES.MAX_PROMISE_DAYS_HELP')
             }}</span>
+          </label>
+          <label
+            class="flex items-center gap-2 text-label-small text-n-slate-12"
+          >
+            <input
+              v-model="form.show_pppoe_password"
+              type="checkbox"
+              class="!m-0"
+            />
+            {{ $t('INTEGRATION_HUB.HUBSOFT.RULES.SHOW_PPPOE_PASSWORD') }}
           </label>
         </div>
 

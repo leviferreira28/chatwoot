@@ -606,6 +606,14 @@
       "HUBSOFT_PROMISE_DAYS": {
         "TITLE": "Adjustable payment promise days",
         "TEXT": "Set the most days of a payment promise in the HubSoft settings."
+      },
+      "HUBSOFT_NETWORK_TOOLS": {
+        "TITLE": "Network tab: PPPoE and connection actions",
+        "TEXT": "PPPoE login and password with copy, plus disconnect and MAC reset actions."
+      },
+      "HUBSOFT_PACKAGES": {
+        "TITLE": "Service packages",
+        "TEXT": "The customer tab lists the service packages."
       }
     },
     "BY_UPDATE": "By update",
