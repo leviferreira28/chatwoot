@@ -155,6 +155,16 @@
       "HIDE": "Hide alert in this conversation",
       "FOLDER": "Folder"
     },
-    "SEARCH_BY_PHONE": "Search by the contact's phone ({phone})"
+    "SEARCH_BY_PHONE": "Search by the contact's phone ({phone})",
+    "SUSPENSION": {
+      "OVERDUE": "Overdue",
+      "OVERDUE_VALUE": "{count} invoice(s) · {total}",
+      "NO_OVERDUE": "No overdue invoice",
+      "OLDEST": "Overdue since",
+      "OLDEST_VALUE": "{date} · {days} days ago",
+      "CONNECTION": "Last connection",
+      "STRIP_WITH_DEBT": "{status} · {total} overdue · invoice overdue for {days} days",
+      "PROMISE": "Payment promise"
+    }
   }
 }

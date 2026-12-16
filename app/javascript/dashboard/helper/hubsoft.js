@@ -57,3 +57,35 @@ export const isSuspended = service =>
 // HubSoft answers (unlock, CPE restart, ticket) stay longer and can be closed, so the agent
 // has time to read them
 export const HUBSOFT_RESULT_ALERT = { duration: 10000, closable: true };
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+// What a suspended service owes: overdue invoices, their total and the oldest one with its
+// days overdue, an estimate of how long the service is suspended (HubSoft's API gives no
+// suspension date)
+export const debtSummary = (invoices, today = new Date()) => {
+  const overdue = (invoices || []).filter(isOverdue);
+  const oldest = overdue
+    .map(invoice => invoice.due_date)
+    .filter(Boolean)
+    .sort()[0];
+  const daysOverdue = oldest
+    ? Math.max(
+        0,
+        Math.floor(
+          (Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) -
+            Date.parse(`${oldest}T00:00:00Z`)) /
+            DAY_MS
+        )
+      )
+    : 0;
+  return {
+    overdueCount: overdue.length,
+    overdueTotal: overdue.reduce(
+      (sum, invoice) => sum + (Number(invoice.amount) || 0),
+      0
+    ),
+    oldestDueDate: oldest || '',
+    daysOverdue,
+  };
+};

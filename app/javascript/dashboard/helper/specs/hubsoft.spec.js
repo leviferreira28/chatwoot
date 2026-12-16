@@ -1,4 +1,5 @@
 import {
+  debtSummary,
   formatCurrency,
   formatDueDate,
   isOverdue,
@@ -39,5 +40,22 @@ describe('hubsoft helper', () => {
 
   it('keeps dates HubSoft already sends as DD/MM/YYYY', () => {
     expect(formatDueDate('10/12/2026')).toBe('10/12/2026');
+  });
+});
+
+describe('debtSummary', () => {
+  it('adds up overdue invoices and counts days since the oldest one', () => {
+    const invoices = [
+      { status: 'vencido', amount: '99.90', due_date: '2026-11-23' },
+      { status: 'vencido', amount: 89.9, due_date: '2026-12-10' },
+      { status: 'aberto', amount: 99.9, due_date: '2027-01-10' },
+    ];
+    expect(debtSummary(invoices, new Date(2026, 11, 16))).toEqual({
+      overdueCount: 2,
+      overdueTotal: 189.8,
+      oldestDueDate: '2026-11-23',
+      daysOverdue: 23,
+    });
+    expect(debtSummary([], new Date(2026, 11, 16)).daysOverdue).toBe(0);
   });
 });

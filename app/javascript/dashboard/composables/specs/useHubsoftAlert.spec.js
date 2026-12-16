@@ -1,4 +1,4 @@
-import { alertsFromCustomers } from '../useHubsoftAlert';
+import { alertsFromCustomers, suspendedServiceFrom } from '../useHubsoftAlert';
 
 const customers = [
   {
@@ -34,5 +34,25 @@ describe('alertsFromCustomers', () => {
 
   it('has nothing without a registration', () => {
     expect(alertsFromCustomers(undefined, 1)).toEqual([]);
+  });
+});
+
+describe('suspendedServiceFrom', () => {
+  const suspended = { id: 1, status_key: 'suspenso_debito' };
+  const active = { id: 2, status_key: 'servico_habilitado' };
+
+  it('points out the saved service when suspended, or the only service', () => {
+    expect(
+      suspendedServiceFrom([{ services: [suspended, active] }], 1)
+    ).toEqual(suspended);
+    expect(suspendedServiceFrom([{ services: [suspended, active] }], 2)).toBe(
+      null
+    );
+    expect(suspendedServiceFrom([{ services: [suspended] }], NaN)).toEqual(
+      suspended
+    );
+    expect(suspendedServiceFrom([{ services: [suspended, active] }], NaN)).toBe(
+      null
+    );
   });
 });

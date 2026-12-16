@@ -558,6 +558,10 @@
       "HUBSOFT_PHONE_SEARCH": {
         "TITLE": "Find the customer by phone in one click",
         "TEXT": "A phone button on the HubSoft Customer tab searches by the contact's number."
+      },
+      "HUBSOFT_SUSPENDED": {
+        "TITLE": "Suspended service highlighted",
+        "TEXT": "A red strip and a card by the payment promise show the suspension, the overdue total and since when."
       }
     },
     "BY_UPDATE": "By update",

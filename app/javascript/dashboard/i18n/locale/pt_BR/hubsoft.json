@@ -155,6 +155,16 @@
       "HIDE": "Ocultar alerta nesta conversa",
       "FOLDER": "Pasta"
     },
-    "SEARCH_BY_PHONE": "Buscar pelo telefone do contato ({phone})"
+    "SEARCH_BY_PHONE": "Buscar pelo telefone do contato ({phone})",
+    "SUSPENSION": {
+      "OVERDUE": "Em atraso",
+      "OVERDUE_VALUE": "{count} fatura(s) · {total}",
+      "NO_OVERDUE": "Nenhuma fatura vencida em aberto",
+      "OLDEST": "Vencida desde",
+      "OLDEST_VALUE": "{date} · há {days} dias",
+      "CONNECTION": "Última conexão",
+      "STRIP_WITH_DEBT": "{status} · {total} em atraso · fatura vencida há {days} dias",
+      "PROMISE": "Promessa de pagamento"
+    }
   }
 }
