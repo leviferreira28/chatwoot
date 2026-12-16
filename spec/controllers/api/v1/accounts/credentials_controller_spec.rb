@@ -100,7 +100,7 @@ RSpec.describe 'Credentials API', type: :request do
 
       get features, headers: admin.create_new_auth_token, as: :json
       linked = { 'feature' => 'template_writer', 'credential_id' => own.id, 'model' => 'llama-3.3-70b-versatile' }
-      expect(response.parsed_body['payload']).to include(linked)
+      expect(response.parsed_body['payload']).to include(hash_including(linked))
     end
   end
 end

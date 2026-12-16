@@ -1,3 +1,5 @@
+require 'zip'
+
 # Reads the text of a file sent to the knowledge base: plain text (TXT, MD, CSV) or Word
 # (DOCX, a zip whose word/document.xml holds the paragraphs). PDFs are read in the browser,
 # which sends their text.
