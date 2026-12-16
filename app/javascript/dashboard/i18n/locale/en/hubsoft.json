@@ -152,7 +152,8 @@
       "SEND": "Send to customer",
       "STRIP_TITLE": "HubSoft alert",
       "OPEN": "Open in HubSoft",
-      "HIDE": "Hide alert in this conversation"
+      "HIDE": "Hide alert in this conversation",
+      "FOLDER": "Folder"
     }
   }
 }

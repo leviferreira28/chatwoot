@@ -538,6 +538,10 @@
       "CONTACT_AVATAR_MESSAGES": {
         "TITLE": "Foto do cliente nas mensagens",
         "TEXT": "A miniatura da foto do cliente aparece ao lado da última mensagem de cada sequência dele, como já acontecia com a foto do atendente."
+      },
+      "FOLDER_CREATE_INLINE": {
+        "TITLE": "Criar pasta direto ao adicionar a conversa",
+        "TEXT": "Na janela de pastas (menu ⋮ da conversa ou botão Pasta na faixa de alerta do HubSoft), digite o nome de uma pasta nova e clique em Criar e adicionar: a pasta é criada com a conversa dentro."
       }
     },
     "BY_UPDATE": "Por atualização",

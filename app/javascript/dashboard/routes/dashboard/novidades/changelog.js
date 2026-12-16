@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'FOLDER_CREATE_INLINE',
+    area: 'LIST',
+    date: '2026-12-16',
+    kind: 'feature',
+  },
+  {
     key: 'HUBSOFT_ALERTS',
     area: 'HUBSOFT',
     date: '2026-12-16',

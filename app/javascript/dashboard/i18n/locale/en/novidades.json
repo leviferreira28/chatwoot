@@ -538,6 +538,10 @@
       "CONTACT_AVATAR_MESSAGES": {
         "TITLE": "Customer photo on messages",
         "TEXT": "The customer photo shows by the last message of each run."
+      },
+      "FOLDER_CREATE_INLINE": {
+        "TITLE": "Create a folder while adding the conversation",
+        "TEXT": "The folders dialog can create a folder with the conversation in it."
       }
     },
     "BY_UPDATE": "By update",

@@ -8,6 +8,7 @@ import {
   isHubsoftEnabled,
 } from 'dashboard/composables/useConversationSideTabs';
 import { HUBSOFT_SECTIONS } from 'dashboard/helper/hubsoft';
+import ConversationFolderPicker from 'dashboard/routes/dashboard/conversation/folders/ConversationFolderPicker.vue';
 
 // Strip at the top of the conversation when the customer has an alert in HubSoft, so the
 // agent sees it without opening the HubSoft panel
@@ -21,6 +22,7 @@ const conversationRef = computed(() => props.conversation);
 const alerts = alertsFor(conversationRef);
 const hidden = ref(new Set());
 const isExpanded = ref(false);
+const folderPickerRef = ref(null);
 
 const visible = computed(
   () => alerts.value.length > 0 && !hidden.value.has(props.conversation.id)
@@ -83,6 +85,14 @@ const hide = () => {
       </button>
       <button
         type="button"
+        class="flex items-center gap-1 h-7 px-2 rounded-md hover:bg-n-ruby-4 text-label-small"
+        @click="folderPickerRef.open(conversation.id)"
+      >
+        <span class="i-lucide-folder-plus size-3.5" />
+        {{ $t('HUBSOFT.ALERTS.FOLDER') }}
+      </button>
+      <button
+        type="button"
         class="h-7 px-2 rounded-md hover:bg-n-ruby-4 text-label-small"
         @click="openSupport"
       >
@@ -97,5 +107,6 @@ const hide = () => {
         <span class="i-lucide-x size-4" />
       </button>
     </div>
+    <ConversationFolderPicker ref="folderPickerRef" />
   </div>
 </template>

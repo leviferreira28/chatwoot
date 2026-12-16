@@ -152,7 +152,8 @@
       "SEND": "Enviar ao cliente",
       "STRIP_TITLE": "Alerta no HubSoft",
       "OPEN": "Ver no HubSoft",
-      "HIDE": "Ocultar alerta nesta conversa"
+      "HIDE": "Ocultar alerta nesta conversa",
+      "FOLDER": "Pasta"
     }
   }
 }

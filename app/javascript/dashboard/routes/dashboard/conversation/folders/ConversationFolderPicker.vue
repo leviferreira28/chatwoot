@@ -4,14 +4,23 @@ import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { useAlert } from 'dashboard/composables';
 import { useConversationFolders } from 'dashboard/composables/useConversationFolders';
-import { folderColorClass } from 'dashboard/helper/conversationFolders';
+import {
+  FOLDER_COLORS,
+  folderColorClass,
+} from 'dashboard/helper/conversationFolders';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 
-// From the conversation's ⋮ menu: put the conversation in "Minhas pastas" or take it out
+// From the conversation's ⋮ menu or the HubSoft alert strip: put the conversation in
+// "Minhas pastas" or take it out, or create a folder right there with the conversation in it
 const { t } = useI18n();
 const router = useRouter();
-const { folders, loadOnce, addConversations, removeConversations } =
-  useConversationFolders();
+const {
+  folders,
+  loadOnce,
+  createFolder,
+  addConversations,
+  removeConversations,
+} = useConversationFolders();
 
 const dialogRef = ref(null);
 const conversationId = ref(null);
@@ -42,6 +51,26 @@ const toggle = async folder => {
     useAlert(t('KZ_FOLDERS.ERROR'));
   } finally {
     busyFolderId.value = null;
+  }
+};
+
+const newFolderName = ref('');
+const isCreating = ref(false);
+
+// The new folder takes the next color in the list and gets the conversation at once
+const createWithConversation = async () => {
+  const name = newFolderName.value.trim();
+  if (!name) return;
+  isCreating.value = true;
+  try {
+    const color = FOLDER_COLORS[folders.value.length % FOLDER_COLORS.length];
+    const folder = await createFolder({ name, color });
+    await addConversations(folder.id, [conversationId.value]);
+    newFolderName.value = '';
+  } catch (error) {
+    useAlert(error?.response?.data?.message || t('KZ_FOLDERS.ERROR'));
+  } finally {
+    isCreating.value = false;
   }
 };
 
@@ -85,6 +114,26 @@ defineExpose({ open });
     <p v-else class="mb-0 text-body-main text-n-slate-11">
       {{ $t('KZ_FOLDERS.NO_FOLDERS') }}
     </p>
+    <!-- Not a form: the dialog already is one, and Enter would close it -->
+    <div class="flex items-center gap-2 mt-3">
+      <input
+        v-model="newFolderName"
+        type="text"
+        maxlength="60"
+        class="!mb-0 flex-1"
+        :placeholder="$t('KZ_FOLDERS.CREATE_HERE')"
+        @keydown.enter.prevent="createWithConversation"
+      />
+      <button
+        type="button"
+        class="flex items-center gap-1 h-9 px-3 rounded-lg bg-n-brand text-white text-label-small disabled:opacity-50"
+        :disabled="!newFolderName.trim() || isCreating"
+        @click="createWithConversation"
+      >
+        <span class="i-lucide-folder-plus size-4" />
+        {{ $t('KZ_FOLDERS.CREATE_AND_ADD') }}
+      </button>
+    </div>
     <button
       type="button"
       class="self-start mt-2 text-label-small text-n-blue-11 hover:underline"
