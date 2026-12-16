@@ -51,6 +51,18 @@ RSpec.describe 'Assistant API', type: :request do
       expect(response).to have_http_status(:unauthorized)
     end
 
+    it 'turns reasoning off when an OpenAI reasoning model refuses function tools' do
+      refusal = { error: { message: 'Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions. ' \
+                                    "To use function tools, use /v1/responses or set reasoning_effort to 'none'." } }
+      stub_request(:post, completions)
+        .to_return({ status: 400, body: refusal.to_json, headers: { 'Content-Type' => 'application/json' } }, answer({ content: 'Oi!' }))
+
+      post "#{base}/chat", params: { messages: [{ role: 'user', content: 'Oi' }] }, headers: agent.create_new_auth_token, as: :json
+
+      expect(response.parsed_body).to eq('reply' => 'Oi!', 'pending_actions' => [])
+      expect(a_request(:post, completions).with { |request| JSON.parse(request.body)['reasoning_effort'] == 'none' }).to have_been_made.once
+    end
+
     it 'reads the knowledge base with a tool and answers' do
       stub_request(:post, completions)
         .to_return(answer(tool_call('search_knowledge_base', { query: 'horário suporte' })), answer({ content: 'Das 8h às 22h.' }))

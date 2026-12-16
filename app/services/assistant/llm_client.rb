@@ -8,6 +8,10 @@
 class Assistant::LlmClient
   TIMEOUT_SECONDS = 90
   MAX_TOKENS = 2000
+  # OpenAI reasoning models (gpt-6-luna and others) refuse function tools in chat completions
+  # unless reasoning is off; the model is remembered so the next questions go straight
+  REASONING_OFF_HINT = 'reasoning_effort'.freeze
+  REASONING_OFF_CACHE = 'assistant:reasoning_off:%<endpoint>s:%<model>s'.freeze
 
   pattr_initialize [:credential!, :model!]
 
@@ -27,9 +31,32 @@ class Assistant::LlmClient
   def ask_openai_style(system, messages, tools)
     body = { model: model, messages: [{ role: 'system', content: system }] + messages.map { |message| openai_message(message) } }
     body[:tools] = tools.map { |tool| { type: 'function', function: tool } } if tools.any?
-    answer = post("#{credential.endpoint}/chat/completions", body, { 'Authorization' => "Bearer #{credential.api_key}" })
+    answer = post_completion(body)
     message = answer.dig('choices', 0, 'message') || {}
     { text: message['content'].to_s, tool_calls: Array(message['tool_calls']).map { |call| openai_call(call) } }
+  end
+
+  def post_completion(body)
+    return post_openai(body.merge(reasoning_effort: 'none')) if reasoning_off?
+
+    post_openai(body)
+  rescue Credentials::ChatCompletion::Error => e
+    raise unless body[:tools] && !reasoning_off? && e.message.include?(REASONING_OFF_HINT)
+
+    Rails.cache.write(reasoning_off_key, true, expires_in: 1.day)
+    post_openai(body.merge(reasoning_effort: 'none'))
+  end
+
+  def post_openai(body)
+    post("#{credential.endpoint}/chat/completions", body, { 'Authorization' => "Bearer #{credential.api_key}" })
+  end
+
+  def reasoning_off?
+    Rails.cache.read(reasoning_off_key).present?
+  end
+
+  def reasoning_off_key
+    format(REASONING_OFF_CACHE, endpoint: credential.endpoint, model: model)
   end
 
   def openai_message(message)

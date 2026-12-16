@@ -594,6 +594,10 @@
       "ASSISTANT_MASCOT": {
         "TITLE": "Assistant mascot",
         "TEXT": "The assistant has a name and picture, opens in its own column beside the conversation, and the reply box ✨ menu now asks it."
+      },
+      "FIX_ASSISTANT_REASONING": {
+        "TITLE": "Assistant with OpenAI reasoning models",
+        "TEXT": "Reasoning models such as gpt-6-luna now work with the assistant's tools."
       }
     },
     "BY_UPDATE": "By update",
