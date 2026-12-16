@@ -133,6 +133,16 @@ const selectService = async serviceId => {
   }
 };
 
+// The contact's own number, as the panel looks it up when it opens (with and without the
+// ninth digit); handy after a manual search found someone else
+const contactPhone = computed(
+  () => conversation.value?.meta?.sender?.phone_number || ''
+);
+const searchByPhone = () => {
+  searchTerm.value = '';
+  load();
+};
+
 const searchManually = () => {
   if (!searchTerm.value.trim()) return;
   load({ busca: searchType.value, termo: searchTerm.value.trim() });
@@ -188,6 +198,18 @@ watch(
         slate
         faded
         xs
+      />
+      <Button
+        v-tooltip.top="
+          $t('HUBSOFT.SEARCH_BY_PHONE', { phone: contactPhone || '—' })
+        "
+        type="button"
+        icon="i-lucide-phone"
+        :disabled="!contactPhone || isLoading"
+        slate
+        faded
+        xs
+        @click="searchByPhone"
       />
     </form>
 

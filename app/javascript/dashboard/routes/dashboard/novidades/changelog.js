@@ -12,6 +12,12 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'HUBSOFT_PHONE_SEARCH',
+    area: 'HUBSOFT',
+    date: '2026-12-16',
+    kind: 'feature',
+  },
   { key: 'CREDENTIALS', area: 'AI', date: '2026-12-16', kind: 'feature' },
   {
     key: 'NOVIDADES_NOTICE',

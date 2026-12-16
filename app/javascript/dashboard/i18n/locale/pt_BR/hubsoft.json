@@ -154,6 +154,7 @@
       "OPEN": "Ver no HubSoft",
       "HIDE": "Ocultar alerta nesta conversa",
       "FOLDER": "Pasta"
-    }
+    },
+    "SEARCH_BY_PHONE": "Buscar pelo telefone do contato ({phone})"
   }
 }

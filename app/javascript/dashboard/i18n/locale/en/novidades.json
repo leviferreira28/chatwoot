@@ -554,6 +554,10 @@
       "CREDENTIALS": {
         "TITLE": "Credentials and AI: keys in one place",
         "TEXT": "Settings › Credentials keeps AI API keys; Settings › AI links each feature to a credential and model. Global keys live in Super Admin › Credentials."
+      },
+      "HUBSOFT_PHONE_SEARCH": {
+        "TITLE": "Find the customer by phone in one click",
+        "TEXT": "A phone button on the HubSoft Customer tab searches by the contact's number."
       }
     },
     "BY_UPDATE": "By update",

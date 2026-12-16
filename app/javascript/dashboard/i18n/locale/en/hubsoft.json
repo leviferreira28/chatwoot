@@ -154,6 +154,7 @@
       "OPEN": "Open in HubSoft",
       "HIDE": "Hide alert in this conversation",
       "FOLDER": "Folder"
-    }
+    },
+    "SEARCH_BY_PHONE": "Search by the contact's phone ({phone})"
   }
 }
