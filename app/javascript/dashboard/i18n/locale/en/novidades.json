@@ -530,6 +530,10 @@
       "AGENT_PERMISSION_GROUP": {
         "TITLE": "Permission group on the agent dialogs",
         "TEXT": "The add and edit agent dialogs have a Permission group field for agents."
+      },
+      "OFFICIAL_NUMBER_CHECK": {
+        "TITLE": "Number with no WhatsApp on the official API too",
+        "TEXT": "Hybrid official inboxes check the number through the linked unofficial session; official-only inboxes explain the Meta refusal."
       }
     },
     "BY_UPDATE": "By update",

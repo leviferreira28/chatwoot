@@ -79,10 +79,7 @@ class Whatsapp::IncomingMessageBaseService
   end
 
   def update_message_with_status(message, status)
-    external_error = if status[:status] == 'failed' && status[:errors].present?
-                       error = status[:errors]&.first
-                       "#{error[:code]}: #{error[:title]}"
-                     end
+    external_error = Whatsapp::DeliveryError.describe(status[:errors]&.first) if status[:status] == 'failed' && status[:errors].present?
 
     Messages::StatusUpdateService.new(message, status[:status], external_error).perform
   end

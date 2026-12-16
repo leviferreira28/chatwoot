@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'OFFICIAL_NUMBER_CHECK',
+    area: 'WHATSAPP',
+    date: '2026-12-16',
+    kind: 'feature',
+  },
+  {
     key: 'INTERNAL_CHAT_BROWSER',
     area: 'TEAM',
     date: '2026-12-16',

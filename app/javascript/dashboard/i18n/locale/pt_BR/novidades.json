@@ -530,6 +530,10 @@
       "AGENT_PERMISSION_GROUP": {
         "TITLE": "Grupo de permissão ao adicionar ou editar agente",
         "TEXT": "As janelas de adicionar e editar agente têm o campo Grupo de permissão, para agentes. Não precisa mais ir em Grupos de permissão para colocar cada pessoa."
+      },
+      "OFFICIAL_NUMBER_CHECK": {
+        "TITLE": "Número sem WhatsApp também na API oficial",
+        "TEXT": "Em canal oficial no modo híbrido, a nova conversa consulta o número pela conexão não oficial vinculada antes de começar. Em canal só oficial, que não permite consultar antes, a mensagem recusada pela Meta mostra que o número pode não ter WhatsApp."
       }
     },
     "BY_UPDATE": "Por atualização",

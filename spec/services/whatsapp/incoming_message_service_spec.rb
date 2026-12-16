@@ -462,6 +462,16 @@ describe Whatsapp::IncomingMessageService do
           expect(message.reload.status).to eq('read')
         end
 
+        it 'explains a message Meta could not deliver to the number (131026)' do
+          status_params = {
+            'statuses' => [{ 'recipient_id' => from, 'id' => from, 'status' => 'failed',
+                             'errors' => [{ 'code': 131_026, 'title': 'Message undeliverable' }] }]
+          }.with_indifferent_access
+
+          described_class.new(inbox: whatsapp_channel.inbox, params: status_params).perform
+          expect(Message.find_by!(source_id: from).external_error).to eq("131026: #{I18n.t('errors.whatsapp.undeliverable')}")
+        end
+
         it 'still allows transition to failed from any status' do
           message = Message.find_by!(source_id: from)
           message.update!(status: 'delivered')

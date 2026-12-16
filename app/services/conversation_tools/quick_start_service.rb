@@ -38,12 +38,21 @@ class ConversationTools::QuickStartService
   end
 
   # On WhatsApp by QR code, the engine is asked whether the number has WhatsApp before the
-  # conversation starts; only a clear "no" stops it
+  # conversation starts; only a clear "no" stops it. The official API can't be asked, so an
+  # official inbox in hybrid mode asks its unofficial session; without one, a number with no
+  # WhatsApp shows only when Meta refuses the message (Whatsapp::DeliveryError)
   def not_on_whatsapp?
-    connection = inbox.whatsapp_qr_connection
+    connection = number_check_connection
     return false unless connection
 
     WhatsappQr::Client.for(connection).on_whatsapp?(number: e164.delete('+')) == false
+  end
+
+  def number_check_connection
+    channel = inbox.channel
+    return channel.hybrid_transport_inbox&.whatsapp_qr_connection if channel.is_a?(Channel::Whatsapp) && channel.hybrid?
+
+    inbox.whatsapp_qr_connection
   end
 
   def contact
