@@ -12,6 +12,9 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'AI_MENU', area: 'AI', date: '2026-12-16', kind: 'feature' },
+  { key: 'GEMINI', area: 'AI', date: '2026-12-16', kind: 'feature' },
+  { key: 'FIX_ASSISTANT_ERROR', area: 'AI', date: '2026-12-16', kind: 'fix' },
   { key: 'ASSISTANT', area: 'AI', date: '2026-12-16', kind: 'feature' },
   {
     key: 'KNOWLEDGE_BASE',

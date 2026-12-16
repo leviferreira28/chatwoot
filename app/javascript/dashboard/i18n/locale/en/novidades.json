@@ -578,6 +578,18 @@
       "MCP_SERVERS": {
         "TITLE": "MCP servers",
         "TEXT": "Connect n8n flows or third-party MCP services as assistant tools in Settings › MCP servers."
+      },
+      "AI_MENU": {
+        "TITLE": "Artificial intelligence menu",
+        "TEXT": "AI settings have their own menu group, and the top-bar assistant closes when clicking outside."
+      },
+      "GEMINI": {
+        "TITLE": "Google Gemini credential",
+        "TEXT": "Credentials now accept a Google Gemini key."
+      },
+      "FIX_ASSISTANT_ERROR": {
+        "TITLE": "Assistant errors show the reason",
+        "TEXT": "The assistant now shows the reason the AI service gave."
       }
     },
     "BY_UPDATE": "By update",

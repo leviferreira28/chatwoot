@@ -43,6 +43,17 @@ watch(() => session.value.messages.length, scrollDown);
 const history = () =>
   session.value.messages.map(({ role, content }) => ({ role, content }));
 
+// The server's reason when there is one; otherwise the HTTP status, to tell what failed
+const assistantError = error => {
+  const data = error?.response?.data;
+  const reason = data?.error || data?.message;
+  if (reason) return reason;
+  const status = error?.response?.status;
+  return status
+    ? t('ASSISTANT.ERROR_STATUS', { status })
+    : t('ASSISTANT.ERROR');
+};
+
 const ask = async text => {
   const question = (text ?? draft.value).trim();
   if (!question || session.value.isLoading) return;
@@ -62,7 +73,7 @@ const ask = async text => {
   } catch (error) {
     current.messages.push({
       role: 'assistant',
-      content: error?.response?.data?.error || t('ASSISTANT.ERROR'),
+      content: assistantError(error),
       failed: true,
     });
   } finally {
@@ -87,7 +98,7 @@ const confirm = async action => {
     current.messages.push({
       role: 'assistant',
       content: t('ASSISTANT.ACTION_FAILED', {
-        error: error?.response?.data?.error || t('ASSISTANT.ERROR'),
+        error: assistantError(error),
       }),
       failed: true,
     });

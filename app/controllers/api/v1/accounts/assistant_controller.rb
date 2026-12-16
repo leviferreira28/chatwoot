@@ -17,7 +17,8 @@ class Api::V1::Accounts::AssistantController < Api::V1::Accounts::BaseController
     render json: Assistant::Runner.new(account: Current.account, user: Current.user, setting: @setting, conversation: @conversation,
                                        messages: params.require(:messages)).perform
   rescue Credentials::ChatCompletion::Error => e
-    render json: { error: I18n.t('assistant.errors.ai_failed', error: e.message) }, status: :bad_gateway
+    # 422, not 502: proxies in front of the app replace 502 answers with their own page
+    render json: { error: I18n.t('assistant.errors.ai_failed', error: e.message) }, status: :unprocessable_entity
   end
 
   def execute

@@ -11,7 +11,13 @@ import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 
 // "IA": the credential and model each AI feature uses; a feature without one stays off
-const AI_PROVIDERS = ['openai', 'groq', 'anthropic', 'openai_compatible'];
+const AI_PROVIDERS = [
+  'openai',
+  'groq',
+  'anthropic',
+  'gemini',
+  'openai_compatible',
+];
 // The kind of model each feature needs; the field only suggests models of that kind
 const FEATURE_MODEL_KINDS = { template_writer: 'text', copilot: 'text' };
 // The assistant also takes its own instructions and a choice of tools

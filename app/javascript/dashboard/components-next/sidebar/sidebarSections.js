@@ -46,18 +46,27 @@ export const SIDEBAR_SECTIONS = [
     ],
   },
   {
-    key: 'AUTOMATION',
+    key: 'AI',
     color: 'bg-n-iris-9',
     groups: [
       {
-        key: 'AI',
-        items: ['Captain', 'Settings Copilot', 'Settings Agent Bots'],
+        items: [
+          'Settings AI Features',
+          'Settings Knowledge Base',
+          'Settings MCP Servers',
+          'Settings Credentials',
+        ],
       },
       {
-        key: 'AUTOMATIONS',
-        items: ['Settings Automation', 'Conversation Workflow'],
+        key: 'BOTS',
+        items: ['Captain', 'Settings Copilot', 'Settings Agent Bots'],
       },
     ],
+  },
+  {
+    key: 'AUTOMATION',
+    color: 'bg-n-teal-9',
+    groups: [{ items: ['Settings Automation', 'Conversation Workflow'] }],
   },
   {
     key: 'ADMIN',

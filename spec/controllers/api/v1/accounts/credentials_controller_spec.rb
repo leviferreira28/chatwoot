@@ -83,6 +83,21 @@ RSpec.describe 'Credentials API', type: :request do
     expect(response.parsed_body['payload'].pluck('id')).to include('whisper-1', 'gpt-5.1')
   end
 
+  it "lists Gemini models through Google's OpenAI-compatible API, without the models/ prefix" do
+    models = { data: [{ id: 'models/gemini-2.5-flash' }, { id: 'models/text-embedding-004' }, { id: 'models/imagen-4.0-generate-001' }] }
+    stub_request(:get, 'https://generativelanguage.googleapis.com/v1beta/openai/models')
+      .with(headers: { 'Authorization' => 'Bearer AIza-typed-123456' })
+      .to_return(status: 200, body: models.to_json, headers: { 'Content-Type' => 'application/json' })
+
+    post "#{base}/preview_models", params: { credential: { provider: 'gemini', api_key: 'AIza-typed-123456' } },
+                                   headers: admin.create_new_auth_token, as: :json
+    expect(response.parsed_body['payload']).to eq([
+                                                    { 'id' => 'gemini-2.5-flash', 'kind' => 'text' },
+                                                    { 'id' => 'imagen-4.0-generate-001', 'kind' => 'image' },
+                                                    { 'id' => 'text-embedding-004', 'kind' => 'embedding' }
+                                                  ])
+  end
+
   describe 'AI features' do
     let(:features) { "/api/v1/accounts/#{account.id}/ai_feature_settings" }
 

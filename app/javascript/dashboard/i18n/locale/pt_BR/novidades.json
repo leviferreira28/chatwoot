@@ -578,6 +578,18 @@
       "MCP_SERVERS": {
         "TITLE": "Servidores MCP",
         "TEXT": "Em Configurações › Servidores MCP, conecte fluxos do n8n (gatilho MCP Server) ou serviços de terceiros para o assistente usar como ferramentas. Escolha quais ferramentas ficam ligadas; a chave fica numa credencial e toda execução pede confirmação do atendente."
+      },
+      "AI_MENU": {
+        "TITLE": "Menu de Inteligência artificial",
+        "TEXT": "As configurações de IA ganharam um grupo próprio no menu: Assistente e recursos, Base de conhecimento, Servidores MCP e Credenciais, com Captain, Copilot e Robôs logo abaixo. O painel ✨ da barra de cima agora fecha ao clicar fora (a conversa com o assistente continua lá quando abrir de novo)."
+      },
+      "GEMINI": {
+        "TITLE": "Credencial Google Gemini",
+        "TEXT": "Em Credenciais, agora dá para cadastrar uma chave do Google Gemini (AI Studio) e usar os modelos Gemini no assistente e nos outros recursos de IA."
+      },
+      "FIX_ASSISTANT_ERROR": {
+        "TITLE": "Erro do assistente mostra o motivo",
+        "TEXT": "Quando a IA recusava a pergunta (chave, modelo ou limite), o assistente mostrava só \"não respondeu\". Agora mostra o motivo que o serviço de IA devolveu."
       }
     },
     "BY_UPDATE": "Por atualização",

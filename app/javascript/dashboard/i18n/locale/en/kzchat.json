@@ -319,13 +319,14 @@
     "SERVICE": "Service",
     "MANAGEMENT": "Management",
     "MESSAGES": "Messages",
-    "AUTOMATION": "Automation & AI",
+    "AUTOMATION": "Automation",
     "AI": "Artificial intelligence",
     "AUTOMATIONS": "Automations",
     "ADMIN": "Administration",
     "TEAM": "Team",
     "OPERATION": "Operation",
-    "SETUP": "Setup"
+    "SETUP": "Setup",
+    "BOTS": "Bots"
   },
   "CUSTOMER_LOYALTY": {
     "TITLE": "Customer keeping",

@@ -319,13 +319,14 @@
     "SERVICE": "Atendimento",
     "MANAGEMENT": "Gestão",
     "MESSAGES": "Mensagens",
-    "AUTOMATION": "Automação & IA",
+    "AUTOMATION": "Automação",
     "AI": "Inteligência artificial",
     "AUTOMATIONS": "Automações",
     "ADMIN": "Administração",
     "TEAM": "Equipe",
     "OPERATION": "Operação",
-    "SETUP": "Configuração"
+    "SETUP": "Configuração",
+    "BOTS": "Robôs"
   },
   "CUSTOMER_LOYALTY": {
     "TITLE": "Carteirização (fidelizar cliente)",

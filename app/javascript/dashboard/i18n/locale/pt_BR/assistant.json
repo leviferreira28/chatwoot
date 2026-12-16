@@ -20,6 +20,7 @@
       "REPLY": "Sugira uma resposta para o cliente",
       "HOW_TO": "Como faço uma promessa de pagamento?",
       "FIND": "Busque um cliente pelo CPF"
-    }
+    },
+    "ERROR_STATUS": "O assistente não respondeu (erro {status}). Tente de novo ou avise o administrador."
   }
 }

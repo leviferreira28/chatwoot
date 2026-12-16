@@ -20,6 +20,7 @@
       "REPLY": "Suggest a reply to the customer",
       "HOW_TO": "How do I make a payment promise?",
       "FIND": "Find a customer by CPF"
-    }
+    },
+    "ERROR_STATUS": "The assistant did not answer (error {status})."
   }
 }

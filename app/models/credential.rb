@@ -22,7 +22,7 @@
 # Credenciais); without one it is global (Super Admin › Credenciais) and serves the accounts
 # the Super Admin picks, or the system itself (ElevenLabs for the spoken tour).
 class Credential < ApplicationRecord
-  AI_PROVIDERS = %w[openai groq anthropic openai_compatible].freeze
+  AI_PROVIDERS = %w[openai groq anthropic gemini openai_compatible].freeze
   # token: any other key, sent as given (MCP servers such as n8n's, other APIs)
   PROVIDERS = (AI_PROVIDERS + %w[elevenlabs token]).freeze
   # Where each provider's OpenAI-style API lives; openai_compatible gives its own base_url
@@ -30,6 +30,8 @@ class Credential < ApplicationRecord
     'openai' => 'https://api.openai.com/v1',
     'groq' => 'https://api.groq.com/openai/v1',
     'anthropic' => 'https://api.anthropic.com/v1',
+    # Gemini through Google's OpenAI-compatible API, with the key as a Bearer token
+    'gemini' => 'https://generativelanguage.googleapis.com/v1beta/openai',
     'elevenlabs' => 'https://api.elevenlabs.io/v1'
   }.freeze
 

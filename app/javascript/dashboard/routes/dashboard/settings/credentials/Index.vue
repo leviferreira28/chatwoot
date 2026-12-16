@@ -11,7 +11,13 @@ import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 
 // "Credenciais": the account's API keys (AI services), and the global ones the Super Admin
 // shared with it, read only. A saved key only shows masked; blank on edit keeps it.
-const PROVIDERS = ['openai', 'groq', 'anthropic', 'openai_compatible'];
+const PROVIDERS = [
+  'openai',
+  'groq',
+  'anthropic',
+  'gemini',
+  'openai_compatible',
+];
 const COMPATIBLE = 'openai_compatible';
 
 const { t } = useI18n();

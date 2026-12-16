@@ -9,7 +9,7 @@ class Credentials::ModelLister
     ['moderation', /moderation|guard/],
     ['transcription', /whisper|transcri|stt|scribe/],
     ['speech', /tts|speech|eleven_|audio|realtime/],
-    ['image', /dall-e|image|sora|vision-preview/]
+    ['image', /dall-e|image|imagen|veo|sora|vision-preview/]
   ].freeze
   MAX_MODELS = 300
 
@@ -34,7 +34,8 @@ class Credentials::ModelLister
   def ids(body)
     return Array(body).filter_map { |model| model['model_id'] } if credential.provider == 'elevenlabs'
 
-    Array(body.is_a?(Hash) ? body['data'] : nil).filter_map { |model| model['id'] }
+    # Gemini names its models "models/gemini-…"; chat takes the name without the prefix
+    Array(body.is_a?(Hash) ? body['data'] : nil).filter_map { |model| model['id']&.delete_prefix('models/') }
   end
 
   def kind_of(id)

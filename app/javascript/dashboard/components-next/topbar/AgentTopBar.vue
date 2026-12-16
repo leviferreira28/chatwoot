@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onUnmounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { onClickOutside } from '@vueuse/core';
 import { useAgentPause } from 'dashboard/composables/useAgentPause';
 import { useSoftphone } from 'dashboard/composables/useSoftphone';
 import { useInternalChat } from 'dashboard/composables/useInternalChat';
@@ -49,6 +50,16 @@ const { t } = useI18n();
 // The assistant outside a conversation: system questions and customer lookups
 loadAssistantStatus();
 const isAssistantOpen = ref(false);
+const assistantPanelRef = ref(null);
+const assistantButtonRef = ref(null);
+// A click anywhere else closes it (the chat stays for when it opens again)
+onClickOutside(
+  assistantPanelRef,
+  () => {
+    isAssistantOpen.value = false;
+  },
+  { ignore: [assistantButtonRef] }
+);
 const isChatPulsing = ref(false);
 let pulseTimer = null;
 
@@ -202,6 +213,7 @@ const toggleChat = () => {
 
     <button
       v-if="isAssistantEnabled"
+      ref="assistantButtonRef"
       v-tooltip.bottom="$t('ASSISTANT.TITLE')"
       type="button"
       class="grid place-content-center size-8 rounded-lg hover:bg-n-alpha-2"
@@ -272,6 +284,7 @@ const toggleChat = () => {
     </button>
     <div
       v-if="isAssistantOpen"
+      ref="assistantPanelRef"
       class="fixed top-12 end-3 z-50 flex w-[24rem] h-[70vh] rounded-xl bg-n-solid-2 outline outline-1 -outline-offset-1 outline-n-weak shadow-xl overflow-hidden"
       @keydown.esc="isAssistantOpen = false"
     >
