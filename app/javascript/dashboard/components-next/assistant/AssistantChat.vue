@@ -5,19 +5,28 @@ import { emitter } from 'shared/helpers/mitt';
 import { BUS_EVENTS } from 'shared/constants/busEvents';
 import AssistantAPI from 'dashboard/api/assistant';
 import {
+  assistantProfile,
   assistantSession,
   describeArguments,
+  queuedQuestion,
 } from 'dashboard/composables/useAssistant';
 import Button from 'dashboard/components-next/button/Button.vue';
+import AssistantAvatar from './AssistantAvatar.vue';
 
 // The agent's chat with the assistant: questions, answers, and the actions it wants to take,
 // which only run after Confirmar. Inside a conversation it knows the conversation and its
 // answers can go to the reply box.
 const props = defineProps({
   conversationId: { type: [Number, String], default: null },
+  isExpanded: { type: Boolean, default: false },
 });
+const emit = defineEmits(['close', 'toggleExpand']);
 
 const { t } = useI18n();
+
+const assistantName = computed(
+  () => assistantProfile.name || t('ASSISTANT.TITLE')
+);
 
 const session = computed(() => assistantSession(props.conversationId));
 const draft = ref('');
@@ -117,6 +126,17 @@ const cancel = action => {
   });
 };
 
+// A question sent from the ✨ menu of the reply box
+watch(
+  queuedQuestion,
+  question => {
+    if (!question || !props.conversationId) return;
+    queuedQuestion.value = '';
+    ask(question);
+  },
+  { immediate: true }
+);
+
 const useAsReply = text => {
   emitter.emit(BUS_EVENTS.INSERT_INTO_RICH_EDITOR, text);
 };
@@ -135,30 +155,57 @@ const onKeydown = event => {
 </script>
 
 <template>
-  <div class="flex flex-col w-full h-full min-h-0">
+  <div class="flex flex-col w-full h-full min-h-0 bg-n-surface-1">
     <div
       class="flex items-center justify-between gap-2 px-3 py-2 border-b border-n-weak"
     >
-      <span class="flex items-center gap-1.5 text-label text-n-slate-12">
-        <span class="i-lucide-sparkles size-4 text-n-iris-11" />
-        {{ $t('ASSISTANT.TITLE') }}
+      <span class="flex items-center gap-2 min-w-0 text-label text-n-slate-12">
+        <AssistantAvatar size="size-6" />
+        <span class="truncate">{{ assistantName }}</span>
       </span>
-      <Button
-        v-if="session.messages.length"
-        v-tooltip.top="$t('ASSISTANT.CLEAR')"
-        icon="i-lucide-eraser"
-        slate
-        ghost
-        xs
-        @click="clear"
-      />
+      <div class="flex items-center gap-0.5">
+        <Button
+          v-tooltip.top="$t('ASSISTANT.NEW_CHAT')"
+          icon="i-lucide-square-pen"
+          :disabled="!session.messages.length"
+          slate
+          ghost
+          xs
+          @click="clear"
+        />
+        <Button
+          v-tooltip.top="
+            isExpanded ? $t('ASSISTANT.SHRINK') : $t('ASSISTANT.EXPAND')
+          "
+          :icon="isExpanded ? 'i-lucide-minimize-2' : 'i-lucide-maximize-2'"
+          slate
+          ghost
+          xs
+          @click="emit('toggleExpand')"
+        />
+        <Button
+          v-tooltip.top="$t('ASSISTANT.CLOSE')"
+          icon="i-lucide-x"
+          slate
+          ghost
+          xs
+          @click="emit('close')"
+        />
+      </div>
     </div>
 
     <div
       ref="listRef"
-      class="flex flex-col flex-1 min-h-0 gap-2 p-3 overflow-y-auto"
+      class="flex flex-col flex-1 min-h-0 gap-3 p-3 overflow-y-auto"
     >
-      <div v-if="!session.messages.length" class="flex flex-col gap-2">
+      <div
+        v-if="!session.messages.length"
+        class="flex flex-col items-center gap-2 px-2 pt-6 text-center"
+      >
+        <AssistantAvatar size="size-28" />
+        <span class="text-heading-3 text-n-slate-12">
+          {{ $t('ASSISTANT.WELCOME', { name: assistantName }) }}
+        </span>
         <p class="m-0 text-body-main text-n-slate-11">
           {{
             conversationId
@@ -166,51 +213,48 @@ const onKeydown = event => {
               : $t('ASSISTANT.INTRO')
           }}
         </p>
-        <button
-          v-for="suggestion in suggestions"
-          :key="suggestion"
-          type="button"
-          class="self-start px-2.5 py-1.5 rounded-lg bg-n-alpha-2 hover:bg-n-alpha-3 text-label-small text-n-slate-12 text-start"
-          @click="ask(suggestion)"
-        >
-          {{ suggestion }}
-        </button>
       </div>
 
       <div
         v-for="(message, index) in session.messages"
         :key="index"
-        class="flex flex-col gap-1 max-w-[90%]"
-        :class="message.role === 'user' ? 'self-end items-end' : 'self-start'"
+        class="flex gap-2 max-w-[92%]"
+        :class="message.role === 'user' ? 'self-end' : 'self-start'"
       >
-        <span
-          class="px-3 py-2 rounded-xl text-body-main whitespace-pre-line break-words"
-          :class="[
-            message.role === 'user'
-              ? 'bg-n-brand text-white'
-              : 'bg-n-alpha-2 text-n-slate-12',
-            { 'bg-n-ruby-3 text-n-ruby-12': message.failed },
-          ]"
+        <AssistantAvatar v-if="message.role !== 'user'" size="size-7 mt-0.5" />
+        <div
+          class="flex flex-col gap-1 min-w-0"
+          :class="{ 'items-end': message.role === 'user' }"
         >
-          {{ message.content }}
-        </span>
-        <button
-          v-if="
-            conversationId && message.role === 'assistant' && !message.failed
-          "
-          type="button"
-          class="flex items-center gap-1 text-label-small text-n-slate-11 hover:text-n-blue-11"
-          @click="useAsReply(message.content)"
-        >
-          <span class="i-lucide-corner-down-left size-3" />
-          {{ $t('ASSISTANT.USE_AS_REPLY') }}
-        </button>
+          <span
+            class="px-3 py-2 rounded-2xl text-body-main whitespace-pre-line break-words"
+            :class="[
+              message.role === 'user'
+                ? 'bg-n-brand text-white rounded-ee-md'
+                : 'bg-n-alpha-2 text-n-slate-12 rounded-ss-md',
+              { '!bg-n-ruby-3 !text-n-ruby-12': message.failed },
+            ]"
+          >
+            {{ message.content }}
+          </span>
+          <button
+            v-if="
+              conversationId && message.role === 'assistant' && !message.failed
+            "
+            type="button"
+            class="flex items-center gap-1 text-label-small text-n-slate-11 hover:text-n-blue-11"
+            @click="useAsReply(message.content)"
+          >
+            <span class="i-lucide-corner-down-left size-3" />
+            {{ $t('ASSISTANT.USE_AS_REPLY') }}
+          </button>
+        </div>
       </div>
 
       <div
         v-for="action in session.pending"
         :key="action.id"
-        class="flex flex-col gap-2 p-3 rounded-xl bg-n-amber-2 outline outline-1 -outline-offset-1 outline-n-amber-6"
+        class="flex flex-col gap-2 p-3 ms-9 rounded-xl bg-n-amber-2 outline outline-1 -outline-offset-1 outline-n-amber-6"
       >
         <span class="flex items-center gap-1.5 text-label text-n-amber-12">
           <span class="i-lucide-shield-check size-4" />
@@ -246,33 +290,54 @@ const onKeydown = event => {
         </div>
       </div>
 
-      <span
-        v-if="session.isLoading"
-        class="self-start flex items-center gap-1.5 px-3 py-2 text-label-small text-n-slate-11"
-      >
-        <span class="i-lucide-loader-circle size-4 animate-spin" />
-        {{ $t('ASSISTANT.THINKING') }}
-      </span>
+      <div v-if="session.isLoading" class="flex items-center gap-2 self-start">
+        <AssistantAvatar size="size-7" />
+        <span
+          class="flex items-center gap-1.5 px-3 py-2 rounded-2xl rounded-ss-md bg-n-alpha-2 text-label-small text-n-slate-11"
+        >
+          <span class="i-lucide-loader-circle size-4 animate-spin" />
+          {{ $t('ASSISTANT.THINKING', { name: assistantName }) }}
+        </span>
+      </div>
     </div>
 
-    <form
-      class="flex items-end gap-2 p-3 border-t border-n-weak"
-      @submit.prevent="ask()"
-    >
-      <textarea
-        v-model="draft"
-        rows="2"
-        class="!mb-0 flex-1 resize-none"
-        :placeholder="$t('ASSISTANT.PLACEHOLDER')"
-        @keydown="onKeydown"
-      />
-      <Button
-        type="submit"
-        icon="i-lucide-send-horizontal"
-        :is-loading="session.isLoading"
-        :disabled="!draft.trim()"
-        sm
-      />
-    </form>
+    <div class="flex flex-col gap-2 p-3">
+      <div
+        v-if="!session.messages.length"
+        class="flex flex-col items-start gap-1.5"
+      >
+        <button
+          v-for="suggestion in suggestions"
+          :key="suggestion"
+          type="button"
+          class="px-3 py-1.5 rounded-2xl bg-n-alpha-2 hover:bg-n-alpha-3 text-label-small text-n-slate-12 text-start"
+          @click="ask(suggestion)"
+        >
+          {{ suggestion }}
+        </button>
+      </div>
+      <form
+        class="flex items-end gap-2 px-3 py-2 rounded-xl outline outline-1 outline-n-weak focus-within:outline-n-brand bg-n-solid-1"
+        @submit.prevent="ask()"
+      >
+        <textarea
+          v-model="draft"
+          rows="2"
+          class="!mb-0 !p-0 !border-0 !bg-transparent !outline-none flex-1 resize-none max-h-32"
+          :placeholder="$t('ASSISTANT.PLACEHOLDER', { name: assistantName })"
+          @keydown="onKeydown"
+        />
+        <Button
+          type="submit"
+          icon="i-lucide-arrow-up"
+          :is-loading="session.isLoading"
+          :disabled="!draft.trim()"
+          xs
+        />
+      </form>
+      <span class="text-center text-label-small text-n-slate-10">
+        {{ $t('ASSISTANT.DISCLAIMER', { name: assistantName }) }}
+      </span>
+    </div>
   </div>
 </template>

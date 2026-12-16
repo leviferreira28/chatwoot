@@ -3,10 +3,8 @@ import { computed, onBeforeUnmount, watch } from 'vue';
 import ContactPanel from 'dashboard/routes/dashboard/conversation/ContactPanel.vue';
 import HubsoftPanel from 'dashboard/components-next/hubsoft/HubsoftPanel.vue';
 import HubsoftLead from 'dashboard/components-next/hubsoft/HubsoftLead.vue';
-import AssistantChat from 'dashboard/components-next/assistant/AssistantChat.vue';
 import { HUBSOFT_SECTIONS } from 'dashboard/helper/hubsoft';
 import {
-  ASSISTANT_TAB,
   CONTACT_TAB,
   useConversationSideTabs,
 } from 'dashboard/composables/useConversationSideTabs';
@@ -126,11 +124,6 @@ onBeforeUnmount(closeContactPanel);
         v-if="activeSideTab === CONTACT_TAB"
         :conversation-id="currentChat.id"
         :inbox-id="currentChat.inbox_id"
-      />
-      <AssistantChat
-        v-else-if="activeSideTab === ASSISTANT_TAB"
-        :key="currentChat.id"
-        :conversation-id="currentChat.id"
       />
       <HubsoftLead
         v-else-if="activeSideTab === HUBSOFT_SECTIONS.LEAD"

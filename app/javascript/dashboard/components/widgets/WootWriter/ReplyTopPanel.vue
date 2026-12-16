@@ -1,4 +1,5 @@
 <script>
+import { useI18n } from 'vue-i18n';
 import { ref } from 'vue';
 import { useKeyboardEvents } from 'dashboard/composables/useKeyboardEvents';
 import { useCaptain } from 'dashboard/composables/useCaptain';
@@ -8,6 +9,10 @@ import { REPLY_EDITOR_MODES, CHAR_LENGTH_WARNING } from './constants';
 import { CAPTAIN_EVENTS } from 'dashboard/helper/AnalyticsHelper/events';
 import NextButton from 'dashboard/components-next/button/Button.vue';
 import EditorModeToggle from './EditorModeToggle.vue';
+import {
+  isAssistantEnabled,
+  openAssistantColumn,
+} from 'dashboard/composables/useAssistant';
 import CopilotMenuBar from './CopilotMenuBar.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import ConversationTimer from 'dashboard/components-next/Conversation/ConversationTimer.vue';
@@ -87,9 +92,22 @@ export default {
     const showCopilotMenu = ref(false);
     const copilotToggleRef = ref(null);
 
+    // With the KzNet assistant linked, these three go to it instead of Chatwoot's Copilot
+    const ASSISTANT_PROMPTS = {
+      reply_suggestion: 'ASSISTANT.SUGGESTIONS.REPLY',
+      summarize: 'ASSISTANT.SUGGESTIONS.SUMMARY',
+      ask_copilot: null,
+    };
+    const { t } = useI18n();
+
     const handleCopilotAction = (actionKey, data) => {
-      emit('executeCopilotAction', actionKey, data || props.editorContent);
       showCopilotMenu.value = false;
+      if (isAssistantEnabled.value && actionKey in ASSISTANT_PROMPTS) {
+        const prompt = ASSISTANT_PROMPTS[actionKey];
+        openAssistantColumn(prompt ? t(prompt) : '');
+        return;
+      }
+      emit('executeCopilotAction', actionKey, data || props.editorContent);
     };
 
     const toggleCopilotMenu = () => {

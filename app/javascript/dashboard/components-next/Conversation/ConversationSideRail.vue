@@ -4,6 +4,13 @@ import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import { useMapGetter } from 'dashboard/composables/store';
 import { useHubsoftAlert } from 'dashboard/composables/useHubsoftAlert';
 import { HUBSOFT_SECTIONS } from 'dashboard/helper/hubsoft';
+import {
+  assistantProfile,
+  isAssistantColumnOpen,
+  isAssistantEnabled,
+  loadAssistantStatus,
+} from 'dashboard/composables/useAssistant';
+import AssistantAvatar from 'dashboard/components-next/assistant/AssistantAvatar.vue';
 
 // Icon rail between the messages and the side panel, one icon per panel tab
 const { tabs, activeTab, isPanelOpen, selectTab } = useConversationSideTabs();
@@ -11,6 +18,12 @@ const { tabs, activeTab, isPanelOpen, selectTab } = useConversationSideTabs();
 // A red dot on Suporte while the customer has an alert in HubSoft
 const currentChat = useMapGetter('getSelectedChat');
 const alerts = useHubsoftAlert().alertsFor(currentChat);
+// The assistant (mascot) opens its own column, beside whichever tab is open
+loadAssistantStatus();
+const toggleAssistant = () => {
+  isAssistantColumnOpen.value = !isAssistantColumnOpen.value;
+};
+
 const hasAlert = key =>
   key === HUBSOFT_SECTIONS.SUPPORT && alerts.value.length > 0;
 </script>
@@ -41,6 +54,23 @@ const hasAlert = key =>
         />
       </span>
       {{ tab.label }}
+    </button>
+    <button
+      v-if="isAssistantEnabled"
+      type="button"
+      class="flex flex-col items-center gap-0.5 w-12 py-1.5 mt-1 rounded-lg text-xxs leading-tight"
+      :class="
+        isAssistantColumnOpen
+          ? 'bg-n-iris-3 text-n-iris-11'
+          : 'text-n-slate-11 hover:bg-n-alpha-2 hover:text-n-slate-12'
+      "
+      :aria-pressed="isAssistantColumnOpen"
+      @click="toggleAssistant"
+    >
+      <AssistantAvatar size="size-6" />
+      <span class="truncate max-w-full">
+        {{ assistantProfile.name || $t('ASSISTANT.TITLE') }}
+      </span>
     </button>
     <HelpTip
       class="mt-auto"

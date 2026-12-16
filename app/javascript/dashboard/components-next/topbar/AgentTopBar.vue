@@ -14,6 +14,7 @@ import {
   isAssistantEnabled,
   loadAssistantStatus,
 } from 'dashboard/composables/useAssistant';
+import AssistantAvatar from 'dashboard/components-next/assistant/AssistantAvatar.vue';
 import { setInternalChatUnread } from 'dashboard/helper/AudioAlerts/faviconHelper';
 import {
   askInternalChatNoticePermission,
@@ -50,6 +51,7 @@ const { t } = useI18n();
 // The assistant outside a conversation: system questions and customer lookups
 loadAssistantStatus();
 const isAssistantOpen = ref(false);
+const isAssistantExpanded = ref(false);
 const assistantPanelRef = ref(null);
 const assistantButtonRef = ref(null);
 // A click anywhere else closes it (the chat stays for when it opens again)
@@ -223,7 +225,7 @@ const toggleChat = () => {
       :aria-label="$t('ASSISTANT.TITLE')"
       @click="isAssistantOpen = !isAssistantOpen"
     >
-      <span class="i-lucide-sparkles size-[1.125rem]" />
+      <AssistantAvatar size="size-6" />
     </button>
 
     <NotificationBell />
@@ -285,10 +287,15 @@ const toggleChat = () => {
     <div
       v-if="isAssistantOpen"
       ref="assistantPanelRef"
-      class="fixed top-12 end-3 z-50 flex w-[24rem] h-[70vh] rounded-xl bg-n-solid-2 outline outline-1 -outline-offset-1 outline-n-weak shadow-xl overflow-hidden"
+      class="fixed top-12 end-3 z-50 flex rounded-xl bg-n-solid-2 outline outline-1 -outline-offset-1 outline-n-weak shadow-xl overflow-hidden"
+      :class="isAssistantExpanded ? 'w-[40rem] h-[85vh]' : 'w-[24rem] h-[70vh]'"
       @keydown.esc="isAssistantOpen = false"
     >
-      <AssistantChat />
+      <AssistantChat
+        :is-expanded="isAssistantExpanded"
+        @toggle-expand="isAssistantExpanded = !isAssistantExpanded"
+        @close="isAssistantOpen = false"
+      />
     </div>
     <InternalChatToasts
       :messages="toasts"

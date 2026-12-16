@@ -16,6 +16,11 @@ import { emitter } from 'shared/helpers/mitt';
 import SidepanelSwitch from 'dashboard/components-next/Conversation/SidepanelSwitch.vue';
 import ConversationSidebar from 'dashboard/components/widgets/conversation/ConversationSidebar.vue';
 import ConversationSideRail from 'dashboard/components-next/Conversation/ConversationSideRail.vue';
+import AssistantColumn from 'dashboard/components-next/assistant/AssistantColumn.vue';
+import {
+  isAssistantColumnOpen,
+  isAssistantEnabled,
+} from 'dashboard/composables/useAssistant';
 
 export default {
   components: {
@@ -25,6 +30,7 @@ export default {
     SidepanelSwitch,
     ConversationSidebar,
     ConversationSideRail,
+    AssistantColumn,
   },
   beforeRouteLeave(to, from, next) {
     // Clear selected state if navigating away from a conversation to a route without a conversationId to prevent stale data issues
@@ -91,6 +97,14 @@ export default {
       chatList: 'getAllConversations',
       currentChat: 'getSelectedChat',
     }),
+    showAssistantColumn() {
+      return (
+        this.showMessageView &&
+        Boolean(this.currentChat.id) &&
+        isAssistantEnabled.value &&
+        isAssistantColumnOpen.value
+      );
+    },
     showConversationList() {
       return this.isOnExpandedLayout ? !this.conversationId : true;
     },
@@ -225,6 +239,10 @@ export default {
     </ConversationBox>
     <ConversationSideRail v-if="showMessageView && currentChat.id" />
     <ConversationSidebar v-if="shouldShowSidebar" :current-chat="currentChat" />
+    <AssistantColumn
+      v-if="showAssistantColumn"
+      :conversation-id="currentChat.id"
+    />
     <CmdBarConversationSnooze />
   </section>
 </template>

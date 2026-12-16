@@ -3,9 +3,8 @@
     "TITLE": "Assistant",
     "INTRO": "Ask how to use KzChat, look up a customer or ask about plans and procedures.",
     "INTRO_CONVERSATION": "I know this conversation and customer. Ask for a summary, invoices, a reply or an action; actions only run after you confirm.",
-    "PLACEHOLDER": "Ask the assistant… (Enter sends, Shift+Enter new line)",
-    "THINKING": "Thinking…",
-    "CLEAR": "Clear the assistant chat",
+    "PLACEHOLDER": "Ask {name}…",
+    "THINKING": "{name} is thinking…",
     "USE_AS_REPLY": "Use as reply",
     "CONFIRM_TITLE": "Confirm action",
     "CONFIRM": "Confirm",
@@ -21,6 +20,13 @@
       "HOW_TO": "How do I make a payment promise?",
       "FIND": "Find a customer by CPF"
     },
-    "ERROR_STATUS": "The assistant did not answer (error {status})."
+    "ERROR_STATUS": "The assistant did not answer (error {status}).",
+    "WELCOME": "Hi, I'm {name}!",
+    "NEW_CHAT": "New chat",
+    "EXPAND": "Expand",
+    "SHRINK": "Shrink",
+    "CLOSE": "Close",
+    "DISCLAIMER": "{name} can make mistakes. Check important information.",
+    "OPEN": "Open {name}"
   }
 }

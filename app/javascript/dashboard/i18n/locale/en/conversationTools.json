@@ -5,8 +5,7 @@
     "FINANCE": "Finance",
     "SUPPORT": "Support",
     "NETWORK": "Network",
-    "LEAD": "Lead",
-    "ASSISTANT": "Assistant"
+    "LEAD": "Lead"
   },
   "CONVERSATION_TIMER": {
     "ELAPSED": "Elapsed time",

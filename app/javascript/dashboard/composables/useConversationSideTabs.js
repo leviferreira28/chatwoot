@@ -3,13 +3,8 @@ import { useI18n } from 'vue-i18n';
 import { useUISettings } from 'dashboard/composables/useUISettings';
 import HubsoftAPI from 'dashboard/api/hubsoft';
 import { HUBSOFT_SECTIONS } from 'dashboard/helper/hubsoft';
-import {
-  isAssistantEnabled,
-  loadAssistantStatus,
-} from 'dashboard/composables/useAssistant';
 
 export const CONTACT_TAB = 'contact';
-export const ASSISTANT_TAB = 'assistant';
 
 // Whether the account has HubSoft, asked once per page load and shared by the side
 // rail and the side panel
@@ -34,7 +29,6 @@ export function useConversationSideTabs() {
   const { uiSettings, updateUISettings } = useUISettings();
 
   loadHubsoftStatus();
-  loadAssistantStatus();
 
   const tabs = computed(() => [
     {
@@ -68,15 +62,6 @@ export function useConversationSideTabs() {
             key: HUBSOFT_SECTIONS.LEAD,
             icon: 'i-lucide-radar',
             label: t('CONVERSATION_SIDE_TABS.LEAD'),
-          },
-        ]
-      : []),
-    ...(isAssistantEnabled.value
-      ? [
-          {
-            key: ASSISTANT_TAB,
-            icon: 'i-lucide-sparkles',
-            label: t('CONVERSATION_SIDE_TABS.ASSISTANT'),
           },
         ]
       : []),

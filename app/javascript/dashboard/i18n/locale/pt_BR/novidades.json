@@ -590,6 +590,10 @@
       "FIX_ASSISTANT_ERROR": {
         "TITLE": "Erro do assistente mostra o motivo",
         "TEXT": "Quando a IA recusava a pergunta (chave, modelo ou limite), o assistente mostrava só \"não respondeu\". Agora mostra o motivo que o serviço de IA devolveu."
+      },
+      "ASSISTANT_MASCOT": {
+        "TITLE": "K-Zé, o assistente com a cara da KzNet",
+        "TEXT": "O assistente agora tem o mascote da KzNet: nome e imagem definidos em Configurações › IA › Assistente do atendente. Na conversa ele abre numa coluna própria à direita (botão com o mascote na barra lateral), sem fechar o painel do cliente ou do HubSoft, e conversa como um colega: mensagens com a foto dele, sugestões prontas, nova conversa e expandir. O botão ✨ da caixa de resposta (Sugerir resposta, Resumir e Perguntar) agora chama o assistente da KzNet."
       }
     },
     "BY_UPDATE": "Por atualização",

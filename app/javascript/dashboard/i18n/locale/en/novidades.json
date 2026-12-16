@@ -590,6 +590,10 @@
       "FIX_ASSISTANT_ERROR": {
         "TITLE": "Assistant errors show the reason",
         "TEXT": "The assistant now shows the reason the AI service gave."
+      },
+      "ASSISTANT_MASCOT": {
+        "TITLE": "Assistant mascot",
+        "TEXT": "The assistant has a name and picture, opens in its own column beside the conversation, and the reply box ✨ menu now asks it."
       }
     },
     "BY_UPDATE": "By update",
