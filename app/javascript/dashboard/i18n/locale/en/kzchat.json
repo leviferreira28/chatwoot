@@ -607,7 +607,8 @@
     "REMOVED": "Conversations taken out of the folder",
     "SEND_MESSAGE": "Message the selected ones",
     "CREATE_HERE": "New folder: type its name",
-    "CREATE_AND_ADD": "Create and add"
+    "CREATE_AND_ADD": "Create and add",
+    "ADDED_TO": "Conversation added to {name}"
   },
   "CONTACT_DUPLICATES": {
     "TITLE": "Possible duplicates",

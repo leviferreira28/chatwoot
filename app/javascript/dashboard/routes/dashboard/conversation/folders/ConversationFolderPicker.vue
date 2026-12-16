@@ -39,6 +39,12 @@ const open = async id => {
   await loadOnce();
 };
 
+// Choosing a folder puts the conversation in it and closes, back to the conversation
+const addedTo = folder => {
+  useAlert(t('KZ_FOLDERS.ADDED_TO', { name: folder.name }));
+  dialogRef.value.close();
+};
+
 const toggle = async folder => {
   busyFolderId.value = folder.id;
   try {
@@ -46,6 +52,7 @@ const toggle = async folder => {
       await removeConversations(folder.id, [conversationId.value]);
     } else {
       await addConversations(folder.id, [conversationId.value]);
+      addedTo(folder);
     }
   } catch (error) {
     useAlert(t('KZ_FOLDERS.ERROR'));
@@ -67,6 +74,7 @@ const createWithConversation = async () => {
     const folder = await createFolder({ name, color });
     await addConversations(folder.id, [conversationId.value]);
     newFolderName.value = '';
+    addedTo(folder);
   } catch (error) {
     useAlert(error?.response?.data?.message || t('KZ_FOLDERS.ERROR'));
   } finally {

@@ -607,7 +607,8 @@
     "REMOVED": "Conversas retiradas da pasta",
     "SEND_MESSAGE": "Enviar mensagem para as selecionadas",
     "CREATE_HERE": "Nova pasta: digite o nome",
-    "CREATE_AND_ADD": "Criar e adicionar"
+    "CREATE_AND_ADD": "Criar e adicionar",
+    "ADDED_TO": "Conversa adicionada à pasta {name}"
   },
   "CONTACT_DUPLICATES": {
     "TITLE": "Possíveis duplicados",

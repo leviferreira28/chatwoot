@@ -541,7 +541,7 @@
       },
       "FOLDER_CREATE_INLINE": {
         "TITLE": "Criar pasta direto ao adicionar a conversa",
-        "TEXT": "Na janela de pastas (menu ⋮ da conversa ou botão Pasta na faixa de alerta do HubSoft), digite o nome de uma pasta nova e clique em Criar e adicionar: a pasta é criada com a conversa dentro."
+        "TEXT": "Na janela de pastas (menu ⋮ da conversa ou botão Pasta na faixa de alerta do HubSoft), escolha uma pasta ou digite o nome de uma nova e clique em Criar e adicionar: a conversa entra na pasta e a janela fecha, sem sair da conversa."
       },
       "META_REPORT": {
         "TITLE": "Relatório Meta: vinculada × API oficial e economia",
