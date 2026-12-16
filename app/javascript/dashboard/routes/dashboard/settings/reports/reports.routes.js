@@ -28,6 +28,7 @@ import MonitorsIndex from './monitors/MonitorsIndex.vue';
 import SLAReports from './SLAReports.vue';
 import PauseReports from './PauseReports.vue';
 import ReturnReports from './ReturnReports.vue';
+import MetaReports from './MetaReports.vue';
 import CallReports from './CallReports.vue';
 
 const meta = {
@@ -204,6 +205,12 @@ export default {
           name: 'call_reports',
           meta: kzReportMeta('calls'),
           component: CallReports,
+        },
+        {
+          path: 'meta',
+          name: 'meta_reports',
+          meta: kzReportMeta('meta'),
+          component: MetaReports,
         },
       ],
     },

@@ -47,7 +47,8 @@
       "BOT": "Robô",
       "PAUSES": "Pausas",
       "RETURNS": "Devoluções",
-      "CALLS": "Ligações"
+      "CALLS": "Ligações",
+      "META": "Meta (WhatsApp oficial)"
     }
   }
 }

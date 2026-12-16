@@ -542,6 +542,10 @@
       "FOLDER_CREATE_INLINE": {
         "TITLE": "Create a folder while adding the conversation",
         "TEXT": "The folders dialog can create a folder with the conversation in it."
+      },
+      "META_REPORT": {
+        "TITLE": "Meta report: linked × official API and savings",
+        "TEXT": "Reports › Meta shows official inbox messages by route, the estimated Meta cost and the hybrid saving."
       }
     },
     "BY_UPDATE": "By update",

@@ -1342,5 +1342,44 @@
       "CONFIRM_BUTTON_LABEL": "Excluir",
       "CANCEL_BUTTON_LABEL": "Cancelar"
     }
+  },
+  "META_REPORT": {
+    "HEADER": "Meta (WhatsApp oficial)",
+    "DESCRIPTION": "Mensagens dos canais oficiais por onde saíram: pela conexão vinculada (modo híbrido, sem custo na Meta) ou pela API oficial (cobrada por mensagem entregue). Mostra o custo estimado na Meta e a economia do modo híbrido.",
+    "FROM": "De",
+    "TO": "Até",
+    "APPLY": "Aplicar",
+    "ALL_INBOXES": "Todos os canais oficiais",
+    "RANGE_ERROR": "Escolha um período de até 92 dias.",
+    "LOAD_ERROR": "Não foi possível carregar o relatório.",
+    "EMPTY": "Nenhuma mensagem no período.",
+    "DAILY": "Mensagens por dia (vinculada / API oficial)",
+    "CATEGORIES": "Enviadas pela API oficial, por categoria",
+    "RATES_NOTE": "Valores estimados com a tabela de preços da Meta para o Brasil, em dólar, vigente desde {date}. Mensagens com falha não entram no custo.",
+    "CARDS": {
+      "LINKED": "Pela conexão vinculada",
+      "OFFICIAL": "Pela API oficial",
+      "SHARE": "Parte pela vinculada",
+      "COST": "Custo estimado na Meta",
+      "SAVING": "Economia estimada",
+      "FAILED": "Com falha"
+    },
+    "HELP": {
+      "LINKED": "Mensagens enviadas pela conexão não oficial ligada ao canal oficial (modo híbrido) e confirmadas pelo WhatsApp. Não são cobradas pela Meta.",
+      "OFFICIAL": "Mensagens enviadas pela API oficial: modelos e mensagens comuns. Desde 01/10/2026 a Meta cobra cada mensagem entregue, inclusive as respostas dentro da janela de 24 horas.",
+      "SHARE": "Quanto das mensagens entregues saiu pela conexão vinculada.",
+      "COST": "Soma das mensagens entregues pela API oficial vezes o preço de cada categoria.",
+      "SAVING": "O que as mensagens da conexão vinculada custariam pela API oficial, no preço de mensagem de atendimento. Fora da janela de 24 horas elas exigiriam um modelo, que custa mais; por isso a economia real tende a ser maior.",
+      "FAILED": "Mensagens que não foram entregues. {count} delas a Meta recusou porque o número pode não ter WhatsApp."
+    },
+    "CATEGORY": {
+      "SERVICE": "Atendimento (sem modelo)",
+      "UTILITY": "Modelo de utilidade",
+      "MARKETING": "Modelo de marketing",
+      "AUTHENTICATION": "Modelo de autenticação"
+    },
+    "SIDEBAR": "Meta",
+    "COUNT_TIMES_RATE": "{count} × {rate}",
+    "DAY_TOTALS": "{linked} / {official}"
   }
 }

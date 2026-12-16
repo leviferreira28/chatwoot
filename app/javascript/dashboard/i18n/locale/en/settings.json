@@ -1350,5 +1350,44 @@
       "CONFIRM_BUTTON_LABEL": "Delete",
       "CANCEL_BUTTON_LABEL": "Cancel"
     }
+  },
+  "META_REPORT": {
+    "HEADER": "Meta (official WhatsApp)",
+    "DESCRIPTION": "Official inbox messages by the way they went out: the linked session (free at Meta) or the official API (charged per delivered message).",
+    "FROM": "From",
+    "TO": "To",
+    "APPLY": "Apply",
+    "ALL_INBOXES": "All official inboxes",
+    "RANGE_ERROR": "Pick a period up to 92 days.",
+    "LOAD_ERROR": "Could not load the report.",
+    "EMPTY": "No messages in the period.",
+    "DAILY": "Messages per day (linked / official API)",
+    "CATEGORIES": "Sent by the official API, by category",
+    "RATES_NOTE": "Estimated with Meta rates for Brazil (USD) effective since {date}. Failed messages are not counted.",
+    "CARDS": {
+      "LINKED": "Through the linked session",
+      "OFFICIAL": "Through the official API",
+      "SHARE": "Linked share",
+      "COST": "Estimated Meta cost",
+      "SAVING": "Estimated saving",
+      "FAILED": "Failed"
+    },
+    "HELP": {
+      "LINKED": "Messages sent through the linked session and confirmed by WhatsApp.",
+      "OFFICIAL": "Messages sent by the official API.",
+      "SHARE": "Share of delivered messages sent through the linked session.",
+      "COST": "Delivered official messages times each category rate.",
+      "SAVING": "What linked messages would cost at the service rate.",
+      "FAILED": "Undelivered messages; {count} refused because the number may not have WhatsApp."
+    },
+    "CATEGORY": {
+      "SERVICE": "Service (no template)",
+      "UTILITY": "Utility template",
+      "MARKETING": "Marketing template",
+      "AUTHENTICATION": "Authentication template"
+    },
+    "SIDEBAR": "Meta",
+    "COUNT_TIMES_RATE": "{count} × {rate}",
+    "DAY_TOTALS": "{linked} / {official}"
   }
 }

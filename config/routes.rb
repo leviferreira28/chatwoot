@@ -267,6 +267,7 @@ Rails.application.routes.draw do
             get :home
           end
           resources :conversation_returns, only: [:index]
+          resource :meta_report, only: [:show]
           resources :audit_entries, only: [:index]
           resources :permission_groups, only: [:index, :create, :update, :destroy]
           resource :voice, only: [:create], controller: 'voice'

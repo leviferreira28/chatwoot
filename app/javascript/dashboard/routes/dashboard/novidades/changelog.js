@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'META_REPORT', area: 'WHATSAPP', date: '2026-12-16', kind: 'feature' },
   {
     key: 'FOLDER_CREATE_INLINE',
     area: 'LIST',

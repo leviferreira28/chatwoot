@@ -762,6 +762,11 @@ const menuItems = computed(() => {
           label: t('SOFTPHONE.REPORT.SIDEBAR'),
           to: accountScopedRoute('call_reports'),
         },
+        {
+          name: 'Reports Meta',
+          label: t('META_REPORT.SIDEBAR'),
+          to: accountScopedRoute('meta_reports'),
+        },
         ...(isMonitorsAvailable.value
           ? [
               {

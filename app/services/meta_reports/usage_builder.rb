@@ -1,0 +1,94 @@
+# "Relatórios › Meta": what the official WhatsApp inboxes sent in a period, by the way
+# it went out. In hybrid mode a message confirmed by the linked (unofficial) session costs
+# nothing at Meta; one sent by the official API costs Meta's rate (Whatsapp::MetaRates):
+# templates by category, non-template messages at the service rate. The saving is what the
+# linked messages would have cost at the service rate.
+class MetaReports::UsageBuilder
+  LINKED_STATE = Whatsapp::HybridSendService::SENT
+  SERVICE = 'SERVICE'.freeze
+
+  pattr_initialize [:account!, :since!, :until!, { inbox_id: nil, time_zone: 'UTC' }]
+
+  def perform
+    counts = delivered.group(state_node, category_node).count
+    {
+      inboxes: official_inboxes.map { |inbox| { id: inbox.id, name: inbox.name } },
+      rates: { effective_on: Whatsapp::MetaRates::EFFECTIVE_ON, usd: Whatsapp::MetaRates::BRAZIL_USD },
+      linked: linked_count(counts),
+      official: official_counts(counts),
+      failed: failed_counts,
+      daily: daily,
+      cost_usd: official_cost(counts).round(4),
+      saving_usd: (linked_count(counts) * Whatsapp::MetaRates.for(SERVICE)).round(4)
+    }
+  end
+
+  private
+
+  def official_inboxes
+    @official_inboxes ||= begin
+      channels = Channel::Whatsapp.where(account_id: account.id, provider: 'whatsapp_cloud').select(:id)
+      inboxes = account.inboxes.where(channel_type: 'Channel::Whatsapp', channel_id: channels)
+      inbox_id.present? ? inboxes.where(id: inbox_id) : inboxes
+    end
+  end
+
+  def sent
+    account.messages.where(inbox_id: official_inboxes.select(:id), message_type: :outgoing, private: false, created_at: since..self.until)
+  end
+
+  def delivered
+    sent.where.not(status: :failed)
+  end
+
+  def table
+    Message.arel_table
+  end
+
+  def state_node
+    Arel::Nodes::InfixOperation.new('->>', table[:content_attributes], Arel::Nodes.build_quoted('hybrid_state'))
+  end
+
+  def category_node
+    params = Arel::Nodes::InfixOperation.new('->', table[:additional_attributes], Arel::Nodes.build_quoted('template_params'))
+    Arel::Nodes::InfixOperation.new('->>', params, Arel::Nodes.build_quoted('category'))
+  end
+
+  def linked_count(counts)
+    counts.sum { |(state, _category), total| state == LINKED_STATE ? total : 0 }
+  end
+
+  # By category: SERVICE for non-template messages, the template's category otherwise
+  def official_counts(counts)
+    counts.each_with_object(Hash.new(0)) do |((state, category), total), result|
+      next if state == LINKED_STATE
+
+      result[category.presence&.upcase || SERVICE] += total
+    end
+  end
+
+  def official_cost(counts)
+    official_counts(counts).sum { |category, total| total * Whatsapp::MetaRates.for(category) }
+  end
+
+  # Failed messages, and those Meta couldn't deliver to the number (Whatsapp::DeliveryError)
+  def failed_counts
+    failed = sent.where(status: :failed)
+    error = Arel::Nodes::InfixOperation.new('->>', table[:content_attributes], Arel::Nodes.build_quoted('external_error'))
+    { total: failed.count, undeliverable: failed.where(error.matches("#{Whatsapp::DeliveryError::UNDELIVERABLE}:%")).count }
+  end
+
+  # Messages per day, linked and official, in the account's reporting time zone
+  def daily
+    days = Hash.new { |hash, day| hash[day] = { linked: 0, official: 0 } }
+    daily_counts.each do |(is_linked, day), total|
+      days[day.to_s][is_linked ? :linked : :official] += total
+    end
+    days.sort.map { |day, totals| { day: day, **totals } }
+  end
+
+  def daily_counts
+    linked = Arel::Nodes::Grouping.new(Arel::Nodes::Equality.new(state_node, Arel::Nodes.build_quoted(LINKED_STATE)))
+    delivered.group(linked).group_by_day(:created_at, time_zone: time_zone).count
+  end
+end

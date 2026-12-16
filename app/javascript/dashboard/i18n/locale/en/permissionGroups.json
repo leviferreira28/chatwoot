@@ -47,7 +47,8 @@
       "BOT": "Bot",
       "PAUSES": "Pauses",
       "RETURNS": "Returns",
-      "CALLS": "Calls"
+      "CALLS": "Calls",
+      "META": "Meta (official WhatsApp)"
     }
   }
 }
