@@ -45,8 +45,10 @@ class MetaReports::UsageBuilder
     end
   end
 
+  # Without Message's default order, which a grouped count can't take
   def sent
-    account.messages.where(inbox_id: official_inboxes.select(:id), message_type: :outgoing, private: false, created_at: since..self.until)
+    account.messages.unscope(:order)
+           .where(inbox_id: official_inboxes.select(:id), message_type: :outgoing, private: false, created_at: since..self.until)
   end
 
   def delivered
