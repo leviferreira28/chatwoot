@@ -6,8 +6,9 @@ import {
   EXPRESSIONS,
   FACE_COLOR,
   LEFT_EYE,
+  MASCOT_FRAMES,
   MASCOT_SIZE,
-  MASCOT_VIEWBOX,
+  frameViewBox,
   MOUTH,
   RIGHT_EYE,
   browPath,
@@ -19,9 +20,15 @@ import {
 // face lives on its screen: it blinks and looks around while idle, looks up while thinking,
 // smiles when an answer arrives, winks at the mouse and is surprised by a click. The body
 // floats and hops (Web Animations API, so no CSS is added). A picture sent in Settings › IA
-// replaces it and only moves.
+// replaces it and only moves. Framed as head and chest (bust), or only the head when small,
+// with the cut fading out.
 const props = defineProps({
   size: { type: String, default: 'size-28' },
+  frame: {
+    type: String,
+    default: 'bust',
+    validator: value => Object.keys(MASCOT_FRAMES).includes(value),
+  },
   isThinking: { type: Boolean, default: false },
   // Changes with every new answer
   answerCount: { type: Number, default: 0 },
@@ -74,6 +81,13 @@ let loop = null;
 let blinkTimer = null;
 let glanceTimer = null;
 let moodTimer = null;
+
+const frameBox = computed(() => MASCOT_FRAMES[props.frame]);
+// Unique ids, as the chat column and the top bar panel may both show it
+const uid = Math.random().toString(36).slice(2, 8);
+const glowId = `kz-mascot-glow-${uid}`;
+const fadeId = `kz-mascot-fade-${uid}`;
+const glow = `url(#${glowId})`;
 
 const hasOwnPicture = computed(() => Boolean(assistantProfile.avatarUrl));
 
@@ -193,7 +207,7 @@ onBeforeUnmount(() => {
     <svg
       v-else
       ref="bodyRef"
-      :viewBox="MASCOT_VIEWBOX"
+      :viewBox="frameViewBox(frame)"
       class="size-full drop-shadow-md"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
@@ -212,18 +226,27 @@ onBeforeUnmount(() => {
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
+        <linearGradient :id="fadeId" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0.82" stop-color="#fff" />
+          <stop offset="1" stop-color="#fff" stop-opacity="0" />
+        </linearGradient>
+        <mask :id="`${fadeId}-mask`">
+          <rect
+            :x="frameBox.x"
+            :y="frameBox.y"
+            :width="frameBox.width"
+            :height="frameBox.height"
+            :fill="`url(#${fadeId})`"
+          />
+        </mask>
       </defs>
       <image
         :href="mascotBase"
         :width="MASCOT_SIZE.width"
         :height="MASCOT_SIZE.height"
+        :mask="`url(#${fadeId}-mask)`"
       />
-      <g
-        fill="none"
-        :stroke="FACE_COLOR"
-        stroke-linecap="round"
-        filter="url(#kz-mascot-glow)"
-      >
+      <g fill="none" :stroke="FACE_COLOR" stroke-linecap="round" :filter="glow">
         <path :d="browPath(LEFT_EYE, expression.brow)" stroke-width="9" />
         <path :d="browPath(RIGHT_EYE, expression.brow)" stroke-width="9" />
       </g>
@@ -241,18 +264,13 @@ onBeforeUnmount(() => {
           :stroke="FACE_COLOR"
           stroke-width="13"
           stroke-linecap="round"
-          filter="url(#kz-mascot-glow)"
+          :filter="glow"
         />
         <g
           v-else
           :transform="`translate(${eye.x} ${eye.y}) scale(${kind === 'wide' ? 1.18 : 1})`"
         >
-          <ellipse
-            rx="44"
-            ry="48"
-            :fill="FACE_COLOR"
-            filter="url(#kz-mascot-glow)"
-          />
+          <ellipse rx="44" ry="48" :fill="FACE_COLOR" :filter="glow" />
           <ellipse rx="34" ry="38" fill="#0a5b86" />
           <g :transform="`translate(${gaze.x} ${gaze.y})`">
             <circle r="24" fill="#03162c" />
@@ -270,13 +288,13 @@ onBeforeUnmount(() => {
         fill="#03162c"
         :stroke="FACE_COLOR"
         stroke-width="10"
-        filter="url(#kz-mascot-glow)"
+        :filter="glow"
       />
       <path
         v-else-if="expression.mouth === 'big'"
         :d="mouthPath('big')"
         :fill="FACE_COLOR"
-        filter="url(#kz-mascot-glow)"
+        :filter="glow"
       />
       <path
         v-else
@@ -285,7 +303,7 @@ onBeforeUnmount(() => {
         :stroke="FACE_COLOR"
         stroke-width="13"
         stroke-linecap="round"
-        filter="url(#kz-mascot-glow)"
+        :filter="glow"
       />
     </svg>
   </button>

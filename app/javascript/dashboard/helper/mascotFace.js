@@ -1,6 +1,14 @@
 // K-Zé's face, drawn over its blank screen (assets/images/kz-mascot-base.webp, 869×1295 in
 // these coordinates). Each expression says how the eyes, brows and mouth look.
-export const MASCOT_VIEWBOX = '0 0 869 1295';
+// Framings: the head and chest on the welcome screen, only the head when small
+export const MASCOT_FRAMES = Object.freeze({
+  bust: { x: 40, y: 0, width: 790, height: 760 },
+  head: { x: 70, y: 0, width: 740, height: 550 },
+});
+export const frameViewBox = frame => {
+  const { x, y, width, height } = MASCOT_FRAMES[frame];
+  return `${x} ${y} ${width} ${height}`;
+};
 export const MASCOT_SIZE = { width: 869, height: 1295 };
 export const FACE_COLOR = '#25d8ff';
 
