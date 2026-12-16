@@ -165,7 +165,7 @@
       },
       "HUBSOFT_ALERTS": {
         "TITLE": "Alertas do HubSoft na aba Suporte, com Enviar ao cliente",
-        "TEXT": "O alerta do serviço selecionado no HubSoft aparece no topo da aba Suporte e no cadastro; alertas gerais do cliente, que não são de nenhum serviço, aparecem à parte. O botão Enviar ao cliente coloca o texto na caixa de resposta para você revisar e enviar."
+        "TEXT": "Quando o cliente tem alerta no HubSoft, aparece uma faixa vermelha no topo da conversa, sem precisar abrir o painel, e um ponto vermelho no ícone Suporte da barra lateral. A faixa mostra o alerta do serviço selecionado (ou de todos, enquanto nenhum foi escolhido) e tem os botões Enviar ao cliente, que coloca o texto na caixa de resposta, e Ver no HubSoft. O alerta também aparece no topo da aba Suporte."
       },
       "HUBSOFT_ACCOUNTS": {
         "TITLE": "Todos os cadastros do número",

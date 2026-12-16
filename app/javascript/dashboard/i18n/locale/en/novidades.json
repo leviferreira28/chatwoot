@@ -165,7 +165,7 @@
       },
       "HUBSOFT_ALERTS": {
         "TITLE": "HubSoft alerts on the Support tab, with Send to customer",
-        "TEXT": "Customer and service alerts show on the Support tab; the button puts the text in the reply box."
+        "TEXT": "A red strip at the top of the conversation and a dot on the Support icon show HubSoft alerts, with Send to customer and Open in HubSoft."
       },
       "HUBSOFT_ACCOUNTS": {
         "TITLE": "Every account for the number",

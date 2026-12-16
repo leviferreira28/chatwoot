@@ -1,6 +1,7 @@
 <script>
 import { mapGetters } from 'vuex';
 import ConversationHeader from './ConversationHeader.vue';
+import HubsoftAlertStrip from 'dashboard/components-next/hubsoft/HubsoftAlertStrip.vue';
 import DashboardAppFrame from '../DashboardApp/Frame.vue';
 import EmptyState from './EmptyState/EmptyState.vue';
 import MessagesView from './MessagesView.vue';
@@ -10,6 +11,7 @@ export default {
   components: {
     PendingInvitationGate,
     ConversationHeader,
+    HubsoftAlertStrip,
     DashboardAppFrame,
     EmptyState,
     MessagesView,
@@ -109,6 +111,7 @@ export default {
         'border-b border-b-n-weak !pt-2': !dashboardApps.length,
       }"
     />
+    <HubsoftAlertStrip v-if="currentChat.id" :conversation="currentChat" />
     <woot-tabs
       v-if="dashboardApps.length && currentChat.id"
       :index="activeIndex"

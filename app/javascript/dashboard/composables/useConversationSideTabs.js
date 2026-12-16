@@ -8,7 +8,7 @@ export const CONTACT_TAB = 'contact';
 
 // Whether the account has HubSoft, asked once per page load and shared by the side
 // rail and the side panel
-const isHubsoftEnabled = ref(false);
+export const isHubsoftEnabled = ref(false);
 let hubsoftStatusRequest = null;
 
 const loadHubsoftStatus = () => {

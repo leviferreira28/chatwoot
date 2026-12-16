@@ -1,9 +1,18 @@
 <script setup>
 import { useConversationSideTabs } from 'dashboard/composables/useConversationSideTabs';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
+import { useMapGetter } from 'dashboard/composables/store';
+import { useHubsoftAlert } from 'dashboard/composables/useHubsoftAlert';
+import { HUBSOFT_SECTIONS } from 'dashboard/helper/hubsoft';
 
 // Icon rail between the messages and the side panel, one icon per panel tab
 const { tabs, activeTab, isPanelOpen, selectTab } = useConversationSideTabs();
+
+// A red dot on Suporte while the customer has an alert in HubSoft
+const currentChat = useMapGetter('getSelectedChat');
+const alerts = useHubsoftAlert().alertsFor(currentChat);
+const hasAlert = key =>
+  key === HUBSOFT_SECTIONS.SUPPORT && alerts.value.length > 0;
 </script>
 
 <template>
@@ -24,7 +33,13 @@ const { tabs, activeTab, isPanelOpen, selectTab } = useConversationSideTabs();
       :aria-pressed="isPanelOpen && activeTab === tab.key"
       @click="selectTab(tab.key)"
     >
-      <span class="size-5" :class="tab.icon" />
+      <span class="relative">
+        <span class="block size-5" :class="tab.icon" />
+        <span
+          v-if="hasAlert(tab.key)"
+          class="absolute -top-0.5 -end-1 size-2.5 rounded-full bg-n-ruby-9 ring-2 ring-n-surface-1"
+        />
+      </span>
       {{ tab.label }}
     </button>
     <HelpTip

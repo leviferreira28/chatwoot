@@ -19,6 +19,7 @@ import HubsoftConnection from './HubsoftConnection.vue';
 import HubsoftPaidInvoices from './HubsoftPaidInvoices.vue';
 import HubsoftIdentity from './HubsoftIdentity.vue';
 import HubsoftAlerts from './HubsoftAlerts.vue';
+import { useHubsoftAlert } from 'dashboard/composables/useHubsoftAlert';
 
 // HubSoft data next to the conversation, one section per tab of the side bar
 // (customer, finance, support, network). The customer is looked up once per
@@ -46,6 +47,7 @@ const store = useStore();
 const getConversationById = useMapGetter('getConversationById');
 
 const customers = ref([]);
+const { record: recordAlerts } = useHubsoftAlert();
 const customerIndex = ref(0);
 const isLoading = ref(false);
 const errorMessage = ref('');
@@ -97,6 +99,9 @@ const load = async (search = {}) => {
       ...search,
     });
     customers.value = response.data.payload;
+    // The conversation's own lookup also feeds the alert strip; a manual search may be
+    // someone else, so it doesn't
+    if (!search.termo) recordAlerts(props.conversationId, customers.value);
     // With more than one registration on the number, open the one of the saved service
     const savedIndex = customers.value.findIndex(item =>
       item.services.some(service => service.id === savedServiceId.value)
