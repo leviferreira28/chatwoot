@@ -518,6 +518,10 @@
       "FIX_CAPTCHA_LOCKOUT": {
         "TITLE": "Login no longer locks with half the captcha set",
         "TEXT": "With only the hCaptcha secret key set, nobody could sign in. Now both keys are needed."
+      },
+      "FIX_CALLBACK_COUNT": {
+        "TITLE": "Appointments count updates when a return is done",
+        "TEXT": "Finishing a return from the conversation header now updates the top bar count at once."
       }
     },
     "BY_UPDATE": "By update",

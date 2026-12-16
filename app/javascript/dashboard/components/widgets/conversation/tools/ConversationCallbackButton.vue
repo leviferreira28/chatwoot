@@ -22,7 +22,7 @@ const props = defineProps({
 });
 
 const { t } = useI18n();
-const { track } = useAppointments();
+const { track, dismiss } = useAppointments();
 const dialogRef = ref(null);
 const isSaving = ref(false);
 
@@ -46,9 +46,15 @@ onMounted(() => emitter.on(CONVERSATION_TOOL_EVENT, onTool));
 onUnmounted(() => emitter.off(CONVERSATION_TOOL_EVENT, onTool));
 
 const done = async () => {
+  const appointmentId = callback.value?.appointment_id;
   isSaving.value = true;
   try {
     await ConversationToolsAPI.clearCallback(props.conversation.id);
+    // The top bar's count and the warning card drop it right away, not only after F5
+    if (appointmentId) {
+      track({ id: appointmentId, status: 'done' });
+      dismiss(appointmentId);
+    }
     useAlert(t('CONVERSATION_CALLBACK.DONE'));
   } catch (error) {
     useAlert(t('CONVERSATION_CALLBACK.ERROR'));

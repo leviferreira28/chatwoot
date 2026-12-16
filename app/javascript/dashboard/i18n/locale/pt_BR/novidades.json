@@ -518,6 +518,10 @@
       "FIX_CAPTCHA_LOCKOUT": {
         "TITLE": "Login não trava mais com o \"Sou humano\" pela metade",
         "TEXT": "Com só a chave secreta do hCaptcha cadastrada, o login pedia o \"Sou humano\" sem mostrar o quadradinho e ninguém entrava. Agora ele só é exigido com as duas chaves."
+      },
+      "FIX_CALLBACK_COUNT": {
+        "TITLE": "Contador de agendamentos atualiza ao concluir o retorno",
+        "TEXT": "Ao concluir um retorno pelo botão no topo da conversa, o número no ícone de agendamentos da barra de cima só sumia depois de recarregar a página. Agora some na hora."
       }
     },
     "BY_UPDATE": "Por atualização",

@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'FIX_CALLBACK_COUNT',
+    area: 'SERVICE',
+    date: '2026-12-15',
+    kind: 'fix',
+  },
+  {
     key: 'FIX_CAPTCHA_LOCKOUT',
     area: 'SERVICE',
     date: '2026-12-15',
