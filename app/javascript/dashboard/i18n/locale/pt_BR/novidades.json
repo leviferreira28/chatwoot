@@ -553,7 +553,7 @@
       },
       "CREDENTIALS": {
         "TITLE": "Credenciais e IA: chaves num lugar só",
-        "TEXT": "Configurações › Credenciais guarda as chaves de API dos serviços de IA da conta (OpenAI, Groq, Anthropic ou compatível com OpenAI), com criptografia e botão Testar. Configurações › IA escolhe a credencial e o modelo de cada recurso de IA; sem isso, o recurso fica desligado. No Super Admin › Credenciais ficam as chaves globais, liberadas por conta. A chave da ElevenLabs passou para lá, e a chave da integração OpenAI do Chatwoot foi copiada para as credenciais da conta. Ao escolher o serviço e informar a chave, o campo de modelo lista todos os modelos que a conta pode usar, buscados no próprio serviço e marcados por tipo (texto, transcrição de áudio, voz, imagem); em Configurações › IA cada recurso mostra só os modelos do tipo que usa."
+        "TEXT": "Configurações › Credenciais guarda as chaves de API dos serviços de IA da conta (OpenAI, Groq, Anthropic ou compatível com OpenAI), com criptografia e botão Testar. Configurações › IA escolhe a credencial e o modelo de cada recurso de IA; sem isso, o recurso fica desligado. No Super Admin › Credenciais ficam as chaves globais, liberadas por conta. A chave da ElevenLabs passou para lá, e a chave da integração OpenAI do Chatwoot foi copiada para as credenciais da conta. Ao escolher o serviço e informar a chave, o campo de modelo lista todos os modelos que a conta pode usar, buscados no próprio serviço e marcados por tipo (texto, transcrição de áudio, voz, geração de imagem); em Configurações › IA cada recurso mostra só os modelos do tipo que usa."
       },
       "HUBSOFT_PHONE_SEARCH": {
         "TITLE": "Buscar cliente pelo telefone com um clique",

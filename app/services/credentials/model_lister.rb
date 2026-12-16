@@ -1,6 +1,7 @@
 # The models a credential may use, asked to the service itself with its key, each with its
 # kind, so every picker shows what it needs: text for the writing features, transcription,
-# speech or image for the ones that handle audio and pictures. Kinds come from the model
+# speech or image generation for the ones that make audio and pictures (text models of
+# OpenAI and Anthropic read images too). Kinds come from the model
 # names, as the services don't send them.
 class Credentials::ModelLister
   KINDS = [
