@@ -10,7 +10,6 @@ import {
   isAssistantEnabled,
   loadAssistantStatus,
 } from 'dashboard/composables/useAssistant';
-import AssistantAvatar from 'dashboard/components-next/assistant/AssistantAvatar.vue';
 
 // Icon rail between the messages and the side panel, one icon per panel tab
 const { tabs, activeTab, isPanelOpen, selectTab } = useConversationSideTabs();
@@ -67,7 +66,7 @@ const hasAlert = key =>
       :aria-pressed="isAssistantColumnOpen"
       @click="toggleAssistant"
     >
-      <AssistantAvatar size="size-6" />
+      <span class="block size-5 i-lucide-sparkles" />
       <span class="truncate max-w-full">
         {{ assistantProfile.name || $t('ASSISTANT.TITLE') }}
       </span>

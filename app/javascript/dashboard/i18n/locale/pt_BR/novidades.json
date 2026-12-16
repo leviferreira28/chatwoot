@@ -593,7 +593,7 @@
       },
       "ASSISTANT_MASCOT": {
         "TITLE": "K-Zé, o assistente com a cara da KzNet",
-        "TEXT": "O assistente agora tem o mascote da KzNet: nome e imagem definidos em Configurações › IA › Assistente do atendente. Na conversa ele abre numa coluna própria à direita (botão com o mascote na barra lateral), sem fechar o painel do cliente ou do HubSoft, e conversa como um colega: mensagens com a foto dele, sugestões prontas, nova conversa e expandir. O botão ✨ da caixa de resposta (Sugerir resposta, Resumir e Perguntar) agora chama o assistente da KzNet."
+        "TEXT": "O assistente agora tem o mascote da KzNet: nome e imagem definidos em Configurações › IA › Assistente do atendente. O mascote aparece grande na tela de boas-vindas e depois acima da caixa de mensagem, flutuando, se mexendo enquanto pensa e pulando quando responde. Na conversa o assistente abre numa coluna própria à direita (botão ✨ na barra lateral), sem fechar o painel do cliente ou do HubSoft. O botão ✨ da caixa de resposta (Sugerir resposta, Resumir e Perguntar) agora chama o assistente da KzNet."
       },
       "FIX_ASSISTANT_REASONING": {
         "TITLE": "Assistente com modelos de raciocínio da OpenAI",

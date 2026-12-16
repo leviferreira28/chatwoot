@@ -593,7 +593,7 @@
       },
       "ASSISTANT_MASCOT": {
         "TITLE": "Assistant mascot",
-        "TEXT": "The assistant has a name and picture, opens in its own column beside the conversation, and the reply box ✨ menu now asks it."
+        "TEXT": "The assistant has an animated mascot, opens in its own column, and the reply box ✨ menu asks it."
       },
       "FIX_ASSISTANT_REASONING": {
         "TITLE": "Assistant with OpenAI reasoning models",

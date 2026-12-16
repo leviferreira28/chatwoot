@@ -14,7 +14,6 @@ import {
   isAssistantEnabled,
   loadAssistantStatus,
 } from 'dashboard/composables/useAssistant';
-import AssistantAvatar from 'dashboard/components-next/assistant/AssistantAvatar.vue';
 import { setInternalChatUnread } from 'dashboard/helper/AudioAlerts/faviconHelper';
 import {
   askInternalChatNoticePermission,
@@ -225,7 +224,7 @@ const toggleChat = () => {
       :aria-label="$t('ASSISTANT.TITLE')"
       @click="isAssistantOpen = !isAssistantOpen"
     >
-      <AssistantAvatar size="size-6" />
+      <span class="i-lucide-sparkles size-[1.125rem]" />
     </button>
 
     <NotificationBell />

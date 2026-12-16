@@ -11,7 +11,7 @@ import {
   queuedQuestion,
 } from 'dashboard/composables/useAssistant';
 import Button from 'dashboard/components-next/button/Button.vue';
-import AssistantAvatar from './AssistantAvatar.vue';
+import AssistantMascot from './AssistantMascot.vue';
 
 // The agent's chat with the assistant: questions, answers, and the actions it wants to take,
 // which only run after Confirmar. Inside a conversation it knows the conversation and its
@@ -29,6 +29,12 @@ const assistantName = computed(
 );
 
 const session = computed(() => assistantSession(props.conversationId));
+// Answers so far, so the mascot hops on each new one
+const answerCount = computed(
+  () =>
+    session.value.messages.filter(message => message.role === 'assistant')
+      .length
+);
 const draft = ref('');
 const listRef = ref(null);
 const runningActionId = ref(null);
@@ -160,7 +166,7 @@ const onKeydown = event => {
       class="flex items-center justify-between gap-2 px-3 py-2 border-b border-n-weak"
     >
       <span class="flex items-center gap-2 min-w-0 text-label text-n-slate-12">
-        <AssistantAvatar size="size-6" />
+        <span class="i-lucide-sparkles size-4 text-n-iris-11 shrink-0" />
         <span class="truncate">{{ assistantName }}</span>
       </span>
       <div class="flex items-center gap-0.5">
@@ -202,7 +208,11 @@ const onKeydown = event => {
         v-if="!session.messages.length"
         class="flex flex-col items-center gap-2 px-2 pt-6 text-center"
       >
-        <AssistantAvatar size="size-28" />
+        <AssistantMascot
+          size="size-32"
+          :is-thinking="session.isLoading"
+          :answer-count="answerCount"
+        />
         <span class="text-heading-3 text-n-slate-12">
           {{ $t('ASSISTANT.WELCOME', { name: assistantName }) }}
         </span>
@@ -221,7 +231,6 @@ const onKeydown = event => {
         class="flex gap-2 max-w-[92%]"
         :class="message.role === 'user' ? 'self-end' : 'self-start'"
       >
-        <AssistantAvatar v-if="message.role !== 'user'" size="size-7 mt-0.5" />
         <div
           class="flex flex-col gap-1 min-w-0"
           :class="{ 'items-end': message.role === 'user' }"
@@ -254,7 +263,7 @@ const onKeydown = event => {
       <div
         v-for="action in session.pending"
         :key="action.id"
-        class="flex flex-col gap-2 p-3 ms-9 rounded-xl bg-n-amber-2 outline outline-1 -outline-offset-1 outline-n-amber-6"
+        class="flex flex-col gap-2 p-3 rounded-xl bg-n-amber-2 outline outline-1 -outline-offset-1 outline-n-amber-6"
       >
         <span class="flex items-center gap-1.5 text-label text-n-amber-12">
           <span class="i-lucide-shield-check size-4" />
@@ -291,7 +300,6 @@ const onKeydown = event => {
       </div>
 
       <div v-if="session.isLoading" class="flex items-center gap-2 self-start">
-        <AssistantAvatar size="size-7" />
         <span
           class="flex items-center gap-1.5 px-3 py-2 rounded-2xl rounded-ss-md bg-n-alpha-2 text-label-small text-n-slate-11"
         >
@@ -302,6 +310,12 @@ const onKeydown = event => {
     </div>
 
     <div class="flex flex-col gap-2 p-3">
+      <AssistantMascot
+        v-if="session.messages.length"
+        size="size-14"
+        :is-thinking="session.isLoading"
+        :answer-count="answerCount"
+      />
       <div
         v-if="!session.messages.length"
         class="flex flex-col items-start gap-1.5"
