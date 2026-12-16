@@ -3,6 +3,14 @@
 # Each AI feature of an account names the credential and model it uses.
 class CreateCredentials < ActiveRecord::Migration[7.1]
   def change
+    create_credentials
+    create_credential_accounts
+    create_ai_feature_settings
+  end
+
+  private
+
+  def create_credentials
     create_table :credentials do |t|
       t.references :account, null: true, index: true
       t.string :name, null: false
@@ -13,14 +21,18 @@ class CreateCredentials < ActiveRecord::Migration[7.1]
       t.jsonb :settings, null: false, default: {}
       t.timestamps
     end
+  end
 
+  def create_credential_accounts
     create_table :credential_accounts do |t|
       t.references :credential, null: false, index: false
       t.references :account, null: false, index: true
       t.timestamps
     end
     add_index :credential_accounts, [:credential_id, :account_id], unique: true
+  end
 
+  def create_ai_feature_settings
     create_table :ai_feature_settings do |t|
       t.references :account, null: false, index: false
       t.string :feature, null: false

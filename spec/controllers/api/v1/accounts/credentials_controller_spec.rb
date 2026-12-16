@@ -79,8 +79,8 @@ RSpec.describe 'Credentials API', type: :request do
       expect(response).to have_http_status(:unprocessable_entity)
 
       get features, headers: admin.create_new_auth_token, as: :json
-      expect(response.parsed_body['payload']).to include({ 'feature' => 'template_writer', 'credential_id' => own.id,
-                                                            'model' => 'llama-3.3-70b-versatile' })
+      linked = { 'feature' => 'template_writer', 'credential_id' => own.id, 'model' => 'llama-3.3-70b-versatile' }
+      expect(response.parsed_body['payload']).to include(linked)
     end
   end
 end

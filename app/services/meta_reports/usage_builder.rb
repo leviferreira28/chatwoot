@@ -15,19 +15,26 @@ class MetaReports::UsageBuilder
     {
       inboxes: official_inboxes.map { |inbox| { id: inbox.id, name: inbox.name } },
       rates: { effective_on: Whatsapp::MetaRates::EFFECTIVE_ON, usd: Whatsapp::MetaRates::BRAZIL_USD },
-      linked: linked_count(counts),
-      official: official_counts(counts),
-      failed: failed_counts,
-      daily: daily,
-      cost_usd: (template_cost(counts) + service_quota.official_cost).round(4),
-      saving_usd: service_quota.saving.round(4),
-      free_service_per_number: Whatsapp::MetaRates::FREE_SERVICE_PER_NUMBER,
-      meta: MetaReports::MetaPricingFetcher.new(channels: official_inboxes.map(&:channel), since: since, until: self.until,
-                                                time_zone: time_zone).perform
+      linked: linked_count(counts), official: official_counts(counts), failed: failed_counts, daily: daily,
+      **money(counts),
+      meta: meta_numbers
     }
   end
 
   private
+
+  # Estimated cost at Meta and the hybrid mode's saving, after each number's free tier
+  def money(counts)
+    {
+      cost_usd: (template_cost(counts) + service_quota.official_cost).round(4),
+      saving_usd: service_quota.saving.round(4),
+      free_service_per_number: Whatsapp::MetaRates::FREE_SERVICE_PER_NUMBER
+    }
+  end
+
+  def meta_numbers
+    MetaReports::MetaPricingFetcher.new(channels: official_inboxes.map(&:channel), since: since, until: self.until, time_zone: time_zone).perform
+  end
 
   # Service messages per number and calendar month, linked or official
   def service_quota
