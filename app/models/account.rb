@@ -160,10 +160,11 @@ class Account < ApplicationRecord
     super.presence || ENV.fetch('MAILER_SENDER_EMAIL') { GlobalConfig.get('MAILER_SUPPORT_EMAIL')['MAILER_SUPPORT_EMAIL'] }
   end
 
+  # KzNet: the account's plan sets them when it has one (AccountKzPlan)
   def usage_limits
     {
-      agents: ChatwootApp.max_limit.to_i,
-      inboxes: ChatwootApp.max_limit.to_i
+      agents: kz_plan&.agents_limit || ChatwootApp.max_limit.to_i,
+      inboxes: kz_plan&.inbox_limit('total') || ChatwootApp.max_limit.to_i
     }
   end
 

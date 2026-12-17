@@ -1010,7 +1010,11 @@ Rails.application.routes.draw do
         post :reset_cache, on: :member
         # KzNet: enters the account as support, after the two-factor code
         post :support_access, on: :member
+        # KzNet: puts the account on a plan (Super Admin › Planos)
+        post :apply_plan, on: :member
       end
+      # KzNet: plans for the tenants
+      resources :kz_plans, except: [:show]
       resources :users, only: [:index, :new, :create, :show, :edit, :update, :destroy] do
         delete :avatar, on: :member, action: :destroy_avatar
         post :resend_confirmation, on: :member

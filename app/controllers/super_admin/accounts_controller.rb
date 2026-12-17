@@ -66,6 +66,13 @@ class SuperAdmin::AccountsController < SuperAdmin::ApplicationController
     redirect_to current_super_admin.generate_sso_link, status: :see_other, allow_other_host: true
   end
 
+  # Puts the account on a plan: its limits apply and its features are switched on or off
+  def apply_plan
+    plan = KzPlan.find(params.require(:kz_plan_id))
+    requested_resource.apply_kz_plan!(plan)
+    redirect_to [namespace, requested_resource], notice: I18n.t('super_admin.kz_plans.applied', name: plan.name)
+  end
+
   def seed
     Internal::SeedAccountJob.perform_later(requested_resource)
     # rubocop:disable Rails/I18nLocaleTexts

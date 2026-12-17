@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_17_164348) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_17_171908) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -152,6 +152,9 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_17_164348) do
     t.jsonb "internal_attributes", default: {}, null: false
     t.jsonb "settings", default: {}
     t.bigint "feature_flags_ext_1", default: 0, null: false
+    t.bigint "kz_plan_id"
+    t.datetime "trial_ends_at"
+    t.index ["kz_plan_id"], name: "index_accounts_on_kz_plan_id"
     t.index ["status"], name: "index_accounts_on_status"
   end
 
@@ -1806,6 +1809,21 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_17_164348) do
     t.index "to_tsvector('portuguese'::regconfig, content)", name: "index_knowledge_chunks_on_content_search", using: :gin
     t.index ["account_id"], name: "index_knowledge_chunks_on_account_id"
     t.index ["knowledge_article_id"], name: "index_knowledge_chunks_on_knowledge_article_id"
+  end
+
+  create_table "kz_plans", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "description"
+    t.integer "price_cents", default: 0, null: false
+    t.integer "trial_days", default: 0, null: false
+    t.integer "agents_limit"
+    t.jsonb "inbox_limits", default: {}, null: false
+    t.jsonb "features", default: [], null: false
+    t.boolean "visible", default: false, null: false
+    t.boolean "highlighted", default: false, null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "labels", force: :cascade do |t|

@@ -5,6 +5,8 @@ module AccountKznet
   included do
     # Changes to the account settings go to the audit (Auditoria)
     include KzAuditable
+    # The tenant's plan: agents and channels it allows and the features it includes
+    include AccountKzPlan
     kz_audited screen: 'account', label: :name, account: :id, on: %i[create update],
                fields: { only: %w[name locale domain support_email auto_resolve_duration settings] }
 

@@ -1,0 +1,44 @@
+<% content_for(:title) { t("super_admin.kz_plans.title") } %>
+<%= render "page_header", title: t("super_admin.kz_plans.title"), description: t("super_admin.kz_plans.description") do %>
+  <%= render "button", label: t("super_admin.kz_plans.new"), icon: "i-lucide-plus", url: new_super_admin_kz_plan_path %>
+<% end %>
+
+<div class="overflow-x-auto rounded-xl border border-n-weak bg-n-solid-1">
+  <table class="w-full text-body-main">
+    <thead class="text-start text-label-small text-n-slate-11">
+      <tr class="border-b border-n-weak">
+        <% %w[name price trial agents channels visible accounts].each do |column| %>
+          <th class="px-4 py-2.5 text-start font-medium"><%= t("super_admin.kz_plans.columns.#{column}") %></th>
+        <% end %>
+        <th class="px-4 py-2.5"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-n-weak">
+      <% if @plans.empty? %>
+        <tr><td colspan="8" class="px-4 py-6 text-center text-n-slate-11"><%= t("super_admin.kz_plans.empty") %></td></tr>
+      <% end %>
+      <% @plans.each do |plan| %>
+        <tr>
+          <td class="px-4 py-2.5">
+            <span class="font-medium text-n-slate-12"><%= plan.name %></span>
+            <% if plan.highlighted %><span class="ms-2 rounded-full bg-n-amber-3 px-2 py-0.5 text-label-small text-n-amber-11"><%= t("super_admin.kz_plans.popular") %></span><% end %>
+          </td>
+          <td class="px-4 py-2.5 tabular-nums"><%= number_to_currency(plan.price, unit: "R$ ", separator: ",", delimiter: ".") %></td>
+          <td class="px-4 py-2.5 tabular-nums"><%= plan.trial_days.positive? ? t("super_admin.kz_plans.days", count: plan.trial_days) : "–" %></td>
+          <td class="px-4 py-2.5 tabular-nums"><%= plan.agents_limit || "∞" %></td>
+          <td class="px-4 py-2.5 tabular-nums"><%= plan.inbox_limit("total") || "∞" %></td>
+          <td class="px-4 py-2.5"><%= plan.visible ? t("super_admin.kz_plans.answer_yes") : t("super_admin.kz_plans.answer_no") %></td>
+          <td class="px-4 py-2.5 tabular-nums"><%= @accounts_by_plan.fetch(plan.id, 0) %></td>
+          <td class="px-4 py-2.5">
+            <div class="flex justify-end gap-2">
+              <%= render "button", label: t("administrate.actions.edit"), variant: :secondary, url: edit_super_admin_kz_plan_path(plan) %>
+              <%= button_to t("administrate.actions.destroy"), super_admin_kz_plan_path(plan), method: :delete,
+                            class: "inline-flex h-9 items-center rounded-lg border border-n-ruby-6 bg-n-solid-1 px-3.5 text-button text-n-ruby-11 hover:bg-n-ruby-3",
+                            form: { onsubmit: "return confirm('#{j t('super_admin.kz_plans.confirm_delete', name: plan.name)}')" } %>
+            </div>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

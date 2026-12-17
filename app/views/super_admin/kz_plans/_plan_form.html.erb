@@ -1,0 +1,87 @@
+<%# locals: (plan:) -%>
+<%
+  row = "grid gap-x-8 gap-y-1.5 px-5 py-4 sm:grid-cols-[16rem_minmax(0,1fr)]"
+  label = "text-label text-n-slate-12 sm:pt-1.5"
+  hint = "mt-0.5 max-w-xl text-label-small text-n-slate-11"
+  url = plan.persisted? ? super_admin_kz_plan_path(plan) : super_admin_kz_plans_path
+%>
+<%= form_with model: plan, url: url, scope: :kz_plan, method: (plan.persisted? ? :patch : :post) do |form| %>
+  <div class="rounded-xl border border-n-weak bg-n-solid-1 divide-y divide-n-weak">
+    <div class="<%= row %>">
+      <%= form.label :name, t("super_admin.kz_plans.fields.name"), class: label %>
+      <%= form.text_field :name, maxlength: 60, required: true, class: ui(:input) %>
+    </div>
+    <div class="<%= row %>">
+      <div class="<%= label %>">
+        <%= form.label :description, t("super_admin.kz_plans.fields.description") %>
+        <p class="<%= hint %>"><%= t("super_admin.kz_plans.fields.description_hint") %></p>
+      </div>
+      <%= form.text_field :description, maxlength: 300, class: ui(:input) %>
+    </div>
+    <div class="<%= row %>">
+      <%= form.label :price, t("super_admin.kz_plans.fields.price"), class: label %>
+      <%= form.text_field :price, value: format("%.2f", plan.price).tr(".", ","), inputmode: "decimal", class: ui(:input, "max-w-40") %>
+    </div>
+    <div class="<%= row %>">
+      <div class="<%= label %>">
+        <%= form.label :trial_days, t("super_admin.kz_plans.fields.trial_days") %>
+        <p class="<%= hint %>"><%= t("super_admin.kz_plans.fields.trial_days_hint") %></p>
+      </div>
+      <%= form.number_field :trial_days, min: 0, max: KzPlan::MAX_TRIAL_DAYS, class: ui(:input, "max-w-40") %>
+    </div>
+    <div class="<%= row %>">
+      <div class="<%= label %>">
+        <%= form.label :agents_limit, t("super_admin.kz_plans.fields.agents_limit") %>
+        <p class="<%= hint %>"><%= t("super_admin.kz_plans.fields.blank_unlimited") %></p>
+      </div>
+      <%= form.number_field :agents_limit, min: 1, class: ui(:input, "max-w-40") %>
+    </div>
+    <div class="<%= row %>">
+      <div class="<%= label %>">
+        <span><%= t("super_admin.kz_plans.fields.inbox_limits") %></span>
+        <p class="<%= hint %>"><%= t("super_admin.kz_plans.fields.inbox_limits_hint") %></p>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-3">
+        <% KzPlan::INBOX_LIMIT_KEYS.each do |key| %>
+          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+            <%= t("super_admin.kz_plans.inbox_kinds.#{key}") %>
+            <%= number_field_tag "kz_plan[inbox_limits][#{key}]", plan.inbox_limits[key], min: 0, class: ui(:input) %>
+          </label>
+        <% end %>
+      </div>
+    </div>
+    <div class="<%= row %>">
+      <div class="<%= label %>">
+        <span><%= t("super_admin.kz_plans.fields.features") %></span>
+        <p class="<%= hint %>"><%= t("super_admin.kz_plans.fields.features_hint") %></p>
+      </div>
+      <div class="grid gap-2 sm:grid-cols-2">
+        <%= hidden_field_tag "kz_plan[features][]", "" %>
+        <% KzPlan.selectable_features.sort_by { |feature| feature["display_name"] }.each do |feature| %>
+          <label class="flex items-center gap-2 text-body-main">
+            <%= check_box_tag "kz_plan[features][]", feature["name"], plan.features.include?(feature["name"]), id: "feature_#{feature['name']}", class: ui(:checkbox) %>
+            <%= feature["display_name"] %>
+          </label>
+        <% end %>
+      </div>
+    </div>
+    <div class="<%= row %>">
+      <div class="<%= label %>">
+        <span><%= t("super_admin.kz_plans.fields.showcase") %></span>
+        <p class="<%= hint %>"><%= t("super_admin.kz_plans.fields.showcase_hint") %></p>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label class="flex items-center gap-2 text-body-main"><%= form.check_box :visible, class: ui(:checkbox) %><%= t("super_admin.kz_plans.fields.visible") %></label>
+        <label class="flex items-center gap-2 text-body-main"><%= form.check_box :highlighted, class: ui(:checkbox) %><%= t("super_admin.kz_plans.fields.highlighted") %></label>
+        <label class="flex items-center gap-2 text-label-small text-n-slate-11">
+          <%= t("super_admin.kz_plans.fields.position") %>
+          <%= form.number_field :position, class: ui(:input, "max-w-24") %>
+        </label>
+      </div>
+    </div>
+    <div class="sticky bottom-0 z-10 flex flex-wrap items-center gap-2 rounded-b-xl bg-n-solid-1 px-5 py-3" data-form-actions>
+      <%= render "button", label: t("super_admin.actions.save_changes"), submit: form %>
+      <%= render "button", label: t("super_admin.kz_plans.back"), variant: :secondary, url: super_admin_kz_plans_path %>
+    </div>
+  </div>
+<% end %>

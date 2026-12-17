@@ -13,6 +13,9 @@ module InboxKznet
 
     has_one :whatsapp_qr_connection, dependent: :destroy
 
+    # The account's plan limits how many channels of each kind it has (AccountKzPlan)
+    before_create :ensure_plan_allows_channel
+
     # Inactivated by an administrator (Inboxes::ActivationService): no sending, history stays
     scope :inactive, -> { where.not(inactive_at: nil) }
     # Official WhatsApp inboxes that send through this one in hybrid mode; they fall back to
@@ -45,5 +48,11 @@ module InboxKznet
     account.inboxes.where(inactive_at: nil).where.not(id: id)
            .includes(:channel, :whatsapp_qr_connection, :hybrid_whatsapp_channels)
            .select { |inbox| inbox.hybrid_whatsapp_channels.empty? && inbox.whatsapp_line == line }
+  end
+
+  private
+
+  def ensure_plan_allows_channel
+    raise CustomExceptions::Inbox::PlanLimitExceeded.new({}) if account.inbox_limit_reached?(channel_type)
   end
 end

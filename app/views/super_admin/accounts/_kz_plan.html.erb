@@ -1,0 +1,38 @@
+<%# locals: (page:) -%>
+<%# KzNet: the account's plan and how much of it is in use %>
+<%
+  account = page.resource
+  plan = account.kz_plan
+  limits = plan ? [["agents", account.plan_agents_count, plan.agents_limit]] : []
+  if plan
+    limits << ["total", account.inboxes.count, plan.inbox_limit("total")]
+    KzPlan::INBOX_KINDS.each do |kind, types|
+      limits << [kind, account.inboxes.where(channel_type: types).count, plan.inbox_limit(kind)]
+    end
+  end
+%>
+<div class="rounded-xl border border-n-weak bg-n-solid-1 p-4 space-y-4">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div class="min-w-0">
+      <h2 class="text-heading-3"><%= t("super_admin.kz_plans.account_title") %></h2>
+      <p class="text-body-main text-n-slate-11">
+        <%= plan ? t("super_admin.kz_plans.account_current", name: plan.name) : t("super_admin.kz_plans.account_none") %>
+        <% if account.trial_ends_at %>· <%= t("super_admin.kz_plans.trial_until", date: l(account.trial_ends_at.to_date)) %><% end %>
+      </p>
+    </div>
+    <%= form_with(url: apply_plan_super_admin_account_path(account), method: :post, html: { class: "flex items-end gap-2" }) do %>
+      <%= select_tag :kz_plan_id, options_from_collection_for_select(KzPlan.ordered, :id, :name, plan&.id), required: true, class: ui(:select, "w-56") %>
+      <%= render "button", label: t("super_admin.kz_plans.apply"), variant: :secondary, type: "submit" %>
+    <% end %>
+  </div>
+  <% if limits.any? %>
+    <dl class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <% limits.each do |key, used, limit| %>
+        <div class="rounded-lg bg-n-alpha-1 px-3 py-2">
+          <dt class="text-label-small text-n-slate-11"><%= key == "agents" ? t("super_admin.kz_plans.fields.agents_limit") : t("super_admin.kz_plans.inbox_kinds.#{key}") %></dt>
+          <dd class="<%= class_names('text-heading-3 tabular-nums', 'text-n-ruby-11': limit && used >= limit) %>"><%= used %> / <%= limit || "∞" %></dd>
+        </div>
+      <% end %>
+    </dl>
+  <% end %>
+</div>

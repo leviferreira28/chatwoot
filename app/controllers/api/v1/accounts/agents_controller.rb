@@ -19,8 +19,8 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
 
     @agent = builder.perform
     assign_permission_group if new_agent_params.key?(:permission_group_id)
-  rescue AgentBuilder::LimitExceededError => e
-    render_payment_required(e.message)
+  rescue AgentBuilder::LimitExceededError
+    render_payment_required(I18n.t('kz_plans.errors.agents_limit'))
   end
 
   def update
@@ -42,8 +42,8 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
     # onboarding_step key in present in Current account custom attributes, since this is a one time operation
     clear_onboarding_step
     head :ok
-  rescue AgentBuilder::LimitExceededError => e
-    render_payment_required(e.message)
+  rescue AgentBuilder::LimitExceededError
+    render_payment_required(I18n.t('kz_plans.errors.agents_limit'))
   end
 
   private
@@ -123,7 +123,7 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
   end
 
   def available_agent_count
-    Current.account.usage_limits[:agents] - Current.account.account_users.count
+    Current.account.usage_limits[:agents] - Current.account.plan_agents_count
   end
 
   def delete_user_record(agent)
