@@ -1,0 +1,14 @@
+{
+  "LOGIN_BRAND": {
+    "TITLE_START": "KzNet",
+    "TITLE_BRAND": "service",
+    "TITLE_END": "in one place",
+    "SUBTITLE": "WhatsApp, phone, HubSoft and K-Zé together.",
+    "CHANNELS": {
+      "WHATSAPP": "WhatsApp",
+      "PHONE": "Phone",
+      "HUBSOFT": "HubSoft",
+      "ASSISTANT": "K-Zé"
+    }
+  }
+}

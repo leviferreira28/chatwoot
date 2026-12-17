@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'LOGIN_KZNET', area: 'SERVICE', date: '2026-12-17', kind: 'feature' },
   {
     key: 'WHATSAPP_QR_LOST',
     area: 'WHATSAPP',

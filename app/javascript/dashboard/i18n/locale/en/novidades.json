@@ -626,6 +626,10 @@
       "WHATSAPP_QR_LOST": {
         "TITLE": "Warning when WhatsApp disconnects",
         "TEXT": "A red banner, a notice and an e-mail warn when a WhatsApp QR session drops, with a Reconnect button using the pairing code."
+      },
+      "LOGIN_KZNET": {
+        "TITLE": "New sign-in page",
+        "TEXT": "The sign-in page has the KzNet look, with the official logo and K-Zé."
       }
     },
     "BY_UPDATE": "By update",
