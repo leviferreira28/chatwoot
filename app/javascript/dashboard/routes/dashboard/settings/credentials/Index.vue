@@ -127,7 +127,11 @@ const save = async () => {
     useAlert(t('CREDENTIALS.SAVED'));
     load();
   } catch (error) {
-    useAlert(error?.response?.data?.message || t('CREDENTIALS.ERROR'));
+    useAlert(
+      error?.response?.data?.error ||
+        error?.response?.data?.message ||
+        t('CREDENTIALS.ERROR')
+    );
   } finally {
     isSaving.value = false;
   }

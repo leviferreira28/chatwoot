@@ -42,7 +42,7 @@ RSpec.describe 'Template submissions API', type: :request do
     post url, params: { inbox_id: inbox.id, form: form.merge(body: 'Olá, sua fatura vence em {{1}}') },
               headers: admin.create_new_auth_token, as: :json
     expect(response).to have_http_status(:unprocessable_entity)
-    expect(response.parsed_body['message']).to include('fim do texto').or include('end of the text')
+    expect(response.parsed_body['error']).to include('fim do texto').or include('end of the text')
     expect(a_request(:post, templates_url)).not_to have_been_made
 
     post url, params: { inbox_id: inbox.id, form: form }, headers: agent.create_new_auth_token, as: :json
@@ -56,7 +56,7 @@ RSpec.describe 'Template submissions API', type: :request do
 
     post url, params: { inbox_id: inbox.id, form: form }, headers: admin.create_new_auth_token, as: :json
 
-    expect(response.parsed_body['message']).to include('Já existe um modelo com esse nome')
+    expect(response.parsed_body['error']).to include('Já existe um modelo com esse nome')
     expect(account.template_submissions.count).to eq(0)
   end
 

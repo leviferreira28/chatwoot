@@ -89,7 +89,11 @@ const removeTemplate = async () => {
     panelRef.value?.close();
     emit('removed');
   } catch (error) {
-    useAlert(error?.response?.data?.message || t('TEMPLATE_EDITOR.ERROR'));
+    useAlert(
+      error?.response?.data?.error ||
+        error?.response?.data?.message ||
+        t('TEMPLATE_EDITOR.ERROR')
+    );
   } finally {
     isRemoving.value = false;
   }

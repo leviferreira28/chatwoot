@@ -130,7 +130,11 @@ const save = async row => {
       reloadAssistantStatus();
     }
   } catch (error) {
-    useAlert(error?.response?.data?.message || t('AI_FEATURES.ERROR'));
+    useAlert(
+      error?.response?.data?.error ||
+        error?.response?.data?.message ||
+        t('AI_FEATURES.ERROR')
+    );
   } finally {
     savingFeature.value = null;
   }
