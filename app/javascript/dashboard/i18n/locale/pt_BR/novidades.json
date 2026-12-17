@@ -642,6 +642,10 @@
       "LOGIN_MASCOT_STILL": {
         "TITLE": "K-Zé parado na tela de login",
         "TEXT": "Na tela de login o K-Zé agora fica fixo, sem flutuar nem seguir o mouse. No assistente ele continua animado."
+      },
+      "QR_LOGOUT_RECONNECT": {
+        "TITLE": "Desconectar e conectar de novo o WhatsApp por QR",
+        "TEXT": "Ao clicar em Desconectar, o KzChat agora apaga de vez as chaves da sessão. Antes, conectar logo em seguida reaproveitava a sessão antiga, que o WhatsApp já tinha removido: aparecia Conectado e, segundos depois, a faixa vermelha de desconexão. Agora o Conectar sempre pede um QR novo."
       }
     },
     "BY_UPDATE": "Por atualização",

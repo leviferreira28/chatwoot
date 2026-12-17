@@ -19,6 +19,8 @@ const MAX_MEDIA_BYTES = 64 * 1024 * 1024;
 const WEBHOOK_TIMEOUT_MS = 15000;
 const RECONNECT_DELAYS_MS = [2000, 5000, 15000, 30000];
 const PAIRING_READY_TIMEOUT_MS = 20000;
+// How long a logout waits for WhatsApp to close the session it removed
+const LOGOUT_WAIT_MS = 10000;
 
 if (!API_KEY || !DATABASE_URL) {
   console.error('API_KEY and DATABASE_URL are required');
@@ -168,6 +170,8 @@ const startSession = async id => {
   });
 
   client.on('connection', event => {
+    // A stopped session (logout, pause) must not report over the one that replaced it
+    if (sessions.get(id) !== session) return;
     if (event.status === 'open') {
       session.status = 'open';
       session.pairingReady = false;
@@ -223,6 +227,42 @@ const requireOpenSession = id => {
     throw error;
   }
   return session;
+};
+
+// Removes every key of a session from zapo's tables (rows of that session_id), and drops the
+// store's cached bundle, so the next connect asks for a new QR code
+const wipeStoredSession = async id => {
+  const { rows } = await pool.query(
+    `select table_name from information_schema.columns
+     where table_schema = current_schema() and column_name = 'session_id' and table_name like $1`,
+    [`${TABLE_PREFIX}%`]
+  );
+  for (const { table_name: table } of rows) {
+    await pool.query(`delete from "${table}" where session_id = $1`, [id]);
+  }
+  await store.session(id).destroy();
+  log('session keys wiped', { id });
+};
+
+const waitUntil = async (condition, timeoutMs) => {
+  const deadline = Date.now() + timeoutMs;
+  while (!condition() && Date.now() < deadline) {
+    await new Promise(resolve => setTimeout(resolve, 200));
+  }
+};
+
+// "Desconectar": asks WhatsApp to remove the device, gives it a moment to close the session,
+// then stops it and wipes its keys here too. The session's own logout handling runs after
+// that close and may be cut short by the stop; without the wipe a later connect would
+// resume a device WhatsApp already removed, and drop seconds after showing connected.
+const logoutSession = async id => {
+  const session = sessions.get(id);
+  if (session?.status === 'open') {
+    await session.client.logout().catch(error => log('logout request failed', { id, error: error.message }));
+    await waitUntil(() => session.status === 'logged_out', LOGOUT_WAIT_MS);
+  }
+  await stopSession(id);
+  await wipeStoredSession(id);
 };
 
 // The pairing screen is ready once WhatsApp offers a QR code or asks for pairing
@@ -304,9 +344,7 @@ const routes = [
   }],
 
   ['DELETE', /^\/instances\/([\w-]+)$/, async ({ params: [id] }) => {
-    const session = sessions.get(id);
-    if (session?.status === 'open') await session.client.logout().catch(() => undefined);
-    await stopSession(id);
+    await logoutSession(id);
     await pool.query(`delete from ${TABLE_PREFIX}gateway_instances where id = $1`, [id]);
     return { ok: true };
   }],
@@ -342,9 +380,7 @@ const routes = [
   }],
 
   ['POST', /^\/instances\/([\w-]+)\/logout$/, async ({ params: [id] }) => {
-    const session = sessions.get(id);
-    if (session?.status === 'open') await session.client.logout();
-    await stopSession(id);
+    await logoutSession(id);
     return { ok: true };
   }],
 

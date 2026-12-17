@@ -642,6 +642,10 @@
       "LOGIN_MASCOT_STILL": {
         "TITLE": "Still K-Zé on the sign-in page",
         "TEXT": "The mascot no longer moves on the sign-in page."
+      },
+      "QR_LOGOUT_RECONNECT": {
+        "TITLE": "Disconnect and reconnect a WhatsApp QR inbox",
+        "TEXT": "Disconnecting now wipes the session keys, so connecting again always asks for a new QR code."
       }
     },
     "BY_UPDATE": "By update",
