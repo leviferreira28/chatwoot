@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'PROTOCOL_IN_CARD',
+    area: 'SERVICE',
+    date: '2026-12-16',
+    kind: 'feature',
+  },
+  {
     key: 'HUBSOFT_NETWORK_TOOLS',
     area: 'HUBSOFT',
     date: '2026-12-16',

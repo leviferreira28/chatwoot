@@ -614,6 +614,10 @@
       "HUBSOFT_PACKAGES": {
         "TITLE": "Pacotes do serviço",
         "TEXT": "Na aba Cliente do HubSoft aparece a lista de pacotes do serviço (TV, apps e outros adicionais), com o valor de cada um."
+      },
+      "PROTOCOL_IN_CARD": {
+        "TITLE": "Protocolo no card Atendimento",
+        "TEXT": "O número do protocolo saiu do topo da conversa e foi para o card \"Atendimento\" da aba Contato: clique no número para copiar ou em Enviar para mandar ao cliente. O protocolo continua sendo enviado sozinho ao encerrar o atendimento."
       }
     },
     "BY_UPDATE": "Por atualização",

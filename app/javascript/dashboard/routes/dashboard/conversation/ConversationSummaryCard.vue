@@ -4,6 +4,7 @@ import { useMapGetter } from 'dashboard/composables/store';
 import { messageStamp } from 'shared/helpers/timeHelper';
 import ChannelIcon from 'dashboard/components-next/icon/ChannelIcon.vue';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
+import ConversationProtocol from 'dashboard/components-next/Conversation/ConversationProtocol.vue';
 
 const props = defineProps({
   conversation: { type: Object, required: true },
@@ -48,6 +49,8 @@ const labels = computed(() => {
         {{ $t('CONVERSATION_SIDEBAR.SUMMARY.STARTED') }}
       </span>
       <span class="text-n-slate-12 truncate">{{ startedAt }}</span>
+
+      <ConversationProtocol :chat="conversation" />
 
       <span class="text-n-slate-10">
         {{ $t('CONVERSATION_SIDEBAR.SUMMARY.CHANNEL') }}

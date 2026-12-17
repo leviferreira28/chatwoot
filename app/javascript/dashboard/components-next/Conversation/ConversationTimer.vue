@@ -1,23 +1,17 @@
 <script setup>
-import { computed, ref } from 'vue';
-import { useI18n } from 'vue-i18n';
+import { computed } from 'vue';
 import { useNow } from '@vueuse/core';
-import { useAlert } from 'dashboard/composables';
-import { useStore } from 'dashboard/composables/store';
-import { copyTextToClipboard } from 'shared/helpers/clipboard';
 import {
-  conversationProtocol,
   formatElapsed,
   whatsappWindowState,
   WINDOW_LEVELS,
 } from 'dashboard/helper/conversationTimer';
 import { MESSAGE_TYPE } from 'shared/constants/messages';
-import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 
-// Elapsed time since the conversation started, ticking every second, and its
-// protocol number, which the agent copies or sends to the customer after confirming. On official
-// WhatsApp channels it also counts down Meta's 24 hour window. The header shows the
-// elapsed time and the protocol; the reply box shows the window, where the agent writes.
+// Elapsed time since the conversation started, ticking every second. On official WhatsApp
+// channels it also counts down Meta's 24 hour window. The header shows the elapsed time; the
+// reply box shows the window, where the agent writes. The protocol number is in the
+// "Atendimento" card of the contact panel (ConversationProtocol).
 const props = defineProps({
   chat: {
     type: Object,
@@ -30,7 +24,6 @@ const props = defineProps({
   },
 });
 
-const { t } = useI18n();
 const now = useNow({ interval: 1000 });
 
 const elapsed = computed(() =>
@@ -55,30 +48,6 @@ const windowEndsAt = computed(() => {
 const whatsappWindow = computed(() =>
   whatsappWindowState(windowEndsAt.value, now.value.getTime() / 1000)
 );
-
-const protocol = computed(() => conversationProtocol(props.chat));
-
-const copyProtocol = async () => {
-  await copyTextToClipboard(protocol.value);
-  useAlert(t('CONVERSATION_TIMER.PROTOCOL_COPIED'));
-};
-
-// Sends the protocol to the customer, after the agent confirms the text
-const store = useStore();
-const sendDialogRef = ref(null);
-const protocolMessage = computed(() =>
-  t('CONVERSATION_TIMER.PROTOCOL_MESSAGE', { protocol: protocol.value })
-);
-
-const sendProtocol = () => {
-  store.dispatch('createPendingMessageAndSend', {
-    conversationId: props.chat.id,
-    message: protocolMessage.value,
-    private: false,
-  });
-  sendDialogRef.value.close();
-  useAlert(t('CONVERSATION_TIMER.PROTOCOL_SENT'));
-};
 </script>
 
 <template>
@@ -108,42 +77,5 @@ const sendProtocol = () => {
       <span class="i-lucide-timer size-3.5 text-n-slate-11" />
       {{ elapsed }}
     </span>
-    <!-- One block: click the number to copy it, or send it to the customer -->
-    <div
-      v-if="protocol"
-      class="flex items-stretch rounded-lg outline outline-1 outline-n-weak"
-    >
-      <button
-        v-tooltip.bottom="$t('CONVERSATION_TIMER.COPY_PROTOCOL')"
-        type="button"
-        class="flex flex-col items-start px-2 py-0.5 leading-tight rounded-s-lg text-n-slate-11 cursor-copy hover:bg-n-alpha-3 hover:shadow-sm transition-colors"
-        @click="copyProtocol"
-      >
-        <span>{{ $t('CONVERSATION_TIMER.PROTOCOL') }}</span>
-        <span class="text-n-slate-12 tabular-nums">{{ protocol }}</span>
-      </button>
-      <button
-        v-tooltip.bottom="$t('CONVERSATION_TIMER.SEND_PROTOCOL_HINT')"
-        type="button"
-        class="flex items-center gap-1 px-2 border-s border-n-weak rounded-e-lg text-n-blue-11 hover:bg-n-blue-9/10 hover:shadow-sm transition-colors"
-        @click="sendDialogRef.open()"
-      >
-        <span class="i-lucide-send size-3.5" />
-        <span>{{ $t('CONVERSATION_TIMER.SEND_PROTOCOL') }}</span>
-      </button>
-    </div>
-    <Dialog
-      ref="sendDialogRef"
-      :title="$t('CONVERSATION_TIMER.SEND_PROTOCOL_TITLE')"
-      :description="$t('CONVERSATION_TIMER.SEND_PROTOCOL_DESCRIPTION')"
-      :confirm-button-label="$t('CONVERSATION_TIMER.SEND_PROTOCOL_CONFIRM')"
-      @confirm="sendProtocol"
-    >
-      <p
-        class="mb-0 px-3 py-2 rounded-lg bg-n-alpha-2 text-body-main text-n-slate-12 whitespace-pre-wrap"
-      >
-        {{ protocolMessage }}
-      </p>
-    </Dialog>
   </div>
 </template>

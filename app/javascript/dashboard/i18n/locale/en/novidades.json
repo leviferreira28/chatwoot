@@ -614,6 +614,10 @@
       "HUBSOFT_PACKAGES": {
         "TITLE": "Service packages",
         "TEXT": "The customer tab lists the service packages."
+      },
+      "PROTOCOL_IN_CARD": {
+        "TITLE": "Protocol in the conversation card",
+        "TEXT": "The protocol number moved to the conversation card in the contact tab."
       }
     },
     "BY_UPDATE": "By update",
