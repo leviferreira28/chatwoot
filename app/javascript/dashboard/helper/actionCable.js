@@ -45,6 +45,7 @@ class ActionCableConnector extends BaseActionCableConnector {
     this.events = {
       'monitor.updated': this.onMonitorUpdated,
       'appointment.due': this.onAppointmentDue,
+      'template.status_changed': this.onTemplateStatusChanged,
       'colleague_invitation.updated': this.onColleagueInvitation,
       ...Object.fromEntries(
         Object.values(INTERNAL_CHAT_EVENTS).map(eventName => [
@@ -102,6 +103,12 @@ class ActionCableConnector extends BaseActionCableConnector {
   onAppointmentDue = data => {
     if (!this.isAValidEvent(data)) return;
     emitter.emit(BUS_EVENTS.APPOINTMENT_DUE, data);
+  };
+
+  // Meta decided on a template this user created (Settings › Modelos)
+  onTemplateStatusChanged = data => {
+    if (!this.isAValidEvent(data)) return;
+    emitter.emit(BUS_EVENTS.TEMPLATE_STATUS_CHANGED, data);
   };
 
   onColleagueInvitation = data => {

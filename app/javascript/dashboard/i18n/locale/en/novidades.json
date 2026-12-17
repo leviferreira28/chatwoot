@@ -618,6 +618,10 @@
       "PROTOCOL_IN_CARD": {
         "TITLE": "Protocol in the conversation card",
         "TEXT": "The protocol number moved to the conversation card in the contact tab."
+      },
+      "TEMPLATE_CREATOR": {
+        "TITLE": "Create WhatsApp templates with AI",
+        "TEXT": "Administrators create official WhatsApp templates in Settings › Templates, with an AI draft, Meta approval tracking and deletion."
       }
     },
     "BY_UPDATE": "By update",

@@ -40,6 +40,7 @@ import AppointmentAlerts from 'dashboard/components-next/appointments/Appointmen
 import ColleagueInvitationAlerts from 'dashboard/components-next/colleagueInvitations/ColleagueInvitationAlerts.vue';
 import GuidedTour from 'dashboard/components-next/tour/GuidedTour.vue';
 import NovidadesNotice from 'dashboard/components-next/novidades/NovidadesNotice.vue';
+import TemplateStatusToast from 'dashboard/components-next/templates/TemplateStatusToast.vue';
 import { useRecentPages } from 'dashboard/composables/useRecentPages';
 
 import MobileSidebarLauncher from 'dashboard/components-next/sidebar/MobileSidebarLauncher.vue';
@@ -48,6 +49,7 @@ import { useCallsStore } from 'dashboard/stores/calls';
 export default {
   components: {
     NovidadesNotice,
+    TemplateStatusToast,
     NextSidebar,
     CommandBar,
     CommandBarV2,
@@ -215,6 +217,7 @@ export default {
           <AgentPauseOverlay />
           <GuidedTour />
           <NovidadesNotice />
+          <TemplateStatusToast />
           <Softphone />
           <CustomerCallDialog />
           <ReturnToQueueDialog />

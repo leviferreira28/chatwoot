@@ -1,0 +1,81 @@
+{
+  "TEMPLATE_EDITOR": {
+    "CREATE": "Create template",
+    "TITLE": "Create message template",
+    "SUBMIT": "Send for Meta approval",
+    "SUBMITTED": "Template sent to Meta",
+    "ERROR": "Could not finish",
+    "INBOX": "Inbox (official WhatsApp)",
+    "NAME": "Template name",
+    "NAME_PLACEHOLDER": "maintenance_notice",
+    "CATEGORY": "Category",
+    "LANGUAGE": "Language",
+    "CATEGORIES": {
+      "UTILITY": "Utility",
+      "MARKETING": "Marketing"
+    },
+    "CATEGORY_HELP": {
+      "UTILITY": "Utility: notices about something the customer has or asked for.",
+      "MARKETING": "Marketing: promotions and offers."
+    },
+    "HEADER": "Header (optional)",
+    "HEADER_FORMATS": {
+      "NONE": "No header",
+      "TEXT": "Text",
+      "IMAGE": "Image",
+      "VIDEO": "Video",
+      "DOCUMENT": "PDF"
+    },
+    "HEADER_TEXT": "Header text",
+    "HEADER_FILE_HELP": "Example file for Meta's review.",
+    "BODY": "Message text",
+    "BODY_PLACEHOLDER": "Hello {'{'}{'{'}1{'}'}{'}'}, ...",
+    "ADD_VARIABLE": "Variable",
+    "EXAMPLE_FOR": "Example for {'{'}{'{'}{n}{'}'}{'}'}",
+    "VARIABLES_HELP": "Fill an example for each variable.",
+    "FOOTER": "Footer (optional)",
+    "BUTTONS": "Buttons (optional)",
+    "BUTTON_TEXT": "Button text",
+    "URL_EXAMPLE": "Full example link",
+    "CODE_EXAMPLE": "Example code",
+    "COPY_CODE_LABEL": "Copy code",
+    "BUTTON_TYPES": {
+      "QUICK_REPLY": "Quick reply",
+      "URL": "Link",
+      "PHONE_NUMBER": "Call",
+      "COPY_CODE": "Copy code"
+    },
+    "PREVIEW": "How the customer sees it",
+    "PREVIEW_EMPTY": "The text shows here",
+    "REVIEW_NOTE": "Meta usually answers in minutes, sometimes up to 24 hours.",
+    "AI": {
+      "TITLE": "Write with AI",
+      "HELP": "Describe the goal and the AI drafts the template.",
+      "PLACEHOLDER": "E.g. network maintenance notice",
+      "WRITE": "Write with AI",
+      "FIX": "Fix with AI",
+      "REJECTED": "Rejected by Meta: {reason}"
+    },
+    "SUBMISSIONS": "Sent from KzChat",
+    "REASON": "Meta's reason: {reason}",
+    "NO_REASON": "no reason given",
+    "STATUSES": {
+      "PENDING": "In review",
+      "IN_APPEAL": "In appeal",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected",
+      "PAUSED": "Paused",
+      "DISABLED": "Disabled"
+    },
+    "DELETE": "Delete template",
+    "DELETE_CONFIRM": "Delete template \"{name}\" in Meta? This cannot be undone.",
+    "DELETED": "Template deleted",
+    "TOAST": {
+      "APPROVED": "Meta approved template \"{name}\".",
+      "REJECTED": "Meta rejected template \"{name}\".",
+      "CHANGED": "Template \"{name}\" changed to {status}."
+    },
+    "URL_PLACEHOLDER": "https://",
+    "PHONE_PLACEHOLDER": "+5571999999999"
+  }
+}

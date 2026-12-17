@@ -618,6 +618,10 @@
       "PROTOCOL_IN_CARD": {
         "TITLE": "Protocolo no card Atendimento",
         "TEXT": "O número do protocolo saiu do topo da conversa e foi para o card \"Atendimento\" da aba Contato: clique no número para copiar ou em Enviar para mandar ao cliente. O protocolo continua sendo enviado sozinho ao encerrar o atendimento."
+      },
+      "TEMPLATE_CREATOR": {
+        "TITLE": "Criar modelos do WhatsApp com IA",
+        "TEXT": "Em Configurações › Modelos, o administrador agora cria modelos (templates) do WhatsApp oficial sem sair do KzChat: cabeçalho de texto, imagem, vídeo ou PDF, texto com variáveis e exemplos, rodapé e botões (resposta rápida, link, ligar e copiar código), com prévia de como o cliente vê. O botão \"Escrever com IA\" monta o modelo dentro das regras da Meta a partir de uma descrição. Depois de enviado, o KzChat acompanha a análise da Meta e avisa quem criou quando for aprovado ou rejeitado; os rejeitados mostram o motivo e têm \"Corrigir com IA\". Também dá para excluir modelos no painel de detalhes."
       }
     },
     "BY_UPDATE": "Por atualização",

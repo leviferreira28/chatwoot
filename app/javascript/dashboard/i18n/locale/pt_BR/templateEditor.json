@@ -1,0 +1,81 @@
+{
+  "TEMPLATE_EDITOR": {
+    "CREATE": "Criar modelo",
+    "TITLE": "Criar modelo de mensagem",
+    "SUBMIT": "Enviar para aprovação da Meta",
+    "SUBMITTED": "Modelo enviado para a Meta. Você recebe um aviso quando ela aprovar ou rejeitar.",
+    "ERROR": "Não foi possível concluir",
+    "INBOX": "Caixa de entrada (WhatsApp oficial)",
+    "NAME": "Nome do modelo",
+    "NAME_PLACEHOLDER": "aviso_manutencao",
+    "CATEGORY": "Categoria",
+    "LANGUAGE": "Idioma",
+    "CATEGORIES": {
+      "UTILITY": "Utilidade",
+      "MARKETING": "Marketing"
+    },
+    "CATEGORY_HELP": {
+      "UTILITY": "Utilidade: avisos sobre algo que o cliente já tem ou pediu (fatura, manutenção, chamado, instalação). Sem promoção, senão a Meta muda para Marketing ou rejeita.",
+      "MARKETING": "Marketing: promoções, ofertas, novidades e convites. Custa mais por mensagem e o cliente pode optar por não receber."
+    },
+    "HEADER": "Cabeçalho (opcional)",
+    "HEADER_FORMATS": {
+      "NONE": "Sem cabeçalho",
+      "TEXT": "Texto",
+      "IMAGE": "Imagem",
+      "VIDEO": "Vídeo",
+      "DOCUMENT": "PDF"
+    },
+    "HEADER_TEXT": "Texto do cabeçalho (até 60 caracteres)",
+    "HEADER_FILE_HELP": "Arquivo de exemplo para a Meta avaliar: imagem JPG/PNG até 5 MB, vídeo MP4 até 16 MB ou PDF até 20 MB. Na hora de enviar ao cliente você escolhe o arquivo de verdade.",
+    "BODY": "Texto da mensagem",
+    "BODY_PLACEHOLDER": "Olá {'{'}{'{'}1{'}'}{'}'}, ...",
+    "ADD_VARIABLE": "Variável",
+    "EXAMPLE_FOR": "Exemplo para {'{'}{'{'}{n}{'}'}{'}'}",
+    "VARIABLES_HELP": "Preencha um exemplo realista para cada variável. Elas não podem ficar no começo nem no fim do texto.",
+    "FOOTER": "Rodapé (opcional, até 60 caracteres)",
+    "BUTTONS": "Botões (opcional)",
+    "BUTTON_TEXT": "Texto do botão",
+    "URL_EXAMPLE": "Link de exemplo completo",
+    "CODE_EXAMPLE": "Código de exemplo",
+    "COPY_CODE_LABEL": "Copiar código",
+    "BUTTON_TYPES": {
+      "QUICK_REPLY": "Resposta rápida",
+      "URL": "Link",
+      "PHONE_NUMBER": "Ligar",
+      "COPY_CODE": "Copiar código"
+    },
+    "PREVIEW": "Como o cliente vê",
+    "PREVIEW_EMPTY": "O texto aparece aqui",
+    "REVIEW_NOTE": "A Meta costuma responder em minutos, às vezes em até 24 horas.",
+    "AI": {
+      "TITLE": "Escrever com IA",
+      "HELP": "Descreva o objetivo do modelo e a IA monta tudo dentro das regras da Meta: categoria, variáveis com exemplos, botões. Você revisa antes de enviar. Usa a credencial de Configurações › IA › Criar modelos de mensagem.",
+      "PLACEHOLDER": "Ex.: aviso de manutenção na rede do bairro, com data e horário, e botão para ver o status",
+      "WRITE": "Escrever com IA",
+      "FIX": "Corrigir com IA",
+      "REJECTED": "Rejeitado pela Meta: {reason}"
+    },
+    "SUBMISSIONS": "Enviados pelo KzChat",
+    "REASON": "Motivo da Meta: {reason}",
+    "NO_REASON": "motivo não informado",
+    "STATUSES": {
+      "PENDING": "Em análise",
+      "IN_APPEAL": "Em recurso",
+      "APPROVED": "Aprovado",
+      "REJECTED": "Rejeitado",
+      "PAUSED": "Pausado",
+      "DISABLED": "Desativado"
+    },
+    "DELETE": "Excluir modelo",
+    "DELETE_CONFIRM": "Excluir o modelo \"{name}\" na Meta? Ele some de todas as línguas e não pode ser desfeito; um nome excluído só pode ser usado de novo depois de 30 dias.",
+    "DELETED": "Modelo excluído",
+    "TOAST": {
+      "APPROVED": "✅ A Meta aprovou o modelo \"{name}\". Ele já pode ser usado.",
+      "REJECTED": "❌ A Meta rejeitou o modelo \"{name}\". Veja o motivo e corrija em Configurações › Modelos.",
+      "CHANGED": "O modelo \"{name}\" mudou para {status}."
+    },
+    "URL_PLACEHOLDER": "https://",
+    "PHONE_PLACEHOLDER": "+5571999999999"
+  }
+}

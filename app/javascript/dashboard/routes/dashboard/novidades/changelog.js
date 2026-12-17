@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'TEMPLATE_CREATOR',
+    area: 'WHATSAPP',
+    date: '2026-12-17',
+    kind: 'feature',
+  },
+  {
     key: 'PROTOCOL_IN_CARD',
     area: 'SERVICE',
     date: '2026-12-16',

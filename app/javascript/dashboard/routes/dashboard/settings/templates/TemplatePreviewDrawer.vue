@@ -1,6 +1,8 @@
 <script setup>
 import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
+import { useAlert } from 'dashboard/composables';
+import TemplateSubmissionsAPI from 'dashboard/api/templateSubmissions';
 
 import Button from 'dashboard/components-next/button/Button.vue';
 import SidePanel from 'dashboard/components-next/side-panel/SidePanel.vue';
@@ -22,6 +24,7 @@ const props = defineProps({
     default: null,
   },
 });
+const emit = defineEmits(['removed']);
 
 const { t } = useI18n();
 const META_TEMPLATE_MANAGER_URL =
@@ -59,6 +62,39 @@ const statusLabel = computed(() =>
     ? t('WHATSAPP_TEMPLATE_MGMT.STATUSES.UNSUBMITTED')
     : formatTemplateLabel(props.template?.status)
 );
+// Deletes the template in Meta for every official WhatsApp inbox it is in (all its languages)
+const cloudInboxes = computed(() =>
+  (props.template?.inboxes || []).filter(
+    inbox => inbox.provider === 'whatsapp_cloud'
+  )
+);
+const isRemoving = ref(false);
+const removeTemplate = async () => {
+  // eslint-disable-next-line no-alert
+  const confirmed = window.confirm(
+    t('TEMPLATE_EDITOR.DELETE_CONFIRM', { name: props.template.name })
+  );
+  if (!confirmed) return;
+  isRemoving.value = true;
+  try {
+    await Promise.all(
+      cloudInboxes.value.map(inbox =>
+        TemplateSubmissionsAPI.remove({
+          inboxId: inbox.id,
+          name: props.template.name,
+        })
+      )
+    );
+    useAlert(t('TEMPLATE_EDITOR.DELETED'));
+    panelRef.value?.close();
+    emit('removed');
+  } catch (error) {
+    useAlert(error?.response?.data?.message || t('TEMPLATE_EDITOR.ERROR'));
+  } finally {
+    isRemoving.value = false;
+  }
+};
+
 const open = () => panelRef.value?.open();
 const close = () => panelRef.value?.close();
 
@@ -127,15 +163,32 @@ defineExpose({ open, close });
       </div>
     </div>
 
-    <template v-if="managementUrl" #footer>
-      <a :href="managementUrl" target="_blank" rel="noopener noreferrer">
+    <template v-if="managementUrl || cloudInboxes.length" #footer>
+      <div class="flex flex-col w-full gap-2">
+        <a
+          v-if="managementUrl"
+          :href="managementUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Button
+            class="w-full"
+            :label="managementLabel"
+            icon="i-lucide-external-link"
+            trailing-icon
+          />
+        </a>
         <Button
+          v-if="cloudInboxes.length"
           class="w-full"
-          :label="managementLabel"
-          icon="i-lucide-external-link"
-          trailing-icon
+          :label="$t('TEMPLATE_EDITOR.DELETE')"
+          icon="i-lucide-trash-2"
+          :is-loading="isRemoving"
+          ruby
+          faded
+          @click="removeTemplate"
         />
-      </a>
+      </div>
     </template>
   </SidePanel>
 </template>

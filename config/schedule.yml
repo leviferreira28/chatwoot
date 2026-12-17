@@ -135,3 +135,9 @@ colleague_invitations_expire_job:
   cron: '* * * * *'
   class: 'ColleagueInvitations::ExpireJob'
   queue: scheduled_jobs
+
+# KzNet: follows the templates created in KzChat while Meta reviews them, and warns the creator
+template_status_poll_job:
+  cron: '*/10 * * * *'
+  class: 'Whatsapp::TemplateStatusPollJob'
+  queue: scheduled_jobs

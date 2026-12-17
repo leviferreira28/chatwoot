@@ -16,6 +16,10 @@ import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import TemplateCard from './TemplateCard.vue';
 import TemplatePreviewDrawer from './TemplatePreviewDrawer.vue';
+import TemplateEditor from './TemplateEditor.vue';
+import TemplateSubmissions from './TemplateSubmissions.vue';
+import { useEmitter } from 'dashboard/composables/emitter';
+import { BUS_EVENTS } from 'shared/constants/busEvents';
 import {
   formatTemplateDate,
   formatTemplateLanguage,
@@ -324,6 +328,25 @@ const syncTemplates = async () => {
   isSyncing.value = false;
 };
 
+// "Criar modelo" (official WhatsApp only), and reopening a rejected one to correct it
+const editorRef = ref(null);
+const submissionsRef = ref(null);
+const hasCloudInbox = computed(() =>
+  inboxes.value.some(inbox => inbox.provider === 'whatsapp_cloud')
+);
+const openEditor = () => editorRef.value.open();
+const fixSubmission = item =>
+  editorRef.value.open({
+    draft: item.payload,
+    inbox: item.inbox_id,
+    reason: item.rejected_reason || t('TEMPLATE_EDITOR.NO_REASON'),
+  });
+const onSubmitted = () => {
+  submissionsRef.value?.load();
+  fetchTemplates();
+};
+useEmitter(BUS_EVENTS.TEMPLATE_STATUS_CHANGED, fetchTemplates);
+
 onActivated(fetchTemplates);
 onDeactivated(abortTemplateRequest);
 </script>
@@ -392,6 +415,13 @@ onDeactivated(abortTemplateRequest);
         </template>
         <template #actions>
           <Button
+            v-if="hasCloudInbox"
+            :label="$t('TEMPLATE_EDITOR.CREATE')"
+            icon="i-lucide-plus"
+            size="sm"
+            @click="openEditor"
+          />
+          <Button
             :label="$t('WHATSAPP_TEMPLATE_MGMT.SYNC_TEMPLATES')"
             icon="i-lucide-refresh-cw"
             color="slate"
@@ -405,6 +435,7 @@ onDeactivated(abortTemplateRequest);
     </template>
 
     <template #body>
+      <TemplateSubmissions ref="submissionsRef" @fix="fixSubmission" />
       <div
         v-if="!filteredTemplates.length"
         class="flex items-center justify-center p-8"
@@ -424,6 +455,11 @@ onDeactivated(abortTemplateRequest);
       </div>
     </template>
 
-    <TemplatePreviewDrawer ref="previewPanelRef" :template="selectedTemplate" />
+    <TemplatePreviewDrawer
+      ref="previewPanelRef"
+      :template="selectedTemplate"
+      @removed="fetchTemplates"
+    />
+    <TemplateEditor ref="editorRef" @submitted="onSubmitted" />
   </SettingsLayout>
 </template>

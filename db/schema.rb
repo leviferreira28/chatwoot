@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_16_224209) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_17_085125) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -2276,6 +2276,27 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_16_224209) do
     t.jsonb "distribution_config", default: {}, null: false
     t.index ["account_id"], name: "index_teams_on_account_id"
     t.index ["name", "account_id"], name: "index_teams_on_name_and_account_id", unique: true
+  end
+
+  create_table "template_submissions", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "inbox_id", null: false
+    t.bigint "user_id"
+    t.string "name", null: false
+    t.string "language", null: false
+    t.string "category", null: false
+    t.string "status", default: "PENDING", null: false
+    t.text "rejected_reason"
+    t.string "meta_template_id"
+    t.jsonb "payload", default: {}, null: false
+    t.datetime "status_checked_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_template_submissions_on_account_id"
+    t.index ["inbox_id", "name", "language"], name: "index_template_submissions_on_inbox_id_and_name_and_language"
+    t.index ["inbox_id"], name: "index_template_submissions_on_inbox_id"
+    t.index ["status"], name: "index_template_submissions_on_status"
+    t.index ["user_id"], name: "index_template_submissions_on_user_id"
   end
 
   create_table "user_sessions", force: :cascade do |t|

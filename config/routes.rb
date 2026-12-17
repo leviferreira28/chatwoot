@@ -276,6 +276,12 @@ Rails.application.routes.draw do
           resource :meta_report, only: [:show]
           resources :audit_entries, only: [:index]
           resources :permission_groups, only: [:index, :create, :update, :destroy]
+          resources :template_submissions, only: [:index, :create] do
+            collection do
+              post :draft
+              post :remove
+            end
+          end
           resources :credentials, only: [:index, :create, :update, :destroy] do
             post :test, on: :member
             get :models, on: :member
