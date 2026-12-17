@@ -1,0 +1,33 @@
+{
+  "KZ_PRICING": {
+    "TITLE": "KzChat plans",
+    "SUBTITLE": "Customer service on WhatsApp, Instagram, email and phone in one place.",
+    "EMPTY": "No plans available right now.",
+    "POPULAR": "Most popular",
+    "PER_MONTH": "/month",
+    "AGENTS": "Up to {count} agents",
+    "AGENTS_UNLIMITED": "Unlimited agents",
+    "CHANNELS": "Up to {count} channels",
+    "CHANNELS_UNLIMITED": "Unlimited channels",
+    "TRIAL": "{count} days free trial",
+    "START_TRIAL": "Start free trial",
+    "SUBSCRIBE": "Subscribe",
+    "HAVE_ACCOUNT": "I have an account: sign in"
+  },
+  "KZ_SIGNUP": {
+    "FULL_NAME": "Your name",
+    "FULL_NAME_PLACEHOLDER": "Full name",
+    "COMPANY": "Company",
+    "COMPANY_PLACEHOLDER": "Company name",
+    "DOCUMENT": "CPF or CNPJ",
+    "DOCUMENT_PLACEHOLDER": "000.000.000-00",
+    "DOCUMENT_ERROR": "Enter a CPF or CNPJ",
+    "PHONE": "Mobile",
+    "PHONE_PLACEHOLDER": "(75) 99999-9999",
+    "PHONE_ERROR": "Enter the mobile with area code",
+    "PLAN": "Plan",
+    "PLAN_PLACEHOLDER": "Pick a plan",
+    "PER_MONTH": "/month",
+    "REQUIRED": "Fill in this field"
+  }
+}

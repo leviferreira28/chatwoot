@@ -1,6 +1,8 @@
 json.settings resource.settings
 json.reporting_timezone ActiveSupport::TimeZone[resource.reporting_timezone].tzinfo.name if resource.reporting_timezone.present?
 json.created_at resource.created_at
+# KzNet: end of the free trial of the plan picked at sign-up (the account is suspended after it)
+json.trial_ends_at resource.trial_ends_at&.to_i
 if resource.custom_attributes.present?
   json.custom_attributes do
     json.plan_name resource.custom_attributes['plan_name']

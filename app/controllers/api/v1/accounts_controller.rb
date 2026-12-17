@@ -1,12 +1,14 @@
 class Api::V1::AccountsController < Api::BaseController
   include AuthHelper
   include MfaEnforcementGuard
+  include KzSignupConcern
 
   skip_before_action :authenticate_user!, :set_current_user, :handle_with_exception,
                      only: [:create], raise: false
   before_action :check_signup_enabled, only: [:create]
   before_action :ensure_account_name, only: [:create]
   before_action :validate_captcha, only: [:create]
+  before_action :validate_kz_signup, only: [:create]
   before_action :check_user_mfa_enforcement, if: :authenticate_by_access_token?, only: [:create]
   before_action :fetch_account, except: [:create]
   before_action :validate_token_api_access, if: :authenticate_by_access_token?, except: [:create]
@@ -28,6 +30,7 @@ class Api::V1::AccountsController < Api::BaseController
   def create
     builder_class = account_params[:shopify_pending_install_token].present? ? Shopify::SignupService : AccountBuilder
     @user, @account = builder_class.new(**account_builder_params).perform
+    finish_kz_signup
     enqueue_branding_enrichment
     if @user
       # Authenticated users (dashboard "add account") and api_only signups

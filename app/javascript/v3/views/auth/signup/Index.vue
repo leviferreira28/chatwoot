@@ -12,6 +12,11 @@ const props = defineProps({
     type: String,
     default: '',
   },
+  // Picked on the pricing page (/precos)
+  planId: {
+    type: Number,
+    default: null,
+  },
 });
 
 const store = useStore();
@@ -89,7 +94,10 @@ const resizeContainers = () => {
               </router-link>
             </p>
           </div>
-          <SignupForm :shopify-pending-install="shopifyPendingInstall" />
+          <SignupForm
+            :shopify-pending-install="shopifyPendingInstall"
+            :plan-id="planId"
+          />
         </div>
       </div>
       <Testimonials

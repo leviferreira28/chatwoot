@@ -73,6 +73,12 @@ class SuperAdmin::AccountsController < SuperAdmin::ApplicationController
     redirect_to [namespace, requested_resource], notice: I18n.t('super_admin.kz_plans.applied', name: plan.name)
   end
 
+  # The customer paid: the trial ends without suspending the account, and a suspended one reopens
+  def release_trial
+    requested_resource.update!(trial_ends_at: nil, status: :active)
+    redirect_to [namespace, requested_resource], notice: I18n.t('super_admin.kz_plans.trial_released')
+  end
+
   def seed
     Internal::SeedAccountJob.perform_later(requested_resource)
     # rubocop:disable Rails/I18nLocaleTexts

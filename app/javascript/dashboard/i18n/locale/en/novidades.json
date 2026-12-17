@@ -658,6 +658,10 @@
       "LOGIN_APPEARANCE": {
         "TITLE": "Customizable sign-in page and app icon",
         "TEXT": "The Super Admin panel sets the sign-in page style, texts, mascot, side media and the installed app icon."
+      },
+      "KZ_PLANS": {
+        "TITLE": "Plans, pricing page and sign-up",
+        "TEXT": "Super Admin plans with limits and features, a public pricing page and a sign-up with plan and free trial."
       }
     },
     "BY_UPDATE": "By update",

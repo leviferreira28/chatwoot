@@ -1290,6 +1290,12 @@ pt_BR:
     errors:
       agents_limit: 'O plano desta conta não permite mais agentes. Fale com o suporte para mudar de plano.'
       inbox_limit: 'O plano desta conta não permite mais canais deste tipo. Fale com o suporte para mudar de plano.'
+  kz_signup:
+    errors:
+      company: 'Informe o nome da empresa'
+      document: 'CPF ou CNPJ inválido'
+      phone: 'Informe o celular com DDD'
+      plan: 'Escolha um plano'
   super_admin:
     kz_plans:
       title: 'Planos'
@@ -1348,6 +1354,8 @@ pt_BR:
       trial_until: 'teste grátis até %{date}'
       apply: 'Aplicar plano'
       applied: 'Conta colocada no plano %{name}'
+      release_trial: 'Liberar conta (cliente pagou)'
+      trial_released: 'Teste grátis encerrado; conta ativa'
     login_appearance:
       title: 'Tela de login'
       description: 'Estilo, textos, mascote, mídia lateral e ícone do app'

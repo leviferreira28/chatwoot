@@ -19,6 +19,10 @@
         <%= plan ? t("super_admin.kz_plans.account_current", name: plan.name) : t("super_admin.kz_plans.account_none") %>
         <% if account.trial_ends_at %>· <%= t("super_admin.kz_plans.trial_until", date: l(account.trial_ends_at.to_date)) %><% end %>
       </p>
+      <% if account.trial_ends_at %>
+        <%= render "button", label: t("super_admin.kz_plans.release_trial"), icon: "i-lucide-badge-check", variant: :secondary,
+                             post_to: release_trial_super_admin_account_path(account), extra: "mt-2" %>
+      <% end %>
     </div>
     <%= form_with(url: apply_plan_super_admin_account_path(account), method: :post, html: { class: "flex items-end gap-2" }) do %>
       <%= select_tag :kz_plan_id, options_from_collection_for_select(KzPlan.ordered, :id, :name, plan&.id), required: true, class: ui(:select, "w-56") %>

@@ -153,3 +153,9 @@ support_access_expire_job:
   cron: '*/5 * * * *'
   class: 'SupportAccess::ExpireJob'
   queue: scheduled_jobs
+
+# KzNet: suspends the accounts whose free trial is over
+kz_plans_trial_expiry_job:
+  cron: '15 * * * *'
+  class: 'KzPlans::TrialExpiryJob'
+  queue: scheduled_jobs

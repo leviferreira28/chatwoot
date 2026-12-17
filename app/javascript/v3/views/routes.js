@@ -7,6 +7,7 @@ import ResetPassword from './auth/reset/password/Index.vue';
 import Confirmation from './auth/confirmation/Index.vue';
 import VerifyEmail from './auth/verify-email/Index.vue';
 import PasswordEdit from './auth/password/Edit.vue';
+import Pricing from './pricing/Index.vue';
 import { getShopifyBillingRedirect } from '../helpers/AuthHelper';
 
 export default [
@@ -37,6 +38,13 @@ export default [
       redirectUrl: route.query.redirect_url,
     }),
   },
+  // KzNet: public pricing page with the plans listed in Super Admin › Planos
+  {
+    path: frontendURL('precos'),
+    name: 'kz_pricing',
+    component: Pricing,
+    meta: { ignoreSession: true },
+  },
   {
     path: frontendURL('auth/signup'),
     name: 'auth_signup',
@@ -44,6 +52,7 @@ export default [
     meta: { requireSignupEnabled: true },
     props: route => ({
       shopifyPendingInstall: route.query.shopify_pending_install,
+      planId: route.query.plan ? Number(route.query.plan) : null,
     }),
   },
   {

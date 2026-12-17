@@ -988,6 +988,9 @@ Rails.application.routes.draw do
   require 'sidekiq/web'
   require 'sidekiq/cron/web'
 
+  # KzNet: plans on the public pricing page and the short address of that page
+  get 'api/v1/kz_plans', to: 'api/v1/kz_plans#index'
+  get 'precos', to: redirect('/app/precos')
   # KzNet: web app manifest with the app icon set in the Super Admin panel
   get 'kz_manifest', to: 'kz_manifests#show', defaults: { format: :json }
 
@@ -1012,6 +1015,8 @@ Rails.application.routes.draw do
         post :support_access, on: :member
         # KzNet: puts the account on a plan (Super Admin › Planos)
         post :apply_plan, on: :member
+        # KzNet: ends the free trial and keeps the account active (the customer paid)
+        post :release_trial, on: :member
       end
       # KzNet: plans for the tenants
       resources :kz_plans, except: [:show]

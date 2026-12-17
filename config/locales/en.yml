@@ -1193,6 +1193,12 @@ en:
     errors:
       agents_limit: 'The plan of this account allows no more agents. Contact support to change the plan.'
       inbox_limit: 'The plan of this account allows no more channels of this kind. Contact support to change the plan.'
+  kz_signup:
+    errors:
+      company: 'Enter the company name'
+      document: 'Invalid CPF or CNPJ'
+      phone: 'Enter the mobile number with area code'
+      plan: 'Pick a plan'
   super_admin:
     kz_plans:
       title: 'Plans'
@@ -1251,6 +1257,8 @@ en:
       trial_until: 'free trial until %{date}'
       apply: 'Apply plan'
       applied: 'Account put on the %{name} plan'
+      release_trial: 'Release account (paid)'
+      trial_released: 'Free trial ended; account active'
     login_appearance:
       title: 'Sign-in page'
       description: 'Style, texts, mascot, side media and app icon'

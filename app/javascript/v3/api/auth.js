@@ -86,12 +86,16 @@ export const login = async ({
 export const register = async creds => {
   try {
     const { fullName, accountName } = getCredentialsFromEmail(creds.email);
+    // KzNet sign-up sends the company and person typed in the form
     const payload = {
-      account_name: accountName,
-      user_full_name: fullName,
+      account_name: creds.company || accountName,
+      user_full_name: creds.fullName || fullName,
       email: creds.email,
       password: creds.password,
       h_captcha_client_response: creds.hCaptchaClientResponse,
+      document: creds.document,
+      phone: creds.phone,
+      kz_plan_id: creds.planId,
     };
     if (creds.shopifyPendingInstallToken) {
       payload.shopify_pending_install_token = creds.shopifyPendingInstallToken;

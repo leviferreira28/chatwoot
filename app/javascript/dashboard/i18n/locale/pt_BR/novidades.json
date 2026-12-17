@@ -658,6 +658,10 @@
       "LOGIN_APPEARANCE": {
         "TITLE": "Tela de login e ícone do app personalizáveis",
         "TEXT": "No Super Admin, em Configurações › Tela de login, dá para escolher o estilo (painel de marca ou só o formulário), trocar o título e a frase, mostrar ou esconder o K-Zé, mudar a cor do brilho dele ou usar uma imagem própria, colocar uma imagem ou vídeo no painel e definir o ícone do app instalado no celular ou computador."
+      },
+      "KZ_PLANS": {
+        "TITLE": "Planos, página de preços e cadastro de novos clientes",
+        "TEXT": "No Super Admin, em Planos, dá para criar planos com valor, dias de teste grátis, limite de agentes e de canais (total e por tipo) e as funcionalidades incluídas. Cada conta pode ser colocada num plano, e o KzChat não deixa criar agente ou canal acima do limite. Planos marcados como visíveis aparecem na página pública /precos, e o cadastro passa a pedir empresa, CPF/CNPJ, celular e plano. A conta nasce com o teste grátis do plano e é suspensa quando ele acaba, até o Super Admin liberar."
       }
     },
     "BY_UPDATE": "Por atualização",
