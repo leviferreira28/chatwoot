@@ -90,7 +90,9 @@ class DashboardController < ActionController::Base
       GIT_SHA: GIT_HASH,
       ALLOWED_LOGIN_METHODS: allowed_login_methods,
       ACTIVE_PLATFORM_BANNERS: active_platform_banners,
-      ACTIVE_FEATURE_ANNOUNCEMENTS: active_feature_announcements
+      ACTIVE_FEATURE_ANNOUNCEMENTS: active_feature_announcements,
+      # KzNet: the sign-in page and app icon set in the Super Admin panel
+      KZ_LOGIN: LoginAppearance.public_payload
     }
   end
 

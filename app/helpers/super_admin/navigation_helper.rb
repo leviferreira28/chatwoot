@@ -25,10 +25,13 @@ module SuperAdmin::NavigationHelper
   }.freeze
 
   # Settings pages with their own controller, by the settings entry they stand for
-  SETTINGS_PAGE_CONFIGS = { 'smtp_settings' => 'smtp', 'media_backup_settings' => 'media_backup' }.freeze
+  SETTINGS_PAGE_CONFIGS = {
+    'smtp_settings' => 'smtp', 'media_backup_settings' => 'media_backup', 'login_appearances' => 'login_appearance'
+  }.freeze
 
   def settings_open?
-    params[:controller].in? %w[super_admin/settings super_admin/app_configs super_admin/smtp_settings super_admin/media_backup_settings]
+    params[:controller].in? %w[super_admin/settings super_admin/app_configs super_admin/smtp_settings super_admin/media_backup_settings
+                               super_admin/login_appearances]
   end
 
   def monitor_open?

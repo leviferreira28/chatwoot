@@ -1185,7 +1185,42 @@ en:
       subscribe: 'Subscribe to release notes, newsletters & product feedback surveys.'
       submit: 'Finish Setup'
 
+  login_appearance:
+    errors:
+      file_type: 'has a file type that is not accepted'
+      file_too_big: 'must be up to %{size} MB'
   super_admin:
+    login_appearance:
+      title: 'Sign-in page'
+      description: 'Style, texts, mascot, side media and app icon'
+      page_description: 'Applies to the whole installation. Blank fields keep the defaults.'
+      saved: 'Sign-in page saved'
+      preview: 'Open the sign-in page'
+      remove: 'Remove'
+      styles:
+        split: 'Brand panel + form'
+        centered: 'Centered form only'
+      fields:
+        style: 'Style'
+        style_hint: 'The brand panel shows on wide screens.'
+        title_start: 'Title (start)'
+        title_start_hint: 'Default text when blank.'
+        title_brand: 'Title (highlighted)'
+        title_brand_hint: 'Default text when blank.'
+        title_end: 'Title (end)'
+        title_end_hint: 'Default text when blank.'
+        subtitle: 'Sentence under the title'
+        subtitle_hint: 'Up to 200 characters.'
+        show_mascot: 'Show mascot'
+        show_mascot_hint: 'K-Zé (or the picture below) on the brand panel.'
+        mascot_color: 'K-Zé glow color'
+        mascot_color_hint: 'Eyes and mouth color, as #RRGGBB.'
+        side_media: 'Panel picture or video'
+        side_media_hint: 'Replaces the panel background. Picture up to 1 MB or video up to 8 MB.'
+        mascot_image: 'Own mascot picture'
+        mascot_image_hint: 'Shown still in place of K-Zé.'
+        app_icon: 'App icon'
+        app_icon_hint: 'Square PNG of at least 512×512 px, up to 1 MB.'
     support_access:
       title: 'Access as support'
       description: 'Opens this account in the dashboard as a temporary administrator for 1 hour, taking no conversations or calls.'

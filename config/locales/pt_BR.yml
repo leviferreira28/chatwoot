@@ -1282,7 +1282,42 @@ pt_BR:
       password_placeholder: 'Digite uma senha com 6 caracteres ou mais.'
       subscribe: 'Assine as notas de versão e newsletters e participe de pesquisas de opinião sobre o produto.'
       submit: 'Concluir Configuração'
+  login_appearance:
+    errors:
+      file_type: 'tem um formato de arquivo não aceito'
+      file_too_big: 'deve ter até %{size} MB'
   super_admin:
+    login_appearance:
+      title: 'Tela de login'
+      description: 'Estilo, textos, mascote, mídia lateral e ícone do app'
+      page_description: 'Vale para todo o sistema, porque a tela de login aparece antes de escolher a conta. Campos vazios mantêm o padrão do KzChat.'
+      saved: 'Tela de login salva'
+      preview: 'Abrir a tela de login'
+      remove: 'Remover'
+      styles:
+        split: 'Painel de marca + formulário'
+        centered: 'Só o formulário, centralizado'
+      fields:
+        style: 'Estilo'
+        style_hint: 'O painel de marca aparece em telas largas; no celular fica só o formulário.'
+        title_start: 'Título (início)'
+        title_start_hint: 'Padrão: "Atendimento da"'
+        title_brand: 'Título (destaque em verde)'
+        title_brand_hint: 'Padrão: "KzNet"'
+        title_end: 'Título (fim)'
+        title_end_hint: 'Padrão: "em um só lugar"'
+        subtitle: 'Frase abaixo do título'
+        subtitle_hint: 'Até 200 caracteres.'
+        show_mascot: 'Mostrar mascote'
+        show_mascot_hint: 'K-Zé (ou a imagem abaixo) no painel de marca.'
+        mascot_color: 'Cor do brilho do K-Zé'
+        mascot_color_hint: 'Cor dos olhos e da boca, no formato #RRGGBB.'
+        side_media: 'Imagem ou vídeo do painel'
+        side_media_hint: 'Substitui o fundo azul do painel. Imagem até 1 MB (JPG, PNG, WebP) ou vídeo até 8 MB (MP4, WebM), sem som.'
+        mascot_image: 'Imagem própria do mascote'
+        mascot_image_hint: 'No lugar do K-Zé, parada. PNG ou WebP com fundo transparente, até 1 MB.'
+        app_icon: 'Ícone do app'
+        app_icon_hint: 'Ícone ao instalar o KzChat no celular ou computador. PNG quadrado de pelo menos 512×512 px, até 1 MB.'
     support_access:
       title: 'Acessar como suporte'
       description: 'Entra nesta conta no KzChat como administrador temporário, por 1 hora, sem receber conversas nem ligações. Tudo o que fizer fica na auditoria da conta.'

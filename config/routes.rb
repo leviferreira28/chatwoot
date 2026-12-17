@@ -988,6 +988,9 @@ Rails.application.routes.draw do
   require 'sidekiq/web'
   require 'sidekiq/cron/web'
 
+  # KzNet: web app manifest with the app icon set in the Super Admin panel
+  get 'kz_manifest', to: 'kz_manifests#show', defaults: { format: :json }
+
   devise_for :super_admins, path: 'super_admin', controllers: { sessions: 'super_admin/devise/sessions' },
                             skip: [:passwords, :registrations, :confirmations]
   devise_scope :super_admin do
@@ -1029,6 +1032,8 @@ Rails.application.routes.draw do
         post :test, on: :member
       end
       resources :platform_banners
+      # KzNet: the installation's sign-in page and app icon
+      resource :login_appearance, only: [:show, :update]
       # KzNet: the installation's mail server (Configurações › E-mail do sistema)
       resource :smtp_setting, only: [:show, :update] do
         post :test

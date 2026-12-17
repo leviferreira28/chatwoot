@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_17_163716) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_17_164348) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1836,6 +1836,18 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_17_163716) do
     t.index ["account_id"], name: "index_leaves_on_account_id"
     t.index ["approved_by_id"], name: "index_leaves_on_approved_by_id"
     t.index ["user_id"], name: "index_leaves_on_user_id"
+  end
+
+  create_table "login_appearances", force: :cascade do |t|
+    t.string "style", default: "split", null: false
+    t.string "title_start"
+    t.string "title_brand"
+    t.string "title_end"
+    t.string "subtitle"
+    t.string "mascot_color"
+    t.boolean "show_mascot", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "macros", force: :cascade do |t|

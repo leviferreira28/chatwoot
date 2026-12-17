@@ -35,6 +35,9 @@ const props = defineProps({
   answerCount: { type: Number, default: 0 },
   // A still picture (login page): no floating, blinking, glances or mouse following
   still: { type: Boolean, default: false },
+  // The sign-in page's own mascot (Super Admin › Tela de login), over the account's
+  glowColor: { type: String, default: '' },
+  imageUrl: { type: String, default: '' },
 });
 
 const BLINK_MS = 140;
@@ -97,9 +100,11 @@ const frameBox = computed(() => MASCOT_FRAMES[props.frame]);
 // Aparência (KzNet support): the glow color of the eyes and mouth, or a picture of their
 // own in place of K-Zé (a still image: the face is drawn only over K-Zé)
 const faceColor = computed(
-  () => accountAppearance.value.mascot_color || FACE_COLOR
+  () => props.glowColor || accountAppearance.value.mascot_color || FACE_COLOR
 );
-const customImage = computed(() => accountAppearance.value.mascot_image_url);
+const customImage = computed(
+  () => props.imageUrl || accountAppearance.value.mascot_image_url
+);
 // Unique ids, as the chat column and the top bar panel may both show it
 const uid = Math.random().toString(36).slice(2, 8);
 const glowId = `kz-mascot-glow-${uid}`;

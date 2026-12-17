@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'LOGIN_APPEARANCE',
+    area: 'TEAM',
+    date: '2026-12-17',
+    kind: 'feature',
+  },
+  {
     key: 'APPEARANCE_HOME_MASCOT',
     area: 'TEAM',
     date: '2026-12-17',

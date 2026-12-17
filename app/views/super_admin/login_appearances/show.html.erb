@@ -1,0 +1,80 @@
+<% content_for(:title) { t("super_admin.login_appearance.title") } %>
+<%
+  row = "grid gap-x-8 gap-y-1.5 px-5 py-4 sm:grid-cols-[16rem_minmax(0,1fr)]"
+  label = "text-label text-n-slate-12 sm:pt-1.5"
+  hint = "mt-0.5 max-w-xl text-label-small text-n-slate-11"
+  style_options = LoginAppearance::STYLES.map { |style| [t("super_admin.login_appearance.styles.#{style}"), style] }
+  files = {
+    side_media: { accept: "image/png,image/jpeg,image/webp,video/mp4,video/webm" },
+    mascot_image: { accept: "image/png,image/jpeg,image/webp" },
+    app_icon: { accept: "image/png" }
+  }
+%>
+
+<%= render "section", title: t("super_admin.login_appearance.title"), description: t("super_admin.login_appearance.page_description"), icon: "i-lucide-log-in" do %>
+  <%= form_with model: @login_appearance, url: super_admin_login_appearance_path, method: :patch, scope: :login_appearance, multipart: true do |form| %>
+    <div class="rounded-xl border border-n-weak bg-n-solid-1 divide-y divide-n-weak">
+      <div class="<%= row %>">
+        <div class="<%= label %>">
+          <%= form.label :style, t("super_admin.login_appearance.fields.style") %>
+          <p class="<%= hint %>"><%= t("super_admin.login_appearance.fields.style_hint") %></p>
+        </div>
+        <%= form.select :style, style_options, {}, class: ui(:select, "max-w-sm") %>
+      </div>
+
+      <% %i[title_start title_brand title_end subtitle].each do |field| %>
+        <div class="<%= row %>">
+          <div class="<%= label %>">
+            <%= form.label field, t("super_admin.login_appearance.fields.#{field}") %>
+            <p class="<%= hint %>"><%= t("super_admin.login_appearance.fields.#{field}_hint") %></p>
+          </div>
+          <%= form.text_field field, maxlength: LoginAppearance::TEXT_LIMITS[field], class: ui(:input) %>
+        </div>
+      <% end %>
+
+      <div class="<%= row %>">
+        <%= form.label :show_mascot, t("super_admin.login_appearance.fields.show_mascot"), class: label %>
+        <div class="flex items-center gap-2">
+          <%= form.check_box :show_mascot, class: ui(:checkbox) %>
+          <span class="text-body-main text-n-slate-11"><%= t("super_admin.login_appearance.fields.show_mascot_hint") %></span>
+        </div>
+      </div>
+
+      <div class="<%= row %>">
+        <div class="<%= label %>">
+          <%= form.label :mascot_color, t("super_admin.login_appearance.fields.mascot_color") %>
+          <p class="<%= hint %>"><%= t("super_admin.login_appearance.fields.mascot_color_hint") %></p>
+        </div>
+        <%= form.text_field :mascot_color, placeholder: "#25D8FF", maxlength: 7, class: ui(:input, "max-w-40 font-mono") %>
+      </div>
+
+      <% files.each do |file, options| %>
+        <div class="<%= row %>">
+          <div class="<%= label %>">
+            <%= form.label file, t("super_admin.login_appearance.fields.#{file}") %>
+            <p class="<%= hint %>"><%= t("super_admin.login_appearance.fields.#{file}_hint") %></p>
+          </div>
+          <div class="flex flex-col gap-2">
+            <% if @login_appearance.public_send(file).attached? %>
+              <div class="flex items-center gap-3">
+                <a href="<%= @login_appearance.file_url(@login_appearance.public_send(file)) %>" target="_blank" rel="noopener" class="text-body-main text-n-blue-11 underline">
+                  <%= @login_appearance.public_send(file).filename %>
+                </a>
+                <label class="flex items-center gap-1.5 text-label-small text-n-slate-11">
+                  <%= check_box_tag "login_appearance[remove_#{file}]", "1", false, class: ui(:checkbox) %>
+                  <%= t("super_admin.login_appearance.remove") %>
+                </label>
+              </div>
+            <% end %>
+            <%= form.file_field file, accept: options[:accept], class: "text-body-main" %>
+          </div>
+        </div>
+      <% end %>
+
+      <div class="sticky bottom-0 z-10 flex flex-wrap items-center gap-2 rounded-b-xl bg-n-solid-1 px-5 py-3" data-form-actions>
+        <%= render "button", label: t("super_admin.actions.save_changes"), submit: form %>
+        <a href="/app/login" target="_blank" rel="noopener" class="text-body-main text-n-blue-11 underline"><%= t("super_admin.login_appearance.preview") %></a>
+      </div>
+    </div>
+  <% end %>
+<% end %>

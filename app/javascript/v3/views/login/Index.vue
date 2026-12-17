@@ -20,6 +20,7 @@ import Spinner from 'shared/components/Spinner.vue';
 import VueHcaptcha from '@hcaptcha/vue3-hcaptcha';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
 import AuthBrandPanel from '../../components/AuthBrandPanel.vue';
+import { isCenteredLogin } from 'dashboard/helper/loginAppearance';
 import kzchatLogo from 'dashboard/assets/images/kzchat-logo.png';
 import NextButton from 'dashboard/components-next/button/Button.vue';
 import MfaVerification from 'dashboard/components/auth/MfaVerification.vue';
@@ -70,6 +71,8 @@ export default {
   data() {
     return {
       kzchatLogo,
+      // Super Admin › Tela de login: only the form, without the brand panel
+      centeredLogin: isCenteredLogin(),
       // We need to initialize the component with any
       // properties that will be used in it
       credentials: {
@@ -423,8 +426,11 @@ export default {
 </script>
 
 <template>
-  <div class="grid w-full min-h-screen lg:grid-cols-[1.05fr_1fr]">
-    <AuthBrandPanel />
+  <div
+    class="grid w-full min-h-screen"
+    :class="centeredLogin ? '' : 'lg:grid-cols-[1.05fr_1fr]'"
+  >
+    <AuthBrandPanel v-if="!centeredLogin" />
     <main
       class="flex flex-col justify-center w-full min-h-screen py-20 bg-n-brand/5 dark:bg-n-background sm:px-6 lg:px-8"
     >

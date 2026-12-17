@@ -3,7 +3,7 @@
 module SuperAdmin::SettingsNavigationHelper
   # Heading each feature's page sits under in the settings list and the sidebar, in this order.
   SETTINGS_GROUPS = {
-    'super_admin.navigation.settings_groups.installation' => %w[general internal smtp media_backup],
+    'super_admin.navigation.settings_groups.installation' => %w[general internal smtp media_backup login_appearance],
     'super_admin.navigation.settings_groups.channels' => %w[email messenger instagram whatsapp_embedded tiktok],
     'super_admin.navigation.settings_groups.authentication' => %w[google microsoft hcaptcha],
     'super_admin.navigation.settings_groups.product' => %w[saml custom_branding captain],
@@ -35,6 +35,9 @@ module SuperAdmin::SettingsNavigationHelper
       ['media_backup', { 'config_key' => 'media_backup', 'name' => t('super_admin.media_backup.title'),
                          'description' => t('super_admin.media_backup.description'),
                          'icon' => 'i-lucide-hard-drive-upload', 'url' => super_admin_media_backup_setting_path }],
+      ['login_appearance', { 'config_key' => 'login_appearance', 'name' => t('super_admin.login_appearance.title'),
+                             'description' => t('super_admin.login_appearance.description'),
+                             'icon' => 'i-lucide-log-in', 'url' => super_admin_login_appearance_path }],
       ['hcaptcha', { 'config_key' => 'hcaptcha', 'name' => t('super_admin.settings.pages.hcaptcha'),
                      'description' => t('super_admin.settings.pages.hcaptcha_description'), 'icon' => 'i-lucide-shield-check' }]
     ]
