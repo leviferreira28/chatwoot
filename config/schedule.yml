@@ -147,3 +147,9 @@ whatsapp_qr_session_watchdog_job:
   cron: '*/5 * * * *'
   class: 'WhatsappQr::SessionWatchdogJob'
   queue: scheduled_jobs
+
+# KzNet: ends the Super Admin support accesses whose hour is over
+support_access_expire_job:
+  cron: '*/5 * * * *'
+  class: 'SupportAccess::ExpireJob'
+  queue: scheduled_jobs

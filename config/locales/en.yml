@@ -1186,6 +1186,12 @@ en:
       submit: 'Finish Setup'
 
   super_admin:
+    support_access:
+      title: 'Access as support'
+      description: 'Opens this account in the dashboard as a temporary administrator for 1 hour, taking no conversations or calls.'
+      code: 'Verification code'
+      submit: 'Access account'
+      invalid_code: 'Invalid or expired code, or two-factor is off. Try again.'
     credentials:
       test_ok: 'The credential works.'
       test_failed: 'The credential failed: %{error}'
@@ -1444,6 +1450,13 @@ en:
       mfa_invalid: 'Invalid code. Please try again.'
       mfa_expired: 'Your sign-in attempt expired. Please sign in again.'
       mfa_attempts_exhausted: 'Too many invalid codes. Please try again in a few minutes.'
+      mfa_setup_intro: 'The Super Admin panel reaches every account, so it requires two-factor authentication. Scan the QR code with an authenticator app.'
+      mfa_setup_secret: 'If you cannot scan the QR code, type this key in the app:'
+      mfa_setup_code: '6-digit code shown in the app'
+      mfa_setup_submit: 'Enable and sign in'
+      mfa_backup_heading: 'Save your recovery codes'
+      mfa_backup_intro: 'Each code signs you in once instead of the app if you lose your phone. They are not shown again.'
+      mfa_backup_continue: 'I saved them, open the panel'
     navigation:
       label: 'Super Admin'
       suffix: 'Super Admin console'

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_17_133621) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_17_163249) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -111,6 +111,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_17_133621) do
     t.boolean "accepts_conversations", default: true, null: false
     t.boolean "accepts_calls", default: true, null: false
     t.bigint "permission_group_id"
+    t.datetime "support_expires_at"
     t.index ["account_id", "user_id"], name: "uniq_user_id_per_account_id", unique: true
     t.index ["account_id"], name: "index_account_users_on_account_id"
     t.index ["agent_capacity_policy_id"], name: "index_account_users_on_agent_capacity_policy_id"

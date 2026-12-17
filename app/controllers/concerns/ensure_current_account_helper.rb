@@ -22,8 +22,17 @@ module EnsureCurrentAccountHelper
 
   def account_accessible_for_user?(account)
     @current_account_user = account.account_users.find_by(user_id: current_user.id)
+    end_expired_support_access
     Current.account_user = @current_account_user
     render_unauthorized(I18n.t('errors.account.not_authorized')) unless @current_account_user
+  end
+
+  # KzNet: a Super Admin's support access lasts an hour (AccountUserSupport)
+  def end_expired_support_access
+    return unless @current_account_user&.support_expired?
+
+    @current_account_user.destroy!
+    @current_account_user = nil
   end
 
   def account_accessible_for_bot?(account)

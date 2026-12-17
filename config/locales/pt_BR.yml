@@ -1283,6 +1283,12 @@ pt_BR:
       subscribe: 'Assine as notas de versão e newsletters e participe de pesquisas de opinião sobre o produto.'
       submit: 'Concluir Configuração'
   super_admin:
+    support_access:
+      title: 'Acessar como suporte'
+      description: 'Entra nesta conta no KzChat como administrador temporário, por 1 hora, sem receber conversas nem ligações. Tudo o que fizer fica na auditoria da conta.'
+      code: 'Código de verificação'
+      submit: 'Acessar conta'
+      invalid_code: 'Código inválido, expirado ou verificação em duas etapas desativada. Tente de novo.'
     credentials:
       test_ok: 'Credencial funcionando.'
       test_failed: 'A credencial não funcionou: %{error}'
@@ -1725,6 +1731,13 @@ pt_BR:
       mfa_invalid: 'Código inválido. Por favor, tente novamente.'
       mfa_expired: 'Sua tentativa de login expirou. Por favor, entre novamente.'
       mfa_attempts_exhausted: 'Muitas tentativas com códigos inválidos. Por favor, tente novamente em alguns minutos.'
+      mfa_setup_intro: 'O painel Super Admin acessa todas as contas, então exige verificação em duas etapas. Leia o QR code com o Google Authenticator, Microsoft Authenticator ou similar.'
+      mfa_setup_secret: 'Se não conseguir ler o QR code, digite esta chave no aplicativo:'
+      mfa_setup_code: 'Código de 6 dígitos mostrado no aplicativo'
+      mfa_setup_submit: 'Ativar e entrar'
+      mfa_backup_heading: 'Guarde seus códigos de recuperação'
+      mfa_backup_intro: 'Cada código entra uma vez no lugar do aplicativo, se você perder o celular. Guarde num lugar seguro: eles não aparecem de novo.'
+      mfa_backup_continue: 'Já guardei, entrar no painel'
     navigation:
       label: 'Super Administrador'
       suffix: 'Console do Super Administrador'

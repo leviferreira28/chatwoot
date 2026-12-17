@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'SUPPORT_ACCESS', area: 'TEAM', date: '2026-12-17', kind: 'feature' },
   {
     key: 'QR_LOGOUT_RECONNECT',
     area: 'WHATSAPP',

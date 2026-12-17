@@ -184,6 +184,8 @@ const isTeamSupervisor = computed(
     )?.team_supervisor
 );
 
+const isSuperAdmin = computed(() => currentUser.value?.type === 'SuperAdmin');
+
 const isEffectivelyCollapsed = computed(
   () => !isMobile.value && isCollapsed.value
 );
@@ -1062,12 +1064,17 @@ const menuItems = computed(() => {
         icon: 'i-lucide-message-square-quote',
         to: accountScopedRoute('canned_list'),
       },
-      {
-        name: 'Settings Appearance',
-        label: t('APPEARANCE.SIDEBAR'),
-        icon: 'i-lucide-palette',
-        to: accountScopedRoute('settings_appearance'),
-      },
+      // Aparência is set by KzNet support only (a Super Admin in the account)
+      ...(isSuperAdmin.value
+        ? [
+            {
+              name: 'Settings Appearance',
+              label: t('APPEARANCE.SIDEBAR'),
+              icon: 'i-lucide-palette',
+              to: accountScopedRoute('settings_appearance'),
+            },
+          ]
+        : []),
       {
         name: 'Settings Pause Reasons',
         label: t('AGENT_PAUSE.REASONS.SIDEBAR'),

@@ -646,6 +646,10 @@
       "QR_LOGOUT_RECONNECT": {
         "TITLE": "Disconnect and reconnect a WhatsApp QR inbox",
         "TEXT": "Disconnecting now wipes the session keys, so connecting again always asks for a new QR code."
+      },
+      "SUPPORT_ACCESS": {
+        "TITLE": "Support access to accounts with two-factor",
+        "TEXT": "The Super Admin panel requires two-factor, and support can enter an account for one hour after confirming the code."
       }
     },
     "BY_UPDATE": "By update",

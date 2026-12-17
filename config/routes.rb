@@ -223,6 +223,8 @@ Rails.application.routes.draw do
           resource :transcription_setting, only: [:show, :update]
           resources :quick_conversations, only: [:create]
           resources :conversation_migrations, only: [:create]
+          # KzNet: the Super Admin leaves the account before the support hour ends
+          resource :support_access, only: [:destroy]
           resources :bulk_messages, only: [:create] do
             post :preview, on: :collection
           end
@@ -1003,6 +1005,8 @@ Rails.application.routes.draw do
       resources :accounts, only: [:index, :new, :create, :show, :edit, :update, :destroy] do
         post :seed, on: :member
         post :reset_cache, on: :member
+        # KzNet: enters the account as support, after the two-factor code
+        post :support_access, on: :member
       end
       resources :users, only: [:index, :new, :create, :show, :edit, :update, :destroy] do
         delete :avatar, on: :member, action: :destroy_avatar

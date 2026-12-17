@@ -646,6 +646,10 @@
       "QR_LOGOUT_RECONNECT": {
         "TITLE": "Desconectar e conectar de novo o WhatsApp por QR",
         "TEXT": "Ao clicar em Desconectar, o KzChat agora apaga de vez as chaves da sessão. Antes, conectar logo em seguida reaproveitava a sessão antiga, que o WhatsApp já tinha removido: aparecia Conectado e, segundos depois, a faixa vermelha de desconexão. Agora o Conectar sempre pede um QR novo."
+      },
+      "SUPPORT_ACCESS": {
+        "TITLE": "Acesso de suporte às contas, com verificação em duas etapas",
+        "TEXT": "O painel Super Admin agora exige verificação em duas etapas: no primeiro login, ele mostra o QR code para o aplicativo autenticador e os códigos de recuperação. Em Contas, o botão Acessar conta pede o código de novo e abre a conta no KzChat como administrador temporário por 1 hora, sem receber conversas nem ligações e fora da lista de agentes. Uma faixa amarela mostra o modo suporte e o botão para sair. A tela Aparência passa a ser editada só pelo suporte."
       }
     },
     "BY_UPDATE": "Por atualização",

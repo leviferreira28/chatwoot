@@ -1,0 +1,6 @@
+{
+  "SUPPORT_ACCESS": {
+    "BANNER": "Support mode in {account}: temporary administrator access until {time}.",
+    "LEAVE": "Leave support mode"
+  }
+}

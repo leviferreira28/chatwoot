@@ -13,6 +13,9 @@ RSpec.describe 'Super Admin', type: :request do
   describe 'POST /super_admin/sign_in' do
     let(:super_admin) { create(:super_admin, password: 'Password1!') }
 
+    # Where two-factor can't be configured, the panel keeps signing in with the password alone
+    before { allow(Chatwoot).to receive(:mfa_enabled?).and_return(false) }
+
     it 'redirects to the dashboard on successful login' do
       post '/super_admin/sign_in', params: { super_admin: { email: super_admin.email, password: 'Password1!' } }
       expect(response).to redirect_to(super_admin_root_path)
@@ -34,6 +37,43 @@ RSpec.describe 'Super Admin', type: :request do
     it 'redirects back to the login page on a malformed super_admin param' do
       post '/super_admin/sign_in', params: { super_admin: 'email' }
       expect(response).to redirect_to(super_admin_session_path)
+    end
+  end
+
+  describe 'POST /super_admin/sign_in without two-factor yet' do
+    let(:super_admin) { create(:super_admin, password: 'Password1!') }
+
+    before do
+      skip('Skipping since MFA is not configured in this environment') unless Chatwoot.encryption_configured?
+    end
+
+    def submit_password
+      post '/super_admin/sign_in', params: { super_admin: { email: super_admin.email, password: 'Password1!' } }
+    end
+
+    it 'requires enrolling two-factor before opening the panel, and shows the recovery codes once' do
+      submit_password
+      expect(response).to redirect_to(super_admin_session_path)
+
+      get '/super_admin/sign_in'
+      expect(response.body).to include('data-otp-qr', 'super_admin[setup_code]')
+      get '/super_admin/accounts'
+      expect(response).not_to be_successful
+
+      post '/super_admin/sign_in', params: { super_admin: { setup_code: super_admin.reload.current_otp } }
+      expect(response.body).to include(super_admin.reload.otp_backup_codes.first)
+      expect(super_admin.mfa_enabled?).to be(true)
+
+      get '/super_admin/accounts'
+      expect(response).to be_successful
+    end
+
+    it 'keeps the panel closed with a wrong enrolment code' do
+      submit_password
+      post '/super_admin/sign_in', params: { super_admin: { setup_code: '000000' } }
+
+      expect(response).to redirect_to(super_admin_session_path)
+      expect(super_admin.reload.mfa_enabled?).to be(false)
     end
   end
 

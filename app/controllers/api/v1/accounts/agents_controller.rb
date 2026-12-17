@@ -84,7 +84,9 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
   end
 
   def agents
-    @agents ||= Current.account.users.order_by_full_name.includes(:account_users, { avatar_attachment: [:blob] })
+    # A Super Admin in support access is not one of the account's agents
+    @agents ||= Current.account.users.where(account_users: { support_expires_at: nil })
+                       .order_by_full_name.includes(:account_users, { avatar_attachment: [:blob] })
   end
 
   def bulk_create_agents(emails)

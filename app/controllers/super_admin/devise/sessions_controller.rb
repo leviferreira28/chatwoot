@@ -7,14 +7,18 @@ class SuperAdmin::Devise::SessionsController < Devise::SessionsController
 
   def new
     @mfa_challenge = pending_mfa_super_admin.present?
+    @mfa_setup = pending_super_admin(:super_admin_mfa_setup)
     self.resource = resource_class.new(sign_in_params)
   end
 
   def create
     return verify_mfa_code if mfa_code_submission?
+    return verify_mfa_setup if mfa_setup_submission?
 
     redirect_to(super_admin_session_path, flash: { error: @error_message }) && return unless valid_credentials?
     return start_mfa_challenge if @super_admin.mfa_enabled?
+    # KzNet: the panel reaches every account, so it is never opened without two-factor
+    return start_mfa_setup if Chatwoot.mfa_enabled?
 
     complete_sign_in(@super_admin)
   end
@@ -44,12 +48,47 @@ class SuperAdmin::Devise::SessionsController < Devise::SessionsController
   end
 
   def start_mfa_challenge
-    session[:super_admin_mfa] = {
-      'id' => @super_admin.id,
-      'salt' => @super_admin.authenticatable_salt,
-      'expires_at' => MFA_CHALLENGE_EXPIRY.from_now.to_i
-    }
+    session[:super_admin_mfa] = mfa_session_entry(@super_admin)
     redirect_to super_admin_session_path
+  end
+
+  def mfa_session_entry(super_admin)
+    { 'id' => super_admin.id, 'salt' => super_admin.authenticatable_salt, 'expires_at' => MFA_CHALLENGE_EXPIRY.from_now.to_i }
+  end
+
+  def mfa_setup_submission?
+    scoped_params = params[:super_admin]
+    scoped_params.respond_to?(:key?) && !scoped_params[:setup_code].nil?
+  end
+
+  # First sign-in without two-factor: a new authenticator secret to scan before entering
+  def start_mfa_setup
+    @super_admin.enable_two_factor!
+    session[:super_admin_mfa_setup] = mfa_session_entry(@super_admin)
+    redirect_to super_admin_session_path
+  end
+
+  def verify_mfa_setup
+    super_admin = pending_super_admin(:super_admin_mfa_setup)
+    return redirect_to(super_admin_session_path, flash: { error: I18n.t('super_admin.login.mfa_expired') }) unless super_admin
+    return end_mfa_challenge if reserve_mfa_attempt(super_admin) > MFA_MAX_FAILED_ATTEMPTS
+    return redirect_to(super_admin_session_path, flash: { error: I18n.t('super_admin.login.mfa_invalid') }) unless valid_setup_code?(super_admin)
+
+    finish_mfa_setup(super_admin)
+  end
+
+  def valid_setup_code?(super_admin)
+    super_admin.validate_and_consume_otp!(params[:super_admin][:setup_code].to_s.strip)
+  end
+
+  # Two-factor is on: the recovery codes are shown once, then the panel opens
+  def finish_mfa_setup(super_admin)
+    Mfa::ManagementService.new(user: super_admin).verify_and_activate!
+    Redis::Alfred.delete(mfa_failed_attempts_key(super_admin))
+    session.delete(:super_admin_mfa_setup)
+    sign_in(:super_admin, super_admin)
+    @backup_codes = super_admin.reload.otp_backup_codes
+    render :backup_codes
   end
 
   def verify_mfa_code
@@ -70,6 +109,7 @@ class SuperAdmin::Devise::SessionsController < Devise::SessionsController
 
   def end_mfa_challenge
     session.delete(:super_admin_mfa)
+    session.delete(:super_admin_mfa_setup)
     redirect_to(super_admin_session_path, flash: { error: I18n.t('super_admin.login.mfa_attempts_exhausted') })
   end
 
@@ -85,13 +125,17 @@ class SuperAdmin::Devise::SessionsController < Devise::SessionsController
   end
 
   def pending_mfa_super_admin
-    challenge = session[:super_admin_mfa]
+    pending_super_admin(:super_admin_mfa)
+  end
+
+  def pending_super_admin(session_key)
+    challenge = session[session_key]
     return if challenge.blank?
 
     super_admin = SuperAdmin.find_by(id: challenge['id']) if challenge['expires_at'].to_i >= Time.current.to_i
     return super_admin if super_admin && ActiveSupport::SecurityUtils.secure_compare(super_admin.authenticatable_salt.to_s, challenge['salt'].to_s)
 
-    session.delete(:super_admin_mfa)
+    session.delete(session_key)
     nil
   end
 

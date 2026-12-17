@@ -1,0 +1,12 @@
+<%# KzNet: shown once, right after two-factor was turned on at the panel's first sign-in %>
+<%= render "super_admin/application/standalone", heading: t("super_admin.login.mfa_backup_heading") do %>
+  <div class="space-y-4">
+    <p class="text-body-main text-n-slate-11"><%= t("super_admin.login.mfa_backup_intro") %></p>
+    <ul class="grid grid-cols-2 gap-2 rounded-lg bg-n-alpha-2 p-3 font-mono text-sm">
+      <% Array(@backup_codes).each do |code| %>
+        <li><%= code %></li>
+      <% end %>
+    </ul>
+    <%= render "super_admin/application/button", label: t("super_admin.login.mfa_backup_continue"), url: super_admin_root_path, extra: "h-10 w-full" %>
+  </div>
+<% end %>

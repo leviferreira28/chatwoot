@@ -55,6 +55,17 @@ class SuperAdmin::AccountsController < SuperAdmin::ApplicationController
   # See https://administrate-prototype.herokuapp.com/customizing_controller_actions
   # for more information
 
+  # "Acessar como suporte": the two-factor code is asked again for every access, then the
+  # Super Admin opens the account in the dashboard as a temporary administrator
+  def support_access
+    unless current_super_admin.mfa_enabled? && SupportAccess::CodeCheck.new(super_admin: current_super_admin, code: params[:otp_code]).valid?
+      return redirect_to([namespace, requested_resource], alert: I18n.t('super_admin.support_access.invalid_code'))
+    end
+
+    SupportAccess::GrantService.new(account: requested_resource, super_admin: current_super_admin, ip: request.remote_ip).perform
+    redirect_to current_super_admin.generate_sso_link, status: :see_other, allow_other_host: true
+  end
+
   def seed
     Internal::SeedAccountJob.perform_later(requested_resource)
     # rubocop:disable Rails/I18nLocaleTexts

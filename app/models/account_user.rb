@@ -32,6 +32,7 @@ class AccountUser < ApplicationRecord
              fields: { only: %w[user_id role accepts_conversations accepts_calls] }
 
   include AvailabilityStatusable
+  include AccountUserSupport
 
   belongs_to :account
   belongs_to :user
@@ -144,7 +145,7 @@ class AccountUser < ApplicationRecord
   end
 
   def accepts_conversations_or_calls
-    return if accepts_conversations || accepts_calls
+    return if support? || accepts_conversations || accepts_calls
 
     errors.add(:base, I18n.t('errors.account_user.no_work_preference'))
   end

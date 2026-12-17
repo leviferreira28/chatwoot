@@ -40,6 +40,8 @@ json.accounts do
     json.shopify_connected shopify_account_ids.include?(account.id)
     json.partial! 'enterprise/api/v1/models/account_billing', account: account if ChatwootApp.enterprise?
     json.active_at account_user.active_at
+    # KzNet: a Super Admin's support access to the account ends at this time
+    json.support_expires_at account_user.support_expires_at&.to_i
     json.role account_user.role
     json.permissions account_user.permissions + account_user.kz_permission_keys
     json.permission_group_id account_user.permission_group_id

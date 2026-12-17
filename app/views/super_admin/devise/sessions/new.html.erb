@@ -1,6 +1,20 @@
 <%= render "super_admin/application/standalone", heading: t("super_admin.login.heading") do %>
   <%= form_for(resource, as: resource_name, url: '/super_admin/sign_in', html: { class: 'space-y-4' }) do |f| %>
-    <% if @mfa_challenge %>
+    <% if @mfa_setup %>
+      <%# KzNet: two-factor is required for the panel; the first sign-in enrols it %>
+      <% content_for(:head) { vite_javascript_tag "superadmin_mfa_setup" } %>
+      <p class="text-body-main text-n-slate-11"><%= t("super_admin.login.mfa_setup_intro") %></p>
+      <div class="flex justify-center">
+        <canvas data-otp-qr="<%= Mfa::ManagementService.new(user: @mfa_setup).two_factor_provisioning_uri %>" class="rounded-lg bg-white p-2"></canvas>
+      </div>
+      <p class="text-label-small text-n-slate-11"><%= t("super_admin.login.mfa_setup_secret") %></p>
+      <p class="break-all rounded-lg bg-n-alpha-2 px-3 py-2 font-mono text-sm"><%= @mfa_setup.otp_secret %></p>
+      <div>
+        <%= label_tag 'super_admin[setup_code]', t("super_admin.login.mfa_setup_code"), class: "text-label" %>
+        <%= text_field_tag 'super_admin[setup_code]', nil, autofocus: true, autocomplete: "one-time-code", inputmode: "numeric", class: ui(:input, "mt-1 min-h-10") %>
+      </div>
+      <%= render "super_admin/application/button", label: t("super_admin.login.mfa_setup_submit"), type: "submit", extra: "h-10 w-full" %>
+    <% elsif @mfa_challenge %>
       <div>
         <%= label_tag 'super_admin[otp_code]', t("super_admin.login.mfa_code"), class: "text-label" %>
         <%= text_field_tag 'super_admin[otp_code]', nil, autofocus: true, autocomplete: "one-time-code", placeholder: t("super_admin.login.mfa_code_placeholder"), class: ui(:input, "mt-1 min-h-10") %>
