@@ -32,6 +32,8 @@ const props = defineProps({
   isThinking: { type: Boolean, default: false },
   // Changes with every new answer
   answerCount: { type: Number, default: 0 },
+  // A still picture (login page): no floating, blinking, glances or mouse following
+  still: { type: Boolean, default: false },
 });
 
 const BLINK_MS = 140;
@@ -79,6 +81,7 @@ const HOP = {
 const reducedMotion = window.matchMedia?.(
   '(prefers-reduced-motion: reduce)'
 ).matches;
+const isStill = reducedMotion || props.still;
 
 const bodyRef = ref(null);
 const mood = ref(null);
@@ -106,7 +109,7 @@ useEventListener(window, 'pointermove', event => {
 });
 
 useRafFn(() => {
-  if (!pendingPointer || !bodyRef.value || reducedMotion) return;
+  if (!pendingPointer || !bodyRef.value || isStill) return;
   const box = bodyRef.value.getBoundingClientRect();
   const centerX = box.left + box.width / 2;
   const centerY = box.top + box.height * 0.4;
@@ -151,13 +154,13 @@ const play = ({ keyframes, options }) =>
   bodyRef.value?.animate?.(keyframes, options);
 
 const startLoop = () => {
-  if (reducedMotion) return;
+  if (isStill) return;
   loop?.cancel();
   loop = play(props.isThinking ? THINK : FLOAT);
 };
 
 const hop = () => {
-  if (reducedMotion) return;
+  if (isStill) return;
   loop?.pause();
   const animation = play(HOP);
   if (animation) animation.onfinish = () => loop?.play();
@@ -204,9 +207,10 @@ const scheduleGlance = () => {
 };
 
 const onHover = () => {
-  if (!props.isThinking) showMood('wink');
+  if (!props.isThinking && !isStill) showMood('wink');
 };
 const onClick = () => {
+  if (isStill) return;
   showMood('surprised');
   hop();
 };
@@ -223,7 +227,7 @@ watch(
 
 onMounted(() => {
   startLoop();
-  if (reducedMotion) return;
+  if (isStill) return;
   scheduleBlink();
   scheduleGlance();
 });

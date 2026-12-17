@@ -22,6 +22,7 @@ const globalConfig = computed(() => store.getters['globalConfig/get']);
     <AssistantMascot
       size="absolute end-8 top-24 w-[16rem] h-[24rem]"
       frame="full"
+      still
     />
     <div class="mt-auto flex flex-col gap-3 max-w-[22rem]">
       <h1 class="m-0 text-[2.25rem] leading-tight font-semibold">

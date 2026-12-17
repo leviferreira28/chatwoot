@@ -638,6 +638,10 @@
       "INBOX_MIGRATION": {
         "TITLE": "Transferir atendimentos entre canais do mesmo número",
         "TEXT": "Como no ZPRO: em Canais, o botão de setas no cartão do canal leva as conversas abertas e pendentes para outro canal ativo do mesmo número de WhatsApp (ex.: do WhatsApp por QR para o oficial), com histórico, rótulos, agente e protocolo. Administradores também podem transferir conversas selecionadas na lista ou no Monitoramento, na aba Canal do mesmo número. Se o cliente já tem atendimento aberto no destino, a conversa é pulada."
+      },
+      "LOGIN_MASCOT_STILL": {
+        "TITLE": "K-Zé parado na tela de login",
+        "TEXT": "Na tela de login o K-Zé agora fica fixo, sem flutuar nem seguir o mouse. No assistente ele continua animado."
       }
     },
     "BY_UPDATE": "Por atualização",

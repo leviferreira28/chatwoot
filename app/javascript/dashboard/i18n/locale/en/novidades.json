@@ -638,6 +638,10 @@
       "INBOX_MIGRATION": {
         "TITLE": "Move conversations between inboxes of the same number",
         "TEXT": "Open and pending conversations can move to another active inbox of the same WhatsApp number, with their history."
+      },
+      "LOGIN_MASCOT_STILL": {
+        "TITLE": "Still K-Zé on the sign-in page",
+        "TEXT": "The mascot no longer moves on the sign-in page."
       }
     },
     "BY_UPDATE": "By update",
