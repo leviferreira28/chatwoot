@@ -5,6 +5,8 @@ export const SESSION_STATUS = Object.freeze({
   CONNECTED: 'connected',
   CONNECTING: 'connecting',
   DISCONNECTED: 'disconnected',
+  // Inbox inactivated: the QR session is paused with its keys kept
+  PAUSED: 'paused',
 });
 
 export const VIEW_MODES = ['default', 'az', 'type', 'status', 'hybrid'];
@@ -66,6 +68,7 @@ export const mergeChannelSessions = (inboxes, sessions) => {
 const byName = (a, b) => a.name.localeCompare(b.name, 'pt-BR');
 const STATUS_ORDER = [
   SESSION_STATUS.DISCONNECTED,
+  SESSION_STATUS.PAUSED,
   SESSION_STATUS.CONNECTING,
   SESSION_STATUS.CONNECTED,
 ];

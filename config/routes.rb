@@ -222,6 +222,7 @@ Rails.application.routes.draw do
           resource :copilot_setting, only: [:show, :update]
           resource :transcription_setting, only: [:show, :update]
           resources :quick_conversations, only: [:create]
+          resources :conversation_migrations, only: [:create]
           resources :bulk_messages, only: [:create] do
             post :preview, on: :collection
           end
@@ -541,6 +542,7 @@ Rails.application.routes.draw do
             end
             resource :hybrid_mode, only: [:show, :update], controller: 'inboxes/hybrid_modes'
             resource :activation, only: [:update], controller: 'inboxes/activations'
+            resource :conversation_migration, only: [:create], controller: 'inboxes/conversation_migrations'
 
             resource :csat_template, only: [:show, :create], controller: 'inbox_csat_templates' do
               post :analyze, on: :collection

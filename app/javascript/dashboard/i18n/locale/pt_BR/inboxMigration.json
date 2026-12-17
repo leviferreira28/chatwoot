@@ -1,0 +1,16 @@
+{
+  "INBOX_MIGRATION": {
+    "TITLE": "Transferir atendimentos para outro canal",
+    "CHANNEL_TEXT": "As conversas abertas e pendentes de {name} vão para o canal escolhido, com todo o histórico, rótulos, agente e protocolo. As resolvidas ficam aqui como histórico.",
+    "SELECTION_TEXT": "{count} conversa(s) selecionada(s) vão para o canal escolhido, com todo o histórico, rótulos, agente e protocolo.",
+    "PICK": "Selecione o canal de destino",
+    "HINT": "Só aparecem canais ativos do mesmo número de WhatsApp. Uma conversa é pulada quando o cliente já tem atendimento aberto no destino. No canal oficial, se o cliente não falou nas últimas 24h, a primeira mensagem precisa ser um modelo aprovado.",
+    "NO_TARGET": "Não há outro canal ativo com o mesmo número de WhatsApp. Só é possível transferir entre canais do mesmo número.",
+    "CONFIRM": "Transferir",
+    "CHANNEL_DONE": "Transferindo {count} atendimento(s); eles aparecem no novo canal em instantes",
+    "SELECTION_DONE": "{moved} conversa(s) transferida(s)",
+    "SELECTION_DONE_SKIPPED": "{moved} conversa(s) transferida(s); {skipped} pulada(s) porque o cliente já tem atendimento aberto no destino ou é de outro número",
+    "ERROR": "Não foi possível transferir os atendimentos",
+    "ACTION": "Transferir atendimentos"
+  }
+}

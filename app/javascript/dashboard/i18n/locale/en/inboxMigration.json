@@ -1,0 +1,16 @@
+{
+  "INBOX_MIGRATION": {
+    "TITLE": "Move conversations to another inbox",
+    "CHANNEL_TEXT": "Open and pending conversations of {name} move with their history.",
+    "SELECTION_TEXT": "{count} selected conversation(s) move with their history.",
+    "PICK": "Pick the destination inbox",
+    "HINT": "Only active inboxes of the same WhatsApp number are listed.",
+    "NO_TARGET": "No other active inbox has this WhatsApp number.",
+    "CONFIRM": "Move",
+    "CHANNEL_DONE": "Moving {count} conversation(s)",
+    "SELECTION_DONE": "{moved} conversation(s) moved",
+    "SELECTION_DONE_SKIPPED": "{moved} moved; {skipped} skipped",
+    "ERROR": "Could not move the conversations",
+    "ACTION": "Move conversations"
+  }
+}

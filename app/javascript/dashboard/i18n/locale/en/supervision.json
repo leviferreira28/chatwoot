@@ -109,7 +109,8 @@
       "AGENT_OPTION_LOAD": "{name} · {state} · {open} open",
       "QUEUE_HINT": "Each conversation goes back to its origin team's queue and distribution hands it to whoever is free. It counts as a return in the report.",
       "DONE": "{count} conversation(s) transferred",
-      "ERROR": "Could not transfer"
+      "ERROR": "Could not transfer",
+      "TO_CHANNEL": "Same-number inbox"
     },
     "HELP": {
       "GENERAL_TITLE": "Live monitor",

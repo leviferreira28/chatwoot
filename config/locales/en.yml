@@ -1049,6 +1049,10 @@ en:
   inboxes:
     errors:
       inactive: 'This inbox is inactive: reactivate it in Settings › Inboxes to send messages'
+  inbox_migrations:
+    errors:
+      not_same_number: 'Conversations can only move to an active inbox of the same WhatsApp number'
+      too_many: 'Select at most %{max} conversations at a time'
   message_templates:
     errors:
       name: 'Invalid name: lowercase letters, numbers and _ only'

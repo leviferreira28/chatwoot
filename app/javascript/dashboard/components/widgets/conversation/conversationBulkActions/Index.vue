@@ -7,6 +7,7 @@ import { findSnoozeTime } from 'dashboard/helper/snoozeHelpers';
 import { emitter } from 'shared/helpers/mitt';
 import { useBulkActions } from 'dashboard/composables/chatlist/useBulkActions.js';
 import { usePolicy } from 'dashboard/composables/usePolicy';
+import { useAdmin } from 'dashboard/composables/useAdmin';
 import { FEATURE_FLAGS } from 'dashboard/featureFlags';
 import wootConstants from 'dashboard/constants/globals';
 import {
@@ -62,6 +63,7 @@ const emit = defineEmits([
   'addToFolder',
   'removeFromFolder',
   'sendMessage',
+  'moveToInbox',
 ]);
 
 defineOptions({
@@ -69,6 +71,8 @@ defineOptions({
 });
 
 const attrs = useAttrs();
+// "Transferir atendimentos" to another inbox of the same number is for administrators
+const { isAdmin } = useAdmin();
 const { t } = useI18n();
 
 const {
@@ -216,6 +220,16 @@ onUnmounted(() => {
             xs
             ghost
             @click="emit('sendMessage')"
+          />
+          <NextButton
+            v-if="isAdmin"
+            v-tooltip.bottom="$t('INBOX_MIGRATION.ACTION')"
+            :aria-label="$t('INBOX_MIGRATION.ACTION')"
+            icon="i-lucide-arrow-left-right"
+            slate
+            xs
+            ghost
+            @click="emit('moveToInbox')"
           />
           <BulkFolderActions
             :folder-id="kzFolderId"

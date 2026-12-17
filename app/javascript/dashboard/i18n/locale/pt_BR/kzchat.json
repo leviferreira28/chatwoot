@@ -83,7 +83,8 @@
     "STATUS": {
       "CONNECTED": "Conectado",
       "CONNECTING": "Conectando",
-      "DISCONNECTED": "Desconectado"
+      "DISCONNECTED": "Desconectado",
+      "PAUSED": "Pausado"
     },
     "UPDATED_AT": "Atualizado: {date}",
     "HYBRID": "Híbrido",

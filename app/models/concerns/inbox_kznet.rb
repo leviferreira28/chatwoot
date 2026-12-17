@@ -24,4 +24,26 @@ module InboxKznet
   def inactive?
     inactive_at.present?
   end
+
+  # The WhatsApp number behind the inbox (official or QR Code) in one form for comparing:
+  # digits only and, for Brazilian mobiles, without the ninth digit one side may omit
+  def whatsapp_line
+    raw = channel.try(:phone_number) if channel_type == 'Channel::Whatsapp'
+    raw ||= whatsapp_qr_connection&.phone_number
+    digits = raw.to_s.gsub(/\D/, '')
+    return if digits.blank?
+
+    digits.match?(/\A55\d{2}9\d{8}\z/) ? digits.sub(/\A(55\d{2})9/, '\\1') : digits
+  end
+
+  # Inboxes that can receive this one's conversations ("Transferir atendimentos"): the same
+  # WhatsApp number, active, and not just carrying an official inbox in hybrid mode
+  def migration_targets
+    line = whatsapp_line
+    return [] if line.blank?
+
+    account.inboxes.where(inactive_at: nil).where.not(id: id)
+           .includes(:channel, :whatsapp_qr_connection, :hybrid_whatsapp_channels)
+           .select { |inbox| inbox.hybrid_whatsapp_channels.empty? && inbox.whatsapp_line == line }
+  end
 end

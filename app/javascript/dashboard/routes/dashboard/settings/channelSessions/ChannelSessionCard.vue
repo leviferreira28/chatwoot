@@ -13,9 +13,11 @@ const props = defineProps({
   channel: { type: Object, required: true },
   inbox: { type: Object, required: true },
   isBusy: { type: Boolean, default: false },
+  // Another active inbox of the same WhatsApp number can receive its conversations
+  canMigrate: { type: Boolean, default: false },
 });
 
-const emit = defineEmits(['disconnect', 'open']);
+const emit = defineEmits(['disconnect', 'open', 'migrate']);
 
 const { t } = useI18n();
 
@@ -32,6 +34,10 @@ const STATUS_STYLES = {
     chip: 'bg-n-ruby-9/10 text-n-ruby-11',
     icon: 'i-lucide-wifi-off text-n-ruby-10',
   },
+  [SESSION_STATUS.PAUSED]: {
+    chip: 'bg-n-slate-9/10 text-n-slate-11',
+    icon: 'i-lucide-pause text-n-slate-10',
+  },
 };
 
 const isQrSession = computed(() => !!props.channel.provider);
@@ -47,6 +53,7 @@ const statusLabels = computed(() => ({
   [SESSION_STATUS.CONNECTED]: t('CHANNEL_SESSIONS.STATUS.CONNECTED'),
   [SESSION_STATUS.CONNECTING]: t('CHANNEL_SESSIONS.STATUS.CONNECTING'),
   [SESSION_STATUS.DISCONNECTED]: t('CHANNEL_SESSIONS.STATUS.DISCONNECTED'),
+  [SESSION_STATUS.PAUSED]: t('CHANNEL_SESSIONS.STATUS.PAUSED'),
 }));
 const identifier = computed(
   () => props.channel.phone_number || getInboxIdentifier(props.inbox)
@@ -144,7 +151,7 @@ const changedAt = computed(() =>
         @click="emit('disconnect', channel)"
       />
       <Button
-        v-else-if="!isConnected"
+        v-else-if="!isConnected && channel.status !== SESSION_STATUS.PAUSED"
         :label="$t('CHANNEL_SESSIONS.CONNECT')"
         icon="i-lucide-plug"
         teal
@@ -158,6 +165,16 @@ const changedAt = computed(() =>
         faded
         sm
         @click="emit('open', channel)"
+      />
+      <Button
+        v-if="canMigrate"
+        v-tooltip.top="$t('INBOX_MIGRATION.ACTION')"
+        :aria-label="$t('INBOX_MIGRATION.ACTION')"
+        icon="i-lucide-arrow-left-right"
+        slate
+        faded
+        sm
+        @click="emit('migrate', channel)"
       />
     </footer>
   </article>

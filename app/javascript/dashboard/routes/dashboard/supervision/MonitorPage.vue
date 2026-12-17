@@ -263,25 +263,21 @@ const takeOver = conversation =>
     t('SUPERVISION.WATCH.ERROR')
   );
 
-const openTransfer = (ids, fromAgentId = null, startOn = 'agent') => {
-  transferDialogRef.value.open({ ids, fromAgentId, startOn });
+const openTransfer = (picked, fromAgentId = null, startOn = 'agent') => {
+  transferDialogRef.value.open({
+    ids: picked.map(item => item.id),
+    sourceInboxIds: picked.map(item => item.inbox_id),
+    fromAgentId,
+    startOn,
+  });
 };
 
-const transferAll = card =>
-  openTransfer(
-    card.conversations.map(item => item.id),
-    card.id
-  );
+const transferAll = card => openTransfer(card.conversations, card.id);
 
-const returnAll = card =>
-  openTransfer(
-    card.conversations.map(item => item.id),
-    card.id,
-    'queue'
-  );
+const returnAll = card => openTransfer(card.conversations, card.id, 'queue');
 
 const transferOne = (conversation, card = null) =>
-  openTransfer([conversation.id], card?.id || conversation.assignee_id);
+  openTransfer([conversation], card?.id || conversation.assignee_id);
 
 const viewQueue = queue => {
   conversationFilters.value = { agentId: '', teamId: queue.id, inboxId: '' };

@@ -23,6 +23,8 @@ import SettingsLayout from '../SettingsLayout.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import ChannelSessionCard from './ChannelSessionCard.vue';
+import InboxMigrationDialog from 'dashboard/components-next/inboxMigration/InboxMigrationDialog.vue';
+import { migrationTargets } from 'dashboard/helper/inboxMigration';
 
 // "Canais", like ZPRO's: every channel of the account as a card with its connection,
 // refreshed while the page is open, with the buttons to create a channel and open its
@@ -40,6 +42,7 @@ const viewMode = ref(VIEW_MODES[0]);
 const disconnectDialogRef = ref(null);
 const pendingDisconnect = ref(null);
 const busyInboxId = ref(null);
+const migrationDialogRef = ref(null);
 let refreshTimer = null;
 
 const viewLabels = computed(() => ({
@@ -53,6 +56,7 @@ const statusGroupLabels = computed(() => ({
   connected: t('CHANNEL_SESSIONS.STATUS.CONNECTED'),
   connecting: t('CHANNEL_SESSIONS.STATUS.CONNECTING'),
   disconnected: t('CHANNEL_SESSIONS.STATUS.DISCONNECTED'),
+  paused: t('CHANNEL_SESSIONS.STATUS.PAUSED'),
 }));
 
 const inboxById = computed(
@@ -91,6 +95,12 @@ const openChannel = channel => {
     },
   });
 };
+
+// "Transferir atendimentos" only between inboxes of the same WhatsApp number
+const canMigrate = channel =>
+  migrationTargets(inboxes.value, [channel.id]).length > 0;
+const openMigration = channel =>
+  migrationDialogRef.value.open({ inbox: inboxById.value.get(channel.id) });
 
 const askDisconnect = channel => {
   pendingDisconnect.value = channel;
@@ -196,7 +206,9 @@ onUnmounted(() => clearInterval(refreshTimer));
               :channel="channel"
               :inbox="inboxById.get(channel.id)"
               :is-busy="busyInboxId === channel.id"
+              :can-migrate="canMigrate(channel)"
               @disconnect="askDisconnect"
+              @migrate="openMigration"
               @open="openChannel"
             />
           </div>
@@ -215,6 +227,7 @@ onUnmounted(() => clearInterval(refreshTimer));
         width="sm"
         @confirm="disconnect"
       />
+      <InboxMigrationDialog ref="migrationDialogRef" @migrated="load" />
     </template>
   </SettingsLayout>
 </template>

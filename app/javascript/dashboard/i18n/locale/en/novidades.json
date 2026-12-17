@@ -634,6 +634,10 @@
       "INBOX_INACTIVATE": {
         "TITLE": "Inactivate and reactivate inboxes",
         "TEXT": "Inboxes can be inactivated; WhatsApp QR sessions are paused and resume without QR."
+      },
+      "INBOX_MIGRATION": {
+        "TITLE": "Move conversations between inboxes of the same number",
+        "TEXT": "Open and pending conversations can move to another active inbox of the same WhatsApp number, with their history."
       }
     },
     "BY_UPDATE": "By update",

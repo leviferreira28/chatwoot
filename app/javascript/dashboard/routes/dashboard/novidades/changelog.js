@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'INBOX_MIGRATION',
+    area: 'WHATSAPP',
+    date: '2026-12-17',
+    kind: 'feature',
+  },
+  {
     key: 'INBOX_INACTIVATE',
     area: 'WHATSAPP',
     date: '2026-12-17',

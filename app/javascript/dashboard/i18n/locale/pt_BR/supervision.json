@@ -109,7 +109,8 @@
       "AGENT_OPTION_LOAD": "{name} · {state} · {open} aberto(s)",
       "QUEUE_HINT": "Cada atendimento volta para a fila do time de origem e a distribuição entrega para quem estiver livre. Conta como devolução no relatório.",
       "DONE": "{count} atendimento(s) transferido(s)",
-      "ERROR": "Não foi possível transferir"
+      "ERROR": "Não foi possível transferir",
+      "TO_CHANNEL": "Canal do mesmo número"
     },
     "HELP": {
       "GENERAL_TITLE": "Monitoramento ao vivo",

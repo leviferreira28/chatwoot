@@ -22,6 +22,8 @@ json.business_name resource.business_name
 json.whatsapp_call_route resource.whatsapp_call_route
 # Inactivated by an administrator: no sending (Inboxes::ActivationService)
 json.inactive_at resource.inactive_at&.to_i
+# Same value = same WhatsApp number: where "Transferir atendimentos" can send conversations
+json.whatsapp_line resource.whatsapp_line
 
 if resource.portal.present?
   json.help_center do

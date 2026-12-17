@@ -634,6 +634,10 @@
       "INBOX_INACTIVATE": {
         "TITLE": "Inativar e reativar canal",
         "TEXT": "Nas configurações de cada canal há o botão Inativar canal: ninguém envia por ele (nem mensagem em massa), ele some das opções de nova conversa e a caixa de resposta mostra o aviso, deixando só notas internas; o histórico continua visível. No WhatsApp por QR a conexão é pausada guardando as chaves, então Reativar canal volta sem QR e sem código, e a pausa não dispara o alerta de desconexão."
+      },
+      "INBOX_MIGRATION": {
+        "TITLE": "Transferir atendimentos entre canais do mesmo número",
+        "TEXT": "Como no ZPRO: em Canais, o botão de setas no cartão do canal leva as conversas abertas e pendentes para outro canal ativo do mesmo número de WhatsApp (ex.: do WhatsApp por QR para o oficial), com histórico, rótulos, agente e protocolo. Administradores também podem transferir conversas selecionadas na lista ou no Monitoramento, na aba Canal do mesmo número. Se o cliente já tem atendimento aberto no destino, a conversa é pulada."
       }
     },
     "BY_UPDATE": "Por atualização",

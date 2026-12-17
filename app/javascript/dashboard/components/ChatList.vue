@@ -19,6 +19,7 @@ import ListQuickActions from './widgets/ListQuickActions.vue';
 import { conversationHold } from 'dashboard/helper/conversationHold';
 import { conversationCallback } from 'dashboard/helper/conversationCallback';
 import BulkMessageDialog from './widgets/conversation/tools/BulkMessageDialog.vue';
+import InboxMigrationDialog from 'dashboard/components-next/inboxMigration/InboxMigrationDialog.vue';
 import HoldConversationDialog from './widgets/conversation/tools/HoldConversationDialog.vue';
 import DeleteCustomViews from 'dashboard/routes/dashboard/customviews/DeleteCustomViews.vue';
 import ConversationBulkActions from './widgets/conversation/conversationBulkActions/Index.vue';
@@ -427,6 +428,7 @@ const showOnlyOnHold = ref(false);
 // "Retorno pendente" shortcut, and the bulk message dialog
 const showOnlyCallback = ref(false);
 const bulkMessageDialogRef = ref(null);
+const inboxMigrationDialogRef = ref(null);
 
 const conversationList = computed(() => {
   let localConversationList = [];
@@ -1075,6 +1077,13 @@ const selectWholeFolder = async () => {
   }
 };
 
+const onBulkMoveToInbox = () => {
+  inboxMigrationDialogRef.value.open({
+    ids: [...selectedConversations.value],
+    inboxIds: uniqueInboxes.value,
+  });
+};
+
 const onBulkSendMessage = () => {
   bulkMessageDialogRef.value.open([...selectedConversations.value]);
 };
@@ -1201,6 +1210,10 @@ watch(appliedFilters, () => resetBulkActions());
       @bulk-message="bulkMessageDialogRef.open(null, kzFolderId || null)"
     />
     <BulkMessageDialog ref="bulkMessageDialogRef" />
+    <InboxMigrationDialog
+      ref="inboxMigrationDialogRef"
+      @migrated="resetBulkActions"
+    />
     <div
       v-if="kzFolderId"
       class="flex flex-wrap items-center gap-2 px-3 py-2 border-b border-n-weak"
@@ -1307,6 +1320,7 @@ watch(appliedFilters, () => resetBulkActions());
       @add-to-folder="onAddToKzFolder"
       @remove-from-folder="onRemoveFromKzFolder"
       @send-message="onBulkSendMessage"
+      @move-to-inbox="onBulkMoveToInbox"
     />
     <ConversationList
       :conversation-list="conversationList"
