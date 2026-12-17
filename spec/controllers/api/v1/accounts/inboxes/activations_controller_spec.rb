@@ -18,7 +18,7 @@ RSpec.describe 'Inbox activation API', type: :request do
     allow(WhatsappQr::Client).to receive(:for).and_return(client)
   end
 
-  it 'pauses the WhatsApp QR session keeping its keys, blocks sending and reconnects without QR when reactivated' do
+  it 'pauses the WhatsApp QR session keeping its keys and reconnects without QR when reactivated' do
     expect { patch url, params: { active: false }, headers: admin.create_new_auth_token, as: :json }
       .not_to have_enqueued_job(WhatsappQr::StatusAlertJob)
 
@@ -26,16 +26,20 @@ RSpec.describe 'Inbox activation API', type: :request do
     expect(inbox.reload.inactive_at).to be_present
     expect(connection.reload).to have_attributes(status: 'paused', lost_at: nil)
 
+    patch url, params: { active: true }, headers: admin.create_new_auth_token, as: :json
+    expect(client).to have_received(:resume)
+    expect(inbox.reload.inactive_at).to be_nil
+    expect(connection.reload.status).to eq('connecting')
+  end
+
+  it 'blocks replies from an inactive inbox but keeps private notes' do
+    patch url, params: { active: false }, headers: admin.create_new_auth_token, as: :json
+
     post messages_url, params: { content: 'Olá' }, headers: agent.create_new_auth_token, as: :json
     expect(response).to have_http_status(:unprocessable_entity)
 
     post messages_url, params: { content: 'Nota interna', private: true }, headers: agent.create_new_auth_token, as: :json
     expect(response).to have_http_status(:ok)
-
-    patch url, params: { active: true }, headers: admin.create_new_auth_token, as: :json
-    expect(client).to have_received(:resume)
-    expect(inbox.reload.inactive_at).to be_nil
-    expect(connection.reload.status).to eq('connecting')
   end
 
   it 'only lets administrators change it' do

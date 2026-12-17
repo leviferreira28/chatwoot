@@ -5,10 +5,12 @@ class Api::V1::Accounts::ConversationsController < Api::V1::Accounts::BaseContro
   include ConversationCustomAttributesConcern
   include ConversationAssignmentTargetsConcern
   include HandToBotPermissionConcern
+  include InactiveInboxGuard
+  include ConversationStatusKznetConcern
 
   before_action :conversation, except: [:index, :meta, :search, :create, :filter]
   before_action :validate_assignment_targets, :inbox, :contact, :contact_inbox, only: [:create]
-  before_action :ensure_inbox_active, only: [:create]
+  before_action :ensure_inbox_active_for_new_conversation, only: [:create]
 
   ATTACHMENT_RESULTS_PER_PAGE = 100
 
@@ -141,13 +143,6 @@ class Api::V1::Accounts::ConversationsController < Api::V1::Accounts::BaseContro
 
   private
 
-  # No new conversations from an inactive inbox (Inboxes::ActivationService)
-  def ensure_inbox_active
-    return unless @inbox&.inactive?
-
-    render json: { error: I18n.t('inboxes.errors.inactive') }, status: :unprocessable_entity
-  end
-
   def permitted_update_params
     # TODO: Move the other conversation attributes to this method and remove specific endpoints for each attribute
     raise ActionController::ParameterMissing, :priority unless params[:priority].nil? || Conversation.priorities.key?(params[:priority])
@@ -186,21 +181,6 @@ class Api::V1::Accounts::ConversationsController < Api::V1::Accounts::BaseContro
     apply_close_options if params[:status] == 'resolved' && Current.user.is_a?(User)
     @conversation.status = params[:status]
     @conversation.snoozed_until = parse_date_time(params[:snoozed_until].to_s) if params[:snoozed_until]
-  end
-
-  def apply_close_options
-    Conversations::CloseOptionsService.new(
-      conversation: @conversation, user: Current.user,
-      mode: params[:close_mode].presence || 'default', farewell_message: params[:farewell_message]
-    ).perform
-  end
-
-  def handle_human_open
-    @conversation.with_lock do
-      @conversation.ai_assignee = nil
-      @conversation.assignee = Current.user if Current.user.agent?
-      @conversation.save!
-    end
   end
 
   def conversation
