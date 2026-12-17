@@ -141,3 +141,9 @@ template_status_poll_job:
   cron: '*/10 * * * *'
   class: 'Whatsapp::TemplateStatusPollJob'
   queue: scheduled_jobs
+
+# KzNet: checks the connected WhatsApp QR sessions, in case the disconnection webhook was lost
+whatsapp_qr_session_watchdog_job:
+  cron: '*/5 * * * *'
+  class: 'WhatsappQr::SessionWatchdogJob'
+  queue: scheduled_jobs

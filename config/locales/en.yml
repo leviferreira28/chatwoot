@@ -863,6 +863,8 @@ en:
       too_many_files: 'Send at most %{count} files per message'
       invalid_room_type: 'Room type must be direct or group'
   whatsapp_qr:
+    alerts:
+      email_subject: 'WhatsApp %{inbox} was disconnected'
     location_request_steps: 'In WhatsApp: tap the clip 📎 › Location › Send your current location.'
     license:
       already_active: 'This engine is already activated'

@@ -11,7 +11,8 @@ class WhatsappQr::ConnectionStateService
 
   def logout
     connection.client.logout
-    connection.update!(status: :disconnected, connected_at: nil)
+    connection.manual_logout = true
+    connection.update!(status: :disconnected, connected_at: nil, lost_at: nil)
     perform
   end
 

@@ -622,6 +622,10 @@
       "TEMPLATE_CREATOR": {
         "TITLE": "Create WhatsApp templates with AI",
         "TEXT": "Administrators create official WhatsApp templates in Settings › Templates, with an AI draft, Meta approval tracking and deletion."
+      },
+      "WHATSAPP_QR_LOST": {
+        "TITLE": "Warning when WhatsApp disconnects",
+        "TEXT": "A red banner, a notice and an e-mail warn when a WhatsApp QR session drops, with a Reconnect button using the pairing code."
       }
     },
     "BY_UPDATE": "By update",

@@ -13,6 +13,11 @@ const props = defineProps({
     type: [Number, String],
     required: true,
   },
+  // Number to link with a code, already filled (reconnecting from the banner)
+  initialPhone: {
+    type: String,
+    default: '',
+  },
 });
 
 const emit = defineEmits(['connected']);
@@ -29,7 +34,7 @@ const { t } = useI18n();
 const state = ref(null);
 const isNotUnofficial = ref(false);
 const isBusy = ref(false);
-const pairingPhone = ref('');
+const pairingPhone = ref(props.initialPhone);
 const pairingCode = ref('');
 let pollTimer = null;
 

@@ -3,6 +3,7 @@ export const BUS_EVENTS = {
   // KzNet: an appointment's time has come (Agendamentos)
   APPOINTMENT_DUE: 'APPOINTMENT_DUE',
   TEMPLATE_STATUS_CHANGED: 'TEMPLATE_STATUS_CHANGED',
+  WHATSAPP_QR_STATUS_CHANGED: 'WHATSAPP_QR_STATUS_CHANGED',
   // KzNet: an invitation into a conversation was sent or answered (Convidar colega)
   COLLEAGUE_INVITATION: 'COLLEAGUE_INVITATION',
   // KzNet: open "Iniciar conversa" with a contact's number filled in

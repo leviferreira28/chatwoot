@@ -247,6 +247,7 @@ Rails.application.routes.draw do
             end
           end
           resources :whatsapp_qr_inboxes, only: [:create]
+          resources :whatsapp_qr_alerts, only: [:index]
           resource :voip_setting, only: [:show, :update] do
             post :regenerate_webhook_token
           end

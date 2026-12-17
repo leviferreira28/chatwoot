@@ -46,6 +46,7 @@ class ActionCableConnector extends BaseActionCableConnector {
       'monitor.updated': this.onMonitorUpdated,
       'appointment.due': this.onAppointmentDue,
       'template.status_changed': this.onTemplateStatusChanged,
+      'whatsapp_qr.status_changed': this.onWhatsappQrStatusChanged,
       'colleague_invitation.updated': this.onColleagueInvitation,
       ...Object.fromEntries(
         Object.values(INTERNAL_CHAT_EVENTS).map(eventName => [
@@ -109,6 +110,12 @@ class ActionCableConnector extends BaseActionCableConnector {
   onTemplateStatusChanged = data => {
     if (!this.isAValidEvent(data)) return;
     emitter.emit(BUS_EVENTS.TEMPLATE_STATUS_CHANGED, data);
+  };
+
+  // A WhatsApp QR session dropped by itself or connected again
+  onWhatsappQrStatusChanged = data => {
+    if (!this.isAValidEvent(data)) return;
+    emitter.emit(BUS_EVENTS.WHATSAPP_QR_STATUS_CHANGED, data);
   };
 
   onColleagueInvitation = data => {

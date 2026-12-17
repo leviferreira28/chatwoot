@@ -1,0 +1,36 @@
+# Warns when a WhatsApp QR session drops by itself ("lost") or connects again ("back"):
+# a notice in the dashboard of the administrators and of who works the inbox, and, when it is
+# lost, an e-mail to the administrators. The banner on top of the dashboard stays while lost.
+class WhatsappQr::StatusAlertJob < ApplicationJob
+  queue_as :default
+
+  EVENT = 'whatsapp_qr.status_changed'.freeze
+
+  def perform(connection_id, change)
+    connection = WhatsappQrConnection.find_by(id: connection_id)
+    return if connection.nil?
+
+    inbox = connection.inbox
+    ActionCableBroadcastJob.perform_later(tokens(connection), EVENT, payload(connection, inbox, change))
+    email_administrators(connection, inbox) if change == 'lost'
+  end
+
+  private
+
+  def tokens(connection)
+    users = connection.account.administrators.to_a + connection.inbox.members.to_a
+    users.uniq.map(&:pubsub_token)
+  end
+
+  def payload(connection, inbox, change)
+    { account_id: connection.account_id, inbox_id: inbox.id, inbox_name: inbox.name, phone_number: connection.phone_number,
+      change: change, lost_at: connection.lost_at&.to_i }
+  end
+
+  def email_administrators(connection, inbox)
+    Current.account = connection.account
+    AdministratorNotifications::WhatsappQrMailer.session_lost(inbox, connection.phone_number).deliver_later
+  ensure
+    Current.reset
+  end
+end

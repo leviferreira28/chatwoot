@@ -1,0 +1,11 @@
+{
+  "WHATSAPP_QR_ALERT": {
+    "BANNER": "WhatsApp {inbox} {phone} is disconnected: messages from this number are not arriving.",
+    "RECONNECT": "Reconnect",
+    "ASK_ADMIN": "Ask an administrator to reconnect.",
+    "DIALOG_TITLE": "Reconnect {inbox}",
+    "DIALOG_DESCRIPTION": "Generate the pairing code and type it on the phone, or scan the QR.",
+    "TOAST_LOST": "WhatsApp {inbox} was disconnected.",
+    "TOAST_BACK": "WhatsApp {inbox} is connected again."
+  }
+}

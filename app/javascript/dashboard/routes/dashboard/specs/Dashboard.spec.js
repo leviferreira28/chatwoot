@@ -126,6 +126,7 @@ describe('Dashboard', () => {
           GuidedTour: true,
           NovidadesNotice: true,
           TemplateStatusToast: true,
+          WhatsappQrLostBanner: true,
           Softphone: true,
           CustomerCallDialog: true,
           InternalChatWindow: true,

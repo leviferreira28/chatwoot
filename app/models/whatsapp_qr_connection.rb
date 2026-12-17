@@ -47,6 +47,14 @@ class WhatsappQrConnection < ApplicationRecord
   before_destroy :delete_instance
   # The inbox list the agents keep shows whether the session is connected
   after_update_commit :refresh_inbox_list, if: :saved_change_to_status?
+  # A connected session that drops by itself is "lost" until connected again; the inbox's
+  # people are warned both ways (an administrator's logout is not a loss)
+  before_update :track_loss, if: :will_save_change_to_status?
+  after_update_commit :announce_loss, if: :saved_change_to_lost_at?
+
+  attr_accessor :manual_logout
+
+  scope :lost, -> { where.not(lost_at: nil) }
 
   def instance_name
     "kzchat-#{account_id}-#{inbox_id}"
@@ -71,6 +79,18 @@ class WhatsappQrConnection < ApplicationRecord
 
   def refresh_inbox_list
     account.update_cache_key('inbox')
+  end
+
+  def track_loss
+    if status == 'connected'
+      self.lost_at = nil
+    elsif status_was == 'connected' && status == 'disconnected' && !manual_logout
+      self.lost_at = Time.current
+    end
+  end
+
+  def announce_loss
+    WhatsappQr::StatusAlertJob.perform_later(id, lost_at.present? ? 'lost' : 'back')
   end
 
   def generate_instance_token

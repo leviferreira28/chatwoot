@@ -41,6 +41,7 @@ import ColleagueInvitationAlerts from 'dashboard/components-next/colleagueInvita
 import GuidedTour from 'dashboard/components-next/tour/GuidedTour.vue';
 import NovidadesNotice from 'dashboard/components-next/novidades/NovidadesNotice.vue';
 import TemplateStatusToast from 'dashboard/components-next/templates/TemplateStatusToast.vue';
+import WhatsappQrLostBanner from 'dashboard/components-next/whatsappQr/WhatsappQrLostBanner.vue';
 import { useRecentPages } from 'dashboard/composables/useRecentPages';
 
 import MobileSidebarLauncher from 'dashboard/components-next/sidebar/MobileSidebarLauncher.vue';
@@ -50,6 +51,7 @@ export default {
   components: {
     NovidadesNotice,
     TemplateStatusToast,
+    WhatsappQrLostBanner,
     NextSidebar,
     CommandBar,
     CommandBarV2,
@@ -195,6 +197,7 @@ export default {
         v-if="!showUpgradePage"
         @toggle-sidebar="toggleMobileSidebar"
       />
+      <WhatsappQrLostBanner v-if="!showUpgradePage" />
       <AppointmentAlerts v-if="!showUpgradePage" />
       <ColleagueInvitationAlerts v-if="!showUpgradePage" />
       <main

@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'WHATSAPP_QR_LOST',
+    area: 'WHATSAPP',
+    date: '2026-12-17',
+    kind: 'feature',
+  },
+  {
     key: 'TEMPLATE_CREATOR',
     area: 'WHATSAPP',
     date: '2026-12-17',
