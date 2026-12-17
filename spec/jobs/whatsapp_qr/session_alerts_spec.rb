@@ -23,6 +23,18 @@ RSpec.describe 'WhatsApp QR session alerts', type: :request do
     expect(connection.reload.lost_at).to be_nil
   end
 
+  it 'e-mails the administrators of the account when the session is lost' do
+    connection.update!(status: 'disconnected')
+    with_modified_env SMTP_ADDRESS: 'smtp.example.com' do
+      expect { WhatsappQr::StatusAlertJob.perform_now(connection.id, 'lost') }
+        .to have_enqueued_mail(AdministratorNotifications::WhatsappQrMailer, :session_lost)
+
+      mail = AdministratorNotifications::WhatsappQrMailer.with(account: account).session_lost(connection.inbox, '5571999990000').deliver_now
+      expect(mail.to).to contain_exactly(admin.email)
+      expect(mail.body.encoded).to include(connection.inbox.name)
+    end
+  end
+
   it 'does not warn when an administrator logs the session out' do
     client = instance_double(WhatsappQr::EvolutionGoClient, logout: true, logged_in?: false)
     allow(connection).to receive(:client).and_return(client)

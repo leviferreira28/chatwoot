@@ -27,10 +27,9 @@ class WhatsappQr::StatusAlertJob < ApplicationJob
       change: change, lost_at: connection.lost_at&.to_i }
   end
 
+  # The mailer runs in its own job, so the account goes with it (the mailer sets it as current)
   def email_administrators(connection, inbox)
-    Current.account = connection.account
-    AdministratorNotifications::WhatsappQrMailer.session_lost(inbox, connection.phone_number).deliver_later
-  ensure
-    Current.reset
+    mailer = AdministratorNotifications::WhatsappQrMailer.with(account: connection.account)
+    mailer.session_lost(inbox, connection.phone_number).deliver_later
   end
 end
