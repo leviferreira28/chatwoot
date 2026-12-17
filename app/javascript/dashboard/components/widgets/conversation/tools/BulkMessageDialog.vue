@@ -36,7 +36,7 @@ const teams = computed(() =>
   allTeams.value.filter(team => isAdmin.value || team.is_member)
 );
 const startableInboxes = computed(() =>
-  inboxes.value.filter(inbox => !inbox.hybrid_transport)
+  inboxes.value.filter(inbox => !inbox.hybrid_transport && !inbox.inactive_at)
 );
 const canSend = computed(
   () => content.value.trim() && preview.value?.reachable > 0 && !isSending.value

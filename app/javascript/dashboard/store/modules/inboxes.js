@@ -73,6 +73,7 @@ export const getters = {
   },
   getNewConversationInboxes($state) {
     return $state.records.filter(inbox => {
+      if (inbox.inactive_at) return false;
       const { channel_type: channelType, phone_number: phoneNumber = '' } =
         inbox;
 

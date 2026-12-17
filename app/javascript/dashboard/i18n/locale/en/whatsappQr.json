@@ -23,7 +23,8 @@
     "STATUS": {
       "CONNECTED": "Connected",
       "CONNECTING": "Waiting for the QR code",
-      "DISCONNECTED": "Disconnected"
+      "DISCONNECTED": "Disconnected",
+      "PAUSED": "Paused"
     },
     "HYBRID_TRANSPORT": "In use by the hybrid mode of an official inbox: it only sends that inbox's messages and keeps no conversations of its own.",
     "QR_ALT": "QR code to connect WhatsApp",
@@ -45,7 +46,8 @@
       "PHONE_PLACEHOLDER": "Number with country and area code",
       "REQUEST": "Get code",
       "HINT": "On the phone: WhatsApp > Linked devices > Link a device > Link with phone number instead, and type this code."
-    }
+    },
+    "PAUSED_HINT": "Inbox inactive: the session is paused with its keys kept. Use Reactivate inbox to resume without a QR code."
   },
   "HYBRID_MODE": {
     "TITLE": "Hybrid mode",

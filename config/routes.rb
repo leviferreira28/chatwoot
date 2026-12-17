@@ -540,6 +540,7 @@ Rails.application.routes.draw do
               delete :logout
             end
             resource :hybrid_mode, only: [:show, :update], controller: 'inboxes/hybrid_modes'
+            resource :activation, only: [:update], controller: 'inboxes/activations'
 
             resource :csat_template, only: [:show, :create], controller: 'inbox_csat_templates' do
               post :analyze, on: :collection

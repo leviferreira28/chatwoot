@@ -1144,6 +1144,9 @@ pt_BR:
       invalid_time: 'Data e hora inválidas ou no passado.'
       label_not_found: 'Etiqueta não encontrada.'
       team_not_found: 'Time não encontrado.'
+  inboxes:
+    errors:
+      inactive: 'Este canal está inativo: reative em Configurações › Caixas de entrada para enviar mensagens'
   message_templates:
     errors:
       name: 'Nome inválido: use só letras minúsculas, números e _ (ex.: aviso_manutencao)'

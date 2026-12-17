@@ -27,6 +27,7 @@ const STATUS_CLASSES = {
   connected: 'bg-n-teal-9/10 text-n-teal-11',
   connecting: 'bg-n-amber-9/10 text-n-amber-11',
   disconnected: 'bg-n-ruby-9/10 text-n-ruby-11',
+  paused: 'bg-n-slate-9/10 text-n-slate-11',
 };
 
 const { t } = useI18n();
@@ -57,7 +58,10 @@ const statusLabels = computed(() => ({
   connected: t('WHATSAPP_QR.STATUS.CONNECTED'),
   connecting: t('WHATSAPP_QR.STATUS.CONNECTING'),
   disconnected: t('WHATSAPP_QR.STATUS.DISCONNECTED'),
+  paused: t('WHATSAPP_QR.STATUS.PAUSED'),
 }));
+// Paused = inbox inactivated: the keys are kept and "Reativar canal" reconnects it
+const isPaused = computed(() => status.value === 'paused');
 
 const stopPolling = () => {
   clearTimeout(pollTimer);
@@ -174,8 +178,12 @@ onBeforeUnmount(stopPolling);
         </span>
       </div>
 
+      <span v-if="isPaused" class="text-label-small text-n-slate-11">
+        {{ $t('WHATSAPP_QR.PAUSED_HINT') }}
+      </span>
+
       <div
-        v-if="canPairWithCode && status !== 'connected'"
+        v-if="canPairWithCode && status !== 'connected' && !isPaused"
         class="flex flex-col gap-2 p-3 rounded-lg outline outline-1 -outline-offset-1 outline-n-weak"
       >
         <span class="text-label-small text-n-slate-12">
@@ -211,7 +219,7 @@ onBeforeUnmount(stopPolling);
         </div>
       </div>
 
-      <div class="flex flex-wrap gap-2">
+      <div v-if="!isPaused" class="flex flex-wrap gap-2">
         <Button
           v-if="status !== 'connected'"
           :label="

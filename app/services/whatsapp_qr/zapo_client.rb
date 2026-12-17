@@ -29,6 +29,18 @@ class WhatsappQr::ZapoClient < WhatsappQr::Client
     request(:post, "#{instance_path}/logout", key: server_key)
   end
 
+  def can_pause?
+    true
+  end
+
+  def pause
+    request(:post, "#{instance_path}/pause", key: server_key)
+  end
+
+  def resume
+    request(:post, "#{instance_path}/resume", key: server_key)
+  end
+
   def send_text(number:, text:, quoted: nil)
     request(:post, "#{instance_path}/send/text", { number: number, text: text, quoted: quoted }.compact, key: server_key)['id']
   end

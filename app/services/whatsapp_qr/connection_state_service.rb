@@ -24,6 +24,8 @@ class WhatsappQr::ConnectionStateService
   private
 
   def sync_status(logged_in)
+    return if connection.status == 'paused' # the inbox is inactive; its session is off on purpose
+
     if logged_in
       connection.update!(status: :connected, connected_at: connection.connected_at || Time.current)
     elsif connection.status == 'connected'

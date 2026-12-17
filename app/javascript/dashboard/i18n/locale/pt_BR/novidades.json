@@ -630,6 +630,10 @@
       "LOGIN_KZNET": {
         "TITLE": "Nova tela de login",
         "TEXT": "A tela de entrada ganhou a cara da KzNet: no computador, o lado esquerdo mostra o logo oficial, a mensagem \"Atendimento da KzNet em um só lugar\" e o K-Zé, que pisca e acompanha o mouse com os olhos. No celular aparece só o formulário. Esqueci minha senha, verificação \"Sou humano\" e verificação em duas etapas continuam iguais."
+      },
+      "INBOX_INACTIVATE": {
+        "TITLE": "Inativar e reativar canal",
+        "TEXT": "Nas configurações de cada canal há o botão Inativar canal: ninguém envia por ele (nem mensagem em massa), ele some das opções de nova conversa e a caixa de resposta mostra o aviso, deixando só notas internas; o histórico continua visível. No WhatsApp por QR a conexão é pausada guardando as chaves, então Reativar canal volta sem QR e sem código, e a pausa não dispara o alerta de desconexão."
       }
     },
     "BY_UPDATE": "Por atualização",

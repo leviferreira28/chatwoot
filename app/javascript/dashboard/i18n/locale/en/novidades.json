@@ -630,6 +630,10 @@
       "LOGIN_KZNET": {
         "TITLE": "New sign-in page",
         "TEXT": "The sign-in page has the KzNet look, with the official logo and K-Zé."
+      },
+      "INBOX_INACTIVATE": {
+        "TITLE": "Inactivate and reactivate inboxes",
+        "TEXT": "Inboxes can be inactivated; WhatsApp QR sessions are paused and resume without QR."
       }
     },
     "BY_UPDATE": "By update",

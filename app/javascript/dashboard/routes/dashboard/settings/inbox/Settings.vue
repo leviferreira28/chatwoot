@@ -1,4 +1,5 @@
 <script>
+import InboxActivationButton from './components/InboxActivationButton.vue';
 import { mapGetters } from 'vuex';
 import { shouldBeUrl } from 'shared/helpers/Validators';
 import { useAlert } from 'dashboard/composables';
@@ -60,6 +61,7 @@ import { META_RESTRICTION_STATUS_URL } from 'dashboard/constants/globals';
 export default {
   components: {
     Banner,
+    InboxActivationButton,
     BotConfiguration,
     ChannelName,
     CollaboratorsPage,
@@ -845,6 +847,7 @@ export default {
         </template>
       </template>
       <template #actions>
+        <InboxActivationButton :inbox="inbox" />
         <router-link
           :to="{
             name: 'inbox_dashboard',

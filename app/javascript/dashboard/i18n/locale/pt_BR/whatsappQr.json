@@ -23,7 +23,8 @@
     "STATUS": {
       "CONNECTED": "Conectado",
       "CONNECTING": "Aguardando o QR Code",
-      "DISCONNECTED": "Desconectado"
+      "DISCONNECTED": "Desconectado",
+      "PAUSED": "Pausado"
     },
     "HYBRID_TRANSPORT": "Em uso pelo modo híbrido de uma caixa oficial: só envia as mensagens dela e não guarda conversas próprias.",
     "QR_ALT": "QR Code para conectar o WhatsApp",
@@ -45,7 +46,8 @@
       "PHONE_PLACEHOLDER": "Número com DDI e DDD",
       "REQUEST": "Gerar código",
       "HINT": "No celular: WhatsApp > Aparelhos conectados > Conectar um aparelho > Conectar com número de telefone, e digite este código."
-    }
+    },
+    "PAUSED_HINT": "Canal inativo: a conexão está pausada com as chaves guardadas. Use Reativar canal no topo desta página para voltar sem ler QR."
   },
   "HYBRID_MODE": {
     "TITLE": "Modo híbrido",

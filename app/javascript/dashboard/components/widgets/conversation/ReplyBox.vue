@@ -266,7 +266,9 @@ export default {
       return (
         this.isWithinMessagingWindow &&
         !this.isAIOwnedPendingConversation &&
-        !this.isInstagramReplyRestricted
+        !this.isInstagramReplyRestricted &&
+        // An inactive inbox sends nothing; private notes still work
+        !this.inbox?.inactive_at
       );
     },
     isVoiceCallConversation() {

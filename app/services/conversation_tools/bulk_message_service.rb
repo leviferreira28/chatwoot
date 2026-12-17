@@ -35,6 +35,7 @@ class ConversationTools::BulkMessageService
     return selected_scope if filters[:ids].present?
 
     relation = base_scope.where(filters.to_h.symbolize_keys.slice(:team_id, :inbox_id).compact_blank)
+                         .where.not(inbox_id: account.inboxes.inactive.select(:id))
     relation = relation.where(flag(ConversationCallback::CALLBACK_KEY)) if ActiveModel::Type::Boolean.new.cast(filters[:callback])
     hold_filter(relation)
   end
@@ -54,7 +55,7 @@ class ConversationTools::BulkMessageService
   end
 
   def selected_scope
-    relation = account.conversations.open.where(display_id: Array(filters[:ids]))
+    relation = account.conversations.open.where(display_id: Array(filters[:ids])).where.not(inbox_id: account.inboxes.inactive.select(:id))
     Conversations::PermissionFilterService.new(relation, user, account).perform
   end
 

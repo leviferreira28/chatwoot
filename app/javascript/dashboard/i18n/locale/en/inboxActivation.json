@@ -1,0 +1,16 @@
+{
+  "INBOX_ACTIVATION": {
+    "INACTIVATE": "Inactivate inbox",
+    "REACTIVATE": "Reactivate inbox",
+    "INACTIVATE_TITLE": "Inactivate {name}?",
+    "REACTIVATE_TITLE": "Reactivate {name}?",
+    "INACTIVATE_TEXT": "Nobody can send from this inbox; history stays.",
+    "INACTIVATE_TEXT_QR": "The WhatsApp session is paused keeping its keys; reactivating needs no QR code.",
+    "REACTIVATE_TEXT": "The inbox sends messages again.",
+    "INACTIVATED": "Inbox inactivated",
+    "REACTIVATED": "Inbox reactivated",
+    "ERROR": "Could not change the inbox",
+    "REPLY_BANNER": "This inbox is inactive: only private notes.",
+    "BADGE": "Inactive"
+  }
+}

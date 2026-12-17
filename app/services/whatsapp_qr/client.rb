@@ -42,6 +42,11 @@ class WhatsappQr::Client
     raise WhatsappQr::Error, I18n.t('whatsapp_qr.errors.pairing_unsupported')
   end
 
+  # Close the connection keeping the session keys (resume needs no QR code); only Zapo can
+  def can_pause?
+    false
+  end
+
   # Whether the number has a WhatsApp account: true, false, or nil when the engine can't
   # tell (no such query, session down, no verdict), which never blocks the agent
   def on_whatsapp?(number:)

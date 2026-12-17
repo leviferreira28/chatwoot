@@ -29,6 +29,12 @@ const currentUser = useMapGetter('getCurrentUser');
 
 const assignedAgent = computed(() => currentChat.value?.meta?.assignee);
 
+// The inbox was inactivated by an administrator: no replies, only private notes
+const inboxOf = useMapGetter('inboxes/getInbox');
+const isInboxInactive = computed(
+  () => !!inboxOf.value(currentChat.value?.inbox_id)?.inactive_at
+);
+
 const showSelfAssignBanner = computed(
   () =>
     props.message !== '' &&
@@ -86,6 +92,12 @@ const onClickBotHandoff = async () => {
 </script>
 
 <template>
+  <Banner
+    v-if="isInboxInactive"
+    color-scheme="alert"
+    class="mx-2 mb-2 rounded-lg !py-2"
+    :banner-message="$t('INBOX_ACTIVATION.REPLY_BANNER')"
+  />
   <Banner
     v-if="showSelfAssignBanner && !showBotHandoffBanner"
     action-button-variant="ghost"

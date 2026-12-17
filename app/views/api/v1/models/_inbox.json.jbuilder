@@ -20,6 +20,8 @@ json.lock_to_single_conversation resource.lock_to_single_conversation
 json.sender_name_type resource.sender_name_type
 json.business_name resource.business_name
 json.whatsapp_call_route resource.whatsapp_call_route
+# Inactivated by an administrator: no sending (Inboxes::ActivationService)
+json.inactive_at resource.inactive_at&.to_i
 
 if resource.portal.present?
   json.help_center do

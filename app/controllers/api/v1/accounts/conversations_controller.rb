@@ -8,6 +8,7 @@ class Api::V1::Accounts::ConversationsController < Api::V1::Accounts::BaseContro
 
   before_action :conversation, except: [:index, :meta, :search, :create, :filter]
   before_action :validate_assignment_targets, :inbox, :contact, :contact_inbox, only: [:create]
+  before_action :ensure_inbox_active, only: [:create]
 
   ATTACHMENT_RESULTS_PER_PAGE = 100
 
@@ -139,6 +140,13 @@ class Api::V1::Accounts::ConversationsController < Api::V1::Accounts::BaseContro
   end
 
   private
+
+  # No new conversations from an inactive inbox (Inboxes::ActivationService)
+  def ensure_inbox_active
+    return unless @inbox&.inactive?
+
+    render json: { error: I18n.t('inboxes.errors.inactive') }, status: :unprocessable_entity
+  end
 
   def permitted_update_params
     # TODO: Move the other conversation attributes to this method and remove specific endpoints for each attribute

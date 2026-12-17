@@ -30,7 +30,7 @@ class WhatsappQrConnection < ApplicationRecord
   kz_audited screen: 'whatsapp_session', label: ->(record) { record.inbox&.name },
              fields: { only: %w[inbox_id provider phone_number] }
 
-  STATUSES = %w[disconnected connecting connected].freeze
+  STATUSES = %w[disconnected connecting connected paused].freeze
 
   belongs_to :account
   belongs_to :inbox

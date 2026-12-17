@@ -44,6 +44,7 @@ describe('ReplyBoxBanner', () => {
         getters: {
           getSelectedChat: state => state.chat,
           getCurrentUser: () => currentUser,
+          'inboxes/getInbox': () => () => ({}),
         },
         actions: {
           setCurrentChatAssignee,

@@ -1046,6 +1046,9 @@ en:
       invalid_time: 'Invalid or past date and time.'
       label_not_found: 'Label not found.'
       team_not_found: 'Team not found.'
+  inboxes:
+    errors:
+      inactive: 'This inbox is inactive: reactivate it in Settings › Inboxes to send messages'
   message_templates:
     errors:
       name: 'Invalid name: lowercase letters, numbers and _ only'

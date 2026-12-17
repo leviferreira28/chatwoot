@@ -1,0 +1,16 @@
+{
+  "INBOX_ACTIVATION": {
+    "INACTIVATE": "Inativar canal",
+    "REACTIVATE": "Reativar canal",
+    "INACTIVATE_TITLE": "Inativar {name}?",
+    "REACTIVATE_TITLE": "Reativar {name}?",
+    "INACTIVATE_TEXT": "Ninguém consegue enviar mensagens por este canal, nem mensagem em massa, e ele some das opções de nova conversa. O histórico continua visível e as notas internas funcionam. Mensagens que o provedor entregar continuam chegando.",
+    "INACTIVATE_TEXT_QR": "A conexão do WhatsApp é pausada guardando as chaves: ao reativar, volta sem QR e sem código. Ninguém envia por este canal e ele some das opções de nova conversa; o histórico continua visível. Se ficar pausado muitos dias, o próprio WhatsApp pode desligar o aparelho e aí será preciso o código de pareamento.",
+    "REACTIVATE_TEXT": "O canal volta a enviar mensagens. No WhatsApp por QR, a conexão é retomada sem QR.",
+    "INACTIVATED": "Canal inativado",
+    "REACTIVATED": "Canal reativado",
+    "ERROR": "Não foi possível alterar o canal",
+    "REPLY_BANNER": "Este canal está inativo: não é possível responder, só escrever notas internas. Um administrador pode reativá-lo nas configurações do canal.",
+    "BADGE": "Inativo"
+  }
+}

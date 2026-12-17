@@ -53,13 +53,16 @@ const log = (message, extra = {}) => {
 
 // ---------- instance table ----------
 
-const migrate = () =>
-  pool.query(`create table if not exists ${TABLE_PREFIX}gateway_instances (
+const migrate = async () => {
+  await pool.query(`create table if not exists ${TABLE_PREFIX}gateway_instances (
     id text primary key,
     name text not null,
     webhook_url text,
     created_at timestamptz not null default now()
   )`);
+  // A paused instance keeps its keys but stays off, also after a restart, until resumed
+  await pool.query(`alter table ${TABLE_PREFIX}gateway_instances add column if not exists paused boolean not null default false`);
+};
 
 const findInstance = async id => {
   const { rows } = await pool.query(`select * from ${TABLE_PREFIX}gateway_instances where id = $1`, [id]);
@@ -310,7 +313,7 @@ const routes = [
 
   ['POST', /^\/instances\/([\w-]+)\/connect$/, async ({ params: [id], body }) => {
     if (!(await findInstance(id))) throw Object.assign(new Error('instance not found'), { status: 404 });
-    await pool.query(`update ${TABLE_PREFIX}gateway_instances set webhook_url = $2 where id = $1`, [id, body.webhook_url || null]);
+    await pool.query(`update ${TABLE_PREFIX}gateway_instances set webhook_url = $2, paused = false where id = $1`, [id, body.webhook_url || null]);
     const current = sessions.get(id);
     if (current?.status === 'logged_out') await stopSession(id);
     await startSession(id);
@@ -321,6 +324,21 @@ const routes = [
     const session = sessions.get(id);
     if (!session) return { status: 'stopped', qr: null, phone: null };
     return { status: session.status, qr: session.qr, phone: session.phone };
+  }],
+
+  // Pause: closes the connection but keeps the session keys, so resuming needs no QR code
+  ['POST', /^\/instances\/([\w-]+)\/pause$/, async ({ params: [id] }) => {
+    if (!(await findInstance(id))) throw Object.assign(new Error('instance not found'), { status: 404 });
+    await pool.query(`update ${TABLE_PREFIX}gateway_instances set paused = true where id = $1`, [id]);
+    await stopSession(id);
+    return { ok: true };
+  }],
+
+  ['POST', /^\/instances\/([\w-]+)\/resume$/, async ({ params: [id] }) => {
+    if (!(await findInstance(id))) throw Object.assign(new Error('instance not found'), { status: 404 });
+    await pool.query(`update ${TABLE_PREFIX}gateway_instances set paused = false where id = $1`, [id]);
+    await startSession(id);
+    return { ok: true };
   }],
 
   ['POST', /^\/instances\/([\w-]+)\/logout$/, async ({ params: [id] }) => {
@@ -429,7 +447,7 @@ const server = http.createServer(async (request, response) => {
 });
 
 const resumeSessions = async () => {
-  const { rows } = await pool.query(`select id from ${TABLE_PREFIX}gateway_instances where webhook_url is not null`);
+  const { rows } = await pool.query(`select id from ${TABLE_PREFIX}gateway_instances where webhook_url is not null and not paused`);
   rows.forEach(({ id }) => startSession(id).catch(error => log('resume failed', { id, error: error.message })));
 };
 
