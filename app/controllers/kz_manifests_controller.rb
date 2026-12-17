@@ -1,6 +1,6 @@
 # The web app manifest with the app icon set in Super Admin › Tela de login (KzNet); the
 # static /manifest.json stays for installations without one
-class KzManifestsController < ActionController::Base
+class KzManifestsController < ApplicationController
   def show
     manifest = JSON.parse(Rails.public_path.join('manifest.json').read)
     manifest.merge!(app_identity)

@@ -7,6 +7,7 @@ module AccountAppearanceHomeLayout
 
   HOME_BLOCKS = %w[greeting announcement daily_message main_cards now recent shortcuts].freeze
   HOME_TEXT_LIMITS = { 'welcome' => 200 }.freeze
+  VISIBILITY_VALUES = [true, false].freeze
   ANNOUNCEMENT_LIMITS = { 'title' => 80, 'text' => 600, 'link_url' => 500, 'link_label' => 40 }.freeze
 
   included do
@@ -25,11 +26,14 @@ module AccountAppearanceHomeLayout
 
   def valid_home_blocks?(blocks)
     return true if blocks.nil?
-    return false unless blocks.is_a?(Array)
+    return false unless blocks.is_a?(Array) && blocks.all? { |block| valid_home_block?(block) }
 
-    keys = blocks.map { |block| block.is_a?(Hash) ? block['key'] : nil }
-    keys.all? { |key| HOME_BLOCKS.include?(key) } && keys.uniq.size == keys.size &&
-      blocks.all? { |block| [true, false].include?(block['visible']) }
+    keys = blocks.pluck('key')
+    keys.uniq.size == keys.size
+  end
+
+  def valid_home_block?(block)
+    block.is_a?(Hash) && HOME_BLOCKS.include?(block['key']) && VISIBILITY_VALUES.include?(block['visible'])
   end
 
   def valid_home_texts?(layout)

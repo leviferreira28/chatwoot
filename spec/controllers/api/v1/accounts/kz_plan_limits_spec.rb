@@ -13,8 +13,9 @@ RSpec.describe 'Agent limit of the account plan', type: :request do
     create(:account_user, account: account, user: create(:super_admin), role: :administrator,
                           accepts_conversations: false, accepts_calls: false, support_expires_at: 1.hour.from_now)
 
-    post "/api/v1/accounts/#{account.id}/agents", params: { name: 'Novo', email: 'novo@kznet.com.br', role: 'agent' },
-                                                     headers: admin.create_new_auth_token, as: :json
+    post "/api/v1/accounts/#{account.id}/agents",
+         params: { name: 'Novo', email: 'novo@kznet.com.br', role: 'agent' },
+         headers: admin.create_new_auth_token, as: :json
 
     expect(response).to have_http_status(:payment_required)
     expect(response.parsed_body['error']).to eq(I18n.t('kz_plans.errors.agents_limit'))
