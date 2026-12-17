@@ -650,6 +650,10 @@
       "SUPPORT_ACCESS": {
         "TITLE": "Acesso de suporte às contas, com verificação em duas etapas",
         "TEXT": "O painel Super Admin agora exige verificação em duas etapas: no primeiro login, ele mostra o QR code para o aplicativo autenticador e os códigos de recuperação. Em Contas, o botão Acessar conta pede o código de novo e abre a conta no KzChat como administrador temporário por 1 hora, sem receber conversas nem ligações e fora da lista de agentes. Uma faixa amarela mostra o modo suporte e o botão para sair. A tela Aparência passa a ser editada só pelo suporte."
+      },
+      "APPEARANCE_HOME_MASCOT": {
+        "TITLE": "Aparência: tela Início, mascote e cor no modo escuro",
+        "TEXT": "Na Aparência de cada conta, o suporte agora monta a tela Início: liga, desliga e ordena os blocos, troca o texto de boas-vindas e publica um comunicado com imagem e link para toda a equipe. Também dá para escolher a cor do brilho do K-Zé ou trocar o mascote por uma imagem própria, e definir uma cor principal só para o modo escuro."
       }
     },
     "BY_UPDATE": "Por atualização",

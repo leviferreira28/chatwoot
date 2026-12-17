@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useStore } from 'dashboard/composables/store';
 import AccountAppearanceAPI from 'dashboard/api/accountAppearance';
 import { useDarkMode } from 'dashboard/composables/useDarkMode';
@@ -14,6 +14,22 @@ import {
 // Branding of the current account, shared by the dashboard shell and the settings page
 const appearance = ref({});
 let installationTitle = null;
+let followsDarkMode = false;
+
+// Read outside the dashboard shell too (the K-Zé mascot), without the store
+export const accountAppearance = appearance;
+
+// The primary color of the current theme: dark mode has its own when support set one
+const applyBrandColor = isDark => {
+  const { primary_color: light, primary_color_dark: dark } = appearance.value;
+  const brandChannels = hexToRgbChannels((isDark && dark) || light);
+  const root = document.documentElement;
+  if (brandChannels) {
+    root.style.setProperty('--brand-color', brandChannels);
+  } else {
+    root.style.removeProperty('--brand-color');
+  }
+};
 
 export function useAccountAppearance() {
   const store = useStore();
@@ -21,14 +37,12 @@ export function useAccountAppearance() {
 
   const apply = value => {
     appearance.value = value || {};
-    const { app_name: appName, primary_color: primaryColor } = appearance.value;
+    const { app_name: appName } = appearance.value;
 
-    const root = document.documentElement;
-    const brandChannels = hexToRgbChannels(primaryColor);
-    if (brandChannels) {
-      root.style.setProperty('--brand-color', brandChannels);
-    } else {
-      root.style.removeProperty('--brand-color');
+    applyBrandColor(isDark.value);
+    if (!followsDarkMode) {
+      followsDarkMode = true;
+      watch(isDark, applyBrandColor);
     }
 
     installationTitle =

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_17_163249) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_17_163716) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -36,6 +36,9 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_17_163249) do
     t.string "sidebar_text"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "primary_color_dark"
+    t.string "mascot_color"
+    t.jsonb "home_layout", default: {}, null: false
     t.index ["account_id"], name: "index_account_appearances_on_account_id", unique: true
   end
 

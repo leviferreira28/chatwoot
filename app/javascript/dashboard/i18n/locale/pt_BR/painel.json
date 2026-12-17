@@ -89,7 +89,9 @@
       "agent_list": "Usuários",
       "general_settings_index": "Configurações gerais",
       "settings_home": "Configurações"
-    }
+    },
+    "ANNOUNCEMENT": "Comunicado",
+    "ANNOUNCEMENT_LINK": "Saiba mais"
   },
   "PAINEL": {
     "SIDEBAR": "Painel",

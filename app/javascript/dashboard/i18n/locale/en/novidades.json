@@ -650,6 +650,10 @@
       "SUPPORT_ACCESS": {
         "TITLE": "Support access to accounts with two-factor",
         "TEXT": "The Super Admin panel requires two-factor, and support can enter an account for one hour after confirming the code."
+      },
+      "APPEARANCE_HOME_MASCOT": {
+        "TITLE": "Appearance: home page, mascot and dark mode color",
+        "TEXT": "Support can arrange the home page, set the mascot and a dark mode primary color per account."
       }
     },
     "BY_UPDATE": "By update",

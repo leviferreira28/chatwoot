@@ -43,6 +43,38 @@
     "SAVE": "Salvar",
     "SAVED": "Aparência salva",
     "SAVE_ERROR": "Não foi possível salvar a aparência",
-    "LOAD_ERROR": "Não foi possível carregar a aparência"
+    "LOAD_ERROR": "Não foi possível carregar a aparência",
+    "PRIMARY_COLOR_DARK": "Cor principal no modo escuro",
+    "MASCOT": {
+      "TITLE": "Mascote K-Zé",
+      "HINT": "Escolha a cor do brilho dos olhos e da boca do K-Zé, ou envie uma imagem própria para o lugar dele. A imagem enviada aparece parada, sem piscar nem seguir o mouse.",
+      "COLOR": "Cor do brilho",
+      "IMAGE": "Imagem própria do mascote",
+      "IMAGE_HINT": "PNG ou WebP com fundo transparente, até 1 MB"
+    },
+    "HOME": {
+      "TITLE": "Tela Início",
+      "HINT": "Monte a tela Início que toda a equipe vê: ligue, desligue e ordene os blocos, troque o texto de boas-vindas e publique um comunicado.",
+      "BLOCKS_TITLE": "Blocos, na ordem em que aparecem",
+      "BLOCKS": {
+        "GREETING": "Saudação",
+        "ANNOUNCEMENT": "Comunicado",
+        "DAILY_MESSAGE": "Mensagem do dia",
+        "MAIN_CARDS": "Cartões principais",
+        "NOW": "Agora",
+        "RECENT": "Páginas recentes",
+        "SHORTCUTS": "Dicas e atalhos"
+      },
+      "MOVE_UP": "Subir",
+      "MOVE_DOWN": "Descer",
+      "WELCOME": "Texto de boas-vindas",
+      "WELCOME_PLACEHOLDER": "Deixe vazio para usar o texto padrão",
+      "ANNOUNCEMENT_ENABLED": "Mostrar comunicado na tela Início",
+      "ANNOUNCEMENT_TITLE": "Título do comunicado",
+      "ANNOUNCEMENT_TEXT": "Texto do comunicado",
+      "ANNOUNCEMENT_LINK_URL": "Link (https://...)",
+      "ANNOUNCEMENT_LINK_LABEL": "Texto do link",
+      "ANNOUNCEMENT_IMAGE": "Imagem do comunicado"
+    }
   }
 }

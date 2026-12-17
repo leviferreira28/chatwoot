@@ -43,6 +43,38 @@
     "SAVE": "Save",
     "SAVED": "Appearance saved",
     "SAVE_ERROR": "Could not save the appearance",
-    "LOAD_ERROR": "Could not load the appearance"
+    "LOAD_ERROR": "Could not load the appearance",
+    "PRIMARY_COLOR_DARK": "Primary color in dark mode",
+    "MASCOT": {
+      "TITLE": "K-Zé mascot",
+      "HINT": "Pick the glow color of K-Zé's eyes and mouth, or upload your own picture in its place (shown still).",
+      "COLOR": "Glow color",
+      "IMAGE": "Own mascot picture",
+      "IMAGE_HINT": "PNG or WebP with a transparent background, up to 1 MB"
+    },
+    "HOME": {
+      "TITLE": "Home page",
+      "HINT": "Arrange the home page the whole team sees.",
+      "BLOCKS_TITLE": "Blocks, in the order they show",
+      "BLOCKS": {
+        "GREETING": "Greeting",
+        "ANNOUNCEMENT": "Announcement",
+        "DAILY_MESSAGE": "Message of the day",
+        "MAIN_CARDS": "Main cards",
+        "NOW": "Now",
+        "RECENT": "Recent pages",
+        "SHORTCUTS": "Tips and shortcuts"
+      },
+      "MOVE_UP": "Move up",
+      "MOVE_DOWN": "Move down",
+      "WELCOME": "Welcome text",
+      "WELCOME_PLACEHOLDER": "Leave empty for the default text",
+      "ANNOUNCEMENT_ENABLED": "Show an announcement on the home page",
+      "ANNOUNCEMENT_TITLE": "Announcement title",
+      "ANNOUNCEMENT_TEXT": "Announcement text",
+      "ANNOUNCEMENT_LINK_URL": "Link (https://...)",
+      "ANNOUNCEMENT_LINK_LABEL": "Link text",
+      "ANNOUNCEMENT_IMAGE": "Announcement picture"
+    }
   }
 }

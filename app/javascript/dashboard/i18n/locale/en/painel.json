@@ -89,7 +89,9 @@
       "agent_list": "Users",
       "general_settings_index": "General settings",
       "settings_home": "Settings"
-    }
+    },
+    "ANNOUNCEMENT": "Announcement",
+    "ANNOUNCEMENT_LINK": "Learn more"
   },
   "PAINEL": {
     "SIDEBAR": "Dashboard",

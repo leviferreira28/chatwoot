@@ -11,6 +11,8 @@ import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import ImagePicker from './ImagePicker.vue';
+import HomeLayoutEditor from './HomeLayoutEditor.vue';
+import AssistantMascot from 'dashboard/components-next/assistant/AssistantMascot.vue';
 
 const { t } = useI18n();
 const { appearance, apply, load, save } = useAccountAppearance();
@@ -21,12 +23,17 @@ const saved = ref({});
 
 const appName = ref('');
 const primaryColor = ref('');
+const primaryColorDark = ref('');
+const mascotColor = ref('');
+const homeLayout = ref({});
 const sidebarBackground = ref('');
 const sidebarText = ref('');
 const images = ref({
   logo: { file: null, removed: false },
   logo_dark: { file: null, removed: false },
   favicon: { file: null, removed: false },
+  mascot_image: { file: null, removed: false },
+  announcement_image: { file: null, removed: false },
 });
 
 const paletteLabels = computed(() => ({
@@ -54,6 +61,12 @@ const colorFields = computed(() => [
     fallback: DEFAULT_PRIMARY_COLOR,
   },
   {
+    key: 'primaryDark',
+    label: t('APPEARANCE.PRIMARY_COLOR_DARK'),
+    model: primaryColorDark,
+    fallback: primaryColor.value || DEFAULT_PRIMARY_COLOR,
+  },
+  {
     key: 'sidebarBackground',
     label: t('APPEARANCE.SIDEBAR_BACKGROUND'),
     model: sidebarBackground,
@@ -71,6 +84,9 @@ const fillForm = value => {
   saved.value = { ...value };
   appName.value = value.app_name || '';
   primaryColor.value = value.primary_color || '';
+  primaryColorDark.value = value.primary_color_dark || '';
+  mascotColor.value = value.mascot_color || '';
+  homeLayout.value = { ...(value.home_layout || {}) };
   sidebarBackground.value = value.sidebar_background || '';
   sidebarText.value = value.sidebar_text || '';
   Object.values(images.value).forEach(image => {
@@ -82,6 +98,8 @@ const fillForm = value => {
 const draftColors = computed(() => ({
   app_name: appName.value,
   primary_color: primaryColor.value,
+  primary_color_dark: primaryColorDark.value,
+  mascot_color: mascotColor.value,
   sidebar_background: sidebarBackground.value,
   sidebar_text: sidebarText.value,
 }));
@@ -109,6 +127,7 @@ const buildFormData = () => {
   Object.entries(draftColors.value).forEach(([key, value]) => {
     formData.append(key, value);
   });
+  formData.append('home_layout', JSON.stringify(homeLayout.value));
   Object.entries(images.value).forEach(([key, image]) => {
     if (image.file) formData.append(key, image.file);
     if (image.removed) formData.append(`remove_${key}`, 'true');
@@ -132,6 +151,9 @@ const saveAppearance = async () => {
 const resetToDefault = () => {
   appName.value = '';
   usePalette({ primary: '', sidebarBackground: '', sidebarText: '' });
+  primaryColorDark.value = '';
+  mascotColor.value = '';
+  homeLayout.value = {};
   Object.values(images.value).forEach(image => {
     image.file = null;
     image.removed = true;
@@ -303,6 +325,65 @@ onBeforeUnmount(() => {
             </span>
             <span class="size-3 rounded-full bg-n-brand" />
           </div>
+        </section>
+
+        <section class="flex flex-col gap-4">
+          <h2 class="text-heading-3 text-n-slate-12">
+            {{ $t('APPEARANCE.MASCOT.TITLE') }}
+          </h2>
+          <p class="text-body-main text-n-slate-11">
+            {{ $t('APPEARANCE.MASCOT.HINT') }}
+          </p>
+          <div class="flex flex-wrap items-start gap-8">
+            <AssistantMascot size="size-40" frame="bust" still />
+            <div class="flex flex-col gap-4">
+              <div class="flex flex-col gap-1 text-label-small text-n-slate-11">
+                {{ $t('APPEARANCE.MASCOT.COLOR') }}
+                <div class="flex items-center gap-2">
+                  <input
+                    type="color"
+                    class="!mb-0 size-9 p-0.5 rounded-md cursor-pointer"
+                    :value="mascotColor || '#25D8FF'"
+                    @input="mascotColor = $event.target.value.toUpperCase()"
+                  />
+                  <input
+                    v-model.trim="mascotColor"
+                    type="text"
+                    maxlength="7"
+                    class="!mb-0 w-24 font-mono"
+                    :placeholder="$t('APPEARANCE.DEFAULT_COLOR')"
+                  />
+                </div>
+              </div>
+              <ImagePicker
+                v-model:file="images.mascot_image.file"
+                v-model:removed="images.mascot_image.removed"
+                :label="$t('APPEARANCE.MASCOT.IMAGE')"
+                :hint="$t('APPEARANCE.MASCOT.IMAGE_HINT')"
+                :current-url="saved.mascot_image_url || ''"
+                square
+              />
+            </div>
+          </div>
+        </section>
+
+        <section class="flex flex-col gap-4">
+          <h2 class="text-heading-3 text-n-slate-12">
+            {{ $t('APPEARANCE.HOME.TITLE') }}
+          </h2>
+          <p class="text-body-main text-n-slate-11">
+            {{ $t('APPEARANCE.HOME.HINT') }}
+          </p>
+          <HomeLayoutEditor v-model="homeLayout">
+            <template #image>
+              <ImagePicker
+                v-model:file="images.announcement_image.file"
+                v-model:removed="images.announcement_image.removed"
+                :label="$t('APPEARANCE.HOME.ANNOUNCEMENT_IMAGE')"
+                :current-url="saved.announcement_image_url || ''"
+              />
+            </template>
+          </HomeLayoutEditor>
         </section>
 
         <Button

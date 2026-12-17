@@ -36,6 +36,33 @@ RSpec.describe 'Account appearance API', type: :request do
     expect(account.appearance.reload.logo).not_to be_attached
   end
 
+  it 'keeps the dark mode color, the K-Zé color and the home page layout' do
+    layout = {
+      blocks: [{ key: 'announcement', visible: true }, { key: 'greeting', visible: true }, { key: 'tips', visible: false }],
+      announcement: { enabled: true, title: 'Manutenção', text: 'Sábado às 23h', link_url: 'https://kznet.com.br' }
+    }
+
+    patch url, params: { primary_color_dark: '#36E05A', mascot_color: '#FFB020', home_layout: layout.to_json },
+               headers: support.create_new_auth_token
+    expect(response).to have_http_status(:unprocessable_entity)
+
+    layout[:blocks].pop
+    patch url, params: { primary_color_dark: '#36E05A', mascot_color: '#FFB020', home_layout: layout.to_json },
+               headers: support.create_new_auth_token
+
+    expect(response).to have_http_status(:success)
+    expect(response.parsed_body).to include('primary_color_dark' => '#36E05A', 'mascot_color' => '#FFB020')
+    expect(response.parsed_body['home_layout']['blocks'].pluck('key')).to eq(%w[announcement greeting])
+  end
+
+  it 'rejects an announcement link that is not a web address' do
+    layout = { announcement: { enabled: true, title: 'Aviso', link_url: 'javascript:alert(1)' } }
+
+    patch url, params: { home_layout: layout.to_json }, headers: support.create_new_auth_token
+
+    expect(response).to have_http_status(:unprocessable_entity)
+  end
+
   it 'rejects invalid colors' do
     patch url, params: { primary_color: 'green' }, headers: support.create_new_auth_token, as: :json
 

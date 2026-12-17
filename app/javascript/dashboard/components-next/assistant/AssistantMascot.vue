@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useEventListener, useRafFn } from '@vueuse/core';
+import { accountAppearance } from 'dashboard/composables/useAccountAppearance';
 import { assistantProfile } from 'dashboard/composables/useAssistant';
 import mascotBase from 'dashboard/assets/images/kz-mascot-base.webp';
 import {
@@ -93,6 +94,12 @@ let glanceTimer = null;
 let moodTimer = null;
 
 const frameBox = computed(() => MASCOT_FRAMES[props.frame]);
+// Aparência (KzNet support): the glow color of the eyes and mouth, or a picture of their
+// own in place of K-Zé (a still image: the face is drawn only over K-Zé)
+const faceColor = computed(
+  () => accountAppearance.value.mascot_color || FACE_COLOR
+);
+const customImage = computed(() => accountAppearance.value.mascot_image_url);
 // Unique ids, as the chat column and the top bar panel may both show it
 const uid = Math.random().toString(36).slice(2, 8);
 const glowId = `kz-mascot-glow-${uid}`;
@@ -248,7 +255,14 @@ onBeforeUnmount(() => {
     @mouseenter="onHover"
     @click="onClick"
   >
+    <img
+      v-if="customImage"
+      :src="customImage"
+      alt=""
+      class="size-full object-contain drop-shadow-md"
+    />
     <svg
+      v-else
       ref="bodyRef"
       :viewBox="frameViewBox(frame)"
       class="size-full drop-shadow-md"
@@ -292,7 +306,7 @@ onBeforeUnmount(() => {
         />
         <g
           fill="none"
-          :stroke="FACE_COLOR"
+          :stroke="faceColor"
           stroke-linecap="round"
           :filter="glow"
         >
@@ -310,7 +324,7 @@ onBeforeUnmount(() => {
             v-if="kind === 'closed' || kind === 'happy'"
             :d="eyeLinePath(eye, kind)"
             fill="none"
-            :stroke="FACE_COLOR"
+            :stroke="faceColor"
             stroke-width="13"
             stroke-linecap="round"
             :filter="glow"
@@ -319,7 +333,7 @@ onBeforeUnmount(() => {
             v-else
             :transform="`translate(${eye.x} ${eye.y}) scale(${kind === 'wide' ? 1.18 : 1})`"
           >
-            <ellipse rx="44" ry="48" :fill="FACE_COLOR" :filter="glow" />
+            <ellipse rx="44" ry="48" :fill="faceColor" :filter="glow" />
             <ellipse rx="34" ry="38" fill="#0a5b86" />
             <g :transform="`translate(${gaze.x} ${gaze.y})`">
               <circle r="24" fill="#03162c" />
@@ -335,21 +349,21 @@ onBeforeUnmount(() => {
           rx="18"
           ry="22"
           fill="#03162c"
-          :stroke="FACE_COLOR"
+          :stroke="faceColor"
           stroke-width="10"
           :filter="glow"
         />
         <path
           v-else-if="expression.mouth === 'big'"
           :d="mouthPath('big')"
-          :fill="FACE_COLOR"
+          :fill="faceColor"
           :filter="glow"
         />
         <path
           v-else
           :d="mouthPath(expression.mouth)"
           fill="none"
-          :stroke="FACE_COLOR"
+          :stroke="faceColor"
           stroke-width="13"
           stroke-linecap="round"
           :filter="glow"

@@ -18,7 +18,17 @@ class Api::V1::Accounts::AppearancesController < Api::V1::Accounts::BaseControll
   end
 
   def appearance_params
-    params.permit(:app_name, :primary_color, :sidebar_background, :sidebar_text, *AccountAppearance::IMAGES)
+    permitted = params.permit(:app_name, :primary_color, :primary_color_dark, :sidebar_background, :sidebar_text,
+                              :mascot_color, *AccountAppearance::IMAGES)
+    permitted[:home_layout] = parsed_home_layout if params.key?(:home_layout)
+    permitted
+  end
+
+  # The home page layout comes as JSON next to the image files (multipart); the model checks its shape
+  def parsed_home_layout
+    JSON.parse(params[:home_layout].to_s)
+  rescue JSON::ParserError
+    params[:home_layout].to_s
   end
 
   def remove_images
