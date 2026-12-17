@@ -34,9 +34,10 @@ RSpec.describe 'Conversation migration between inboxes of the same number API', 
     resolved_conversation = conversation_in(source, '5575955556666', status: :resolved)
     message = create(:message, conversation: open_conversation, account: account, inbox: source)
 
-    perform_enqueued_jobs do
-      post "/api/v1/accounts/#{account.id}/inboxes/#{source.id}/conversation_migration",
-           params: { target_inbox_id: official.id }, headers: admin.create_new_auth_token, as: :json
+    headers = admin.create_new_auth_token
+    params = { target_inbox_id: official.id }
+    perform_enqueued_jobs(only: Inboxes::ConversationMigrationJob) do
+      post "/api/v1/accounts/#{account.id}/inboxes/#{source.id}/conversation_migration", params: params, headers: headers, as: :json
     end
 
     expect(response.parsed_body['count']).to eq(2)
