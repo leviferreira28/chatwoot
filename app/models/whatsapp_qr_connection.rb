@@ -44,12 +44,12 @@ class WhatsappQrConnection < ApplicationRecord
   validate :inbox_is_api_channel
 
   before_validation :generate_instance_token, on: :create
-  before_destroy :delete_instance
-  # The inbox list the agents keep shows whether the session is connected
-  after_update_commit :refresh_inbox_list, if: :saved_change_to_status?
   # A connected session that drops by itself is "lost" until connected again; the inbox's
   # people are warned both ways (an administrator's logout is not a loss)
   before_update :track_loss, if: :will_save_change_to_status?
+  before_destroy :delete_instance
+  # The inbox list the agents keep shows whether the session is connected
+  after_update_commit :refresh_inbox_list, if: :saved_change_to_status?
   after_update_commit :announce_loss, if: :saved_change_to_lost_at?
 
   attr_accessor :manual_logout

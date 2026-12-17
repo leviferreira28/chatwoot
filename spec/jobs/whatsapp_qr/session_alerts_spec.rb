@@ -17,7 +17,7 @@ RSpec.describe 'WhatsApp QR session alerts', type: :request do
 
     expect { WhatsappQr::StatusAlertJob.perform_now(connection.id, 'lost') }
       .to have_enqueued_job(ActionCableBroadcastJob)
-      .with(match_array([admin.pubsub_token, agent.pubsub_token]), 'whatsapp_qr.status_changed', hash_including(change: 'lost'))
+      .with(contain_exactly(admin.pubsub_token, agent.pubsub_token), 'whatsapp_qr.status_changed', hash_including(change: 'lost'))
 
     connection.update!(status: 'connected')
     expect(connection.reload.lost_at).to be_nil
