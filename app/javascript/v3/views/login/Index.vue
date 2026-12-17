@@ -20,6 +20,7 @@ import Spinner from 'shared/components/Spinner.vue';
 import VueHcaptcha from '@hcaptcha/vue3-hcaptcha';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
 import AuthBrandPanel from '../../components/AuthBrandPanel.vue';
+import kzchatLogo from 'dashboard/assets/images/kzchat-logo.png';
 import NextButton from 'dashboard/components-next/button/Button.vue';
 import MfaVerification from 'dashboard/components/auth/MfaVerification.vue';
 import MfaEnforcedSetup from 'dashboard/components/auth/MfaEnforcedSetup.vue';
@@ -68,6 +69,7 @@ export default {
   },
   data() {
     return {
+      kzchatLogo,
       // We need to initialize the component with any
       // properties that will be used in it
       credentials: {
@@ -428,15 +430,9 @@ export default {
     >
       <section class="max-w-5xl mx-auto">
         <img
-          :src="globalConfig.logo"
+          :src="kzchatLogo"
           :alt="globalConfig.installationName"
-          class="block w-auto h-8 mx-auto dark:hidden"
-        />
-        <img
-          v-if="globalConfig.logoDark"
-          :src="globalConfig.logoDark"
-          :alt="globalConfig.installationName"
-          class="hidden w-auto h-8 mx-auto dark:block"
+          class="block w-auto h-10 mx-auto"
         />
         <h2 class="mt-6 text-3xl font-medium text-center text-n-slate-12">
           {{ replaceInstallationName($t('LOGIN.TITLE')) }}

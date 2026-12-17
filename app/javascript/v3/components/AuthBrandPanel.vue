@@ -2,10 +2,10 @@
 import { computed } from 'vue';
 import { useStore } from 'vuex';
 import AssistantMascot from 'dashboard/components-next/assistant/AssistantMascot.vue';
+import kzchatLogo from 'dashboard/assets/images/kzchat-logo.png';
 
-// Left side of the sign-in page on wide screens: the installation's official logo (the
-// version for dark backgrounds, set in Super Admin), the KzNet message and K-Zé, who blinks
-// and follows the mouse with his eyes. Phones show only the form.
+// Left side of the sign-in page on wide screens: the official KzChat logo, the KzNet message
+// and K-Zé, who blinks and follows the mouse with his eyes. Phones show only the form.
 const store = useStore();
 const globalConfig = computed(() => store.getters['globalConfig/get']);
 </script>
@@ -15,10 +15,9 @@ const globalConfig = computed(() => store.getters['globalConfig/get']);
     class="relative hidden lg:flex flex-col overflow-hidden px-14 py-12 text-white bg-[radial-gradient(120%_90%_at_20%_10%,#16336e_0%,#0a1a3d_55%,#060f26_100%)]"
   >
     <img
-      v-if="globalConfig.logoDark || globalConfig.logo"
-      :src="globalConfig.logoDark || globalConfig.logo"
+      :src="kzchatLogo"
       :alt="globalConfig.installationName"
-      class="self-start w-auto h-9"
+      class="self-start w-auto h-10"
     />
     <AssistantMascot
       size="absolute end-8 top-24 w-[16rem] h-[24rem]"
