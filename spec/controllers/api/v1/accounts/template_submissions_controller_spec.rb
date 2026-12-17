@@ -74,8 +74,9 @@ RSpec.describe 'Template submissions API', type: :request do
   end
 
   it 'tells the creator when Meta approves or rejects, and deletes templates' do
-    submission = account.template_submissions.create!(inbox: inbox, user: admin, name: 'aviso_manutencao', language: 'pt_BR',
-                                                       category: 'UTILITY', status: 'PENDING')
+    submission = account.template_submissions.create!(
+      inbox: inbox, user: admin, name: 'aviso_manutencao', language: 'pt_BR', category: 'UTILITY', status: 'PENDING'
+    )
     stub_request(:get, templates_url).with(query: hash_including(name: 'aviso_manutencao'))
                                      .to_return(status: 200, headers: json, body: {
                                        data: [{ name: 'aviso_manutencao', language: 'pt_BR', status: 'REJECTED',

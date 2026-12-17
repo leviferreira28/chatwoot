@@ -132,12 +132,20 @@ class Whatsapp::Templates::Builder
 
   # Variables numbered {{1}}, {{2}}… in order, not at the start or end, each with an example
   def validate_variables!(text, examples)
-    numbers = text.scan(VARIABLE).flatten.map(&:to_i)
+    numbers = text.scan(VARIABLE).flatten.map(&:to_i).uniq
     return if numbers.empty?
 
-    fail_with(:variable_order) unless numbers.uniq.sort == (1..numbers.uniq.size).to_a
-    fail_with(:variable_edges) if text.start_with?('{{') || text.end_with?('}}')
-    fail_with(:examples) if examples.size < numbers.uniq.size || examples.first(numbers.uniq.size).any?(&:blank?)
+    fail_with(:variable_order) unless numbers.sort == (1..numbers.size).to_a
+    fail_with(:variable_edges) if edge_variable?(text)
+    fail_with(:examples) unless examples_complete?(examples, numbers.size)
+  end
+
+  def edge_variable?(text)
+    text.start_with?('{{') || text.end_with?('}}')
+  end
+
+  def examples_complete?(examples, count)
+    examples.size >= count && examples.first(count).none?(&:blank?)
   end
 
   def validate_buttons!
