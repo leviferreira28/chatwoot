@@ -10,7 +10,8 @@ module SuperAdmin::NavigationHelper
   }.freeze
 
   # Routed resources that are reached from other pages instead of the navigation.
-  HIDDEN_RESOURCES = %w[dashboard access_tokens installation_configs].freeze
+  # kz_plans has no Administrate dashboard: its link is added by hand in primary_nav_items
+  HIDDEN_RESOURCES = %w[dashboard access_tokens installation_configs kz_plans].freeze
 
   # Always in the tab bar on small screens; on phones the others sit behind "More".
   PINNED_RESOURCES = %w[accounts users].freeze
@@ -45,7 +46,7 @@ module SuperAdmin::NavigationHelper
         active: current_page?(super_admin_root_path), pinned: true },
       *resource_nav_items,
       { label: t('super_admin.kz_plans.title'), url: super_admin_kz_plans_path, icon: 'i-lucide-badge-dollar-sign',
-        active: controller_name == 'kz_plans' },
+        active: controller_name == 'kz_plans', group: t('super_admin.navigation.groups.manage') },
       { label: t('super_admin.navigation.settings'), url: super_admin_settings_path, icon: 'i-lucide-settings', active: settings_open?,
         pinned: true, group: instance },
       { label: t('super_admin.navigation.monitor'), url: super_admin_instance_status_path, icon: 'i-lucide-activity', active: monitor_open?,
