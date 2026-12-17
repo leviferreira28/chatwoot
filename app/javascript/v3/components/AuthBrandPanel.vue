@@ -8,13 +8,6 @@ import AssistantMascot from 'dashboard/components-next/assistant/AssistantMascot
 // and follows the mouse with his eyes. Phones show only the form.
 const store = useStore();
 const globalConfig = computed(() => store.getters['globalConfig/get']);
-
-const CHANNELS = [
-  { key: 'WHATSAPP', icon: 'i-lucide-message-circle' },
-  { key: 'PHONE', icon: 'i-lucide-phone' },
-  { key: 'HUBSOFT', icon: 'i-lucide-receipt' },
-  { key: 'ASSISTANT', icon: 'i-lucide-sparkles' },
-];
 </script>
 
 <template>
@@ -40,16 +33,6 @@ const CHANNELS = [
       <p class="m-0 text-base text-[#b9c6e4]">
         {{ $t('LOGIN_BRAND.SUBTITLE') }}
       </p>
-      <div class="flex flex-wrap gap-2 mt-4">
-        <span
-          v-for="channel in CHANNELS"
-          :key="channel.key"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#2a4686] bg-[#0f2554] text-[0.8125rem] text-[#cfe0ff]"
-        >
-          <span class="size-3.5" :class="channel.icon" />
-          {{ $t(`LOGIN_BRAND.CHANNELS.${channel.key}`) }}
-        </span>
-      </div>
     </div>
   </aside>
 </template>
