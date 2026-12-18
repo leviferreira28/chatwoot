@@ -62,6 +62,8 @@
         "blocked": "Blocked"
       }
     },
-    "ERROR": "Couldn't finish. Try again."
+    "ERROR": "Couldn't finish. Try again.",
+    "GENERAL_RULES": "Rules of every tool",
+    "INTEGRATION_RULES": "{integration} tools rules"
   }
 }

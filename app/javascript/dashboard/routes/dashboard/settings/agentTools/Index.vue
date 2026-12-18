@@ -6,13 +6,15 @@ import AgentToolsAPI from 'dashboard/api/agentTools';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
+import TabBar from 'dashboard/components-next/tabbar/TabBar.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import ToolRulesForm from './ToolRulesForm.vue';
 import ToolTestBench from './ToolTestBench.vue';
 import ToolRunsLog from './ToolRunsLog.vue';
+import { GENERAL_GROUP } from './toolGroups';
 
-// "Ferramentas": the AI agents' tools grouped by integration, each with its switch and
-// fixed rules; the numbers those rules use; a test bench and the latest calls.
+// "Ferramentas": the rules every tool follows, then one tab per integration (HubSoft,
+// ZapSign...) with its tools and switches, its rules, a test bench and its latest calls.
 const { t } = useI18n();
 
 const tools = ref([]);
@@ -23,17 +25,34 @@ const isLoading = ref(false);
 const isSaving = ref(false);
 const logRef = ref(null);
 
-const groups = computed(() => {
-  const byIntegration = {};
-  tools.value.forEach(tool => {
-    byIntegration[tool.integration] = byIntegration[tool.integration] || [];
-    byIntegration[tool.integration].push(tool);
-  });
-  return Object.entries(byIntegration).map(([integration, items]) => ({
-    integration,
-    items,
-  }));
-});
+const activeIntegration = ref('');
+
+const integrations = computed(() => [
+  ...new Set(tools.value.map(tool => tool.integration)),
+]);
+
+const tabs = computed(() =>
+  integrations.value.map(integration => ({
+    key: integration,
+    label: t(`AGENT_TOOLS.INTEGRATION.${integration}`),
+    count: tools.value.filter(tool => tool.integration === integration).length,
+  }))
+);
+
+const activeTabIndex = computed(() =>
+  Math.max(integrations.value.indexOf(activeIntegration.value), 0)
+);
+
+const integrationTools = computed(() =>
+  tools.value.filter(
+    tool =>
+      tool.integration === (activeIntegration.value || integrations.value[0])
+  )
+);
+
+const integrationToolNames = computed(() =>
+  integrationTools.value.map(tool => tool.name)
+);
 
 const errorOf = error =>
   error?.response?.data?.message ||
@@ -65,7 +84,7 @@ const save = async (newConfig, googleMapsKey) => {
   try {
     const { data } = await AgentToolsAPI.saveSettings({
       disabled_tools: disabledTools(),
-      config: newConfig || config.value,
+      config: { ...config.value, ...(newConfig || {}) },
       google_maps_api_key: googleMapsKey || undefined,
     });
     apply(data);
@@ -103,16 +122,25 @@ onMounted(load);
     </template>
     <template #body>
       <div class="flex flex-col gap-6">
-        <section
-          v-for="group in groups"
-          :key="group.integration"
-          class="flex flex-col gap-2"
-        >
-          <h3 class="m-0 text-heading-3 text-n-slate-12">
-            {{ $t(`AGENT_TOOLS.INTEGRATION.${group.integration}`) }}
-          </h3>
+        <ToolRulesForm
+          :group="GENERAL_GROUP"
+          :title="$t('AGENT_TOOLS.GENERAL_RULES')"
+          :config="config"
+          :limits="limits"
+          :is-saving="isSaving"
+          @save="save"
+        />
+
+        <TabBar
+          v-if="tabs.length"
+          :tabs="tabs"
+          :initial-active-tab="activeTabIndex"
+          @tab-changed="tab => (activeIntegration = tab.key)"
+        />
+
+        <section class="flex flex-col gap-2">
           <div
-            v-for="tool in group.items"
+            v-for="tool in integrationTools"
             :key="tool.name"
             class="flex items-start gap-3 p-4 rounded-xl outline outline-1 outline-n-weak bg-n-solid-1"
           >
@@ -157,6 +185,15 @@ onMounted(load);
         </section>
 
         <ToolRulesForm
+          v-if="integrationTools.length"
+          :group="integrationTools[0].integration"
+          :title="
+            $t('AGENT_TOOLS.INTEGRATION_RULES', {
+              integration: $t(
+                `AGENT_TOOLS.INTEGRATION.${integrationTools[0].integration}`
+              ),
+            })
+          "
           :config="config"
           :limits="limits"
           :is-saving="isSaving"
@@ -164,9 +201,9 @@ onMounted(load);
           @save="save"
         />
 
-        <ToolTestBench :tools="tools" @ran="logRef?.load()" />
+        <ToolTestBench :tools="integrationTools" @ran="logRef?.load()" />
 
-        <ToolRunsLog ref="logRef" />
+        <ToolRunsLog ref="logRef" :tool-names="integrationToolNames" />
       </div>
     </template>
   </SettingsLayout>

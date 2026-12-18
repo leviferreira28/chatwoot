@@ -1,10 +1,14 @@
 <script setup>
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import AgentToolsAPI from 'dashboard/api/agentTools';
 import Button from 'dashboard/components-next/button/Button.vue';
 import { dynamicTime } from 'shared/helpers/timeHelper';
 
-// The latest tool calls of the account, by agents in conversations and by tests
+// The latest calls of the tools of one integration, by agents in conversations and by tests
+const props = defineProps({
+  toolNames: { type: Array, required: true },
+});
+
 const STATUS_CLASSES = {
   success: 'text-n-teal-11',
   refused: 'text-n-amber-11',
@@ -12,14 +16,17 @@ const STATUS_CLASSES = {
   blocked: 'text-n-slate-11',
 };
 
-const runs = ref([]);
+const allRuns = ref([]);
+const runs = computed(() =>
+  allRuns.value.filter(run => props.toolNames.includes(run.tool))
+);
 const isLoading = ref(false);
 
 const load = async () => {
   isLoading.value = true;
   try {
     const { data } = await AgentToolsAPI.runs();
-    runs.value = data.payload;
+    allRuns.value = data.payload;
   } finally {
     isLoading.value = false;
   }

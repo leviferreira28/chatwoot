@@ -1,9 +1,13 @@
 <script setup>
-import { ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import Button from 'dashboard/components-next/button/Button.vue';
+import { GROUPS_WITH_EXTRAS, RULES_BY_GROUP } from './toolGroups';
 
-// The numbers the tools' fixed rules use, and the words that mark a KzPlay package
+// The rules of one group of tools: the numbers their fixed rules use and, for HubSoft, the
+// words that mark a KzPlay package, the registration settings and the Google Maps key
 const props = defineProps({
+  group: { type: String, required: true },
+  title: { type: String, required: true },
   config: { type: Object, required: true },
   limits: { type: Object, required: true },
   isSaving: { type: Boolean, default: false },
@@ -11,6 +15,11 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['save']);
+
+const numberFields = computed(() =>
+  (RULES_BY_GROUP[props.group] || []).filter(name => props.limits[name])
+);
+const hasExtras = computed(() => GROUPS_WITH_EXTRAS.includes(props.group));
 
 const form = ref({});
 const kzplayTerms = ref('');
@@ -46,23 +55,19 @@ watch(
 );
 
 const save = () => {
-  const numbers = {};
-  Object.keys(props.limits).forEach(name => {
-    numbers[name] = form.value[name] === '' ? '' : String(form.value[name]);
+  const values = {};
+  numberFields.value.forEach(name => {
+    values[name] = form.value[name] === '' ? '' : String(form.value[name]);
   });
-  emit(
-    'save',
-    {
-      ...numbers,
-      id_crm: form.value.id_crm || '',
-      vencimentos: parseDueDays(dueDays.value),
-      kzplay_termos: kzplayTerms.value
-        .split(',')
-        .map(term => term.trim())
-        .filter(Boolean),
-    },
-    googleMapsKey.value
-  );
+  if (hasExtras.value) {
+    values.id_crm = form.value.id_crm || '';
+    values.vencimentos = parseDueDays(dueDays.value);
+    values.kzplay_termos = kzplayTerms.value
+      .split(',')
+      .map(term => term.trim())
+      .filter(Boolean);
+  }
+  emit('save', values, googleMapsKey.value);
   googleMapsKey.value = '';
 };
 </script>
@@ -71,7 +76,7 @@ const save = () => {
   <section class="flex flex-col gap-3">
     <div class="flex flex-col gap-0.5">
       <h3 class="m-0 text-heading-3 text-n-slate-12">
-        {{ $t('AGENT_TOOLS.SETTINGS.TITLE') }}
+        {{ title }}
       </h3>
       <span class="text-label-small text-n-slate-11">
         {{ $t('AGENT_TOOLS.SETTINGS.HELP') }}
@@ -79,7 +84,7 @@ const save = () => {
     </div>
     <div class="grid gap-3 sm:grid-cols-2">
       <label
-        v-for="(limit, name) in limits"
+        v-for="name in numberFields"
         :key="name"
         class="flex flex-col gap-1 text-label-small text-n-slate-11"
       >
@@ -87,22 +92,28 @@ const save = () => {
         <input
           v-model="form[name]"
           type="number"
-          :min="limit.min"
-          :max="limit.max"
+          :min="limits[name].min"
+          :max="limits[name].max"
           class="!mb-0"
         />
         <span>
           {{
-            $t('AGENT_TOOLS.SETTINGS.RANGE', { min: limit.min, max: limit.max })
+            $t('AGENT_TOOLS.SETTINGS.RANGE', {
+              min: limits[name].min,
+              max: limits[name].max,
+            })
           }}
         </span>
       </label>
     </div>
-    <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+    <label
+      v-if="hasExtras"
+      class="flex flex-col gap-1 text-label-small text-n-slate-11"
+    >
       {{ $t('AGENT_TOOLS.SETTINGS.KZPLAY_TERMS') }}
       <input v-model="kzplayTerms" type="text" class="!mb-0" />
     </label>
-    <div class="grid gap-3 sm:grid-cols-2">
+    <div v-if="hasExtras" class="grid gap-3 sm:grid-cols-2">
       <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
         {{ $t('AGENT_TOOLS.SETTINGS.CRM_ID') }}
         <input v-model="form.id_crm" type="text" class="!mb-0" />

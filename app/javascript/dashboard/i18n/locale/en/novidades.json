@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AGENT_TOOLS_TABS": {
+        "TITLE": "Tools grouped by integration",
+        "TEXT": "The Tools screen now shows at the top the rules every tool follows and, below, one tab per integration (HubSoft today; ZapSign and the next ones come as new tabs). Each tab has that integration’s tools, its rules, a test with only its tools and its filtered call log."
+      },
       "AGENT_TOOLS_SALES": {
         "TITLE": "Tools: diagnosis, coverage and prospect registration",
         "TEXT": "The Tools screen, in the Artificial intelligence menu, now has the connection diagnosis (state from the PPPoE log, optical signal, reconnections, severity and next step, with the same rules as the n8n diagnosis agent, without spending AI), coverage by address and by location (with the point address from Google Maps to confirm with the customer) and the HubSoft prospect registration, which fills in the origin and the due-day id and never registers twice. The Google Maps key, the registration origin and the due-day table are set on the same screen."

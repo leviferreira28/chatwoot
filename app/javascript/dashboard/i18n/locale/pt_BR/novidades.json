@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AGENT_TOOLS_TABS": {
+        "TITLE": "Ferramentas organizadas por integração",
+        "TEXT": "A tela Ferramentas agora mostra no topo as regras que valem para todas as ferramentas e, abaixo, uma aba por integração (HubSoft hoje; ZapSign e as próximas entram como novas abas). Cada aba reúne as ferramentas daquela integração, as regras dela, o teste só com as ferramentas dela e o registro das execuções filtrado."
+      },
       "AGENT_TOOLS_SALES": {
         "TITLE": "Ferramentas: diagnóstico, viabilidade e pré-cadastro",
         "TEXT": "A tela Ferramentas, no menu Inteligência artificial, ganhou o diagnóstico da conexão (estado pelo extrato PPPoE, sinal óptico, reconexões, severidade e próxima ação, com as mesmas regras do agente de diagnóstico do n8n, sem gastar IA), a viabilidade por endereço e por localização (com o endereço do ponto pelo Google Maps para confirmar com o cliente) e o pré-cadastro do prospecto no HubSoft, que preenche a origem e o ID do vencimento sozinho e nunca cadastra duas vezes. A chave do Google Maps, a origem do cadastro e a tabela de vencimentos ficam na própria tela."

@@ -34,7 +34,8 @@ const parameterNames = computed(() =>
 watch(
   () => props.tools,
   tools => {
-    if (!toolName.value && tools.length) toolName.value = tools[0].name;
+    const inList = tools.some(tool => tool.name === toolName.value);
+    if (!inList) toolName.value = tools[0]?.name || '';
   },
   { immediate: true }
 );

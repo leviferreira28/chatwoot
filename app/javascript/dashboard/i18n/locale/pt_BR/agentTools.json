@@ -62,6 +62,8 @@
         "blocked": "Bloqueada"
       }
     },
-    "ERROR": "Não foi possível concluir. Tente novamente."
+    "ERROR": "Não foi possível concluir. Tente novamente.",
+    "GENERAL_RULES": "Regras de todas as ferramentas",
+    "INTEGRATION_RULES": "Regras das ferramentas do {integration}"
   }
 }
