@@ -17,7 +17,7 @@
     "ENTRIES": {
       "AGENT_TOOLS": {
         "TITLE": "Ferramentas dos agentes de IA",
-        "TEXT": "Nova tela Configurações › Ferramentas, primeira parte dos agentes de IA que vão substituir o n8n. Os agentes poderão identificar o cliente no HubSoft pelo telefone ou CPF/CNPJ, escolher o contrato, listar e enviar faturas (resumo, PDF e PIX), fazer o desbloqueio em confiança, reiniciar o equipamento e enviar o login do KzPlay sem a IA ver a senha. Cada ferramenta tem regras fixas (limite de reinícios, tentativas antes de escalar, dias de desbloqueio), pode ser desligada e testada na própria tela, e toda execução fica registrada."
+        "TEXT": "Nova tela Ferramentas, no menu Inteligência artificial, primeira parte dos agentes de IA que vão substituir o n8n. Os agentes poderão identificar o cliente no HubSoft pelo telefone ou CPF/CNPJ, escolher o contrato, listar e enviar faturas (resumo, PDF e PIX), fazer o desbloqueio em confiança, reiniciar o equipamento e enviar o login do KzPlay sem a IA ver a senha. Cada ferramenta tem regras fixas (limite de reinícios, tentativas antes de escalar, dias de desbloqueio), pode ser desligada e testada na própria tela, e toda execução fica registrada."
       },
       "APPOINTMENTS": {
         "TITLE": "Agendamentos",

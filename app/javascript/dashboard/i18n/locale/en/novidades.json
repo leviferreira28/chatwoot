@@ -17,7 +17,7 @@
     "ENTRIES": {
       "AGENT_TOOLS": {
         "TITLE": "AI agents tools",
-        "TEXT": "New Settings › Tools screen, the first part of the AI agents that will replace n8n. Agents will be able to identify the customer in HubSoft by phone or CPF/CNPJ, pick the contract, list and send invoices (summary, PDF and PIX), trust-unlock, restart the equipment and send the KzPlay login without the AI seeing the password. Each tool has fixed rules (restart limit, attempts before escalating, unlock days), can be turned off and tested on the screen, and every call is logged."
+        "TEXT": "New Tools screen, in the Artificial intelligence menu, the first part of the AI agents that will replace n8n. Agents will be able to identify the customer in HubSoft by phone or CPF/CNPJ, pick the contract, list and send invoices (summary, PDF and PIX), trust-unlock, restart the equipment and send the KzPlay login without the AI seeing the password. Each tool has fixed rules (restart limit, attempts before escalating, unlock days), can be turned off and tested on the screen, and every call is logged."
       },
       "APPOINTMENTS": {
         "TITLE": "Appointments",
