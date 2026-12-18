@@ -998,6 +998,85 @@ pt_BR:
     test:
       success: 'O servidor respondeu: %{count} instância(s) de WhatsApp'
       failed: 'O servidor não respondeu: %{error}'
+  agent_tools:
+    audit_label: Ferramentas dos agentes de IA
+    default_agent: Agente de IA
+    preview:
+      file: "Arquivo: %{name}"
+      activity: "Registro para a equipe: %{text}"
+    errors:
+      out_of_range: "%{field} deve ficar entre %{min} e %{max}"
+      unknown_tools: "Ferramentas desconhecidas: %{names}"
+      unknown_tool: Ferramenta desconhecida.
+      disabled: Esta ferramenta está desligada nesta conta. Siga sem ela ou encaminhe para a equipe especializada.
+      not_configured: A integração desta ferramenta não está configurada nesta conta. Encaminhe para a equipe especializada.
+      attempts: Esta ferramenta já falhou o número máximo de vezes neste atendimento. Não tente de novo → escalar.
+      no_contract: Nenhum contrato selecionado. Identifique o cliente e selecione o contrato antes.
+      failed: "Falha ao executar a ferramenta (%{error}). Não informe o erro ao cliente."
+    customer:
+      sem_servico: Cliente possui cadastro, mas não possui serviço ativo.
+      muitos_contratos: Este cadastro possui muitos contratos. Direcione para a equipe especializada → escalar.
+      multiplos_contratos: Cliente possui mais de um contrato. Solicite que escolha um da lista e execute selecionar_contrato(contrato_id).
+      contrato_unico: Cadastro e contrato único encontrados. Contrato já selecionado automaticamente. Prossiga com o atendimento.
+    tools:
+      obter_cliente_telefone:
+        description: Identifica o cliente no HubSoft pelo número de WhatsApp desta conversa. É a primeira tentativa de identificação; não precisa de parâmetros.
+        rules: Busca o número com e sem o nono dígito. Com um único contrato, já o seleciona. Acima do limite de contratos, pede escalação.
+        sem_telefone: Esta conversa não tem número de telefone. Solicite o CPF/CNPJ do titular.
+        nao_encontrado: Não encontrei cadastro com este número. Solicite o CPF/CNPJ do titular.
+      obter_cliente_cpf_cnpj:
+        description: Identifica o cliente no HubSoft pelo CPF ou CNPJ informado, quando o telefone não encontrou cadastro.
+        rules: Confere os dígitos do CPF/CNPJ antes de consultar. Mesmas regras de contratos da busca por telefone.
+        invalido: O CPF/CNPJ informado não é válido. Peça para o cliente conferir e enviar de novo.
+        nao_encontrado: Não encontrei seu cadastro. Você digitou o CPF/CNPJ correto ou é seu primeiro contato conosco? → Solicite novamente o CPF/CNPJ do titular.
+      selecionar_contrato:
+        description: Seleciona o contrato escolhido pelo cliente, entre os encontrados na identificação. As ferramentas de desbloqueio, reinício e login do KzPlay usam o contrato selecionado.
+        rules: Só aceita contratos da lista da identificação.
+        sem_lista: Lista de contratos ausente. Identifique o cliente antes de selecionar o contrato.
+        nao_encontrado: Contrato informado não encontrado entre os contratos disponíveis. Solicite uma opção válida da lista.
+        selecionado: Contrato selecionado com sucesso. Continue com os próximos passos do atendimento.
+      listar_faturas_cliente:
+        description: Lista as faturas em aberto do cliente identificado, pelo CPF/CNPJ (sem escolher contrato antes). Por serviço, traz as vencidas ou, sem vencida, a próxima a vencer, numeradas em sequência e agrupadas por endereço.
+        rules: Busca do período configurado (dias atrás e à frente). Guarda as faturas na conversa para o envio e o reenvio.
+        escolha_cliente: Há mais de um cadastro com este número. Peça ao cliente para escolher o contrato e execute selecionar_contrato(contrato_id) antes.
+        sem_cliente: Cliente não identificado. Identifique o cliente antes de listar as faturas.
+        sem_fatura: Não constam faturas em aberto para este cadastro.
+        unica: Fatura única encontrada → execute enviar_fatura_cliente(id_fatura) com o id_fatura encontrado.
+        multiplas: Foram encontradas várias faturas → liste as opções numeradas para o cliente e peça que escolha qual deseja receber.
+      enviar_fatura_cliente:
+        description: Envia ao cliente uma das faturas listadas nesta conversa (resumo, PDF e PIX copia e cola). Depois seleciona em silêncio o contrato da fatura.
+        rules: Só envia fatura listada por listar_faturas_cliente nesta conversa. Na API oficial, o PIX vai com o botão de copiar.
+        nao_listada: Esta fatura não está na lista desta conversa. Execute listar_faturas_cliente() e use um id_fatura da lista.
+        resumo: "📄 *Resumo da Fatura*\n\nTitular: *%{name}*\n🏠 Endereço: *%{address}*\n💰 Valor: *R$ %{amount}*\n📅 Vencimento: *%{due}*"
+        pix: "PIX copia e cola da fatura de R$ %{amount} (vencimento %{due}):\n\n%{pix}"
+        pix_botao: "Use o botão abaixo para pagar via PIX. Valor: R$ %{amount}"
+        pix_texto: "PIX copia e cola da fatura de R$ %{amount} (vencimento %{due}). O código vem na próxima mensagem."
+        atividade: "%{agent} enviou a fatura de %{due} (R$ %{amount}) ao cliente"
+        enviada: Fatura enviada com sucesso na conversa → Pergunte cordialmente se ajuda com algo mais.
+      desbloqueio_confianca:
+        description: Desbloqueio em confiança do contrato selecionado, quando suspenso por inadimplência. A resposta traz a mensagem do HubSoft, no sucesso e na recusa.
+        rules: Usa os dias de desbloqueio configurados. Registra a ação na conversa.
+        simulado: "Simulação: o contrato seria desbloqueado em confiança por %{days} dias."
+        feito: "Desbloqueio em confiança realizado por %{days} dias. Retorno do HubSoft: %{result}"
+        sem_mensagem: Desbloqueio solicitado.
+        recusado: O HubSoft não liberou o desbloqueio em confiança para este contrato.
+        atividade: "%{agent} fez o desbloqueio em confiança do contrato %{contract} por %{days} dias: %{result}"
+      reiniciar_cpe:
+        description: Reinicia remotamente o equipamento (ONU/roteador) do contrato selecionado. Exige autorização explícita do cliente antes.
+        rules: No máximo o número de reinícios por atendimento configurado. Sem equipamento cadastrado, orienta o reinício manual.
+        limite: O limite de reinícios remotos deste atendimento já foi atingido. Não reinicie de novo.
+        sem_equipamento: Este contrato não tem equipamento cadastrado para reinício remoto. Oriente o cliente ao reinício manual do equipamento.
+        manual: Não foi possível reiniciar o equipamento remotamente. Oriente o cliente ao reinício manual do equipamento.
+        simulado: "Simulação: o equipamento do contrato seria reiniciado."
+        feito: Equipamento reiniciado.
+        atividade: "%{agent} reiniciou o equipamento do contrato %{contract}: %{result}"
+      enviar_login_kzplay:
+        description: Envia ao cliente o login e a senha do KzPlay do contrato selecionado. Você não vê os dados; só recebe a confirmação de envio.
+        rules: Só para contrato com pacote KzPlay. Os dados vão direto ao cliente, nunca ao agente de IA, e cada envio fica na auditoria.
+        sem_kzplay: Este contrato não tem KzPlay no pacote.
+        simulado: "Simulação: o login e a senha do KzPlay seriam enviados ao cliente."
+        mensagem: "Seguem seus dados de acesso ao KzPlay:\n\nLogin: *%{login}*\nSenha: *%{password}*"
+        enviado: Login e senha do KzPlay enviados ao cliente. Não repita os dados; pergunte se conseguiu acessar.
   hubsoft:
     network:
       disconnect:

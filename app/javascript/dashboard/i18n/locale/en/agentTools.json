@@ -1,0 +1,59 @@
+{
+  "AGENT_TOOLS": {
+    "SIDEBAR": "Tools",
+    "TITLE": "AI agents tools",
+    "DESCRIPTION": "What the AI agents can look up and do in the integrations, with each tool's fixed rules.",
+    "HELP_TITLE": "Tools",
+    "HELP": "Each tool has rules that always apply, whatever the prompt says: the remote restart keeps to its limit per conversation, and the KzPlay login goes straight to the customer, without the AI seeing the password. Turn off here what the account doesn't use.",
+    "INTEGRATION": {
+      "hubsoft": "HubSoft"
+    },
+    "CHANGES_DATA": "Takes action",
+    "READ_ONLY": "Read only",
+    "NOT_CONFIGURED": "Set up the integration to use this tool.",
+    "RULES": "Fixed rules",
+    "SETTINGS": {
+      "TITLE": "Tool rules",
+      "HELP": "Numbers the tools use. Blank goes back to the default.",
+      "SAVE": "Save rules",
+      "SAVED": "Rules saved",
+      "KZPLAY_TERMS": "Words that identify the KzPlay package (comma separated)",
+      "FIELDS": {
+        "tentativas_por_ferramenta": "Attempts per tool before escalating",
+        "desbloqueio_dias": "Trust unlock days",
+        "max_contratos": "Most contracts for the customer to choose from",
+        "reinicios_por_atendimento": "Remote restarts per conversation",
+        "faturas_dias_atras": "Invoices: days back",
+        "faturas_dias_a_frente": "Invoices: days ahead"
+      },
+      "RANGE": "{min} to {max}"
+    },
+    "TEST": {
+      "TITLE": "Test a tool",
+      "HELP_TITLE": "Test",
+      "HELP": "The test asks HubSoft for real, but actions (unlock, restart, sending) are only simulated: they show what they would do. The test session keeps the customer and the invoices between tests, like a conversation.",
+      "TOOL": "Tool",
+      "PHONE": "Customer's phone (for obter_cliente_telefone)",
+      "NEW_SESSION": "Start a new session",
+      "RUN": "Run",
+      "RESULT": "Answer to the agent",
+      "SENT": "What would be sent to the customer",
+      "SESSION": "Session: {customers} customer(s), {contracts} contract(s), selected contract {selected}, {invoices} invoice(s) listed",
+      "NONE": "none"
+    },
+    "LOG": {
+      "TITLE": "Latest calls",
+      "EMPTY": "No calls yet.",
+      "REFRESH": "Refresh",
+      "SIMULATED": "test",
+      "CONVERSATION": "Conversation #{id}",
+      "STATUS": {
+        "success": "Success",
+        "refused": "Refused",
+        "failed": "Failed",
+        "blocked": "Blocked"
+      }
+    },
+    "ERROR": "Couldn't finish. Try again."
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "AGENT_TOOLS": {
+    "SIDEBAR": "Ferramentas",
+    "TITLE": "Ferramentas dos agentes de IA",
+    "DESCRIPTION": "O que os agentes de IA podem consultar e fazer nas integrações, com as regras fixas de cada ferramenta.",
+    "HELP_TITLE": "Ferramentas",
+    "HELP": "Cada ferramenta tem regras que valem sempre, independente do prompt: por exemplo, o reinício remoto respeita o limite por atendimento e o login do KzPlay vai direto ao cliente, sem a IA ver a senha. Desligue aqui o que a conta não usa.",
+    "INTEGRATION": {
+      "hubsoft": "HubSoft"
+    },
+    "CHANGES_DATA": "Executa ação",
+    "READ_ONLY": "Só consulta",
+    "NOT_CONFIGURED": "Configure a integração para usar esta ferramenta.",
+    "RULES": "Regras fixas",
+    "SETTINGS": {
+      "TITLE": "Regras das ferramentas",
+      "HELP": "Números que as ferramentas usam. Em branco volta ao padrão.",
+      "SAVE": "Salvar regras",
+      "SAVED": "Regras salvas",
+      "KZPLAY_TERMS": "Palavras que identificam o pacote KzPlay (separadas por vírgula)",
+      "FIELDS": {
+        "tentativas_por_ferramenta": "Tentativas por ferramenta antes de escalar",
+        "desbloqueio_dias": "Dias do desbloqueio em confiança",
+        "max_contratos": "Máximo de contratos para o cliente escolher",
+        "reinicios_por_atendimento": "Reinícios remotos por atendimento",
+        "faturas_dias_atras": "Faturas: dias para trás",
+        "faturas_dias_a_frente": "Faturas: dias à frente"
+      },
+      "RANGE": "de {min} a {max}"
+    },
+    "TEST": {
+      "TITLE": "Testar ferramenta",
+      "HELP_TITLE": "Teste",
+      "HELP": "O teste consulta o HubSoft de verdade, mas as ações (desbloqueio, reinício, envios) só são simuladas: mostram o que fariam. A sessão de teste guarda o cliente e as faturas entre um teste e outro, como num atendimento.",
+      "TOOL": "Ferramenta",
+      "PHONE": "Telefone do cliente (para obter_cliente_telefone)",
+      "NEW_SESSION": "Começar uma sessão nova",
+      "RUN": "Executar",
+      "RESULT": "Resposta para o agente",
+      "SENT": "O que seria enviado ao cliente",
+      "SESSION": "Sessão: {customers} cliente(s), {contracts} contrato(s), contrato selecionado {selected}, {invoices} fatura(s) listada(s)",
+      "NONE": "nenhum"
+    },
+    "LOG": {
+      "TITLE": "Últimas execuções",
+      "EMPTY": "Nenhuma execução ainda.",
+      "REFRESH": "Atualizar",
+      "SIMULATED": "teste",
+      "CONVERSATION": "Conversa #{id}",
+      "STATUS": {
+        "success": "Sucesso",
+        "refused": "Recusada",
+        "failed": "Falhou",
+        "blocked": "Bloqueada"
+      }
+    },
+    "ERROR": "Não foi possível concluir. Tente novamente."
+  }
+}

@@ -219,6 +219,13 @@ Rails.application.routes.draw do
               post :viability
             end
           end
+          resources :agent_tools, only: [:index] do
+            collection do
+              patch :settings
+              post :run
+              get :runs
+            end
+          end
           resource :copilot_setting, only: [:show, :update]
           resource :transcription_setting, only: [:show, :update]
           resources :quick_conversations, only: [:create]

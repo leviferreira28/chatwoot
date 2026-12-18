@@ -387,7 +387,8 @@
       "loyalty_unmark": "Removeu fidelização",
       "message_deleted": "Apagou mensagem",
       "assistant_action": "Ação do assistente",
-      "pppoe_viewed": "Viu a senha do PPPoE"
+      "pppoe_viewed": "Viu a senha do PPPoE",
+      "kzplay_login_sent": "Enviou o login do KzPlay"
     },
     "SCREENS": {
       "account": "Configurações da conta",
@@ -412,7 +413,8 @@
       "whatsapp_session": "Sessões WhatsApp",
       "conversation": "Atendimentos",
       "permission_group": "Grupos de permissão",
-      "assistant": "Assistente"
+      "assistant": "Assistente",
+      "agent_tools": "Ferramentas dos agentes de IA"
     },
     "ACCESS": {
       "EMAIL": "E-mail",

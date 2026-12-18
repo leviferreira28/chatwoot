@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_17_171908) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_18_173026) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -227,6 +227,18 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_17_171908) do
     t.index ["account_id"], name: "index_agent_capacity_policies_on_account_id"
   end
 
+  create_table "agent_conversation_states", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "conversation_id"
+    t.bigint "user_id"
+    t.jsonb "data", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "user_id"], name: "index_agent_conversation_states_on_test_session", unique: true, where: "(conversation_id IS NULL)"
+    t.index ["account_id"], name: "index_agent_conversation_states_on_account_id"
+    t.index ["conversation_id"], name: "index_agent_conversation_states_on_conversation_id", unique: true, where: "(conversation_id IS NOT NULL)"
+  end
+
   create_table "agent_pauses", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "user_id", null: false
@@ -283,6 +295,31 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_17_171908) do
     t.datetime "updated_at", null: false
     t.index ["account_id", "user_id"], name: "index_agent_sip_credentials_on_account_id_and_user_id", unique: true
     t.index ["user_id"], name: "index_agent_sip_credentials_on_user_id"
+  end
+
+  create_table "agent_tool_runs", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "conversation_id"
+    t.bigint "user_id"
+    t.string "tool", null: false
+    t.string "agent"
+    t.string "status", null: false
+    t.boolean "simulated", default: false, null: false
+    t.jsonb "input", default: {}, null: false
+    t.text "message"
+    t.integer "duration_ms"
+    t.datetime "created_at", null: false
+    t.index ["account_id", "created_at"], name: "index_agent_tool_runs_on_account_id_and_created_at"
+    t.index ["conversation_id", "tool"], name: "index_agent_tool_runs_on_conversation_id_and_tool"
+  end
+
+  create_table "agent_tool_settings", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "disabled_tools", default: [], null: false, array: true
+    t.jsonb "config", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_agent_tool_settings_on_account_id", unique: true
   end
 
   create_table "ai_feature_settings", force: :cascade do |t|

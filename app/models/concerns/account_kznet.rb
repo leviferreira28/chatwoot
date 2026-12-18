@@ -46,5 +46,8 @@ module AccountKznet
     has_one :voip_setting, class_name: 'AccountVoipSetting', dependent: :destroy_async
     has_one :hubsoft_setting, class_name: 'AccountHubsoftSetting', dependent: :destroy_async
     has_one :transcription_setting, class_name: 'AccountTranscriptionSetting', dependent: :destroy_async
+    has_one :agent_tool_setting, dependent: :destroy_async
+    has_many :agent_conversation_states, dependent: :destroy_async
+    has_many :agent_tool_runs, dependent: :destroy_async
   end
 end

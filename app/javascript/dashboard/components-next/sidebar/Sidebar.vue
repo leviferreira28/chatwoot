@@ -1118,6 +1118,12 @@ const menuItems = computed(() => {
         to: accountScopedRoute('ai_features_index'),
       },
       {
+        name: 'Settings Agent Tools',
+        label: t('AGENT_TOOLS.SIDEBAR'),
+        icon: 'i-lucide-wrench',
+        to: accountScopedRoute('agent_tools_index'),
+      },
+      {
         name: 'Settings Knowledge Base',
         label: t('KNOWLEDGE_BASE.SIDEBAR'),
         icon: 'i-lucide-book-open',

@@ -387,7 +387,8 @@
       "loyalty_unmark": "Removed customer keeping",
       "message_deleted": "Deleted message",
       "assistant_action": "Assistant action",
-      "pppoe_viewed": "Viewed the PPPoE password"
+      "pppoe_viewed": "Viewed the PPPoE password",
+      "kzplay_login_sent": "Sent the KzPlay login"
     },
     "SCREENS": {
       "account": "Account settings",
@@ -412,7 +413,8 @@
       "whatsapp_session": "WhatsApp sessions",
       "conversation": "Conversations",
       "permission_group": "Permission groups",
-      "assistant": "Assistant"
+      "assistant": "Assistant",
+      "agent_tools": "AI agents tools"
     },
     "ACCESS": {
       "EMAIL": "Email",

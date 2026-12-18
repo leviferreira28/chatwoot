@@ -1,0 +1,65 @@
+# What the AI agent's tools learned in one conversation: the HubSoft customer(s) found, their
+# contracts, the selected one and the invoices listed, so the next tool uses the same data
+# instead of asking HubSoft again. A test session of the Tools screen keeps its state by user,
+# without a conversation. Passwords are never kept here.
+class AgentConversationState < ApplicationRecord
+  belongs_to :account
+  belongs_to :conversation, optional: true
+  belongs_to :user, optional: true
+
+  def self.for_conversation(conversation)
+    find_or_create_by!(account_id: conversation.account_id, conversation: conversation)
+  end
+
+  def self.for_test(account, user)
+    find_or_create_by!(account: account, user: user, conversation_id: nil)
+  end
+
+  def customers
+    Array(data['clientes'])
+  end
+
+  def contracts
+    customers.flat_map { |customer| Array(customer['contratos']) }
+  end
+
+  def find_contract(contract_id)
+    contracts.find { |contract| contract['contrato_id'].to_s == contract_id.to_s }
+  end
+
+  def selected_contract
+    find_contract(data['contrato_selecionado'])
+  end
+
+  # The customer whose CPF/CNPJ lists the invoices: the selected contract's, or the only one
+  def invoice_customer
+    selected = selected_contract
+    return customers.find { |customer| Array(customer['contratos']).include?(selected) } if selected
+
+    customers.one? ? customers.first : nil
+  end
+
+  def invoices
+    Array(data['faturas'])
+  end
+
+  def find_invoice(invoice_id)
+    invoices.find { |invoice| invoice['id_fatura'].to_s == invoice_id.to_s }
+  end
+
+  def counter(name)
+    data.dig('contadores', name).to_i
+  end
+
+  def store!(changes)
+    update!(data: data.merge(changes.stringify_keys))
+  end
+
+  def increment!(name)
+    store!('contadores' => data.fetch('contadores', {}).merge(name => counter(name) + 1))
+  end
+
+  def reset!
+    update!(data: {})
+  end
+end

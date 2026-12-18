@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'AGENT_TOOLS', area: 'AI', date: '2026-12-18', kind: 'feature' },
   {
     key: 'LOGIN_REDESIGN',
     area: 'SERVICE',

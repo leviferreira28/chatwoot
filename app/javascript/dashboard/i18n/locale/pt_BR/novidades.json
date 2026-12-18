@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AGENT_TOOLS": {
+        "TITLE": "Ferramentas dos agentes de IA",
+        "TEXT": "Nova tela Configurações › Ferramentas, primeira parte dos agentes de IA que vão substituir o n8n. Os agentes poderão identificar o cliente no HubSoft pelo telefone ou CPF/CNPJ, escolher o contrato, listar e enviar faturas (resumo, PDF e PIX), fazer o desbloqueio em confiança, reiniciar o equipamento e enviar o login do KzPlay sem a IA ver a senha. Cada ferramenta tem regras fixas (limite de reinícios, tentativas antes de escalar, dias de desbloqueio), pode ser desligada e testada na própria tela, e toda execução fica registrada."
+      },
       "APPOINTMENTS": {
         "TITLE": "Agendamentos",
         "TEXT": "Agende retornos e atendimentos futuros pela conversa (⋮ Agendar retorno), pelo contato ou em Atendimento › Agendamentos, inclusive para um contato novo. Na hora marcada chega um aviso com som e os botões Iniciar conversa, Lembrar em 15 min e Concluir. O retorno pendente virou agendamento com hora (amarelo até a hora, vermelho quando atrasa; sai sozinho quando o atendente responde o cliente depois da hora), e a opção \"Tirar a conversa da minha lista até lá\" substitui o Suspender."

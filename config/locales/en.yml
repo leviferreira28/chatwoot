@@ -878,6 +878,85 @@ en:
     test:
       success: 'The server answered: %{count} WhatsApp instance(s)'
       failed: 'The server did not answer: %{error}'
+  agent_tools:
+    audit_label: AI agents tools
+    default_agent: AI agent
+    preview:
+      file: "File: %{name}"
+      activity: "Note for the team: %{text}"
+    errors:
+      out_of_range: "%{field} must be between %{min} and %{max}"
+      unknown_tools: "Unknown tools: %{names}"
+      unknown_tool: Unknown tool.
+      disabled: This tool is turned off in this account. Go on without it or hand over to the specialised team.
+      not_configured: This tool's integration is not set up in this account. Hand over to the specialised team.
+      attempts: This tool already failed the most times allowed in this conversation. Don't try again → escalate.
+      no_contract: No contract selected. Identify the customer and select the contract first.
+      failed: "The tool failed (%{error}). Don't tell the customer about the error."
+    customer:
+      sem_servico: The customer has a registration but no active service.
+      muitos_contratos: This registration has too many contracts. Hand over to the specialised team → escalate.
+      multiplos_contratos: The customer has more than one contract. Ask them to pick one from the list and run selecionar_contrato(contrato_id).
+      contrato_unico: Registration and single contract found. Contract already selected. Go on with the service.
+    tools:
+      obter_cliente_telefone:
+        description: Identifies the customer in HubSoft by this conversation's WhatsApp number. First identification attempt; no parameters.
+        rules: Searches the number with and without the ninth digit. With one contract, selects it. Above the contract limit, asks for a hand-over.
+        sem_telefone: This conversation has no phone number. Ask for the account holder's CPF/CNPJ.
+        nao_encontrado: No registration found for this number. Ask for the account holder's CPF/CNPJ.
+      obter_cliente_cpf_cnpj:
+        description: Identifies the customer in HubSoft by the CPF or CNPJ given, when the phone found no registration.
+        rules: Checks the CPF/CNPJ digits before searching. Same contract rules as the phone search.
+        invalido: The CPF/CNPJ given is not valid. Ask the customer to check it and send it again.
+        nao_encontrado: Registration not found. Did you type the right CPF/CNPJ, or is this your first contact with us? → Ask for the account holder's CPF/CNPJ again.
+      selecionar_contrato:
+        description: Selects the contract the customer chose among those the identification found. Unlock, restart and KzPlay login use the selected contract.
+        rules: Only accepts contracts from the identification list.
+        sem_lista: No contract list. Identify the customer before selecting the contract.
+        nao_encontrado: Contract not found among the available ones. Ask for a valid option from the list.
+        selecionado: Contract selected. Go on with the next steps.
+      listar_faturas_cliente:
+        description: Lists the identified customer's open invoices by CPF/CNPJ (no contract chosen first). Per service, the overdue ones or, with none overdue, the next one due, numbered in one sequence and grouped by address.
+        rules: Searches the period set (days back and ahead). Keeps the invoices in the conversation for sending and resending.
+        escolha_cliente: More than one registration has this number. Ask the customer to pick the contract and run selecionar_contrato(contrato_id) first.
+        sem_cliente: Customer not identified. Identify the customer before listing the invoices.
+        sem_fatura: No open invoices for this registration.
+        unica: One invoice found → run enviar_fatura_cliente(id_fatura) with the id_fatura found.
+        multiplas: Several invoices found → list the numbered options to the customer and ask which one to send.
+      enviar_fatura_cliente:
+        description: Sends the customer one of the invoices listed in this conversation (summary, PDF and PIX copy-paste code). Then silently selects the invoice's contract.
+        rules: Only sends an invoice listed by listar_faturas_cliente in this conversation. On the official API, the PIX code goes with the copy button.
+        nao_listada: This invoice is not in this conversation's list. Run listar_faturas_cliente() and use an id_fatura from the list.
+        resumo: "📄 *Invoice summary*\n\nHolder: *%{name}*\n🏠 Address: *%{address}*\n💰 Amount: *R$ %{amount}*\n📅 Due: *%{due}*"
+        pix: "PIX copy-paste code of the R$ %{amount} invoice (due %{due}):\n\n%{pix}"
+        pix_botao: "Use the button below to pay with PIX. Amount: R$ %{amount}"
+        pix_texto: "PIX copy-paste code of the R$ %{amount} invoice (due %{due}). The code comes in the next message."
+        atividade: "%{agent} sent the invoice due %{due} (R$ %{amount}) to the customer"
+        enviada: Invoice sent in the conversation → kindly ask if you can help with anything else.
+      desbloqueio_confianca:
+        description: Trust unlock of the selected contract, when suspended for non-payment. The answer carries HubSoft's message, on success and on refusal.
+        rules: Uses the unlock days set. Records the action in the conversation.
+        simulado: "Simulation: the contract would be trust-unlocked for %{days} days."
+        feito: "Trust unlock done for %{days} days. HubSoft answered: %{result}"
+        sem_mensagem: Unlock requested.
+        recusado: HubSoft did not allow the trust unlock for this contract.
+        atividade: "%{agent} trust-unlocked contract %{contract} for %{days} days: %{result}"
+      reiniciar_cpe:
+        description: Restarts the selected contract's equipment (ONU/router) remotely. Needs the customer's explicit authorisation first.
+        rules: At most the number of restarts per conversation set. Without registered equipment, guides a manual restart.
+        limite: The remote restart limit of this conversation was reached. Don't restart again.
+        sem_equipamento: This contract has no equipment registered for a remote restart. Guide the customer to restart it manually.
+        manual: The equipment could not be restarted remotely. Guide the customer to restart it manually.
+        simulado: "Simulation: the contract's equipment would be restarted."
+        feito: Equipment restarted.
+        atividade: "%{agent} restarted the equipment of contract %{contract}: %{result}"
+      enviar_login_kzplay:
+        description: Sends the customer the KzPlay login and password of the selected contract. You don't see them; you only get the confirmation.
+        rules: Only for a contract with a KzPlay package. The data goes straight to the customer, never to the AI agent, and each sending is audited.
+        sem_kzplay: This contract has no KzPlay package.
+        simulado: "Simulation: the KzPlay login and password would be sent to the customer."
+        mensagem: "Here is your KzPlay access:\n\nLogin: *%{login}*\nPassword: *%{password}*"
+        enviado: KzPlay login and password sent to the customer. Don't repeat them; ask if they could log in.
   hubsoft:
     network:
       disconnect:
