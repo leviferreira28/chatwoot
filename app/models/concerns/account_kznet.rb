@@ -7,6 +7,7 @@ module AccountKznet
     include KzAuditable
     # The tenant's plan: agents and channels it allows and the features it includes
     include AccountKzPlan
+    include AccountAgentTools
     kz_audited screen: 'account', label: :name, account: :id, on: %i[create update],
                fields: { only: %w[name locale domain support_email auto_resolve_duration settings] }
 
@@ -46,8 +47,5 @@ module AccountKznet
     has_one :voip_setting, class_name: 'AccountVoipSetting', dependent: :destroy_async
     has_one :hubsoft_setting, class_name: 'AccountHubsoftSetting', dependent: :destroy_async
     has_one :transcription_setting, class_name: 'AccountTranscriptionSetting', dependent: :destroy_async
-    has_one :agent_tool_setting, dependent: :destroy_async
-    has_many :agent_conversation_states, dependent: :destroy_async
-    has_many :agent_tool_runs, dependent: :destroy_async
   end
 end

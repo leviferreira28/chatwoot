@@ -49,7 +49,7 @@ RSpec.describe 'Agent tools API', type: :request do
     expect(response.parsed_body['session']).to include('contracts' => 1, 'selected_contract' => '1')
 
     post "#{url}/run", params: { tool: 'reiniciar_cpe' }, headers: admin.create_new_auth_token, as: :json
-    expect(response.parsed_body.dig('result', 'message')).to include('Simulação')
+    expect(response.parsed_body.dig('result', 'message')).to eq(I18n.t('agent_tools.tools.reiniciar_cpe.simulado'))
     expect(client).not_to have_received(:post)
 
     get "#{url}/runs", headers: admin.create_new_auth_token, as: :json

@@ -18,6 +18,6 @@ class Hubsoft::SendInvoicePdfService
 
   def filename
     due_date = invoice['data_vencimento'].to_s.tr('/', '-')
-    ['fatura', due_date.presence || invoice['id_fatura']].join('-') + '.pdf'
+    "#{['fatura', due_date.presence || invoice['id_fatura']].join('-')}.pdf"
   end
 end

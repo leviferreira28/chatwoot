@@ -4,6 +4,7 @@
 # so the customer answers with one number.
 class AgentTools::Hubsoft::InvoiceSelection
   CLOSED_STATUSES = %w[pago paga quitado quitada cancelado cancelada].freeze
+  PAID_FLAGS = [true, 'true'].freeze
   TIME_ZONE = 'America/Bahia'.freeze
 
   pattr_initialize :invoices
@@ -30,7 +31,7 @@ class AgentTools::Hubsoft::InvoiceSelection
 
   def open_invoices
     invoices.filter_map do |invoice|
-      next if [true, 'true'].include?(invoice['quitado']) || CLOSED_STATUSES.include?(invoice['status'].to_s.strip.downcase)
+      next if PAID_FLAGS.include?(invoice['quitado']) || CLOSED_STATUSES.include?(invoice['status'].to_s.strip.downcase)
 
       due = parse_date(invoice['data_vencimento'])
       { raw: invoice, due: due } if due

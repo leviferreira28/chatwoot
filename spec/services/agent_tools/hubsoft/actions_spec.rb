@@ -30,7 +30,7 @@ RSpec.describe 'AgentTools HubSoft actions' do # rubocop:disable RSpec/DescribeC
 
     result = run('desbloqueio_confianca')
 
-    expect(result['message']).to include('3 dias', 'Desbloqueado até 21/12')
+    expect(result['message']).to eq(I18n.t('agent_tools.tools.desbloqueio_confianca.feito', days: 3, result: 'Desbloqueado até 21/12'))
     expect(client).to have_received(:post).with('cliente/desbloqueio_confianca', { id_cliente_servico: '5327', dias_desbloqueio: '3' })
     expect(conversation.messages.activity.last.content).to include('Kaio', '5327')
   end
@@ -69,7 +69,8 @@ RSpec.describe 'AgentTools HubSoft actions' do # rubocop:disable RSpec/DescribeC
 
       results = %w[desbloqueio_confianca reiniciar_cpe enviar_login_kzplay].map { |name| run(name)['message'] }
 
-      expect(results).to all(include('Simulação'))
+      expect(results).to eq([I18n.t('agent_tools.tools.desbloqueio_confianca.simulado', days: 2),
+                             I18n.t('agent_tools.tools.reiniciar_cpe.simulado'), I18n.t('agent_tools.tools.enviar_login_kzplay.simulado')])
       expect(client).not_to have_received(:post)
       expect(conversation.messages.count).to eq(messages_before)
     end

@@ -14,7 +14,7 @@ class AgentTools::Hubsoft::ReiniciarCpe < AgentTools::Base
     return success(text('simulado')) if context.simulate
 
     message = restart(serial)
-    state.increment!(COUNTER)
+    state.bump_counter!(COUNTER)
     sender.activity(text('atividade', agent: context.agent_name, contract: contract['contrato_id'], result: message))
     success(message)
   end

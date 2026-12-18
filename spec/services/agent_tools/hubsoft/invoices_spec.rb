@@ -10,8 +10,11 @@ RSpec.describe 'AgentTools HubSoft invoices' do # rubocop:disable RSpec/Describe
   def invoice(id, service_id, due, extra = {})
     { 'id_fatura' => id, 'data_vencimento' => due.strftime('%d/%m/%Y'), 'valor' => '89,90', 'status' => 'aberto', 'quitado' => false,
       'link' => "https://hubsoft/pdf/#{id}", 'pix_copia_cola' => "PIX#{id}",
-      'cliente' => { 'nome_razaosocial' => 'Maria', 'servico' => { 'id_cliente_servico' => service_id, 'nome' => 'Fibra',
-                                                                    'endereco_instalacao' => "Rua #{service_id}" } } }.merge(extra)
+      'cliente' => { 'nome_razaosocial' => 'Maria', 'servico' => service(service_id) } }.merge(extra)
+  end
+
+  def service(service_id)
+    { 'id_cliente_servico' => service_id, 'nome' => 'Fibra', 'endereco_instalacao' => "Rua #{service_id}" }
   end
 
   def run(name, arguments = {})

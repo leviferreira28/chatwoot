@@ -36,7 +36,7 @@ class AgentTools::Runner
   end
 
   def failure(name, error)
-    context.state.increment!("falhas:#{name}")
+    context.state.bump_counter!("falhas:#{name}")
     result = { 'success' => false, 'message' => I18n.t('agent_tools.errors.failed', error: error.message.truncate(200)), 'data' => {} }
     result['acao'] = 'escalar' if attempts_exhausted?(name)
     [result, 'failed']

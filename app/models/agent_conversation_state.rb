@@ -55,7 +55,7 @@ class AgentConversationState < ApplicationRecord
     update!(data: data.merge(changes.stringify_keys))
   end
 
-  def increment!(name)
+  def bump_counter!(name)
     store!('contadores' => data.fetch('contadores', {}).merge(name => counter(name) + 1))
   end
 
