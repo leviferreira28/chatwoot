@@ -3,7 +3,7 @@ class AudioTranscriptions::TranscribeJob < ApplicationJob
 
   # Some channels save the attachment before its file is uploaded
   retry_on ActiveStorage::FileNotFoundError, wait: 5.seconds, attempts: 3
-  retry_on AudioTranscriptions::GroqClient::Error, wait: 30.seconds, attempts: 2 do |job, error|
+  retry_on AudioTranscriptions::ClientError, wait: 30.seconds, attempts: 2 do |job, error|
     Rails.logger.warn("[AudioTranscription] failed for attachment #{job.arguments.first}: #{error.message}")
   end
 

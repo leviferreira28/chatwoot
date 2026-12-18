@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "TRANSCRIPTION_PROVIDERS": {
+        "TITLE": "Audio transcription with other services",
+        "TEXT": "Audio transcription now lets you pick the service: GroqCloud (Whisper), OpenAI (gpt-transcribe), ElevenLabs (Scribe) or a server compatible with OpenAI, such as a self-hosted Whisper. When you change the service, type the new service key."
+      },
       "AGENT_TOOLS_TABS": {
         "TITLE": "Tools grouped by integration",
         "TEXT": "The Tools screen now shows at the top the rules every tool follows and, below, one tab per integration (HubSoft today; ZapSign and the next ones come as new tabs). Each tab has that integration’s tools, its rules, a test with only its tools and its filtered call log."

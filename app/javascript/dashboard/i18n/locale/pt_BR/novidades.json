@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "TRANSCRIPTION_PROVIDERS": {
+        "TITLE": "Transcrição de áudio com outros serviços",
+        "TEXT": "A transcrição de áudio agora deixa escolher o serviço: GroqCloud (Whisper), OpenAI (gpt-transcribe), ElevenLabs (Scribe) ou um servidor compatível com OpenAI, como um Whisper próprio. Ao trocar de serviço, informe a chave do novo serviço."
+      },
       "AGENT_TOOLS_TABS": {
         "TITLE": "Ferramentas organizadas por integração",
         "TEXT": "A tela Ferramentas agora mostra no topo as regras que valem para todas as ferramentas e, abaixo, uma aba por integração (HubSoft hoje; ZapSign e as próximas entram como novas abas). Cada aba reúne as ferramentas daquela integração, as regras dela, o teste só com as ferramentas dela e o registro das execuções filtrado."

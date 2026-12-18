@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_18_182040) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_18_210512) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -82,6 +82,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_18_182040) do
     t.string "model", default: "whisper-large-v3", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "provider", default: "groq", null: false
+    t.string "base_url"
     t.index ["account_id"], name: "index_account_transcription_settings_on_account_id", unique: true
   end
 

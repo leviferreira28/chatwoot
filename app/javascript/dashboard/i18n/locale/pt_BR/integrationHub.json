@@ -129,29 +129,51 @@
       }
     },
     "TRANSCRIPTION": {
-      "TITLE": "Transcrição de áudio (GroqCloud)",
-      "DESCRIPTION": "Transforma em texto os áudios do cliente e do atendente com o Whisper da GroqCloud.",
+      "TITLE": "Transcrição de áudio",
+      "DESCRIPTION": "Transforma em texto os áudios do cliente e do atendente, com GroqCloud, OpenAI, ElevenLabs ou um servidor compatível com OpenAI.",
       "PAGE_DESCRIPTION": "O texto aparece embaixo de cada áudio na conversa.",
-      "ENABLED": "Habilitar GroqCloud",
-      "ENABLED_HINT": "Ativa a transcrição de áudios via GroqCloud.",
+      "ENABLED": "Habilitar transcrição",
+      "ENABLED_HINT": "Ativa a transcrição de áudios com o serviço escolhido abaixo.",
       "INCOMING": "Transcrever os áudios do cliente",
       "OUTGOING": "Transcrever também os áudios enviados pelo atendente",
       "OUTGOING_HINT": "Mensagens de voz gravadas no painel também ganham o texto embaixo do áudio.",
       "API_KEY": "API Key",
-      "API_KEY_PLACEHOLDER": "gsk_...",
+      "API_KEY_PLACEHOLDER": "Cole a chave do serviço",
       "API_KEY_KEEP": "Salva. Digite uma nova chave para trocar.",
-      "API_KEY_HINT": "Crie em console.groq.com → API Keys.",
       "LANGUAGE": "Idioma",
       "MODEL": "Modelo",
       "SAVE": "Salvar",
       "SAVED": "Transcrição salva",
-      "SAVE_ERROR": "Não foi possível salvar. Para habilitar, digite a API Key.",
+      "SAVE_ERROR": "Não foi possível salvar. Para habilitar ou trocar de serviço, digite a API Key do serviço.",
       "LANGUAGES": {
         "PT": "Português",
         "EN": "Inglês",
         "ES": "Espanhol",
         "AUTO": "Detectar automaticamente"
-      }
+      },
+      "PROVIDER": "Serviço",
+      "BASE_URL": "Endereço do servidor",
+      "BASE_URL_HINT": "Endereço da API compatível com OpenAI, até o /v1 (ex.: um Whisper próprio). O áudio vai para <endereço>/audio/transcriptions.",
+      "PROVIDERS": {
+        "GROQ": {
+          "NAME": "GroqCloud (Whisper)",
+          "KEY_HINT": "Crie em console.groq.com → API Keys."
+        },
+        "OPENAI": {
+          "NAME": "OpenAI",
+          "KEY_HINT": "Crie em platform.openai.com → API keys."
+        },
+        "ELEVENLABS": {
+          "NAME": "ElevenLabs (Scribe)",
+          "KEY_HINT": "Crie em elevenlabs.io → Developers → API Keys, com permissão de Speech to Text."
+        },
+        "OPENAI_COMPATIBLE": {
+          "NAME": "Compatível com OpenAI",
+          "KEY_HINT": "A chave que o servidor pede. Se ele não pede nenhuma, digite qualquer texto."
+        }
+      },
+      "BASE_URL_PLACEHOLDER": "https://whisper.exemplo.com.br/v1",
+      "MODEL_PLACEHOLDER": "whisper-large-v3"
     }
   }
 }

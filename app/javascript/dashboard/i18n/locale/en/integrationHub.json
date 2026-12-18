@@ -129,29 +129,51 @@
       }
     },
     "TRANSCRIPTION": {
-      "TITLE": "Audio transcription (GroqCloud)",
-      "DESCRIPTION": "Turn customer and agent audios into text with Whisper on GroqCloud.",
+      "TITLE": "Audio transcription",
+      "DESCRIPTION": "Turn customer and agent audios into text with GroqCloud, OpenAI, ElevenLabs or a server compatible with OpenAI.",
       "PAGE_DESCRIPTION": "The text shows under each audio in the conversation.",
-      "ENABLED": "Enable GroqCloud",
-      "ENABLED_HINT": "Transcribe audios with GroqCloud.",
+      "ENABLED": "Enable transcription",
+      "ENABLED_HINT": "Transcribe audios with the service picked below.",
       "INCOMING": "Transcribe customer audios",
       "OUTGOING": "Also transcribe audios sent by agents",
       "OUTGOING_HINT": "Voice messages recorded in the panel get their text under the audio too.",
       "API_KEY": "API key",
-      "API_KEY_PLACEHOLDER": "gsk_...",
+      "API_KEY_PLACEHOLDER": "Paste the service key",
       "API_KEY_KEEP": "Saved. Type a new key to replace it.",
-      "API_KEY_HINT": "Create it at console.groq.com → API Keys.",
       "LANGUAGE": "Language",
       "MODEL": "Model",
       "SAVE": "Save",
       "SAVED": "Transcription settings saved",
-      "SAVE_ERROR": "Could not save. To enable it, type the API key.",
+      "SAVE_ERROR": "Could not save. To enable it or change the service, type the service API key.",
       "LANGUAGES": {
         "PT": "Portuguese",
         "EN": "English",
         "ES": "Spanish",
         "AUTO": "Detect automatically"
-      }
+      },
+      "PROVIDER": "Service",
+      "BASE_URL": "Server address",
+      "BASE_URL_HINT": "Address of the OpenAI-compatible API, up to /v1 (for example, a self-hosted Whisper). The audio goes to <address>/audio/transcriptions.",
+      "PROVIDERS": {
+        "GROQ": {
+          "NAME": "GroqCloud (Whisper)",
+          "KEY_HINT": "Create it at console.groq.com → API Keys."
+        },
+        "OPENAI": {
+          "NAME": "OpenAI",
+          "KEY_HINT": "Create it at platform.openai.com → API keys."
+        },
+        "ELEVENLABS": {
+          "NAME": "ElevenLabs (Scribe)",
+          "KEY_HINT": "Create it at elevenlabs.io → Developers → API Keys, with Speech to Text access."
+        },
+        "OPENAI_COMPATIBLE": {
+          "NAME": "Compatible with OpenAI",
+          "KEY_HINT": "The key the server asks for. If it asks for none, type any text."
+        }
+      },
+      "BASE_URL_PLACEHOLDER": "https://whisper.example.com/v1",
+      "MODEL_PLACEHOLDER": "whisper-large-v3"
     }
   }
 }

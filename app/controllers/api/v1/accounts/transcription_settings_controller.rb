@@ -1,4 +1,4 @@
-# Audio transcription with GroqCloud, managed by the account administrator. The key is
+# Audio transcription (GroqCloud, OpenAI, ElevenLabs or a compatible server), managed by the account administrator. The key is
 # never sent back; a blank key in the form keeps the saved one.
 class Api::V1::Accounts::TranscriptionSettingsController < Api::V1::Accounts::BaseController
   before_action :check_admin_authorization?
@@ -22,7 +22,8 @@ class Api::V1::Accounts::TranscriptionSettingsController < Api::V1::Accounts::Ba
   end
 
   def setting_params
-    params.require(:transcription_setting).permit(:enabled, :transcribe_incoming, :transcribe_outgoing, :api_key, :language, :model)
+    params.require(:transcription_setting).permit(:enabled, :transcribe_incoming, :transcribe_outgoing, :api_key, :language, :model,
+                                                  :provider, :base_url)
   end
 
   def present_setting
@@ -34,6 +35,8 @@ class Api::V1::Accounts::TranscriptionSettingsController < Api::V1::Accounts::Ba
       has_api_key: @setting.api_key.present?,
       language: @setting.language,
       model: @setting.model,
+      provider: @setting.provider,
+      base_url: @setting.base_url,
       models: AccountTranscriptionSetting::MODELS
     }
   end

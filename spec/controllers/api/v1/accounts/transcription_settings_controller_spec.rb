@@ -31,6 +31,26 @@ RSpec.describe 'Transcription settings API', type: :request do
     expect(account.transcription_setting.transcribe_incoming).to be(false)
   end
 
+  it 'asks for a new key when the service changes' do
+    create(:account_transcription_setting, account: account, api_key: 'gsk_old')
+
+    put url, params: { transcription_setting: { provider: 'openai', model: 'gpt-transcribe' } },
+             headers: admin.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:unprocessable_entity)
+
+    put url, params: { transcription_setting: { provider: 'openai', model: 'gpt-transcribe', api_key: 'sk_new' } },
+             headers: admin.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:ok)
+    expect(account.reload.transcription_setting).to have_attributes(provider: 'openai', api_key: 'sk_new')
+  end
+
+  it 'refuses a model of another service' do
+    put url, params: { transcription_setting: { provider: 'elevenlabs', model: 'whisper-large-v3', api_key: 'xi' } },
+             headers: admin.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:unprocessable_entity)
+  end
+
   it 'refuses to turn it on without a key' do
     put url, params: { transcription_setting: { enabled: true } }, headers: admin.create_new_auth_token, as: :json
 
