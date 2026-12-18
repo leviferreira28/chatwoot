@@ -24,9 +24,17 @@
         "max_contratos": "Most contracts for the customer to choose from",
         "reinicios_por_atendimento": "Remote restarts per conversation",
         "faturas_dias_atras": "Invoices: days back",
-        "faturas_dias_a_frente": "Invoices: days ahead"
+        "faturas_dias_a_frente": "Invoices: days ahead",
+        "viabilidade_raio": "Viability radius (meters)"
       },
-      "RANGE": "{min} to {max}"
+      "RANGE": "{min} to {max}",
+      "CRM_ID": "HubSoft registration origin (id_crm)",
+      "CRM_ID_HELP": "Origin number used in the prospect registration. KzNet: 4.",
+      "DUE_DAYS": "Due days and HubSoft ids",
+      "DUE_DAYS_HELP": "Day=ID, comma separated. The agent picks the day; the registration sends the id.",
+      "GOOGLE_MAPS_KEY": "Google Maps key",
+      "GOOGLE_MAPS_KEY_HELP": "Shows the address of a location the customer sends. Not shown again once saved; blank keeps the current one.",
+      "KEY_SAVED": "Key saved"
     },
     "TEST": {
       "TITLE": "Test a tool",

@@ -1011,6 +1011,9 @@ pt_BR:
       disabled: Esta ferramenta está desligada nesta conta. Siga sem ela ou encaminhe para a equipe especializada.
       not_configured: A integração desta ferramenta não está configurada nesta conta. Encaminhe para a equipe especializada.
       attempts: Esta ferramenta já falhou o número máximo de vezes neste atendimento. Não tente de novo → escalar.
+      crm_id: "id_crm deve ser um número"
+      due_days: "Vencimentos devem ser pares dia → id numéricos"
+      prospect_settings: A origem do cadastro (id_crm) não está configurada na tela Ferramentas. Encaminhe para a equipe especializada.
       no_contract: Nenhum contrato selecionado. Identifique o cliente e selecione o contrato antes.
       failed: "Falha ao executar a ferramenta (%{error}). Não informe o erro ao cliente."
     customer:
@@ -1070,6 +1073,36 @@ pt_BR:
         simulado: "Simulação: o equipamento do contrato seria reiniciado."
         feito: Equipamento reiniciado.
         atividade: "%{agent} reiniciou o equipamento do contrato %{contract}: %{result}"
+      diagnostico_conexao:
+        description: Verifica agora a conexão do contrato selecionado (sessão PPPoE dos últimos dias e sinal óptico do equipamento) e devolve estado, sinal, reconexões, severidade e a próxima ação técnica sugerida.
+        rules: O estado da conexão vem só do extrato PPPoE, nunca do status do contrato. O alerta é o aviso do cadastro no HubSoft. Sem sinal óptico ou com alerta, nunca sugere reinício.
+        resumo: "Conexão %{status}, sinal %{signal}, severidade %{severity}. Próxima ação sugerida: %{action}. Use os campos para decidir; ao cliente, só o estado em palavras simples."
+      viabilidade_instalacao_endereco:
+        description: Verifica se há cobertura para instalação num endereço completo informado pelo cliente.
+        rules: Usa o raio configurado na tela Ferramentas. O endereço fica guardado para o cadastro do prospecto.
+        incompleto: "Endereço incompleto, falta: %{fields}. Peça ao cliente."
+        viavel: Existe viabilidade de instalação no endereço consultado.
+        inviavel: Não há viabilidade para o endereço informado. Informe que é preciso confirmar com a equipe responsável → escalar.
+      viabilidade_instalacao_coordenadas:
+        description: Verifica se há cobertura no ponto de uma localização enviada pelo WhatsApp e, quando possível, devolve o endereço do ponto para confirmar com o cliente.
+        rules: Usa o raio configurado. O endereço vem do Google Maps quando a chave está salva na tela Ferramentas; o endereço é lido pelo tipo de cada campo.
+        sem_ponto: Latitude e longitude inválidas. Peça ao cliente para enviar a localização de novo.
+        viavel_confirmar: Há viabilidade nesta localização. Mostre o endereço ao cliente e pergunte se é o endereço da instalação antes de seguir.
+        viavel_sem_endereco: Há viabilidade nesta localização. Peça ao cliente o endereço completo da instalação (rua, número, bairro e CEP).
+        inviavel: Não há viabilidade para esta localização. Confirme com a equipe especializada → escalar.
+      cadastro_prospect:
+        description: Faz o pré-cadastro do novo cliente no HubSoft, só depois de o cliente confirmar o resumo com todos os dados. Você envia os dados do cliente e da venda; a origem e o ID do vencimento são preenchidos pelo sistema.
+        rules: Nunca repete. Usa o endereço da viabilidade quando faltar. Confere CPF/CNPJ e o dia de vencimento. Resposta incerta do HubSoft trava novas tentativas e pede escalação. No registro de execuções ficam só os nomes dos campos.
+        ja_cadastrado: O pré-cadastro deste atendimento já foi feito. Não cadastre de novo.
+        incerto: Não foi possível confirmar se o pré-cadastro anterior foi salvo. Não tente de novo → escalar.
+        faltando: "Faltam dados para o cadastro: %{fields}. Colete com o cliente antes."
+        documento_invalido: O CPF/CNPJ não é válido. Peça para o cliente conferir.
+        vencimento_invalido: "Dia de vencimento inválido. Dias disponíveis: %{days}."
+        simulado: "Simulação: este seria o cadastro enviado ao HubSoft."
+        recusado: "O HubSoft recusou o cadastro: %{error}. Corrija o dado e tente de novo."
+        falha: "Resposta incerta do HubSoft (%{error}). Não repita o cadastro → escalar."
+        atividade: "%{agent} fez o pré-cadastro de %{name} no HubSoft"
+        cadastrado: Pré-cadastro realizado com sucesso. Agradeça ao cliente e siga para o próximo passo.
       enviar_login_kzplay:
         description: Envia ao cliente o login e a senha do KzPlay do contrato selecionado. Você não vê os dados; só recebe a confirmação de envio.
         rules: Só para contrato com pacote KzPlay. Os dados vão direto ao cliente, nunca ao agente de IA, e cada envio fica na auditoria.

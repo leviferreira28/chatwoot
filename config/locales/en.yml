@@ -891,6 +891,9 @@ en:
       disabled: This tool is turned off in this account. Go on without it or hand over to the specialised team.
       not_configured: This tool's integration is not set up in this account. Hand over to the specialised team.
       attempts: This tool already failed the most times allowed in this conversation. Don't try again → escalate.
+      crm_id: "id_crm must be a number"
+      due_days: "Due days must be numeric day → id pairs"
+      prospect_settings: The registration origin (id_crm) is not set on the Tools screen. Hand over to the specialised team.
       no_contract: No contract selected. Identify the customer and select the contract first.
       failed: "The tool failed (%{error}). Don't tell the customer about the error."
     customer:
@@ -950,6 +953,36 @@ en:
         simulado: "Simulation: the contract's equipment would be restarted."
         feito: Equipment restarted.
         atividade: "%{agent} restarted the equipment of contract %{contract}: %{result}"
+      diagnostico_conexao:
+        description: Checks the selected contract's connection now (PPPoE sessions of the last days and the equipment's optical signal) and returns state, signal, reconnections, severity and the suggested next technical step.
+        rules: The connection state comes only from the PPPoE log, never from the contract status. The alert is the HubSoft registration's warning. Without optical signal or with an alert, it never suggests a restart.
+        resumo: "Connection %{status}, signal %{signal}, severity %{severity}. Suggested next step: %{action}. Use the fields to decide; tell the customer only the state, in plain words."
+      viabilidade_instalacao_endereco:
+        description: Checks whether there is coverage at a full address the customer gave.
+        rules: Uses the radius set on the Tools screen. The address is kept for the prospect registration.
+        incompleto: "Incomplete address, missing: %{fields}. Ask the customer."
+        viavel: There is coverage at this address.
+        inviavel: No coverage at this address. Say the team must confirm it → escalate.
+      viabilidade_instalacao_coordenadas:
+        description: Checks whether there is coverage at a location sent on WhatsApp and, when possible, returns the point's address to confirm with the customer.
+        rules: Uses the radius set. The address comes from Google Maps when the key is saved on the Tools screen, read by the type of each part.
+        sem_ponto: Invalid latitude and longitude. Ask the customer to send the location again.
+        viavel_confirmar: There is coverage at this location. Show the customer the address and ask if it is the installation address before going on.
+        viavel_sem_endereco: There is coverage at this location. Ask the customer for the full installation address (street, number, district and CEP).
+        inviavel: No coverage at this location. Confirm with the specialised team → escalate.
+      cadastro_prospect:
+        description: Registers the new customer as a HubSoft prospect, only after the customer confirmed the summary with all the data. You send the customer's and the sale's data; the origin and the due-day id are filled in by the system.
+        rules: Never repeated. Uses the viability address when one is missing. Checks the CPF/CNPJ and the due day. An unclear HubSoft answer blocks new attempts and asks for a hand-over. The call log keeps only the field names.
+        ja_cadastrado: This conversation's registration was already done. Don't register again.
+        incerto: It could not be confirmed whether the previous registration was saved. Don't try again → escalate.
+        faltando: "Missing data for the registration: %{fields}. Collect it from the customer first."
+        documento_invalido: The CPF/CNPJ is not valid. Ask the customer to check it.
+        vencimento_invalido: "Invalid due day. Days available: %{days}."
+        simulado: "Simulation: this is the registration that would go to HubSoft."
+        recusado: "HubSoft refused the registration: %{error}. Fix the data and try again."
+        falha: "Unclear answer from HubSoft (%{error}). Don't repeat the registration → escalate."
+        atividade: "%{agent} registered %{name} as a HubSoft prospect"
+        cadastrado: Registration done. Thank the customer and go on to the next step.
       enviar_login_kzplay:
         description: Sends the customer the KzPlay login and password of the selected contract. You don't see them; you only get the confirmation.
         rules: Only for a contract with a KzPlay package. The data goes straight to the customer, never to the AI agent, and each sending is audited.

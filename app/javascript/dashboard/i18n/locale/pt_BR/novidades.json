@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AGENT_TOOLS_SALES": {
+        "TITLE": "Ferramentas: diagnóstico, viabilidade e pré-cadastro",
+        "TEXT": "A tela Ferramentas, no menu Inteligência artificial, ganhou o diagnóstico da conexão (estado pelo extrato PPPoE, sinal óptico, reconexões, severidade e próxima ação, com as mesmas regras do agente de diagnóstico do n8n, sem gastar IA), a viabilidade por endereço e por localização (com o endereço do ponto pelo Google Maps para confirmar com o cliente) e o pré-cadastro do prospecto no HubSoft, que preenche a origem e o ID do vencimento sozinho e nunca cadastra duas vezes. A chave do Google Maps, a origem do cadastro e a tabela de vencimentos ficam na própria tela."
+      },
       "AGENT_TOOLS": {
         "TITLE": "Ferramentas dos agentes de IA",
         "TEXT": "Nova tela Ferramentas, no menu Inteligência artificial, primeira parte dos agentes de IA que vão substituir o n8n. Os agentes poderão identificar o cliente no HubSoft pelo telefone ou CPF/CNPJ, escolher o contrato, listar e enviar faturas (resumo, PDF e PIX), fazer o desbloqueio em confiança, reiniciar o equipamento e enviar o login do KzPlay sem a IA ver a senha. Cada ferramenta tem regras fixas (limite de reinícios, tentativas antes de escalar, dias de desbloqueio), pode ser desligada e testada na própria tela, e toda execução fica registrada."

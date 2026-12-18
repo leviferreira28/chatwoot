@@ -39,6 +39,15 @@ RSpec.describe 'Agent tools API', type: :request do
     expect(response).to have_http_status(:unprocessable_entity)
   end
 
+  it 'saves the Google Maps key without ever returning it, and keeps it when the field comes blank' do
+    patch "#{url}/settings", params: { google_maps_api_key: 'maps-key' }, headers: admin.create_new_auth_token, as: :json
+    patch "#{url}/settings", params: { google_maps_api_key: '' }, headers: admin.create_new_auth_token, as: :json
+
+    expect(response.parsed_body['google_maps_key_saved']).to be(true)
+    expect(response.body).not_to include('maps-key')
+    expect(AgentToolSetting.for(account).google_maps_api_key).to eq('maps-key')
+  end
+
   it 'tests a tool in a simulated session with the phone typed, keeping the session between calls' do
     service = { 'id_cliente_servico' => 1, 'status_prefixo' => 'servico_habilitado', 'phy_addr' => 'SN1' }
     allow(client).to receive(:get).and_return('clientes' => [{ 'id_cliente' => 7, 'cpf_cnpj' => '52998224725', 'servicos' => [service] }])

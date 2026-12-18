@@ -15,6 +15,8 @@ class Api::V1::Accounts::AgentToolsController < Api::V1::Accounts::BaseControlle
   def settings
     attributes = { config: @setting.config.merge(config_params) }
     attributes[:disabled_tools] = Array(params[:disabled_tools]).map(&:to_s) if params.key?(:disabled_tools)
+    # The key is never shown again; blank keeps the saved one
+    attributes[:google_maps_api_key] = params[:google_maps_api_key] if params[:google_maps_api_key].present?
     @setting.update!(attributes)
     render json: payload
   end
@@ -42,13 +44,14 @@ class Api::V1::Accounts::AgentToolsController < Api::V1::Accounts::BaseControlle
 
   def payload
     { tools: AgentTools::Registry.catalog(Current.account, @setting), config: @setting.config_with_defaults,
+      google_maps_key_saved: @setting.google_maps_api_key.present?,
       limits: AgentToolSetting::NUMBERS.transform_values { |(default, range)| { default: default, min: range.min, max: range.max } } }
   end
 
   def config_params
-    numbers = params.fetch(:config, {}).permit(*AgentToolSetting::NUMBERS.keys).to_h
+    values = params.fetch(:config, {}).permit(*AgentToolSetting::NUMBERS.keys, :id_crm, vencimentos: {}).to_h
     terms = params.dig(:config, :kzplay_termos)
-    terms.nil? ? numbers : numbers.merge('kzplay_termos' => Array(terms).map(&:to_s))
+    terms.nil? ? values : values.merge('kzplay_termos' => Array(terms).map(&:to_s))
   end
 
   def context

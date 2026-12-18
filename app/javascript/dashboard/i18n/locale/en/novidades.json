@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AGENT_TOOLS_SALES": {
+        "TITLE": "Tools: diagnosis, coverage and prospect registration",
+        "TEXT": "The Tools screen, in the Artificial intelligence menu, now has the connection diagnosis (state from the PPPoE log, optical signal, reconnections, severity and next step, with the same rules as the n8n diagnosis agent, without spending AI), coverage by address and by location (with the point address from Google Maps to confirm with the customer) and the HubSoft prospect registration, which fills in the origin and the due-day id and never registers twice. The Google Maps key, the registration origin and the due-day table are set on the same screen."
+      },
       "AGENT_TOOLS": {
         "TITLE": "AI agents tools",
         "TEXT": "New Tools screen, in the Artificial intelligence menu, the first part of the AI agents that will replace n8n. Agents will be able to identify the customer in HubSoft by phone or CPF/CNPJ, pick the contract, list and send invoices (summary, PDF and PIX), trust-unlock, restart the equipment and send the KzPlay login without the AI seeing the password. Each tool has fixed rules (restart limit, attempts before escalating, unlock days), can be turned off and tested on the screen, and every call is logged."

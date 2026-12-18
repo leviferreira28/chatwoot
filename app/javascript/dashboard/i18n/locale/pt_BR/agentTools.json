@@ -24,9 +24,17 @@
         "max_contratos": "Máximo de contratos para o cliente escolher",
         "reinicios_por_atendimento": "Reinícios remotos por atendimento",
         "faturas_dias_atras": "Faturas: dias para trás",
-        "faturas_dias_a_frente": "Faturas: dias à frente"
+        "faturas_dias_a_frente": "Faturas: dias à frente",
+        "viabilidade_raio": "Raio da viabilidade (metros)"
       },
-      "RANGE": "de {min} a {max}"
+      "RANGE": "de {min} a {max}",
+      "CRM_ID": "Origem do cadastro no HubSoft (id_crm)",
+      "CRM_ID_HELP": "Número da origem usada no pré-cadastro de prospectos. KzNet: 4.",
+      "DUE_DAYS": "Dias de vencimento e IDs do HubSoft",
+      "DUE_DAYS_HELP": "Dia=ID separados por vírgula. O agente escolhe o dia; o cadastro envia o ID.",
+      "GOOGLE_MAPS_KEY": "Chave do Google Maps",
+      "GOOGLE_MAPS_KEY_HELP": "Usada para mostrar o endereço de uma localização enviada pelo cliente. Depois de salva não aparece mais; em branco mantém a atual.",
+      "KEY_SAVED": "Chave salva"
     },
     "TEST": {
       "TITLE": "Testar ferramenta",

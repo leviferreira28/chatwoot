@@ -28,4 +28,16 @@ RSpec.describe AgentToolSetting do
     expect(setting.number('desbloqueio_dias')).to eq(5)
     expect(setting.enabled?('reiniciar_cpe')).to be(false)
   end
+
+  it 'reads the due days as numbers and refuses a malformed table or CRM origin' do
+    setting = described_class.for(account)
+    setting.config = { 'vencimentos' => { '5' => '9', '10' => '4' }, 'id_crm' => '4' }
+
+    expect(setting.due_day_ids).to eq(5 => 9, 10 => 4)
+    expect(setting).to be_valid
+
+    setting.config = { 'vencimentos' => { '5' => 'nove' }, 'id_crm' => 'quatro' }
+    expect(setting).not_to be_valid
+    expect(setting.errors[:config].size).to eq(2)
+  end
 end

@@ -5,6 +5,8 @@
 # and, when the agent must hand over to a person, acao "escalar".
 class AgentTools::Base
   CHANGES_DATA = false
+  # Tools that receive personal data keep only the names of the fields in the call log
+  LOG_INPUT = true
   PARAMETERS = { type: 'object', properties: {}, required: [] }.freeze
 
   pattr_initialize :context

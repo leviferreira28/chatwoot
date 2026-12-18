@@ -11,15 +11,21 @@ class AgentToolSetting < ApplicationRecord
     'max_contratos' => [6, 1..20],
     'reinicios_por_atendimento' => [1, 0..5],
     'faturas_dias_atras' => [180, 30..730],
-    'faturas_dias_a_frente' => [30, 0..120]
+    'faturas_dias_a_frente' => [30, 0..120],
+    'viabilidade_raio' => [250, 50..2000]
   }.freeze
   # A KzPlay package is recognised by these words in its name
   DEFAULT_KZPLAY_TERMS = %w[kzplay cdntv].freeze
+  # The prospect registration: HubSoft's origin (CRM) id and, per due day, HubSoft's id
+  PROSPECT_KEYS = %w[id_crm vencimentos].freeze
+
+  encrypts :google_maps_api_key if Chatwoot.encryption_configured?
 
   belongs_to :account
 
   validates :account_id, uniqueness: true
   validate :numbers_in_range
+  validate :prospect_settings
   validate :tools_known
 
   def self.for(account)
@@ -36,13 +42,24 @@ class AgentToolSetting < ApplicationRecord
     terms.presence || DEFAULT_KZPLAY_TERMS
   end
 
+  def crm_id
+    config['id_crm'].presence&.to_s
+  end
+
+  # { 5 => 9, 10 => 4 }: due day => HubSoft's id_vencimento
+  def due_day_ids
+    days = config['vencimentos']
+    days.is_a?(Hash) ? days.to_h { |day, id| [day.to_i, id.to_i] } : {}
+  end
+
   def enabled?(tool_name)
     disabled_tools.exclude?(tool_name)
   end
 
   # Everything the settings screen shows, defaults included
   def config_with_defaults
-    NUMBERS.keys.index_with { |name| number(name) }.merge('kzplay_termos' => kzplay_terms)
+    NUMBERS.keys.index_with { |name| number(name) }.merge('kzplay_termos' => kzplay_terms, 'id_crm' => crm_id,
+                                                          'vencimentos' => due_day_ids)
   end
 
   private
@@ -55,6 +72,15 @@ class AgentToolSetting < ApplicationRecord
 
       errors.add(:config, I18n.t('agent_tools.errors.out_of_range', field: name, min: range.min, max: range.max))
     end
+  end
+
+  def prospect_settings
+    errors.add(:config, I18n.t('agent_tools.errors.crm_id')) if crm_id.present? && !crm_id.match?(/\A\d+\z/)
+    days = config['vencimentos']
+    return if days.blank?
+
+    valid = days.is_a?(Hash) && days.all? { |day, id| day.to_s.match?(/\A\d{1,2}\z/) && id.to_s.match?(/\A\d+\z/) }
+    errors.add(:config, I18n.t('agent_tools.errors.due_days')) unless valid
   end
 
   def tools_known

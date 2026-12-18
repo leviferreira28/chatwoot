@@ -6,7 +6,10 @@ RSpec.describe 'AgentTools HubSoft actions' do # rubocop:disable RSpec/DescribeC
   let(:client) { instance_double(Hubsoft::Client) }
   let(:simulate) { false }
   let(:context) { AgentTools::Context.new(account: account, conversation: conversation, agent: 'Kaio', simulate: simulate) }
-  let(:contract) { { 'contrato_id' => '5327', 'serial_equipamento' => 'SN1', 'possui_kzplay' => true } }
+  let(:contract) do
+    { 'contrato_id' => '5327', 'serial_equipamento' => 'SN1', 'possui_kzplay' => true, 'pppoe_login' => 'maria@15',
+      'alerta' => 'Rede em manutenção' }
+  end
 
   def run(name)
     AgentTools::Runner.new(context: context).perform(name, {})
@@ -58,6 +61,19 @@ RSpec.describe 'AgentTools HubSoft actions' do # rubocop:disable RSpec/DescribeC
     expect(result.to_json).not_to include('segredo', 'maria@15')
     expect(conversation.messages.outgoing.last.content).to include('maria@15', 'segredo')
     expect(AuditEntry.last).to have_attributes(action: 'kzplay_login_sent', screen: 'agent_tools')
+  end
+
+  it "diagnoses the selected contract from its PPPoE log and the equipment's readings" do
+    history = [{ 'rx_signal' => -21.4, 'created_at' => 1.hour.ago.iso8601 }].to_json
+    allow(client).to receive(:get).with('cliente/extrato_conexao', hash_including(busca: 'login', termo_busca: 'maria@15'))
+                                  .and_return('registros' => [{ 'acctstarttime' => 2.days.ago.iso8601, 'acctstoptime' => nil }])
+    allow(client).to receive(:get).with('rede/cpe/todos', hash_including(termo_busca: '5327'))
+                                  .and_return('cpes' => [{ 'historico_parametros' => history }])
+
+    result = run('diagnostico_conexao')
+
+    expect(result['data']).to include('contrato_id' => '5327', 'status_conexao' => 'Online', 'nivel_sinal' => 'Normal', 'alerta_ativo' => true,
+                                      'alerta_mensagem' => 'Rede em manutenção')
   end
 
   context 'when simulating' do

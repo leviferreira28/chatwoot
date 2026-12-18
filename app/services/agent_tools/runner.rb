@@ -54,7 +54,7 @@ class AgentTools::Runner
 
   def record(name, arguments, status, message, started_at)
     AgentToolRun.create!(account: context.account, conversation: context.conversation, user: context.user, agent: context.agent,
-                         tool: name, status: status, simulated: context.simulate || false, input: safe_input(arguments),
+                         tool: name, status: status, simulated: context.simulate || false, input: logged_input(name, arguments),
                          message: message.to_s.truncate(500), duration_ms: ((Time.current - started_at) * 1000).round)
     log_in_conversation(name, status, message)
   end
@@ -64,6 +64,13 @@ class AgentTools::Runner
 
     ConversationAiLog.create!(account: context.account, conversation: context.conversation, kind: 'tool', title: name,
                               details: { 'status' => status, 'agent' => context.agent, 'message' => message.to_s.truncate(300) })
+  end
+
+  def logged_input(name, arguments)
+    tool_class = AgentTools::Registry.find(name)
+    return { 'campos' => arguments.to_h.keys.join(', ') } if tool_class && !tool_class::LOG_INPUT
+
+    safe_input(arguments)
   end
 
   # Short values, and a CPF/CNPJ only with its last digits

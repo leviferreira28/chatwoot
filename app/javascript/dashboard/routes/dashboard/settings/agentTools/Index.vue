@@ -18,6 +18,7 @@ const { t } = useI18n();
 const tools = ref([]);
 const config = ref({});
 const limits = ref({});
+const googleMapsKeySaved = ref(false);
 const isLoading = ref(false);
 const isSaving = ref(false);
 const logRef = ref(null);
@@ -43,6 +44,7 @@ const apply = data => {
   tools.value = data.tools;
   config.value = data.config;
   limits.value = data.limits;
+  googleMapsKeySaved.value = data.google_maps_key_saved;
 };
 
 const load = async () => {
@@ -58,12 +60,13 @@ const load = async () => {
 const disabledTools = () =>
   tools.value.filter(tool => !tool.enabled).map(tool => tool.name);
 
-const save = async newConfig => {
+const save = async (newConfig, googleMapsKey) => {
   isSaving.value = true;
   try {
     const { data } = await AgentToolsAPI.saveSettings({
       disabled_tools: disabledTools(),
       config: newConfig || config.value,
+      google_maps_api_key: googleMapsKey || undefined,
     });
     apply(data);
     if (newConfig) useAlert(t('AGENT_TOOLS.SETTINGS.SAVED'));
@@ -157,6 +160,7 @@ onMounted(load);
           :config="config"
           :limits="limits"
           :is-saving="isSaving"
+          :google-maps-key-saved="googleMapsKeySaved"
           @save="save"
         />
 
