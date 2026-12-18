@@ -55,11 +55,11 @@ RSpec.describe 'AgentTools HubSoft viability and prospect' do # rubocop:disable 
     context.state.store!('endereco_instalacao' => { 'logradouro' => 'Rua A', 'numero' => '10', 'bairro' => 'Centro', 'cep' => '48700000' })
     allow(client).to receive(:post).and_return('status' => 'success')
 
+    expected = { 'id_crm' => '4', 'id_vencimento' => '4', 'tipo_pessoa' => 'pf', 'cpf_cnpj' => '52998224725', 'endereco' => 'Rua A',
+                 'servico' => { 'id_servico' => '171', 'valor' => '144.99' }, 'observacao' => 'manhã | Portabilidade: sim | Número: 75991112222' }
+
     expect(run('cadastro_prospect', prospect)['success']).to be(true)
-    expect(client).to have_received(:post).with('prospecto', hash_including(
-      'id_crm' => '4', 'id_vencimento' => '4', 'tipo_pessoa' => 'pf', 'cpf_cnpj' => '52998224725', 'endereco' => 'Rua A',
-      'servico' => { 'id_servico' => '171', 'valor' => '144.99' }, 'observacao' => 'manhã | Portabilidade: sim | Número: 75991112222'
-    ))
+    expect(client).to have_received(:post).with('prospecto', hash_including(expected))
     expect(run('cadastro_prospect', prospect)['message']).to eq(I18n.t('agent_tools.tools.cadastro_prospect.ja_cadastrado'))
     expect(account.agent_tool_runs.order(:id).first.input.to_json).not_to include('Maria', '529')
   end

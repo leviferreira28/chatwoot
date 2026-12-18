@@ -7,7 +7,7 @@ class AgentTools::Hubsoft::ProspectBody
   pattr_initialize :data, :setting
 
   def perform
-    customer.merge(address).merge(
+    customer.merge(personal).merge(address).merge(
       'servico' => { 'id_servico' => data['plano_id'].to_s, 'valor' => data['plano_valor'].to_s },
       'id_crm' => setting.crm_id, 'id_vencimento' => setting.due_day_ids[data['dia_vencimento'].to_i].to_s, 'observacao' => note
     )
@@ -19,10 +19,13 @@ class AgentTools::Hubsoft::ProspectBody
     document = data['cpf_cnpj'].to_s.gsub(/\D/, '')
     {
       'cpf_cnpj' => document, 'tipo_pessoa' => document.length == 14 || data['tipo_cadastro'] == 'pj' ? 'pj' : 'pf',
-      'nome_razaosocial' => data['nome_cliente'], 'telefone' => data['telefone'].to_s.gsub(/\D/, ''), 'email' => data['email'].to_s,
-      'rg' => data['rg'].to_s, 'rg_emissor' => data['rg_emissor'].to_s, 'data_nascimento' => data['data_nascimento'].to_s,
-      'nome_mae' => data['nome_mae'].to_s
+      'nome_razaosocial' => data['nome_cliente'], 'telefone' => data['telefone'].to_s.gsub(/\D/, ''), 'email' => data['email'].to_s
     }
+  end
+
+  def personal
+    { 'rg' => data['rg'].to_s, 'rg_emissor' => data['rg_emissor'].to_s, 'data_nascimento' => data['data_nascimento'].to_s,
+      'nome_mae' => data['nome_mae'].to_s }
   end
 
   def address

@@ -11,7 +11,7 @@ class AgentTools::Hubsoft::DiagnosticoConexao < AgentTools::Base
   def perform(_arguments)
     contract = selected_contract!
     diagnosis = AgentTools::Hubsoft::ConnectionDiagnosis.new(sessions: sessions(contract), readings: readings(contract),
-                                                              alert: alert(contract), now: Time.current).perform
+                                                             alert: alert(contract), now: Time.current).perform
     success(text('resumo', status: diagnosis['status_conexao'], signal: diagnosis['nivel_sinal'], severity: diagnosis['severity'],
                            action: diagnosis['action']), diagnosis.merge('contrato_id' => contract['contrato_id']))
   end

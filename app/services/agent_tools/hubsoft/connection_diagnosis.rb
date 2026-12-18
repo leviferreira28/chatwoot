@@ -30,10 +30,13 @@ class AgentTools::Hubsoft::ConnectionDiagnosis
   end
 
   def ordered_sessions
-    @ordered_sessions ||= sessions.filter_map do |session|
-      started = time(session['acctstarttime'])
-      { started: started, stopped: time(session['acctstoptime']) } if started
-    end.sort_by { |session| session[:started] }
+    @ordered_sessions ||= begin
+      parsed = sessions.filter_map do |session|
+        started = time(session['acctstarttime'])
+        { started: started, stopped: time(session['acctstoptime']) } if started
+      end
+      parsed.sort_by { |session| session[:started] }
+    end
   end
 
   def current_session

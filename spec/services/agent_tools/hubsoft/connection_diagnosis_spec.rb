@@ -8,8 +8,8 @@ RSpec.describe AgentTools::Hubsoft::ConnectionDiagnosis do
     { 'acctstarttime' => start, 'acctstoptime' => stop }
   end
 
-  def reading(rx, at = '2026-12-18 11:00:00')
-    { 'rx_signal' => rx, 'tx_signal' => 2.1, 'created_at' => at }
+  def reading(rx_signal, at = '2026-12-18 11:00:00')
+    { 'rx_signal' => rx_signal, 'tx_signal' => 2.1, 'created_at' => at }
   end
 
   def diagnose(sessions, readings, alert = nil)

@@ -25,7 +25,8 @@ class AgentToolSetting < ApplicationRecord
 
   validates :account_id, uniqueness: true
   validate :numbers_in_range
-  validate :prospect_settings
+  validate :crm_id_numeric
+  validate :due_days_numeric
   validate :tools_known
 
   def self.for(account)
@@ -74,13 +75,16 @@ class AgentToolSetting < ApplicationRecord
     end
   end
 
-  def prospect_settings
+  def crm_id_numeric
     errors.add(:config, I18n.t('agent_tools.errors.crm_id')) if crm_id.present? && !crm_id.match?(/\A\d+\z/)
+  end
+
+  def due_days_numeric
     days = config['vencimentos']
     return if days.blank?
+    return if days.is_a?(Hash) && days.all? { |day, id| day.to_s.match?(/\A\d{1,2}\z/) && id.to_s.match?(/\A\d+\z/) }
 
-    valid = days.is_a?(Hash) && days.all? { |day, id| day.to_s.match?(/\A\d{1,2}\z/) && id.to_s.match?(/\A\d+\z/) }
-    errors.add(:config, I18n.t('agent_tools.errors.due_days')) unless valid
+    errors.add(:config, I18n.t('agent_tools.errors.due_days'))
   end
 
   def tools_known

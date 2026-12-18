@@ -40,6 +40,7 @@ class AgentTools::Hubsoft::CadastroProspect < AgentTools::Base
 
     data = with_viability_address(arguments)
     check!(data)
+    check_due_day!(data)
     body = AgentTools::Hubsoft::ProspectBody.new(data, setting).perform
     return success(text('simulado'), 'body' => body) if context.simulate
 
@@ -58,7 +59,9 @@ class AgentTools::Hubsoft::CadastroProspect < AgentTools::Base
     refuse!(text('faltando', fields: missing.join(', '))) if missing.any?
     refuse!(text('documento_invalido')) unless BrazilianDocument.valid?(data['cpf_cnpj'])
     refuse!(I18n.t('agent_tools.errors.prospect_settings')) if setting.crm_id.blank?
+  end
 
+  def check_due_day!(data)
     days = setting.due_day_ids.keys
     refuse!(text('vencimento_invalido', days: days.join(', '))) unless days.include?(data['dia_vencimento'].to_i)
   end
