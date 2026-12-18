@@ -666,6 +666,10 @@
       "KZ_ICON_UPLOAD_FIX": {
         "TITLE": "Ícone do KzChat na aba e imagens de até 3 MB",
         "TEXT": "A aba do navegador e o app instalado voltam a mostrar o ícone do KzChat. No Super Admin, salvar uma imagem não aceita na Tela de login mostra o motivo em vez de dar erro, e as imagens (mascote, painel, logos) agora podem ter até 3 MB."
+      },
+      "LOGIN_REDESIGN": {
+        "TITLE": "Tela de login nova",
+        "TEXT": "O painel da tela de login ficou mais moderno: o K-Zé aparece grande e nítido no centro, com um brilho atrás e o balão \"Oi! Bora atender?\", e a mensagem da KzNet logo abaixo. A cor do brilho pode ser trocada no Super Admin, em Tela de login."
       }
     },
     "BY_UPDATE": "Por atualização",

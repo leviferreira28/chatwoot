@@ -666,6 +666,10 @@
       "KZ_ICON_UPLOAD_FIX": {
         "TITLE": "KzChat tab icon and images up to 3 MB",
         "TEXT": "The tab shows the KzChat icon again; refused uploads show the reason and images can be up to 3 MB."
+      },
+      "LOGIN_REDESIGN": {
+        "TITLE": "New sign-in page",
+        "TEXT": "A sharper K-Zé in the middle of the sign-in panel, with a glow and a greeting."
       }
     },
     "BY_UPDATE": "By update",
