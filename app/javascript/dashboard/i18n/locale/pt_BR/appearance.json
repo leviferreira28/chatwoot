@@ -7,7 +7,7 @@
     "APP_NAME": "Nome do sistema",
     "APP_NAME_PLACEHOLDER": "Aparece na aba do navegador",
     "LOGO": "Logo (modo claro)",
-    "LOGO_HINT": "PNG, JPEG ou WebP de até 1 MB",
+    "LOGO_HINT": "PNG, JPEG ou WebP de até 3 MB",
     "LOGO_DARK": "Logo (modo escuro)",
     "LOGO_DARK_HINT": "Opcional; sem ele, usa o logo claro",
     "FAVICON": "Ícone",
@@ -50,7 +50,7 @@
       "HINT": "Escolha a cor do brilho dos olhos e da boca do K-Zé, ou envie uma imagem própria para o lugar dele. A imagem enviada aparece parada, sem piscar nem seguir o mouse.",
       "COLOR": "Cor do brilho",
       "IMAGE": "Imagem própria do mascote",
-      "IMAGE_HINT": "PNG ou WebP com fundo transparente, até 1 MB"
+      "IMAGE_HINT": "PNG ou WebP com fundo transparente, até 3 MB"
     },
     "HOME": {
       "TITLE": "Tela Início",

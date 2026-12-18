@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'KZ_ICON_UPLOAD_FIX', area: 'TEAM', date: '2026-12-18', kind: 'fix' },
   { key: 'KZ_PLANS', area: 'TEAM', date: '2026-12-17', kind: 'feature' },
   {
     key: 'LOGIN_APPEARANCE',

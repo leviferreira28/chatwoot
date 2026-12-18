@@ -7,7 +7,7 @@
     "APP_NAME": "System name",
     "APP_NAME_PLACEHOLDER": "Shown in the browser tab",
     "LOGO": "Logo (light mode)",
-    "LOGO_HINT": "PNG, JPEG or WebP up to 1 MB",
+    "LOGO_HINT": "PNG, JPEG or WebP up to 3 MB",
     "LOGO_DARK": "Logo (dark mode)",
     "LOGO_DARK_HINT": "Optional; uses the light logo when empty",
     "FAVICON": "Icon",
@@ -50,7 +50,7 @@
       "HINT": "Pick the glow color of K-Zé's eyes and mouth, or upload your own picture in its place (shown still).",
       "COLOR": "Glow color",
       "IMAGE": "Own mascot picture",
-      "IMAGE_HINT": "PNG or WebP with a transparent background, up to 1 MB"
+      "IMAGE_HINT": "PNG or WebP with a transparent background, up to 3 MB"
     },
     "HOME": {
       "TITLE": "Home page",

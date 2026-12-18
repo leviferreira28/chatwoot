@@ -55,7 +55,7 @@
             <p class="<%= hint %>"><%= t("super_admin.login_appearance.fields.#{file}_hint") %></p>
           </div>
           <div class="flex flex-col gap-2">
-            <% if @login_appearance.public_send(file).attached? %>
+            <% if @login_appearance.file_url(@login_appearance.public_send(file)) %>
               <div class="flex items-center gap-3">
                 <a href="<%= @login_appearance.file_url(@login_appearance.public_send(file)) %>" target="_blank" rel="noopener" class="text-body-main text-n-blue-11 underline">
                   <%= @login_appearance.public_send(file).filename %>

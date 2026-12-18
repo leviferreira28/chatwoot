@@ -23,7 +23,7 @@ class LoginAppearance < ApplicationRecord
   STYLES = %w[split centered].freeze
   IMAGE_TYPES = %w[image/png image/jpeg image/webp].freeze
   VIDEO_TYPES = %w[video/mp4 video/webm].freeze
-  MAX_IMAGE_SIZE = 1.megabyte
+  MAX_IMAGE_SIZE = 3.megabytes
   MAX_VIDEO_SIZE = 8.megabytes
   TEXT_LIMITS = { title_start: 60, title_brand: 40, title_end: 60, subtitle: 200 }.freeze
   HEX_COLOR = /\A#\h{6}\z/
@@ -55,8 +55,9 @@ class LoginAppearance < ApplicationRecord
     }
   end
 
+  # Only files already stored have an address: a file refused by the validations has none yet
   def file_url(attachment)
-    attachment.attached? ? rails_storage_proxy_path(attachment) : nil
+    attachment.attached? && attachment.blob.persisted? ? rails_storage_proxy_path(attachment) : nil
   end
 
   private

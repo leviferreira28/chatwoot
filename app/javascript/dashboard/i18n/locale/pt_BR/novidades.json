@@ -662,6 +662,10 @@
       "KZ_PLANS": {
         "TITLE": "Planos, página de preços e cadastro de novos clientes",
         "TEXT": "No Super Admin, em Planos, dá para criar planos com valor, dias de teste grátis, limite de agentes e de canais (total e por tipo) e as funcionalidades incluídas. Cada conta pode ser colocada num plano, e o KzChat não deixa criar agente ou canal acima do limite. Planos marcados como visíveis aparecem na página pública /precos, e o cadastro passa a pedir empresa, CPF/CNPJ, celular e plano. A conta nasce com o teste grátis do plano e é suspensa quando ele acaba, até o Super Admin liberar."
+      },
+      "KZ_ICON_UPLOAD_FIX": {
+        "TITLE": "Ícone do KzChat na aba e imagens de até 3 MB",
+        "TEXT": "A aba do navegador e o app instalado voltam a mostrar o ícone do KzChat. No Super Admin, salvar uma imagem não aceita na Tela de login mostra o motivo em vez de dar erro, e as imagens (mascote, painel, logos) agora podem ter até 3 MB."
       }
     },
     "BY_UPDATE": "Por atualização",

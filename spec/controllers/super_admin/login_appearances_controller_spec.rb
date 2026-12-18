@@ -30,6 +30,15 @@ RSpec.describe 'Super Admin sign-in page settings', type: :request do
     expect(LoginAppearance.count).to eq(0)
   end
 
+  it 'shows the error for a refused file instead of failing' do
+    text = fixture_file_upload(Rails.root.join('spec/assets/sample.pdf'), 'application/pdf')
+
+    patch '/super_admin/login_appearance', params: { login_appearance: { mascot_image: text } }
+
+    expect(response).to have_http_status(:unprocessable_entity)
+    expect(LoginAppearance.current.mascot_image).not_to be_attached
+  end
+
   it 'removes a saved file' do
     LoginAppearance.create!.app_icon.attach(icon)
 

@@ -662,6 +662,10 @@
       "KZ_PLANS": {
         "TITLE": "Plans, pricing page and sign-up",
         "TEXT": "Super Admin plans with limits and features, a public pricing page and a sign-up with plan and free trial."
+      },
+      "KZ_ICON_UPLOAD_FIX": {
+        "TITLE": "KzChat tab icon and images up to 3 MB",
+        "TEXT": "The tab shows the KzChat icon again; refused uploads show the reason and images can be up to 3 MB."
       }
     },
     "BY_UPDATE": "By update",

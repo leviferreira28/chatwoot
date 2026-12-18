@@ -946,7 +946,7 @@ en:
       websocket_url: 'Use the PBX WebSocket address starting with wss://'
   account_appearance:
     errors:
-      image_too_big: 'Images must be up to 1 MB'
+      image_too_big: 'Images must be up to 3 MB'
       image_type: 'Use a PNG, JPEG or WebP image'
   teams:
     errors:
@@ -1285,7 +1285,7 @@ en:
         mascot_color: 'K-Zé glow color'
         mascot_color_hint: 'Eyes and mouth color, as #RRGGBB.'
         side_media: 'Panel picture or video'
-        side_media_hint: 'Replaces the panel background. Picture up to 1 MB or video up to 8 MB.'
+        side_media_hint: 'Replaces the panel background. Picture up to 3 MB or video up to 8 MB.'
         mascot_image: 'Own mascot picture'
         mascot_image_hint: 'Shown still in place of K-Zé.'
         app_icon: 'App icon'

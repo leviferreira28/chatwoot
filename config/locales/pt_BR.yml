@@ -980,7 +980,7 @@ pt_BR:
       holiday_team_not_found: 'Time não encontrado nesta conta'
   account_appearance:
     errors:
-      image_too_big: 'As imagens devem ter até 1 MB'
+      image_too_big: 'As imagens devem ter até 3 MB'
       image_type: 'Use uma imagem PNG, JPEG ou WebP'
   whatsapp_qr:
     alerts:
@@ -1382,11 +1382,11 @@ pt_BR:
         mascot_color: 'Cor do brilho do K-Zé'
         mascot_color_hint: 'Cor dos olhos e da boca, no formato #RRGGBB.'
         side_media: 'Imagem ou vídeo do painel'
-        side_media_hint: 'Substitui o fundo azul do painel. Imagem até 1 MB (JPG, PNG, WebP) ou vídeo até 8 MB (MP4, WebM), sem som.'
+        side_media_hint: 'Substitui o fundo azul do painel. Imagem até 3 MB (JPG, PNG, WebP) ou vídeo até 8 MB (MP4, WebM), sem som.'
         mascot_image: 'Imagem própria do mascote'
-        mascot_image_hint: 'No lugar do K-Zé, parada. PNG ou WebP com fundo transparente, até 1 MB.'
+        mascot_image_hint: 'No lugar do K-Zé, parada. PNG ou WebP com fundo transparente, até 3 MB.'
         app_icon: 'Ícone do app'
-        app_icon_hint: 'Ícone ao instalar o KzChat no celular ou computador. PNG quadrado de pelo menos 512×512 px, até 1 MB.'
+        app_icon_hint: 'Ícone ao instalar o KzChat no celular ou computador. PNG quadrado de pelo menos 512×512 px, até 3 MB.'
     support_access:
       title: 'Acessar como suporte'
       description: 'Entra nesta conta no KzChat como administrador temporário, por 1 hora, sem receber conversas nem ligações. Tudo o que fizer fica na auditoria da conta.'

@@ -30,7 +30,7 @@ class AccountAppearance < ApplicationRecord
 
   IMAGES = %i[logo logo_dark favicon mascot_image announcement_image].freeze
   ALLOWED_IMAGE_TYPES = %w[image/png image/jpeg image/webp].freeze
-  MAX_IMAGE_SIZE = 1.megabyte
+  MAX_IMAGE_SIZE = 3.megabytes
   HEX_COLOR = /\A#\h{6}\z/
 
   belongs_to :account
