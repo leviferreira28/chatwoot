@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "SERVICE_REASON_LABELS": {
+        "TITLE": "Reason labels created automatically",
+        "TEXT": "When a service reason is saved or imported, its label is created in the account if it does not exist yet. Reasons already saved get the labels that were missing. In the form, the label can be typed or picked from the list."
+      },
       "AI_AGENTS_TEMPLATES": {
         "TITLE": "Ready-made agents",
         "TEXT": "On the Agents screen, the Ready-made agents button brings one agent per role (triagem, suporte and comercial), with prompt and internal base. The template opens filled in for review: the company and agent names fill in through variables, and what differs between companies is marked with « », with a note of how many parts are left to replace."

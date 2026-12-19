@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "SERVICE_REASON_LABELS": {
+        "TITLE": "Etiquetas dos motivos criadas sozinhas",
+        "TEXT": "Ao salvar ou importar um motivo de atendimento, a etiqueta dele é criada na conta se ainda não existir. Os motivos já cadastrados ganham as etiquetas que faltavam. No formulário, a etiqueta pode ser digitada ou escolhida da lista."
+      },
       "AI_AGENTS_TEMPLATES": {
         "TITLE": "Agentes prontos",
         "TEXT": "Na tela Agentes, o botão Modelos prontos traz um agente de cada função (triagem, suporte e comercial), com prompt e base interna. O modelo abre preenchido para revisar: os nomes da empresa e dos agentes entram sozinhos por variáveis, e o que muda de empresa para empresa vem marcado com « », com um aviso de quantos trechos faltam trocar."

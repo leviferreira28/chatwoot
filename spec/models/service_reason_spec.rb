@@ -34,4 +34,11 @@ RSpec.describe ServiceReason do
       expect(account.service_reasons.find_by!(name: 'segunda_via')).to have_attributes(team: nil, auto_close: true)
     end
   end
+
+  it 'creates the label of the reason in the account when it does not exist' do
+    account.service_reasons.create!(name: 'internet_lenta', label_title: 'Internet Lenta')
+    account.service_reasons.create!(name: 'sem_acesso', label_title: 'internet_lenta')
+
+    expect(account.labels.where(title: 'internet_lenta').count).to eq(1)
+  end
 end

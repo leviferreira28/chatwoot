@@ -68,6 +68,7 @@ const save = async values => {
     }
     editing.value = null;
     useAlert(t('SERVICE_REASONS.SAVED'));
+    store.dispatch('labels/get');
     await load();
   } catch (error) {
     useAlert(errorOf(error));
@@ -95,6 +96,7 @@ const importTemplate = async () => {
   try {
     const { data } = await ServiceReasonsAPI.importTemplate();
     useAlert(t('SERVICE_REASONS.IMPORTED', { count: data.created }));
+    store.dispatch('labels/get');
     await load();
   } catch (error) {
     useAlert(errorOf(error));

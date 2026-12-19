@@ -89,25 +89,18 @@ const submit = () => {
     <div class="grid gap-3 sm:grid-cols-3">
       <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
         {{ $t('SERVICE_REASONS.FORM.LABEL') }}
-        <select v-model="form.label_title" class="!mb-0">
-          <option value="">{{ $t('SERVICE_REASONS.FORM.NO_LABEL') }}</option>
+        <input
+          v-model.trim="form.label_title"
+          list="service-reason-labels"
+          class="!mb-0"
+        />
+        <datalist id="service-reason-labels">
           <option
-            v-if="
-              form.label_title &&
-              !labels.some(label => label.title === form.label_title)
-            "
-            :value="form.label_title"
-          >
-            {{
-              $t('SERVICE_REASONS.FORM.LABEL_MISSING', {
-                label: form.label_title,
-              })
-            }}
-          </option>
-          <option v-for="label in labels" :key="label.id" :value="label.title">
-            {{ label.title }}
-          </option>
-        </select>
+            v-for="label in labels"
+            :key="label.id"
+            :value="label.title"
+          />
+        </datalist>
       </label>
       <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
         {{ $t('SERVICE_REASONS.FORM.TICKET_TYPE') }}

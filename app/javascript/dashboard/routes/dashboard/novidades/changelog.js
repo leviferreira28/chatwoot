@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'SERVICE_REASON_LABELS',
+    area: 'AI',
+    date: '2026-12-19',
+    kind: 'feature',
+  },
+  {
     key: 'AI_AGENTS_TEMPLATES',
     area: 'AI',
     date: '2026-12-19',

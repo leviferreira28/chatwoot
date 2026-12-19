@@ -24,9 +24,11 @@
 
 # A reason of service ("Motivos de atendimento"): the AI agent picks one by its name when it
 # transfers or closes a conversation, and KzChat applies the rest — the team, the label and,
-# in HubSoft, the atendimento type and the service order (OS) type.
+# in HubSoft, the atendimento type and the service order (OS) type. The label is created in
+# the account when it doesn't exist yet.
 class ServiceReason < ApplicationRecord
   include KzAuditable
+  include RegexHelper
   kz_audited screen: 'service_reasons', label: :name
 
   KZNET_TEMPLATE = Rails.root.join('config/agent_templates/kznet_service_reasons.yml')
@@ -36,12 +38,13 @@ class ServiceReason < ApplicationRecord
   has_many :ai_agents, foreign_key: :default_reason_id, dependent: :nullify, inverse_of: :default_reason
 
   before_validation :normalize_name
+  after_save :create_label, if: -> { label_title.present? && saved_change_to_label_title? }
 
   validates :name, presence: true, length: { maximum: 60 }, format: { with: /\A[a-z0-9_]+\z/ },
                    uniqueness: { scope: :account_id }
   validates :description, length: { maximum: 500 }
   validates :instructions, length: { maximum: 2000 }
-  validates :label_title, length: { maximum: 255 }
+  validates :label_title, length: { maximum: 255 }, format: { with: UNICODE_CHARACTER_NUMBER_HYPHEN_UNDERSCORE }, allow_blank: true
   validates :hubsoft_ticket_type_id, :hubsoft_order_type_id, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
   validate :team_of_the_account
 
@@ -73,6 +76,11 @@ class ServiceReason < ApplicationRecord
 
   def normalize_name
     self.name = name.to_s.strip.downcase.tr(' -', '__')
+    self.label_title = label_title.to_s.strip.downcase.tr(' ', '_').presence
+  end
+
+  def create_label
+    account.labels.find_or_create_by!(title: label_title)
   end
 
   def team_of_the_account
