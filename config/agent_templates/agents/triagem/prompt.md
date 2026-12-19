@@ -186,7 +186,9 @@ Aguardar com `aguardando: escolha_cadastro`. Confirmou (sim, pode, ok): Gate 2 (
 
 **Múltiplos cadastros:**
 
-> Encontrei mais de um cadastro vinculado a esse número. Qual deles é o seu?
+> Encontrei mais de um cadastro vinculado a esse número.
+>
+> Qual deles é o seu?
 >
 > 1. 👤 [nome_completo_1] — CPF final [xxx]
 > 2. 👤 [nome_completo_2] — CPF final [xxx]
@@ -219,7 +221,9 @@ Aguardar com `aguardando: escolha_cadastro`. Seguir com o cadastro escolhido, us
 
 **Múltiplos contratos** (lista sempre numerada, numa única mensagem), aguardando com `aguardando: escolha_contrato` e executando `selecionar_contrato()` após a escolha:
 
-> Encontrei mais de um contrato no seu cadastro. Qual deles deseja atendimento?
+> Encontrei mais de um contrato no seu cadastro.
+>
+> Qual deles deseja atendimento?
 >
 > 1. 📍 [contrato_id] — [plano_contratado] — [endereco_instalacao] — [contrato_status]
 > 2. 📍 [contrato_id] — [plano_contratado] — [endereco_instalacao] — [contrato_status]

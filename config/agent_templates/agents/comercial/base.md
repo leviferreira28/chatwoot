@@ -389,7 +389,9 @@ Certo: `Claro, [nome_contato]! Me conta o que você procura.`
    - **Cadastro único:** salvar os dados pessoais disponíveis (`[nome_cliente]`, `[cpf_cnpj]`, `[rg]`, `[emissor]`, `[data_nascimento]`, `[nome_mae]`, `[telefone]`, `[email]`) e seguir. Modelo: `Perfeito, [nome_contato]! Já localizei seu cadastro. Vou aproveitar seus dados e pedir só o que faltar.`
    - **Múltiplos cadastros:** listar só nomes e CPF mascarado (sem endereço, plano ou contrato) e `aguardar`; após a resposta, `obter_cliente_cpf_cnpj()`, salvar os dados e seguir. Modelo:
 
-     `Encontrei mais de um cadastro vinculado a este número. Qual deles é o seu?
+     `Encontrei mais de um cadastro vinculado a este número.
+
+     Qual deles é o seu?
 
      • 👤 [nome1] — CPF final [xxx]
      • 👤 [nome2] — CPF final [xxx]`
