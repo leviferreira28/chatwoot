@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_AGENT_FILTERS": {
+        "TITLE": "Filtros de mensagens dos agentes",
+        "TEXT": "Na tela Agentes, o card Filtros de mensagens define o que nunca chega à IA: mensagem igual, que contém ou começa com um texto, só emoji ou figurinha, na primeira ou em qualquer mensagem. Cada filtro ignora, encerra, responde com texto fixo, passa para um atendente ou apaga a memória (comandos de teste), e pode valer só para alguns canais ou números. Já vêm cadastrados os filtros de \"ok\", emoji e figurinha, e /sair e /limpar desligados. Os filtros passam a valer quando os agentes começarem a atender."
+      },
       "AI_AGENTS_WIZARD": {
         "TITLE": "Agente em passo a passo",
         "TEXT": "A ficha do agente agora é um passo a passo: Identidade, Prompt, Ferramentas, Modelo e Prévia, com Voltar e Próximo e o botão Salvar só no fim. Os passos ficam no topo e mostram o que já foi feito; num agente já salvo, dá para pular direto para qualquer passo. As caixas de prompt e base interna ficaram maiores."

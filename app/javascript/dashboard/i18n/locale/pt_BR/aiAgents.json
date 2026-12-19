@@ -83,6 +83,42 @@
       "HELP": "Comece de um agente pronto. Ele abre preenchido para você revisar antes de salvar. Os nomes da empresa e dos agentes entram sozinhos; o que for diferente na sua empresa vem marcado com « ».",
       "USE": "Usar este modelo",
       "MARKERS": "{count} trecho(s) marcado(s) com « » para trocar antes de ligar o agente:"
+    },
+    "FILTERS": {
+      "TITLE": "Filtros de mensagens",
+      "HELP": "Mensagens do cliente que nunca chegam à IA. Os da equipe e as conversas já com um atendente nunca chegam, sem precisar de filtro. /sair e /limpar vêm desligados: ligue informando os números de teste.",
+      "NEW": "Novo filtro",
+      "SAVE": "Salvar filtro",
+      "ERROR": "Não foi possível salvar o filtro.",
+      "MATCH": "Quando a mensagem",
+      "PATTERN": "Texto",
+      "SCOPE": "Vale para",
+      "ACTION": "O que fazer",
+      "REPLY": "Texto da resposta",
+      "CHANNELS": "Canais",
+      "CHANNELS_HINT": "Nenhum marcado: todos os canais.",
+      "PHONES": "Só para estes números",
+      "PHONES_HINT": "Separados por vírgula, com DDD. Vazio: qualquer número. Use nos comandos de teste.",
+      "SENTENCE": "Quando a mensagem {match} {pattern} na {scope}: {action}",
+      "HITS": "{count} vez(es)",
+      "MATCH_TYPES": {
+        "exact": "é exatamente",
+        "contains": "contém",
+        "starts_with": "começa com",
+        "only_emoji": "tem só emoji",
+        "sticker": "é uma figurinha"
+      },
+      "SCOPES": {
+        "first": "primeira mensagem",
+        "any": "qualquer mensagem"
+      },
+      "ACTIONS": {
+        "ignore": "ignorar em silêncio",
+        "close": "encerrar em silêncio",
+        "reply": "responder com texto fixo",
+        "handoff": "passar para um atendente",
+        "reset": "apagar a memória da conversa (teste)"
+      }
     }
   }
 }

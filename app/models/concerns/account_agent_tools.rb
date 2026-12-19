@@ -11,5 +11,6 @@ module AccountAgentTools
     has_many :service_reasons, dependent: :destroy_async
     has_many :ai_agents, dependent: :destroy_async
     has_many :ai_agent_inboxes, dependent: :destroy_async
+    has_many :ai_agent_filters, dependent: :destroy_async
   end
 end

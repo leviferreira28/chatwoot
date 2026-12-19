@@ -416,7 +416,8 @@
       "assistant": "Assistente",
       "agent_tools": "Ferramentas dos agentes de IA",
       "service_reasons": "Motivos de atendimento",
-      "ai_agents": "Agentes"
+      "ai_agents": "Agentes",
+      "ai_agent_filters": "Filtros de mensagens"
     },
     "ACCESS": {
       "EMAIL": "E-mail",

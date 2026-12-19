@@ -219,6 +219,7 @@ Rails.application.routes.draw do
               post :viability
             end
           end
+          resources :ai_agent_filters, only: [:index, :create, :update, :destroy]
           resources :ai_agents, only: [:index, :create, :update, :destroy] do
             collection do
               get :templates

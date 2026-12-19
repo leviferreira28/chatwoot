@@ -83,6 +83,42 @@
       "HELP": "Start from a ready-made agent. It opens filled in for you to review before saving. The company and agent names fill in by themselves; what differs in your company is marked with « ».",
       "USE": "Use this template",
       "MARKERS": "{count} part(s) marked with « » to replace before turning the agent on:"
+    },
+    "FILTERS": {
+      "TITLE": "Message filters",
+      "HELP": "Customer messages that never reach the AI. Team messages and conversations already with a person never do, with no filter needed. /sair and /limpar come off: turn them on with the test numbers.",
+      "NEW": "New filter",
+      "SAVE": "Save filter",
+      "ERROR": "Could not save the filter.",
+      "MATCH": "When the message",
+      "PATTERN": "Text",
+      "SCOPE": "Holds for",
+      "ACTION": "What to do",
+      "REPLY": "Reply text",
+      "CHANNELS": "Channels",
+      "CHANNELS_HINT": "None checked: every channel.",
+      "PHONES": "Only for these numbers",
+      "PHONES_HINT": "Separated by commas, with area code. Empty: any number. Use it for the test commands.",
+      "SENTENCE": "When the message {match} {pattern} on the {scope}: {action}",
+      "HITS": "{count} time(s)",
+      "MATCH_TYPES": {
+        "exact": "is exactly",
+        "contains": "contains",
+        "starts_with": "starts with",
+        "only_emoji": "has only emoji",
+        "sticker": "is a sticker"
+      },
+      "SCOPES": {
+        "first": "first message",
+        "any": "any message"
+      },
+      "ACTIONS": {
+        "ignore": "ignore silently",
+        "close": "close silently",
+        "reply": "answer a fixed text",
+        "handoff": "hand over to a person",
+        "reset": "clear the conversation memory (test)"
+      }
     }
   }
 }

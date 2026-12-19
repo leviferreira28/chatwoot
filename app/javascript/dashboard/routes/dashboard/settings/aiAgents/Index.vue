@@ -11,6 +11,7 @@ import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import ChannelsCard from './ChannelsCard.vue';
+import FiltersCard from './FiltersCard.vue';
 import AgentEditor from './AgentEditor.vue';
 
 // "Agentes": on top, which channels the AI answers and who takes their first message; below,
@@ -206,6 +207,8 @@ onMounted(async () => {
           :is-saving="isSavingChannels"
           @save="saveChannels"
         />
+
+        <FiltersCard :channels="channels" />
 
         <AgentEditor
           v-if="editing && !editing.id"

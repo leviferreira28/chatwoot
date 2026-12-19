@@ -416,7 +416,8 @@
       "assistant": "Assistant",
       "agent_tools": "AI agents tools",
       "service_reasons": "Service reasons",
-      "ai_agents": "Agents"
+      "ai_agents": "Agents",
+      "ai_agent_filters": "Message filters"
     },
     "ACCESS": {
       "EMAIL": "Email",

@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_AGENT_FILTERS": {
+        "TITLE": "Agent message filters",
+        "TEXT": "On the Agents screen, the Message filters card sets what never reaches the AI: a message equal to, containing or starting with a text, only emoji or a sticker, on the first or any message. Each filter ignores, closes, answers a fixed text, hands over to a person or clears the memory (test commands), and may hold only for some channels or numbers. The \"ok\", emoji and sticker filters come ready, with /sair and /limpar off. Filters apply once the agents start answering."
+      },
       "AI_AGENTS_WIZARD": {
         "TITLE": "Agent step by step",
         "TEXT": "The agent card is now a step-by-step: Identity, Prompt, Tools, Model and Preview, with Back and Next and the Save button only at the end. The steps sit on top and show what is done; on a saved agent you can jump straight to any step. The prompt and internal base boxes are bigger."

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_19_153012) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_19_171512) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -323,6 +323,22 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_19_153012) do
     t.datetime "updated_at", null: false
     t.text "google_maps_api_key"
     t.index ["account_id"], name: "index_agent_tool_settings_on_account_id", unique: true
+  end
+
+  create_table "ai_agent_filters", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "match_type", null: false
+    t.string "pattern", default: "", null: false
+    t.string "scope", default: "any", null: false
+    t.string "filter_action", null: false
+    t.text "reply_text", default: "", null: false
+    t.integer "inbox_ids", default: [], null: false, array: true
+    t.string "phones", default: [], null: false, array: true
+    t.boolean "active", default: true, null: false
+    t.integer "hits", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_ai_agent_filters_on_account_id"
   end
 
   create_table "ai_agent_inboxes", force: :cascade do |t|
