@@ -11,7 +11,7 @@ import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import ChannelsCard from './ChannelsCard.vue';
-import FiltersCard from './FiltersCard.vue';
+import FiltersDialog from './FiltersDialog.vue';
 import AgentEditor from './AgentEditor.vue';
 
 // "Agentes": on top, which channels the AI answers and who takes their first message; below,
@@ -33,6 +33,7 @@ const tools = ref([]);
 const credentials = ref([]);
 const reasons = ref([]);
 const editing = ref(null);
+const filtersDialog = ref(null);
 const templates = ref([]);
 const showTemplates = ref(false);
 const isLoading = ref(false);
@@ -148,6 +149,13 @@ onMounted(async () => {
             :text="$t('AI_AGENTS.HELP')"
           />
           <Button
+            :label="$t('AI_AGENTS.FILTERS.BUTTON')"
+            icon="i-lucide-filter"
+            slate
+            faded
+            @click="filtersDialog.open()"
+          />
+          <Button
             :label="$t('AI_AGENTS.TEMPLATES.BUTTON')"
             icon="i-lucide-library"
             slate
@@ -201,14 +209,14 @@ onMounted(async () => {
           </div>
         </section>
 
+        <FiltersDialog ref="filtersDialog" :channels="channels" />
+
         <ChannelsCard
           :channels="channels"
           :agents="agents"
           :is-saving="isSavingChannels"
           @save="saveChannels"
         />
-
-        <FiltersCard :channels="channels" />
 
         <AgentEditor
           v-if="editing && !editing.id"

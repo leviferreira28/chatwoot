@@ -4,6 +4,7 @@
 class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
   FIELDS = [:name, :role, :handoff_description, :prompt, :internal_base, :credential_id, :model, :default_reason_id, :active,
             { tools: [], fallbacks: [:credential_id, :model] }].freeze
+  TEST_PROMPT = 'Responda apenas: ok'.freeze
 
   before_action -> { check_authorization(AiAgent) }
   before_action :fetch_agent, only: [:update, :destroy]
@@ -36,6 +37,17 @@ class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
     agent = params[:id].present? ? Current.account.ai_agents.find(params[:id]) : Current.account.ai_agents.new
     agent.assign_attributes(agent_params)
     render json: AiAgents::PromptBuilder.new(agent: agent).perform
+  end
+
+  # "Testar" in the model picker: a short message to one model, to catch a wrong key or a
+  # model the service doesn't have before customers do
+  def test_model
+    credential = Credential.available_to(Current.account).ai.find(params.require(:credential_id))
+    Assistant::LlmClient.new(credential: credential, model: params.require(:model))
+                        .chat(system: TEST_PROMPT, messages: [{ role: 'user', content: 'oi' }], tools: [])
+    render json: { ok: true }
+  rescue Credentials::ChatCompletion::Error => e
+    render json: { ok: false, error: e.message.truncate(200) }
   end
 
   # [{ inbox_id, ai_agent_id }]: an agent turns the channel on, none turns it off

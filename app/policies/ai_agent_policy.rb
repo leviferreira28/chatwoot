@@ -23,6 +23,10 @@ class AiAgentPolicy < ApplicationPolicy
     @account_user.administrator?
   end
 
+  def test_model?
+    @account_user.administrator?
+  end
+
   def channels_update?
     @account_user.administrator?
   end

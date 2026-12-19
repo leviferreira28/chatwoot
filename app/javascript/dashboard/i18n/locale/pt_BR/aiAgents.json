@@ -43,7 +43,6 @@
       "TOOLS_COUNT": "{on} de {total} ferramentas ligadas para este agente",
       "CREDENTIAL": "Credencial de IA",
       "NO_CREDENTIAL": "Escolha uma credencial",
-      "CREDENTIAL_HINT": "A chave de IA da conta, cadastrada em Configurações › Credenciais. Modelo vazio: o padrão da credencial.",
       "MODEL": "Modelo",
       "DEFAULT_REASON": "Motivo padrão",
       "NO_REASON": "Nenhum",
@@ -118,7 +117,44 @@
         "reply": "responder com texto fixo",
         "handoff": "passar para um atendente",
         "reset": "apagar a memória da conversa (teste)"
-      }
+      },
+      "BUTTON": "Filtros de mensagens"
+    },
+    "MODEL_WIZARD": {
+      "TITLE": "Escolher modelo",
+      "STEPS": {
+        "provider": "Serviço",
+        "model": "Modelo",
+        "fallbacks": "Reservas",
+        "check": "Conferir"
+      },
+      "PROVIDER_HINT": "Escolha a chave de IA que o agente usa primeiro. As chaves ficam em Configurações › Credenciais.",
+      "NO_CREDENTIALS": "Nenhuma chave de IA cadastrada ainda.",
+      "OPEN_CREDENTIALS": "Abrir Credenciais",
+      "MODEL_HINT": "Modelos de conversa da chave {name}. Os de áudio, imagem e busca ficam de fora.",
+      "SEARCH": "Buscar ou digitar o nome do modelo",
+      "LOADING": "Carregando a lista do serviço...",
+      "LIST_ERROR": "O serviço não devolveu a lista. Digite o nome do modelo na busca.",
+      "USE_TYPED": "Usar {model}",
+      "TAGS": {
+        "recommended": "Recomendado",
+        "fast": "Rápido/barato",
+        "smart": "Mais inteligente"
+      },
+      "TAGS_HINT": "As etiquetas vêm do nome do modelo. Recomendado: bom para conversa com ferramentas, a preço justo.",
+      "NO_FALLBACKS": "Sem reserva: se o modelo falhar, o cliente recebe a mensagem fixa e a conversa vai para um atendente.",
+      "CHECK_HINT": "A ordem em que o agente tenta. Testar manda um \"oi\" curto para cada modelo e mostra se respondeu e em quanto tempo.",
+      "FIRST": "tenta primeiro",
+      "IF_FAILS": "se o anterior falhar",
+      "ANSWERED": "respondeu em {ms} ms",
+      "FAILED": "não respondeu",
+      "TEST": "Testar",
+      "APPLY": "Aplicar",
+      "ORDER": "Modelo de IA, na ordem em que é tentado",
+      "FALLBACK": "Reserva",
+      "NONE": "Nenhum modelo escolhido.",
+      "CHOOSE": "Escolher modelo",
+      "CHANGE": "Trocar modelo"
     }
   }
 }

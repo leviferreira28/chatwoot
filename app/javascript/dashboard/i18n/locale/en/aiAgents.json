@@ -43,7 +43,6 @@
       "TOOLS_COUNT": "{on} of {total} tools on for this agent",
       "CREDENTIAL": "AI credential",
       "NO_CREDENTIAL": "Pick a credential",
-      "CREDENTIAL_HINT": "The account's AI key, saved in Settings › Credentials. Empty model: the credential's default.",
       "MODEL": "Model",
       "DEFAULT_REASON": "Default reason",
       "NO_REASON": "None",
@@ -118,7 +117,44 @@
         "reply": "answer a fixed text",
         "handoff": "hand over to a person",
         "reset": "clear the conversation memory (test)"
-      }
+      },
+      "BUTTON": "Message filters"
+    },
+    "MODEL_WIZARD": {
+      "TITLE": "Choose model",
+      "STEPS": {
+        "provider": "Service",
+        "model": "Model",
+        "fallbacks": "Fallbacks",
+        "check": "Review"
+      },
+      "PROVIDER_HINT": "Choose the AI key the agent tries first. Keys are kept in Settings › Credentials.",
+      "NO_CREDENTIALS": "No AI key saved yet.",
+      "OPEN_CREDENTIALS": "Open Credentials",
+      "MODEL_HINT": "Chat models of the key {name}. Audio, image and search models are left out.",
+      "SEARCH": "Search or type the model name",
+      "LOADING": "Loading the service's list...",
+      "LIST_ERROR": "The service didn't return its list. Type the model name in the search.",
+      "USE_TYPED": "Use {model}",
+      "TAGS": {
+        "recommended": "Recommended",
+        "fast": "Fast/cheap",
+        "smart": "Smartest"
+      },
+      "TAGS_HINT": "Labels come from the model name. Recommended: good for conversation with tools, at a fair price.",
+      "NO_FALLBACKS": "No fallback: if the model fails, the customer gets the fixed message and the conversation goes to a person.",
+      "CHECK_HINT": "The order the agent tries. Test sends a short \"hi\" to each model and shows whether it answered and how fast.",
+      "FIRST": "tried first",
+      "IF_FAILS": "if the previous one fails",
+      "ANSWERED": "answered in {ms} ms",
+      "FAILED": "no answer",
+      "TEST": "Test",
+      "APPLY": "Apply",
+      "ORDER": "AI model, in the order it is tried",
+      "FALLBACK": "Fallback",
+      "NONE": "No model chosen.",
+      "CHOOSE": "Choose model",
+      "CHANGE": "Change model"
     }
   }
 }

@@ -30,6 +30,39 @@ RSpec.describe 'AI agents API', type: :request do
     expect(account.ai_agents.count).to eq(0)
   end
 
+  describe 'model test' do
+    let(:credential) { create(:credential, account: account, provider: 'openai', api_key: 'sk-test-123456') }
+    let(:completions) { 'https://api.openai.com/v1/chat/completions' }
+
+    it 'says the model answered' do
+      stub_request(:post, completions).to_return(status: 200, headers: { 'Content-Type' => 'application/json' },
+                                                 body: { choices: [{ message: { content: 'ok' } }] }.to_json)
+
+      post "#{url}/test_model", params: { credential_id: credential.id, model: 'gpt-test' },
+                                headers: admin.create_new_auth_token, as: :json
+
+      expect(response.parsed_body).to eq('ok' => true)
+    end
+
+    it "gives the service's reason when the model fails" do
+      stub_request(:post, completions).to_return(status: 404, headers: { 'Content-Type' => 'application/json' },
+                                                 body: { error: { message: 'model not found' } }.to_json)
+
+      post "#{url}/test_model", params: { credential_id: credential.id, model: 'nao-existe' },
+                                headers: admin.create_new_auth_token, as: :json
+
+      expect(response.parsed_body['ok']).to be(false)
+      expect(response.parsed_body['error']).to include('model not found')
+    end
+
+    it 'is for administrators only' do
+      post "#{url}/test_model", params: { credential_id: credential.id, model: 'gpt-test' },
+                                headers: agent_user.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:unauthorized)
+    end
+  end
+
   it 'turns channels on with the first agent and off again' do
     katia = account.ai_agents.create!(name: 'Katia', role: 'triagem')
 

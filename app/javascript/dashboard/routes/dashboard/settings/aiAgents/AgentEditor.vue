@@ -1,10 +1,10 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import AiAgentsAPI from 'dashboard/api/aiAgents';
-import CredentialsAPI from 'dashboard/api/credentials';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
 import { sectionsFor } from '../agentTools/toolGroups';
+import ModelWizard from './ModelWizard.vue';
 
 // The card of one agent, opened in place as a step-by-step (Identidade → Prompt → Ferramentas →
 // Modelo → Prévia, saved only at the end): who it is, its prompt and internal base, the tools
@@ -21,7 +21,6 @@ const props = defineProps({
 const emit = defineEmits(['save', 'cancel']);
 
 const TABS = ['identity', 'prompt', 'tools', 'model', 'preview'];
-const MAX_FALLBACKS = 3;
 // The context variables the prompt and the internal base may use (AiAgents::PromptBuilder)
 const VARIABLES = [
   'agentes_disponiveis',
@@ -46,8 +45,7 @@ const lastField = ref('prompt');
 const form = ref({});
 const preview = ref(null);
 const isPreviewing = ref(false);
-// The models of each credential, loaded once each
-const modelsByCredential = ref({});
+const modelWizard = ref(null);
 
 watch(
   () => props.agent,
@@ -116,39 +114,21 @@ const toggleSection = section => {
     : [...new Set([...form.value.tools, ...names])];
 };
 
-const loadModels = async credentialId => {
-  if (!credentialId || modelsByCredential.value[credentialId]) return;
-  modelsByCredential.value[credentialId] = [];
-  try {
-    const { data } = await CredentialsAPI.models(credentialId);
-    modelsByCredential.value[credentialId] = data.payload
-      .filter(model => model.kind === 'text')
-      .map(model => model.id);
-  } catch {
-    modelsByCredential.value[credentialId] = [];
-  }
-};
-const modelsOf = credentialId => modelsByCredential.value[credentialId] || [];
-
-watch(
-  () => [
-    form.value.credential_id,
-    ...form.value.fallbacks.map(item => item.credential_id),
-  ],
-  ids => ids.forEach(loadModels),
-  { immediate: true }
+const credentialName = id =>
+  props.credentials.find(item => item.id === id)?.name || '';
+// The order the agent tries: the main model, then each fallback
+const modelOrder = computed(() =>
+  [
+    { credential_id: form.value.credential_id, model: form.value.model },
+    ...form.value.fallbacks,
+  ].filter(item => item.credential_id)
 );
 
-const addFallback = () => {
-  form.value.fallbacks.push({ credential_id: '', model: '' });
+const openModelWizard = () => {
+  modelWizard.value.open(form.value);
 };
-const removeFallback = index => {
-  form.value.fallbacks.splice(index, 1);
-};
-const moveFallback = (index, step) => {
-  const list = form.value.fallbacks;
-  const [item] = list.splice(index, 1);
-  list.splice(index + step, 0, item);
+const applyModel = choice => {
+  form.value = { ...form.value, ...choice };
 };
 
 const loadPreview = async () => {
@@ -374,122 +354,54 @@ const hasAgentsVariable = computed(() =>
     <div v-else-if="tab === 'model'" class="flex flex-col gap-4">
       <div class="flex flex-col gap-2">
         <span class="text-label text-n-slate-12">
-          {{ $t('AI_AGENTS.FORM.MAIN') }}
+          {{ $t('AI_AGENTS.MODEL_WIZARD.ORDER') }}
         </span>
-        <div class="grid gap-3 sm:grid-cols-2">
-          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
-            {{ $t('AI_AGENTS.FORM.CREDENTIAL') }}
-            <select v-model="form.credential_id" class="!mb-0">
-              <option value="">{{ $t('AI_AGENTS.FORM.NO_CREDENTIAL') }}</option>
-              <option
-                v-for="credential in credentials"
-                :key="credential.id"
-                :value="credential.id"
-              >
-                {{ credential.name }} ({{ credential.provider }})
-              </option>
-            </select>
-          </label>
-          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
-            {{ $t('AI_AGENTS.FORM.MODEL') }}
-            <input
-              v-model.trim="form.model"
-              :list="`ai-agent-models-${form.credential_id}`"
-              class="!mb-0 font-mono"
-            />
-          </label>
-        </div>
-        <span class="text-label-small text-n-slate-11">
-          {{ $t('AI_AGENTS.FORM.CREDENTIAL_HINT') }}
-        </span>
-      </div>
-
-      <div class="flex flex-col gap-2">
-        <span class="text-label text-n-slate-12">
-          {{ $t('AI_AGENTS.FORM.FALLBACKS') }}
-        </span>
-        <span class="text-label-small text-n-slate-11">
-          {{ $t('AI_AGENTS.FORM.FALLBACKS_HINT') }}
-        </span>
-        <div
-          v-for="(fallback, index) in form.fallbacks"
-          :key="index"
-          class="flex items-end gap-2 p-2 rounded-lg bg-n-alpha-1"
+        <ol
+          v-if="modelOrder.length"
+          class="flex flex-col gap-1 m-0 p-0 list-none"
         >
-          <span class="pb-2 text-label text-n-slate-11">{{ index + 1 }}.</span>
-          <label
-            class="flex flex-col flex-1 gap-1 text-label-small text-n-slate-11"
+          <li
+            v-for="(item, index) in modelOrder"
+            :key="index"
+            class="flex flex-wrap items-center gap-2 px-3 py-2 rounded-lg bg-n-alpha-1 text-label"
           >
-            {{ $t('AI_AGENTS.FORM.CREDENTIAL') }}
-            <select v-model="fallback.credential_id" class="!mb-0">
-              <option value="">{{ $t('AI_AGENTS.FORM.NO_CREDENTIAL') }}</option>
-              <option
-                v-for="credential in credentials"
-                :key="credential.id"
-                :value="credential.id"
-              >
-                {{ credential.name }} ({{ credential.provider }})
-              </option>
-            </select>
-          </label>
-          <label
-            class="flex flex-col flex-1 gap-1 text-label-small text-n-slate-11"
-          >
-            {{ $t('AI_AGENTS.FORM.MODEL') }}
-            <input
-              v-model.trim="fallback.model"
-              :list="`ai-agent-models-${fallback.credential_id}`"
-              class="!mb-0 font-mono"
-            />
-          </label>
-          <Button
-            icon="i-lucide-arrow-up"
-            slate
-            ghost
-            xs
-            :disabled="index === 0"
-            @click="moveFallback(index, -1)"
-          />
-          <Button
-            icon="i-lucide-arrow-down"
-            slate
-            ghost
-            xs
-            :disabled="index === form.fallbacks.length - 1"
-            @click="moveFallback(index, 1)"
-          />
-          <Button
-            icon="i-lucide-trash-2"
-            ruby
-            ghost
-            xs
-            @click="removeFallback(index)"
-          />
-        </div>
+            <span class="text-n-slate-11">{{ index + 1 }}º</span>
+            <span class="text-n-slate-12">
+              {{ credentialName(item.credential_id) }}
+            </span>
+            <span class="font-mono text-sm text-n-slate-11">
+              {{ item.model }}
+            </span>
+            <span class="text-label-small text-n-slate-11">
+              {{
+                index === 0
+                  ? $t('AI_AGENTS.FORM.MAIN')
+                  : $t('AI_AGENTS.MODEL_WIZARD.FALLBACK')
+              }}
+            </span>
+          </li>
+        </ol>
+        <span v-else class="text-label-small text-n-amber-11">
+          {{ $t('AI_AGENTS.MODEL_WIZARD.NONE') }}
+        </span>
         <div>
           <Button
-            v-if="form.fallbacks.length < MAX_FALLBACKS"
-            :label="$t('AI_AGENTS.FORM.ADD_FALLBACK')"
-            icon="i-lucide-plus"
-            slate
-            faded
-            xs
-            @click="addFallback"
+            :label="
+              modelOrder.length
+                ? $t('AI_AGENTS.MODEL_WIZARD.CHANGE')
+                : $t('AI_AGENTS.MODEL_WIZARD.CHOOSE')
+            "
+            icon="i-lucide-sparkles"
+            sm
+            @click="openModelWizard"
           />
         </div>
-      </div>
-
-      <datalist
-        v-for="credentialId in Object.keys(modelsByCredential)"
-        :id="`ai-agent-models-${credentialId}`"
-        :key="credentialId"
-      >
-        <option
-          v-for="model in modelsOf(credentialId)"
-          :key="model"
-          :value="model"
+        <ModelWizard
+          ref="modelWizard"
+          :credentials="credentials"
+          @apply="applyModel"
         />
-      </datalist>
+      </div>
 
       <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
         {{ $t('AI_AGENTS.FORM.DEFAULT_REASON') }}

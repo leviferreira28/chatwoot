@@ -15,6 +15,14 @@ class AiAgentsAPI extends ApiClient {
     return axios.post(`${this.url}/preview`, { id, ai_agent: agent });
   }
 
+  // A short message to one model: { ok } or { ok: false, error }
+  testModel({ credential_id: credentialId, model }) {
+    return axios.post(`${this.url}/test_model`, {
+      credential_id: credentialId,
+      model,
+    });
+  }
+
   saveChannels(channels) {
     return axios.patch(`${this.url}/channels`, { channels });
   }

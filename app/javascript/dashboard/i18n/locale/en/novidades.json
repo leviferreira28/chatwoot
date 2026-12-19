@@ -15,9 +15,13 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_AGENT_MODEL_WIZARD": {
+        "TITLE": "Step-by-step model choice",
+        "TEXT": "In the agent's Model step, Choose model opens a 4-step window: the service (AI key), the model from the key's list, labelled recommended, fast or smartest, fallbacks already suggested with another service and a light model, and a review of the order, with a Test button that sends a \"hi\" to each model and shows whether and how fast it answered. Message filters moved to the Message filters button at the top of the screen, to keep it cleaner."
+      },
       "AI_AGENT_FILTERS": {
         "TITLE": "Agent message filters",
-        "TEXT": "On the Agents screen, the Message filters card sets what never reaches the AI: a message equal to, containing or starting with a text, only emoji or a sticker, on the first or any message. Each filter ignores, closes, answers a fixed text, hands over to a person or clears the memory (test commands), and may hold only for some channels or numbers. The \"ok\", emoji and sticker filters come ready, with /sair and /limpar off. Filters apply once the agents start answering."
+        "TEXT": "On the Agents screen, the Message filters button sets what never reaches the AI: a message equal to, containing or starting with a text, only emoji or a sticker, on the first or any message. Each filter ignores, closes, answers a fixed text, hands over to a person or clears the memory (test commands), and may hold only for some channels or numbers. The \"ok\", emoji and sticker filters come ready, with /sair and /limpar off. Filters apply once the agents start answering."
       },
       "AI_AGENTS_WIZARD": {
         "TITLE": "Agent step by step",
