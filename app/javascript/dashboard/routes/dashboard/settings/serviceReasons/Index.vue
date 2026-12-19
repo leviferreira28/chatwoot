@@ -145,7 +145,7 @@ onMounted(async () => {
     <template #body>
       <div class="flex flex-col gap-3">
         <ReasonForm
-          v-if="editing"
+          v-if="editing && !editing.id"
           :reason="editing"
           :teams="teams"
           :labels="labels"
@@ -160,74 +160,88 @@ onMounted(async () => {
           {{ $t('SERVICE_REASONS.EMPTY') }}
         </p>
 
-        <div
-          v-for="reason in sortedReasons"
-          :key="reason.id"
-          class="flex items-start gap-3 p-4 rounded-xl outline outline-1 outline-n-weak bg-n-solid-1"
-          :class="{ 'opacity-60': !reason.active }"
-        >
-          <div class="flex flex-col flex-1 min-w-0 gap-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <code class="text-label text-n-slate-12">{{ reason.name }}</code>
-              <span
-                class="px-1.5 py-0.5 rounded-md text-label-small bg-n-alpha-2 text-n-slate-11"
-              >
-                {{ reason.team_name || $t('SERVICE_REASONS.FORM.NO_TEAM') }}
+        <template v-for="reason in sortedReasons" :key="reason.id">
+          <ReasonForm
+            v-if="editing?.id === reason.id"
+            :reason="editing"
+            :teams="teams"
+            :labels="labels"
+            :ticket-types="ticketTypes"
+            :order-types="orderTypes"
+            :is-saving="isSaving"
+            @save="save"
+            @cancel="editing = null"
+          />
+          <div
+            v-else
+            class="flex items-start gap-3 p-4 rounded-xl outline outline-1 outline-n-weak bg-n-solid-1"
+            :class="{ 'opacity-60': !reason.active }"
+          >
+            <div class="flex flex-col flex-1 min-w-0 gap-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <code class="text-label text-n-slate-12">{{
+                  reason.name
+                }}</code>
+                <span
+                  class="px-1.5 py-0.5 rounded-md text-label-small bg-n-alpha-2 text-n-slate-11"
+                >
+                  {{ reason.team_name || $t('SERVICE_REASONS.FORM.NO_TEAM') }}
+                </span>
+                <span
+                  v-if="reason.auto_close"
+                  class="px-1.5 py-0.5 rounded-md text-label-small bg-n-teal-3 text-n-teal-11"
+                >
+                  {{ $t('SERVICE_REASONS.FORM.AUTO_CLOSE') }}
+                </span>
+                <span
+                  v-if="!reason.active"
+                  class="px-1.5 py-0.5 rounded-md text-label-small bg-n-alpha-2 text-n-slate-11"
+                >
+                  {{ $t('SERVICE_REASONS.INACTIVE') }}
+                </span>
+              </div>
+              <span class="text-body-main text-n-slate-11">
+                {{ reason.description }}
               </span>
               <span
-                v-if="reason.auto_close"
-                class="px-1.5 py-0.5 rounded-md text-label-small bg-n-teal-3 text-n-teal-11"
+                v-if="reason.instructions"
+                class="text-label-small text-n-slate-11"
               >
-                {{ $t('SERVICE_REASONS.FORM.AUTO_CLOSE') }}
+                <strong>{{ $t('SERVICE_REASONS.FORM.INSTRUCTIONS') }}:</strong>
+                {{ reason.instructions }}
               </span>
               <span
-                v-if="!reason.active"
-                class="px-1.5 py-0.5 rounded-md text-label-small bg-n-alpha-2 text-n-slate-11"
+                v-if="reason.hubsoft_ticket_type_id"
+                class="text-label-small text-n-slate-11"
               >
-                {{ $t('SERVICE_REASONS.INACTIVE') }}
+                {{
+                  $t('SERVICE_REASONS.HUBSOFT_LINE', {
+                    type: nameIn(ticketTypes, reason.hubsoft_ticket_type_id),
+                    order: reason.hubsoft_order_type_id
+                      ? nameIn(orderTypes, reason.hubsoft_order_type_id)
+                      : '—',
+                  })
+                }}
               </span>
             </div>
-            <span class="text-body-main text-n-slate-11">
-              {{ reason.description }}
-            </span>
-            <span
-              v-if="reason.instructions"
-              class="text-label-small text-n-slate-11"
-            >
-              <strong>{{ $t('SERVICE_REASONS.FORM.INSTRUCTIONS') }}:</strong>
-              {{ reason.instructions }}
-            </span>
-            <span
-              v-if="reason.hubsoft_ticket_type_id"
-              class="text-label-small text-n-slate-11"
-            >
-              {{
-                $t('SERVICE_REASONS.HUBSOFT_LINE', {
-                  type: nameIn(ticketTypes, reason.hubsoft_ticket_type_id),
-                  order: reason.hubsoft_order_type_id
-                    ? nameIn(orderTypes, reason.hubsoft_order_type_id)
-                    : '—',
-                })
-              }}
-            </span>
+            <div class="flex gap-1">
+              <Button
+                icon="i-lucide-pencil"
+                variant="ghost"
+                color="slate"
+                size="sm"
+                @click="editing = reason"
+              />
+              <Button
+                icon="i-lucide-trash-2"
+                variant="ghost"
+                color="ruby"
+                size="sm"
+                @click="remove(reason)"
+              />
+            </div>
           </div>
-          <div class="flex gap-1">
-            <Button
-              icon="i-lucide-pencil"
-              variant="ghost"
-              color="slate"
-              size="sm"
-              @click="editing = reason"
-            />
-            <Button
-              icon="i-lucide-trash-2"
-              variant="ghost"
-              color="ruby"
-              size="sm"
-              @click="remove(reason)"
-            />
-          </div>
-        </div>
+        </template>
       </div>
     </template>
   </SettingsLayout>
