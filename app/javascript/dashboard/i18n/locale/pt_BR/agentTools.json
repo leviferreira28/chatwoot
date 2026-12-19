@@ -6,7 +6,8 @@
     "HELP_TITLE": "Ferramentas",
     "HELP": "Cada ferramenta tem regras que valem sempre, independente do prompt: por exemplo, o reinício remoto respeita o limite por atendimento e o login do KzPlay vai direto ao cliente, sem a IA ver a senha. Desligue aqui o que a conta não usa.",
     "INTEGRATION": {
-      "hubsoft": "HubSoft"
+      "hubsoft": "HubSoft",
+      "kzchat": "KzChat"
     },
     "CHANGES_DATA": "Executa ação",
     "READ_ONLY": "Só consulta",

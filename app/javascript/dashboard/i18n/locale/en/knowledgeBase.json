@@ -30,7 +30,34 @@
     "FIELD_URL": "Page address",
     "URL_HELP": "The page text is read now; refresh it when the page changes.",
     "FIELD_FILE": "File",
-    "FILE_HELP": "PDF, TXT, MD, CSV or DOCX. Only the text is kept."
+    "FILE_HELP": "PDF, TXT, MD, CSV or DOCX. Only the text is kept.",
+    "IMPORT": "Import JSON",
+    "IMPORTED": "{created} item(s) imported, {skipped} already existed",
+    "AGENTS": {
+      "SECTION": "For the AI agents",
+      "HELP_TITLE": "How the AI agents use the base",
+      "HELP": "Each item has a mode. \"Always in prompt\": the agent gets the whole item in every conversation (use it for short essentials, such as company and billing data). \"Consulta\": the agent looks the item up with the consultar_base_conhecimento tool when it needs it (use it for catalogs and long step-by-steps). Agents: leave empty or \"todos\" for everyone, or type the names separated by commas. An inactive item reaches neither the agents nor the assistant. \"Import JSON\" brings the base exported from the old n8n table; items with a repeated title are skipped.",
+      "MODE": "Mode",
+      "MODES": {
+        "search": "Consulta",
+        "always": "Always in prompt"
+      },
+      "FORMAT": "Content format",
+      "FORMATS": {
+        "text": "Text",
+        "json": "JSON (checked on save)"
+      },
+      "PRIORITY": "Priority (0 to 100)",
+      "AGENTS": "Agents",
+      "AGENTS_HINT": "Separated by commas. Empty or \"todos\": everyone.",
+      "ALL": "All agents",
+      "CATEGORY": "Category",
+      "GROUP": "Group",
+      "KEYWORDS": "Keywords",
+      "KEYWORDS_HINT": "Help the consulta find this item.",
+      "ACTIVE": "On",
+      "INACTIVE": "Off"
+    }
   },
   "MCP_SERVERS": {
     "SIDEBAR": "MCP servers",

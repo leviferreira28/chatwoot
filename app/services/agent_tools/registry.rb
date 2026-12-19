@@ -8,7 +8,7 @@ module AgentTools::Registry
       AgentTools::Hubsoft::ListarFaturasCliente, AgentTools::Hubsoft::EnviarFaturaCliente, AgentTools::Hubsoft::DesbloqueioConfianca,
       AgentTools::Hubsoft::ReiniciarCpe, AgentTools::Hubsoft::EnviarLoginKzplay, AgentTools::Hubsoft::DiagnosticoConexao,
       AgentTools::Hubsoft::ViabilidadeInstalacaoEndereco, AgentTools::Hubsoft::ViabilidadeInstalacaoCoordenadas,
-      AgentTools::Hubsoft::CadastroProspect
+      AgentTools::Hubsoft::CadastroProspect, AgentTools::Kzchat::ConsultarBaseConhecimento
     ]
   end
 

@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KNOWLEDGE_AGENTS": {
+        "TITLE": "Knowledge base for the AI agents",
+        "TEXT": "Each knowledge base item now says how the AI agents use it: always in the prompt or by consulta, which agents read it, category, group, keywords, priority, format (text or JSON checked on save) and whether it is on. Import JSON brings the base exported from the old n8n table. The Tools screen has a new KzChat tab with the consultar_base_conhecimento tool, ready to test."
+      },
       "SERVICE_REASONS": {
         "TITLE": "Service reasons",
         "TEXT": "New Service reasons screen, in the Artificial intelligence menu: the list the AI agents will pick the reason from when they transfer or close. Each reason has when to use it, what to do, team, label and, in HubSoft, the atendimento type and the service order type (picked from the HubSoft lists). Import KzNet template creates the 27 current reasons with the same IDs."

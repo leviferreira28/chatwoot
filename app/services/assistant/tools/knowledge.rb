@@ -27,7 +27,8 @@ class Assistant::Tools::Knowledge
   private
 
   def search_knowledge_base(arguments)
-    chunks = KnowledgeChunk.where(account_id: account.id).search(arguments[:query], limit: RESULTS)
+    articles = account.knowledge_articles.active.select(:id)
+    chunks = KnowledgeChunk.where(account_id: account.id, knowledge_article_id: articles).search(arguments[:query], limit: RESULTS)
     return I18n.t('assistant.results.nothing_found') if chunks.empty?
 
     chunks.map(&:content).join("\n\n---\n\n")

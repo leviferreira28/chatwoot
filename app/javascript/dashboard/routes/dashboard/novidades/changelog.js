@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'KNOWLEDGE_AGENTS', area: 'AI', date: '2026-12-19', kind: 'feature' },
   { key: 'SERVICE_REASONS', area: 'AI', date: '2026-12-19', kind: 'feature' },
   {
     key: 'TRANSCRIPTION_PROVIDERS',

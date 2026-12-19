@@ -8,15 +8,31 @@ import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
+import Switch from 'dashboard/components-next/switch/Switch.vue';
+import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 
-// "Base de conhecimento": what the assistant consults to answer agents. Standard messages are
-// already consulted directly, so they are not copied here.
+// "Base de conhecimento": what the assistant consults to answer agents, and what the AI agents
+// read (always in their prompt, or by consulta). Standard messages are already consulted
+// directly, so they are not copied here.
 const SOURCE_ICONS = {
   text: 'i-lucide-file-text',
   file: 'i-lucide-paperclip',
   url: 'i-lucide-globe',
 };
 const ACCEPTED_FILES = '.pdf,.txt,.md,.csv,.docx';
+const URL_PLACEHOLDER = 'https://';
+const AGENT_MODES = ['search', 'always'];
+const FORMATS = ['text', 'json'];
+const AGENT_DEFAULTS = {
+  agent_mode: 'search',
+  agents: '',
+  category: '',
+  group_name: '',
+  keywords: '',
+  priority: 40,
+  content_format: 'text',
+  active: true,
+};
 
 const { t } = useI18n();
 
@@ -27,7 +43,9 @@ const dialogRef = ref(null);
 const isSaving = ref(false);
 const mode = ref('text');
 const editing = ref(null);
-const form = ref({ title: '', content: '', url: '' });
+const form = ref({ title: '', content: '', url: '', ...AGENT_DEFAULTS });
+const importInput = ref(null);
+const isImporting = ref(false);
 const selectedFile = ref(null);
 const search = ref('');
 
@@ -52,7 +70,7 @@ const load = async () => {
 const openNew = newMode => {
   mode.value = newMode;
   editing.value = null;
-  form.value = { title: '', content: '', url: '' };
+  form.value = { title: '', content: '', url: '', ...AGENT_DEFAULTS };
   selectedFile.value = null;
   dialogRef.value.open();
 };
@@ -60,7 +78,19 @@ const openNew = newMode => {
 const openEdit = article => {
   mode.value = 'text';
   editing.value = article;
-  form.value = { title: article.title, content: article.content, url: '' };
+  form.value = {
+    title: article.title,
+    content: article.content,
+    url: '',
+    agent_mode: article.agent_mode,
+    agents: article.agents.join(', '),
+    category: article.category || '',
+    group_name: article.group_name || '',
+    keywords: article.keywords,
+    priority: article.priority,
+    content_format: article.content_format,
+    active: article.active,
+  };
   dialogRef.value.open();
 };
 
@@ -88,15 +118,47 @@ const createFromFile = async () => {
   });
 };
 
+// The typed article and what the AI agents need from it
+const articlePayload = () => ({
+  title: form.value.title,
+  content: form.value.content,
+  agent_mode: form.value.agent_mode,
+  agents: form.value.agents
+    .split(',')
+    .map(agent => agent.trim())
+    .filter(Boolean),
+  category: form.value.category || null,
+  group_name: form.value.group_name || null,
+  keywords: form.value.keywords,
+  priority: Number(form.value.priority),
+  content_format: form.value.content_format,
+  active: form.value.active,
+});
+
+const pickImport = () => importInput.value.click();
+
+const importFile = async event => {
+  const [file] = event.target.files;
+  event.target.value = '';
+  if (!file) return;
+  isImporting.value = true;
+  try {
+    const { data } = await KnowledgeArticlesAPI.importJson(file);
+    useAlert(t('KNOWLEDGE_BASE.IMPORTED', data));
+    await load();
+  } catch (error) {
+    useAlert(errorOf(error));
+  } finally {
+    isImporting.value = false;
+  }
+};
+
 const save = async () => {
   isSaving.value = true;
   try {
     if (editing.value) {
       await KnowledgeArticlesAPI.update(editing.value.id, {
-        knowledge_article: {
-          title: form.value.title,
-          content: form.value.content,
-        },
+        knowledge_article: articlePayload(),
       });
     } else if (mode.value === 'file') {
       await createFromFile();
@@ -108,10 +170,7 @@ const save = async () => {
       });
     } else {
       await KnowledgeArticlesAPI.create({
-        knowledge_article: {
-          title: form.value.title,
-          content: form.value.content,
-        },
+        knowledge_article: articlePayload(),
       });
     }
     dialogRef.value.close();
@@ -176,7 +235,27 @@ onMounted(load);
         :description="$t('KNOWLEDGE_BASE.DESCRIPTION')"
       >
         <template #actions>
-          <div class="flex flex-wrap gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <HelpTip
+              :title="$t('KNOWLEDGE_BASE.AGENTS.HELP_TITLE')"
+              :text="$t('KNOWLEDGE_BASE.AGENTS.HELP')"
+            />
+            <input
+              ref="importInput"
+              type="file"
+              accept=".json"
+              class="hidden"
+              @change="importFile"
+            />
+            <Button
+              :label="$t('KNOWLEDGE_BASE.IMPORT')"
+              icon="i-lucide-file-json"
+              :is-loading="isImporting"
+              slate
+              faded
+              sm
+              @click="pickImport"
+            />
             <Button
               :label="$t('KNOWLEDGE_BASE.NEW_TEXT')"
               icon="i-lucide-file-text"
@@ -240,6 +319,39 @@ onMounted(load);
             <span class="text-label-small text-n-slate-10 line-clamp-2">
               {{ article.content }}
             </span>
+            <div class="flex flex-wrap gap-1 mt-1">
+              <span
+                class="px-1.5 py-0.5 rounded-md text-label-small"
+                :class="
+                  article.agent_mode === 'always'
+                    ? 'bg-n-teal-3 text-n-teal-11'
+                    : 'bg-n-alpha-2 text-n-slate-11'
+                "
+              >
+                {{ $t(`KNOWLEDGE_BASE.AGENTS.MODES.${article.agent_mode}`) }}
+              </span>
+              <span
+                v-if="!article.active"
+                class="px-1.5 py-0.5 rounded-md text-label-small bg-n-ruby-3 text-n-ruby-11"
+              >
+                {{ $t('KNOWLEDGE_BASE.AGENTS.INACTIVE') }}
+              </span>
+              <span
+                v-if="article.category"
+                class="px-1.5 py-0.5 rounded-md text-label-small bg-n-alpha-2 text-n-slate-11"
+              >
+                {{ article.category }}
+              </span>
+              <span
+                class="px-1.5 py-0.5 rounded-md text-label-small bg-n-alpha-2 text-n-slate-11"
+              >
+                {{
+                  article.agents.length
+                    ? article.agents.join(', ')
+                    : $t('KNOWLEDGE_BASE.AGENTS.ALL')
+                }}
+              </span>
+            </div>
           </div>
           <div class="flex gap-1 shrink-0">
             <Button
@@ -306,6 +418,77 @@ onMounted(load);
             {{ $t('KNOWLEDGE_BASE.FIELD_CONTENT') }}
             <textarea v-model="form.content" rows="12" class="!mb-0" />
           </label>
+          <template v-if="mode === 'text' || editing">
+            <p class="mb-0 mt-2 text-label text-n-slate-12">
+              {{ $t('KNOWLEDGE_BASE.AGENTS.SECTION') }}
+            </p>
+            <div class="grid gap-3 sm:grid-cols-3">
+              <label
+                class="flex flex-col gap-1 text-label-small text-n-slate-11"
+              >
+                {{ $t('KNOWLEDGE_BASE.AGENTS.MODE') }}
+                <select v-model="form.agent_mode" class="!mb-0">
+                  <option v-for="item in AGENT_MODES" :key="item" :value="item">
+                    {{ $t(`KNOWLEDGE_BASE.AGENTS.MODES.${item}`) }}
+                  </option>
+                </select>
+              </label>
+              <label
+                class="flex flex-col gap-1 text-label-small text-n-slate-11"
+              >
+                {{ $t('KNOWLEDGE_BASE.AGENTS.FORMAT') }}
+                <select v-model="form.content_format" class="!mb-0">
+                  <option v-for="item in FORMATS" :key="item" :value="item">
+                    {{ $t(`KNOWLEDGE_BASE.AGENTS.FORMATS.${item}`) }}
+                  </option>
+                </select>
+              </label>
+              <label
+                class="flex flex-col gap-1 text-label-small text-n-slate-11"
+              >
+                {{ $t('KNOWLEDGE_BASE.AGENTS.PRIORITY') }}
+                <input
+                  v-model.number="form.priority"
+                  type="number"
+                  min="0"
+                  max="100"
+                  class="!mb-0"
+                />
+              </label>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-3">
+              <label
+                class="flex flex-col gap-1 text-label-small text-n-slate-11"
+              >
+                {{ $t('KNOWLEDGE_BASE.AGENTS.AGENTS') }}
+                <input v-model="form.agents" class="!mb-0" />
+                <span>{{ $t('KNOWLEDGE_BASE.AGENTS.AGENTS_HINT') }}</span>
+              </label>
+              <label
+                class="flex flex-col gap-1 text-label-small text-n-slate-11"
+              >
+                {{ $t('KNOWLEDGE_BASE.AGENTS.CATEGORY') }}
+                <input v-model.trim="form.category" class="!mb-0" />
+              </label>
+              <label
+                class="flex flex-col gap-1 text-label-small text-n-slate-11"
+              >
+                {{ $t('KNOWLEDGE_BASE.AGENTS.GROUP') }}
+                <input v-model.trim="form.group_name" class="!mb-0" />
+              </label>
+            </div>
+            <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+              {{ $t('KNOWLEDGE_BASE.AGENTS.KEYWORDS') }}
+              <input v-model="form.keywords" class="!mb-0" />
+              <span>{{ $t('KNOWLEDGE_BASE.AGENTS.KEYWORDS_HINT') }}</span>
+            </label>
+            <label
+              class="flex items-center gap-2 text-body-main text-n-slate-12"
+            >
+              <Switch v-model="form.active" />
+              {{ $t('KNOWLEDGE_BASE.AGENTS.ACTIVE') }}
+            </label>
+          </template>
           <label
             v-else-if="mode === 'url'"
             class="flex flex-col gap-1 text-label-small text-n-slate-11"
@@ -315,7 +498,7 @@ onMounted(load);
               v-model="form.url"
               type="url"
               class="!mb-0"
-              placeholder="https://"
+              :placeholder="URL_PLACEHOLDER"
             />
             <span>{{ $t('KNOWLEDGE_BASE.URL_HELP') }}</span>
           </label>

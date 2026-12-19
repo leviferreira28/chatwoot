@@ -30,7 +30,34 @@
     "FIELD_URL": "Endereço da página",
     "URL_HELP": "O texto da página é lido agora; use o botão de atualizar quando a página mudar.",
     "FIELD_FILE": "Arquivo",
-    "FILE_HELP": "PDF, TXT, MD, CSV ou DOCX. Só o texto é guardado; PDF escaneado (imagem) não tem texto."
+    "FILE_HELP": "PDF, TXT, MD, CSV ou DOCX. Só o texto é guardado; PDF escaneado (imagem) não tem texto.",
+    "IMPORT": "Importar JSON",
+    "IMPORTED": "{created} item(ns) importado(s), {skipped} já existia(m)",
+    "AGENTS": {
+      "SECTION": "Para os agentes de IA",
+      "HELP_TITLE": "Como os agentes de IA usam a base",
+      "HELP": "Cada item tem um modo. \"Sempre no prompt\": o agente recebe o item inteiro em toda conversa (use para o essencial e curto, como dados da empresa e do financeiro). \"Consulta\": o agente busca o item pela ferramenta consultar_base_conhecimento quando precisa (use para catálogos e passo a passo longos). Agentes: deixe vazio ou \"todos\" para todos lerem, ou escreva os nomes separados por vírgula. Item desativado não vai para os agentes nem para o assistente. \"Importar JSON\" traz a base exportada da tabela antiga do n8n; itens com título repetido são pulados.",
+      "MODE": "Modo",
+      "MODES": {
+        "search": "Consulta",
+        "always": "Sempre no prompt"
+      },
+      "FORMAT": "Formato do conteúdo",
+      "FORMATS": {
+        "text": "Texto",
+        "json": "JSON (conferido ao salvar)"
+      },
+      "PRIORITY": "Prioridade (0 a 100)",
+      "AGENTS": "Agentes",
+      "AGENTS_HINT": "Separados por vírgula. Vazio ou \"todos\": todos.",
+      "ALL": "Todos os agentes",
+      "CATEGORY": "Categoria",
+      "GROUP": "Agrupador",
+      "KEYWORDS": "Palavras-chave",
+      "KEYWORDS_HINT": "Ajudam a consulta a achar este item.",
+      "ACTIVE": "Ativo",
+      "INACTIVE": "Desativado"
+    }
   },
   "MCP_SERVERS": {
     "SIDEBAR": "Servidores MCP",

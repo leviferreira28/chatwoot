@@ -16,3 +16,6 @@ export const RULES_BY_GROUP = {
 
 // Integrations with settings beyond numbers (KzPlay words, registration, Google Maps key)
 export const GROUPS_WITH_EXTRAS = ['hubsoft'];
+
+export const hasRules = group =>
+  Boolean(RULES_BY_GROUP[group]?.length) || GROUPS_WITH_EXTRAS.includes(group);

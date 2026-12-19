@@ -15,6 +15,12 @@ class KnowledgeArticlesAPI extends ApiClient {
     return axios.post(this.url, data);
   }
 
+  importJson(file) {
+    const data = new FormData();
+    data.append('file', file);
+    return axios.post(`${this.url}/import`, data);
+  }
+
   refresh(id) {
     return axios.post(`${this.url}/${id}/refresh`);
   }

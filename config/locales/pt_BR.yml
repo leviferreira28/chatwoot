@@ -1090,6 +1090,11 @@ pt_BR:
         viavel_confirmar: Há viabilidade nesta localização. Mostre o endereço ao cliente e pergunte se é o endereço da instalação antes de seguir.
         viavel_sem_endereco: Há viabilidade nesta localização. Peça ao cliente o endereço completo da instalação (rua, número, bairro e CEP).
         inviavel: Não há viabilidade para esta localização. Confirme com a equipe especializada → escalar.
+      consultar_base_conhecimento:
+        description: Busca na base de conhecimento da empresa (planos, preços, procedimentos, suporte) pelas palavras do que o cliente quer saber. Use antes de responder sobre algo que não está no seu prompt.
+        rules: Só itens ativos e em modo consulta, dos agentes que podem ler cada item (no teste, de todos). Traz até 3 itens, do mais parecido ao menos.
+        nada_encontrado: Nada encontrado na base de conhecimento. Não invente; diga que vai verificar ou transfira.
+        encontrado: "%{count} item(ns) encontrado(s). Responda com base neles."
       cadastro_prospect:
         description: Faz o pré-cadastro do novo cliente no HubSoft, só depois de o cliente confirmar o resumo com todos os dados. Você envia os dados do cliente e da venda; a origem e o ID do vencimento são preenchidos pelo sistema.
         rules: Nunca repete. Usa o endereço da viabilidade quando faltar. Confere CPF/CNPJ e o dia de vencimento. Resposta incerta do HubSoft trava novas tentativas e pede escalação. No registro de execuções ficam só os nomes dos campos.
@@ -1294,6 +1299,10 @@ pt_BR:
       ai_failed: 'A IA não respondeu: %{error}'
       ai_format: 'A IA respondeu fora do formato; tente de novo'
   knowledge_base:
+    import:
+      not_json: 'O arquivo não é um JSON válido.'
+      no_rows: 'O JSON não tem a lista de itens da base de conhecimento.'
+      invalid_row: 'O item "%{title}" não pôde ser importado: %{error}. Nada foi importado.'
     errors:
       empty_page: 'A página não tem texto para a base de conhecimento.'
       page: 'Não foi possível ler a página: %{error}'

@@ -6,7 +6,8 @@
     "HELP_TITLE": "Tools",
     "HELP": "Each tool has rules that always apply, whatever the prompt says: the remote restart keeps to its limit per conversation, and the KzPlay login goes straight to the customer, without the AI seeing the password. Turn off here what the account doesn't use.",
     "INTEGRATION": {
-      "hubsoft": "HubSoft"
+      "hubsoft": "HubSoft",
+      "kzchat": "KzChat"
     },
     "CHANGES_DATA": "Takes action",
     "READ_ONLY": "Read only",

@@ -11,7 +11,7 @@ import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import ToolRulesForm from './ToolRulesForm.vue';
 import ToolTestBench from './ToolTestBench.vue';
 import ToolRunsLog from './ToolRunsLog.vue';
-import { GENERAL_GROUP } from './toolGroups';
+import { GENERAL_GROUP, hasRules } from './toolGroups';
 
 // "Ferramentas": the rules every tool follows, then one tab per integration (HubSoft,
 // ZapSign...) with its tools and switches, its rules, a test bench and its latest calls.
@@ -185,7 +185,9 @@ onMounted(load);
         </section>
 
         <ToolRulesForm
-          v-if="integrationTools.length"
+          v-if="
+            integrationTools.length && hasRules(integrationTools[0].integration)
+          "
           :group="integrationTools[0].integration"
           :title="
             $t('AGENT_TOOLS.INTEGRATION_RULES', {

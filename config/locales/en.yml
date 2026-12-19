@@ -970,6 +970,11 @@ en:
         viavel_confirmar: There is coverage at this location. Show the customer the address and ask if it is the installation address before going on.
         viavel_sem_endereco: There is coverage at this location. Ask the customer for the full installation address (street, number, district and CEP).
         inviavel: No coverage at this location. Confirm with the specialised team → escalate.
+      consultar_base_conhecimento:
+        description: Searches the company knowledge base (plans, prices, procedures, support) by the words of what the customer wants to know. Use it before answering about something not in your prompt.
+        rules: Only active items in consulta mode, of the agents allowed to read each item (in a test, of every agent). Brings up to 3 items, most similar first.
+        nada_encontrado: Nothing found in the knowledge base. Don't make it up; say you will check or transfer.
+        encontrado: "%{count} item(s) found. Answer from them."
       cadastro_prospect:
         description: Registers the new customer as a HubSoft prospect, only after the customer confirmed the summary with all the data. You send the customer's and the sale's data; the origin and the due-day id are filled in by the system.
         rules: Never repeated. Uses the viability address when one is missing. Checks the CPF/CNPJ and the due day. An unclear HubSoft answer blocks new attempts and asks for a hand-over. The call log keeps only the field names.
@@ -1196,6 +1201,10 @@ en:
       ai_failed: 'The AI did not answer: %{error}'
       ai_format: 'The AI answered in another format; try again'
   knowledge_base:
+    import:
+      not_json: 'The file is not valid JSON.'
+      no_rows: 'The JSON has no list of knowledge base items.'
+      invalid_row: 'The item "%{title}" could not be imported: %{error}. Nothing was imported.'
     errors:
       empty_page: 'The page has no text for the knowledge base.'
       page: 'Could not read the page: %{error}'

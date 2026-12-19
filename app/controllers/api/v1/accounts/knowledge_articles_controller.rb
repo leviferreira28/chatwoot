@@ -1,8 +1,12 @@
 # "Base de conhecimento" (administrators): what the agent's assistant answers from. An
 # article is typed, read from a file (TXT, DOCX; a PDF's text comes read by the browser)
-# or from a web page, which "refresh" reads again.
+# or from a web page, which "refresh" reads again. Each article also says how the AI agents
+# use it (always in the prompt or by consulta) and which agents read it; "import" brings the
+# base exported from the old n8n table.
 class Api::V1::Accounts::KnowledgeArticlesController < Api::V1::Accounts::BaseController
   LIST_LIMIT = 500
+  FIELDS = [:title, :content, :agent_mode, :category, :group_name, :keywords, :priority, :content_format, :active, { agents: [] }].freeze
+  AGENT_FIELDS = %i[agent_mode agents category group_name keywords priority content_format active].freeze
 
   before_action :check_admin_authorization?
   before_action :fetch_article, only: [:update, :destroy, :refresh]
@@ -20,13 +24,22 @@ class Api::V1::Accounts::KnowledgeArticlesController < Api::V1::Accounts::BaseCo
   end
 
   def update
-    @article.update!(params.require(:knowledge_article).permit(:title, :content))
+    @article.update!(article_params)
     render json: present(@article)
   end
 
   def destroy
     @article.destroy!
     head :ok
+  end
+
+  def import
+    data = JSON.parse(params.require(:file).read)
+    render json: KnowledgeBase::Importer.new(account: Current.account, data: data).perform
+  rescue JSON::ParserError
+    render_could_not_create_error(I18n.t('knowledge_base.import.not_json'))
+  rescue KnowledgeBase::Importer::Error => e
+    render_could_not_create_error(e.message)
   end
 
   def refresh
@@ -39,6 +52,10 @@ class Api::V1::Accounts::KnowledgeArticlesController < Api::V1::Accounts::BaseCo
 
   private
 
+  def article_params
+    params.require(:knowledge_article).permit(*FIELDS)
+  end
+
   def fetch_article
     @article = Current.account.knowledge_articles.find(params[:id])
   end
@@ -47,7 +64,7 @@ class Api::V1::Accounts::KnowledgeArticlesController < Api::V1::Accounts::BaseCo
     case params[:source]
     when 'url' then page_attributes
     when 'file' then file_attributes
-    else params.require(:knowledge_article).permit(:title, :content).merge(source: 'text')
+    else article_params.merge(source: 'text')
     end
   end
 
@@ -66,6 +83,7 @@ class Api::V1::Accounts::KnowledgeArticlesController < Api::V1::Accounts::BaseCo
   end
 
   def present(article)
-    article.slice(:id, :title, :source, :source_url, :file_name, :updated_at).merge(content: article.content, size: article.content.length)
+    article.slice(:id, :title, :source, :source_url, :file_name, :updated_at, *AGENT_FIELDS)
+           .merge(content: article.content, size: article.content.length)
   end
 end

@@ -7,6 +7,33 @@ RSpec.describe 'Knowledge base API', type: :request do
   let(:agent) { create(:user, account: account, role: :agent) }
   let(:base) { "/api/v1/accounts/#{account.id}/knowledge_articles" }
 
+  it 'saves how the AI agents use an article' do
+    article = account.knowledge_articles.create!(title: 'Planos', content: 'Start 100.')
+
+    patch "#{base}/#{article.id}", params: { knowledge_article: { agent_mode: 'always', agents: %w[comercial], category: 'planos',
+                                                                  priority: 60, active: false } },
+                                   headers: admin.create_new_auth_token, as: :json
+
+    expect(response.parsed_body).to include('agent_mode' => 'always', 'agents' => ['comercial'], 'priority' => 60, 'active' => false)
+  end
+
+  it 'imports the base exported from n8n' do
+    file = Rack::Test::UploadedFile.new(StringIO.new([{ titulo: 'Wi-Fi', conteudo: 'Troque a senha.', agente: 'suporte' }].to_json),
+                                        'application/json', original_filename: 'base.json')
+
+    post "#{base}/import", params: { file: file }, headers: admin.create_new_auth_token
+
+    expect(response.parsed_body).to eq('created' => 1, 'skipped' => 0)
+  end
+
+  it 'refuses a file that is not JSON' do
+    file = Rack::Test::UploadedFile.new(StringIO.new('not json'), 'application/json', original_filename: 'base.json')
+
+    post "#{base}/import", params: { file: file }, headers: admin.create_new_auth_token
+
+    expect(response).to have_http_status(:unprocessable_entity)
+  end
+
   it 'is only for administrators' do
     get base, headers: agent.create_new_auth_token, as: :json
 
