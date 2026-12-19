@@ -27,7 +27,9 @@
 # hold only for the first message, some channels or some phone numbers (the test ones).
 class AiAgentFilter < ApplicationRecord
   include KzAuditable
-  kz_audited screen: 'ai_agent_filters', label: ->(filter) { "#{filter.match_type} #{filter.pattern}".strip }
+  # The match counter changes with every caught message: not an edit to audit
+  kz_audited screen: 'ai_agent_filters', label: ->(filter) { "#{filter.match_type} #{filter.pattern}".strip },
+             fields: { except: [:hits] }
 
   MATCH_TYPES = %w[exact contains starts_with only_emoji sticker].freeze
   # Kinds that look at the shape of the message, not at a text

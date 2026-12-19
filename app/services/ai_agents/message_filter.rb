@@ -39,13 +39,17 @@ class AiAgents::MessageFilter
     when 'exact' then text == filter.pattern
     when 'contains' then text.include?(filter.pattern)
     when 'starts_with' then text.start_with?(filter.pattern)
-    when 'only_emoji' then text.present? && !text.match?(WORD) && message.attachments.empty?
+    when 'only_emoji' then only_emoji?
     when 'sticker' then sticker?
     end
   end
 
   def text
     @text ||= message.content.to_s.strip.downcase
+  end
+
+  def only_emoji?
+    text.present? && !text.match?(WORD) && message.attachments.empty?
   end
 
   def sticker?
