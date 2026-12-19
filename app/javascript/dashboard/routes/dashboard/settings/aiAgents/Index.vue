@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import AiAgentsAPI from 'dashboard/api/aiAgents';
@@ -13,6 +13,7 @@ import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import ChannelsCard from './ChannelsCard.vue';
 import FiltersDialog from './FiltersDialog.vue';
 import AgentEditor from './AgentEditor.vue';
+import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 
 // "Agentes": on top, which channels the AI answers and who takes their first message; below,
 // one card per agent that opens in place to edit it.
@@ -34,11 +35,24 @@ const credentials = ref([]);
 const reasons = ref([]);
 const editing = ref(null);
 const filtersDialog = ref(null);
+const editorDialog = ref(null);
 const templates = ref([]);
 const showTemplates = ref(false);
 const isLoading = ref(false);
 const isSaving = ref(false);
 const isSavingChannels = ref(false);
+
+// New, from a template or saved: the agent opens in its own window, closed only by
+// Cancelar or after saving, so a click outside doesn't lose a long prompt
+watch(editing, (agent, previous) => {
+  if (agent && !previous) editorDialog.value.open();
+  if (!agent && previous) editorDialog.value.close();
+});
+const editorTitle = computed(() =>
+  editing.value?.id
+    ? t('AI_AGENTS.EDIT_TITLE', { name: editing.value.name })
+    : t('AI_AGENTS.NEW')
+);
 
 const errorOf = error =>
   error?.response?.data?.message ||
@@ -218,24 +232,17 @@ onMounted(async () => {
           @save="saveChannels"
         />
 
-        <AgentEditor
-          v-if="editing && !editing.id"
-          :agent="editing"
-          :tools="tools"
-          :credentials="credentials"
-          :reasons="reasons"
-          :is-saving="isSaving"
-          @save="save"
-          @cancel="editing = null"
-        />
-
-        <p v-if="!agents.length" class="text-body-main text-n-slate-11">
-          {{ $t('AI_AGENTS.EMPTY') }}
-        </p>
-
-        <template v-for="agent in agents" :key="agent.id">
+        <Dialog
+          ref="editorDialog"
+          :title="editorTitle"
+          :show-cancel-button="false"
+          :show-confirm-button="false"
+          disable-close
+          width="5xl"
+          overflow-y-auto
+        >
           <AgentEditor
-            v-if="editing?.id === agent.id"
+            v-if="editing"
             :agent="editing"
             :tools="tools"
             :credentials="credentials"
@@ -244,8 +251,14 @@ onMounted(async () => {
             @save="save"
             @cancel="editing = null"
           />
+        </Dialog>
+
+        <p v-if="!agents.length" class="text-body-main text-n-slate-11">
+          {{ $t('AI_AGENTS.EMPTY') }}
+        </p>
+
+        <template v-for="agent in agents" :key="agent.id">
           <div
-            v-else
             class="flex items-start gap-3 p-4 rounded-xl outline outline-1 outline-n-weak bg-n-solid-1"
             :class="{ 'opacity-60': !agent.active }"
           >

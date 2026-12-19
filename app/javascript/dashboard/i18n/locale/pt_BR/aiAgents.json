@@ -155,6 +155,7 @@
       "NONE": "Nenhum modelo escolhido.",
       "CHOOSE": "Escolher modelo",
       "CHANGE": "Trocar modelo"
-    }
+    },
+    "EDIT_TITLE": "Editar agente: {name}"
   }
 }

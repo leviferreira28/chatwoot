@@ -17,7 +17,7 @@
     "ENTRIES": {
       "AI_AGENT_MODEL_WIZARD": {
         "TITLE": "Escolha do modelo em passo a passo",
-        "TEXT": "No passo Modelo do agente, o botão Escolher modelo abre uma janela em 4 passos: o serviço (a chave de IA), o modelo da lista da chave, com etiquetas de recomendado, rápido e mais inteligente, as reservas já sugeridas com outro serviço e um modelo leve, e a conferência da ordem, com o botão Testar, que manda um \"oi\" para cada modelo e mostra se respondeu e em quanto tempo. Os filtros de mensagens passaram para o botão Filtros de mensagens, no topo da tela, para deixar a tela mais limpa."
+        "TEXT": "No passo Modelo do agente, o botão Escolher modelo abre uma janela em 4 passos: o serviço (a chave de IA), o modelo da lista da chave, com etiquetas de recomendado, rápido e mais inteligente, as reservas já sugeridas com outro serviço e um modelo leve, e a conferência da ordem, com o botão Testar, que manda um \"oi\" para cada modelo e mostra se respondeu e em quanto tempo. Os filtros de mensagens passaram para o botão Filtros de mensagens, no topo da tela, para deixar a tela mais limpa. O agente novo ou em edição abre numa janela própria, que só fecha em Cancelar ou ao salvar, para um clique fora não perder o prompt."
       },
       "AI_AGENT_FILTERS": {
         "TITLE": "Filtros de mensagens dos agentes",

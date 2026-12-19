@@ -155,6 +155,7 @@
       "NONE": "No model chosen.",
       "CHOOSE": "Choose model",
       "CHANGE": "Change model"
-    }
+    },
+    "EDIT_TITLE": "Edit agent: {name}"
   }
 }

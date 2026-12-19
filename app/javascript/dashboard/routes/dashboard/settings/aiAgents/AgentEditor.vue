@@ -6,7 +6,7 @@ import Switch from 'dashboard/components-next/switch/Switch.vue';
 import { sectionsFor } from '../agentTools/toolGroups';
 import ModelWizard from './ModelWizard.vue';
 
-// The card of one agent, opened in place as a step-by-step (Identidade → Prompt → Ferramentas →
+// One agent, in its own window, as a step-by-step (Identidade → Prompt → Ferramentas →
 // Modelo → Prévia, saved only at the end): who it is, its prompt and internal base, the tools
 // it may call, the AI model it answers with, and the preview of the prompt it would receive
 // (the system block every agent shares + its own texts + the knowledge items of its role).
@@ -175,9 +175,7 @@ const hasAgentsVariable = computed(() =>
 </script>
 
 <template>
-  <section
-    class="flex flex-col gap-4 p-4 rounded-xl outline outline-1 outline-n-brand bg-n-solid-1"
-  >
+  <section class="flex flex-col gap-4">
     <div
       v-if="markers.length"
       class="flex flex-col gap-1 px-3 py-2 rounded-lg bg-n-amber-3 text-n-amber-11 text-label-small"
