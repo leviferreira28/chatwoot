@@ -100,6 +100,9 @@
         "TITLE": "Everything muted",
         "DESCRIPTION": "Nothing rings: conversations, groups and internal chat. Keep an eye on the bell."
       }
-    }
+    },
+    "VOLUME": "Volume",
+    "MORE": "Alert tone and other conditions: Profile › Notifications",
+    "VOLUME_VALUE": "{value}%"
   }
 }

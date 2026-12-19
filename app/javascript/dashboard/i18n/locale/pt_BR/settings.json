@@ -459,9 +459,7 @@
     "COPILOT": "Copilot",
     "QUICK_TOGGLES": {
       "DARK_MODE": "Modo escuro",
-      "LIGHT_MODE": "Modo claro",
-      "SOUND_OFF": "Silenciar alertas",
-      "SOUND_ON": "Ativar som dos alertas"
+      "LIGHT_MODE": "Modo claro"
     },
     "STANDARD_MESSAGES": "Mensagens padrão",
     "GO_HOME": "Ir para o Início"

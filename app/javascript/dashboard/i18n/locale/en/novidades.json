@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "SOUND_MENU_SIDEBAR": {
+        "TITLE": "Notification sound in one place",
+        "TEXT": "The sound button left the top bar and is now only the speaker at the bottom of the sidebar. Clicking it opens the menu with the four options (sound on, quiet groups, no internal chat, all quiet) and now the volume too. Alert tone and conditions stay in Profile, with a shortcut in the menu."
+      },
       "AI_AGENT_CHANNELS": {
         "TITLE": "Channels inside the agent",
         "TEXT": "The agent got a Channels step: turn on there the channels where it takes the first message, as many as needed. Each channel has a single entry agent, and the others get conversations by transfer. Each agent's card shows its channels. When creating a channel and in the new AI agent tab of the channel's settings, the agent can be chosen right there, with a warning if a bot is linked. Turning the AI on in a channel asks for confirmation."

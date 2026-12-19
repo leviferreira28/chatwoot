@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "SOUND_MENU_SIDEBAR": {
+        "TITLE": "Som das notificações num lugar só",
+        "TEXT": "O botão de som saiu da barra de cima e ficou só no alto-falante da lateral, embaixo. Ao clicar, abre o menu com as quatro opções (som ligado, grupos em silêncio, sem chat interno, tudo em silêncio) e agora também o volume. O tom do aviso e as condições continuam em Perfil, com atalho no próprio menu."
+      },
       "AI_AGENT_CHANNELS": {
         "TITLE": "Canais dentro do agente",
         "TEXT": "O agente ganhou o passo Canais: ligue nele os canais em que ele recebe a primeira mensagem, quantos quiser. Cada canal tem um só agente de entrada, e os demais recebem as conversas por transferência. O cartão de cada agente mostra os canais que ele atende. Na criação de um canal e na nova aba Agente de IA das configurações do canal dá para escolher o agente ali mesmo, com aviso se houver um robô vinculado. Ligar a IA num canal pede confirmação."

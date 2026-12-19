@@ -4,16 +4,14 @@ import { useI18n } from 'vue-i18n';
 import { LocalStorage } from 'shared/helpers/localStorage';
 import { LOCAL_STORAGE_KEYS } from 'dashboard/constants/localStorage';
 import { setColorTheme } from 'dashboard/helper/themeHelper';
-import { useSoundMode } from 'dashboard/composables/useSoundMode';
-import { SOUND_MODES } from 'dashboard/helper/soundMode';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
+import SoundModeMenu from './SoundModeMenu.vue';
 
 defineProps({
   isCollapsed: { type: Boolean, default: false },
 });
 
 const { t } = useI18n();
-const { mode: soundMode, setMode: setSoundMode } = useSoundMode();
 
 const isDark = ref(document.body.classList.contains('dark'));
 
@@ -22,13 +20,6 @@ const toggleTheme = () => {
   LocalStorage.set(LOCAL_STORAGE_KEYS.COLOR_SCHEME, theme);
   setColorTheme(window.matchMedia('(prefers-color-scheme: dark)').matches);
   isDark.value = theme === 'dark';
-};
-
-const isSoundOn = computed(() => soundMode.value !== SOUND_MODES.NONE);
-
-// Same setting as the sound menu of the top bar: everything on or everything off
-const toggleSound = () => {
-  setSoundMode(isSoundOn.value ? SOUND_MODES.NONE : SOUND_MODES.ALL);
 };
 
 const buttons = computed(() => [
@@ -40,15 +31,6 @@ const buttons = computed(() => [
       : t('SIDEBAR.QUICK_TOGGLES.DARK_MODE'),
     active: false,
     action: toggleTheme,
-  },
-  {
-    key: 'sound',
-    icon: isSoundOn.value ? 'i-lucide-volume-2' : 'i-lucide-volume-x',
-    label: isSoundOn.value
-      ? t('SIDEBAR.QUICK_TOGGLES.SOUND_OFF')
-      : t('SIDEBAR.QUICK_TOGGLES.SOUND_ON'),
-    active: !isSoundOn.value,
-    action: toggleSound,
   },
 ]);
 </script>
@@ -75,5 +57,9 @@ const buttons = computed(() => [
     >
       <Icon :icon="button.icon" class="size-4" />
     </button>
+    <SoundModeMenu
+      :is-collapsed="isCollapsed"
+      :class="isCollapsed ? '' : 'flex-1'"
+    />
   </div>
 </template>

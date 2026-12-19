@@ -7,7 +7,6 @@ import { useSoftphone } from 'dashboard/composables/useSoftphone';
 import { useInternalChat } from 'dashboard/composables/useInternalChat';
 import { CALL_STATES, CONNECTION_STATES } from 'dashboard/helper/softphone';
 import { useSoundMode } from 'dashboard/composables/useSoundMode';
-import SoundModeMenu from './SoundModeMenu.vue';
 import NotificationBell from './NotificationBell.vue';
 import AssistantChat from 'dashboard/components-next/assistant/AssistantChat.vue';
 import {
@@ -228,8 +227,6 @@ const toggleChat = () => {
     </button>
 
     <NotificationBell />
-
-    <SoundModeMenu />
 
     <button
       v-if="isConfigured"

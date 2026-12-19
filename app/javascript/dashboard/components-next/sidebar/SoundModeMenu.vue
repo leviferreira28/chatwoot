@@ -3,11 +3,27 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { onClickOutside } from '@vueuse/core';
 import { useSoundMode } from 'dashboard/composables/useSoundMode';
+import { useUISettings } from 'dashboard/composables/useUISettings';
+import { useMapGetter } from 'dashboard/composables/store';
+import { initializeAudioAlerts } from 'dashboard/helper/scriptHelpers';
 import { SOUND_MODES } from 'dashboard/helper/soundMode';
 
-// Top bar button to choose which notifications ring, like ZPRO's
+// The one place for notification sounds, at the bottom of the sidebar: which notifications
+// ring (like ZPRO's) and the volume; tone and conditions stay in Perfil, one click away
+const props = defineProps({
+  isCollapsed: { type: Boolean, default: false },
+});
+
 const { t } = useI18n();
 const { mode, setMode } = useSoundMode();
+const { uiSettings, updateUISettings } = useUISettings();
+const currentUser = useMapGetter('getCurrentUser');
+
+const volume = computed(() => uiSettings.value.notification_volume ?? 100);
+const changeVolume = event => {
+  updateUISettings({ notification_volume: Number(event.target.value) });
+  initializeAudioAlerts(currentUser.value);
+};
 
 const menuRef = ref(null);
 const isOpen = ref(false);
@@ -52,20 +68,21 @@ const choose = value => {
 <template>
   <div ref="menuRef" class="relative">
     <button
-      v-tooltip.bottom="buttonLabel"
+      v-tooltip.right="buttonLabel"
       type="button"
-      class="relative grid place-content-center h-8 w-9 rounded-xl transition-colors"
-      :class="
+      class="relative grid place-content-center h-8 rounded-lg transition-colors"
+      :class="[
+        props.isCollapsed ? 'w-10' : 'w-full',
         isMuted
           ? 'text-n-amber-11 bg-n-amber-9/10 hover:bg-n-amber-9/20'
-          : 'text-n-slate-11 bg-n-alpha-1 hover:bg-n-alpha-2'
-      "
+          : 'text-n-slate-11 hover:bg-n-alpha-2',
+      ]"
       :aria-label="buttonLabel"
       :aria-expanded="isOpen"
       @click="isOpen = !isOpen"
     >
       <span
-        class="size-[1.125rem]"
+        class="size-4"
         :class="
           mode === SOUND_MODES.NONE
             ? 'i-ph-speaker-x-duotone'
@@ -79,7 +96,12 @@ const choose = value => {
     </button>
     <div
       v-if="isOpen"
-      class="absolute z-50 end-0 top-10 w-80 rounded-xl shadow-lg bg-n-solid-2 outline outline-1 outline-n-weak"
+      class="absolute z-50 bottom-10 w-80 rounded-xl shadow-lg bg-n-solid-2 outline outline-1 outline-n-weak"
+      :class="
+        props.isCollapsed
+          ? 'start-0'
+          : 'start-1/2 -translate-x-1/2 rtl:translate-x-1/2'
+      "
     >
       <div class="px-4 pt-3 pb-2 border-b border-n-weak">
         <p class="mb-0.5 text-sm font-semibold text-n-slate-12">
@@ -109,9 +131,36 @@ const choose = value => {
           </span>
         </button>
       </div>
-      <p class="mb-0 px-4 py-2 text-xs border-t border-n-weak text-n-slate-10">
-        {{ $t('SOUND_MODE.CALLS_NOTE') }}
-      </p>
+      <label
+        class="flex items-center gap-3 px-4 py-2 border-t border-n-weak text-xs text-n-slate-11"
+      >
+        {{ $t('SOUND_MODE.VOLUME') }}
+        <input
+          type="range"
+          min="0"
+          max="100"
+          step="10"
+          :value="volume"
+          :disabled="mode === SOUND_MODES.NONE"
+          class="flex-1 !mb-0 accent-n-brand"
+          @change="changeVolume"
+        />
+        <span class="w-8 text-end">{{
+          $t('SOUND_MODE.VOLUME_VALUE', { value: volume })
+        }}</span>
+      </label>
+      <div
+        class="flex flex-col gap-1 px-4 py-2 text-xs border-t border-n-weak text-n-slate-10"
+      >
+        <span>{{ $t('SOUND_MODE.CALLS_NOTE') }}</span>
+        <router-link
+          :to="{ name: 'profile_settings_index' }"
+          class="text-n-blue-11 hover:underline"
+          @click="isOpen = false"
+        >
+          {{ $t('SOUND_MODE.MORE') }}
+        </router-link>
+      </div>
     </div>
   </div>
 </template>
