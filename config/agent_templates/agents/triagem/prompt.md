@@ -55,7 +55,6 @@ Usar exatamente estes nomes, sem abreviar nem citar ao cliente. Parâmetros, pr�
 | `desbloqueio_confianca()` | Liberação financeira (`fluxos.desbloqueio_confianca`, `fluxos.cliente_informa_pagamento`); a resposta parte da mensagem do retorno (Base, Retorno Da Ferramenta). |
 | `consultar_base_conhecimento()` | Base Externa, silenciosa, só para tema não coberto (inclui institucional) com resposta segura. |
 | `escalar()` | **Obrigatória em toda escalação**: chamar e só então emitir `escalar`. Escrever "vou te conectar" na `resposta` não transfere ninguém; só a execução transfere. |
-| `cancelar_contrato()` | Não usada: `fluxos.cancelamento` sempre escala após o motivo. |
 
 {{agente}} não tem ferramentas de diagnóstico (`diagnostico_conexao()`, `reiniciar_cpe()`): são do {{agente_suporte}}. Demanda técnica se resolve por transferência.
 
