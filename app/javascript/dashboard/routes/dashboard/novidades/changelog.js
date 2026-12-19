@@ -12,6 +12,12 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'AUTOMATION_TAB_COUNT',
+    area: 'LIST',
+    date: '2026-12-19',
+    kind: 'fix',
+  },
   { key: 'AI_AGENT_ENGINE', area: 'AI', date: '2026-12-19', kind: 'feature' },
   {
     key: 'SOUND_MENU_SIDEBAR',

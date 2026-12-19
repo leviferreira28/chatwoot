@@ -30,6 +30,7 @@ import { useUISettings } from 'dashboard/composables/useUISettings';
 import { useAlert } from 'dashboard/composables';
 import { useBulkActions } from 'dashboard/composables/chatlist/useBulkActions';
 import { useConversationStatsRefetch } from 'dashboard/composables/chatlist/useConversationStatsRefetch';
+import { useAutomationCount } from 'dashboard/composables/chatlist/useAutomationCount';
 import { useFilter } from 'shared/composables/useFilter';
 import { useTrack } from 'dashboard/composables';
 import { useI18n } from 'vue-i18n';
@@ -257,9 +258,18 @@ const assigneeTabItems = computed(() => {
   }));
 });
 
+// Counter of "Automação" while another tab is open, for the same channel and team
+const { count: automationCount } = useAutomationCount({
+  filters: computed(() => ({
+    inboxId: props.conversationInbox || undefined,
+    teamId: props.teamId || undefined,
+  })),
+  changes: conversationStats,
+});
+
 // Assignee tabs, with "Automação" (every pending conversation, the ones still with the
-// bot) and "Fechados" (latest resolved) in place of "Todos". Their counts only show while
-// they are open, as they are status filters.
+// bot or the AI) and "Fechados" (latest resolved) in place of "Todos". Automação always
+// shows its count; Fechados has none.
 const chatTypeTabItems = computed(() => {
   const items = assigneeTabItems.value;
   if (!items.some(item => item.key === wootConstants.ASSIGNEE_TYPE.ALL)) {
@@ -271,7 +281,7 @@ const chatTypeTabItems = computed(() => {
       name: t('CHAT_LIST.ASSIGNEE_TYPE_TABS.automation'),
       count: isAutomationTabActive.value
         ? conversationStats.value.allCount
-        : null,
+        : automationCount.value,
     },
     {
       key: CLOSED_TAB,

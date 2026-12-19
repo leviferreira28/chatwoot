@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AUTOMATION_TAB_COUNT": {
+        "TITLE": "Automação tab counter always visible",
+        "TEXT": "The Automação tab now shows how many conversations are with the AI or the bot even while another tab is open, like Andamento and Espera. Before, the number only showed after clicking it."
+      },
       "AI_AGENT_ENGINE": {
         "TITLE": "AI agents engine (part 1)",
         "TEXT": "AI agents now answer in the channels turned on: the customer's message goes through the filters, messages in a row get one answer, audio goes transcribed and the AI replies in short balloons in the agent's name. It uses the tools allowed, tries the fallback models when the main one fails, transfers between agents (a conversation returns to the same one at most twice) and escalates to the reason's team with a summary note and label. If a person answers or takes the conversation, the AI stops. Channels stay off until the test conversation."
