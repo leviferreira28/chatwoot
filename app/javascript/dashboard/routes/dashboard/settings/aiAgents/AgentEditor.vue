@@ -61,7 +61,10 @@ watch(
       handoff_description: agent.handoff_description || '',
       prompt: agent.prompt || '',
       internal_base: agent.internal_base || '',
-      tools: agent.id ? [...agent.tools] : props.tools.map(tool => tool.name),
+      // A saved agent or a template brings its tools; a blank new agent starts with all
+      tools: agent.tools
+        ? [...agent.tools]
+        : props.tools.map(tool => tool.name),
       credential_id: agent.credential_id || '',
       model: agent.model || '',
       fallbacks: (agent.fallbacks || []).map(item => ({ ...item })),
