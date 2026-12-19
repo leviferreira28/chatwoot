@@ -8,6 +8,6 @@ class AiAgentListener < BaseListener
   def conversation_resolved(event)
     conversation = extract_conversation_and_account(event)[0]
     state = AgentConversationState.find_by(conversation: conversation)
-    AiAgents::Session.new(conversation).reset! if state&.data&.key?(AiAgents::Session::KEY)
+    AiAgents::Session.new(conversation).reset! if state&.data.present?
   end
 end

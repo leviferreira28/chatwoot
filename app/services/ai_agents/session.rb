@@ -67,9 +67,10 @@ class AiAgents::Session
     self
   end
 
-  # A new contact after the conversation was resolved starts over
+  # A new contact after the conversation was resolved starts over: the AI session and what
+  # the tools learned (customer chosen, contract, invoices) are both forgotten
   def reset!
-    state.store!(KEY => {})
+    state.reset!
   end
 
   private
