@@ -44,7 +44,7 @@ class AiAgent < ApplicationRecord
   belongs_to :default_reason, class_name: 'ServiceReason', optional: true
   has_many :ai_agent_inboxes, dependent: :destroy
 
-  before_validation :normalize
+  before_validation :normalize, :normalize_fallbacks
 
   validates :name, presence: true, length: { maximum: 60 }, uniqueness: { scope: :account_id }
   validates :role, presence: true, length: { maximum: 40 }, format: { with: /\A[a-z0-9_]+\z/ }
@@ -81,11 +81,14 @@ class AiAgent < ApplicationRecord
   end
 
   def normalize
-    self.fallbacks = Array(fallbacks).map { |item| { 'credential_id' => item['credential_id'].to_i, 'model' => item['model'].to_s.strip } }
-                                     .reject { |item| item['credential_id'].zero? }
     self.name = name.to_s.strip
     self.role = role.to_s.strip.downcase.tr(' -', '__')
     self.tools = Array(tools).map(&:to_s).compact_blank.uniq
+  end
+
+  def normalize_fallbacks
+    items = Array(fallbacks).map { |item| { 'credential_id' => item['credential_id'].to_i, 'model' => item['model'].to_s.strip } }
+    self.fallbacks = items.reject { |item| item['credential_id'].zero? }
   end
 
   def known_tools
