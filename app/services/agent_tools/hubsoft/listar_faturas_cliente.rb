@@ -24,10 +24,13 @@ class AgentTools::Hubsoft::ListarFaturasCliente < AgentTools::Base
 
   private
 
-  # The number has more than one customer: the one the customer chose lists the invoices
+  # The number has more than one customer: the one the customer chose lists the invoices. A
+  # contract selected before, of another customer, no longer counts.
   def choose_customer(customer_id)
-    state.customers.find { |customer| customer['cliente_id'].to_s == customer_id.to_s } || refuse!(text('cliente_invalido'))
-    state.store!('cliente_selecionado' => customer_id.to_s)
+    chosen = state.customers.find { |customer| customer['cliente_id'].to_s == customer_id.to_s } || refuse!(text('cliente_invalido'))
+    changes = { 'cliente_selecionado' => customer_id.to_s }
+    changes['contrato_selecionado'] = nil unless Array(chosen['contratos']).include?(state.selected_contract)
+    state.store!(changes)
   end
 
   def fetch(document)
