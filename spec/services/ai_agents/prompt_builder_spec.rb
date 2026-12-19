@@ -24,6 +24,7 @@ RSpec.describe AiAgents::PromptBuilder do
     expect(result[:prompt]).not_to include('vencimentos_ids_internos', 'LOS vermelha')
     expect(result[:knowledge]).to eq(always: ['Financeiro'], search: ['Planos'])
     expect(result[:tokens]).to eq((result[:prompt].length / 4.0).ceil)
+    expect(result[:prompt].index('# Contexto técnico')).to be > result[:prompt].index('"pix": "chave"')
   end
 
   it 'puts the other agents where the prompt asks for them' do

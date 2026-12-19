@@ -8,6 +8,9 @@
 # {{agente_<função>}} (agente_suporte...) is the name of the active agent of that role.
 class AiAgents::PromptBuilder
   TEMPLATE = Rails.root.join('config/agent_templates/system_block.md.liquid')
+  # Goes last: what changes in every conversation stays after the text that repeats, so the
+  # AI services can reuse (cache) the start of the prompt and charge less for it
+  CONTEXT_TEMPLATE = Rails.root.join('config/agent_templates/context_block.md.liquid')
   AGENTS_VARIABLE = '{{agentes_disponiveis}}'.freeze
   # Fields of a JSON item meant for the system, never for the conversation
   INTERNAL_KEY = /_internos?\z/
@@ -20,7 +23,7 @@ class AiAgents::PromptBuilder
 
   def perform
     text = [system_block, own_prompt, section(I18n.t('ai_agents.prompt.internal_base'), with_variables(agent.internal_base)),
-            knowledge_section]
+            knowledge_section, context_block]
            .compact_blank.join("\n\n")
     { prompt: text, tokens: (text.length / CHARS_PER_TOKEN).ceil, knowledge: knowledge_summary }
   end
@@ -37,6 +40,10 @@ class AiAgents::PromptBuilder
       'agents_list' => agents_in_prompt? ? '' : agents_list, 'reasons_list' => reasons_list
     )
     Liquid::Template.parse(TEMPLATE.read).render(variables).strip
+  end
+
+  def context_block
+    Liquid::Template.parse(CONTEXT_TEMPLATE.read).render(context_values).strip
   end
 
   def own_prompt

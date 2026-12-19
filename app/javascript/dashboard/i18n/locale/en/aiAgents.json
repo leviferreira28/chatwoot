@@ -54,7 +54,7 @@
       "FALLBACKS": "Fallbacks, in order",
       "FALLBACKS_HINT": "If the main one fails, the agent tries the 1st fallback, then the 2nd, up to 3. Use another service (e.g. Gemini, DeepSeek) so one outage doesn't take them all down. If all fail, the customer gets a fixed message and the conversation goes to a person.",
       "ADD_FALLBACK": "Add fallback",
-      "VARIABLES": "Variables (click to insert at the cursor)"
+      "VARIABLES": "Variables (click to insert at the cursor). The conversation ones (protocol, phone, name, customer, contract) already go in the technical context at the end of the prompt: using them in the middle of the text makes each call cost more, because the AI can't reuse the start of the prompt."
     },
     "PREVIEW": {
       "TOKENS": "About {count} tokens",
