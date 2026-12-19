@@ -61,6 +61,12 @@ class AiAgents::Session
     save!('ativa' => false)
   end
 
+  # What another process saved meanwhile (a person took over, a tool stored the customer)
+  def reload!
+    state.reload
+    self
+  end
+
   # A new contact after the conversation was resolved starts over
   def reset!
     state.store!(KEY => {})
@@ -72,7 +78,8 @@ class AiAgents::Session
     state.data[KEY] || {}
   end
 
+  # The lock in store! reloads the record, so the merge starts from what is saved now
   def save!(changes)
-    state.store!(KEY => data.merge(changes))
+    state.with_lock { state.update!(data: state.data.merge(KEY => data.merge(changes))) }
   end
 end

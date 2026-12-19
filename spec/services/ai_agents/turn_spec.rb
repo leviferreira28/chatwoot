@@ -11,6 +11,11 @@ RSpec.describe AiAgents::Turn do
                               fallbacks: [{ 'credential_id' => backup_key.id, 'model' => 'deepseek-chat' }])
   end
   let(:session) { AiAgents::Session.new(conversation) }
+
+  # What is saved now: the services write through their own copies
+  def saved_session
+    AiAgents::Session.new(conversation)
+  end
   let(:openai) { 'https://api.openai.com/v1/chat/completions' }
   let(:deepseek) { 'https://api.deepseek.com/v1/chat/completions' }
   let(:json) { { 'Content-Type' => 'application/json' } }
@@ -39,7 +44,7 @@ RSpec.describe AiAgents::Turn do
 
     expect(ai_replies).to eq(['Oi! Vou te ajudar.'])
     expect(request.with { |req| req.body.include?('# Mensagem do cliente\\noi, minha internet caiu') }).to have_been_made
-    expect(session.last_answered_id).to eq(conversation.messages.incoming.last.id)
+    expect(saved_session.last_answered_id).to eq(conversation.messages.incoming.last.id)
     described_class.new(conversation: conversation).perform
     expect(request).to have_been_made.once
   end
@@ -60,7 +65,7 @@ RSpec.describe AiAgents::Turn do
     described_class.new(conversation: conversation).perform
 
     expect(ai_replies).to eq([I18n.t('ai_agents.engine.hand_over_reply')])
-    expect(session.active).to be(false)
+    expect(saved_session.active).to be(false)
     expect(conversation.reload.status).to eq('open')
   end
 
@@ -76,7 +81,7 @@ RSpec.describe AiAgents::Turn do
     expect(conversation).to have_attributes(team: team, status: 'open')
     expect(conversation.label_list).to include('sem_conexao')
     expect(conversation.messages.where(private: true).last.content).to include('Katia', 'sem_conexao', 'sem sinal após reinício')
-    expect(session.active).to be(false)
+    expect(saved_session.active).to be(false)
   end
 
   it 'lets the new agent answer the same message after a transfer' do
@@ -90,8 +95,32 @@ RSpec.describe AiAgents::Turn do
     described_class.new(conversation: conversation).perform
 
     expect(ai_replies).to eq(['Sou o Kaio. Qual o seu CPF?'])
-    expect(session.agent).to eq(kaio)
+    expect(saved_session.agent).to eq(kaio)
     expect(conversation.messages.activity.last.content).to include('Katia', 'Kaio')
+  end
+
+  it 'sends nothing when a person answered while the AI was thinking' do
+    stub_request(:post, openai).to_return(lambda do |_request|
+      AiAgents::Session.new(conversation).stop!
+      answer_with(acao: 'responder', resposta: 'Resposta atrasada')
+    end)
+
+    described_class.new(conversation: conversation).perform
+
+    expect(ai_replies).to be_empty
+    expect(saved_session.active).to be(false)
+  end
+
+  it 'keeps what the tools saved during the turn' do
+    stub_request(:post, openai).to_return(lambda do |_request|
+      AgentConversationState.for_conversation(conversation).store!('clientes' => [{ 'cliente_id' => '7' }])
+      answer_with(acao: 'responder', resposta: 'Achei o seu cadastro.')
+    end)
+
+    described_class.new(conversation: conversation).perform
+
+    expect(AgentConversationState.for_conversation(conversation).customers).to eq([{ 'cliente_id' => '7' }])
+    expect(saved_session.last_answered_id).to be_positive
   end
 
   it 'applies a message filter without calling the AI' do

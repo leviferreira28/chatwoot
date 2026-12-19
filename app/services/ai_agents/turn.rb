@@ -42,6 +42,9 @@ class AiAgents::Turn
   def answer(agent, input, handoffs)
     call = AiAgents::ModelCall.new(agent: agent, conversation: conversation, system: prompt_for(agent, input), messages: input.messages)
     decision = AiAgents::Decision.parse(call.perform)
+    # The AI took a while: a person may have answered or taken the conversation meanwhile
+    return unless still_with_ai?
+
     log_step(agent, decision, call.model_used)
     actions = AiAgents::Actions.new(conversation: conversation, session: session, agent: agent, decision: decision,
                                     summary: call.escalation_summary)
@@ -53,7 +56,13 @@ class AiAgents::Turn
     failed(agent, input, e)
   end
 
+  def still_with_ai?
+    session.reload!.active? && conversation.reload.assignee_id.nil?
+  end
+
   def failed(agent, input, error)
+    return unless still_with_ai?
+
     log(agent, 'error', I18n.t('ai_agents.engine.all_failed'), { 'erro' => error.message.truncate(300) })
     AiAgents::Actions.new(conversation: conversation, session: session, agent: agent, decision: AiAgents::Decision.parse(''))
                      .hand_over(I18n.t('ai_agents.engine.all_failed'))

@@ -24,15 +24,27 @@ class AiAgents::Actions
   private
 
   def transfer
-    target = conversation.account.ai_agents.active.where.not(id: agent.id).find_by(role: decision.new_agent)
+    target = transfer_target
     return hand_to_team(reason, I18n.t('ai_agents.engine.no_target', role: decision.new_agent)) if target.nil?
-    return escalate if session.returns >= AiAgents::Session::MAX_RETURNS && session.handoff['origem'] == target.role
+    return escalate if too_many_returns?(target)
 
     outbox.reply(decision.reply) if decision.reply.present?
-    session.transfer!(target, { 'origem' => agent.role, 'destino' => target.role, 'motivo' => decision.service_reason,
-                                'resumo' => decision.reason })
-    log_activity(I18n.t('ai_agents.engine.transferred', from: agent.name, to: target.name, reason: decision.reason))
+    record_transfer(target)
     target
+  end
+
+  def transfer_target
+    conversation.account.ai_agents.active.where.not(id: agent.id).find_by(role: decision.new_agent)
+  end
+
+  def too_many_returns?(target)
+    session.returns >= AiAgents::Session::MAX_RETURNS && session.handoff['origem'] == target.role
+  end
+
+  def record_transfer(target)
+    handoff = { 'origem' => agent.role, 'destino' => target.role, 'motivo' => decision.service_reason, 'resumo' => decision.reason }
+    session.transfer!(target, handoff)
+    log_activity(I18n.t('ai_agents.engine.transferred', from: agent.name, to: target.name, reason: decision.reason))
   end
 
   def escalate

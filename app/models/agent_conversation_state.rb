@@ -51,8 +51,10 @@ class AgentConversationState < ApplicationRecord
     data.dig('contadores', name).to_i
   end
 
+  # Read again under a row lock before writing: the AI's turn and its tools keep their own
+  # copies, and a write from an old copy would undo what the other saved
   def store!(changes)
-    update!(data: data.merge(changes.stringify_keys))
+    with_lock { update!(data: data.merge(changes.stringify_keys)) }
   end
 
   def bump_counter!(name)
@@ -60,6 +62,6 @@ class AgentConversationState < ApplicationRecord
   end
 
   def reset!
-    update!(data: {})
+    with_lock { update!(data: {}) }
   end
 end
