@@ -53,13 +53,25 @@
       "MAIN": "Principal",
       "FALLBACKS": "Reservas, em ordem",
       "FALLBACKS_HINT": "Se o principal falhar, o agente tenta a 1ª reserva, depois a 2ª, até 3. Use outro serviço (ex.: Gemini, DeepSeek) para que uma queda não derrube todos. Se todas falharem, o cliente recebe uma mensagem fixa e a conversa vai para um atendente.",
-      "ADD_FALLBACK": "Adicionar reserva"
+      "ADD_FALLBACK": "Adicionar reserva",
+      "VARIABLES": "Variáveis (clique para inserir onde está o cursor)"
     },
     "PREVIEW": {
       "TOKENS": "Cerca de {count} tokens",
       "REFRESH": "Atualizar prévia",
       "ALWAYS": "Base sempre no prompt",
       "SEARCH": "Base por consulta"
+    },
+    "VARIABLES": {
+      "agentes_disponiveis": "A lista dos outros agentes e quando transferir para cada um",
+      "protocolo": "O protocolo do atendimento",
+      "telefone": "O telefone do cliente",
+      "nome_whatsapp": "O nome do cliente no WhatsApp",
+      "data_hora": "A data e a hora da mensagem",
+      "empresa": "O nome da empresa",
+      "agente": "O nome deste agente",
+      "cliente": "O cliente identificado (nome e documento final)",
+      "contrato": "O contrato selecionado"
     }
   }
 }

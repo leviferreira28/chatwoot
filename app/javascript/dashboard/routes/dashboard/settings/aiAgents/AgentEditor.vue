@@ -23,11 +23,26 @@ const emit = defineEmits(['save', 'cancel']);
 
 const TABS = ['identity', 'prompt', 'tools', 'model', 'preview'];
 const MAX_FALLBACKS = 3;
+// The context variables the prompt and the internal base may use (AiAgents::PromptBuilder)
+const VARIABLES = [
+  'agentes_disponiveis',
+  'protocolo',
+  'telefone',
+  'nome_whatsapp',
+  'data_hora',
+  'empresa',
+  'agente',
+  'cliente',
+  'contrato',
+];
 const AGENTS_VARIABLE = '{{agentes_disponiveis}}';
 
 const { t } = useI18n();
 
 const tab = ref('identity');
+const promptField = ref(null);
+const internalBaseField = ref(null);
+const lastField = ref('prompt');
 const form = ref({});
 const preview = ref(null);
 const isPreviewing = ref(false);
@@ -142,6 +157,20 @@ const changeTab = item => {
   if (item.key === 'preview') loadPreview();
 };
 
+const tokenOf = name => `{{${name}}}`;
+
+// Puts the variable where the cursor is, in the last text field used
+const insertVariable = name => {
+  const field = lastField.value;
+  const element =
+    field === 'prompt' ? promptField.value : internalBaseField.value;
+  const token = tokenOf(name);
+  const text = form.value[field];
+  const start = element?.selectionStart ?? text.length;
+  const end = element?.selectionEnd ?? text.length;
+  form.value[field] = text.slice(0, start) + token + text.slice(end);
+};
+
 const hasAgentsVariable = computed(() =>
   form.value.prompt.includes(AGENTS_VARIABLE)
 );
@@ -182,12 +211,31 @@ const hasAgentsVariable = computed(() =>
     </div>
 
     <div v-else-if="tab === 'prompt'" class="flex flex-col gap-3">
+      <div class="flex flex-col gap-1">
+        <span class="text-label-small text-n-slate-11">
+          {{ $t('AI_AGENTS.FORM.VARIABLES') }}
+        </span>
+        <div class="flex flex-wrap gap-1">
+          <button
+            v-for="variable in VARIABLES"
+            :key="variable"
+            v-tooltip.top="$t(`AI_AGENTS.VARIABLES.${variable}`)"
+            type="button"
+            class="px-1.5 py-0.5 rounded-md font-mono text-label-small bg-n-alpha-2 text-n-slate-12 hover:bg-n-alpha-3"
+            @click="insertVariable(variable)"
+          >
+            {{ tokenOf(variable) }}
+          </button>
+        </div>
+      </div>
       <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
         {{ $t('AI_AGENTS.FORM.PROMPT') }}
         <textarea
+          ref="promptField"
           v-model="form.prompt"
           rows="16"
           class="!mb-0 font-mono text-xs"
+          @focus="lastField = 'prompt'"
         />
         <span>
           {{
@@ -200,9 +248,11 @@ const hasAgentsVariable = computed(() =>
       <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
         {{ $t('AI_AGENTS.FORM.INTERNAL_BASE') }}
         <textarea
+          ref="internalBaseField"
           v-model="form.internal_base"
           rows="10"
           class="!mb-0 font-mono text-xs"
+          @focus="lastField = 'internal_base'"
         />
         <span>{{ $t('AI_AGENTS.FORM.INTERNAL_BASE_HINT') }}</span>
       </label>

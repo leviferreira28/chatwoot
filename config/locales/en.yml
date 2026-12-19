@@ -1206,7 +1206,6 @@ en:
       knowledge: Knowledge base
       no_other_agents: No other active agent. If needed, hand over to a person.
       no_reasons: No reasons of service yet. Use "duvidas".
-      filled_in_conversation: (filled in the conversation)
   knowledge_base:
     import:
       not_json: 'The file is not valid JSON.'

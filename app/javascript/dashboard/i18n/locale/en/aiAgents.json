@@ -53,13 +53,25 @@
       "MAIN": "Main",
       "FALLBACKS": "Fallbacks, in order",
       "FALLBACKS_HINT": "If the main one fails, the agent tries the 1st fallback, then the 2nd, up to 3. Use another service (e.g. Gemini, DeepSeek) so one outage doesn't take them all down. If all fail, the customer gets a fixed message and the conversation goes to a person.",
-      "ADD_FALLBACK": "Add fallback"
+      "ADD_FALLBACK": "Add fallback",
+      "VARIABLES": "Variables (click to insert at the cursor)"
     },
     "PREVIEW": {
       "TOKENS": "About {count} tokens",
       "REFRESH": "Refresh preview",
       "ALWAYS": "Base always in prompt",
       "SEARCH": "Base by consulta"
+    },
+    "VARIABLES": {
+      "agentes_disponiveis": "The list of the other agents and when to hand over to each",
+      "protocolo": "The service protocol",
+      "telefone": "The customer's phone",
+      "nome_whatsapp": "The customer's WhatsApp name",
+      "data_hora": "The date and time of the message",
+      "empresa": "The company name",
+      "agente": "This agent's name",
+      "cliente": "The identified customer (name and last document digits)",
+      "contrato": "The selected contract"
     }
   }
 }

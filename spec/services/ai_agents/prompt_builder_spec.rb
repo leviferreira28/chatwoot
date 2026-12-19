@@ -35,9 +35,13 @@ RSpec.describe AiAgents::PromptBuilder do
     expect(prompt).not_to include('# Outros agentes')
   end
 
-  it 'fills the context of the conversation when given' do
-    prompt = described_class.new(agent: katia, context: { 'phone' => '5577999990000' }).perform[:prompt]
+  it 'fills the context variables in the conversation and keeps them as variables in the preview' do
+    katia.update!(prompt: 'Informe o protocolo {{protocolo}} ao cliente da {{ empresa }}.')
 
-    expect(prompt).to include('Telefone do cliente: 5577999990000')
+    preview = described_class.new(agent: katia).perform[:prompt]
+    filled = described_class.new(agent: katia, context: { 'protocolo' => '2026121900042', 'telefone' => '5577999990000' }).perform[:prompt]
+
+    expect(preview).to include('Protocolo: {{protocolo}}', 'Informe o protocolo {{protocolo}} ao cliente da KzNet.')
+    expect(filled).to include('Protocolo: 2026121900042', 'Telefone do cliente: 5577999990000', 'Informe o protocolo 2026121900042')
   end
 end

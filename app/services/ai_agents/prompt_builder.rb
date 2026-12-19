@@ -2,18 +2,23 @@
 # other agents, the answer format, the common rules, the reasons of service and the context
 # of the conversation), then its own prompt and internal base, then the knowledge base items
 # its role always reads. When the agent's prompt has {{agentes_disponiveis}}, the list of the
-# other agents goes there instead of in the system block.
+# other agents goes there instead of in the system block. The context variables
+# ({{protocolo}}, {{telefone}}...) work in the system block, the prompt and the internal base:
+# in a conversation they get its values, in the preview they stay as variables.
 class AiAgents::PromptBuilder
   TEMPLATE = Rails.root.join('config/agent_templates/system_block.md.liquid')
   AGENTS_VARIABLE = '{{agentes_disponiveis}}'.freeze
   # Fields of a JSON item meant for the system, never for the conversation
   INTERNAL_KEY = /_internos?\z/
   CHARS_PER_TOKEN = 4.0
+  # The variables of the conversation context, also listed on the Agents screen
+  VARIABLES = %w[telefone nome_whatsapp protocolo data_hora empresa agente cliente contrato].freeze
 
   pattr_initialize [:agent!, { context: {} }]
 
   def perform
-    text = [system_block, own_prompt, section(I18n.t('ai_agents.prompt.internal_base'), agent.internal_base), knowledge_section]
+    text = [system_block, own_prompt, section(I18n.t('ai_agents.prompt.internal_base'), with_variables(agent.internal_base)),
+            knowledge_section]
            .compact_blank.join("\n\n")
     { prompt: text, tokens: (text.length / CHARS_PER_TOKEN).ceil, knowledge: knowledge_summary }
   end
@@ -25,7 +30,7 @@ class AiAgents::PromptBuilder
   end
 
   def system_block
-    variables = context_variables.merge(
+    variables = context_values.merge(
       'agent_name' => agent.name, 'agent_role' => agent.role, 'company' => account.name,
       'agents_list' => agents_in_prompt? ? '' : agents_list, 'reasons_list' => reasons_list
     )
@@ -33,9 +38,13 @@ class AiAgents::PromptBuilder
   end
 
   def own_prompt
-    return agent.prompt unless agents_in_prompt?
+    prompt = with_variables(agent.prompt)
+    agents_in_prompt? ? prompt.gsub(AGENTS_VARIABLE, agents_list) : prompt
+  end
 
-    agent.prompt.gsub(AGENTS_VARIABLE, agents_list)
+  # {{protocolo}} and the other variables, with or without spaces inside the braces
+  def with_variables(text)
+    text.to_s.gsub(/\{\{\s*(#{VARIABLES.join('|')})\s*\}\}/) { context_values[Regexp.last_match(1)] }
   end
 
   def agents_in_prompt?
@@ -61,10 +70,11 @@ class AiAgents::PromptBuilder
     reason.instructions.present? ? "#{line} O que fazer: #{reason.instructions}" : line
   end
 
-  # In a conversation the context comes filled in; the preview shows where each value goes
-  def context_variables
-    placeholder = I18n.t('ai_agents.prompt.filled_in_conversation')
-    %w[phone contact_name protocol now customer contract].index_with { |key| context[key].presence || placeholder }
+  # In a conversation the context comes filled in; the preview keeps each variable as it is
+  def context_values
+    @context_values ||= VARIABLES.index_with do |key|
+      context[key].presence || { 'empresa' => account.name, 'agente' => agent.name }[key] || "{{#{key}}}"
+    end
   end
 
   def knowledge_items
