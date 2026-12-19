@@ -36,7 +36,7 @@
     "AGENTS": {
       "SECTION": "For the AI agents",
       "HELP_TITLE": "How the AI agents use the base",
-      "HELP": "Each item has a mode. \"Always in prompt\": the agent gets the whole item in every conversation (use it for short essentials, such as company and billing data). \"Consulta\": the agent looks the item up with the consultar_base_conhecimento tool when it needs it (use it for catalogs and long step-by-steps). Agents: leave empty or \"todos\" for everyone, or type the names separated by commas. An inactive item reaches neither the agents nor the assistant. \"Import JSON\" brings the base exported from the old n8n table; items with a repeated title are skipped.",
+      "HELP": "Each item has a mode. \"Always in prompt\": the agent gets the whole item in every conversation (use it for short essentials, such as company and billing data). \"Consulta\": the agent looks the item up with the consultar_base_conhecimento tool when it needs it (use it for catalogs and long step-by-steps). Roles: leave empty or \"todos\" for every agent, or type the roles that read the item (triagem, comercial, suporte), separated by commas. What counts is the agent's role, not the name the customer sees. An inactive item reaches neither the agents nor the assistant. \"Import JSON\" brings the base exported from the old n8n table; items with a repeated title are skipped.",
       "MODE": "Mode",
       "MODES": {
         "search": "Consulta",
@@ -48,9 +48,9 @@
         "json": "JSON (checked on save)"
       },
       "PRIORITY": "Priority (0 to 100)",
-      "AGENTS": "Agents",
-      "AGENTS_HINT": "Separated by commas. Empty or \"todos\": everyone.",
-      "ALL": "All agents",
+      "AGENTS": "Agent roles",
+      "AGENTS_HINT": "E.g. triagem, comercial, suporte. Separated by commas. Empty or \"todos\": every role.",
+      "ALL": "Every role",
       "CATEGORY": "Category",
       "GROUP": "Group",
       "KEYWORDS": "Keywords",

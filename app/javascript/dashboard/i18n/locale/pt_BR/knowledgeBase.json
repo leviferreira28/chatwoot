@@ -36,7 +36,7 @@
     "AGENTS": {
       "SECTION": "Para os agentes de IA",
       "HELP_TITLE": "Como os agentes de IA usam a base",
-      "HELP": "Cada item tem um modo. \"Sempre no prompt\": o agente recebe o item inteiro em toda conversa (use para o essencial e curto, como dados da empresa e do financeiro). \"Consulta\": o agente busca o item pela ferramenta consultar_base_conhecimento quando precisa (use para catálogos e passo a passo longos). Agentes: deixe vazio ou \"todos\" para todos lerem, ou escreva os nomes separados por vírgula. Item desativado não vai para os agentes nem para o assistente. \"Importar JSON\" traz a base exportada da tabela antiga do n8n; itens com título repetido são pulados.",
+      "HELP": "Cada item tem um modo. \"Sempre no prompt\": o agente recebe o item inteiro em toda conversa (use para o essencial e curto, como dados da empresa e do financeiro). \"Consulta\": o agente busca o item pela ferramenta consultar_base_conhecimento quando precisa (use para catálogos e passo a passo longos). Funções: deixe vazio ou \"todos\" para todos os agentes lerem, ou escreva as funções que leem o item (triagem, comercial, suporte), separadas por vírgula. Vale a função do agente, não o nome que o cliente vê. Item desativado não vai para os agentes nem para o assistente. \"Importar JSON\" traz a base exportada da tabela antiga do n8n; itens com título repetido são pulados.",
       "MODE": "Modo",
       "MODES": {
         "search": "Consulta",
@@ -48,9 +48,9 @@
         "json": "JSON (conferido ao salvar)"
       },
       "PRIORITY": "Prioridade (0 a 100)",
-      "AGENTS": "Agentes",
-      "AGENTS_HINT": "Separados por vírgula. Vazio ou \"todos\": todos.",
-      "ALL": "Todos os agentes",
+      "AGENTS": "Funções dos agentes",
+      "AGENTS_HINT": "Ex.: triagem, comercial, suporte. Separadas por vírgula. Vazio ou \"todos\": todas.",
+      "ALL": "Todas as funções",
       "CATEGORY": "Categoria",
       "GROUP": "Agrupador",
       "KEYWORDS": "Palavras-chave",

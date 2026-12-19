@@ -29,7 +29,8 @@
 # assistant answers from: typed, read from a file or from a web page. Its text is split into
 # chunks of about CHUNK_SIZE characters, which the search ranks.
 # For the AI agents an article is either always in their prompt ("always") or found by the
-# consultar_base_conhecimento tool ("search"), for the agents it lists (none or "todos": all).
+# consultar_base_conhecimento tool ("search"), for the agent roles it lists (triagem, comercial,
+# suporte...; none or "todos": every role). The role, not the name the customer sees.
 class KnowledgeArticle < ApplicationRecord
   SOURCES = %w[text file url].freeze
   AGENT_MODES = %w[search always].freeze
@@ -56,9 +57,9 @@ class KnowledgeArticle < ApplicationRecord
   after_save :rebuild_chunks, if: -> { saved_change_to_content? || saved_change_to_title? || saved_change_to_keywords? }
 
   scope :active, -> { where(active: true) }
-  # The articles an agent reads: those with no agent, "todos" or its own name
-  scope :for_agent, lambda { |name|
-    names = [ALL_AGENTS, name.to_s.downcase].uniq
+  # The articles an agent of a role reads: those with no role, "todos" or that role
+  scope :for_agent, lambda { |role|
+    names = [ALL_AGENTS, role.to_s.downcase].uniq
     where(agents: []).or(where(arel_table[:agents].overlaps(names)))
   }
 
