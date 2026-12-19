@@ -219,6 +219,9 @@ Rails.application.routes.draw do
               post :viability
             end
           end
+          resources :service_reasons, only: [:index, :create, :update, :destroy] do
+            collection { post :import_template }
+          end
           resources :agent_tools, only: [:index] do
             collection do
               patch :settings

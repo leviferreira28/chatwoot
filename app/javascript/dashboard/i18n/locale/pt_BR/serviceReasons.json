@@ -1,0 +1,40 @@
+{
+  "SERVICE_REASONS": {
+    "SIDEBAR": "Motivos de atendimento",
+    "TITLE": "Motivos de atendimento",
+    "DESCRIPTION": "A lista de onde os agentes de IA escolhem o motivo ao transferir ou encerrar uma conversa.",
+    "HELP_TITLE": "Como os motivos funcionam",
+    "HELP": "O agente de IA escolhe um motivo pelo nome quando transfere ou encerra. O KzChat aplica o resto: passa para o time do motivo, coloca a etiqueta e, ao encerrar, abre o atendimento no HubSoft com o tipo do motivo. \"Quando usar\" e \"O que fazer\" vão para o agente ler. \"Importar modelo KzNet\" cria os 27 motivos atuais com os IDs do HubSoft, sem mexer nos que já existem.",
+    "NEW": "Novo motivo",
+    "IMPORT": "Importar modelo KzNet",
+    "IMPORTED": "{count} motivo(s) importado(s)",
+    "EMPTY": "Nenhum motivo cadastrado. Crie um ou importe o modelo KzNet.",
+    "SAVED": "Motivo salvo",
+    "ERROR": "Não foi possível salvar o motivo.",
+    "DELETE_CONFIRM": "Excluir o motivo {name}?",
+    "INACTIVE": "Desativado",
+    "HUBSOFT_LINE": "HubSoft: tipo {type} · motivo {reason}",
+    "FORM": {
+      "NAME": "Nome",
+      "NAME_PLACEHOLDER": "internet_lenta",
+      "NAME_HINT": "Só letras minúsculas, números e _. É o nome que o agente usa.",
+      "TEAM": "Time de destino",
+      "NO_TEAM": "Sem time",
+      "DESCRIPTION": "Quando usar",
+      "DESCRIPTION_HINT": "Uma frase que ajuda o agente a escolher este motivo.",
+      "INSTRUCTIONS": "O que fazer",
+      "INSTRUCTIONS_HINT": "O passo a passo que o agente segue antes de transferir ou encerrar.",
+      "LABEL": "Etiqueta",
+      "NO_LABEL": "Sem etiqueta",
+      "LABEL_MISSING": "{label} (ainda não existe)",
+      "TICKET_TYPE": "Tipo de atendimento no HubSoft",
+      "NONE": "Nenhum",
+      "HUBSOFT_REASON": "Motivo no HubSoft (ID)",
+      "AUTO_CLOSE": "Encerramento automático",
+      "DISABLES_ORDER": "Desativa OS",
+      "ACTIVE": "Ativo",
+      "SAVE": "Salvar",
+      "CANCEL": "Cancelar"
+    }
+  }
+}

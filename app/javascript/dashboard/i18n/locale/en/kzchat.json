@@ -414,7 +414,8 @@
       "conversation": "Conversations",
       "permission_group": "Permission groups",
       "assistant": "Assistant",
-      "agent_tools": "AI agents tools"
+      "agent_tools": "AI agents tools",
+      "service_reasons": "Service reasons"
     },
     "ACCESS": {
       "EMAIL": "Email",

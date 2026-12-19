@@ -1,0 +1,156 @@
+# The 27 KzNet service reasons (old erp.labels of the n8n flow), with the same HubSoft IDs.
+# team: Comercial, Financeiro, Suporte or Cancelamento (old setor_id 1, 2, 3, 5).
+- name: internet_lenta
+  description: Internet lenta, oscilando ou caindo, mas ainda conectada.
+  instructions: Rodar diagnostico_conexao e seguir a ação que ele indicar.
+  team: Suporte
+  ticket_type_id: 29
+  reason_id: 32
+- name: sem_acesso
+  description: Cliente sem internet nenhuma.
+  instructions: Ver o status do contrato; se estiver suspenso, oferecer desbloqueio_confianca; se não, rodar diagnostico_conexao.
+  team: Suporte
+  ticket_type_id: 31
+  reason_id: 34
+- name: outros_conexao
+  description: Outros problemas de conexão que não são lentidão nem falta de acesso.
+  instructions: Rodar diagnostico_conexao e transferir para o time com o resultado no resumo.
+  team: Suporte
+  ticket_type_id: 30
+  reason_id: 33
+- name: rompimento_fibra
+  description: Fibra rompida, poste caído ou cabo cortado na rua.
+  instructions: Coletar o endereço e o que aconteceu e transferir.
+  team: Suporte
+  ticket_type_id: 35
+  reason_id: 38
+- name: drops_danificado
+  description: Cabo de entrada (drop) danificado até a casa do cliente.
+  instructions: Coletar o endereço e o que aconteceu e transferir.
+  team: Suporte
+  ticket_type_id: 35
+  reason_id: 135
+- name: tv_streaming
+  description: Problema com KzPlay, TV ou streaming.
+  instructions: Rodar diagnostico_conexao; se a conexão estiver boa, orientar pela base de conhecimento e transferir se não resolver.
+  team: Suporte
+  ticket_type_id: 4
+- name: desbloqueio_confianca
+  description: Cliente bloqueado por débito que pede liberação temporária.
+  instructions: Fazer desbloqueio_confianca e enviar a fatura em aberto.
+  team: Financeiro
+  ticket_type_id: 67
+  auto_close: true
+- name: bloqueio_financeiro
+  description: Dúvida sobre bloqueio por débito.
+  instructions: Ver os débitos, enviar a fatura e orientar sobre a liberação.
+  team: Financeiro
+  ticket_type_id: 67
+  auto_close: true
+- name: segunda_via
+  description: Pedido de segunda via de fatura, boleto ou PIX.
+  instructions: Listar as faturas e enviar a escolhida.
+  team: Financeiro
+  ticket_type_id: 45
+  auto_close: true
+- name: envio_comprovantes
+  description: Cliente quer enviar comprovante de pagamento.
+  instructions: Receber o comprovante e transferir.
+  team: Financeiro
+  ticket_type_id: 45
+  auto_close: true
+- name: reclamacao_fatura
+  description: Reclamação de valor ou cobrança na fatura.
+  instructions: Entender a reclamação, esclarecer o que puder e transferir.
+  team: Financeiro
+  ticket_type_id: 27
+- name: titulo_atraso
+  description: Fatura vencida ou em atraso.
+  instructions: Enviar a fatura e orientar sobre o pagamento.
+  team: Financeiro
+  ticket_type_id: 67
+  auto_close: true
+- name: mudanca_plano
+  description: Cliente quer trocar de plano.
+  instructions: Apresentar os planos da base de conhecimento e transferir com o plano escolhido.
+  team: Comercial
+  ticket_type_id: 44
+- name: contratacao_plano
+  description: Quem ainda não é cliente e quer contratar.
+  instructions: Ver a viabilidade no endereço, apresentar os planos, fazer o cadastro_prospect e transferir.
+  team: Comercial
+  ticket_type_id: 24
+  reason_id: 4
+- name: cancelamento_contrato
+  description: Cliente quer cancelar o contrato.
+  instructions: Entender o motivo do cancelamento e transferir.
+  team: Cancelamento
+  ticket_type_id: 25
+  reason_id: 71
+- name: mudanca_endereco
+  description: Mudança de endereço da instalação.
+  instructions: Coletar o novo endereço, ver a viabilidade e transferir.
+  team: Comercial
+  ticket_type_id: 9
+  reason_id: 6
+- name: mudanca_titularidade
+  description: Troca do titular do contrato.
+  instructions: Coletar os dados do novo titular e transferir.
+  team: Comercial
+  ticket_type_id: 44
+- name: retirada_equipamento
+  description: Pedido de retirada de equipamento.
+  instructions: Coletar o motivo e transferir.
+  team: Suporte
+  ticket_type_id: 70
+- name: mudanca_equipamento
+  description: Troca de equipamento com defeito.
+  instructions: Coletar o problema e transferir.
+  team: Suporte
+  ticket_type_id: 44
+  reason_id: 76
+- name: mudanca_comodo
+  description: Mudar o equipamento de cômodo.
+  instructions: Coletar o novo local e transferir.
+  team: Suporte
+  ticket_type_id: 30
+  reason_id: 33
+- name: passagem_cabo
+  description: Passagem de cabo de rede.
+  instructions: Coletar a necessidade e transferir.
+  team: Suporte
+  ticket_type_id: 30
+  reason_id: 33
+- name: mudanca_senha
+  description: Troca da senha do Wi-Fi.
+  instructions: Coletar a nova senha e transferir.
+  team: Suporte
+  ticket_type_id: 47
+  reason_id: 7
+- name: mudanca_rede_wifi
+  description: Troca do nome da rede Wi-Fi.
+  instructions: Coletar o novo nome e transferir.
+  team: Suporte
+  ticket_type_id: 4
+- name: duvidas
+  description: Dúvidas gerais.
+  instructions: Esclarecer pela base de conhecimento e encerrar, ou transferir se não souber.
+  team: Suporte
+  ticket_type_id: 70
+- name: cliente_nao_identificado
+  description: Não foi possível identificar o cliente.
+  instructions: Tentar o CPF/CNPJ até 3 vezes e transferir.
+  team: Suporte
+  ticket_type_id: 30
+- name: feedback
+  description: Elogio, sugestão ou opinião do cliente.
+  instructions: Registrar e encerrar.
+  team: Comercial
+  ticket_type_id: 70
+  auto_close: true
+- name: quarentena
+  description: Atendimento em quarentena.
+  instructions: Transferir.
+  team: Suporte
+  ticket_type_id: 70
+  auto_close: true

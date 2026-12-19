@@ -1,5 +1,5 @@
 # The AI agents' tools of an account: their settings, the conversation states they keep and
-# the log of their calls
+# the log of their calls, and the reasons of service the agents pick
 module AccountAgentTools
   extend ActiveSupport::Concern
 
@@ -7,5 +7,6 @@ module AccountAgentTools
     has_one :agent_tool_setting, dependent: :destroy_async
     has_many :agent_conversation_states, dependent: :destroy_async
     has_many :agent_tool_runs, dependent: :destroy_async
+    has_many :service_reasons, dependent: :destroy_async
   end
 end

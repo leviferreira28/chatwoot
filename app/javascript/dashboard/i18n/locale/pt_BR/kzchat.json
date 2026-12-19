@@ -414,7 +414,8 @@
       "conversation": "Atendimentos",
       "permission_group": "Grupos de permissão",
       "assistant": "Assistente",
-      "agent_tools": "Ferramentas dos agentes de IA"
+      "agent_tools": "Ferramentas dos agentes de IA",
+      "service_reasons": "Motivos de atendimento"
     },
     "ACCESS": {
       "EMAIL": "E-mail",

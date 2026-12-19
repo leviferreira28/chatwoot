@@ -1124,6 +1124,12 @@ const menuItems = computed(() => {
         to: accountScopedRoute('agent_tools_index'),
       },
       {
+        name: 'Settings Service Reasons',
+        label: t('SERVICE_REASONS.SIDEBAR'),
+        icon: 'i-lucide-list-checks',
+        to: accountScopedRoute('service_reasons_index'),
+      },
+      {
         name: 'Settings Knowledge Base',
         label: t('KNOWLEDGE_BASE.SIDEBAR'),
         icon: 'i-lucide-book-open',

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_18_210512) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_19_003512) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -2216,6 +2216,23 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_18_210512) do
     t.index ["conversation_id"], name: "index_scheduled_messages_on_conversation_id"
     t.index ["status", "send_at"], name: "index_scheduled_messages_on_status_and_send_at"
     t.index ["user_id"], name: "index_scheduled_messages_on_user_id"
+  end
+
+  create_table "service_reasons", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "team_id"
+    t.string "name", null: false
+    t.text "description", default: "", null: false
+    t.text "instructions", default: "", null: false
+    t.string "label_title"
+    t.integer "hubsoft_ticket_type_id"
+    t.integer "hubsoft_reason_id"
+    t.boolean "disables_order", default: false, null: false
+    t.boolean "auto_close", default: false, null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "name"], name: "index_service_reasons_on_account_id_and_name", unique: true
   end
 
   create_table "shopify_custom_apps", force: :cascade do |t|
