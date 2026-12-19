@@ -15,6 +15,14 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "GUEST_CHIP_FIX": {
+        "TITLE": "Guest only for who accepted the invitation",
+        "TEXT": "The conversation header showed as \"Guest\" agents who had received the conversation by distribution and lost it on timeout. Now only who accepted an invitation shows as a guest."
+      },
+      "ACTIVITY_LANGUAGE_FIX": {
+        "TITLE": "Distribution notes in the account language",
+        "TEXT": "Automatic assignment and timeout return notes were written in English. They now use the account language, and so does the Copilot suggestion, unless the customer writes in another language."
+      },
       "AGENT_TOOLS_SECTIONS": {
         "TITLE": "Tools easier to find",
         "TEXT": "On the Tools screen each integration now groups its tools by subject (Customer identification, Billing, Technical support, Sales), each group with the rules that affect it. Groups fold and show how many tools are on. Click a tool to see its rules and the Test button, which opens the test with it picked. Test and log have their own tabs."

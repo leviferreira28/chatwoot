@@ -5,7 +5,7 @@ import { useAlert } from 'dashboard/composables';
 import { useMapGetter, useStore } from 'dashboard/composables/store';
 import { useAdmin } from 'dashboard/composables/useAdmin';
 
-// Colleagues invited to the conversation, shown in its header. Whoever owns the
+// Colleagues who accepted an invitation to the conversation, shown in its header. Whoever owns the
 // conversation (or an admin) ends an invitation; the guest can leave by themselves.
 const props = defineProps({
   conversation: { type: Object, required: true },
@@ -23,9 +23,17 @@ const participants = computed(
       props.conversation.id
     ) || []
 );
-// The assignee also shows up as a participant; only the guests matter here
+// Every agent the conversation was ever assigned to stays a participant (it keeps
+// following it), so a guest is only who accepted an invitation and is not the assignee
+const invitedIds = computed(
+  () => props.conversation.additional_attributes?.invited_agent_ids || []
+);
 const guests = computed(() =>
-  participants.value.filter(participant => participant.id !== assigneeId.value)
+  participants.value.filter(
+    participant =>
+      participant.id !== assigneeId.value &&
+      invitedIds.value.includes(participant.id)
+  )
 );
 const canEndInvites = computed(
   () => isAdmin.value || assigneeId.value === currentUserId.value

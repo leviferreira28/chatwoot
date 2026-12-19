@@ -15,6 +15,14 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "GUEST_CHIP_FIX": {
+        "TITLE": "Convidado só para quem aceitou o convite",
+        "TEXT": "O topo da conversa mostrava como \"Convidado\" quem já tinha recebido a conversa pela distribuição e depois perdeu por tempo-limite. Agora só aparece como convidado quem aceitou um convite."
+      },
+      "ACTIVITY_LANGUAGE_FIX": {
+        "TITLE": "Avisos da distribuição em português",
+        "TEXT": "Os avisos de atribuição automática e de volta para a distribuição por tempo-limite saíam em inglês. Agora usam o idioma da conta, e a sugestão do Copiloto também, a menos que o cliente escreva em outra língua."
+      },
       "AGENT_TOOLS_SECTIONS": {
         "TITLE": "Ferramentas mais fáceis de achar",
         "TEXT": "Na tela Ferramentas, cada integração agora separa as ferramentas por assunto (Identificação do cliente, Financeiro, Suporte técnico, Vendas), e cada grupo traz junto as regras que o afetam. Os grupos recolhem e mostram quantas ferramentas estão ligadas. Clique numa ferramenta para ver as regras e o botão Testar, que abre o teste já com ela escolhida. Teste e registro ficam em abas próprias."
