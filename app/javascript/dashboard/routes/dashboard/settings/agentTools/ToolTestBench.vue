@@ -10,6 +10,8 @@ import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 // for real, actions are only simulated, and the session keeps the customer between runs.
 const props = defineProps({
   tools: { type: Array, required: true },
+  // The tool picked with "Testar" on its card
+  selected: { type: String, default: '' },
 });
 
 const emit = defineEmits(['ran']);
@@ -36,6 +38,14 @@ watch(
   tools => {
     const inList = tools.some(tool => tool.name === toolName.value);
     if (!inList) toolName.value = tools[0]?.name || '';
+  },
+  { immediate: true }
+);
+
+watch(
+  () => props.selected,
+  name => {
+    if (name) toolName.value = name;
   },
   { immediate: true }
 );

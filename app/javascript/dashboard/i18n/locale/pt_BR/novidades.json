@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AGENT_TOOLS_SECTIONS": {
+        "TITLE": "Ferramentas mais fáceis de achar",
+        "TEXT": "Na tela Ferramentas, cada integração agora separa as ferramentas por assunto (Identificação do cliente, Financeiro, Suporte técnico, Vendas), e cada grupo traz junto as regras que o afetam. Os grupos recolhem e mostram quantas ferramentas estão ligadas. Clique numa ferramenta para ver as regras e o botão Testar, que abre o teste já com ela escolhida. Teste e registro ficam em abas próprias."
+      },
       "KNOWLEDGE_AGENTS": {
         "TITLE": "Base de conhecimento para os agentes de IA",
         "TEXT": "Cada item da base de conhecimento agora diz como os agentes de IA o usam: sempre no prompt ou por consulta, quais agentes leem, categoria, agrupador, palavras-chave, prioridade, formato (texto ou JSON conferido ao salvar) e se está ativo. O botão Importar JSON traz a base exportada da tabela antiga do n8n. Na tela Ferramentas entrou a aba KzChat com a ferramenta consultar_base_conhecimento, que dá para testar."

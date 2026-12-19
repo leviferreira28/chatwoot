@@ -4,7 +4,7 @@
     "TITLE": "Ferramentas dos agentes de IA",
     "DESCRIPTION": "O que os agentes de IA podem consultar e fazer nas integrações, com as regras fixas de cada ferramenta.",
     "HELP_TITLE": "Ferramentas",
-    "HELP": "Cada ferramenta tem regras que valem sempre, independente do prompt: por exemplo, o reinício remoto respeita o limite por atendimento e o login do KzPlay vai direto ao cliente, sem a IA ver a senha. Desligue aqui o que a conta não usa.",
+    "HELP": "Cada ferramenta tem regras que valem sempre, independente do prompt: por exemplo, o reinício remoto respeita o limite por atendimento e o login do KzPlay vai direto ao cliente, sem a IA ver a senha. Desligue aqui o que a conta não usa. As ferramentas ficam agrupadas por assunto, cada grupo com as regras que o afetam. Clique numa ferramenta para ver as regras dela e o botão Testar.",
     "INTEGRATION": {
       "hubsoft": "HubSoft",
       "kzchat": "KzChat"
@@ -65,6 +65,20 @@
     },
     "ERROR": "Não foi possível concluir. Tente novamente.",
     "GENERAL_RULES": "Regras de todas as ferramentas",
-    "INTEGRATION_RULES": "Regras das ferramentas do {integration}"
+    "SECTIONS": {
+      "identificacao": "Identificação do cliente",
+      "financeiro": "Financeiro",
+      "suporte": "Suporte técnico",
+      "vendas": "Vendas",
+      "outras": "Ferramentas"
+    },
+    "ENABLED_COUNT": "{on} de {total} ligadas",
+    "VIEWS": {
+      "tools": "Ferramentas",
+      "test": "Testar",
+      "log": "Registro"
+    },
+    "TEST_TOOL": "Testar",
+    "SECTION_RULES": "Regras deste grupo"
   }
 }

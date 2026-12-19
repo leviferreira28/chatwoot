@@ -4,7 +4,7 @@
     "TITLE": "AI agents tools",
     "DESCRIPTION": "What the AI agents can look up and do in the integrations, with each tool's fixed rules.",
     "HELP_TITLE": "Tools",
-    "HELP": "Each tool has rules that always apply, whatever the prompt says: the remote restart keeps to its limit per conversation, and the KzPlay login goes straight to the customer, without the AI seeing the password. Turn off here what the account doesn't use.",
+    "HELP": "Each tool has rules that always apply, whatever the prompt says: the remote restart keeps to its limit per conversation, and the KzPlay login goes straight to the customer, without the AI seeing the password. Turn off here what the account doesn't use. Tools are grouped by subject, each group with the rules that affect it. Click a tool to see its rules and the Test button.",
     "INTEGRATION": {
       "hubsoft": "HubSoft",
       "kzchat": "KzChat"
@@ -65,6 +65,20 @@
     },
     "ERROR": "Couldn't finish. Try again.",
     "GENERAL_RULES": "Rules of every tool",
-    "INTEGRATION_RULES": "{integration} tools rules"
+    "SECTIONS": {
+      "identificacao": "Customer identification",
+      "financeiro": "Billing",
+      "suporte": "Technical support",
+      "vendas": "Sales",
+      "outras": "Tools"
+    },
+    "ENABLED_COUNT": "{on} of {total} on",
+    "VIEWS": {
+      "tools": "Tools",
+      "test": "Test",
+      "log": "Log"
+    },
+    "TEST_TOOL": "Test",
+    "SECTION_RULES": "Rules of this group"
   }
 }

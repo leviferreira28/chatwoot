@@ -5,16 +5,19 @@ import { useAlert } from 'dashboard/composables';
 import AgentToolsAPI from 'dashboard/api/agentTools';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
-import Switch from 'dashboard/components-next/switch/Switch.vue';
+import Button from 'dashboard/components-next/button/Button.vue';
 import TabBar from 'dashboard/components-next/tabbar/TabBar.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import ToolRulesForm from './ToolRulesForm.vue';
 import ToolTestBench from './ToolTestBench.vue';
 import ToolRunsLog from './ToolRunsLog.vue';
-import { GENERAL_GROUP, hasRules } from './toolGroups';
+import ToolSection from './ToolSection.vue';
+import { GENERAL_RULES, sectionsFor } from './toolGroups';
 
 // "Ferramentas": the rules every tool follows, then one tab per integration (HubSoft,
-// ZapSign...) with its tools and switches, its rules, a test bench and its latest calls.
+// ZapSign...). Each tab has three views: its tools in sections by subject (each with the
+// rules that affect them), a test bench and the log of its latest calls.
+const VIEWS = ['tools', 'test', 'log'];
 const { t } = useI18n();
 
 const tools = ref([]);
@@ -23,7 +26,8 @@ const limits = ref({});
 const googleMapsKeySaved = ref(false);
 const isLoading = ref(false);
 const isSaving = ref(false);
-const logRef = ref(null);
+const view = ref('tools');
+const testTool = ref('');
 
 const activeIntegration = ref('');
 
@@ -53,6 +57,23 @@ const integrationTools = computed(() =>
 const integrationToolNames = computed(() =>
   integrationTools.value.map(tool => tool.name)
 );
+
+const sections = computed(() =>
+  sectionsFor(
+    activeIntegration.value || integrations.value[0],
+    integrationTools.value
+  )
+);
+
+const changeIntegration = tab => {
+  activeIntegration.value = tab.key;
+  view.value = 'tools';
+};
+
+const openTest = name => {
+  testTool.value = name;
+  view.value = 'test';
+};
 
 const errorOf = error =>
   error?.response?.data?.message ||
@@ -122,90 +143,64 @@ onMounted(load);
     </template>
     <template #body>
       <div class="flex flex-col gap-6">
-        <ToolRulesForm
-          :group="GENERAL_GROUP"
-          :title="$t('AGENT_TOOLS.GENERAL_RULES')"
-          :config="config"
-          :limits="limits"
-          :is-saving="isSaving"
-          @save="save"
-        />
-
-        <TabBar
-          v-if="tabs.length"
-          :tabs="tabs"
-          :initial-active-tab="activeTabIndex"
-          @tab-changed="tab => (activeIntegration = tab.key)"
-        />
-
-        <section class="flex flex-col gap-2">
-          <div
-            v-for="tool in integrationTools"
-            :key="tool.name"
-            class="flex items-start gap-3 p-4 rounded-xl outline outline-1 outline-n-weak bg-n-solid-1"
-          >
-            <div class="flex flex-col flex-1 min-w-0 gap-1">
-              <div class="flex flex-wrap items-center gap-2">
-                <code class="text-label text-n-slate-12">{{ tool.name }}</code>
-                <span
-                  class="px-1.5 py-0.5 rounded-md text-label-small"
-                  :class="
-                    tool.changes_data
-                      ? 'bg-n-amber-3 text-n-amber-11'
-                      : 'bg-n-alpha-2 text-n-slate-11'
-                  "
-                >
-                  {{
-                    tool.changes_data
-                      ? $t('AGENT_TOOLS.CHANGES_DATA')
-                      : $t('AGENT_TOOLS.READ_ONLY')
-                  }}
-                </span>
-              </div>
-              <span class="text-body-main text-n-slate-11">
-                {{ tool.description }}
-              </span>
-              <span class="text-label-small text-n-slate-11">
-                <strong>{{ $t('AGENT_TOOLS.RULES') }}:</strong>
-                {{ tool.rules }}
-              </span>
-              <span
-                v-if="!tool.available"
-                class="text-label-small text-n-ruby-11"
-              >
-                {{ $t('AGENT_TOOLS.NOT_CONFIGURED') }}
-              </span>
-            </div>
-            <Switch
-              :model-value="tool.enabled"
-              :disabled="isSaving"
-              @update:model-value="toggle(tool, $event)"
-            />
-          </div>
+        <section
+          class="flex flex-col gap-2 p-4 rounded-xl outline outline-1 outline-n-weak bg-n-solid-1"
+        >
+          <span class="text-heading-3 text-n-slate-12">
+            {{ $t('AGENT_TOOLS.GENERAL_RULES') }}
+          </span>
+          <ToolRulesForm
+            :numbers="GENERAL_RULES"
+            :config="config"
+            :limits="limits"
+            :is-saving="isSaving"
+            @save="save"
+          />
         </section>
 
-        <ToolRulesForm
-          v-if="
-            integrationTools.length && hasRules(integrationTools[0].integration)
-          "
-          :group="integrationTools[0].integration"
-          :title="
-            $t('AGENT_TOOLS.INTEGRATION_RULES', {
-              integration: $t(
-                `AGENT_TOOLS.INTEGRATION.${integrationTools[0].integration}`
-              ),
-            })
-          "
-          :config="config"
-          :limits="limits"
-          :is-saving="isSaving"
-          :google-maps-key-saved="googleMapsKeySaved"
-          @save="save"
-        />
+        <div class="flex flex-col gap-4">
+          <TabBar
+            v-if="tabs.length"
+            :tabs="tabs"
+            :initial-active-tab="activeTabIndex"
+            @tab-changed="changeIntegration"
+          />
 
-        <ToolTestBench :tools="integrationTools" @ran="logRef?.load()" />
+          <div class="flex gap-2">
+            <Button
+              v-for="item in VIEWS"
+              :key="item"
+              :label="$t(`AGENT_TOOLS.VIEWS.${item}`)"
+              :variant="view === item ? 'solid' : 'faded'"
+              :color="view === item ? 'blue' : 'slate'"
+              sm
+              @click="view = item"
+            />
+          </div>
 
-        <ToolRunsLog ref="logRef" :tool-names="integrationToolNames" />
+          <template v-if="view === 'tools'">
+            <ToolSection
+              v-for="section in sections"
+              :key="section.key"
+              :section="section"
+              :config="config"
+              :limits="limits"
+              :is-saving="isSaving"
+              :google-maps-key-saved="googleMapsKeySaved"
+              @toggle="toggle"
+              @save="save"
+              @test="openTest"
+            />
+          </template>
+
+          <ToolTestBench
+            v-else-if="view === 'test'"
+            :tools="integrationTools"
+            :selected="testTool"
+          />
+
+          <ToolRunsLog v-else :tool-names="integrationToolNames" />
+        </div>
       </div>
     </template>
   </SettingsLayout>

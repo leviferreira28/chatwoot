@@ -1,13 +1,14 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
 import Button from 'dashboard/components-next/button/Button.vue';
-import { GROUPS_WITH_EXTRAS, RULES_BY_GROUP } from './toolGroups';
 
-// The rules of one group of tools: the numbers their fixed rules use and, for HubSoft, the
-// words that mark a KzPlay package, the registration settings and the Google Maps key
+// The rules of a group of tools: the numbers their fixed rules use and, where the group has
+// them, the words that mark a KzPlay package, the registration settings and the Google Maps
+// key. Saves only its own values.
 const props = defineProps({
-  group: { type: String, required: true },
-  title: { type: String, required: true },
+  numbers: { type: Array, default: () => [] },
+  extras: { type: Array, default: () => [] },
+  title: { type: String, default: '' },
   config: { type: Object, required: true },
   limits: { type: Object, required: true },
   isSaving: { type: Boolean, default: false },
@@ -16,10 +17,12 @@ const props = defineProps({
 
 const emit = defineEmits(['save']);
 
+const DUE_DAYS_EXAMPLE = '5=9, 10=4, 15=5, 20=6';
+
 const numberFields = computed(() =>
-  (RULES_BY_GROUP[props.group] || []).filter(name => props.limits[name])
+  props.numbers.filter(name => props.limits[name])
 );
-const hasExtras = computed(() => GROUPS_WITH_EXTRAS.includes(props.group));
+const has = extra => props.extras.includes(extra);
 
 const form = ref({});
 const kzplayTerms = ref('');
@@ -59,9 +62,9 @@ const save = () => {
   numberFields.value.forEach(name => {
     values[name] = form.value[name] === '' ? '' : String(form.value[name]);
   });
-  if (hasExtras.value) {
-    values.id_crm = form.value.id_crm || '';
-    values.vencimentos = parseDueDays(dueDays.value);
+  if (has('id_crm')) values.id_crm = form.value.id_crm || '';
+  if (has('vencimentos')) values.vencimentos = parseDueDays(dueDays.value);
+  if (has('kzplay_termos')) {
     values.kzplay_termos = kzplayTerms.value
       .split(',')
       .map(term => term.trim())
@@ -73,15 +76,8 @@ const save = () => {
 </script>
 
 <template>
-  <section class="flex flex-col gap-3">
-    <div class="flex flex-col gap-0.5">
-      <h3 class="m-0 text-heading-3 text-n-slate-12">
-        {{ title }}
-      </h3>
-      <span class="text-label-small text-n-slate-11">
-        {{ $t('AGENT_TOOLS.SETTINGS.HELP') }}
-      </span>
-    </div>
+  <div class="flex flex-col gap-3">
+    <span v-if="title" class="text-label text-n-slate-12">{{ title }}</span>
     <div class="grid gap-3 sm:grid-cols-2">
       <label
         v-for="name in numberFields"
@@ -105,31 +101,38 @@ const save = () => {
           }}
         </span>
       </label>
-    </div>
-    <label
-      v-if="hasExtras"
-      class="flex flex-col gap-1 text-label-small text-n-slate-11"
-    >
-      {{ $t('AGENT_TOOLS.SETTINGS.KZPLAY_TERMS') }}
-      <input v-model="kzplayTerms" type="text" class="!mb-0" />
-    </label>
-    <div v-if="hasExtras" class="grid gap-3 sm:grid-cols-2">
-      <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+      <label
+        v-if="has('kzplay_termos')"
+        class="flex flex-col gap-1 text-label-small text-n-slate-11"
+      >
+        {{ $t('AGENT_TOOLS.SETTINGS.KZPLAY_TERMS') }}
+        <input v-model="kzplayTerms" type="text" class="!mb-0" />
+      </label>
+      <label
+        v-if="has('id_crm')"
+        class="flex flex-col gap-1 text-label-small text-n-slate-11"
+      >
         {{ $t('AGENT_TOOLS.SETTINGS.CRM_ID') }}
         <input v-model="form.id_crm" type="text" class="!mb-0" />
         <span>{{ $t('AGENT_TOOLS.SETTINGS.CRM_ID_HELP') }}</span>
       </label>
-      <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+      <label
+        v-if="has('vencimentos')"
+        class="flex flex-col gap-1 text-label-small text-n-slate-11"
+      >
         {{ $t('AGENT_TOOLS.SETTINGS.DUE_DAYS') }}
         <input
           v-model="dueDays"
           type="text"
           class="!mb-0"
-          placeholder="5=9, 10=4, 15=5, 20=6"
+          :placeholder="DUE_DAYS_EXAMPLE"
         />
         <span>{{ $t('AGENT_TOOLS.SETTINGS.DUE_DAYS_HELP') }}</span>
       </label>
-      <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+      <label
+        v-if="has('google_maps_key')"
+        class="flex flex-col gap-1 text-label-small text-n-slate-11"
+      >
         {{ $t('AGENT_TOOLS.SETTINGS.GOOGLE_MAPS_KEY') }}
         <input
           v-model="googleMapsKey"
@@ -151,5 +154,5 @@ const save = () => {
         @click="save"
       />
     </div>
-  </section>
+  </div>
 </template>
