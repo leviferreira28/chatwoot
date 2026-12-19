@@ -29,6 +29,16 @@ RSpec.describe AgentTools::Kzchat::ConsultarBaseConhecimento do
     expect(result['data']['itens'].pluck('titulo')).to contain_exactly('Luzes da ONU', 'Planos')
   end
 
+  it 'brings the best item and only the next ones that fit the budget' do
+    account.knowledge_articles.create!(title: 'Planos Residenciais', content: "Luz #{'a' * 12_000}", agents: ['kaio'])
+    account.knowledge_articles.create!(title: 'Planos Combo', content: "Luz #{'b' * 9_000}", agents: ['kaio'])
+
+    items = run({ 'termo' => 'luz' })['data']['itens']
+
+    expect(items.sum { |item| item['conteudo'].length }).to be <= described_class::BUDGET
+    expect(items).not_to be_empty
+  end
+
   it 'filters by category and says when nothing is found' do
     result = run({ 'termo' => 'luz', 'categoria' => 'planos' }, simulate: true)
 
