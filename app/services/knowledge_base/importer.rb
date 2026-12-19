@@ -9,8 +9,6 @@ class KnowledgeBase::Importer
   pattr_initialize [:account!, :data!]
 
   def perform
-    existing = account.knowledge_articles.pluck(:title)
-    new_rows = rows.reject { |row| existing.include?(row['titulo'].to_s.strip) }
     KnowledgeArticle.transaction do
       new_rows.each { |row| account.knowledge_articles.create!(attributes(row)) }
     end
@@ -20,6 +18,13 @@ class KnowledgeBase::Importer
   end
 
   private
+
+  def new_rows
+    @new_rows ||= begin
+      existing = account.knowledge_articles.pluck(:title)
+      rows.reject { |row| existing.include?(row['titulo'].to_s.strip) }
+    end
+  end
 
   def rows
     @rows ||= begin

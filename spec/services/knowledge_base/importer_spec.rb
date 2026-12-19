@@ -19,7 +19,7 @@ RSpec.describe KnowledgeBase::Importer do
       .to have_attributes(content_format: 'json', category: 'planos_residenciais', agents: ['comercial'], priority: 40,
                           agent_mode: 'search', active: true, content: '{"planos": ["Start 100"]}')
     expect(account.knowledge_articles.find_by!(title: 'Institucional')).to have_attributes(content_format: 'text', active: false,
-                                                                                            agents: ['todos'])
+                                                                                           agents: ['todos'])
     expect(described_class.new(account: account, data: rows).perform).to eq(created: 0, skipped: 2)
   end
 
