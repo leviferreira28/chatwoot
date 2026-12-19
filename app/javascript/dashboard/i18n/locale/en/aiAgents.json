@@ -66,7 +66,7 @@
       "agentes_disponiveis": "The list of the other agents and when to hand over to each",
       "protocolo": "The service protocol",
       "telefone": "The customer's phone",
-      "nome_whatsapp": "The customer's WhatsApp name",
+      "nome_whatsapp": "The customer's first name on WhatsApp, already checked (empty when it is not a person's name: company, profession, nickname, emoji...)",
       "data_hora": "The date and time of the message",
       "empresa": "The company name",
       "agente": "This agent's name",

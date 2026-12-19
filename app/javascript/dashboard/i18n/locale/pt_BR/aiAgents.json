@@ -66,7 +66,7 @@
       "agentes_disponiveis": "A lista dos outros agentes e quando transferir para cada um",
       "protocolo": "O protocolo do atendimento",
       "telefone": "O telefone do cliente",
-      "nome_whatsapp": "O nome do cliente no WhatsApp",
+      "nome_whatsapp": "O primeiro nome do cliente no WhatsApp, já validado (vazio quando não é nome de pessoa: empresa, profissão, apelido, emoji...)",
       "data_hora": "A data e a hora da mensagem",
       "empresa": "O nome da empresa",
       "agente": "O nome deste agente",
