@@ -55,7 +55,7 @@ class AiAgents::PromptBuilder
     others = account.ai_agents.active.ordered.where.not(id: agent.id)
     return I18n.t('ai_agents.prompt.no_other_agents') if others.empty?
 
-    others.map { |other| "- #{other.name} (#{other.role}): #{other.handoff_description.presence || '—'}" }.join("\n")
+    others.map { |other| "- `#{other.role}` (#{other.name}): #{other.handoff_description.presence || '—'}" }.join("\n")
   end
 
   def reasons_list

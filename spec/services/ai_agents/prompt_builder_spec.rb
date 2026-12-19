@@ -19,7 +19,7 @@ RSpec.describe AiAgents::PromptBuilder do
   it 'joins the system block, the agent texts and the items its role always reads' do
     result = described_class.new(agent: katia).perform
 
-    expect(result[:prompt]).to include('Você é Katia', 'da KzNet', '- Kaio (suporte): internet lenta, sem acesso',
+    expect(result[:prompt]).to include('Você é Katia', 'da KzNet', '- `suporte` (Kaio): internet lenta, sem acesso',
                                        '- segunda_via: Pedido de boleto.', 'Você faz a triagem.', 'Fluxo de fatura.', '"pix": "chave"')
     expect(result[:prompt]).not_to include('vencimentos_ids_internos', 'LOS vermelha')
     expect(result[:knowledge]).to eq(always: ['Financeiro'], search: ['Planos'])
@@ -31,8 +31,8 @@ RSpec.describe AiAgents::PromptBuilder do
 
     prompt = described_class.new(agent: katia).perform[:prompt]
 
-    expect(prompt).to include("Agentes:\n- Kaio (suporte)")
-    expect(prompt).not_to include('# Outros agentes')
+    expect(prompt).to include("Agentes:\n- `suporte` (Kaio)")
+    expect(prompt).not_to include('# Equipe de agentes')
   end
 
   it 'fills the context variables in the conversation and keeps them as variables in the preview' do
@@ -41,7 +41,7 @@ RSpec.describe AiAgents::PromptBuilder do
     preview = described_class.new(agent: katia).perform[:prompt]
     filled = described_class.new(agent: katia, context: { 'protocolo' => '2026121900042', 'telefone' => '5577999990000' }).perform[:prompt]
 
-    expect(preview).to include('Protocolo: {{protocolo}}', 'Informe o protocolo {{protocolo}} ao cliente da KzNet.')
-    expect(filled).to include('Protocolo: 2026121900042', 'Telefone do cliente: 5577999990000', 'Informe o protocolo 2026121900042')
+    expect(preview).to include('protocolo: {{protocolo}}', 'Informe o protocolo {{protocolo}} ao cliente da KzNet.')
+    expect(filled).to include('protocolo: 2026121900042', 'telefone_cliente: 5577999990000', 'Informe o protocolo 2026121900042')
   end
 end
