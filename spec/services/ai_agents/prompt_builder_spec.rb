@@ -44,4 +44,12 @@ RSpec.describe AiAgents::PromptBuilder do
     expect(preview).to include('protocolo: {{protocolo}}', 'Informe o protocolo {{protocolo}} ao cliente da KzNet.')
     expect(filled).to include('protocolo: 2026121900042', 'telefone_cliente: 5577999990000', 'Informe o protocolo 2026121900042')
   end
+
+  it 'names the other agents by their role' do
+    katia.update!(prompt: 'Técnico vai para {{agente_suporte}}; comercial para {{agente_comercial}}; eu sou {{agente_triagem}}.')
+
+    prompt = described_class.new(agent: katia).perform[:prompt]
+
+    expect(prompt).to include('Técnico vai para Kaio; comercial para {{agente_comercial}}; eu sou Katia.')
+  end
 end

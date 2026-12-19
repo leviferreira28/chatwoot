@@ -1,0 +1,4 @@
+name: Kaio
+role: suporte
+handoff_description: Suporte técnico com cliente e contrato já identificados - sem conexão, lentidão, oscilação, reinício, Wi-Fi, dispositivo, uso do KzPlay e falha técnica do chip.
+tools: [diagnostico_conexao, reiniciar_cpe, enviar_login_kzplay, consultar_base_conhecimento]

@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_AGENTS_TEMPLATES": {
+        "TITLE": "Agentes prontos",
+        "TEXT": "Na tela Agentes, o botão Modelos prontos traz um agente de cada função (triagem, suporte e comercial), com prompt e base interna. O modelo abre preenchido para revisar: os nomes da empresa e dos agentes entram sozinhos por variáveis, e o que muda de empresa para empresa vem marcado com « », com um aviso de quantos trechos faltam trocar."
+      },
       "AI_AGENTS_FALLBACKS": {
         "TITLE": "Agentes com reservas de outros serviços",
         "TEXT": "Cada agente agora pode ter até 3 reservas em ordem, cada uma com a própria credencial e modelo (ex.: Gemini, DeepSeek). Se o principal falhar, ele tenta a próxima. A DeepSeek também entrou como serviço em Credenciais."

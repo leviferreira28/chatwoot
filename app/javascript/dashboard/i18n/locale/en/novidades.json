@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_AGENTS_TEMPLATES": {
+        "TITLE": "Ready-made agents",
+        "TEXT": "On the Agents screen, the Ready-made agents button brings one agent per role (triagem, suporte and comercial), with prompt and internal base. The template opens filled in for review: the company and agent names fill in through variables, and what differs between companies is marked with « », with a note of how many parts are left to replace."
+      },
       "AI_AGENTS_FALLBACKS": {
         "TITLE": "Agents with fallbacks from other services",
         "TEXT": "Each agent can now have up to 3 fallbacks in order, each with its own credential and model (e.g. Gemini, DeepSeek). If the main one fails, it tries the next. DeepSeek is also a service in Credentials now."

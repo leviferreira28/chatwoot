@@ -7,6 +7,10 @@ class AiAgentsAPI extends ApiClient {
     super('ai_agents', { accountScoped: true });
   }
 
+  templates() {
+    return axios.get(`${this.url}/templates`);
+  }
+
   preview(agent, id) {
     return axios.post(`${this.url}/preview`, { id, ai_agent: agent });
   }

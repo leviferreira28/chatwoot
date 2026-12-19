@@ -43,6 +43,12 @@ RSpec.describe 'AI agents API', type: :request do
     expect(inbox.reload.ai_agent_inbox).to be_nil
   end
 
+  it 'lists the ready-made agents' do
+    get "#{url}/templates", headers: admin.create_new_auth_token, as: :json
+
+    expect(response.parsed_body['payload'].pluck('role')).to eq(%w[comercial suporte triagem])
+  end
+
   it 'refuses agents' do
     get url, headers: agent_user.create_new_auth_token, as: :json
 

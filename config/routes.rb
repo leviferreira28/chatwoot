@@ -221,6 +221,7 @@ Rails.application.routes.draw do
           end
           resources :ai_agents, only: [:index, :create, :update, :destroy] do
             collection do
+              get :templates
               post :preview
               patch :channels, action: :channels_update
             end

@@ -71,7 +71,16 @@
       "empresa": "The company name",
       "agente": "This agent's name",
       "cliente": "The identified customer (name and last document digits)",
-      "contrato": "The selected contract"
+      "contrato": "The selected contract",
+      "agente_triagem": "The name of the agent with the triagem role",
+      "agente_suporte": "The name of the agent with the suporte role",
+      "agente_comercial": "The name of the agent with the comercial role"
+    },
+    "TEMPLATES": {
+      "BUTTON": "Ready-made agents",
+      "HELP": "Start from a ready-made agent. It opens filled in for you to review before saving. The company and agent names fill in by themselves; what differs in your company is marked with « ».",
+      "USE": "Use this template",
+      "MARKERS": "{count} part(s) marked with « » to replace before turning the agent on:"
     }
   }
 }

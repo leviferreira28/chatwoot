@@ -32,6 +32,8 @@ const tools = ref([]);
 const credentials = ref([]);
 const reasons = ref([]);
 const editing = ref(null);
+const templates = ref([]);
+const showTemplates = ref(false);
 const isLoading = ref(false);
 const isSaving = ref(false);
 const isSavingChannels = ref(false);
@@ -59,6 +61,23 @@ const loadOptions = async () => {
     AI_PROVIDERS.includes(credential.provider)
   );
   reasons.value = reasonsResponse.data.payload.filter(reason => reason.active);
+};
+
+// "Modelos prontos": opens a new agent filled from the chosen template, to review and save
+const toggleTemplates = async () => {
+  showTemplates.value = !showTemplates.value;
+  if (!showTemplates.value || templates.value.length) return;
+  try {
+    const { data } = await AiAgentsAPI.templates();
+    templates.value = data.payload;
+  } catch (error) {
+    useAlert(errorOf(error));
+  }
+};
+
+const useTemplate = template => {
+  editing.value = { ...template, key: undefined, active: true };
+  showTemplates.value = false;
 };
 
 const save = async values => {
@@ -128,6 +147,13 @@ onMounted(async () => {
             :text="$t('AI_AGENTS.HELP')"
           />
           <Button
+            :label="$t('AI_AGENTS.TEMPLATES.BUTTON')"
+            icon="i-lucide-library"
+            slate
+            faded
+            @click="toggleTemplates"
+          />
+          <Button
             :label="$t('AI_AGENTS.NEW')"
             icon="i-lucide-plus"
             @click="editing = {}"
@@ -137,6 +163,43 @@ onMounted(async () => {
     </template>
     <template #body>
       <div class="flex flex-col gap-4">
+        <section
+          v-if="showTemplates"
+          class="flex flex-col gap-3 p-4 rounded-xl outline outline-1 outline-n-weak bg-n-solid-1"
+        >
+          <span class="text-label-small text-n-slate-11">
+            {{ $t('AI_AGENTS.TEMPLATES.HELP') }}
+          </span>
+          <div class="grid gap-3 sm:grid-cols-3">
+            <div
+              v-for="template in templates"
+              :key="template.key"
+              class="flex flex-col gap-2 p-3 rounded-lg bg-n-alpha-1"
+            >
+              <span class="flex items-center gap-2">
+                <span class="text-heading-3 text-n-slate-12">
+                  {{ template.name }}
+                </span>
+                <code
+                  class="px-1.5 py-0.5 rounded-md text-label-small bg-n-alpha-2 text-n-slate-11"
+                >
+                  {{ template.role }}
+                </code>
+              </span>
+              <span class="flex-1 text-label-small text-n-slate-11">
+                {{ template.handoff_description }}
+              </span>
+              <div>
+                <Button
+                  :label="$t('AI_AGENTS.TEMPLATES.USE')"
+                  xs
+                  @click="useTemplate(template)"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
         <ChannelsCard
           :channels="channels"
           :agents="agents"

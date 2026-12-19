@@ -32,6 +32,9 @@ const VARIABLES = [
   'data_hora',
   'empresa',
   'agente',
+  'agente_triagem',
+  'agente_suporte',
+  'agente_comercial',
   'cliente',
   'contrato',
 ];
@@ -171,6 +174,13 @@ const insertVariable = name => {
   form.value[field] = text.slice(0, start) + token + text.slice(end);
 };
 
+// Parts a template asks to review: «TROCAR: ...»
+const MARKER = /«[^»]*»/g;
+const markers = computed(() => [
+  ...(form.value.prompt.match(MARKER) || []),
+  ...(form.value.internal_base.match(MARKER) || []),
+]);
+
 const hasAgentsVariable = computed(() =>
   form.value.prompt.includes(AGENTS_VARIABLE)
 );
@@ -180,6 +190,18 @@ const hasAgentsVariable = computed(() =>
   <section
     class="flex flex-col gap-4 p-4 rounded-xl outline outline-1 outline-n-brand bg-n-solid-1"
   >
+    <div
+      v-if="markers.length"
+      class="flex flex-col gap-1 px-3 py-2 rounded-lg bg-n-amber-3 text-n-amber-11 text-label-small"
+    >
+      <strong>
+        {{ $t('AI_AGENTS.TEMPLATES.MARKERS', { count: markers.length }) }}
+      </strong>
+      <span v-for="(marker, index) in markers.slice(0, 5)" :key="index">
+        {{ marker }}
+      </span>
+    </div>
+
     <TabBar
       :tabs="tabs"
       :initial-active-tab="TABS.indexOf(tab)"

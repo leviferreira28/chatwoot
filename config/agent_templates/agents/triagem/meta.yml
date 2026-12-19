@@ -1,0 +1,4 @@
+name: Katia
+role: triagem
+handoff_description: Identificação do cliente, financeiro (fatura, desbloqueio, pagamento), login do KzPlay, informações gerais e cancelamento. Recebe a primeira mensagem.
+tools: [obter_cliente_telefone, obter_cliente_cpf_cnpj, selecionar_contrato, listar_faturas_cliente, enviar_fatura_cliente, desbloqueio_confianca, enviar_login_kzplay, consultar_base_conhecimento]

@@ -5,6 +5,7 @@
 # other agents goes there instead of in the system block. The context variables
 # ({{protocolo}}, {{telefone}}...) work in the system block, the prompt and the internal base:
 # in a conversation they get its values, in the preview they stay as variables.
+# {{agente_<função>}} (agente_suporte...) is the name of the active agent of that role.
 class AiAgents::PromptBuilder
   TEMPLATE = Rails.root.join('config/agent_templates/system_block.md.liquid')
   AGENTS_VARIABLE = '{{agentes_disponiveis}}'.freeze
@@ -13,6 +14,7 @@ class AiAgents::PromptBuilder
   CHARS_PER_TOKEN = 4.0
   # The variables of the conversation context, also listed on the Agents screen
   VARIABLES = %w[telefone nome_whatsapp protocolo data_hora empresa agente cliente contrato].freeze
+  ROLE_VARIABLE = /\{\{\s*agente_([a-z0-9_]+)\s*\}\}/
 
   pattr_initialize [:agent!, { context: {} }]
 
@@ -44,7 +46,18 @@ class AiAgents::PromptBuilder
 
   # {{protocolo}} and the other variables, with or without spaces inside the braces
   def with_variables(text)
-    text.to_s.gsub(/\{\{\s*(#{VARIABLES.join('|')})\s*\}\}/) { context_values[Regexp.last_match(1)] }
+    filled = text.to_s.gsub(/\{\{\s*(#{VARIABLES.join('|')})\s*\}\}/) { context_values[Regexp.last_match(1)] }
+    filled.gsub(ROLE_VARIABLE) { agent_name_of(Regexp.last_match(1)) }
+  end
+
+  def agent_name_of(role)
+    return agent.name if role == agent.role
+
+    agents_by_role[role] || "{{agente_#{role}}}"
+  end
+
+  def agents_by_role
+    @agents_by_role ||= account.ai_agents.active.where.not(id: agent.id).order(:id).pluck(:role, :name).reverse.to_h
   end
 
   def agents_in_prompt?

@@ -27,6 +27,11 @@ class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
     head :ok
   end
 
+  # "Modelos prontos": one agent per role, to start from
+  def templates
+    render json: { payload: AiAgents::Templates.all }
+  end
+
   def preview
     agent = params[:id].present? ? Current.account.ai_agents.find(params[:id]) : Current.account.ai_agents.new
     agent.assign_attributes(agent_params)

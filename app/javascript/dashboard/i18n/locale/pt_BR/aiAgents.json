@@ -71,7 +71,16 @@
       "empresa": "O nome da empresa",
       "agente": "O nome deste agente",
       "cliente": "O cliente identificado (nome e documento final)",
-      "contrato": "O contrato selecionado"
+      "contrato": "O contrato selecionado",
+      "agente_triagem": "O nome do agente com a função triagem",
+      "agente_suporte": "O nome do agente com a função suporte",
+      "agente_comercial": "O nome do agente com a função comercial"
+    },
+    "TEMPLATES": {
+      "BUTTON": "Modelos prontos",
+      "HELP": "Comece de um agente pronto. Ele abre preenchido para você revisar antes de salvar. Os nomes da empresa e dos agentes entram sozinhos; o que for diferente na sua empresa vem marcado com « ».",
+      "USE": "Usar este modelo",
+      "MARKERS": "{count} trecho(s) marcado(s) com « » para trocar antes de ligar o agente:"
     }
   }
 }
