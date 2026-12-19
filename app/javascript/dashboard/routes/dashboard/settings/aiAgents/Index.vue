@@ -20,6 +20,7 @@ const AI_PROVIDERS = [
   'groq',
   'anthropic',
   'gemini',
+  'deepseek',
   'openai_compatible',
 ];
 

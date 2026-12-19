@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_AGENTS_FALLBACKS": {
+        "TITLE": "Agentes com reservas de outros serviços",
+        "TEXT": "Cada agente agora pode ter até 3 reservas em ordem, cada uma com a própria credencial e modelo (ex.: Gemini, DeepSeek). Se o principal falhar, ele tenta a próxima. A DeepSeek também entrou como serviço em Credenciais."
+      },
       "AI_AGENTS": {
         "TITLE": "Tela Agentes",
         "TEXT": "Nova tela Agentes, no menu Inteligência artificial, para cadastrar os agentes de IA: nome, função, quando transferir para ele, prompt e base interna, ferramentas que pode usar e modelo de IA (principal e reserva). A aba Prévia mostra o prompt completo que o agente receberia e o tamanho em tokens. No topo, Canais define quem atende a primeira mensagem de cada canal. Os agentes ainda não respondem clientes: isso chega na próxima etapa."

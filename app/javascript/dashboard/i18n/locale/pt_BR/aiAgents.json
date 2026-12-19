@@ -43,16 +43,17 @@
       "TOOLS_COUNT": "{on} de {total} ferramentas ligadas para este agente",
       "CREDENTIAL": "Credencial de IA",
       "NO_CREDENTIAL": "Escolha uma credencial",
-      "CREDENTIAL_HINT": "A chave de IA da conta, cadastrada em Configurações › Credenciais.",
-      "MODEL": "Modelo principal",
-      "MODEL_HINT": "Vazio: o modelo padrão da credencial.",
-      "FALLBACK_MODEL": "Modelo reserva",
-      "FALLBACK_MODEL_HINT": "Usado se o principal falhar. Vazio: sem reserva.",
+      "CREDENTIAL_HINT": "A chave de IA da conta, cadastrada em Configurações › Credenciais. Modelo vazio: o padrão da credencial.",
+      "MODEL": "Modelo",
       "DEFAULT_REASON": "Motivo padrão",
       "NO_REASON": "Nenhum",
       "DEFAULT_REASON_HINT": "Usado para abrir o atendimento no HubSoft quando nenhum motivo se encaixa.",
       "SAVE": "Salvar",
-      "CANCEL": "Cancelar"
+      "CANCEL": "Cancelar",
+      "MAIN": "Principal",
+      "FALLBACKS": "Reservas, em ordem",
+      "FALLBACKS_HINT": "Se o principal falhar, o agente tenta a 1ª reserva, depois a 2ª, até 3. Use outro serviço (ex.: Gemini, DeepSeek) para que uma queda não derrube todos. Se todas falharem, o cliente recebe uma mensagem fixa e a conversa vai para um atendente.",
+      "ADD_FALLBACK": "Adicionar reserva"
     },
     "PREVIEW": {
       "TOKENS": "Cerca de {count} tokens",

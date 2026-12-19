@@ -2,8 +2,8 @@
 # agent that takes the first message) and the preview of the prompt an agent would receive,
 # built from the form as it is, saved or not.
 class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
-  FIELDS = [:name, :role, :handoff_description, :prompt, :internal_base, :credential_id, :model, :fallback_model,
-            :default_reason_id, :active, { tools: [] }].freeze
+  FIELDS = [:name, :role, :handoff_description, :prompt, :internal_base, :credential_id, :model, :default_reason_id, :active,
+            { tools: [], fallbacks: [:credential_id, :model] }].freeze
 
   before_action -> { check_authorization(AiAgent) }
   before_action :fetch_agent, only: [:update, :destroy]
@@ -61,7 +61,7 @@ class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
   end
 
   def present(agent)
-    agent.slice(:id, :name, :role, :handoff_description, :prompt, :internal_base, :tools, :credential_id, :model, :fallback_model,
+    agent.slice(:id, :name, :role, :handoff_description, :prompt, :internal_base, :tools, :credential_id, :model, :fallbacks,
                 :default_reason_id, :active, :updated_at)
          .merge(credential_name: agent.credential&.name, channel_count: agent.ai_agent_inboxes.size)
   end

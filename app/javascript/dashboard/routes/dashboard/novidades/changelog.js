@@ -12,6 +12,12 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'AI_AGENTS_FALLBACKS',
+    area: 'AI',
+    date: '2026-12-19',
+    kind: 'feature',
+  },
   { key: 'AI_AGENTS', area: 'AI', date: '2026-12-19', kind: 'feature' },
   { key: 'GUEST_CHIP_FIX', area: 'TEAM', date: '2026-12-19', kind: 'fix' },
   {

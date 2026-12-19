@@ -22,6 +22,7 @@ const props = defineProps({
 const emit = defineEmits(['save', 'cancel']);
 
 const TABS = ['identity', 'prompt', 'tools', 'model', 'preview'];
+const MAX_FALLBACKS = 3;
 const AGENTS_VARIABLE = '{{agentes_disponiveis}}';
 
 const { t } = useI18n();
@@ -30,7 +31,8 @@ const tab = ref('identity');
 const form = ref({});
 const preview = ref(null);
 const isPreviewing = ref(false);
-const models = ref([]);
+// The models of each credential, loaded once each
+const modelsByCredential = ref({});
 
 watch(
   () => props.agent,
@@ -44,7 +46,7 @@ watch(
       tools: agent.id ? [...agent.tools] : props.tools.map(tool => tool.name),
       credential_id: agent.credential_id || '',
       model: agent.model || '',
-      fallback_model: agent.fallback_model || '',
+      fallbacks: (agent.fallbacks || []).map(item => ({ ...item })),
       default_reason_id: agent.default_reason_id || '',
       active: agent.active !== false,
     };
@@ -61,6 +63,7 @@ const payload = () => ({
   ...form.value,
   credential_id: form.value.credential_id || null,
   default_reason_id: form.value.default_reason_id || null,
+  fallbacks: form.value.fallbacks.filter(item => item.credential_id),
 });
 
 // Tools by integration, then by subject, as on the Tools screen
@@ -90,19 +93,39 @@ const toggleSection = section => {
 };
 
 const loadModels = async credentialId => {
-  models.value = [];
-  if (!credentialId) return;
+  if (!credentialId || modelsByCredential.value[credentialId]) return;
+  modelsByCredential.value[credentialId] = [];
   try {
     const { data } = await CredentialsAPI.models(credentialId);
-    models.value = data.payload
+    modelsByCredential.value[credentialId] = data.payload
       .filter(model => model.kind === 'text')
       .map(model => model.id);
   } catch {
-    models.value = [];
+    modelsByCredential.value[credentialId] = [];
   }
 };
+const modelsOf = credentialId => modelsByCredential.value[credentialId] || [];
 
-watch(() => form.value.credential_id, loadModels, { immediate: true });
+watch(
+  () => [
+    form.value.credential_id,
+    ...form.value.fallbacks.map(item => item.credential_id),
+  ],
+  ids => ids.forEach(loadModels),
+  { immediate: true }
+);
+
+const addFallback = () => {
+  form.value.fallbacks.push({ credential_id: '', model: '' });
+};
+const removeFallback = index => {
+  form.value.fallbacks.splice(index, 1);
+};
+const moveFallback = (index, step) => {
+  const list = form.value.fallbacks;
+  const [item] = list.splice(index, 1);
+  list.splice(index + step, 0, item);
+};
 
 const loadPreview = async () => {
   isPreviewing.value = true;
@@ -235,44 +258,126 @@ const hasAgentsVariable = computed(() =>
       </div>
     </div>
 
-    <div v-else-if="tab === 'model'" class="flex flex-col gap-3">
-      <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
-        {{ $t('AI_AGENTS.FORM.CREDENTIAL') }}
-        <select v-model="form.credential_id" class="!mb-0">
-          <option value="">{{ $t('AI_AGENTS.FORM.NO_CREDENTIAL') }}</option>
-          <option
-            v-for="credential in credentials"
-            :key="credential.id"
-            :value="credential.id"
-          >
-            {{ credential.name }} ({{ credential.provider }})
-          </option>
-        </select>
-        <span>{{ $t('AI_AGENTS.FORM.CREDENTIAL_HINT') }}</span>
-      </label>
-      <div class="grid gap-3 sm:grid-cols-2">
-        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
-          {{ $t('AI_AGENTS.FORM.MODEL') }}
-          <input
-            v-model.trim="form.model"
-            list="ai-agent-models"
-            class="!mb-0 font-mono"
-          />
-          <span>{{ $t('AI_AGENTS.FORM.MODEL_HINT') }}</span>
-        </label>
-        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
-          {{ $t('AI_AGENTS.FORM.FALLBACK_MODEL') }}
-          <input
-            v-model.trim="form.fallback_model"
-            list="ai-agent-models"
-            class="!mb-0 font-mono"
-          />
-          <span>{{ $t('AI_AGENTS.FORM.FALLBACK_MODEL_HINT') }}</span>
-        </label>
+    <div v-else-if="tab === 'model'" class="flex flex-col gap-4">
+      <div class="flex flex-col gap-2">
+        <span class="text-label text-n-slate-12">
+          {{ $t('AI_AGENTS.FORM.MAIN') }}
+        </span>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+            {{ $t('AI_AGENTS.FORM.CREDENTIAL') }}
+            <select v-model="form.credential_id" class="!mb-0">
+              <option value="">{{ $t('AI_AGENTS.FORM.NO_CREDENTIAL') }}</option>
+              <option
+                v-for="credential in credentials"
+                :key="credential.id"
+                :value="credential.id"
+              >
+                {{ credential.name }} ({{ credential.provider }})
+              </option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+            {{ $t('AI_AGENTS.FORM.MODEL') }}
+            <input
+              v-model.trim="form.model"
+              :list="`ai-agent-models-${form.credential_id}`"
+              class="!mb-0 font-mono"
+            />
+          </label>
+        </div>
+        <span class="text-label-small text-n-slate-11">
+          {{ $t('AI_AGENTS.FORM.CREDENTIAL_HINT') }}
+        </span>
       </div>
-      <datalist id="ai-agent-models">
-        <option v-for="model in models" :key="model" :value="model" />
+
+      <div class="flex flex-col gap-2">
+        <span class="text-label text-n-slate-12">
+          {{ $t('AI_AGENTS.FORM.FALLBACKS') }}
+        </span>
+        <span class="text-label-small text-n-slate-11">
+          {{ $t('AI_AGENTS.FORM.FALLBACKS_HINT') }}
+        </span>
+        <div
+          v-for="(fallback, index) in form.fallbacks"
+          :key="index"
+          class="flex items-end gap-2 p-2 rounded-lg bg-n-alpha-1"
+        >
+          <span class="pb-2 text-label text-n-slate-11">{{ index + 1 }}.</span>
+          <label
+            class="flex flex-col flex-1 gap-1 text-label-small text-n-slate-11"
+          >
+            {{ $t('AI_AGENTS.FORM.CREDENTIAL') }}
+            <select v-model="fallback.credential_id" class="!mb-0">
+              <option value="">{{ $t('AI_AGENTS.FORM.NO_CREDENTIAL') }}</option>
+              <option
+                v-for="credential in credentials"
+                :key="credential.id"
+                :value="credential.id"
+              >
+                {{ credential.name }} ({{ credential.provider }})
+              </option>
+            </select>
+          </label>
+          <label
+            class="flex flex-col flex-1 gap-1 text-label-small text-n-slate-11"
+          >
+            {{ $t('AI_AGENTS.FORM.MODEL') }}
+            <input
+              v-model.trim="fallback.model"
+              :list="`ai-agent-models-${fallback.credential_id}`"
+              class="!mb-0 font-mono"
+            />
+          </label>
+          <Button
+            icon="i-lucide-arrow-up"
+            slate
+            ghost
+            xs
+            :disabled="index === 0"
+            @click="moveFallback(index, -1)"
+          />
+          <Button
+            icon="i-lucide-arrow-down"
+            slate
+            ghost
+            xs
+            :disabled="index === form.fallbacks.length - 1"
+            @click="moveFallback(index, 1)"
+          />
+          <Button
+            icon="i-lucide-trash-2"
+            ruby
+            ghost
+            xs
+            @click="removeFallback(index)"
+          />
+        </div>
+        <div>
+          <Button
+            v-if="form.fallbacks.length < MAX_FALLBACKS"
+            :label="$t('AI_AGENTS.FORM.ADD_FALLBACK')"
+            icon="i-lucide-plus"
+            slate
+            faded
+            xs
+            @click="addFallback"
+          />
+        </div>
+      </div>
+
+      <datalist
+        v-for="credentialId in Object.keys(modelsByCredential)"
+        :id="`ai-agent-models-${credentialId}`"
+        :key="credentialId"
+      >
+        <option
+          v-for="model in modelsOf(credentialId)"
+          :key="model"
+          :value="model"
+        />
       </datalist>
+
       <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
         {{ $t('AI_AGENTS.FORM.DEFAULT_REASON') }}
         <select v-model="form.default_reason_id" class="!mb-0">

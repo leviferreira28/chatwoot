@@ -17,6 +17,7 @@ const AI_PROVIDERS = [
   'groq',
   'anthropic',
   'gemini',
+  'deepseek',
   'openai_compatible',
 ];
 // The kind of model each feature needs; the field only suggests models of that kind

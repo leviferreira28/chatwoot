@@ -43,16 +43,17 @@
       "TOOLS_COUNT": "{on} of {total} tools on for this agent",
       "CREDENTIAL": "AI credential",
       "NO_CREDENTIAL": "Pick a credential",
-      "CREDENTIAL_HINT": "The account's AI key, saved in Settings › Credentials.",
-      "MODEL": "Main model",
-      "MODEL_HINT": "Empty: the credential's default model.",
-      "FALLBACK_MODEL": "Fallback model",
-      "FALLBACK_MODEL_HINT": "Used if the main one fails. Empty: no fallback.",
+      "CREDENTIAL_HINT": "The account's AI key, saved in Settings › Credentials. Empty model: the credential's default.",
+      "MODEL": "Model",
       "DEFAULT_REASON": "Default reason",
       "NO_REASON": "None",
       "DEFAULT_REASON_HINT": "Used to open the HubSoft atendimento when no reason fits.",
       "SAVE": "Save",
-      "CANCEL": "Cancel"
+      "CANCEL": "Cancel",
+      "MAIN": "Main",
+      "FALLBACKS": "Fallbacks, in order",
+      "FALLBACKS_HINT": "If the main one fails, the agent tries the 1st fallback, then the 2nd, up to 3. Use another service (e.g. Gemini, DeepSeek) so one outage doesn't take them all down. If all fail, the customer gets a fixed message and the conversation goes to a person.",
+      "ADD_FALLBACK": "Add fallback"
     },
     "PREVIEW": {
       "TOKENS": "About {count} tokens",

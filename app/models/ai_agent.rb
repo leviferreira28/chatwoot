@@ -4,7 +4,7 @@
 #
 #  id                  :bigint           not null, primary key
 #  active              :boolean          default(TRUE), not null
-#  fallback_model      :string
+#  fallbacks           :jsonb            not null
 #  handoff_description :text             default(""), not null
 #  internal_base       :text             default(""), not null
 #  model               :string
@@ -27,7 +27,9 @@
 
 # An AI agent of the account (Inteligência artificial › Agentes): the name the customer sees,
 # its role (triagem, comercial, suporte...), when the others hand over to it, its own prompt
-# and internal base, the tools it may call and the AI model it answers with. The rules every
+# and internal base, the tools it may call and the AI model it answers with, plus up to
+# MAX_FALLBACKS fallbacks in order (another credential and model each, such as Gemini or
+# DeepSeek), tried when the one before fails. The rules every
 # agent shares come from the system block (AiAgents::PromptBuilder), never from its prompt.
 class AiAgent < ApplicationRecord
   include KzAuditable
@@ -35,6 +37,7 @@ class AiAgent < ApplicationRecord
 
   MAX_PROMPT = 100_000
   MAX_INTERNAL_BASE = 150_000
+  MAX_FALLBACKS = 3
 
   belongs_to :account
   belongs_to :credential, optional: true
@@ -48,10 +51,11 @@ class AiAgent < ApplicationRecord
   validates :handoff_description, length: { maximum: 1000 }
   validates :prompt, length: { maximum: MAX_PROMPT }
   validates :internal_base, length: { maximum: MAX_INTERNAL_BASE }
-  validates :model, :fallback_model, length: { maximum: 100 }
+  validates :model, length: { maximum: 100 }
   validate :known_tools
   validate :credential_of_the_account
   validate :reason_of_the_account
+  validate :valid_fallbacks
 
   scope :ordered, -> { order(:name) }
   scope :active, -> { where(active: true) }
@@ -61,9 +65,24 @@ class AiAgent < ApplicationRecord
     model.presence || credential&.default_model
   end
 
+  # The [credential, model] pairs to try, in order: the main one, then each fallback
+  def attempts
+    main = credential ? [[credential, model_to_use]] : []
+    main + fallbacks.filter_map do |fallback|
+      fallback_credential = account_credentials.find_by(id: fallback['credential_id'])
+      [fallback_credential, fallback['model'].presence || fallback_credential.default_model] if fallback_credential
+    end
+  end
+
   private
 
+  def account_credentials
+    Credential.available_to(account).ai
+  end
+
   def normalize
+    self.fallbacks = Array(fallbacks).map { |item| { 'credential_id' => item['credential_id'].to_i, 'model' => item['model'].to_s.strip } }
+                                     .reject { |item| item['credential_id'].zero? }
     self.name = name.to_s.strip
     self.role = role.to_s.strip.downcase.tr(' -', '__')
     self.tools = Array(tools).map(&:to_s).compact_blank.uniq
@@ -75,10 +94,14 @@ class AiAgent < ApplicationRecord
   end
 
   def credential_of_the_account
-    return if credential_id.blank?
-    return errors.add(:credential, :invalid) unless Credential.available_to(account).exists?(id: credential_id)
+    errors.add(:credential, :invalid) if credential_id.present? && !account_credentials.exists?(id: credential_id)
+  end
 
-    errors.add(:credential, :invalid) unless Credential::AI_PROVIDERS.include?(credential.provider)
+  def valid_fallbacks
+    return errors.add(:fallbacks, :too_long, count: MAX_FALLBACKS) if fallbacks.size > MAX_FALLBACKS
+
+    ids = fallbacks.pluck('credential_id')
+    errors.add(:fallbacks, :invalid) if account_credentials.where(id: ids).count != ids.uniq.size
   end
 
   def reason_of_the_account

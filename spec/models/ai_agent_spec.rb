@@ -34,4 +34,23 @@ RSpec.describe AiAgent do
     agent.model = 'gpt-y'
     expect(agent.model_to_use).to eq('gpt-y')
   end
+
+  it 'tries the main model, then the fallbacks in order, each with its own credential' do
+    openai = Credential.create!(account: account, name: 'OpenAI', provider: 'openai', api_key: 'sk-1', default_model: 'gpt-x')
+    gemini = Credential.create!(account: account, name: 'Gemini', provider: 'gemini', api_key: 'g-1', default_model: 'gemini-y')
+    deepseek = Credential.create!(account: account, name: 'DeepSeek', provider: 'deepseek', api_key: 'd-1')
+    agent = account.ai_agents.create!(name: 'Katia', role: 'triagem', credential: openai,
+                                      fallbacks: [{ credential_id: gemini.id }, { credential_id: deepseek.id, model: 'deepseek-chat' }])
+
+    expect(agent.attempts).to eq([[openai, 'gpt-x'], [gemini, 'gemini-y'], [deepseek, 'deepseek-chat']])
+    expect(deepseek.endpoint).to eq('https://api.deepseek.com/v1')
+  end
+
+  it 'refuses more than three fallbacks or a credential of another account' do
+    other = Credential.create!(account: create(:account), name: 'Outra', provider: 'openai', api_key: 'sk-2')
+    mine = Credential.create!(account: account, name: 'Minha', provider: 'openai', api_key: 'sk-3')
+
+    expect(account.ai_agents.new(name: 'Kaio', role: 'suporte', fallbacks: [{ credential_id: other.id }])).not_to be_valid
+    expect(account.ai_agents.new(name: 'Kaio', role: 'suporte', fallbacks: Array.new(4) { { credential_id: mine.id } })).not_to be_valid
+  end
 end

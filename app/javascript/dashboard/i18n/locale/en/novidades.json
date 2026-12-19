@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_AGENTS_FALLBACKS": {
+        "TITLE": "Agents with fallbacks from other services",
+        "TEXT": "Each agent can now have up to 3 fallbacks in order, each with its own credential and model (e.g. Gemini, DeepSeek). If the main one fails, it tries the next. DeepSeek is also a service in Credentials now."
+      },
       "AI_AGENTS": {
         "TITLE": "Agents screen",
         "TEXT": "New Agents screen, in the Artificial intelligence menu, to set up the AI agents: name, role, when to hand over to it, prompt and internal base, tools it may use and AI model (main and fallback). The Preview tab shows the whole prompt the agent would receive and its size in tokens. On top, Channels sets who takes the first message of each channel. Agents do not answer customers yet: that comes in the next step."
