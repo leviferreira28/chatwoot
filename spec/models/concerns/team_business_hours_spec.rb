@@ -49,6 +49,18 @@ RSpec.describe TeamBusinessHours do
       expect(team.open_at?(wednesday_noon + 1.day + 1.hour)).to be(true)
     end
 
+    it 'uses the hours set on a holiday before the team holiday hours' do
+      team.update!(business_hours: weekdays + [{ 'day_of_week' => 7, 'closed' => false, 'open' => '08:00', 'close' => '18:00' }])
+      natal = TeamHoliday.create!(account: account, name: 'Natal', all_day: true, date: Date.new(2026, 12, 9),
+                                  hours_mode: 'custom', open_time: '08:00', close_time: '11:00')
+
+      expect(team.open_at?(wednesday_noon.change(hour: 10))).to be(true)
+      expect(team.open_at?(wednesday_noon)).to be(false)
+
+      natal.update!(hours_mode: 'closed')
+      expect(team.open_at?(wednesday_noon.change(hour: 10))).to be(false)
+    end
+
     it 'keeps a holiday period closed even with holiday hours' do
       team.update!(business_hours: weekdays + [{ 'day_of_week' => 7, 'closed' => false, 'open' => '00:00', 'close' => '23:59' }])
       TeamHoliday.create!(account: account, team: team, name: 'Recesso', all_day: false,

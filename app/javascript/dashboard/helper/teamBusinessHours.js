@@ -80,6 +80,16 @@ export const holidayPlace = holiday => {
   return holiday.holiday_scope === 'state' ? holiday.state : '';
 };
 
+// An all-day holiday follows each team's holiday hours, closes every team it covers, or
+// opens them in a special period
+export const HOLIDAY_HOURS_MODES = ['team', 'closed', 'custom'];
+
+const isCustomHours = form => form.allDay && form.hoursMode === 'custom';
+
+export const isHolidayHoursValid = form =>
+  !isCustomHours(form) ||
+  (!!form.openTime && !!form.closeTime && form.closeTime > form.openTime);
+
 export const holidayPayload = form => ({
   name: form.name.trim(),
   holiday_scope: form.scope,
@@ -90,6 +100,9 @@ export const holidayPayload = form => ({
   date: form.allDay ? form.date : null,
   starts_at: form.allDay ? null : new Date(form.startsAt).toISOString(),
   ends_at: form.allDay ? null : new Date(form.endsAt).toISOString(),
+  hours_mode: form.allDay ? form.hoursMode : 'team',
+  open_time: isCustomHours(form) ? form.openTime : null,
+  close_time: isCustomHours(form) ? form.closeTime : null,
 });
 
 export const holidayToForm = holiday => ({
@@ -106,4 +119,7 @@ export const holidayToForm = holiday => ({
   endsAt: holiday.ends_at
     ? format(fromUnixTime(holiday.ends_at), DATE_TIME_INPUT_FORMAT)
     : '',
+  hoursMode: holiday.hours_mode || 'team',
+  openTime: holiday.open_time || '08:00',
+  closeTime: holiday.close_time || '12:00',
 });

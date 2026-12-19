@@ -4,6 +4,7 @@ import {
   holidayPayload,
   holidayPlace,
   holidayWhenLabel,
+  isHolidayHoursValid,
 } from '../teamBusinessHours';
 
 describe('teamBusinessHours helper', () => {
@@ -48,6 +49,9 @@ describe('teamBusinessHours helper', () => {
         teamId: '',
         allDay: true,
         date: '2026-12-25',
+        hoursMode: 'custom',
+        openTime: '08:00',
+        closeTime: '11:00',
       })
     ).toEqual({
       name: 'Natal',
@@ -59,7 +63,18 @@ describe('teamBusinessHours helper', () => {
       date: '2026-12-25',
       starts_at: null,
       ends_at: null,
+      hours_mode: 'custom',
+      open_time: '08:00',
+      close_time: '11:00',
     });
+  });
+
+  it('checks the special hours of a holiday', () => {
+    const form = { allDay: true, hoursMode: 'custom', openTime: '12:00' };
+
+    expect(isHolidayHoursValid({ ...form, closeTime: '11:00' })).toBe(false);
+    expect(isHolidayHoursValid({ ...form, closeTime: '13:00' })).toBe(true);
+    expect(isHolidayHoursValid({ allDay: true, hoursMode: 'team' })).toBe(true);
   });
 
   it('keeps the state and the city of a municipal holiday', () => {

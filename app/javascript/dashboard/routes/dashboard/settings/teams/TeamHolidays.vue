@@ -11,6 +11,8 @@ import {
   holidayPlace,
   holidayToForm,
   holidayWhenLabel,
+  HOLIDAY_HOURS_MODES,
+  isHolidayHoursValid,
 } from 'dashboard/helper/teamBusinessHours';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
@@ -40,6 +42,9 @@ const emptyForm = () => ({
   date: '',
   startsAt: '',
   endsAt: '',
+  hoursMode: 'team',
+  openTime: '08:00',
+  closeTime: '12:00',
 });
 
 const holidays = ref([]);
@@ -87,13 +92,22 @@ const headers = computed(() => [
   '',
 ]);
 
+// What the holiday does to the hours, for the list
+const hoursLabel = holiday =>
+  holiday.hours_mode === 'custom'
+    ? t('TEAM_HOLIDAYS.HOURS_CUSTOM', {
+        open: holiday.open_time,
+        close: holiday.close_time,
+      })
+    : t(`TEAM_HOLIDAYS.HOURS_MODES.${holiday.hours_mode || 'team'}`);
+
 const isFormValid = computed(() => {
   const { name, scope, state, city, allDay, date, startsAt, endsAt } =
     form.value;
   if (!name.trim()) return false;
   if (scope !== 'national' && !state) return false;
   if (scope === 'municipal' && !city.trim()) return false;
-  if (allDay) return !!date;
+  if (allDay) return !!date && isHolidayHoursValid(form.value);
   return !!startsAt && !!endsAt && new Date(endsAt) > new Date(startsAt);
 });
 
@@ -316,6 +330,44 @@ onMounted(async () => {
                 />
               </label>
             </template>
+            <template v-if="form.allDay">
+              <label
+                class="flex flex-col gap-1 text-label-small text-n-slate-11"
+              >
+                {{ $t('TEAM_HOLIDAYS.HOURS') }}
+                <select v-model="form.hoursMode" class="!mb-0">
+                  <option
+                    v-for="mode in HOLIDAY_HOURS_MODES"
+                    :key="mode"
+                    :value="mode"
+                  >
+                    {{ $t(`TEAM_HOLIDAYS.HOURS_MODES.${mode}`) }}
+                  </option>
+                </select>
+              </label>
+              <template v-if="form.hoursMode === 'custom'">
+                <label
+                  class="flex flex-col gap-1 text-label-small text-n-slate-11"
+                >
+                  {{ $t('TEAM_BUSINESS_HOURS.FROM') }}
+                  <input
+                    v-model="form.openTime"
+                    type="time"
+                    class="!mb-0 w-28"
+                  />
+                </label>
+                <label
+                  class="flex flex-col gap-1 text-label-small text-n-slate-11"
+                >
+                  {{ $t('TEAM_BUSINESS_HOURS.TO') }}
+                  <input
+                    v-model="form.closeTime"
+                    type="time"
+                    class="!mb-0 w-28"
+                  />
+                </label>
+              </template>
+            </template>
             <Button
               :label="$t('TEAM_HOLIDAYS.SAVE')"
               :is-loading="isSaving"
@@ -370,6 +422,12 @@ onMounted(async () => {
                 </BaseTableCell>
                 <BaseTableCell class="whitespace-nowrap tabular-nums">
                   {{ holidayWhenLabel(holiday) }}
+                  <span
+                    v-if="holiday.all_day"
+                    class="block text-label-small text-n-slate-11"
+                  >
+                    {{ hoursLabel(holiday) }}
+                  </span>
                 </BaseTableCell>
                 <BaseTableCell align="end" class="whitespace-nowrap">
                   <Button

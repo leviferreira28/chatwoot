@@ -17,7 +17,7 @@
     "ENTRIES": {
       "TEAM_HOLIDAY_HOURS": {
         "TITLE": "Holiday hours per team",
-        "TEXT": "Each team's business hours got a Holidays row: closed (as before) or open in a period you choose, e.g. 08:00 to 12:00. It applies on all-day holidays, so one team can work on a holiday while another stays closed. Holiday periods (recess) still always close."
+        "TEXT": "Each team's business hours got a Holidays row: closed (as before) or open in a period you choose, e.g. 08:00 to 12:00. It applies on all-day holidays, so one team can work on a holiday while another stays closed. Holiday periods (recess) still always close. Each all-day holiday can also have its own hours: each team's holiday hours, closed for all, or special hours (e.g. Christmas 08:00 to 11:00)."
       },
       "AI_INVOICE_CHOSEN_CUSTOMER": {
         "TITLE": "Invoices when the number has more than one customer",

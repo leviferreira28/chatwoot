@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_19_171512) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_19_230012) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -2388,6 +2388,9 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_19_171512) do
     t.string "holiday_scope", default: "national", null: false
     t.string "state"
     t.string "city"
+    t.string "hours_mode", default: "team", null: false
+    t.string "open_time"
+    t.string "close_time"
     t.boolean "automatic", default: false, null: false
     t.index ["account_id", "date"], name: "index_team_holidays_on_account_id_and_date"
     t.index ["account_id", "ends_at"], name: "index_team_holidays_on_account_id_and_ends_at"

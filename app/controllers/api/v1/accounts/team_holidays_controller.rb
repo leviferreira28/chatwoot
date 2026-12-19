@@ -57,7 +57,8 @@ class Api::V1::Accounts::TeamHolidaysController < Api::V1::Accounts::BaseControl
   end
 
   def holiday_params
-    params.require(:team_holiday).permit(:name, :team_id, :all_day, :date, :starts_at, :ends_at, :holiday_scope, :state, :city)
+    params.require(:team_holiday).permit(:name, :team_id, :all_day, :date, :starts_at, :ends_at, :holiday_scope, :state, :city,
+                                         :hours_mode, :open_time, :close_time)
   end
 
   def remove_upcoming_automatic

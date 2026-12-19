@@ -10,3 +10,6 @@ json.holiday_scope resource.holiday_scope
 json.state resource.state
 json.city resource.city
 json.automatic resource.automatic
+json.hours_mode resource.hours_mode
+json.open_time resource.open_time
+json.close_time resource.close_time

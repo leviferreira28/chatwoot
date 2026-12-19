@@ -33,7 +33,7 @@
   },
   "TEAM_HOLIDAYS": {
     "HEADER": "Feriados",
-    "DESCRIPTION": "Dias ou períodos em que um time, ou todos, ficam fechados. As conversas esperam na fila e o cliente recebe a mensagem de fechado do time.",
+    "DESCRIPTION": "Dias ou períodos em que um time, ou todos, ficam fechados ou em horário especial. Fora do horário, as conversas esperam na fila e o cliente recebe a mensagem de fechado do time.",
     "NEW": "Novo feriado",
     "EDIT": "Editar feriado",
     "NAME": "Nome",
@@ -69,6 +69,13 @@
     "NATIONAL_AUTO": "Preencher os feriados nacionais automaticamente",
     "NATIONAL_AUTO_HINT": "Adiciona os feriados nacionais deste ano e do próximo, para todos os times, e todo ano acrescenta o seguinte. Carnaval e Corpus Christi são pontos facultativos: cadastre à mão se a empresa fecha. Ao desligar, os feriados automáticos que ainda não passaram são removidos.",
     "NATIONAL_ON": "Feriados nacionais preenchidos",
-    "NATIONAL_OFF": "Feriados nacionais automáticos desligados"
+    "NATIONAL_OFF": "Feriados nacionais automáticos desligados",
+    "HOURS": "Horário neste feriado",
+    "HOURS_MODES": {
+      "team": "Horário de feriado de cada time",
+      "closed": "Fechado para todos",
+      "custom": "Horário especial"
+    },
+    "HOURS_CUSTOM": "Aberto das {open} às {close}"
   }
 }

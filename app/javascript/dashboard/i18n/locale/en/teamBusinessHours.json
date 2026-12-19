@@ -33,7 +33,7 @@
   },
   "TEAM_HOLIDAYS": {
     "HEADER": "Holidays",
-    "DESCRIPTION": "Days or periods when a team, or every team, is closed. Conversations wait in the queue and customers get the team's closed message.",
+    "DESCRIPTION": "Days or periods when a team, or all, are closed or work special hours. Outside the hours, conversations wait in the queue and the customer gets the team's closed message.",
     "NEW": "New holiday",
     "EDIT": "Edit holiday",
     "NAME": "Name",
@@ -69,6 +69,13 @@
     "NATIONAL_AUTO": "Fill the national holidays automatically",
     "NATIONAL_AUTO_HINT": "Adds the national holidays of this year and the next, for every team, and adds the following year every year. Carnival and Corpus Christi are optional days: add them by hand if the company closes. Turned off, the upcoming automatic holidays are removed.",
     "NATIONAL_ON": "National holidays filled",
-    "NATIONAL_OFF": "Automatic national holidays turned off"
+    "NATIONAL_OFF": "Automatic national holidays turned off",
+    "HOURS": "Hours on this holiday",
+    "HOURS_MODES": {
+      "team": "Each team's holiday hours",
+      "closed": "Closed for all",
+      "custom": "Special hours"
+    },
+    "HOURS_CUSTOM": "Open from {open} to {close}"
   }
 }

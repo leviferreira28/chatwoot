@@ -60,10 +60,24 @@ module TeamBusinessHours
 
   private
 
-  # The holiday entry on an all-day holiday (none: closed), the weekday's otherwise
+  # The weekday's hours, or on an all-day holiday the holiday's own hours or else the
+  # team's holiday entry (none: closed)
   def hours_of(local_time)
-    day_of_week = holidays_in_force.all_day_on(local_time.to_date).exists? ? HOLIDAY : local_time.wday
-    business_hours.find { |entry| entry['day_of_week'] == day_of_week }
+    holidays = holidays_in_force.all_day_on(local_time.to_date).to_a
+    return business_hours.find { |entry| entry['day_of_week'] == local_time.wday } if holidays.empty?
+
+    holiday_hours(holidays)
+  end
+
+  # The team's own holiday before a general one, and hours set on the holiday before the
+  # team's holiday entry
+  def holiday_hours(holidays)
+    holiday = holidays.min_by { |item| [item.team_id ? 0 : 1, item.hours_mode == 'team' ? 1 : 0] }
+    case holiday.hours_mode
+    when 'closed' then nil
+    when 'custom' then { 'closed' => false, 'open' => holiday.open_time, 'close' => holiday.close_time }
+    else business_hours.find { |entry| entry['day_of_week'] == HOLIDAY }
+    end
   end
 
   def holidays_in_force
