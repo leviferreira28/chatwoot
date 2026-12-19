@@ -12,19 +12,22 @@
     "DELETE_CONFIRM": "Delete the agent {name}? The channels it takes the first message of are turned off.",
     "INACTIVE": "Off",
     "NO_MODEL": "no model",
-    "CARD_LINE": "{model} · {tools} tools · {channels} channel(s)",
+    "CARD_LINE": "{model} · {tools} tools",
     "CHANNELS": {
-      "TITLE": "Channels",
-      "HELP": "Who takes the first message of each channel. Off: only people answer. Turn on one channel at a time.",
-      "OFF": "Off",
-      "SAVE": "Save channels",
-      "SAVED": "Channels saved"
+      "STEP_HINT": "Turn on the channels where this agent takes the customer's first message. An agent may have several channels; each channel has a single entry agent. Usually only the triage agent turns channels on: the others get conversations by transfer, from any channel.",
+      "TODAY": "Today: {name}",
+      "TAKES_FROM": "Moves from {name} to this agent",
+      "NONE": "No channel in the account.",
+      "CONFIRM_ON": "Turn the AI on in {names}? From then on it answers the customers of that channel.",
+      "ANSWERS": "Takes the first message of: {names}",
+      "BY_TRANSFER": "No channel: gets conversations by transfer"
     },
     "TABS": {
       "identity": "Identity",
       "prompt": "Prompt",
       "tools": "Tools",
       "model": "Model",
+      "channels": "Channels",
       "preview": "Preview"
     },
     "FORM": {
@@ -156,6 +159,15 @@
       "CHOOSE": "Choose model",
       "CHANGE": "Change model"
     },
-    "EDIT_TITLE": "Edit agent: {name}"
+    "EDIT_TITLE": "Edit agent: {name}",
+    "INBOX": {
+      "TAB": "AI agent",
+      "LABEL": "AI agent",
+      "NONE": "None (people only)",
+      "HINT": "The agent that takes the first message of this channel's customers. The other agents come in by transfer. It can also be turned on in the agent's Channels step.",
+      "BOT_WARNING": "This channel also has the bot {name} linked: both would answer. Unlink it in Bot Configuration.",
+      "SAVE": "Save",
+      "SAVED": "Channel AI agent saved"
+    }
   }
 }

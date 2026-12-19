@@ -33,6 +33,7 @@ import WhatsappCallingPage from './settingsPage/WhatsappCallingPage.vue';
 import CustomerSatisfactionPage from './settingsPage/CustomerSatisfactionPage.vue';
 import CollaboratorsPage from './settingsPage/CollaboratorsPage.vue';
 import BotConfiguration from './components/BotConfiguration.vue';
+import InboxAiAgent from '../aiAgents/InboxAiAgent.vue';
 import AccountHealth from './components/AccountHealth.vue';
 import TwilioHealth from './components/TwilioHealth.vue';
 import WhatsappManualMigrationDialog from './components/WhatsappManualMigrationDialog.vue';
@@ -63,6 +64,7 @@ export default {
     Banner,
     InboxActivationButton,
     BotConfiguration,
+    InboxAiAgent,
     ChannelName,
     CollaboratorsPage,
     ConfigurationPage,
@@ -211,6 +213,11 @@ export default {
           key: 'collaborators',
           name: this.$t('INBOX_MGMT.TABS.COLLABORATORS'),
         },
+        // KzChat: the AI agent that takes the first message of this channel
+        {
+          key: 'ai-agent',
+          name: this.$t('AI_AGENTS.INBOX.TAB'),
+        },
       ];
 
       visibleToAllChannelTabs = [
@@ -337,7 +344,7 @@ export default {
       return getInboxIconByType(type, medium, 'line', voiceEnabled);
     },
     bannerMaxWidth() {
-      const narrowTabs = ['collaborators', 'bot-configuration'];
+      const narrowTabs = ['collaborators', 'bot-configuration', 'ai-agent'];
       const wideIfWebWidget = ['configuration', 'inbox-settings'];
       if (narrowTabs.includes(this.selectedTabKey)) return 'max-w-4xl';
       if (wideIfWebWidget.includes(this.selectedTabKey)) {
@@ -1517,6 +1524,9 @@ export default {
 
         <div v-if="selectedTabKey === 'collaborators'" class="mx-6 max-w-4xl">
           <CollaboratorsPage :inbox="inbox" />
+        </div>
+        <div v-if="selectedTabKey === 'ai-agent'" class="mx-6 max-w-4xl">
+          <InboxAiAgent :inbox-id="inbox.id" />
         </div>
         <div
           v-if="selectedTabKey === 'configuration'"

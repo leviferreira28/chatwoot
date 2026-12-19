@@ -12,19 +12,22 @@
     "DELETE_CONFIRM": "Excluir o agente {name}? Os canais em que ele atende a primeira mensagem ficam desligados.",
     "INACTIVE": "Desativado",
     "NO_MODEL": "sem modelo",
-    "CARD_LINE": "{model} · {tools} ferramentas · {channels} canal(is)",
+    "CARD_LINE": "{model} · {tools} ferramentas",
     "CHANNELS": {
-      "TITLE": "Canais",
-      "HELP": "Quem atende a primeira mensagem de cada canal. Desligado: só pessoas atendem. Ligue um canal de cada vez.",
-      "OFF": "Desligado",
-      "SAVE": "Salvar canais",
-      "SAVED": "Canais salvos"
+      "STEP_HINT": "Ligue os canais em que este agente recebe a primeira mensagem do cliente. Um agente pode ter vários canais; cada canal tem um só agente de entrada. Normalmente só o de triagem liga canais: os outros recebem as conversas por transferência, de qualquer canal.",
+      "TODAY": "Hoje: {name}",
+      "TAKES_FROM": "Passa de {name} para este agente",
+      "NONE": "Nenhum canal na conta.",
+      "CONFIRM_ON": "Ligar a IA em {names}? A partir daí ela responde os clientes desse canal.",
+      "ANSWERS": "Atende a primeira mensagem de: {names}",
+      "BY_TRANSFER": "Sem canal: recebe conversas por transferência"
     },
     "TABS": {
       "identity": "Identidade",
       "prompt": "Prompt",
       "tools": "Ferramentas",
       "model": "Modelo",
+      "channels": "Canais",
       "preview": "Prévia"
     },
     "FORM": {
@@ -156,6 +159,15 @@
       "CHOOSE": "Escolher modelo",
       "CHANGE": "Trocar modelo"
     },
-    "EDIT_TITLE": "Editar agente: {name}"
+    "EDIT_TITLE": "Editar agente: {name}",
+    "INBOX": {
+      "TAB": "Agente de IA",
+      "LABEL": "Agente de IA",
+      "NONE": "Nenhum (só pessoas)",
+      "HINT": "O agente que recebe a primeira mensagem dos clientes deste canal. Os outros agentes entram por transferência. Também dá para ligar no passo Canais do agente.",
+      "BOT_WARNING": "Este canal também tem o robô {name} vinculado: os dois responderiam juntos. Desvincule-o em Configuração do Bot.",
+      "SAVE": "Salvar",
+      "SAVED": "Agente de IA do canal salvo"
+    }
   }
 }

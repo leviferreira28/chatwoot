@@ -10,13 +10,13 @@ import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
-import ChannelsCard from './ChannelsCard.vue';
 import FiltersDialog from './FiltersDialog.vue';
 import AgentEditor from './AgentEditor.vue';
+import { channelChanges } from './channelChoice';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 
-// "Agentes": on top, which channels the AI answers and who takes their first message; below,
-// one card per agent that opens in place to edit it.
+// "Agentes": one card per agent, with the channels whose first message it takes; each opens
+// in its own window to edit it, channels included.
 const AI_PROVIDERS = [
   'openai',
   'groq',
@@ -40,7 +40,6 @@ const templates = ref([]);
 const showTemplates = ref(false);
 const isLoading = ref(false);
 const isSaving = ref(false);
-const isSavingChannels = ref(false);
 
 // New, from a template or saved: the agent opens in its own window, closed only by
 // Cancelar or after saving, so a click outside doesn't lose a long prompt
@@ -48,6 +47,11 @@ watch(editing, (agent, previous) => {
   if (agent && !previous) editorDialog.value.open();
   if (!agent && previous) editorDialog.value.close();
 });
+const channelNames = agent =>
+  channels.value
+    .filter(channel => channel.ai_agent_id === agent.id)
+    .map(channel => channel.name)
+    .join(', ');
 const editorTitle = computed(() =>
   editing.value?.id
     ? t('AI_AGENTS.EDIT_TITLE', { name: editing.value.name })
@@ -96,14 +100,34 @@ const useTemplate = template => {
   showTemplates.value = false;
 };
 
-const save = async values => {
+// The agent, then the channels it takes or leaves; turning the AI on in a channel is
+// confirmed first, as it starts answering customers there
+const save = async (values, channelIds) => {
+  const { turnedOn } = channelChanges({
+    channels: channels.value,
+    agentId: editing.value.id,
+    selectedIds: channelIds,
+  });
+  if (
+    turnedOn.length &&
+    // eslint-disable-next-line no-alert
+    !window.confirm(
+      t('AI_AGENTS.CHANNELS.CONFIRM_ON', { names: turnedOn.join(', ') })
+    )
+  )
+    return;
+
   isSaving.value = true;
   try {
-    if (editing.value.id) {
-      await AiAgentsAPI.update(editing.value.id, { ai_agent: values });
-    } else {
-      await AiAgentsAPI.create({ ai_agent: values });
-    }
+    const { data } = editing.value.id
+      ? await AiAgentsAPI.update(editing.value.id, { ai_agent: values })
+      : await AiAgentsAPI.create({ ai_agent: values });
+    const { assignments } = channelChanges({
+      channels: channels.value,
+      agentId: data.id,
+      selectedIds: channelIds,
+    });
+    if (assignments.length) await AiAgentsAPI.saveChannels(assignments);
     editing.value = null;
     useAlert(t('AI_AGENTS.SAVED'));
     await load();
@@ -123,20 +147,6 @@ const remove = async agent => {
     await load();
   } catch (error) {
     useAlert(errorOf(error));
-  }
-};
-
-const saveChannels = async values => {
-  isSavingChannels.value = true;
-  try {
-    const { data } = await AiAgentsAPI.saveChannels(values);
-    channels.value = data.channels;
-    useAlert(t('AI_AGENTS.CHANNELS.SAVED'));
-    await load();
-  } catch (error) {
-    useAlert(errorOf(error));
-  } finally {
-    isSavingChannels.value = false;
   }
 };
 
@@ -225,13 +235,6 @@ onMounted(async () => {
 
         <FiltersDialog ref="filtersDialog" :channels="channels" />
 
-        <ChannelsCard
-          :channels="channels"
-          :agents="agents"
-          :is-saving="isSavingChannels"
-          @save="saveChannels"
-        />
-
         <Dialog
           ref="editorDialog"
           :title="editorTitle"
@@ -247,6 +250,8 @@ onMounted(async () => {
             :tools="tools"
             :credentials="credentials"
             :reasons="reasons"
+            :channels="channels"
+            :agents="agents"
             :is-saving="isSaving"
             @save="save"
             @cancel="editing = null"
@@ -294,8 +299,16 @@ onMounted(async () => {
                       agent.credential_name ||
                       $t('AI_AGENTS.NO_MODEL'),
                     tools: agent.tools.length,
-                    channels: agent.channel_count,
                   })
+                }}
+              </span>
+              <span class="text-label-small text-n-slate-11">
+                {{
+                  channelNames(agent)
+                    ? $t('AI_AGENTS.CHANNELS.ANSWERS', {
+                        names: channelNames(agent),
+                      })
+                    : $t('AI_AGENTS.CHANNELS.BY_TRANSFER')
                 }}
               </span>
             </div>

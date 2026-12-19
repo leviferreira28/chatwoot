@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_AGENT_CHANNELS": {
+        "TITLE": "Channels inside the agent",
+        "TEXT": "The agent got a Channels step: turn on there the channels where it takes the first message, as many as needed. Each channel has a single entry agent, and the others get conversations by transfer. Each agent's card shows its channels. When creating a channel and in the new AI agent tab of the channel's settings, the agent can be chosen right there, with a warning if a bot is linked. Turning the AI on in a channel asks for confirmation."
+      },
       "AI_AGENT_MODEL_WIZARD": {
         "TITLE": "Step-by-step model choice",
         "TEXT": "In the agent's Model step, Choose model opens a 4-step window: the service (AI key), the model from the key's list, labelled recommended, fast or smartest, fallbacks already suggested with another service and a light model, and a review of the order, with a Test button that sends a \"hi\" to each model and shows whether and how fast it answered. Message filters moved to the Message filters button at the top of the screen, to keep it cleaner. A new or edited agent opens in its own window, closed only by Cancel or saving, so a click outside doesn't lose the prompt."

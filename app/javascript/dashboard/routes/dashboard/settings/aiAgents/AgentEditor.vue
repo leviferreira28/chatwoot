@@ -5,6 +5,13 @@ import Button from 'dashboard/components-next/button/Button.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
 import { sectionsFor } from '../agentTools/toolGroups';
 import ModelWizard from './ModelWizard.vue';
+import { channelIdsOf } from './channelChoice';
+
+const omit = (object, key) => {
+  const copy = { ...object };
+  delete copy[key];
+  return copy;
+};
 
 // One agent, in its own window, as a step-by-step (Identidade → Prompt → Ferramentas →
 // Modelo → Prévia, saved only at the end): who it is, its prompt and internal base, the tools
@@ -15,12 +22,15 @@ const props = defineProps({
   tools: { type: Array, required: true },
   credentials: { type: Array, required: true },
   reasons: { type: Array, required: true },
+  // [{ inbox_id, name, ai_agent_id }] and the agents, for "Hoje: Katia"
+  channels: { type: Array, required: true },
+  agents: { type: Array, required: true },
   isSaving: { type: Boolean, default: false },
 });
 
 const emit = defineEmits(['save', 'cancel']);
 
-const TABS = ['identity', 'prompt', 'tools', 'model', 'preview'];
+const TABS = ['identity', 'prompt', 'tools', 'model', 'channels', 'preview'];
 // The context variables the prompt and the internal base may use (AiAgents::PromptBuilder)
 const VARIABLES = [
   'agentes_disponiveis',
@@ -65,6 +75,7 @@ watch(
       fallbacks: (agent.fallbacks || []).map(item => ({ ...item })),
       default_reason_id: agent.default_reason_id || '',
       active: agent.active !== false,
+      channel_ids: channelIdsOf(props.channels, agent.id),
     };
     preview.value = null;
   },
@@ -82,7 +93,7 @@ const canOpen = index =>
   index <= stepIndex.value || (identityReady.value && Boolean(props.agent.id));
 
 const payload = () => ({
-  ...form.value,
+  ...omit(form.value, 'channel_ids'),
   credential_id: form.value.credential_id || null,
   default_reason_id: form.value.default_reason_id || null,
   fallbacks: form.value.fallbacks.filter(item => item.credential_id),
@@ -130,6 +141,18 @@ const openModelWizard = () => {
 const applyModel = choice => {
   form.value = { ...form.value, ...choice };
 };
+
+const hasChannel = id => form.value.channel_ids.includes(id);
+const toggleChannel = id => {
+  form.value.channel_ids = hasChannel(id)
+    ? form.value.channel_ids.filter(item => item !== id)
+    : [...form.value.channel_ids, id];
+};
+// The agent that answers a channel today, when it is another one
+const ownerOf = channel =>
+  channel.ai_agent_id && channel.ai_agent_id !== props.agent.id
+    ? props.agents.find(item => item.id === channel.ai_agent_id)?.name
+    : '';
 
 const loadPreview = async () => {
   isPreviewing.value = true;
@@ -413,6 +436,41 @@ const hasAgentsVariable = computed(() =>
       </label>
     </div>
 
+    <div v-else-if="tab === 'channels'" class="flex flex-col gap-3">
+      <span class="text-label-small text-n-slate-11">
+        {{ $t('AI_AGENTS.CHANNELS.STEP_HINT') }}
+      </span>
+      <label
+        v-for="channel in channels"
+        :key="channel.inbox_id"
+        class="flex items-center gap-3 px-3 py-2 rounded-lg bg-n-alpha-1"
+      >
+        <Switch
+          :model-value="hasChannel(channel.inbox_id)"
+          @update:model-value="toggleChannel(channel.inbox_id)"
+        />
+        <span class="flex-1 text-body-main text-n-slate-12">
+          {{ channel.name }}
+        </span>
+        <span
+          v-if="ownerOf(channel)"
+          class="text-label-small"
+          :class="
+            hasChannel(channel.inbox_id) ? 'text-n-amber-11' : 'text-n-slate-11'
+          "
+        >
+          {{
+            hasChannel(channel.inbox_id)
+              ? $t('AI_AGENTS.CHANNELS.TAKES_FROM', { name: ownerOf(channel) })
+              : $t('AI_AGENTS.CHANNELS.TODAY', { name: ownerOf(channel) })
+          }}
+        </span>
+      </label>
+      <span v-if="!channels.length" class="text-label-small text-n-slate-11">
+        {{ $t('AI_AGENTS.CHANNELS.NONE') }}
+      </span>
+    </div>
+
     <div v-else class="flex flex-col gap-3">
       <div class="flex flex-wrap items-center gap-3">
         <span v-if="preview" class="text-label text-n-slate-12">
@@ -477,7 +535,7 @@ const hasAgentsVariable = computed(() =>
         :label="$t('AI_AGENTS.FORM.SAVE')"
         icon="i-lucide-check"
         :is-loading="isSaving"
-        @click="emit('save', payload())"
+        @click="emit('save', payload(), form.channel_ids)"
       />
     </div>
   </section>

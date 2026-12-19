@@ -8,6 +8,7 @@ import NextButton from 'dashboard/components-next/button/Button.vue';
 import TagInput from 'dashboard/components-next/taginput/TagInput.vue';
 import router from '../../../index';
 import PageHeader from '../SettingsSubPageHeader.vue';
+import InboxAiAgent from '../aiAgents/InboxAiAgent.vue';
 import { useVuelidate } from '@vuelidate/core';
 
 export default {
@@ -15,6 +16,7 @@ export default {
     PageHeader,
     NextButton,
     TagInput,
+    InboxAiAgent,
   },
   validations: {
     selectedAgentIds: {
@@ -73,6 +75,8 @@ export default {
           inboxId,
           agentList: this.selectedAgentIds,
         });
+        // KzChat: the AI agent of the new channel, when one was chosen
+        await this.$refs.aiAgent.save();
         router.replace({
           name: 'settings_inbox_finish',
           params: {
@@ -121,6 +125,13 @@ export default {
               {{ $t('INBOX_MGMT.ADD.AGENTS.VALIDATION_ERROR') }}
             </span>
           </label>
+        </div>
+        <div class="w-full mb-4">
+          <InboxAiAgent
+            ref="aiAgent"
+            :inbox-id="$route.params.inbox_id"
+            :save-button="false"
+          />
         </div>
         <div class="w-full">
           <NextButton
