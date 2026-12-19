@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_AGENTS_WIZARD": {
+        "TITLE": "Agente em passo a passo",
+        "TEXT": "A ficha do agente agora é um passo a passo: Identidade, Prompt, Ferramentas, Modelo e Prévia, com Voltar e Próximo e o botão Salvar só no fim. Os passos ficam no topo e mostram o que já foi feito; num agente já salvo, dá para pular direto para qualquer passo. As caixas de prompt e base interna ficaram maiores."
+      },
       "SERVICE_REASON_LABELS": {
         "TITLE": "Etiquetas dos motivos criadas sozinhas",
         "TEXT": "Ao salvar ou importar um motivo de atendimento, a etiqueta dele é criada na conta se ainda não existir. Os motivos já cadastrados ganham as etiquetas que faltavam. No formulário, a etiqueta pode ser digitada ou escolhida da lista."

@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_AGENTS_WIZARD": {
+        "TITLE": "Agent step by step",
+        "TEXT": "The agent card is now a step-by-step: Identity, Prompt, Tools, Model and Preview, with Back and Next and the Save button only at the end. The steps sit on top and show what is done; on a saved agent you can jump straight to any step. The prompt and internal base boxes are bigger."
+      },
       "SERVICE_REASON_LABELS": {
         "TITLE": "Reason labels created automatically",
         "TEXT": "When a service reason is saved or imported, its label is created in the account if it does not exist yet. Reasons already saved get the labels that were missing. In the form, the label can be typed or picked from the list."

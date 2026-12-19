@@ -1,14 +1,13 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
-import { useI18n } from 'vue-i18n';
 import AiAgentsAPI from 'dashboard/api/aiAgents';
 import CredentialsAPI from 'dashboard/api/credentials';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
-import TabBar from 'dashboard/components-next/tabbar/TabBar.vue';
 import { sectionsFor } from '../agentTools/toolGroups';
 
-// The card of one agent, opened in place: who it is, its prompt and internal base, the tools
+// The card of one agent, opened in place as a step-by-step (Identidade → Prompt → Ferramentas →
+// Modelo → Prévia, saved only at the end): who it is, its prompt and internal base, the tools
 // it may call, the AI model it answers with, and the preview of the prompt it would receive
 // (the system block every agent shares + its own texts + the knowledge items of its role).
 const props = defineProps({
@@ -39,8 +38,6 @@ const VARIABLES = [
   'contrato',
 ];
 const AGENTS_VARIABLE = '{{agentes_disponiveis}}';
-
-const { t } = useI18n();
 
 const tab = ref('identity');
 const promptField = ref(null);
@@ -76,9 +73,15 @@ watch(
   { immediate: true }
 );
 
-const tabs = computed(() =>
-  TABS.map(key => ({ key, label: t(`AI_AGENTS.TABS.${key}`) }))
+const stepIndex = computed(() => TABS.indexOf(tab.value));
+const isLastStep = computed(() => stepIndex.value === TABS.length - 1);
+// The name and the role are needed before going on
+const identityReady = computed(
+  () => form.value.name.trim() !== '' && form.value.role.trim() !== ''
 );
+// A new agent goes forward step by step; a saved one can jump to any step
+const canOpen = index =>
+  index <= stepIndex.value || (identityReady.value && Boolean(props.agent.id));
 
 const payload = () => ({
   ...form.value,
@@ -158,10 +161,12 @@ const loadPreview = async () => {
   }
 };
 
-const changeTab = item => {
-  tab.value = item.key;
-  if (item.key === 'preview') loadPreview();
+const goTo = index => {
+  tab.value = TABS[index];
+  if (tab.value === 'preview') loadPreview();
 };
+const next = () => goTo(stepIndex.value + 1);
+const back = () => goTo(stepIndex.value - 1);
 
 const tokenOf = name => `{{${name}}}`;
 
@@ -205,11 +210,44 @@ const hasAgentsVariable = computed(() =>
       </span>
     </div>
 
-    <TabBar
-      :tabs="tabs"
-      :initial-active-tab="TABS.indexOf(tab)"
-      @tab-changed="changeTab"
-    />
+    <ol class="flex flex-wrap items-center gap-2 m-0 p-0 list-none">
+      <li
+        v-for="(key, index) in TABS"
+        :key="key"
+        class="flex items-center gap-2"
+      >
+        <button
+          type="button"
+          class="flex items-center gap-2 px-2 py-1 rounded-lg text-label disabled:opacity-50"
+          :class="
+            index === stepIndex
+              ? 'bg-n-brand/10 text-n-blue-11'
+              : 'text-n-slate-11 hover:bg-n-alpha-2'
+          "
+          :disabled="!canOpen(index)"
+          @click="goTo(index)"
+        >
+          <span
+            class="grid place-content-center rounded-full size-6 text-label-small"
+            :class="
+              index < stepIndex
+                ? 'bg-n-teal-9 text-white'
+                : index === stepIndex
+                  ? 'bg-n-brand text-white'
+                  : 'bg-n-alpha-2 text-n-slate-11'
+            "
+          >
+            <span v-if="index < stepIndex" class="i-lucide-check size-3.5" />
+            <template v-else>{{ index + 1 }}</template>
+          </span>
+          {{ $t(`AI_AGENTS.TABS.${key}`) }}
+        </button>
+        <span
+          v-if="index < TABS.length - 1"
+          class="i-lucide-chevron-right size-4 text-n-slate-9"
+        />
+      </li>
+    </ol>
 
     <div v-if="tab === 'identity'" class="flex flex-col gap-3">
       <div class="grid gap-3 sm:grid-cols-2">
@@ -258,7 +296,7 @@ const hasAgentsVariable = computed(() =>
         <textarea
           ref="promptField"
           v-model="form.prompt"
-          rows="16"
+          rows="22"
           class="!mb-0 font-mono text-xs"
           @focus="lastField = 'prompt'"
         />
@@ -275,7 +313,7 @@ const hasAgentsVariable = computed(() =>
         <textarea
           ref="internalBaseField"
           v-model="form.internal_base"
-          rows="10"
+          rows="14"
           class="!mb-0 font-mono text-xs"
           @focus="lastField = 'internal_base'"
         />
@@ -500,17 +538,36 @@ const hasAgentsVariable = computed(() =>
       >
     </div>
 
-    <div class="flex gap-2 pt-3 border-t border-n-weak">
-      <Button
-        :label="$t('AI_AGENTS.FORM.SAVE')"
-        :is-loading="isSaving"
-        @click="emit('save', payload())"
-      />
+    <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-n-weak">
       <Button
         :label="$t('AI_AGENTS.FORM.CANCEL')"
         slate
-        faded
+        ghost
         @click="emit('cancel')"
+      />
+      <span class="flex-1" />
+      <Button
+        v-if="stepIndex > 0"
+        :label="$t('AI_AGENTS.FORM.BACK')"
+        icon="i-lucide-arrow-left"
+        slate
+        faded
+        @click="back"
+      />
+      <Button
+        v-if="!isLastStep"
+        :label="$t('AI_AGENTS.FORM.NEXT')"
+        trailing-icon
+        icon="i-lucide-arrow-right"
+        :disabled="!identityReady"
+        @click="next"
+      />
+      <Button
+        v-else
+        :label="$t('AI_AGENTS.FORM.SAVE')"
+        icon="i-lucide-check"
+        :is-loading="isSaving"
+        @click="emit('save', payload())"
       />
     </div>
   </section>

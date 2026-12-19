@@ -48,13 +48,15 @@
       "DEFAULT_REASON": "Motivo padrão",
       "NO_REASON": "Nenhum",
       "DEFAULT_REASON_HINT": "Usado para abrir o atendimento no HubSoft quando nenhum motivo se encaixa.",
-      "SAVE": "Salvar",
+      "SAVE": "Salvar agente",
       "CANCEL": "Cancelar",
       "MAIN": "Principal",
       "FALLBACKS": "Reservas, em ordem",
       "FALLBACKS_HINT": "Se o principal falhar, o agente tenta a 1ª reserva, depois a 2ª, até 3. Use outro serviço (ex.: Gemini, DeepSeek) para que uma queda não derrube todos. Se todas falharem, o cliente recebe uma mensagem fixa e a conversa vai para um atendente.",
       "ADD_FALLBACK": "Adicionar reserva",
-      "VARIABLES": "Variáveis (clique para inserir onde está o cursor). As da conversa (protocolo, telefone, nome, cliente, contrato) já vão no contexto técnico, no fim do prompt: usá-las no meio do texto deixa cada chamada mais cara, porque a IA não consegue reaproveitar o começo do prompt."
+      "VARIABLES": "Variáveis (clique para inserir onde está o cursor). As da conversa (protocolo, telefone, nome, cliente, contrato) já vão no contexto técnico, no fim do prompt: usá-las no meio do texto deixa cada chamada mais cara, porque a IA não consegue reaproveitar o começo do prompt.",
+      "BACK": "Voltar",
+      "NEXT": "Próximo"
     },
     "PREVIEW": {
       "TOKENS": "Cerca de {count} tokens",
