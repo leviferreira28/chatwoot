@@ -56,7 +56,7 @@ RSpec.describe 'Service reasons API', type: :request do
 
     it 'lists the atendimento and service order types' do
       stub_request(:get, "#{base}/api/v1/integracao/configuracao/tipo_ordem_servico")
-        .to_return(status: 200, body: { tipos_ordem_servico: [{ id_tipo_ordem_servico: 32, descricao: 'VISITA TECNICA' }] }.to_json,
+        .to_return(status: 200, body: { tipo_ordem_servicos: [{ id_tipo_ordem_servico: 32, descricao: 'VISITA TECNICA' }] }.to_json,
                    headers: { 'Content-Type' => 'application/json' })
 
       get "#{url}/hubsoft_options", headers: admin.create_new_auth_token, as: :json
