@@ -190,7 +190,10 @@ onMounted(async () => {
             <span class="text-body-main text-n-slate-11">
               {{ reason.description }}
             </span>
-            <span class="text-label-small text-n-slate-11">
+            <span
+              v-if="reason.instructions"
+              class="text-label-small text-n-slate-11"
+            >
               <strong>{{ $t('SERVICE_REASONS.FORM.INSTRUCTIONS') }}:</strong>
               {{ reason.instructions }}
             </span>

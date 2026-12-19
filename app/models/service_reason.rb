@@ -61,7 +61,7 @@ class ServiceReason < ApplicationRecord
 
   def self.template_attributes(row, teams)
     {
-      name: row['name'], description: row['description'], instructions: row['instructions'], label_title: row['name'],
+      name: row['name'], description: row['description'], label_title: row['name'],
       team: teams[row['team'].to_s.downcase], hubsoft_ticket_type_id: row['ticket_type_id'], hubsoft_order_type_id: row['order_type_id'],
       auto_close: row['auto_close'] || false
     }
