@@ -5,6 +5,7 @@ class AiAgents::MessageFilter
   # Letters or digits mean words; what is left (emoji, punctuation, spaces) is "only emoji"
   WORD = /[\p{L}\p{N}]/
   STICKER_TYPE = 'image/webp'.freeze
+  MIN_PHONE_DIGITS = 8
 
   pattr_initialize [:message!, :first!]
 
@@ -25,7 +26,12 @@ class AiAgents::MessageFilter
     return false if filter.scope == 'first' && !first
     return false if filter.inbox_ids.any? && filter.inbox_ids.exclude?(message.inbox_id)
 
-    filter.phones.empty? || filter.phones.include?(phone)
+    filter.phones.empty? || filter.phones.any? { |test_phone| same_phone?(test_phone) }
+  end
+
+  # "77999990000" (area code and number) is the same as the contact's "+5577999990000"
+  def same_phone?(test_phone)
+    test_phone.length >= MIN_PHONE_DIGITS && phone.end_with?(test_phone)
   end
 
   def matches?(filter)
