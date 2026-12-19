@@ -346,8 +346,15 @@ class Conversation < ApplicationRecord
     self.status = :resolved and return if contact.blocked?
 
     return handle_campaign_status if campaign.present?
+    return start_with_ai_agent if inbox.ai_agent_active? && !inbox.external_bot_active?
 
     set_active_bot_conversation if inbox.active_bot?
+  end
+
+  # KzChat AI agent: a customer's new conversation starts pending (Automação), out of the
+  # distribution, so the AI takes it; one a person started (with an assignee) stays theirs
+  def start_with_ai_agent
+    self.status = :pending if assignee_id.blank?
   end
 
   def handle_campaign_status

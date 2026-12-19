@@ -176,7 +176,7 @@ class AutoAssignment::AssignmentService
 
     Conversation.transaction do
       locked = inbox.conversations
-                    .where(id: conversation.id).unassigned
+                    .where(id: conversation.id).open.unassigned
                     .lock('FOR UPDATE SKIP LOCKED')
                     .first
       next false unless locked

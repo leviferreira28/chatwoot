@@ -36,6 +36,20 @@ RSpec.describe AutoAssignment::AssignmentService do
         allow(rate_limiter).to receive(:track_assignment)
       end
 
+      it 'leaves a conversation that moved to pending (AI or bot) after the scan picked it' do
+        conv = create(:conversation, inbox: inbox, status: 'open')
+        conv.update!(assignee_id: nil)
+        allow(service).to receive(:unassigned_conversations).and_wrap_original do |original, *args|
+          found = original.call(*args).to_a
+          conv.update!(status: :pending)
+          found
+        end
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(conv.reload).to have_attributes(assignee_id: nil, status: 'pending')
+      end
+
       it 'assigns conversations to available agents' do
         # Create conversation and ensure it's unassigned
         conv = create(:conversation, inbox: inbox, status: 'open')

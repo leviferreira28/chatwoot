@@ -47,6 +47,13 @@ RSpec.describe AiAgents::Intake do
     expect(inbox.reload.active_bot?).to be(false)
   end
 
+  it 'keeps a conversation a person started with people' do
+    agent = create(:user, account: account)
+    create(:inbox_member, user: agent, inbox: inbox)
+
+    expect(create(:conversation, account: account, inbox: inbox, assignee: agent).status).to eq('open')
+  end
+
   it 'gives a pending conversation back to people when the AI stays out' do
     conversation.update!(status: :pending)
     create(:message, account: account, inbox: inbox, conversation: conversation, message_type: :outgoing,
