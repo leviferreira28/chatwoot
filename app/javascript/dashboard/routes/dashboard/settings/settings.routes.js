@@ -34,6 +34,7 @@ import permissionGroups from './permissionGroups/permissionGroups.routes';
 import credentials from './credentials/credentials.routes';
 import agentTools from './agentTools/agentTools.routes';
 import serviceReasons from './serviceReasons/serviceReasons.routes';
+import aiAgents from './aiAgents/aiAgents.routes';
 import channelSessions from './channelSessions/channelSessions.routes';
 import standardMessages from './standardMessages/standardMessages.routes';
 import captain from './captain/captain.routes';
@@ -89,6 +90,7 @@ export default {
     ...credentials.routes,
     ...agentTools.routes,
     ...serviceReasons.routes,
+    ...aiAgents.routes,
     ...channelSessions.routes,
     ...standardMessages.routes,
     ...captain.routes,

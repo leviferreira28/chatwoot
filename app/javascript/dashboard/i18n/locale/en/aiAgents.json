@@ -1,0 +1,64 @@
+{
+  "AI_AGENTS": {
+    "SIDEBAR": "Agents",
+    "TITLE": "AI agents",
+    "DESCRIPTION": "The agents that answer on WhatsApp, the channels they answer and what each one knows and can do.",
+    "HELP_TITLE": "How agents work",
+    "HELP": "Each agent has a name (what the customer sees) and a role (triagem, comercial, suporte...). The role decides which knowledge base items it reads. The agent's prompt keeps only what is its own: the common rules, the list of the other agents, the reasons of service and the answer format come from the system block, built automatically. See it all in the Preview tab. In Channels, pick who takes the first message of each channel; \"Off\" leaves the channel to people only.",
+    "NEW": "New agent",
+    "EMPTY": "No agents yet. Create the first one.",
+    "SAVED": "Agent saved",
+    "ERROR": "Could not save the agent.",
+    "DELETE_CONFIRM": "Delete the agent {name}? The channels it takes the first message of are turned off.",
+    "INACTIVE": "Off",
+    "NO_MODEL": "no model",
+    "CARD_LINE": "{model} · {tools} tools · {channels} channel(s)",
+    "CHANNELS": {
+      "TITLE": "Channels",
+      "HELP": "Who takes the first message of each channel. Off: only people answer. Turn on one channel at a time.",
+      "OFF": "Off",
+      "SAVE": "Save channels",
+      "SAVED": "Channels saved"
+    },
+    "TABS": {
+      "identity": "Identity",
+      "prompt": "Prompt",
+      "tools": "Tools",
+      "model": "Model",
+      "preview": "Preview"
+    },
+    "FORM": {
+      "NAME": "Name",
+      "NAME_HINT": "The name the customer sees. E.g. Katia.",
+      "ROLE": "Role",
+      "ROLE_HINT": "E.g. triagem, comercial, suporte. Decides the base items it reads.",
+      "HANDOFF": "When to hand over to it",
+      "HANDOFF_HINT": "One sentence the other agents read to decide when to pass the conversation to this one. E.g. invoices, unlocking, identification.",
+      "ACTIVE": "On",
+      "PROMPT": "Prompt",
+      "PROMPT_HINT": "Only what belongs to this agent: flows and tone. Write {variable} where you want the list of the other agents; without it, the list goes in the system block.",
+      "PROMPT_HINT_VARIABLE": "The list of the other agents goes in place of {'{{'}agentes_disponiveis{'}}'}.",
+      "INTERNAL_BASE": "Internal base",
+      "INTERNAL_BASE_HINT": "This agent's detailed flows and rules. Data several agents use goes in the knowledge base.",
+      "TOOLS_COUNT": "{on} of {total} tools on for this agent",
+      "CREDENTIAL": "AI credential",
+      "NO_CREDENTIAL": "Pick a credential",
+      "CREDENTIAL_HINT": "The account's AI key, saved in Settings › Credentials.",
+      "MODEL": "Main model",
+      "MODEL_HINT": "Empty: the credential's default model.",
+      "FALLBACK_MODEL": "Fallback model",
+      "FALLBACK_MODEL_HINT": "Used if the main one fails. Empty: no fallback.",
+      "DEFAULT_REASON": "Default reason",
+      "NO_REASON": "None",
+      "DEFAULT_REASON_HINT": "Used to open the HubSoft atendimento when no reason fits.",
+      "SAVE": "Save",
+      "CANCEL": "Cancel"
+    },
+    "PREVIEW": {
+      "TOKENS": "About {count} tokens",
+      "REFRESH": "Refresh preview",
+      "ALWAYS": "Base always in prompt",
+      "SEARCH": "Base by consulta"
+    }
+  }
+}

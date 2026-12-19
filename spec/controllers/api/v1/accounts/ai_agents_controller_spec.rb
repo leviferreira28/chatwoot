@@ -1,0 +1,51 @@
+require 'rails_helper'
+
+RSpec.describe 'AI agents API', type: :request do
+  let(:account) { create(:account) }
+  let(:admin) { create(:user, account: account, role: :administrator) }
+  let(:agent_user) { create(:user, account: account, role: :agent) }
+  let(:url) { "/api/v1/accounts/#{account.id}/ai_agents" }
+  let(:inbox) { create(:inbox, account: account) }
+
+  it 'creates, lists, updates and deletes an agent' do
+    post url, params: { ai_agent: { name: 'Katia', role: 'triagem', tools: %w[obter_cliente_telefone] } },
+              headers: admin.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:ok)
+    id = response.parsed_body['id']
+
+    patch "#{url}/#{id}", params: { ai_agent: { handoff_description: 'fatura' } }, headers: admin.create_new_auth_token, as: :json
+    get url, headers: admin.create_new_auth_token, as: :json
+    expect(response.parsed_body['payload'].first).to include('name' => 'Katia', 'handoff_description' => 'fatura',
+                                                             'tools' => ['obter_cliente_telefone'])
+
+    delete "#{url}/#{id}", headers: admin.create_new_auth_token, as: :json
+    expect(account.ai_agents.count).to eq(0)
+  end
+
+  it 'previews the prompt of the form as it is, without saving' do
+    post "#{url}/preview", params: { ai_agent: { name: 'Julia', role: 'comercial', prompt: 'Você vende planos.' } },
+                           headers: admin.create_new_auth_token, as: :json
+
+    expect(response.parsed_body['prompt']).to include('Você é Julia', 'Você vende planos.')
+    expect(account.ai_agents.count).to eq(0)
+  end
+
+  it 'turns channels on with the first agent and off again' do
+    katia = account.ai_agents.create!(name: 'Katia', role: 'triagem')
+
+    patch "#{url}/channels", params: { channels: [{ inbox_id: inbox.id, ai_agent_id: katia.id }] },
+                             headers: admin.create_new_auth_token, as: :json
+    expect(inbox.reload.ai_agent_inbox.ai_agent).to eq(katia)
+    expect(response.parsed_body['channels']).to include(a_hash_including('inbox_id' => inbox.id, 'ai_agent_id' => katia.id))
+
+    patch "#{url}/channels", params: { channels: [{ inbox_id: inbox.id, ai_agent_id: nil }] },
+                             headers: admin.create_new_auth_token, as: :json
+    expect(inbox.reload.ai_agent_inbox).to be_nil
+  end
+
+  it 'refuses agents' do
+    get url, headers: agent_user.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:unauthorized)
+  end
+end

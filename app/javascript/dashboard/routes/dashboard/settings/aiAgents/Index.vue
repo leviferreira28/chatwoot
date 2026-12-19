@@ -1,0 +1,235 @@
+<script setup>
+import { onMounted, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useAlert } from 'dashboard/composables';
+import AiAgentsAPI from 'dashboard/api/aiAgents';
+import AgentToolsAPI from 'dashboard/api/agentTools';
+import CredentialsAPI from 'dashboard/api/credentials';
+import ServiceReasonsAPI from 'dashboard/api/serviceReasons';
+import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
+import SettingsLayout from '../SettingsLayout.vue';
+import Button from 'dashboard/components-next/button/Button.vue';
+import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
+import ChannelsCard from './ChannelsCard.vue';
+import AgentEditor from './AgentEditor.vue';
+
+// "Agentes": on top, which channels the AI answers and who takes their first message; below,
+// one card per agent that opens in place to edit it.
+const AI_PROVIDERS = [
+  'openai',
+  'groq',
+  'anthropic',
+  'gemini',
+  'openai_compatible',
+];
+
+const { t } = useI18n();
+
+const agents = ref([]);
+const channels = ref([]);
+const tools = ref([]);
+const credentials = ref([]);
+const reasons = ref([]);
+const editing = ref(null);
+const isLoading = ref(false);
+const isSaving = ref(false);
+const isSavingChannels = ref(false);
+
+const errorOf = error =>
+  error?.response?.data?.message ||
+  error?.response?.data?.error ||
+  t('AI_AGENTS.ERROR');
+
+const load = async () => {
+  const { data } = await AiAgentsAPI.get();
+  agents.value = data.payload;
+  channels.value = data.channels;
+};
+
+const loadOptions = async () => {
+  const [toolsResponse, credentialsResponse, reasonsResponse] =
+    await Promise.all([
+      AgentToolsAPI.get(),
+      CredentialsAPI.get(),
+      ServiceReasonsAPI.get(),
+    ]);
+  tools.value = toolsResponse.data.tools;
+  credentials.value = credentialsResponse.data.payload.filter(credential =>
+    AI_PROVIDERS.includes(credential.provider)
+  );
+  reasons.value = reasonsResponse.data.payload.filter(reason => reason.active);
+};
+
+const save = async values => {
+  isSaving.value = true;
+  try {
+    if (editing.value.id) {
+      await AiAgentsAPI.update(editing.value.id, { ai_agent: values });
+    } else {
+      await AiAgentsAPI.create({ ai_agent: values });
+    }
+    editing.value = null;
+    useAlert(t('AI_AGENTS.SAVED'));
+    await load();
+  } catch (error) {
+    useAlert(errorOf(error));
+  } finally {
+    isSaving.value = false;
+  }
+};
+
+const remove = async agent => {
+  // eslint-disable-next-line no-alert
+  if (!window.confirm(t('AI_AGENTS.DELETE_CONFIRM', { name: agent.name })))
+    return;
+  try {
+    await AiAgentsAPI.delete(agent.id);
+    await load();
+  } catch (error) {
+    useAlert(errorOf(error));
+  }
+};
+
+const saveChannels = async values => {
+  isSavingChannels.value = true;
+  try {
+    const { data } = await AiAgentsAPI.saveChannels(values);
+    channels.value = data.channels;
+    useAlert(t('AI_AGENTS.CHANNELS.SAVED'));
+    await load();
+  } catch (error) {
+    useAlert(errorOf(error));
+  } finally {
+    isSavingChannels.value = false;
+  }
+};
+
+onMounted(async () => {
+  isLoading.value = true;
+  try {
+    await Promise.all([load(), loadOptions()]);
+  } finally {
+    isLoading.value = false;
+  }
+});
+</script>
+
+<template>
+  <SettingsLayout :is-loading="isLoading" :no-records-found="false">
+    <template #header>
+      <BaseSettingsHeader
+        :title="$t('AI_AGENTS.TITLE')"
+        :description="$t('AI_AGENTS.DESCRIPTION')"
+      >
+        <template #actions>
+          <HelpTip
+            :title="$t('AI_AGENTS.HELP_TITLE')"
+            :text="$t('AI_AGENTS.HELP')"
+          />
+          <Button
+            :label="$t('AI_AGENTS.NEW')"
+            icon="i-lucide-plus"
+            @click="editing = {}"
+          />
+        </template>
+      </BaseSettingsHeader>
+    </template>
+    <template #body>
+      <div class="flex flex-col gap-4">
+        <ChannelsCard
+          :channels="channels"
+          :agents="agents"
+          :is-saving="isSavingChannels"
+          @save="saveChannels"
+        />
+
+        <AgentEditor
+          v-if="editing && !editing.id"
+          :agent="editing"
+          :tools="tools"
+          :credentials="credentials"
+          :reasons="reasons"
+          :is-saving="isSaving"
+          @save="save"
+          @cancel="editing = null"
+        />
+
+        <p v-if="!agents.length" class="text-body-main text-n-slate-11">
+          {{ $t('AI_AGENTS.EMPTY') }}
+        </p>
+
+        <template v-for="agent in agents" :key="agent.id">
+          <AgentEditor
+            v-if="editing?.id === agent.id"
+            :agent="editing"
+            :tools="tools"
+            :credentials="credentials"
+            :reasons="reasons"
+            :is-saving="isSaving"
+            @save="save"
+            @cancel="editing = null"
+          />
+          <div
+            v-else
+            class="flex items-start gap-3 p-4 rounded-xl outline outline-1 outline-n-weak bg-n-solid-1"
+            :class="{ 'opacity-60': !agent.active }"
+          >
+            <span class="mt-0.5 size-5 i-lucide-bot text-n-slate-11" />
+            <div class="flex flex-col flex-1 min-w-0 gap-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-heading-3 text-n-slate-12">
+                  {{ agent.name }}
+                </span>
+                <code
+                  class="px-1.5 py-0.5 rounded-md text-label-small bg-n-alpha-2 text-n-slate-11"
+                >
+                  {{ agent.role }}
+                </code>
+                <span
+                  v-if="!agent.active"
+                  class="px-1.5 py-0.5 rounded-md text-label-small bg-n-alpha-2 text-n-slate-11"
+                >
+                  {{ $t('AI_AGENTS.INACTIVE') }}
+                </span>
+              </div>
+              <span
+                v-if="agent.handoff_description"
+                class="text-body-main text-n-slate-11 truncate"
+              >
+                {{ agent.handoff_description }}
+              </span>
+              <span class="text-label-small text-n-slate-11">
+                {{
+                  $t('AI_AGENTS.CARD_LINE', {
+                    model:
+                      agent.model ||
+                      agent.credential_name ||
+                      $t('AI_AGENTS.NO_MODEL'),
+                    tools: agent.tools.length,
+                    channels: agent.channel_count,
+                  })
+                }}
+              </span>
+            </div>
+            <div class="flex gap-1">
+              <Button
+                icon="i-lucide-pencil"
+                variant="ghost"
+                color="slate"
+                size="sm"
+                @click="editing = agent"
+              />
+              <Button
+                icon="i-lucide-trash-2"
+                variant="ghost"
+                color="ruby"
+                size="sm"
+                @click="remove(agent)"
+              />
+            </div>
+          </div>
+        </template>
+      </div>
+    </template>
+  </SettingsLayout>
+</template>

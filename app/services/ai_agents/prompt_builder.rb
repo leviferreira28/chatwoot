@@ -1,0 +1,107 @@
+# Builds the prompt an AI agent receives: the system block every agent shares (identity, the
+# other agents, the answer format, the common rules, the reasons of service and the context
+# of the conversation), then its own prompt and internal base, then the knowledge base items
+# its role always reads. When the agent's prompt has {{agentes_disponiveis}}, the list of the
+# other agents goes there instead of in the system block.
+class AiAgents::PromptBuilder
+  TEMPLATE = Rails.root.join('config/agent_templates/system_block.md.liquid')
+  AGENTS_VARIABLE = '{{agentes_disponiveis}}'.freeze
+  # Fields of a JSON item meant for the system, never for the conversation
+  INTERNAL_KEY = /_internos?\z/
+  CHARS_PER_TOKEN = 4.0
+
+  pattr_initialize [:agent!, { context: {} }]
+
+  def perform
+    text = [system_block, own_prompt, section(I18n.t('ai_agents.prompt.internal_base'), agent.internal_base), knowledge_section]
+           .compact_blank.join("\n\n")
+    { prompt: text, tokens: (text.length / CHARS_PER_TOKEN).ceil, knowledge: knowledge_summary }
+  end
+
+  private
+
+  def account
+    agent.account
+  end
+
+  def system_block
+    variables = context_variables.merge(
+      'agent_name' => agent.name, 'agent_role' => agent.role, 'company' => account.name,
+      'agents_list' => agents_in_prompt? ? '' : agents_list, 'reasons_list' => reasons_list
+    )
+    Liquid::Template.parse(TEMPLATE.read).render(variables).strip
+  end
+
+  def own_prompt
+    return agent.prompt unless agents_in_prompt?
+
+    agent.prompt.gsub(AGENTS_VARIABLE, agents_list)
+  end
+
+  def agents_in_prompt?
+    agent.prompt.include?(AGENTS_VARIABLE)
+  end
+
+  def agents_list
+    others = account.ai_agents.active.ordered.where.not(id: agent.id)
+    return I18n.t('ai_agents.prompt.no_other_agents') if others.empty?
+
+    others.map { |other| "- #{other.name} (#{other.role}): #{other.handoff_description.presence || '—'}" }.join("\n")
+  end
+
+  def reasons_list
+    reasons = account.service_reasons.active.ordered
+    return I18n.t('ai_agents.prompt.no_reasons') if reasons.empty?
+
+    reasons.map { |reason| reason_line(reason) }.join("\n")
+  end
+
+  def reason_line(reason)
+    line = "- #{reason.name}: #{reason.description}"
+    reason.instructions.present? ? "#{line} O que fazer: #{reason.instructions}" : line
+  end
+
+  # In a conversation the context comes filled in; the preview shows where each value goes
+  def context_variables
+    placeholder = I18n.t('ai_agents.prompt.filled_in_conversation')
+    %w[phone contact_name protocol now customer contract].index_with { |key| context[key].presence || placeholder }
+  end
+
+  def knowledge_items
+    @knowledge_items ||= account.knowledge_articles.active.where(agent_mode: 'always').for_agent(agent.role).order(priority: :desc, title: :asc)
+  end
+
+  def knowledge_section
+    return if knowledge_items.empty?
+
+    items = knowledge_items.map { |item| "## #{item.title}\n#{item_content(item)}" }.join("\n\n")
+    section(I18n.t('ai_agents.prompt.knowledge'), items)
+  end
+
+  def item_content(item)
+    return item.content unless item.content_format == 'json'
+
+    JSON.pretty_generate(without_internal(JSON.parse(item.content)))
+  end
+
+  def without_internal(value)
+    case value
+    when Hash then value.reject { |key, _| key.to_s.match?(INTERNAL_KEY) }.transform_values { |inner| without_internal(inner) }
+    when Array then value.map { |inner| without_internal(inner) }
+    else value
+    end
+  end
+
+  # What the agent reads from the knowledge base, for the screen: always in the prompt, and
+  # what the consultar_base_conhecimento tool may find
+  def knowledge_summary
+    searchable = account.knowledge_articles.active.where(agent_mode: 'search').for_agent(agent.role).order(:title)
+    { always: knowledge_items.map(&:title), search: searchable.map(&:title) }
+  end
+
+  def section(title, body)
+    return if body.blank?
+
+    "# #{title}\n#{body}"
+  end
+end

@@ -1,0 +1,337 @@
+<script setup>
+import { computed, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
+import AiAgentsAPI from 'dashboard/api/aiAgents';
+import CredentialsAPI from 'dashboard/api/credentials';
+import Button from 'dashboard/components-next/button/Button.vue';
+import Switch from 'dashboard/components-next/switch/Switch.vue';
+import TabBar from 'dashboard/components-next/tabbar/TabBar.vue';
+import { sectionsFor } from '../agentTools/toolGroups';
+
+// The card of one agent, opened in place: who it is, its prompt and internal base, the tools
+// it may call, the AI model it answers with, and the preview of the prompt it would receive
+// (the system block every agent shares + its own texts + the knowledge items of its role).
+const props = defineProps({
+  agent: { type: Object, required: true },
+  tools: { type: Array, required: true },
+  credentials: { type: Array, required: true },
+  reasons: { type: Array, required: true },
+  isSaving: { type: Boolean, default: false },
+});
+
+const emit = defineEmits(['save', 'cancel']);
+
+const TABS = ['identity', 'prompt', 'tools', 'model', 'preview'];
+const AGENTS_VARIABLE = '{{agentes_disponiveis}}';
+
+const { t } = useI18n();
+
+const tab = ref('identity');
+const form = ref({});
+const preview = ref(null);
+const isPreviewing = ref(false);
+const models = ref([]);
+
+watch(
+  () => props.agent,
+  agent => {
+    form.value = {
+      name: agent.name || '',
+      role: agent.role || '',
+      handoff_description: agent.handoff_description || '',
+      prompt: agent.prompt || '',
+      internal_base: agent.internal_base || '',
+      tools: agent.id ? [...agent.tools] : props.tools.map(tool => tool.name),
+      credential_id: agent.credential_id || '',
+      model: agent.model || '',
+      fallback_model: agent.fallback_model || '',
+      default_reason_id: agent.default_reason_id || '',
+      active: agent.active !== false,
+    };
+    preview.value = null;
+  },
+  { immediate: true }
+);
+
+const tabs = computed(() =>
+  TABS.map(key => ({ key, label: t(`AI_AGENTS.TABS.${key}`) }))
+);
+
+const payload = () => ({
+  ...form.value,
+  credential_id: form.value.credential_id || null,
+  default_reason_id: form.value.default_reason_id || null,
+});
+
+// Tools by integration, then by subject, as on the Tools screen
+const toolGroups = computed(() => {
+  const integrations = [...new Set(props.tools.map(tool => tool.integration))];
+  return integrations.map(integration => ({
+    integration,
+    sections: sectionsFor(
+      integration,
+      props.tools.filter(tool => tool.integration === integration)
+    ),
+  }));
+});
+
+const hasTool = name => form.value.tools.includes(name);
+const toggleTool = name => {
+  form.value.tools = hasTool(name)
+    ? form.value.tools.filter(item => item !== name)
+    : [...form.value.tools, name];
+};
+const allOn = section => section.tools.every(tool => hasTool(tool.name));
+const toggleSection = section => {
+  const names = section.tools.map(tool => tool.name);
+  form.value.tools = allOn(section)
+    ? form.value.tools.filter(name => !names.includes(name))
+    : [...new Set([...form.value.tools, ...names])];
+};
+
+const loadModels = async credentialId => {
+  models.value = [];
+  if (!credentialId) return;
+  try {
+    const { data } = await CredentialsAPI.models(credentialId);
+    models.value = data.payload
+      .filter(model => model.kind === 'text')
+      .map(model => model.id);
+  } catch {
+    models.value = [];
+  }
+};
+
+watch(() => form.value.credential_id, loadModels, { immediate: true });
+
+const loadPreview = async () => {
+  isPreviewing.value = true;
+  try {
+    const { data } = await AiAgentsAPI.preview(payload(), props.agent.id);
+    preview.value = data;
+  } finally {
+    isPreviewing.value = false;
+  }
+};
+
+const changeTab = item => {
+  tab.value = item.key;
+  if (item.key === 'preview') loadPreview();
+};
+
+const hasAgentsVariable = computed(() =>
+  form.value.prompt.includes(AGENTS_VARIABLE)
+);
+</script>
+
+<template>
+  <section
+    class="flex flex-col gap-4 p-4 rounded-xl outline outline-1 outline-n-brand bg-n-solid-1"
+  >
+    <TabBar
+      :tabs="tabs"
+      :initial-active-tab="TABS.indexOf(tab)"
+      @tab-changed="changeTab"
+    />
+
+    <div v-if="tab === 'identity'" class="flex flex-col gap-3">
+      <div class="grid gap-3 sm:grid-cols-2">
+        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+          {{ $t('AI_AGENTS.FORM.NAME') }}
+          <input v-model="form.name" class="!mb-0" />
+          <span>{{ $t('AI_AGENTS.FORM.NAME_HINT') }}</span>
+        </label>
+        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+          {{ $t('AI_AGENTS.FORM.ROLE') }}
+          <input v-model.trim="form.role" class="!mb-0 font-mono" />
+          <span>{{ $t('AI_AGENTS.FORM.ROLE_HINT') }}</span>
+        </label>
+      </div>
+      <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+        {{ $t('AI_AGENTS.FORM.HANDOFF') }}
+        <textarea v-model="form.handoff_description" rows="2" class="!mb-0" />
+        <span>{{ $t('AI_AGENTS.FORM.HANDOFF_HINT') }}</span>
+      </label>
+      <label class="flex items-center gap-2 text-body-main text-n-slate-12">
+        <Switch v-model="form.active" />
+        {{ $t('AI_AGENTS.FORM.ACTIVE') }}
+      </label>
+    </div>
+
+    <div v-else-if="tab === 'prompt'" class="flex flex-col gap-3">
+      <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+        {{ $t('AI_AGENTS.FORM.PROMPT') }}
+        <textarea
+          v-model="form.prompt"
+          rows="16"
+          class="!mb-0 font-mono text-xs"
+        />
+        <span>
+          {{
+            hasAgentsVariable
+              ? $t('AI_AGENTS.FORM.PROMPT_HINT_VARIABLE')
+              : $t('AI_AGENTS.FORM.PROMPT_HINT', { variable: AGENTS_VARIABLE })
+          }}
+        </span>
+      </label>
+      <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+        {{ $t('AI_AGENTS.FORM.INTERNAL_BASE') }}
+        <textarea
+          v-model="form.internal_base"
+          rows="10"
+          class="!mb-0 font-mono text-xs"
+        />
+        <span>{{ $t('AI_AGENTS.FORM.INTERNAL_BASE_HINT') }}</span>
+      </label>
+    </div>
+
+    <div v-else-if="tab === 'tools'" class="flex flex-col gap-4">
+      <span class="text-label-small text-n-slate-11">
+        {{
+          $t('AI_AGENTS.FORM.TOOLS_COUNT', {
+            on: form.tools.length,
+            total: tools.length,
+          })
+        }}
+      </span>
+      <div
+        v-for="group in toolGroups"
+        :key="group.integration"
+        class="flex flex-col gap-3"
+      >
+        <span class="text-heading-3 text-n-slate-12">
+          {{ $t(`AGENT_TOOLS.INTEGRATION.${group.integration}`) }}
+        </span>
+        <div
+          v-for="section in group.sections"
+          :key="section.key"
+          class="flex flex-col gap-1 p-3 rounded-lg bg-n-alpha-1"
+        >
+          <label class="flex items-center gap-2 text-label text-n-slate-12">
+            <input
+              type="checkbox"
+              :checked="allOn(section)"
+              @change="toggleSection(section)"
+            />
+            {{ $t(`AGENT_TOOLS.SECTIONS.${section.key}`) }}
+          </label>
+          <label
+            v-for="tool in section.tools"
+            :key="tool.name"
+            class="flex items-start gap-2 ps-5 text-label-small text-n-slate-11"
+          >
+            <input
+              type="checkbox"
+              class="mt-0.5"
+              :checked="hasTool(tool.name)"
+              @change="toggleTool(tool.name)"
+            />
+            <span>
+              <code class="text-n-slate-12">{{ tool.name }}</code>
+              · {{ tool.description }}
+            </span>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div v-else-if="tab === 'model'" class="flex flex-col gap-3">
+      <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+        {{ $t('AI_AGENTS.FORM.CREDENTIAL') }}
+        <select v-model="form.credential_id" class="!mb-0">
+          <option value="">{{ $t('AI_AGENTS.FORM.NO_CREDENTIAL') }}</option>
+          <option
+            v-for="credential in credentials"
+            :key="credential.id"
+            :value="credential.id"
+          >
+            {{ credential.name }} ({{ credential.provider }})
+          </option>
+        </select>
+        <span>{{ $t('AI_AGENTS.FORM.CREDENTIAL_HINT') }}</span>
+      </label>
+      <div class="grid gap-3 sm:grid-cols-2">
+        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+          {{ $t('AI_AGENTS.FORM.MODEL') }}
+          <input
+            v-model.trim="form.model"
+            list="ai-agent-models"
+            class="!mb-0 font-mono"
+          />
+          <span>{{ $t('AI_AGENTS.FORM.MODEL_HINT') }}</span>
+        </label>
+        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+          {{ $t('AI_AGENTS.FORM.FALLBACK_MODEL') }}
+          <input
+            v-model.trim="form.fallback_model"
+            list="ai-agent-models"
+            class="!mb-0 font-mono"
+          />
+          <span>{{ $t('AI_AGENTS.FORM.FALLBACK_MODEL_HINT') }}</span>
+        </label>
+      </div>
+      <datalist id="ai-agent-models">
+        <option v-for="model in models" :key="model" :value="model" />
+      </datalist>
+      <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+        {{ $t('AI_AGENTS.FORM.DEFAULT_REASON') }}
+        <select v-model="form.default_reason_id" class="!mb-0">
+          <option value="">{{ $t('AI_AGENTS.FORM.NO_REASON') }}</option>
+          <option v-for="reason in reasons" :key="reason.id" :value="reason.id">
+            {{ reason.name }}
+          </option>
+        </select>
+        <span>{{ $t('AI_AGENTS.FORM.DEFAULT_REASON_HINT') }}</span>
+      </label>
+    </div>
+
+    <div v-else class="flex flex-col gap-3">
+      <div class="flex flex-wrap items-center gap-3">
+        <span v-if="preview" class="text-label text-n-slate-12">
+          {{ $t('AI_AGENTS.PREVIEW.TOKENS', { count: preview.tokens }) }}
+        </span>
+        <Button
+          :label="$t('AI_AGENTS.PREVIEW.REFRESH')"
+          icon="i-lucide-refresh-cw"
+          :is-loading="isPreviewing"
+          slate
+          faded
+          xs
+          @click="loadPreview"
+        />
+      </div>
+      <div
+        v-if="preview"
+        class="grid gap-2 sm:grid-cols-2 text-label-small text-n-slate-11"
+      >
+        <span>
+          <strong>{{ $t('AI_AGENTS.PREVIEW.ALWAYS') }}:</strong>
+          {{ preview.knowledge.always.join(', ') || '—' }}
+        </span>
+        <span>
+          <strong>{{ $t('AI_AGENTS.PREVIEW.SEARCH') }}:</strong>
+          {{ preview.knowledge.search.join(', ') || '—' }}
+        </span>
+      </div>
+      <pre
+        v-if="preview"
+        class="p-3 overflow-auto rounded-lg max-h-[32rem] bg-n-alpha-2 text-xs text-n-slate-12 whitespace-pre-wrap"
+        >{{ preview.prompt }}</pre
+      >
+    </div>
+
+    <div class="flex gap-2 pt-3 border-t border-n-weak">
+      <Button
+        :label="$t('AI_AGENTS.FORM.SAVE')"
+        :is-loading="isSaving"
+        @click="emit('save', payload())"
+      />
+      <Button
+        :label="$t('AI_AGENTS.FORM.CANCEL')"
+        slate
+        faded
+        @click="emit('cancel')"
+      />
+    </div>
+  </section>
+</template>

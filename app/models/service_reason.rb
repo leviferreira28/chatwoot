@@ -33,6 +33,7 @@ class ServiceReason < ApplicationRecord
 
   belongs_to :account
   belongs_to :team, optional: true
+  has_many :ai_agents, foreign_key: :default_reason_id, dependent: :nullify, inverse_of: :default_reason
 
   before_validation :normalize_name
 

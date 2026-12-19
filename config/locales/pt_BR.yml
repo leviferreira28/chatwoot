@@ -1298,6 +1298,13 @@ pt_BR:
       ai_not_linked: 'Vincule uma credencial em Configurações › IA › Criar modelos de mensagem'
       ai_failed: 'A IA não respondeu: %{error}'
       ai_format: 'A IA respondeu fora do formato; tente de novo'
+  ai_agents:
+    prompt:
+      internal_base: Base interna
+      knowledge: Base de conhecimento
+      no_other_agents: Nenhum outro agente ativo. Se precisar, escale para um atendente.
+      no_reasons: Nenhum motivo cadastrado. Use "duvidas".
+      filled_in_conversation: (preenchido na conversa)
   knowledge_base:
     import:
       not_json: 'O arquivo não é um JSON válido.'

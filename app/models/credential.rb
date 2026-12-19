@@ -43,6 +43,7 @@ class Credential < ApplicationRecord
   has_many :credential_accounts, dependent: :destroy
   has_many :shared_accounts, through: :credential_accounts, source: :account
   has_many :ai_feature_settings, dependent: :destroy
+  has_many :ai_agents, dependent: :nullify
 
   validates :name, :api_key, presence: true
   validates :provider, inclusion: { in: PROVIDERS }

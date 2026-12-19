@@ -52,6 +52,7 @@ export const SIDEBAR_SECTIONS = [
       {
         items: [
           'Settings AI Features',
+          'Settings AI Agents',
           'Settings Agent Tools',
           'Settings Service Reasons',
           'Settings Knowledge Base',

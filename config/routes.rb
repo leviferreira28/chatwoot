@@ -219,6 +219,12 @@ Rails.application.routes.draw do
               post :viability
             end
           end
+          resources :ai_agents, only: [:index, :create, :update, :destroy] do
+            collection do
+              post :preview
+              patch :channels, action: :channels_update
+            end
+          end
           resources :service_reasons, only: [:index, :create, :update, :destroy] do
             collection do
               get :hubsoft_options

@@ -1124,6 +1124,12 @@ const menuItems = computed(() => {
         to: accountScopedRoute('agent_tools_index'),
       },
       {
+        name: 'Settings AI Agents',
+        label: t('AI_AGENTS.SIDEBAR'),
+        icon: 'i-lucide-bot',
+        to: accountScopedRoute('ai_agents_index'),
+      },
+      {
         name: 'Settings Service Reasons',
         label: t('SERVICE_REASONS.SIDEBAR'),
         icon: 'i-lucide-list-checks',

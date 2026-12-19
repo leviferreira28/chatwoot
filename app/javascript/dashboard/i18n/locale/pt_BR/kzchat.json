@@ -415,7 +415,8 @@
       "permission_group": "Grupos de permissão",
       "assistant": "Assistente",
       "agent_tools": "Ferramentas dos agentes de IA",
-      "service_reasons": "Motivos de atendimento"
+      "service_reasons": "Motivos de atendimento",
+      "ai_agents": "Agentes"
     },
     "ACCESS": {
       "EMAIL": "E-mail",

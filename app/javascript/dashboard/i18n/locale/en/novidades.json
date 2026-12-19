@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_AGENTS": {
+        "TITLE": "Agents screen",
+        "TEXT": "New Agents screen, in the Artificial intelligence menu, to set up the AI agents: name, role, when to hand over to it, prompt and internal base, tools it may use and AI model (main and fallback). The Preview tab shows the whole prompt the agent would receive and its size in tokens. On top, Channels sets who takes the first message of each channel. Agents do not answer customers yet: that comes in the next step."
+      },
       "GUEST_CHIP_FIX": {
         "TITLE": "Guest only for who accepted the invitation",
         "TEXT": "The conversation header showed as \"Guest\" agents who had received the conversation by distribution and lost it on timeout. Now only who accepted an invitation shows as a guest."

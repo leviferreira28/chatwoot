@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_19_011512) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_19_114512) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -323,6 +323,37 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_19_011512) do
     t.datetime "updated_at", null: false
     t.text "google_maps_api_key"
     t.index ["account_id"], name: "index_agent_tool_settings_on_account_id", unique: true
+  end
+
+  create_table "ai_agent_inboxes", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "inbox_id", null: false
+    t.bigint "ai_agent_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_ai_agent_inboxes_on_account_id"
+    t.index ["ai_agent_id"], name: "index_ai_agent_inboxes_on_ai_agent_id"
+    t.index ["inbox_id"], name: "index_ai_agent_inboxes_on_inbox_id", unique: true
+  end
+
+  create_table "ai_agents", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "credential_id"
+    t.bigint "default_reason_id"
+    t.string "name", null: false
+    t.string "role", null: false
+    t.text "handoff_description", default: "", null: false
+    t.text "prompt", default: "", null: false
+    t.text "internal_base", default: "", null: false
+    t.string "tools", default: [], null: false, array: true
+    t.string "model"
+    t.string "fallback_model"
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "name"], name: "index_ai_agents_on_account_id_and_name", unique: true
+    t.index ["credential_id"], name: "index_ai_agents_on_credential_id"
+    t.index ["default_reason_id"], name: "index_ai_agents_on_default_reason_id"
   end
 
   create_table "ai_feature_settings", force: :cascade do |t|

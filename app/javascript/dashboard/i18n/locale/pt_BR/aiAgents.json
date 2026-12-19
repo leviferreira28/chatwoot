@@ -1,0 +1,64 @@
+{
+  "AI_AGENTS": {
+    "SIDEBAR": "Agentes",
+    "TITLE": "Agentes de IA",
+    "DESCRIPTION": "Os agentes que atendem pelo WhatsApp, os canais em que atendem e o que cada um sabe e pode fazer.",
+    "HELP_TITLE": "Como os agentes funcionam",
+    "HELP": "Cada agente tem um nome (o que o cliente vê) e uma função (triagem, comercial, suporte...). A função decide quais itens da base de conhecimento ele lê. O prompt do agente fica só com o que é dele: as regras comuns, a lista dos outros agentes, os motivos de atendimento e o formato da resposta vêm do bloco do sistema, montado automaticamente. Veja tudo junto na aba Prévia. Em Canais, escolha quem atende a primeira mensagem de cada canal; \"Desligado\" deixa o canal só com pessoas.",
+    "NEW": "Novo agente",
+    "EMPTY": "Nenhum agente ainda. Crie o primeiro.",
+    "SAVED": "Agente salvo",
+    "ERROR": "Não foi possível salvar o agente.",
+    "DELETE_CONFIRM": "Excluir o agente {name}? Os canais em que ele atende a primeira mensagem ficam desligados.",
+    "INACTIVE": "Desativado",
+    "NO_MODEL": "sem modelo",
+    "CARD_LINE": "{model} · {tools} ferramentas · {channels} canal(is)",
+    "CHANNELS": {
+      "TITLE": "Canais",
+      "HELP": "Quem atende a primeira mensagem de cada canal. Desligado: só pessoas atendem. Ligue um canal de cada vez.",
+      "OFF": "Desligado",
+      "SAVE": "Salvar canais",
+      "SAVED": "Canais salvos"
+    },
+    "TABS": {
+      "identity": "Identidade",
+      "prompt": "Prompt",
+      "tools": "Ferramentas",
+      "model": "Modelo",
+      "preview": "Prévia"
+    },
+    "FORM": {
+      "NAME": "Nome",
+      "NAME_HINT": "O nome que o cliente vê. Ex.: Katia.",
+      "ROLE": "Função",
+      "ROLE_HINT": "Ex.: triagem, comercial, suporte. Decide os itens da base que ele lê.",
+      "HANDOFF": "Quando transferir para ele",
+      "HANDOFF_HINT": "Uma frase que os outros agentes leem para decidir quando passar a conversa para este. Ex.: fatura, desbloqueio, identificação.",
+      "ACTIVE": "Ativo",
+      "PROMPT": "Prompt",
+      "PROMPT_HINT": "Só o que é deste agente: fluxos e tom. Escreva {variable} onde quiser a lista dos outros agentes; sem ela, a lista vai no bloco do sistema.",
+      "PROMPT_HINT_VARIABLE": "A lista dos outros agentes entra no lugar de {'{{'}agentes_disponiveis{'}}'}.",
+      "INTERNAL_BASE": "Base interna",
+      "INTERNAL_BASE_HINT": "Fluxos e regras detalhadas deste agente. Dados que servem a vários agentes ficam na base de conhecimento.",
+      "TOOLS_COUNT": "{on} de {total} ferramentas ligadas para este agente",
+      "CREDENTIAL": "Credencial de IA",
+      "NO_CREDENTIAL": "Escolha uma credencial",
+      "CREDENTIAL_HINT": "A chave de IA da conta, cadastrada em Configurações › Credenciais.",
+      "MODEL": "Modelo principal",
+      "MODEL_HINT": "Vazio: o modelo padrão da credencial.",
+      "FALLBACK_MODEL": "Modelo reserva",
+      "FALLBACK_MODEL_HINT": "Usado se o principal falhar. Vazio: sem reserva.",
+      "DEFAULT_REASON": "Motivo padrão",
+      "NO_REASON": "Nenhum",
+      "DEFAULT_REASON_HINT": "Usado para abrir o atendimento no HubSoft quando nenhum motivo se encaixa.",
+      "SAVE": "Salvar",
+      "CANCEL": "Cancelar"
+    },
+    "PREVIEW": {
+      "TOKENS": "Cerca de {count} tokens",
+      "REFRESH": "Atualizar prévia",
+      "ALWAYS": "Base sempre no prompt",
+      "SEARCH": "Base por consulta"
+    }
+  }
+}
