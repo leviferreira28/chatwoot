@@ -26,6 +26,7 @@ class Captain::ReplySuggestionService < Captain::BaseTaskService
   def prompt_variables
     {
       'channel_type' => conversation.inbox.channel_type,
+      'language' => account.locale_english_name,
       'agent_name' => user.name,
       'agent_signature' => user.message_signature.presence
     }

@@ -38,6 +38,15 @@ RSpec.describe Captain::ReplySuggestionService do
       service.perform
     end
 
+    it "asks for the reply in the account's language" do
+      account.update!(locale: 'pt_BR')
+
+      service.perform
+
+      system_message = captured_messages.find { |m| m[:role] == 'system' }
+      expect(system_message[:content]).to include('Reply in portuguese, unless the customer clearly writes')
+    end
+
     it 'returns the suggested reply' do
       result = service.perform
 

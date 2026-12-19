@@ -27,7 +27,8 @@ class AutoAssignment::AssignmentJob < ApplicationJob
     return unless inbox
 
     service = AutoAssignment::AssignmentService.new(inbox: inbox)
-    assigned_count = service.perform_bulk_assignment(limit: bulk_assignment_limit)
+    # The activity messages of the assignments go in the account's language
+    assigned_count = I18n.with_locale(inbox.account.locale) { service.perform_bulk_assignment(limit: bulk_assignment_limit) }
     Rails.logger.info "Assigned #{assigned_count} conversations for inbox #{inbox.id}"
   rescue StandardError => e
     Rails.logger.error "Bulk assignment failed for inbox #{inbox_id}: #{e.message}"
