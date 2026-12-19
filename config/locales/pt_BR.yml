@@ -1041,7 +1041,8 @@ pt_BR:
       listar_faturas_cliente:
         description: Lista as faturas em aberto do cliente identificado, pelo CPF/CNPJ (sem escolher contrato antes). Por serviço, traz as vencidas ou, sem vencida, a próxima a vencer, numeradas em sequência e agrupadas por endereço.
         rules: Busca do período configurado (dias atrás e à frente). Guarda as faturas na conversa para o envio e o reenvio.
-        escolha_cliente: Há mais de um cadastro com este número. Peça ao cliente para escolher o contrato e execute selecionar_contrato(contrato_id) antes.
+        escolha_cliente: Há mais de um cadastro com este número. Pergunte ao cliente qual é o dele e execute listar_faturas_cliente(cliente_id) com o cliente_id do cadastro escolhido.
+        cliente_invalido: Este cliente_id não está entre os cadastros encontrados nesta conversa. Use um cliente_id da lista.
         sem_cliente: Cliente não identificado. Identifique o cliente antes de listar as faturas.
         sem_fatura: Não constam faturas em aberto para este cadastro.
         unica: Fatura única encontrada → execute enviar_fatura_cliente(id_fatura) com o id_fatura encontrado.

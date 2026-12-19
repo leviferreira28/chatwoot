@@ -31,12 +31,14 @@ class AgentConversationState < ApplicationRecord
     find_contract(data['contrato_selecionado'])
   end
 
-  # The customer whose CPF/CNPJ lists the invoices: the selected contract's, or the only one
+  # The customer whose CPF/CNPJ lists the invoices: the selected contract's, the one the
+  # customer chose among several, or the only one
   def invoice_customer
     selected = selected_contract
     return customers.find { |customer| Array(customer['contratos']).include?(selected) } if selected
 
-    customers.one? ? customers.first : nil
+    chosen = customers.find { |customer| customer['cliente_id'].to_s == data['cliente_selecionado'].to_s }
+    chosen || (customers.one? ? customers.first : nil)
   end
 
   def invoices

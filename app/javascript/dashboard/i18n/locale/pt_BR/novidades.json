@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_INVOICE_CHOSEN_CUSTOMER": {
+        "TITLE": "Fatura quando o número tem mais de um cadastro",
+        "TEXT": "Quando o telefone do cliente tem mais de um cadastro no HubSoft, a ferramenta de faturas agora recebe o cadastro que o cliente escolheu e lista as faturas dele. Antes ela recusava e a IA passava o atendimento para a equipe."
+      },
       "AUTOMATION_TAB_COUNT": {
         "TITLE": "Contador da aba Automação sempre visível",
         "TEXT": "A aba Automação agora mostra quantas conversas estão com a IA ou o robô mesmo quando você está em outra aba, como Andamento e Espera. Antes o número só aparecia depois de clicar nela."

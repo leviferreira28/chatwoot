@@ -921,7 +921,8 @@ en:
       listar_faturas_cliente:
         description: Lists the identified customer's open invoices by CPF/CNPJ (no contract chosen first). Per service, the overdue ones or, with none overdue, the next one due, numbered in one sequence and grouped by address.
         rules: Searches the period set (days back and ahead). Keeps the invoices in the conversation for sending and resending.
-        escolha_cliente: More than one registration has this number. Ask the customer to pick the contract and run selecionar_contrato(contrato_id) first.
+        escolha_cliente: There is more than one customer with this number. Ask the customer which one is theirs and run listar_faturas_cliente(cliente_id) with the chosen cliente_id.
+        cliente_invalido: This cliente_id is not among the customers found in this conversation. Use a cliente_id from the list.
         sem_cliente: Customer not identified. Identify the customer before listing the invoices.
         sem_fatura: No open invoices for this registration.
         unica: One invoice found → run enviar_fatura_cliente(id_fatura) with the id_fatura found.

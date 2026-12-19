@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_INVOICE_CHOSEN_CUSTOMER": {
+        "TITLE": "Invoices when the number has more than one customer",
+        "TEXT": "When the customer's phone has more than one HubSoft record, the invoice tool now takes the record the customer chose and lists its invoices. Before, it refused and the AI handed the conversation to the team."
+      },
       "AUTOMATION_TAB_COUNT": {
         "TITLE": "Automação tab counter always visible",
         "TEXT": "The Automação tab now shows how many conversations are with the AI or the bot even while another tab is open, like Andamento and Espera. Before, the number only showed after clicking it."

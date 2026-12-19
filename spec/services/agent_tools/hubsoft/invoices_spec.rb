@@ -48,6 +48,20 @@ RSpec.describe 'AgentTools HubSoft invoices' do # rubocop:disable RSpec/Describe
     expect(client).to have_received(:get).with('cliente/financeiro', hash_including(busca: 'cpf_cnpj', termo_busca: '52998224725'))
   end
 
+  it 'lists by the customer the client chose when the number has more than one' do
+    context.state.store!('clientes' => [{ 'cliente_id' => '7', 'cpf_cnpj' => '52998224725', 'contratos' => [] },
+                                        { 'cliente_id' => '8', 'cpf_cnpj' => '11144477735', 'contratos' => [] }])
+    allow(client).to receive(:get).and_return('faturas' => [invoice(10, 1, today + 5)])
+
+    expect(run('listar_faturas_cliente')['message']).to eq(I18n.t('agent_tools.tools.listar_faturas_cliente.escolha_cliente'))
+    expect(run('listar_faturas_cliente', 'cliente_id' => '99')['message'])
+      .to eq(I18n.t('agent_tools.tools.listar_faturas_cliente.cliente_invalido'))
+
+    run('listar_faturas_cliente', 'cliente_id' => '8')
+
+    expect(client).to have_received(:get).with('cliente/financeiro', hash_including(termo_busca: '11144477735'))
+  end
+
   it 'answers when there is no open invoice' do
     allow(client).to receive(:get).and_raise(Hubsoft::Client::EmptyResult, 'Nenhuma fatura')
 

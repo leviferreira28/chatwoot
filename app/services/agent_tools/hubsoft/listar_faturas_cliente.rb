@@ -6,8 +6,14 @@ class AgentTools::Hubsoft::ListarFaturasCliente < AgentTools::Base
   NAME = 'listar_faturas_cliente'.freeze
   INTEGRATION = 'hubsoft'.freeze
   INTERNAL_KEYS = %w[link pix_copia_cola linha_digitavel nome_razaosocial].freeze
+  PARAMETERS = {
+    type: 'object',
+    properties: { cliente_id: { type: 'string', description: 'cliente_id do cadastro escolhido, quando o telefone tem mais de um cadastro' } },
+    required: []
+  }.freeze
 
-  def perform(_arguments)
+  def perform(arguments)
+    choose_customer(arguments['cliente_id']) if arguments['cliente_id'].present?
     customer = state.invoice_customer || refuse!(text(state.customers.any? ? 'escolha_cliente' : 'sem_cliente'))
     invoices = AgentTools::Hubsoft::InvoiceSelection.new(fetch(customer['cpf_cnpj'])).perform
     state.store!('faturas' => invoices)
@@ -17,6 +23,12 @@ class AgentTools::Hubsoft::ListarFaturasCliente < AgentTools::Base
   end
 
   private
+
+  # The number has more than one customer: the one the customer chose lists the invoices
+  def choose_customer(customer_id)
+    state.customers.find { |customer| customer['cliente_id'].to_s == customer_id.to_s } || refuse!(text('cliente_invalido'))
+    state.store!('cliente_selecionado' => customer_id.to_s)
+  end
 
   def fetch(document)
     zone = Time.find_zone(AgentTools::Hubsoft::InvoiceSelection::TIME_ZONE)
