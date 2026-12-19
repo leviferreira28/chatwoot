@@ -40,6 +40,11 @@ RSpec.describe 'Service reasons API', type: :request do
   describe 'HubSoft lists' do
     let(:base) { 'https://api.kznet.hubsoft.com.br' }
 
+    around do |example|
+      key_provider = ActiveRecord::Encryption::KeyProvider.new([ActiveRecord::Encryption::Key.new('hubsoft-setting-test-key-32-byte')])
+      ActiveRecord::Encryption.with_encryption_context(key_provider: key_provider) { example.run }
+    end
+
     before do
       account.create_hubsoft_setting!(base_url: base, client_id: '89', client_secret: 'secret', username: 'api@kznet', password: 'pass')
       stub_request(:post, "#{base}/oauth/token").to_return(status: 200, body: { access_token: 'tok', expires_in: 2_592_000 }.to_json,
