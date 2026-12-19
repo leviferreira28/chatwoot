@@ -146,9 +146,15 @@ class ReportingEventListener < BaseListener
     return if conversation.messages.exists?(message_type: :outgoing, sender_type: 'User')
 
     bot_resolved_event = reporting_event.dup
-    bot_resolved_event.name = 'conversation_bot_resolved'
+    # KzChat: resolved by an AI agent, apart from the Agent Bot / Dialogflow robots
+    bot_resolved_event.name = ai_agent_answered?(conversation) ? 'conversation_ai_agent_resolved' : 'conversation_bot_resolved'
     bot_resolved_event.save!
     safe_rollup(bot_resolved_event)
+  end
+
+  # The AI agents log each answer of theirs in the conversation's AI log
+  def ai_agent_answered?(conversation)
+    ConversationAiLog.exists?(conversation_id: conversation.id, kind: 'step')
   end
 
   def safe_rollup(reporting_event)

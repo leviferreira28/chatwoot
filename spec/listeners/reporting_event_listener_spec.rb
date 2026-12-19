@@ -85,6 +85,14 @@ describe ReportingEventListener do
         expect(account.reporting_events.where(name: 'conversation_bot_resolved').count).to be 0
       end
 
+      it 'counts a conversation the AI agent answered as resolved by the AI, apart from the robots' do
+        ConversationAiLog.create!(account: account, conversation: bot_resolved_conversation, kind: 'step', title: 'encerrar')
+        event = Events::Base.new('conversation.resolved', Time.zone.now, conversation: bot_resolved_conversation)
+        listener.conversation_resolved(event)
+        expect(account.reporting_events.where(name: 'conversation_ai_agent_resolved').count).to be 1
+        expect(account.reporting_events.where(name: 'conversation_bot_resolved').count).to be 0
+      end
+
       it 'does not create a conversation_bot_resolved event if resolved conversation has human interaction' do
         create(:message, message_type: 'outgoing', account: account, inbox: agent_bot_inbox, conversation: bot_resolved_conversation)
         event = Events::Base.new('conversation.resolved', Time.zone.now, conversation: bot_resolved_conversation)
