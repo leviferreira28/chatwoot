@@ -1,0 +1,107 @@
+require 'rails_helper'
+
+RSpec.describe AiAgents::Turn do
+  let(:account) { create(:account) }
+  let(:inbox) { create(:inbox, account: account) }
+  let(:conversation) { create(:conversation, account: account, inbox: inbox, assignee: nil, status: :pending) }
+  let(:main_key) { create(:credential, account: account, provider: 'openai', api_key: 'sk-main-123456') }
+  let(:backup_key) { create(:credential, account: account, provider: 'deepseek', api_key: 'sk-backup-123456') }
+  let(:katia) do
+    account.ai_agents.create!(name: 'Katia', role: 'triagem', credential: main_key, model: 'gpt-test', tools: [],
+                              fallbacks: [{ 'credential_id' => backup_key.id, 'model' => 'deepseek-chat' }])
+  end
+  let(:session) { AiAgents::Session.new(conversation) }
+  let(:openai) { 'https://api.openai.com/v1/chat/completions' }
+  let(:deepseek) { 'https://api.deepseek.com/v1/chat/completions' }
+  let(:json) { { 'Content-Type' => 'application/json' } }
+
+  def answer_with(fields)
+    { status: 200, headers: json, body: { choices: [{ message: { content: fields.to_json } }] }.to_json }
+  end
+
+  def customer_says(content)
+    create(:message, account: account, inbox: inbox, conversation: conversation, message_type: :incoming, content: content)
+  end
+
+  def ai_replies
+    conversation.messages.where(message_type: :outgoing, private: false).reorder(:id).pluck(:content)
+  end
+
+  before do
+    session.start!(katia)
+    customer_says('oi, minha internet caiu')
+  end
+
+  it "answers in the agent's name and marks the message as answered" do
+    request = stub_request(:post, openai).to_return(answer_with(acao: 'responder', resposta: 'Oi! Vou te ajudar.', motivo: 'saudacao: oi'))
+
+    described_class.new(conversation: conversation).perform
+
+    expect(ai_replies).to eq(['Oi! Vou te ajudar.'])
+    expect(request.with { |req| req.body.include?('# Mensagem do cliente\\noi, minha internet caiu') }).to have_been_made
+    expect(session.last_answered_id).to eq(conversation.messages.incoming.last.id)
+    described_class.new(conversation: conversation).perform
+    expect(request).to have_been_made.once
+  end
+
+  it 'tries the fallback when the main model fails' do
+    stub_request(:post, openai).to_return(status: 500, headers: json, body: { error: { message: 'down' } }.to_json)
+    stub_request(:post, deepseek).to_return(answer_with(acao: 'responder', resposta: 'Respondi pela reserva.'))
+
+    described_class.new(conversation: conversation).perform
+
+    expect(ai_replies).to eq(['Respondi pela reserva.'])
+  end
+
+  it 'hands over to people when every model fails' do
+    stub_request(:post, openai).to_return(status: 500, headers: json, body: '{}')
+    stub_request(:post, deepseek).to_return(status: 500, headers: json, body: '{}')
+
+    described_class.new(conversation: conversation).perform
+
+    expect(ai_replies).to eq([I18n.t('ai_agents.engine.hand_over_reply')])
+    expect(session.active).to be(false)
+    expect(conversation.reload.status).to eq('open')
+  end
+
+  it 'escalates to the team of the reason of service, with a note and its label' do
+    team = create(:team, account: account)
+    account.service_reasons.create!(name: 'sem_conexao', description: 'Sem internet', team: team, label_title: 'sem_conexao')
+    stub_request(:post, openai).to_return(answer_with(acao: 'escalar', resposta: 'Já te passo para a equipe.',
+                                                      motivo: 'escalacao: sem sinal após reinício', motivo_atendimento: 'sem_conexao'))
+
+    described_class.new(conversation: conversation).perform
+
+    conversation.reload
+    expect(conversation).to have_attributes(team: team, status: 'open')
+    expect(conversation.label_list).to include('sem_conexao')
+    expect(conversation.messages.where(private: true).last.content).to include('Katia', 'sem_conexao', 'sem sinal após reinício')
+    expect(session.active).to be(false)
+  end
+
+  it 'lets the new agent answer the same message after a transfer' do
+    kaio = account.ai_agents.create!(name: 'Kaio', role: 'suporte', credential: main_key, model: 'gpt-kaio', tools: [])
+    stub_request(:post, openai).with { |req| req.body.include?('"gpt-test"') }
+                               .to_return(answer_with(acao: 'transferir', novo_agente: 'suporte', resposta: '',
+                                                      motivo: 'transferencia: sem internet', motivo_atendimento: 'sem_conexao'))
+    stub_request(:post, openai).with { |req| req.body.include?('"gpt-kaio"') }
+                               .to_return(answer_with(acao: 'aguardar', resposta: 'Sou o Kaio. Qual o seu CPF?'))
+
+    described_class.new(conversation: conversation).perform
+
+    expect(ai_replies).to eq(['Sou o Kaio. Qual o seu CPF?'])
+    expect(session.agent).to eq(kaio)
+    expect(conversation.messages.activity.last.content).to include('Katia', 'Kaio')
+  end
+
+  it 'applies a message filter without calling the AI' do
+    AiAgentFilter.create_defaults(account)
+    conversation.messages.incoming.destroy_all
+    customer_says('ok')
+
+    described_class.new(conversation: conversation).perform
+
+    expect(conversation.reload.status).to eq('resolved')
+    expect(a_request(:post, openai)).not_to have_been_made
+  end
+end

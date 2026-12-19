@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_AGENT_ENGINE": {
+        "TITLE": "AI agents engine (part 1)",
+        "TEXT": "AI agents now answer in the channels turned on: the customer's message goes through the filters, messages in a row get one answer, audio goes transcribed and the AI replies in short balloons in the agent's name. It uses the tools allowed, tries the fallback models when the main one fails, transfers between agents (a conversation returns to the same one at most twice) and escalates to the reason's team with a summary note and label. If a person answers or takes the conversation, the AI stops. Channels stay off until the test conversation."
+      },
       "SOUND_MENU_SIDEBAR": {
         "TITLE": "Notification sound in one place",
         "TEXT": "The sound button left the top bar and is now only the speaker at the bottom of the sidebar. Clicking it opens the menu with the four options (sound on, quiet groups, no internal chat, all quiet) and now the volume too. Alert tone and conditions stay in Profile, with a shortcut in the menu."

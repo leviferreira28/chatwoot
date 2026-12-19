@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_AGENT_ENGINE": {
+        "TITLE": "Motor dos agentes de IA (parte 1)",
+        "TEXT": "Os agentes de IA já atendem nos canais ligados: a mensagem do cliente passa pelos filtros, mensagens seguidas são juntadas em uma resposta, áudio vai transcrito e a IA responde em balões curtos com o nome do agente. Ela consulta as ferramentas liberadas, tenta os modelos reserva se o principal falhar, transfere entre agentes (a conversa volta no máximo 2 vezes ao mesmo) e escala para o time do motivo de atendimento com nota de resumo e etiqueta. Se um atendente responder ou assumir a conversa, a IA para. Os canais continuam desligados até a conversa de teste."
+      },
       "SOUND_MENU_SIDEBAR": {
         "TITLE": "Som das notificações num lugar só",
         "TEXT": "O botão de som saiu da barra de cima e ficou só no alto-falante da lateral, embaixo. Ao clicar, abre o menu com as quatro opções (som ligado, grupos em silêncio, sem chat interno, tudo em silêncio) e agora também o volume. O tom do aviso e as condições continuam em Perfil, com atalho no próprio menu."

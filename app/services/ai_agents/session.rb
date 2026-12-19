@@ -1,0 +1,78 @@
+# Where the AI stands in one conversation, kept with what its tools learned
+# (AgentConversationState, key "ia"): whether it is answering, the agent with the
+# conversation, the last customer message already answered, the handoff between agents and
+# how many times the conversation came back to an agent.
+class AiAgents::Session
+  KEY = 'ia'.freeze
+  MAX_RETURNS = 2
+
+  pattr_initialize :conversation
+
+  def state
+    @state ||= AgentConversationState.for_conversation(conversation)
+  end
+
+  # nil: never touched, true: the AI answers, false: people took over
+  def active
+    data['ativa']
+  end
+
+  def fresh?
+    active.nil?
+  end
+
+  def active?
+    active == true
+  end
+
+  def agent
+    agent_id = data['agente_id']
+    agent_id && conversation.account.ai_agents.active.find_by(id: agent_id)
+  end
+
+  def last_answered_id
+    data['ultima_id'].to_i
+  end
+
+  def handoff
+    data['handoff'] || {}
+  end
+
+  def returns
+    data['reentradas'].to_i
+  end
+
+  def start!(agent)
+    save!('ativa' => true, 'agente_id' => agent.id)
+  end
+
+  def answered!(message_id)
+    save!('ultima_id' => message_id)
+  end
+
+  # The conversation moves to another agent; coming back to one already visited counts as a return
+  def transfer!(agent, handoff)
+    visited = Array(data['visitados'])
+    save!('agente_id' => agent.id, 'handoff' => handoff, 'visitados' => (visited | [agent.id]),
+          'reentradas' => returns + (visited.include?(agent.id) ? 1 : 0))
+  end
+
+  def stop!
+    save!('ativa' => false)
+  end
+
+  # A new contact after the conversation was resolved starts over
+  def reset!
+    state.store!(KEY => {})
+  end
+
+  private
+
+  def data
+    state.data[KEY] || {}
+  end
+
+  def save!(changes)
+    state.store!(KEY => data.merge(changes))
+  end
+end

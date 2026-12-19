@@ -1,0 +1,82 @@
+# What one turn sends to the AI: the conversation so far (customer as "user", what was sent
+# to the customer as "assistant") and, last, the customer messages not answered yet in the
+# blocks the system block describes (# Mensagem do cliente, # [nome_contato], # Agente atual,
+# # Data e Horário atual, # Contexto interno de handoff). Audio goes as its transcription,
+# images and files as a short note.
+class AiAgents::TurnInput
+  HISTORY_LIMIT = 20
+  TIME_ZONE = 'America/Bahia'.freeze
+  WEEKDAYS = %w[domingo segunda-feira terça-feira quarta-feira quinta-feira sexta-feira sábado].freeze
+
+  pattr_initialize [:conversation!, :session!, :agent!]
+
+  def pending
+    @pending ||= incoming.where('messages.id > ?', session.last_answered_id).reorder(:id).to_a
+  end
+
+  # An audio still being transcribed: the turn waits a little for its text
+  def waiting_transcription?
+    setting = conversation.account.transcription_setting
+    return false if setting.nil?
+
+    pending.any? do |message|
+      setting.transcribes?(message) && message.attachments.any? { |file| file.audio? && file.meta&.dig('transcribed_text').blank? }
+    end
+  end
+
+  def messages
+    history + [{ role: 'user', content: blocks }]
+  end
+
+  def blocks
+    [
+      "# Mensagem do cliente\n#{pending.map { |message| text_of(message) }.join("\n")}",
+      "# [nome_contato]\n#{contact_name}",
+      "# Agente atual\n#{agent.role}",
+      "# Data e Horário atual\n#{self.class.now_text}",
+      "# Contexto interno de handoff\n#{handoff.to_json}"
+    ].join("\n\n")
+  end
+
+  def contact_name
+    AiAgents::ContactName.first_name(conversation.contact&.name).presence || 'cliente'
+  end
+
+  def self.now_text(time = Time.current)
+    local = time.in_time_zone(TIME_ZONE)
+    "#{WEEKDAYS[local.wday]}, #{local.strftime('%d/%m/%Y')} às #{local.strftime('%H:%M')}"
+  end
+
+  private
+
+  def incoming
+    conversation.messages.where(message_type: :incoming, private: false)
+  end
+
+  def history
+    earlier = conversation.messages.where(private: false, message_type: %i[incoming outgoing])
+    earlier = earlier.where('messages.id < ?', pending.first.id) if pending.any?
+    earlier.reorder(id: :desc).limit(HISTORY_LIMIT).to_a.reverse.filter_map do |message|
+      content = text_of(message)
+      { role: message.incoming? ? 'user' : 'assistant', content: content } if content.present?
+    end
+  end
+
+  def handoff
+    { reentrada: session.handoff.present? ? 1 : 0 }.merge(session.handoff.symbolize_keys.slice(:origem, :destino, :motivo, :resumo))
+  end
+
+  def text_of(message)
+    ([message.content.to_s.strip] + message.attachments.map { |file| attachment_text(file) }).compact_blank.join("\n")
+  end
+
+  def attachment_text(file)
+    if file.audio?
+      transcription = file.meta&.dig('transcribed_text')
+      return transcription.present? ? "[áudio] #{transcription}" : '[áudio sem transcrição]'
+    end
+    return '[figurinha]' if file.file&.content_type == 'image/webp'
+
+    file.image? ? '[imagem]' : "[#{file.file_type}]"
+  end
+end

@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'AI_AGENT_ENGINE', area: 'AI', date: '2026-12-19', kind: 'feature' },
   {
     key: 'SOUND_MENU_SIDEBAR',
     area: 'TEAM',

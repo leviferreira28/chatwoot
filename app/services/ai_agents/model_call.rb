@@ -1,0 +1,79 @@
+# Asks the agent's AI for one turn, running the tools it calls (up to MAX_STEPS rounds), and
+# returns its final text. A failing model hands the same turn to the next one of the agent's
+# order (main, then each fallback); when every one fails it raises AllFailed.
+#
+# escalar() is the engine's own tool: it keeps the summary for the team and tells the model
+# to answer with acao "escalar".
+class AiAgents::ModelCall
+  MAX_STEPS = 6
+  MAX_TOOL_ANSWER = 8000
+  ESCALATE_TOOL = {
+    name: 'escalar',
+    description: 'Passa o atendimento para a equipe humana. Chame antes de responder com acao "escalar".',
+    parameters: { type: 'object', properties: { resumo: { type: 'string', description: 'O problema e o que já foi feito, em uma linha.' } },
+                  required: ['resumo'] }
+  }.freeze
+
+  class AllFailed < StandardError; end
+
+  attr_reader :escalation_summary, :model_used
+
+  pattr_initialize [:agent!, :conversation!, :system!, :messages!]
+
+  def perform
+    history = messages.dup
+    MAX_STEPS.times do
+      answer = ask(history)
+      return answer[:text] if answer[:tool_calls].empty?
+
+      history << { role: 'assistant', content: answer[:text], tool_calls: answer[:tool_calls] }
+      answer[:tool_calls].each { |call| history << { role: 'tool', tool_call_id: call[:id], content: run(call) } }
+    end
+    raise AllFailed, 'too many tool rounds'
+  end
+
+  private
+
+  # The same request to each model in order until one answers
+  def ask(history)
+    errors = []
+    attempts.each do |credential, model|
+      answer = Assistant::LlmClient.new(credential: credential, model: model).chat(system: system, messages: history, tools: tools)
+      @model_used = model
+      return answer
+    rescue Credentials::ChatCompletion::Error => e
+      errors << "#{model}: #{e.message}"
+    end
+    raise AllFailed, errors.join(' | ').presence || 'no model'
+  end
+
+  def attempts
+    @attempts ||= agent.attempts
+  end
+
+  def tools
+    @tools ||= agent_tools.map(&:definition) + [ESCALATE_TOOL]
+  end
+
+  def agent_tools
+    agent.tools.filter_map { |name| AgentTools::Registry.find(name) }
+  end
+
+  def run(call)
+    return escalate(call[:arguments]) if call[:name] == 'escalar'
+    return { success: false, message: 'Ferramenta não liberada para este agente.' }.to_json unless agent.tools.include?(call[:name])
+
+    runner.perform(call[:name], call[:arguments]).to_json.first(MAX_TOOL_ANSWER)
+  end
+
+  def escalate(arguments)
+    @escalation_summary = arguments.to_h['resumo'].to_s.strip
+    { success: true, message: 'Registrado. Responda com acao "escalar" e avise o cliente que um atendente vai continuar.' }.to_json
+  end
+
+  def runner
+    @runner ||= AgentTools::Runner.new(
+      context: AgentTools::Context.new(account: conversation.account, conversation: conversation, agent: agent.name, simulate: false)
+    )
+  end
+end
