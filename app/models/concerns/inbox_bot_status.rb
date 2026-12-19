@@ -1,8 +1,14 @@
 module InboxBotStatus
   extend ActiveSupport::Concern
 
+  # A KzChat AI agent counts as a bot: new conversations start pending (Automação), out of the
+  # distribution to people, and a resolved one the customer writes again goes back to it
   def active_bot?
-    external_bot_active?
+    external_bot_active? || ai_agent_active?
+  end
+
+  def ai_agent_active?
+    ai_agent_inbox.present? && ai_agent_inbox.ai_agent.active?
   end
 
   def external_bot_active?

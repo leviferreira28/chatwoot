@@ -38,6 +38,25 @@ RSpec.describe AiAgents::Intake do
     expect(saved_session.fresh?).to be(true)
   end
 
+  it 'starts new conversations of the channel in Automação, out of the distribution to people' do
+    new_conversation = create(:conversation, account: account, inbox: inbox, assignee: nil)
+
+    expect(new_conversation.status).to eq('pending')
+    expect(inbox.active_bot?).to be(true)
+    katia.update!(active: false)
+    expect(inbox.reload.active_bot?).to be(false)
+  end
+
+  it 'gives a pending conversation back to people when the AI stays out' do
+    conversation.update!(status: :pending)
+    create(:message, account: account, inbox: inbox, conversation: conversation, message_type: :outgoing,
+                     sender: create(:user, account: account), content: 'Bom dia!')
+
+    described_class.new(incoming).perform
+
+    expect(conversation.reload.status).to eq('open')
+  end
+
   it 'stops when a person answers the customer, and does nothing in a channel without AI' do
     session.start!(katia)
     reply = create(:message, account: account, inbox: inbox, conversation: conversation, message_type: :outgoing,

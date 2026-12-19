@@ -36,7 +36,7 @@ class AiAgents::Intake
 
   def customer_message
     return if conversation.assignee_id.present?
-    return unless session.active? || start
+    return hand_to_people unless session.active? || start
 
     AiAgents::ReplyJob.set(wait: AiAgents::ReplyJob::DEBOUNCE).perform_later(conversation.id, message.id)
   end
@@ -47,6 +47,12 @@ class AiAgents::Intake
     session.start!(entry_agent)
     conversation.update!(status: :pending) if conversation.open?
     true
+  end
+
+  # The conversation started pending because the channel has an AI agent, but the AI stays
+  # out of it: back to the people's queue
+  def hand_to_people
+    conversation.update!(status: :open) if conversation.pending?
   end
 
   def recently_answered_by_people?
