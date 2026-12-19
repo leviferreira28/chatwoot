@@ -11,14 +11,14 @@ RSpec.describe AiAgents::Turn do
                               fallbacks: [{ 'credential_id' => backup_key.id, 'model' => 'deepseek-chat' }])
   end
   let(:session) { AiAgents::Session.new(conversation) }
+  let(:openai) { 'https://api.openai.com/v1/chat/completions' }
+  let(:deepseek) { 'https://api.deepseek.com/v1/chat/completions' }
+  let(:json) { { 'Content-Type' => 'application/json' } }
 
   # What is saved now: the services write through their own copies
   def saved_session
     AiAgents::Session.new(conversation)
   end
-  let(:openai) { 'https://api.openai.com/v1/chat/completions' }
-  let(:deepseek) { 'https://api.deepseek.com/v1/chat/completions' }
-  let(:json) { { 'Content-Type' => 'application/json' } }
 
   def answer_with(fields)
     { status: 200, headers: json, body: { choices: [{ message: { content: fields.to_json } }] }.to_json }
