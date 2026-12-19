@@ -4,7 +4,7 @@
     "TITLE": "Service reasons",
     "DESCRIPTION": "The list the AI agents pick the reason from when they transfer or close a conversation.",
     "HELP_TITLE": "How reasons work",
-    "HELP": "The AI agent picks a reason by its name when it transfers or closes. KzChat applies the rest: moves it to the reason's team, adds the label and, on closing, opens the HubSoft atendimento with the reason's type. \"When to use\" and \"What to do\" are for the agent to read. \"Import KzNet template\" creates the 27 current reasons with the HubSoft IDs, leaving the existing ones untouched.",
+    "HELP": "The AI agent picks a reason by its name when it transfers or closes. KzChat applies the rest: moves it to the reason's team, adds the label and, on closing, opens the HubSoft atendimento with the reason's atendimento and service order types. \"When to use\" and \"What to do\" are for the agent to read. \"Import KzNet template\" creates the 27 current reasons with the HubSoft IDs, leaving the existing ones untouched.",
     "NEW": "New reason",
     "IMPORT": "Import KzNet template",
     "IMPORTED": "{count} reason(s) imported",
@@ -13,7 +13,7 @@
     "ERROR": "Could not save the reason.",
     "DELETE_CONFIRM": "Delete the reason {name}?",
     "INACTIVE": "Off",
-    "HUBSOFT_LINE": "HubSoft: type {type} · reason {reason}",
+    "HUBSOFT_LINE": "HubSoft: atendimento {type} · service order {order}",
     "FORM": {
       "NAME": "Name",
       "NAME_PLACEHOLDER": "slow_internet",
@@ -29,12 +29,12 @@
       "LABEL_MISSING": "{label} (does not exist yet)",
       "TICKET_TYPE": "HubSoft atendimento type",
       "NONE": "None",
-      "HUBSOFT_REASON": "HubSoft reason (ID)",
       "AUTO_CLOSE": "Automatic closing",
       "DISABLES_ORDER": "Disables service order",
       "ACTIVE": "On",
       "SAVE": "Save",
-      "CANCEL": "Cancel"
+      "CANCEL": "Cancel",
+      "ORDER_TYPE": "HubSoft service order type"
     }
   }
 }

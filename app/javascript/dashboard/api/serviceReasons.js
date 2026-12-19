@@ -7,6 +7,10 @@ class ServiceReasonsAPI extends ApiClient {
     super('service_reasons', { accountScoped: true });
   }
 
+  hubsoftOptions() {
+    return axios.get(`${this.url}/hubsoft_options`);
+  }
+
   importTemplate() {
     return axios.post(`${this.url}/import_template`);
   }

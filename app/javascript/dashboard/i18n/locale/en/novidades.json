@@ -17,7 +17,7 @@
     "ENTRIES": {
       "SERVICE_REASONS": {
         "TITLE": "Service reasons",
-        "TEXT": "New Service reasons screen, in the Artificial intelligence menu: the list the AI agents will pick the reason from when they transfer or close. Each reason has when to use it, what to do, team, label and the HubSoft atendimento type (picked from the HubSoft list). Import KzNet template creates the 27 current reasons with the same IDs."
+        "TEXT": "New Service reasons screen, in the Artificial intelligence menu: the list the AI agents will pick the reason from when they transfer or close. Each reason has when to use it, what to do, team, label and, in HubSoft, the atendimento type and the service order type (picked from the HubSoft lists). Import KzNet template creates the 27 current reasons with the same IDs."
       },
       "TRANSCRIPTION_PROVIDERS": {
         "TITLE": "Audio transcription with other services",

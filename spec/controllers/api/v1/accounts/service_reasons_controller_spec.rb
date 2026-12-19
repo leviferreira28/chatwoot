@@ -37,6 +37,39 @@ RSpec.describe 'Service reasons API', type: :request do
     expect(response.parsed_body['created']).to eq(27)
   end
 
+  describe 'HubSoft lists' do
+    let(:base) { 'https://api.kznet.hubsoft.com.br' }
+
+    before do
+      account.create_hubsoft_setting!(base_url: base, client_id: '89', client_secret: 'secret', username: 'api@kznet', password: 'pass')
+      stub_request(:post, "#{base}/oauth/token").to_return(status: 200, body: { access_token: 'tok', expires_in: 2_592_000 }.to_json,
+                                                           headers: { 'Content-Type' => 'application/json' })
+      stub_request(:get, "#{base}/api/v1/integracao/configuracao/tipo_atendimento")
+        .to_return(status: 200, body: { tipos_atendimento: [{ id_tipo_atendimento: 29, descricao: 'INTERNET LENTA' }] }.to_json,
+                   headers: { 'Content-Type' => 'application/json' })
+    end
+
+    it 'lists the atendimento and service order types' do
+      stub_request(:get, "#{base}/api/v1/integracao/configuracao/tipo_ordem_servico")
+        .to_return(status: 200, body: { tipos_ordem_servico: [{ id_tipo_ordem_servico: 32, descricao: 'VISITA TECNICA' }] }.to_json,
+                   headers: { 'Content-Type' => 'application/json' })
+
+      get "#{url}/hubsoft_options", headers: admin.create_new_auth_token, as: :json
+
+      expect(response.parsed_body).to eq('ticket_types' => [{ 'id' => 29, 'name' => 'INTERNET LENTA' }],
+                                         'order_types' => [{ 'id' => 32, 'name' => 'VISITA TECNICA' }])
+    end
+
+    it 'leaves a list HubSoft refuses empty' do
+      stub_request(:get, "#{base}/api/v1/integracao/configuracao/tipo_ordem_servico").to_return(status: 404, body: '{}')
+
+      get "#{url}/hubsoft_options", headers: admin.create_new_auth_token, as: :json
+
+      expect(response.parsed_body['order_types']).to eq([])
+      expect(response.parsed_body['ticket_types'].size).to eq(1)
+    end
+  end
+
   it 'refuses agents' do
     get url, headers: agent.create_new_auth_token, as: :json
 

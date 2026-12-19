@@ -30,7 +30,7 @@ RSpec.describe ServiceReason do
 
       reason = account.service_reasons.find_by!(name: 'internet_lenta')
       expect(reason).to have_attributes(team: suporte, label_title: 'internet_lenta', hubsoft_ticket_type_id: 29,
-                                        hubsoft_reason_id: 32, auto_close: false)
+                                        hubsoft_order_type_id: 32, auto_close: false)
       expect(account.service_reasons.find_by!(name: 'segunda_via')).to have_attributes(team: nil, auto_close: true)
     end
   end

@@ -13,7 +13,7 @@
 #  created_at             :datetime         not null
 #  updated_at             :datetime         not null
 #  account_id             :bigint           not null
-#  hubsoft_reason_id      :integer
+#  hubsoft_order_type_id  :integer
 #  hubsoft_ticket_type_id :integer
 #  team_id                :bigint
 #
@@ -24,7 +24,7 @@
 
 # A reason of service ("Motivos de atendimento"): the AI agent picks one by its name when it
 # transfers or closes a conversation, and KzChat applies the rest — the team, the label and,
-# in HubSoft, the atendimento type and reason.
+# in HubSoft, the atendimento type and the service order (OS) type.
 class ServiceReason < ApplicationRecord
   include KzAuditable
   kz_audited screen: 'service_reasons', label: :name
@@ -41,7 +41,7 @@ class ServiceReason < ApplicationRecord
   validates :description, length: { maximum: 500 }
   validates :instructions, length: { maximum: 2000 }
   validates :label_title, length: { maximum: 255 }
-  validates :hubsoft_ticket_type_id, :hubsoft_reason_id, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
+  validates :hubsoft_ticket_type_id, :hubsoft_order_type_id, numericality: { only_integer: true, greater_than: 0 }, allow_nil: true
   validate :team_of_the_account
 
   scope :ordered, -> { order(:name) }
@@ -62,7 +62,7 @@ class ServiceReason < ApplicationRecord
   def self.template_attributes(row, teams)
     {
       name: row['name'], description: row['description'], instructions: row['instructions'], label_title: row['name'],
-      team: teams[row['team'].to_s.downcase], hubsoft_ticket_type_id: row['ticket_type_id'], hubsoft_reason_id: row['reason_id'],
+      team: teams[row['team'].to_s.downcase], hubsoft_ticket_type_id: row['ticket_type_id'], hubsoft_order_type_id: row['order_type_id'],
       auto_close: row['auto_close'] || false
     }
   end

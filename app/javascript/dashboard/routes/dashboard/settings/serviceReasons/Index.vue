@@ -5,7 +5,6 @@ import { useStore } from 'vuex';
 import { useAlert } from 'dashboard/composables';
 import { useMapGetter } from 'dashboard/composables/store';
 import ServiceReasonsAPI from 'dashboard/api/serviceReasons';
-import HubsoftAPI from 'dashboard/api/hubsoft';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
@@ -22,13 +21,14 @@ const labels = useMapGetter('labels/getLabels');
 
 const reasons = ref([]);
 const ticketTypes = ref([]);
+const orderTypes = ref([]);
 const editing = ref(null);
 const isLoading = ref(false);
 const isSaving = ref(false);
 const isImporting = ref(false);
 
-const ticketTypeName = id =>
-  ticketTypes.value.find(type => Number(type.id) === Number(id))?.name;
+const nameIn = (list, id) =>
+  list.find(type => Number(type.id) === Number(id))?.name || id;
 
 const sortedReasons = computed(() =>
   [...reasons.value].sort((a, b) => a.name.localeCompare(b.name))
@@ -44,13 +44,15 @@ const load = async () => {
   reasons.value = data.payload;
 };
 
-const loadTicketTypes = async () => {
+// Without HubSoft (or a list it refuses) the IDs are typed in
+const loadHubsoftOptions = async () => {
   try {
-    const { data } = await HubsoftAPI.ticketTypes();
-    ticketTypes.value = data.payload;
+    const { data } = await ServiceReasonsAPI.hubsoftOptions();
+    ticketTypes.value = data.ticket_types;
+    orderTypes.value = data.order_types;
   } catch {
-    // Without HubSoft the type is typed as a number
     ticketTypes.value = [];
+    orderTypes.value = [];
   }
 };
 
@@ -106,7 +108,7 @@ onMounted(async () => {
   try {
     store.dispatch('teams/get');
     store.dispatch('labels/get');
-    await Promise.all([load(), loadTicketTypes()]);
+    await Promise.all([load(), loadHubsoftOptions()]);
   } finally {
     isLoading.value = false;
   }
@@ -148,6 +150,7 @@ onMounted(async () => {
           :teams="teams"
           :labels="labels"
           :ticket-types="ticketTypes"
+          :order-types="orderTypes"
           :is-saving="isSaving"
           @save="save"
           @cancel="editing = null"
@@ -197,10 +200,10 @@ onMounted(async () => {
             >
               {{
                 $t('SERVICE_REASONS.HUBSOFT_LINE', {
-                  type:
-                    ticketTypeName(reason.hubsoft_ticket_type_id) ||
-                    reason.hubsoft_ticket_type_id,
-                  reason: reason.hubsoft_reason_id || '—',
+                  type: nameIn(ticketTypes, reason.hubsoft_ticket_type_id),
+                  order: reason.hubsoft_order_type_id
+                    ? nameIn(orderTypes, reason.hubsoft_order_type_id)
+                    : '—',
                 })
               }}
             </span>

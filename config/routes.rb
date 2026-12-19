@@ -220,7 +220,10 @@ Rails.application.routes.draw do
             end
           end
           resources :service_reasons, only: [:index, :create, :update, :destroy] do
-            collection { post :import_template }
+            collection do
+              get :hubsoft_options
+              post :import_template
+            end
           end
           resources :agent_tools, only: [:index] do
             collection do

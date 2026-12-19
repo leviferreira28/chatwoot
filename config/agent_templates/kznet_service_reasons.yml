@@ -1,35 +1,37 @@
-# The 27 KzNet service reasons (old erp.labels of the n8n flow), with the same HubSoft IDs.
+# The 27 KzNet service reasons (old erp.labels of the n8n flow), with the same HubSoft IDs:
+# ticket_type_id is the atendimento type (old ocorrencia_id), order_type_id the service order
+# (OS) type (old motivo_id).
 # team: Comercial, Financeiro, Suporte or Cancelamento (old setor_id 1, 2, 3, 5).
 - name: internet_lenta
   description: Internet lenta, oscilando ou caindo, mas ainda conectada.
   instructions: Rodar diagnostico_conexao e seguir a ação que ele indicar.
   team: Suporte
   ticket_type_id: 29
-  reason_id: 32
+  order_type_id: 32
 - name: sem_acesso
   description: Cliente sem internet nenhuma.
   instructions: Ver o status do contrato; se estiver suspenso, oferecer desbloqueio_confianca; se não, rodar diagnostico_conexao.
   team: Suporte
   ticket_type_id: 31
-  reason_id: 34
+  order_type_id: 34
 - name: outros_conexao
   description: Outros problemas de conexão que não são lentidão nem falta de acesso.
   instructions: Rodar diagnostico_conexao e transferir para o time com o resultado no resumo.
   team: Suporte
   ticket_type_id: 30
-  reason_id: 33
+  order_type_id: 33
 - name: rompimento_fibra
   description: Fibra rompida, poste caído ou cabo cortado na rua.
   instructions: Coletar o endereço e o que aconteceu e transferir.
   team: Suporte
   ticket_type_id: 35
-  reason_id: 38
+  order_type_id: 38
 - name: drops_danificado
   description: Cabo de entrada (drop) danificado até a casa do cliente.
   instructions: Coletar o endereço e o que aconteceu e transferir.
   team: Suporte
   ticket_type_id: 35
-  reason_id: 135
+  order_type_id: 135
 - name: tv_streaming
   description: Problema com KzPlay, TV ou streaming.
   instructions: Rodar diagnostico_conexao; se a conexão estiver boa, orientar pela base de conhecimento e transferir se não resolver.
@@ -80,19 +82,19 @@
   instructions: Ver a viabilidade no endereço, apresentar os planos, fazer o cadastro_prospect e transferir.
   team: Comercial
   ticket_type_id: 24
-  reason_id: 4
+  order_type_id: 4
 - name: cancelamento_contrato
   description: Cliente quer cancelar o contrato.
   instructions: Entender o motivo do cancelamento e transferir.
   team: Cancelamento
   ticket_type_id: 25
-  reason_id: 71
+  order_type_id: 71
 - name: mudanca_endereco
   description: Mudança de endereço da instalação.
   instructions: Coletar o novo endereço, ver a viabilidade e transferir.
   team: Comercial
   ticket_type_id: 9
-  reason_id: 6
+  order_type_id: 6
 - name: mudanca_titularidade
   description: Troca do titular do contrato.
   instructions: Coletar os dados do novo titular e transferir.
@@ -108,25 +110,25 @@
   instructions: Coletar o problema e transferir.
   team: Suporte
   ticket_type_id: 44
-  reason_id: 76
+  order_type_id: 76
 - name: mudanca_comodo
   description: Mudar o equipamento de cômodo.
   instructions: Coletar o novo local e transferir.
   team: Suporte
   ticket_type_id: 30
-  reason_id: 33
+  order_type_id: 33
 - name: passagem_cabo
   description: Passagem de cabo de rede.
   instructions: Coletar a necessidade e transferir.
   team: Suporte
   ticket_type_id: 30
-  reason_id: 33
+  order_type_id: 33
 - name: mudanca_senha
   description: Troca da senha do Wi-Fi.
   instructions: Coletar a nova senha e transferir.
   team: Suporte
   ticket_type_id: 47
-  reason_id: 7
+  order_type_id: 7
 - name: mudanca_rede_wifi
   description: Troca do nome da rede Wi-Fi.
   instructions: Coletar o novo nome e transferir.

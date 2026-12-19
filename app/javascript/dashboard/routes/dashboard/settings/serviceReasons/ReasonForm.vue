@@ -4,12 +4,13 @@ import Button from 'dashboard/components-next/button/Button.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
 
 // One reason of service: what the agent reads (name, when to use it, what to do) and what
-// KzChat applies (team, label and the HubSoft atendimento type and reason)
+// KzChat applies (team, label and the HubSoft atendimento and service order types)
 const props = defineProps({
   reason: { type: Object, required: true },
   teams: { type: Array, required: true },
   labels: { type: Array, required: true },
   ticketTypes: { type: Array, required: true },
+  orderTypes: { type: Array, required: true },
   isSaving: { type: Boolean, default: false },
 });
 
@@ -27,7 +28,7 @@ watch(
       team_id: reason.team_id || '',
       label_title: reason.label_title || '',
       hubsoft_ticket_type_id: reason.hubsoft_ticket_type_id || '',
-      hubsoft_reason_id: reason.hubsoft_reason_id || '',
+      hubsoft_order_type_id: reason.hubsoft_order_type_id || '',
       disables_order: reason.disables_order || false,
       auto_close: reason.auto_close || false,
       active: reason.active !== false,
@@ -42,7 +43,7 @@ const submit = () => {
     team_id: form.value.team_id || null,
     label_title: form.value.label_title || null,
     hubsoft_ticket_type_id: form.value.hubsoft_ticket_type_id || null,
-    hubsoft_reason_id: form.value.hubsoft_reason_id || null,
+    hubsoft_order_type_id: form.value.hubsoft_order_type_id || null,
   });
 };
 </script>
@@ -129,9 +130,20 @@ const submit = () => {
         />
       </label>
       <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
-        {{ $t('SERVICE_REASONS.FORM.HUBSOFT_REASON') }}
+        {{ $t('SERVICE_REASONS.FORM.ORDER_TYPE') }}
+        <select
+          v-if="orderTypes.length"
+          v-model="form.hubsoft_order_type_id"
+          class="!mb-0"
+        >
+          <option value="">{{ $t('SERVICE_REASONS.FORM.NONE') }}</option>
+          <option v-for="type in orderTypes" :key="type.id" :value="type.id">
+            {{ type.name }} ({{ type.id }})
+          </option>
+        </select>
         <input
-          v-model.number="form.hubsoft_reason_id"
+          v-else
+          v-model.number="form.hubsoft_order_type_id"
           type="number"
           min="1"
           class="!mb-0"

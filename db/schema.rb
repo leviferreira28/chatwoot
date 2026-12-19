@@ -2226,7 +2226,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_19_003512) do
     t.text "instructions", default: "", null: false
     t.string "label_title"
     t.integer "hubsoft_ticket_type_id"
-    t.integer "hubsoft_reason_id"
+    t.integer "hubsoft_order_type_id"
     t.boolean "disables_order", default: false, null: false
     t.boolean "auto_close", default: false, null: false
     t.boolean "active", default: true, null: false

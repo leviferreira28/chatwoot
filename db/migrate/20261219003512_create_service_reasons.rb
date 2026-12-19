@@ -8,7 +8,7 @@ class CreateServiceReasons < ActiveRecord::Migration[7.1]
       t.text :instructions, null: false, default: ''
       t.string :label_title
       t.integer :hubsoft_ticket_type_id
-      t.integer :hubsoft_reason_id
+      t.integer :hubsoft_order_type_id
       t.boolean :disables_order, null: false, default: false
       t.boolean :auto_close, null: false, default: false
       t.boolean :active, null: false, default: true

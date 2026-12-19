@@ -17,7 +17,7 @@
     "ENTRIES": {
       "SERVICE_REASONS": {
         "TITLE": "Motivos de atendimento",
-        "TEXT": "Nova tela Motivos de atendimento, no menu Inteligência artificial: a lista de onde os agentes de IA vão escolher o motivo ao transferir ou encerrar. Cada motivo tem quando usar, o que fazer, time, etiqueta e o tipo de atendimento do HubSoft (escolhido na lista do HubSoft). O botão Importar modelo KzNet cria os 27 motivos atuais com os mesmos IDs."
+        "TEXT": "Nova tela Motivos de atendimento, no menu Inteligência artificial: a lista de onde os agentes de IA vão escolher o motivo ao transferir ou encerrar. Cada motivo tem quando usar, o que fazer, time, etiqueta e, no HubSoft, o tipo de atendimento e o tipo de OS (escolhidos nas listas do HubSoft). O botão Importar modelo KzNet cria os 27 motivos atuais com os mesmos IDs."
       },
       "TRANSCRIPTION_PROVIDERS": {
         "TITLE": "Transcrição de áudio com outros serviços",

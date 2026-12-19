@@ -15,6 +15,10 @@ class ServiceReasonPolicy < ApplicationPolicy
     @account_user.administrator?
   end
 
+  def hubsoft_options?
+    @account_user.administrator?
+  end
+
   def import_template?
     @account_user.administrator?
   end
