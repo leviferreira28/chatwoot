@@ -47,11 +47,11 @@ class TeamHoliday < ApplicationRecord
 
   before_save :clear_unused_fields
 
-  scope :covering, lambda { |time, local_date|
+  # All-day holidays follow the team's holiday hours; a period always closes
+  scope :all_day_on, ->(local_date) { where(all_day: true, date: local_date) }
+  scope :period_covering, lambda { |time|
     holidays = arel_table
-    all_day_match = holidays[:all_day].eq(true).and(holidays[:date].eq(local_date))
-    period_match = holidays[:all_day].eq(false).and(holidays[:starts_at].lteq(time)).and(holidays[:ends_at].gt(time))
-    where(all_day_match.or(period_match))
+    where(all_day: false).where(holidays[:starts_at].lteq(time).and(holidays[:ends_at].gt(time)))
   }
 
   private

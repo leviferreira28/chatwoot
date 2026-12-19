@@ -12,7 +12,7 @@ describe('teamBusinessHours helper', () => {
       { day_of_week: 3, closed: false, open: '09:00', close: '17:00' },
     ]);
 
-    expect(week.map(day => day.day_of_week)).toEqual([1, 2, 3, 4, 5, 6, 0]);
+    expect(week.map(day => day.day_of_week)).toEqual([1, 2, 3, 4, 5, 6, 0, 7]);
     expect(week[2]).toEqual({
       day_of_week: 3,
       closed: false,
@@ -20,6 +20,13 @@ describe('teamBusinessHours helper', () => {
       close: '17:00',
     });
     expect(week[6].closed).toBe(true);
+    // Holidays close the team unless it saved holiday hours
+    expect(week[7].closed).toBe(true);
+    expect(
+      normalizeBusinessHours([
+        { day_of_week: 7, closed: false, open: '08:00', close: '12:00' },
+      ])[7]
+    ).toMatchObject({ closed: false, open: '08:00', close: '12:00' });
   });
 
   it('requires closing after opening on open days', () => {

@@ -3,7 +3,7 @@
     "LIST_BUTTON": "Horário de atendimento",
     "HOLIDAYS_BUTTON": "Feriados",
     "HEADER": "Horário de atendimento: {team}",
-    "DESCRIPTION": "Fora desse horário e nos feriados, as conversas do time esperam na fila e o cliente recebe a mensagem abaixo.",
+    "DESCRIPTION": "Fora desse horário, as conversas do time esperam na fila e o cliente recebe a mensagem abaixo. Nos feriados, vale a linha Feriados.",
     "ENABLED": "Usar horário de atendimento neste time",
     "TIMEZONE": "Fuso horário",
     "OPEN_NOW": "Aberto agora",
@@ -19,7 +19,8 @@
       "3": "Quarta",
       "4": "Quinta",
       "5": "Sexta",
-      "6": "Sábado"
+      "6": "Sábado",
+      "7": "Feriados"
     },
     "OUT_OF_OFFICE": "Mensagem quando estiver fechado",
     "OUT_OF_OFFICE_PLACEHOLDER": "Nosso time está fora do horário de atendimento. Responderemos assim que voltarmos.",
@@ -27,7 +28,8 @@
     "SAVE": "Salvar",
     "SAVED": "Horário salvo",
     "SAVE_ERROR": "Não foi possível salvar o horário",
-    "BACK": "Voltar para os times"
+    "BACK": "Voltar para os times",
+    "HOLIDAY_HINT": "Vale nos feriados de dia inteiro cadastrados em Feriados (nacionais, estaduais, municipais e os do time). Fechado: o time não atende no feriado. Aberto: atende só nesse horário. Um feriado por período (recesso) fecha sempre."
   },
   "TEAM_HOLIDAYS": {
     "HEADER": "Feriados",

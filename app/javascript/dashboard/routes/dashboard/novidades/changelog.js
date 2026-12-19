@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'TEAM_HOLIDAY_HOURS',
+    area: 'TEAM',
+    date: '2026-12-19',
+    kind: 'feature',
+  },
+  {
     key: 'AI_INVOICE_CHOSEN_CUSTOMER',
     area: 'HUBSOFT',
     date: '2026-12-19',

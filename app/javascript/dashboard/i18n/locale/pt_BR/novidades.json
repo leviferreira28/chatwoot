@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "TEAM_HOLIDAY_HOURS": {
+        "TITLE": "Horário de feriado por time",
+        "TEXT": "No horário de atendimento de cada time entrou a linha Feriados: fechado (como antes) ou aberto num período que você escolhe, por exemplo das 08:00 às 12:00. Vale nos feriados de dia inteiro, assim um time pode atender no feriado enquanto outro fica fechado. Feriados por período (recesso) continuam fechando sempre."
+      },
       "AI_INVOICE_CHOSEN_CUSTOMER": {
         "TITLE": "Fatura quando o número tem mais de um cadastro",
         "TEXT": "Quando o telefone do cliente tem mais de um cadastro no HubSoft, a ferramenta de faturas agora recebe o cadastro que o cliente escolheu e lista as faturas dele. Antes ela recusava e a IA passava o atendimento para a equipe."

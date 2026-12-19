@@ -5,20 +5,22 @@ import parseISO from 'date-fns/parseISO';
 export const DEFAULT_TIMEZONE = 'America/Bahia';
 // Monday first, as agents read the week; values follow Date#getDay (0 = Sunday)
 export const WEEK_DAYS = [1, 2, 3, 4, 5, 6, 0];
+// The hours of all-day holidays, after the week: closed unless the team works on holidays
+export const HOLIDAY_DAY = 7;
 
 const DEFAULT_DAY = { closed: false, open: '08:00', close: '18:00' };
 const DEFAULT_SATURDAY = { closed: false, open: '08:00', close: '12:00' };
 const DEFAULT_SUNDAY = { closed: true, open: '08:00', close: '18:00' };
 
 const defaultDay = dayOfWeek => {
-  if (dayOfWeek === 0) return DEFAULT_SUNDAY;
+  if (dayOfWeek === 0 || dayOfWeek === HOLIDAY_DAY) return DEFAULT_SUNDAY;
   if (dayOfWeek === 6) return DEFAULT_SATURDAY;
   return DEFAULT_DAY;
 };
 
-// One entry per day in WEEK_DAYS order, filling days the team never saved
+// One entry per day in WEEK_DAYS order and the holiday one last, filling what the team never saved
 export const normalizeBusinessHours = (businessHours = []) =>
-  WEEK_DAYS.map(dayOfWeek => {
+  [...WEEK_DAYS, HOLIDAY_DAY].map(dayOfWeek => {
     const saved = businessHours.find(day => day.day_of_week === dayOfWeek);
     return { day_of_week: dayOfWeek, ...defaultDay(dayOfWeek), ...saved };
   });

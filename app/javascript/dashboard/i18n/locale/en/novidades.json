@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "TEAM_HOLIDAY_HOURS": {
+        "TITLE": "Holiday hours per team",
+        "TEXT": "Each team's business hours got a Holidays row: closed (as before) or open in a period you choose, e.g. 08:00 to 12:00. It applies on all-day holidays, so one team can work on a holiday while another stays closed. Holiday periods (recess) still always close."
+      },
       "AI_INVOICE_CHOSEN_CUSTOMER": {
         "TITLE": "Invoices when the number has more than one customer",
         "TEXT": "When the customer's phone has more than one HubSoft record, the invoice tool now takes the record the customer chose and lists its invoices. Before, it refused and the AI handed the conversation to the team."

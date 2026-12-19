@@ -1,18 +1,21 @@
 # Weekly opening hours and holidays of a team. While a team is closed its conversations
-# are not auto-assigned and customers get the team's out-of-office message.
+# are not auto-assigned and customers get the team's out-of-office message. The entry with
+# day_of_week HOLIDAY (7) holds the hours of all-day holidays: some teams work on holidays,
+# others don't; without it a holiday closes the team. A holiday period always closes.
 module TeamBusinessHours
   extend ActiveSupport::Concern
 
   TIME_OF_DAY_PATTERN = '^([01][0-9]|2[0-3]):[0-5][0-9]$'.freeze
+  HOLIDAY = 7
   BUSINESS_HOURS_SCHEMA = {
     'type' => 'array',
-    'maxItems' => 7,
+    'maxItems' => 8,
     'items' => {
       'type' => 'object',
       'additionalProperties' => false,
       'required' => %w[day_of_week closed open close],
       'properties' => {
-        'day_of_week' => { 'type' => 'integer', 'minimum' => 0, 'maximum' => 6 },
+        'day_of_week' => { 'type' => 'integer', 'minimum' => 0, 'maximum' => 7 },
         'closed' => { 'type' => 'boolean' },
         'open' => { 'type' => 'string', 'pattern' => TIME_OF_DAY_PATTERN },
         'close' => { 'type' => 'string', 'pattern' => TIME_OF_DAY_PATTERN }
@@ -32,9 +35,9 @@ module TeamBusinessHours
     return true unless business_hours_enabled?
 
     local_time = time.in_time_zone(business_hours_timezone)
-    return false if holiday_at?(time, local_time.to_date)
+    return false if holidays_in_force.period_covering(time).exists?
 
-    day = business_hours.find { |entry| entry['day_of_week'] == local_time.wday }
+    day = hours_of(local_time)
     return false if day.nil? || day['closed']
 
     current_minutes = (local_time.hour * 60) + local_time.min
@@ -57,11 +60,14 @@ module TeamBusinessHours
 
   private
 
-  def holiday_at?(time, local_date)
-    TeamHoliday.where(account_id: account_id)
-               .where(team_id: [nil, id])
-               .covering(time, local_date)
-               .exists?
+  # The holiday entry on an all-day holiday (none: closed), the weekday's otherwise
+  def hours_of(local_time)
+    day_of_week = holidays_in_force.all_day_on(local_time.to_date).exists? ? HOLIDAY : local_time.wday
+    business_hours.find { |entry| entry['day_of_week'] == day_of_week }
+  end
+
+  def holidays_in_force
+    TeamHoliday.where(account_id: account_id, team_id: [nil, id])
   end
 
   def minutes_of_day(time_of_day)

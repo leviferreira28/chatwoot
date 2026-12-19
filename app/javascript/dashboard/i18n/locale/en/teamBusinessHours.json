@@ -3,7 +3,7 @@
     "LIST_BUTTON": "Business hours",
     "HOLIDAYS_BUTTON": "Holidays",
     "HEADER": "Business hours: {team}",
-    "DESCRIPTION": "Outside these hours and on holidays the team's conversations wait in the queue and the customer gets the message below.",
+    "DESCRIPTION": "Outside these hours, the team's conversations wait in the queue and the customer gets the message below. On holidays, the Holidays row applies.",
     "ENABLED": "Use business hours for this team",
     "TIMEZONE": "Time zone",
     "OPEN_NOW": "Open now",
@@ -19,7 +19,8 @@
       "3": "Wednesday",
       "4": "Thursday",
       "5": "Friday",
-      "6": "Saturday"
+      "6": "Saturday",
+      "7": "Holidays"
     },
     "OUT_OF_OFFICE": "Message when closed",
     "OUT_OF_OFFICE_PLACEHOLDER": "Our team is closed now. We'll reply as soon as we're back.",
@@ -27,7 +28,8 @@
     "SAVE": "Save",
     "SAVED": "Business hours saved",
     "SAVE_ERROR": "Could not save the business hours",
-    "BACK": "Back to teams"
+    "BACK": "Back to teams",
+    "HOLIDAY_HINT": "Applies on the all-day holidays saved in Holidays (national, state, municipal and the team's own). Closed: the team doesn't work on holidays. Open: it works only in these hours. A holiday period (recess) always closes."
   },
   "TEAM_HOLIDAYS": {
     "HEADER": "Holidays",

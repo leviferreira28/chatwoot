@@ -6,6 +6,7 @@ import { useAlert } from 'dashboard/composables';
 import { useStore, useMapGetter } from 'dashboard/composables/store';
 import {
   DEFAULT_TIMEZONE,
+  HOLIDAY_DAY,
   isDayRangeValid,
   normalizeBusinessHours,
 } from 'dashboard/helper/teamBusinessHours';
@@ -38,6 +39,7 @@ const dayLabels = computed(() => ({
   4: t('TEAM_BUSINESS_HOURS.DAYS.4'),
   5: t('TEAM_BUSINESS_HOURS.DAYS.5'),
   6: t('TEAM_BUSINESS_HOURS.DAYS.6'),
+  [HOLIDAY_DAY]: t('TEAM_BUSINESS_HOURS.DAYS.7'),
 }));
 
 const timezoneOptions = computed(() =>
@@ -138,7 +140,10 @@ onMounted(() => {
               :key="day.day_of_week"
               class="flex flex-wrap items-center gap-4 py-3"
             >
-              <span class="w-24 text-body-main text-n-slate-12">
+              <span
+                class="w-24 text-body-main text-n-slate-12"
+                :class="{ 'font-medium': day.day_of_week === HOLIDAY_DAY }"
+              >
                 {{ dayLabels[day.day_of_week] }}
               </span>
               <label
@@ -174,6 +179,12 @@ onMounted(() => {
                   {{ $t('TEAM_BUSINESS_HOURS.INVALID_RANGE') }}
                 </span>
               </template>
+              <span
+                v-if="day.day_of_week === HOLIDAY_DAY"
+                class="w-full text-label-small text-n-slate-11"
+              >
+                {{ $t('TEAM_BUSINESS_HOURS.HOLIDAY_HINT') }}
+              </span>
             </div>
           </div>
 

@@ -40,6 +40,23 @@ RSpec.describe TeamBusinessHours do
       expect(team.open_at?(wednesday_noon + 1.day)).to be(false)
     end
 
+    it 'opens on an all-day holiday only in the team holiday hours' do
+      TeamHoliday.create!(account: account, name: 'Natal', all_day: true, date: Date.new(2026, 12, 9))
+      team.update!(business_hours: weekdays + [{ 'day_of_week' => 7, 'closed' => false, 'open' => '08:00', 'close' => '12:00' }])
+
+      expect(team.open_at?(wednesday_noon.change(hour: 9))).to be(true)
+      expect(team.open_at?(wednesday_noon.change(hour: 13))).to be(false)
+      expect(team.open_at?(wednesday_noon + 1.day + 1.hour)).to be(true)
+    end
+
+    it 'keeps a holiday period closed even with holiday hours' do
+      team.update!(business_hours: weekdays + [{ 'day_of_week' => 7, 'closed' => false, 'open' => '00:00', 'close' => '23:59' }])
+      TeamHoliday.create!(account: account, team: team, name: 'Recesso', all_day: false,
+                          starts_at: wednesday_noon.change(hour: 10), ends_at: wednesday_noon.change(hour: 14))
+
+      expect(team.open_at?(wednesday_noon)).to be(false)
+    end
+
     it 'is closed only during a holiday period' do
       TeamHoliday.create!(account: account, team: team, name: 'Véspera', all_day: false,
                           starts_at: wednesday_noon.change(hour: 14), ends_at: wednesday_noon + 1.day)
