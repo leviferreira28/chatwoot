@@ -29,7 +29,7 @@
       },
       "AI_BALLOON_PAUSE": {
         "TITLE": "Pause between AI balloons",
-        "TEXT": "The pause between the balloons of an AI reply is now about 1 second and can be set in Tools › General rules (in milliseconds). In Katia's template, an installation request goes straight to Júlia again, as in n8n: she asks which service."
+        "TEXT": "The pause between the balloons of an AI reply is now about 1 second and can be set in Tools › General rules (in milliseconds). In Katia's template, \"how much to install?\" without saying whether it's new internet or a service on an existing installation now gets a question before escalating or transferring."
       },
       "AI_REPLY_FORMATTER": {
         "TITLE": "AI replies formatted as in n8n",

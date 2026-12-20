@@ -29,7 +29,7 @@
       },
       "AI_BALLOON_PAUSE": {
         "TITLE": "Intervalo entre os balões da IA",
-        "TEXT": "O intervalo entre os balões da resposta da IA passou a ser de 1 segundo, em média, e pode ser ajustado em Ferramentas › Regras gerais (em milissegundos). No modelo pronto da Katia, pedido de instalação volta a ir direto para a Júlia, como no n8n: é ela que pergunta qual serviço."
+        "TEXT": "O intervalo entre os balões da resposta da IA passou a ser de 1 segundo, em média, e pode ser ajustado em Ferramentas › Regras gerais (em milissegundos). No modelo pronto da Katia, \"quanto tá pra instalar?\" sem dizer se é internet nova ou serviço numa instalação existente passou a gerar uma pergunta antes de escalar ou transferir."
       },
       "AI_REPLY_FORMATTER": {
         "TITLE": "Respostas da IA formatadas como no n8n",
