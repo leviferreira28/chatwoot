@@ -93,7 +93,7 @@ class AiAgents::Turn
     known = AiAgents::StateContext.new(session.state.reload)
     {
       'telefone' => conversation.contact&.phone_number.to_s, 'nome_whatsapp' => input.contact_name,
-      'protocolo' => conversation.display_id.to_s, 'data_hora' => AiAgents::TurnInput.now_text,
+      'protocolo' => ConversationTools::Protocol.for(conversation), 'data_hora' => AiAgents::TurnInput.now_text,
       'cliente' => known.customer, 'contrato' => known.contract
     }
   end

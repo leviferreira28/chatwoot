@@ -2,11 +2,8 @@
 # ones the dashboard fills (dashboard/helper/standardMessages.js): {saudacao},
 # {nome_cliente}, {nome_atendente} and {protocolo}
 class ConversationTools::StandardMessageRenderer
-  PROTOCOL_ATTRIBUTE = 'protocolo'.freeze
-  PROTOCOL_ID_DIGITS = 8
   AFTERNOON_HOUR = 12
   EVENING_HOUR = 18
-  DEFAULT_TIME_ZONE = 'America/Bahia'.freeze
 
   pattr_initialize [:conversation!, :user!]
 
@@ -15,7 +12,7 @@ class ConversationTools::StandardMessageRenderer
             .gsub('{saudacao}', greeting)
             .gsub('{nome_cliente}', customer_name)
             .gsub('{nome_atendente}', first_name(user.available_name))
-            .gsub('{protocolo}', protocol)
+            .gsub('{protocolo}', ConversationTools::Protocol.for(conversation))
             .gsub(' ,', ',')
             .gsub(/,\s*([!.?])/, '\1')
             .strip
@@ -33,7 +30,7 @@ class ConversationTools::StandardMessageRenderer
   end
 
   def time_zone
-    ActiveSupport::TimeZone[conversation.account.reporting_timezone.to_s] || ActiveSupport::TimeZone[DEFAULT_TIME_ZONE]
+    ConversationTools::Protocol.time_zone(conversation)
   end
 
   # Customers saved only by their number have no name to greet them by
@@ -44,12 +41,5 @@ class ConversationTools::StandardMessageRenderer
 
   def first_name(name)
     name.to_s.strip.split(/\s+/).first.to_s
-  end
-
-  def protocol
-    custom = conversation.custom_attributes.to_h[PROTOCOL_ATTRIBUTE]
-    return custom.to_s if custom.present?
-
-    "#{conversation.created_at.in_time_zone(time_zone).strftime('%Y%m%d')}#{conversation.display_id.to_s.rjust(PROTOCOL_ID_DIGITS, '0')}"
   end
 end

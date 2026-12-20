@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_PROTOCOL_FIX": {
+        "TITLE": "Protocolo certo nas mensagens da IA",
+        "TEXT": "Ao encerrar, os agentes de IA informavam o número da conversa no lugar do protocolo. Agora usam o mesmo protocolo que aparece no atendimento (data de abertura + número)."
+      },
       "AI_PROMPTS_REVIEW": {
         "TITLE": "Revisão dos modelos prontos dos agentes",
         "TEXT": "Os modelos prontos foram conferidos contra as ferramentas e as regras do sistema. Júlia: sem a ferramenta de gerar contrato (vem numa próxima fase), o pré-cadastro registrado passa para a equipe, que envia o termo de adesão; a busca na base usa os parâmetros reais. Kaio: ganhou a ferramenta de desbloqueio em confiança, que o prompt dele já usava; a regra de quebra de linha segue o formatador novo. Katia: pacote KzPlay conferido pelo campo que o sistema devolve. Todos: o estado de espera (aguardando) é o motivo do JSON, e depois de escalar a conversa fica com a equipe. Os prompts ficaram mais enxutos: saiu o que hoje é regra do sistema (formato da resposta, falha de ferramenta, escalar e encerrar, protocolo, validação do nome, quebra de mensagens), e cada agente ficou só com o que é dele."
