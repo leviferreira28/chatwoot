@@ -899,6 +899,7 @@ en:
     customer:
       sem_servico: The customer has a registration but no active service.
       muitos_contratos: This registration has too many contracts. Hand over to the specialised team → escalate.
+      multiplos_cadastros: 'There is more than one customer record on this phone. List for the customer only each one''s name and CPF/CNPJ ending, numbered, and ask them to choose. Then use the chosen cliente_id (also in the technical context): for an invoice, listar_faturas_cliente(cliente_id); for anything else, selecionar_contrato(contrato_id) among that record''s contracts.'
       multiplos_contratos: The customer has more than one contract. Ask them to pick one from the list and run selecionar_contrato(contrato_id).
       contrato_unico: Registration and single contract found. Contract already selected. Go on with the service.
     tools:

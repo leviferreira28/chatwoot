@@ -25,7 +25,7 @@
       },
       "AI_INVOICE_CHOSEN_CUSTOMER": {
         "TITLE": "Invoices when the number has more than one customer",
-        "TEXT": "When the customer's phone has more than one HubSoft record, the invoice tool now takes the record the customer chose and lists its invoices. Before, it refused and the AI handed the conversation to the team."
+        "TEXT": "When the customer's phone has more than one HubSoft record, the invoice tool now takes the record the customer chose and lists its invoices. Before, it refused and the AI handed the conversation to the team. The AI also remembers, from one message to the next, the records and contracts it listed: when the customer answers just \"1\" or \"2\", it knows which one."
       },
       "AUTOMATION_TAB_COUNT": {
         "TITLE": "Automação tab counter always visible",

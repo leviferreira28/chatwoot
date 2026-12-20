@@ -32,6 +32,8 @@ class AgentTools::Hubsoft::CustomerSearch
     contracts = customers.flat_map { |customer| customer['contratos'] }
     return refuse(not_found_message) if customers.empty?
     return refuse(text('sem_servico'), customers) if contracts.empty?
+    # The contract limit is per record: with several records, the customer chooses one first
+    return result(false, text('multiplos_cadastros'), customers) if customers.size > 1
     return result(false, text('muitos_contratos'), customers, acao: 'escalar') if contracts.size > context.setting.number('max_contratos')
     return result(false, text('multiplos_contratos'), customers) if contracts.size > 1
 

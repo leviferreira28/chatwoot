@@ -53,7 +53,9 @@ RSpec.describe 'AgentTools HubSoft invoices' do # rubocop:disable RSpec/Describe
                                         { 'cliente_id' => '8', 'cpf_cnpj' => '11144477735', 'contratos' => [] }])
     allow(client).to receive(:get).and_return('faturas' => [invoice(10, 1, today + 5)])
 
-    expect(run('listar_faturas_cliente')['message']).to eq(I18n.t('agent_tools.tools.listar_faturas_cliente.escolha_cliente'))
+    refusal = run('listar_faturas_cliente')
+    expect(refusal['message']).to eq(I18n.t('agent_tools.tools.listar_faturas_cliente.escolha_cliente'))
+    expect(refusal.dig('data', 'clientes').pluck('cliente_id', 'cpf_cnpj_final')).to eq([%w[7 4725], %w[8 7735]])
     expect(run('listar_faturas_cliente', 'cliente_id' => '99')['message'])
       .to eq(I18n.t('agent_tools.tools.listar_faturas_cliente.cliente_invalido'))
 

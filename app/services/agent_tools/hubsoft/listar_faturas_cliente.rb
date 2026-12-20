@@ -14,7 +14,7 @@ class AgentTools::Hubsoft::ListarFaturasCliente < AgentTools::Base
 
   def perform(arguments)
     choose_customer(arguments['cliente_id']) if arguments['cliente_id'].present?
-    customer = state.invoice_customer || refuse!(text(state.customers.any? ? 'escolha_cliente' : 'sem_cliente'))
+    customer = state.invoice_customer || refuse_without_customer
     invoices = AgentTools::Hubsoft::InvoiceSelection.new(fetch(customer['cpf_cnpj'])).perform
     state.store!('faturas' => invoices)
     refuse!(text('sem_fatura'), 'sem_fatura' => true) if invoices.empty?
@@ -23,6 +23,18 @@ class AgentTools::Hubsoft::ListarFaturasCliente < AgentTools::Base
   end
 
   private
+
+  # Several customers and none chosen: the options go back with the refusal, so the model can
+  # ask the customer and call again with the cliente_id
+  def refuse_without_customer
+    refuse!(text('sem_cliente')) if state.customers.empty?
+
+    options = state.customers.map do |customer|
+      { 'cliente_id' => customer['cliente_id'], 'nome_cliente' => customer['nome_cliente'],
+        'cpf_cnpj_final' => customer['cpf_cnpj'].to_s.last(4) }
+    end
+    refuse!(text('escolha_cliente'), 'clientes' => options)
+  end
 
   # The number has more than one customer: the one the customer chose lists the invoices. A
   # contract selected before, of another customer, no longer counts.

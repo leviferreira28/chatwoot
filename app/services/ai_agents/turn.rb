@@ -84,13 +84,11 @@ class AiAgents::Turn
   end
 
   def context_values(input)
-    state = session.state
-    contract = state.selected_contract
+    known = AiAgents::StateContext.new(session.state.reload)
     {
       'telefone' => conversation.contact&.phone_number.to_s, 'nome_whatsapp' => input.contact_name,
       'protocolo' => conversation.display_id.to_s, 'data_hora' => AiAgents::TurnInput.now_text,
-      'cliente' => state.invoice_customer&.dig('nome_cliente').presence || 'não identificado',
-      'contrato' => contract ? contract['contrato_id'].to_s : 'nenhum'
+      'cliente' => known.customer, 'contrato' => known.contract
     }
   end
 

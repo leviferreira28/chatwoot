@@ -56,6 +56,16 @@ RSpec.describe 'AgentTools HubSoft identification' do # rubocop:disable RSpec/De
     expect(context.state.data['contrato_selecionado']).to be_nil
   end
 
+  it 'asks the customer to choose the record when the phone has more than one' do
+    other = customer([service(9)]).merge('id_cliente' => 8, 'nome_razaosocial' => 'Ana', 'cpf_cnpj' => '11144477735')
+    allow(client).to receive(:get).and_return('clientes' => [customer([service(1)]), other])
+
+    result = run('obter_cliente_telefone')
+
+    expect(result['message']).to eq(I18n.t('agent_tools.customer.multiplos_cadastros'))
+    expect(result.dig('data', 'clientes').pluck('cliente_id')).to eq(%w[7 8])
+  end
+
   it 'asks for a hand-over above the contract limit' do
     AgentToolSetting.for(account).update!(config: { 'max_contratos' => '2' })
     allow(client).to receive(:get).and_return('clientes' => [customer([service(1), service(2), service(3)])])
