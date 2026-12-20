@@ -9,7 +9,8 @@ class AiAgents::ModelCall
   MAX_TOOL_ANSWER = 8000
   ESCALATE_TOOL = {
     name: 'escalar',
-    description: 'Passa o atendimento para a equipe humana. Chame antes de responder com acao "escalar".',
+    description: 'Passa o atendimento para a equipe humana. Chame antes de responder com acao "escalar". ' \
+                 'Assunto de outro agente de IA da equipe não usa esta ferramenta: responda com acao "transferir".',
     parameters: { type: 'object', properties: { resumo: { type: 'string', description: 'O problema e o que já foi feito, em uma linha.' } },
                   required: ['resumo'] }
   }.freeze
