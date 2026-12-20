@@ -17,7 +17,7 @@
     "ENTRIES": {
       "AI_PROMPTS_REVIEW": {
         "TITLE": "Review of the agents' templates",
-        "TEXT": "The templates were checked against the tools and the system rules. Júlia: without the contract tool (coming in a later phase), a registered pre-signup goes to the team, which sends the agreement; the knowledge search uses the real parameters. Kaio: got the trust-unlock tool his prompt already used; the line-break rule follows the new formatter. Katia: KzPlay package checked by the field the system returns. All: the waiting state (aguardando) is the JSON's motivo, and after escalating the conversation stays with the team."
+        "TEXT": "The templates were checked against the tools and the system rules. Júlia: without the contract tool (coming in a later phase), a registered pre-signup goes to the team, which sends the agreement; the knowledge search uses the real parameters. Kaio: got the trust-unlock tool his prompt already used; the line-break rule follows the new formatter. Katia: KzPlay package checked by the field the system returns. All: the waiting state (aguardando) is the JSON's motivo, and after escalating the conversation stays with the team. The prompts got leaner: what is now a system rule (reply format, tool failure, escalating and closing, protocol, name check, message splitting) was removed, and each agent kept only what is its own."
       },
       "AI_BALLOON_PAUSE": {
         "TITLE": "Pause between AI balloons",

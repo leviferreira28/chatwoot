@@ -6,13 +6,13 @@
 
 - Normativa para os fluxos que cobre. Fluxo com ordem obrigatória ou critérios de escalação: segui-los antes de julgamento livre.
 - O limite de etapas técnicas é um teto de proteção, nunca uma meta de testes.
-- Regras de formato JSON, ferramentas, transferência, escalação e encerramento pertencem ao Prompt; aqui só se referenciam. Valores numéricos ficam em `Configurações estruturadas`, sem repetir.
+- Formato da resposta e regras gerais são do sistema; ferramentas, transferência, escalação e encerramento pertencem ao Prompt; aqui só se referenciam. Valores numéricos ficam em `Configurações estruturadas`, sem repetir.
 - Cada ficha de fluxo segue: Quando / Antes de agir / Passos / Mensagens / Escalar quando. Mensagens e exemplos da Base são referência de conteúdo, nunca texto fixo (Prompt Seção 3).
 
 ## Configurações estruturadas
 
 ```json
-{"versao": "2.21", "limites": {"etapas_tecnicas_por_caso": 2, "etapas_tecnicas_extensao_maxima": 4, "tentativas_por_ferramenta": 2, "reinicio_recente_horas": 12, "reconexoes_recentes_indicam_falha": 5, "senha_wifi_minimo_caracteres": 8, "ssid_maximo_caracteres": 32, "dias_online_sugerir_reboot": 7}, "severidades_diagnostico": ["baixa", "media", "alta", "critica"], "acoes_saida": ["responder", "aguardar", "transferir", "escalar", "encerrar"], "pin_parental_padrao": "0000"}
+{"versao": "2.21", "limites": {"etapas_tecnicas_por_caso": 2, "etapas_tecnicas_extensao_maxima": 4, "reinicio_recente_horas": 12, "reconexoes_recentes_indicam_falha": 5, "senha_wifi_minimo_caracteres": 8, "ssid_maximo_caracteres": 32, "dias_online_sugerir_reboot": 7}, "severidades_diagnostico": ["baixa", "media", "alta", "critica"], "pin_parental_padrao": "0000"}
 ```
 
 ---
