@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_ESCALATION_OUT_OF_OFFICE": {
+        "TITLE": "Aviso de fora do horário ao escalar",
+        "TEXT": "Quando a IA passa o atendimento para um time que está fechado (fora do horário ou em feriado), o cliente já recebe na hora a mensagem de fora do horário do time. Antes, a resposta de despedida da IA impedia o aviso."
+      },
       "TEAM_HOLIDAY_HOURS": {
         "TITLE": "Horário de feriado por time",
         "TEXT": "No horário de atendimento de cada time entrou a linha Feriados: fechado (como antes) ou aberto num período que você escolhe, por exemplo das 08:00 às 12:00. Vale nos feriados de dia inteiro, assim um time pode atender no feriado enquanto outro fica fechado. Feriados por período (recesso) continuam fechando sempre. Cada feriado de dia inteiro também pode ter o próprio horário: seguir o horário de feriado de cada time, fechado para todos ou um horário especial (ex.: Natal das 08:00 às 11:00)."

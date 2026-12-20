@@ -84,6 +84,17 @@ RSpec.describe AiAgents::Turn do
     expect(saved_session.active).to be(false)
   end
 
+  it "sends the team's out-of-office message when it escalates to a closed team" do
+    team = create(:team, account: account, business_hours_enabled: true, business_hours: [], out_of_office_message: 'Voltamos às 8h.')
+    account.service_reasons.create!(name: 'sem_conexao', description: 'Sem internet', team: team)
+    stub_request(:post, openai).to_return(answer_with(acao: 'escalar', resposta: 'Já te passo para a equipe.',
+                                                      motivo_atendimento: 'sem_conexao'))
+
+    described_class.new(conversation: conversation).perform
+
+    expect(conversation.messages.template.last&.content).to eq('Voltamos às 8h.')
+  end
+
   it 'lets the new agent answer the same message after a transfer' do
     kaio = account.ai_agents.create!(name: 'Kaio', role: 'suporte', credential: main_key, model: 'gpt-kaio', tools: [])
     stub_request(:post, openai).with { |req| req.body.include?('"gpt-test"') }

@@ -66,6 +66,8 @@ class AiAgents::Actions
     session.stop!
     conversation.add_labels([service_reason.label_title]) if service_reason&.label_title.present?
     conversation.update!(team: service_reason&.team || conversation.team, status: :open)
+    # A closed team: the customer learns now when it opens (sent once, also on team change)
+    Teams::OutOfOfficeMessageService.new(conversation: conversation).perform
     nil
   end
 

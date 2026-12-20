@@ -34,8 +34,16 @@ RSpec.describe Teams::OutOfOfficeMessageService do
   end
 
   it 'does not interrupt an agent who just replied' do
-    create(:message, conversation: conversation, message_type: :outgoing, account: account, inbox: conversation.inbox)
+    create(:message, conversation: conversation, message_type: :outgoing, account: account, inbox: conversation.inbox,
+                     sender: create(:user, account: account))
 
     expect { described_class.new(conversation: conversation).perform }.not_to change(conversation.messages.template, :count)
+  end
+
+  it "replies right after the AI's hand-over message" do
+    create(:message, conversation: conversation, message_type: :outgoing, account: account, inbox: conversation.inbox,
+                     content: 'Vou passar para a equipe.')
+
+    expect { described_class.new(conversation: conversation).perform }.to change(conversation.messages.template, :count).by(1)
   end
 end

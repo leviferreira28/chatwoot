@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_ESCALATION_OUT_OF_OFFICE": {
+        "TITLE": "Out-of-office notice on escalation",
+        "TEXT": "When the AI hands the conversation to a team that is closed (outside its hours or on a holiday), the customer gets the team's out-of-office message right away. Before, the AI's hand-over reply blocked the notice."
+      },
       "TEAM_HOLIDAY_HOURS": {
         "TITLE": "Holiday hours per team",
         "TEXT": "Each team's business hours got a Holidays row: closed (as before) or open in a period you choose, e.g. 08:00 to 12:00. It applies on all-day holidays, so one team can work on a holiday while another stays closed. Holiday periods (recess) still always close. Each all-day holiday can also have its own hours: each team's holiday hours, closed for all, or special hours (e.g. Christmas 08:00 to 11:00)."

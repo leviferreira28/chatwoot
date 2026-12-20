@@ -3,7 +3,8 @@
 # keeps writing overnight gets a single reply.
 class Teams::OutOfOfficeMessageService
   SENT_TTL = 12.hours
-  # Don't interrupt an agent who is still talking to the customer at closing time
+  # Don't interrupt a person who is still talking to the customer at closing time (the AI's
+  # or a bot's last reply, e.g. "I'll pass you to the team", doesn't count)
   RECENT_AGENT_REPLY_WINDOW = 5.minutes
 
   pattr_initialize [:conversation!]
@@ -35,7 +36,8 @@ class Teams::OutOfOfficeMessageService
   end
 
   def agent_replied_recently?
-    conversation.messages.outgoing.where(private: false).exists?(['created_at > ?', RECENT_AGENT_REPLY_WINDOW.ago])
+    conversation.messages.outgoing.where(private: false, sender_type: 'User')
+                .exists?(['created_at > ?', RECENT_AGENT_REPLY_WINDOW.ago])
   end
 
   def sent_key
