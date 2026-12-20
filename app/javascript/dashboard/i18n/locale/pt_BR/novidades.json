@@ -28,8 +28,8 @@
         "TEXT": "Quando o telefone do cliente tem mais de um cadastro no HubSoft, a ferramenta de faturas agora recebe o cadastro que o cliente escolheu e lista as faturas dele. Antes ela recusava e a IA passava o atendimento para a equipe. A IA também passou a lembrar, de uma mensagem para a outra, os cadastros e contratos que listou: quando o cliente responde só \"1\" ou \"2\", ela sabe qual é."
       },
       "AUTOMATION_TAB_COUNT": {
-        "TITLE": "Contador da aba Automação sempre visível",
-        "TEXT": "A aba Automação agora mostra quantas conversas estão com a IA ou o robô mesmo quando você está em outra aba, como Andamento e Espera. Antes o número só aparecia depois de clicar nela."
+        "TITLE": "Contadores das abas sempre visíveis",
+        "TEXT": "As abas Andamento, Espera e Automação mostram e atualizam seus números em qualquer aba aberta. Antes, o número da Automação só aparecia ao clicar nela, e Andamento e Espera ficavam zerados ou atrasados enquanto você estava na Automação ou em Fechados."
       },
       "AI_AGENT_ENGINE": {
         "TITLE": "Motor dos agentes de IA (parte 1)",
