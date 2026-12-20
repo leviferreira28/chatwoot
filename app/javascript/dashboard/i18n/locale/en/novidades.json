@@ -17,7 +17,7 @@
     "ENTRIES": {
       "AI_TRANSFER_DUPLICATE_FIX": {
         "TITLE": "AI hands to the right agent, no repeated message",
-        "TEXT": "When the subject belongs to another AI agent (e.g. a new installation for Júlia), the AI now transfers to it instead of handing over to the team. Automatic messages, such as the out-of-hours notice, no longer show up twice in the conversation."
+        "TEXT": "When the subject belongs to another AI agent (e.g. a new installation for Júlia), the AI now transfers to it instead of handing over to the team. Automatic messages, such as the out-of-hours notice, are now confirmed on the linked connection: no longer resent by the official API nor shown twice."
       },
       "AI_PROTOCOL_FIX": {
         "TITLE": "Right protocol in AI messages",

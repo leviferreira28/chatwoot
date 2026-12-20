@@ -46,7 +46,9 @@ class Whatsapp::HybridEchoMatcher
   end
 
   def recent_messages
-    @recent_messages ||= Message.outgoing.where(conversation_id: conversations.select(:id), created_at: MATCH_WINDOW.ago..)
+    # Automatic messages (out-of-office, greeting) are templates and go out the same way
+    @recent_messages ||= Message.where(message_type: %i[outgoing template])
+                                .where(conversation_id: conversations.select(:id), created_at: MATCH_WINDOW.ago..)
                                 .order(:id).limit(CANDIDATE_LIMIT).to_a
   end
 

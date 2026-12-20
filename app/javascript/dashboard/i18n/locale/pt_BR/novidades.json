@@ -17,7 +17,7 @@
     "ENTRIES": {
       "AI_TRANSFER_DUPLICATE_FIX": {
         "TITLE": "IA transfere para o agente certo e sem mensagem repetida",
-        "TEXT": "Quando o assunto é de outro agente de IA (ex.: instalação nova para a Júlia), a IA agora transfere para ele em vez de passar para a equipe. E as mensagens automáticas, como o aviso de fora de horário, não aparecem mais duplicadas na conversa."
+        "TEXT": "Quando o assunto é de outro agente de IA (ex.: instalação nova para a Júlia), a IA agora transfere para ele em vez de passar para a equipe. E as mensagens automáticas, como o aviso de fora de horário, agora saem pela conexão vinculada e são confirmadas: não são mais reenviadas pela API oficial nem aparecem duplicadas."
       },
       "AI_PROTOCOL_FIX": {
         "TITLE": "Protocolo certo nas mensagens da IA",
