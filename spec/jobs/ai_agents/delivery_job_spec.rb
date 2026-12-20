@@ -14,9 +14,12 @@ RSpec.describe AiAgents::DeliveryJob do
     expect(conversation.messages.outgoing.last.content_attributes['ai_agent']).to eq('id' => 1, 'name' => 'Katia')
   end
 
-  it 'keeps the pause between 1.2 and 6 seconds' do
-    expect(described_class.pause('Oi')).to be >= 1.2
-    expect(described_class.pause('x' * 1000)).to be <= 6.0
+  it "pauses about the account's interval between balloons, 1 s by default" do
+    expect(described_class.pause_ms(account)).to eq(1000)
+    expect(described_class.pause(1000)).to be_between(0.8, 1.2)
+
+    AgentToolSetting.for(account).update!(config: { 'pausa_baloes_ms' => 500 })
+    expect(described_class.pause_ms(account)).to eq(500)
   end
 
   it 'hands the conversation to the team after the last balloon' do

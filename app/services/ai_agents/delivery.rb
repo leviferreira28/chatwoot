@@ -1,5 +1,5 @@
 # What one AI turn sends to the customer, in order, as the n8n flows did: every reply goes
-# through the formatter into balloons, which go out one at a time with a typing pause
+# through the formatter into balloons, which go out one at a time with a short pause
 # (AiAgents::DeliveryJob). What the action does to the conversation after the reply (hand it
 # to the team, resolve it) waits for the last balloon, so the customer reads the goodbye
 # before the team's out-of-office notice. While balloons are going out, the conversation's
@@ -38,7 +38,8 @@ class AiAgents::Delivery
     return AiAgents::DeliveryJob.finish(@conversation, @after) if @parts.empty?
 
     wait = tools_busy_seconds
-    Redis::Alfred.set(format(SENDING_KEY, id: @conversation.id), 1, ex: wait + AiAgents::DeliveryJob.total_seconds(@parts))
+    sending = AiAgents::DeliveryJob.total_seconds(@parts, AiAgents::DeliveryJob.pause_ms(@conversation.account))
+    Redis::Alfred.set(format(SENDING_KEY, id: @conversation.id), 1, ex: wait + sending)
     AiAgents::DeliveryJob.set(wait: wait.seconds).perform_later(@conversation.id, @parts, 0, @after)
   end
 

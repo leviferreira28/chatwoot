@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_BALLOON_PAUSE": {
+        "TITLE": "Pause between AI balloons",
+        "TEXT": "The pause between the balloons of an AI reply is now about 1 second and can be set in Tools › General rules (in milliseconds). In Katia's template, \"how much to install?\" without saying whether it's new internet or a service on an existing installation now gets a question before escalating or transferring."
+      },
       "AI_REPLY_FORMATTER": {
         "TITLE": "AI replies formatted as in n8n",
         "TEXT": "AI replies follow the same rules as the n8n flow: WhatsApp formatting fixed, each sentence and list item on its own line, a question or section title opening a new balloon, a PIX code alone in its balloon, and balloons sent one at a time with a typing pause. When the AI answers with more than one JSON, the best one is used. An anomalous answer (too long or too many balloons) becomes the instability notice and goes to a person. Transferring to an agent that doesn't exist keeps the conversation with the current agent. When sending an invoice, the PIX QR Code image is back and the order is the n8n one: summary, PDF and, a few seconds apart, the QR Code and the PIX copy button. The AI's reply only goes after them."

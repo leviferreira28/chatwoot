@@ -26,7 +26,8 @@
         "reinicios_por_atendimento": "Reinícios remotos por atendimento",
         "faturas_dias_atras": "Faturas: dias para trás",
         "faturas_dias_a_frente": "Faturas: dias à frente",
-        "viabilidade_raio": "Raio da viabilidade (metros)"
+        "viabilidade_raio": "Raio da viabilidade (metros)",
+        "pausa_baloes_ms": "Intervalo entre os balões da resposta da IA (milissegundos; 1000 = 1 segundo)"
       },
       "RANGE": "de {min} a {max}",
       "CRM_ID": "Origem do cadastro no HubSoft (id_crm)",

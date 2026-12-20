@@ -26,7 +26,8 @@
         "reinicios_por_atendimento": "Remote restarts per conversation",
         "faturas_dias_atras": "Invoices: days back",
         "faturas_dias_a_frente": "Invoices: days ahead",
-        "viabilidade_raio": "Viability radius (meters)"
+        "viabilidade_raio": "Viability radius (meters)",
+        "pausa_baloes_ms": "Pause between the balloons of the AI reply (milliseconds; 1000 = 1 second)"
       },
       "RANGE": "{min} to {max}",
       "CRM_ID": "HubSoft registration origin (id_crm)",

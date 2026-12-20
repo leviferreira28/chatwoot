@@ -12,7 +12,9 @@ class AgentToolSetting < ApplicationRecord
     'reinicios_por_atendimento' => [1, 0..5],
     'faturas_dias_atras' => [180, 30..730],
     'faturas_dias_a_frente' => [30, 0..120],
-    'viabilidade_raio' => [250, 50..2000]
+    'viabilidade_raio' => [250, 50..2000],
+    # Pause between the balloons of an AI reply, in milliseconds (±20%)
+    'pausa_baloes_ms' => [1000, 300..6000]
   }.freeze
   # A KzPlay package is recognised by these words in its name
   DEFAULT_KZPLAY_TERMS = %w[kzplay cdntv].freeze

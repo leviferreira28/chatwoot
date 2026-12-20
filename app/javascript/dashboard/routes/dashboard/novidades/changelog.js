@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'AI_BALLOON_PAUSE', area: 'AI', date: '2026-12-20', kind: 'feature' },
   {
     key: 'AI_REPLY_FORMATTER',
     area: 'AI',
