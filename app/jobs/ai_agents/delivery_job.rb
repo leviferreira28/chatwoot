@@ -1,6 +1,7 @@
 # Sends one balloon of the AI's reply and schedules the next after a typing pause, as the
 # n8n flows did (about 35 characters a second, 1.2 to 6 s, ±20%). If a person takes the
-# conversation in the meantime, the rest is not sent. After the last balloon, the action
+# conversation in the meantime, the rest of the reply is not sent, but a hand-over still
+# applies its label and team (only resolving is dropped). After the last balloon, the action
 # that waited for it runs: the conversation goes to the team or is resolved.
 class AiAgents::DeliveryJob < ApplicationJob
   queue_as :default
@@ -40,7 +41,7 @@ class AiAgents::DeliveryJob < ApplicationJob
   def perform(conversation_id, parts, index, after)
     conversation = Conversation.find_by(id: conversation_id)
     return if conversation.nil?
-    return self.class.finish(conversation, nil) if conversation.assignee_id.present?
+    return self.class.finish(conversation, after_taken_over(after)) if conversation.assignee_id.present?
 
     send_part(conversation, parts[index])
     return self.class.finish(conversation, after) if index == parts.size - 1
@@ -49,6 +50,10 @@ class AiAgents::DeliveryJob < ApplicationJob
   end
 
   private
+
+  def after_taken_over(after)
+    after&.dig('action') == 'hand_to_team' ? after : nil
+  end
 
   def send_part(conversation, part)
     conversation.messages.create!(account: conversation.account, inbox: conversation.inbox, message_type: :outgoing, content: part['text'],

@@ -4,6 +4,8 @@
 # list, no trailing spaces and at most one blank line in a row.
 class AiAgents::ReplyFormatter::Breaks
   ITEM_START = /(?:\d{1,2}[.)]|[-•])[ \t]/
+  # A list item followed by a line that is not another item
+  LIST_END = /(\A|\n)(#{ITEM_START}[^\n]*)\n(?!#{ITEM_START})(?=\S)/
   # A period after an abbreviation, an initial (J. Silva) or one or two digits (1. item, R$ 99,90.)
   NOT_SENTENCE_END = /(?<![A-Za-z0-9_])(?:#{AiAgents::ReplyFormatter::ABBREVIATIONS.join('|')}|[A-Z]|\d{1,2})\z/
   SENTENCE_END = /([.!?…]|#{AiAgents::ReplyFormatter::EMOJI})[ \t]+(?=#{AiAgents::ReplyFormatter::UPPERCASE})/
@@ -16,7 +18,7 @@ class AiAgents::ReplyFormatter::Breaks
                   .gsub(/([^\n])[ \t]+(\d{1,2}[.)][ \t]|•[ \t])/, "\\1\n\\2")
     message = message.split("\n", -1).map { |line| break_sentences(line) }.join("\n")
     message.gsub(/([^\n])\n(?=[^\n]*\?[ \t]*(?:\n|\z))/, "\\1\n\n")
-           .gsub(/(\A|\n)(#{ITEM_START}[^\n]*)\n(?!#{ITEM_START})(?=\S)/, "\\1\\2\n\n")
+           .gsub(LIST_END, "\\1\\2\n\n")
            .gsub(/[ \t]+\n/, "\n")
            .gsub(/\n{3,}/, "\n\n")
            .strip

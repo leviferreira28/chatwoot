@@ -28,9 +28,13 @@ RSpec.describe AiAgents::DeliveryJob do
     expect(conversation.label_list).to include('segunda_via')
   end
 
-  it 'stops sending when a person took the conversation' do
+  it 'stops sending when a person took the conversation, keeping the hand-over label and team' do
     conversation.update!(assignee: create(:user, account: account))
+    team = create(:team, account: account)
+    after = { 'action' => 'hand_to_team', 'team_id' => team.id, 'label' => 'segunda_via' }
 
-    expect { described_class.perform_now(conversation.id, parts, 0, nil) }.not_to change(conversation.messages, :count)
+    expect { described_class.perform_now(conversation.id, parts, 0, after) }.not_to change(conversation.messages.outgoing, :count)
+    expect(conversation.reload).to have_attributes(team: team, status: 'open')
+    expect(conversation.label_list).to include('segunda_via')
   end
 end

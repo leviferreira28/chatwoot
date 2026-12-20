@@ -29,7 +29,7 @@ RSpec.describe AiAgents::ReplyFormatter do
   end
 
   it 'sends a PIX code alone in its balloon' do
-    pix = "00020126580014br.gov.bcb.pix0136123e4567e89b12d3a456426614174000"
+    pix = '00020126580014br.gov.bcb.pix0136123e4567e89b12d3a456426614174000'
 
     expect(parts_of("Segue o código:\n\n*#{pix}*\n\nQualquer coisa, me chame.")).to include(pix)
   end

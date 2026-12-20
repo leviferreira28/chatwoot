@@ -131,7 +131,7 @@ class AiAgents::ReplyFormatter
   end
 
   def loose_title?(block)
-    !block.include?("\n") && (block.match?(TITLE) || (block.length <= 80 && block.match?(/:\*?\s*\z/)))
+    block.exclude?("\n") && (block.match?(TITLE) || (block.length <= 80 && block.match?(/:\*?\s*\z/)))
   end
 
   def group(paragraphs)

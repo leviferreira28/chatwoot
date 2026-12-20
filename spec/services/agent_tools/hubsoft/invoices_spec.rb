@@ -95,10 +95,9 @@ RSpec.describe 'AgentTools HubSoft invoices' do # rubocop:disable RSpec/Describe
   it 'sends a listed invoice (summary, PDF, QR code and PIX) and selects its contract' do
     allow(client).to receive(:get).and_return('faturas' => [invoice(10, 2, today - 5)])
     stub_pdf_download
-    stub_request(:get, %r{api\.qrserver\.com/v1/create-qr-code/}).to_return(status: 200, body: "\x89PNG\r\n".b + 'img')
+    stub_request(:get, %r{api\.qrserver\.com/v1/create-qr-code/}).to_return(status: 200, body: "\x89PNG\r\nimg".b)
     run('listar_faturas_cliente')
 
-    expect(run('enviar_fatura_cliente', 'id_fatura' => '999')['success']).to be(false)
     result = perform_enqueued_jobs(only: AgentTools::PacedSendJob) { run('enviar_fatura_cliente', 'id_fatura' => '10') }
 
     outgoing = conversation.messages.outgoing.order(:id).to_a
@@ -110,6 +109,13 @@ RSpec.describe 'AgentTools HubSoft invoices' do # rubocop:disable RSpec/Describe
     expect(outgoing.third.attachments.first.file.content_type).to eq('image/png')
     expect(outgoing.last.content_attributes['kz_interactive']).to include('type' => 'pix', 'code' => 'PIX10', 'amount' => 89.9)
     expect(context.state.reload.data['contrato_selecionado']).to eq('2')
+  end
+
+  it 'refuses an invoice that was not listed' do
+    allow(client).to receive(:get).and_return('faturas' => [invoice(10, 2, today - 5)])
+    run('listar_faturas_cliente')
+
+    expect(run('enviar_fatura_cliente', 'id_fatura' => '999')['success']).to be(false)
   end
 
   it 'schedules the QR code and the PIX apart, and makes the AI reply wait for them' do
