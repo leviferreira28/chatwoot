@@ -22,9 +22,12 @@ class ConversationTools::StandardMessageRenderer
 
   def greeting
     hour = Time.current.in_time_zone(time_zone).hour
-    key = if hour < AFTERNOON_HOUR then 'morning'
-          elsif hour < EVENING_HOUR then 'afternoon'
-          else 'evening'
+    key = if hour < AFTERNOON_HOUR
+            'morning'
+          elsif hour < EVENING_HOUR
+            'afternoon'
+          else
+            'evening'
           end
     I18n.t("conversations.standard_messages.greetings.#{key}")
   end
