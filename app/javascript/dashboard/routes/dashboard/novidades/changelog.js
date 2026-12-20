@@ -12,6 +12,12 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'AI_TRANSFER_DUPLICATE_FIX',
+    area: 'AI',
+    date: '2026-12-20',
+    kind: 'fix',
+  },
   { key: 'AI_PROTOCOL_FIX', area: 'AI', date: '2026-12-20', kind: 'fix' },
   { key: 'AI_PROMPTS_REVIEW', area: 'AI', date: '2026-12-20', kind: 'fix' },
   { key: 'AI_BALLOON_PAUSE', area: 'AI', date: '2026-12-20', kind: 'feature' },

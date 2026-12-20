@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_TRANSFER_DUPLICATE_FIX": {
+        "TITLE": "AI hands to the right agent, no repeated message",
+        "TEXT": "When the subject belongs to another AI agent (e.g. a new installation for Júlia), the AI now transfers to it instead of handing over to the team. Automatic messages, such as the out-of-hours notice, no longer show up twice in the conversation."
+      },
       "AI_PROTOCOL_FIX": {
         "TITLE": "Right protocol in AI messages",
         "TEXT": "When closing, AI agents sent the conversation number instead of the protocol. They now use the same protocol shown in the conversation (opening date + number)."

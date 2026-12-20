@@ -2,11 +2,15 @@
 # message. Messages the customer sends become incoming; messages sent from the phone itself
 # (or WhatsApp Web) become outgoing, so the conversation shows everything that was said.
 class WhatsappQr::IncomingMessageService
+  # The echo of a message we sent can arrive before the send call returns its id
+  OWN_SEND_WINDOW = 2.minutes
+
   pattr_initialize [:inbox!, :message!]
 
   def perform
     return if phone.blank? || source_id.blank? || inbox.messages.exists?(source_id: source_id)
     return if nothing_to_show?
+    return if own_send_echo?
 
     ActiveRecord::Base.transaction do
       contact_inbox = ContactInboxWithContactBuilder.new(
@@ -17,6 +21,15 @@ class WhatsappQr::IncomingMessageService
   end
 
   private
+
+  # Our own message still waiting for its id: the echo gives it the id instead of a copy
+  def own_send_echo?
+    return false unless from_me? && message[:text].present?
+
+    pending = inbox.messages.where(source_id: nil, message_type: %i[outgoing template], content: message[:text])
+                   .where(created_at: OWN_SEND_WINDOW.ago..).order(:created_at).first
+    pending&.update!(source_id: source_id).present?
+  end
 
   def nothing_to_show?
     message[:text].blank? && message[:media].nil? && reaction.nil?

@@ -28,6 +28,17 @@ describe WhatsappQr::IncomingMessageService do
     expect(inbox.messages.count).to eq(2)
   end
 
+  it 'gives the echo id to our own message still sending, instead of copying it' do
+    conversation = create(:conversation, inbox: inbox, account: inbox.account)
+    sent = create(:message, conversation: conversation, inbox: inbox, account: inbox.account, message_type: :template,
+                            content: 'Não estamos em horário de atendimento agora.', source_id: nil)
+
+    described_class.new(inbox: inbox, message: message(id: 'ECHO1', from_me: true, text: sent.content)).perform
+
+    expect(inbox.messages.count).to eq(1)
+    expect(sent.reload.source_id).to eq('ECHO1')
+  end
+
   it 'records messages sent from the phone as outgoing, without sending them again' do
     described_class.new(inbox: inbox, message: message(from_me: true, text: 'Já verifico')).perform
 
