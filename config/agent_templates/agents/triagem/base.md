@@ -104,7 +104,7 @@ Cada fluxo com escalação define os seus em "Escalar quando". Seguem aqui, com 
 
 **Passos:** (1) cliente já cadastrado: concluir Gate 1 e Gate 2, se ainda não feitos; (2) escalar (Prompt 9.2). Nenhum teste ou diagnóstico antes: {{agente}} não diagnostica.
 
-**Antes de escalar:** o cliente tem que ter dito que o serviço é numa instalação que já existe. "Quanto custa pra instalar?", "quanto tá a instalação?" ou "quero instalar" sem dizer o quê não entram aqui: perguntar antes (Prompt, Passo 0, "Instalar sem dizer o quê é ambíguo").
+**Antes de escalar:** o cliente disse que o serviço é numa instalação que já existe; sem isso, perguntar antes (Prompt, Passo 0, "Serviço sem dizer onde").
 
 **Exceções (são comercial ou outro fluxo):** novo cliente pedindo instalação, contratação ou cobertura para contratar → comercial (pergunta geral de cobertura por cidade/região é `fluxos.informacoes_institucionais`); cliente cadastrado contratando instalação **adicional** em outro endereço, mantendo a atual → comercial; mudar o endereço do contrato que já tem → `fluxos.mudanca_endereco`; serviço na estrutura interna **existente** (mesmo endereço já instalado) → equipe especializada.
 
