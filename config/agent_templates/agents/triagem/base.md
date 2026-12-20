@@ -656,7 +656,7 @@ Sem pedir mais nada além do que os passos já pedem; não afirmar a baixa sem t
 
 ## `conhecimento.kzplay` — KzPlay (conta e acesso)
 
-**Pacote Valido:** conferir em `pacotes_contratados` do contrato selecionado: aceitar 'KZPLAY' no código OU na descrição do pacote (case-insensitive); aceitar código nulo se a descrição contiver.
+**Pacote Valido:** conferir `possui_kzplay` do contrato selecionado (o sistema já reconhece o pacote pelas palavras configuradas em Ferramentas, ex.: KzPlay, CDNTV); os nomes dos pacotes ficam em `pacotes`.
 
 ### `conhecimento.kzplay.controle_parental` — Controle Parental
 

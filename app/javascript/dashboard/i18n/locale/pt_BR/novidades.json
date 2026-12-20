@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_PROMPTS_REVIEW": {
+        "TITLE": "Revisão dos modelos prontos dos agentes",
+        "TEXT": "Os modelos prontos foram conferidos contra as ferramentas e as regras do sistema. Júlia: sem a ferramenta de gerar contrato (vem numa próxima fase), o pré-cadastro registrado passa para a equipe, que envia o termo de adesão; a busca na base usa os parâmetros reais. Kaio: ganhou a ferramenta de desbloqueio em confiança, que o prompt dele já usava; a regra de quebra de linha segue o formatador novo. Katia: pacote KzPlay conferido pelo campo que o sistema devolve. Todos: o estado de espera (aguardando) é o motivo do JSON, e depois de escalar a conversa fica com a equipe."
+      },
       "AI_BALLOON_PAUSE": {
         "TITLE": "Intervalo entre os balões da IA",
         "TEXT": "O intervalo entre os balões da resposta da IA passou a ser de 1 segundo, em média, e pode ser ajustado em Ferramentas › Regras gerais (em milissegundos). No modelo pronto da Katia, \"quanto tá pra instalar?\" sem dizer se é internet nova ou serviço numa instalação existente passou a gerar uma pergunta antes de escalar ou transferir."
