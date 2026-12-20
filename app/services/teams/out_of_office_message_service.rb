@@ -27,12 +27,17 @@ class Teams::OutOfOfficeMessageService
 
   def applicable?
     return false if team.blank? || team.out_of_office_message.blank?
-    return false unless conversation.open?
-    return false if conversation.campaign.present? || conversation.inbox.out_of_office?
-    return false if conversation.last_incoming_message.blank?
+    return false unless conversation_waiting?
     return false if agent_replied_recently?
 
     team.closed_at?
+  end
+
+  # An open conversation of a customer who wrote, not a campaign, in a channel not already
+  # sending its own out-of-office reply
+  def conversation_waiting?
+    conversation.open? && conversation.campaign.blank? && !conversation.inbox.out_of_office? &&
+      conversation.last_incoming_message.present?
   end
 
   def agent_replied_recently?

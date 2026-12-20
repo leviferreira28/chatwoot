@@ -34,11 +34,17 @@ class AgentTools::Hubsoft::CustomerSearch
     return refuse(text('sem_servico'), customers) if contracts.empty?
     # The contract limit is per record: with several records, the customer chooses one first
     return result(false, text('multiplos_cadastros'), customers) if customers.size > 1
-    return result(false, text('muitos_contratos'), customers, acao: 'escalar') if contracts.size > context.setting.number('max_contratos')
-    return result(false, text('multiplos_contratos'), customers) if contracts.size > 1
+    return several_contracts(customers, contracts) if contracts.size > 1
 
     context.state.store!('contrato_selecionado' => contracts.first['contrato_id'])
     result(true, text('contrato_unico'), customers)
+  end
+
+  # One record with several contracts: the customer chooses one, or above the limit a person helps
+  def several_contracts(customers, contracts)
+    return result(false, text('muitos_contratos'), customers, acao: 'escalar') if contracts.size > context.setting.number('max_contratos')
+
+    result(false, text('multiplos_contratos'), customers)
   end
 
   def refuse(message, customers = [])

@@ -41,8 +41,8 @@ RSpec.describe Teams::OutOfOfficeMessageService do
   end
 
   it "replies right after the AI's hand-over message" do
-    create(:message, conversation: conversation, message_type: :outgoing, account: account, inbox: conversation.inbox,
-                     content: 'Vou passar para a equipe.')
+    create(:message, :bot_message, conversation: conversation, account: account, inbox: conversation.inbox,
+                                   content: 'Vou passar para a equipe.')
 
     expect { described_class.new(conversation: conversation).perform }.to change(conversation.messages.template, :count).by(1)
   end
