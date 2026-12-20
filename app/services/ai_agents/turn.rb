@@ -18,6 +18,7 @@ class AiAgents::Turn
     return if filtered?(agent, input)
 
     answer(agent, input, 0)
+    delivery.deliver!
   end
 
   def waiting_transcription?
@@ -29,6 +30,11 @@ class AiAgents::Turn
 
   def session
     @session ||= AiAgents::Session.new(conversation)
+  end
+
+  # Everything the turn says to the customer, sent in order after the turn
+  def delivery
+    @delivery ||= AiAgents::Delivery.new(conversation)
   end
 
   def entry_agent
@@ -47,7 +53,7 @@ class AiAgents::Turn
 
     log_step(agent, decision, call.model_used)
     actions = AiAgents::Actions.new(conversation: conversation, session: session, agent: agent, decision: decision,
-                                    summary: call.escalation_summary)
+                                    delivery: delivery, summary: call.escalation_summary)
     next_agent = actions.perform
     return answer(next_agent, input_for(next_agent), handoffs + 1) if next_agent && handoffs < MAX_HANDOFFS
 
@@ -64,8 +70,8 @@ class AiAgents::Turn
     return unless still_with_ai?
 
     log(agent, 'error', I18n.t('ai_agents.engine.all_failed'), { 'erro' => error.message.truncate(300) })
-    AiAgents::Actions.new(conversation: conversation, session: session, agent: agent, decision: AiAgents::Decision.parse(''))
-                     .hand_over(I18n.t('ai_agents.engine.all_failed'))
+    AiAgents::Actions.new(conversation: conversation, session: session, agent: agent, decision: AiAgents::Decision.parse(''),
+                          delivery: delivery).hand_over(I18n.t('ai_agents.engine.all_failed'))
     session.answered!(input.pending.last.id)
   end
 

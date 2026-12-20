@@ -20,6 +20,11 @@ RSpec.describe AiAgents::Turn do
     AiAgents::Session.new(conversation)
   end
 
+  # The turn, then its balloons sent one by one (the pauses don't wait in tests)
+  def run_turn
+    perform_enqueued_jobs(only: AiAgents::DeliveryJob) { described_class.new(conversation: conversation).perform }
+  end
+
   def answer_with(fields)
     { status: 200, headers: json, body: { choices: [{ message: { content: fields.to_json } }] }.to_json }
   end
@@ -40,12 +45,12 @@ RSpec.describe AiAgents::Turn do
   it "answers in the agent's name and marks the message as answered" do
     request = stub_request(:post, openai).to_return(answer_with(acao: 'responder', resposta: 'Oi! Vou te ajudar.', motivo: 'saudacao: oi'))
 
-    described_class.new(conversation: conversation).perform
+    run_turn
 
-    expect(ai_replies).to eq(['Oi! Vou te ajudar.'])
+    expect(ai_replies).to eq(["Oi!\nVou te ajudar."])
     expect(request.with { |req| req.body.include?('# Mensagem do cliente\\noi, minha internet caiu') }).to have_been_made
     expect(saved_session.last_answered_id).to eq(conversation.messages.incoming.last.id)
-    described_class.new(conversation: conversation).perform
+    run_turn
     expect(request).to have_been_made.once
   end
 
@@ -53,7 +58,7 @@ RSpec.describe AiAgents::Turn do
     stub_request(:post, openai).to_return(status: 500, headers: json, body: { error: { message: 'down' } }.to_json)
     stub_request(:post, deepseek).to_return(answer_with(acao: 'responder', resposta: 'Respondi pela reserva.'))
 
-    described_class.new(conversation: conversation).perform
+    run_turn
 
     expect(ai_replies).to eq(['Respondi pela reserva.'])
   end
@@ -62,7 +67,7 @@ RSpec.describe AiAgents::Turn do
     stub_request(:post, openai).to_return(status: 500, headers: json, body: '{}')
     stub_request(:post, deepseek).to_return(status: 500, headers: json, body: '{}')
 
-    described_class.new(conversation: conversation).perform
+    run_turn
 
     expect(ai_replies).to eq([I18n.t('ai_agents.engine.hand_over_reply')])
     expect(saved_session.active).to be(false)
@@ -75,7 +80,7 @@ RSpec.describe AiAgents::Turn do
     stub_request(:post, openai).to_return(answer_with(acao: 'escalar', resposta: 'Já te passo para a equipe.',
                                                       motivo: 'escalacao: sem sinal após reinício', motivo_atendimento: 'sem_conexao'))
 
-    described_class.new(conversation: conversation).perform
+    run_turn
 
     conversation.reload
     expect(conversation).to have_attributes(team: team, status: 'open')
@@ -90,7 +95,7 @@ RSpec.describe AiAgents::Turn do
     stub_request(:post, openai).to_return(answer_with(acao: 'escalar', resposta: 'Já te passo para a equipe.',
                                                       motivo_atendimento: 'sem_conexao'))
 
-    described_class.new(conversation: conversation).perform
+    run_turn
 
     expect(conversation.messages.template.last&.content).to eq('Voltamos às 8h.')
   end
@@ -103,9 +108,9 @@ RSpec.describe AiAgents::Turn do
     stub_request(:post, openai).with { |req| req.body.include?('"gpt-kaio"') }
                                .to_return(answer_with(acao: 'aguardar', resposta: 'Sou o Kaio. Qual o seu CPF?'))
 
-    described_class.new(conversation: conversation).perform
+    run_turn
 
-    expect(ai_replies).to eq(['Sou o Kaio. Qual o seu CPF?'])
+    expect(ai_replies).to eq(['Sou o Kaio.', 'Qual o seu CPF?'])
     expect(saved_session.agent).to eq(kaio)
     expect(conversation.messages.activity.last.content).to include('Katia', 'Kaio')
   end
@@ -116,7 +121,7 @@ RSpec.describe AiAgents::Turn do
       answer_with(acao: 'responder', resposta: 'Resposta atrasada')
     end)
 
-    described_class.new(conversation: conversation).perform
+    run_turn
 
     expect(ai_replies).to be_empty
     expect(saved_session.active).to be(false)
@@ -128,10 +133,31 @@ RSpec.describe AiAgents::Turn do
       answer_with(acao: 'responder', resposta: 'Achei o seu cadastro.')
     end)
 
-    described_class.new(conversation: conversation).perform
+    run_turn
 
     expect(AgentConversationState.for_conversation(conversation).customers).to eq([{ 'cliente_id' => '7' }])
     expect(saved_session.last_answered_id).to be_positive
+  end
+
+  it 'keeps the conversation when the AI transfers to an agent that does not exist' do
+    stub_request(:post, openai).to_return(answer_with(acao: 'transferir', novo_agente: 'financeiro', resposta: 'Vou verificar.'))
+
+    run_turn
+
+    expect(ai_replies).to eq(['Vou verificar.'])
+    expect(saved_session.agent).to eq(katia)
+    expect(conversation.reload.status).to eq('pending')
+  end
+
+  it 'hands over with the instability message when the reply has too many balloons' do
+    long = Array.new(8) { |index| "Pergunta número #{index}?" }.join("\n\n")
+    stub_request(:post, openai).to_return(answer_with(acao: 'responder', resposta: long))
+
+    run_turn
+
+    expect(ai_replies).to eq([AiAgents::Delivery::INSTABILITY_REPLY])
+    expect(saved_session.active).to be(false)
+    expect(conversation.reload.status).to eq('open')
   end
 
   it 'applies a message filter without calling the AI' do
@@ -139,7 +165,7 @@ RSpec.describe AiAgents::Turn do
     conversation.messages.incoming.destroy_all
     customer_says('ok')
 
-    described_class.new(conversation: conversation).perform
+    run_turn
 
     expect(conversation.reload.status).to eq('resolved')
     expect(a_request(:post, openai)).not_to have_been_made

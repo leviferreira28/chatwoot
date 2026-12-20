@@ -22,6 +22,9 @@ class AiAgents::ReplyJob < ApplicationJob
   private
 
   def run(conversation, message_id, waits)
+    # The last reply is still going out balloon by balloon: this turn comes after it
+    return self.class.set(wait: RETRY_WAIT).perform_later(conversation.id, message_id, waits) if AiAgents::Delivery.sending?(conversation)
+
     turn = AiAgents::Turn.new(conversation: conversation)
     return retry_later(conversation, message_id, waits) if waits < MAX_WAITS && turn.waiting_transcription?
 

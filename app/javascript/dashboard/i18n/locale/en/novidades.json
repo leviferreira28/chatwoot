@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_REPLY_FORMATTER": {
+        "TITLE": "AI replies formatted as in n8n",
+        "TEXT": "AI replies follow the same rules as the n8n flow: WhatsApp formatting fixed, each sentence and list item on its own line, a question or section title opening a new balloon, a PIX code alone in its balloon, and balloons sent one at a time with a typing pause. When the AI answers with more than one JSON, the best one is used. An anomalous answer (too long or too many balloons) becomes the instability notice and goes to a person. Transferring to an agent that doesn't exist keeps the conversation with the current agent."
+      },
       "AI_ESCALATION_OUT_OF_OFFICE": {
         "TITLE": "Out-of-office notice on escalation",
         "TEXT": "When the AI hands the conversation to a team that is closed (outside its hours or on a holiday), the customer gets the team's out-of-office message right away. Before, the AI's hand-over reply blocked the notice."

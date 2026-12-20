@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'AI_REPLY_FORMATTER',
+    area: 'AI',
+    date: '2026-12-19',
+    kind: 'feature',
+  },
+  {
     key: 'AI_ESCALATION_OUT_OF_OFFICE',
     area: 'AI',
     date: '2026-12-19',

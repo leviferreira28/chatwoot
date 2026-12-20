@@ -1209,6 +1209,8 @@ en:
       no_other_agents: No other active agent. If needed, hand over to a person.
       no_reasons: No reasons of service yet. Use "duvidas".
     engine:
+      anomalous_reply: 'Anomalous AI reply (%{size} characters): goes to a person.'
+      too_many_balloons: 'AI reply with too many balloons: goes to a person.'
       hand_over_reply: "I'm passing your conversation to our team, who will continue with you. 😊"
       all_failed: 'The AI did not answer (every model failed)'
       no_target: 'Asked to transfer to "%{role}", but no active agent has that role'

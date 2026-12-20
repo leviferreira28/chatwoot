@@ -1307,6 +1307,8 @@ pt_BR:
       no_other_agents: Nenhum outro agente ativo. Se precisar, escale para um atendente.
       no_reasons: Nenhum motivo cadastrado. Use "duvidas".
     engine:
+      anomalous_reply: 'Resposta anômala da IA (%{size} caracteres): passa para um atendente.'
+      too_many_balloons: 'Resposta da IA com balões demais: passa para um atendente.'
       hand_over_reply: 'Vou passar o seu atendimento para a nossa equipe, que já continua com você. 😊'
       all_failed: 'A IA não respondeu (todos os modelos falharam)'
       no_target: 'Pediu para transferir para "%{role}", mas não há agente ativo com essa função'

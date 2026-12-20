@@ -9,8 +9,28 @@ RSpec.describe AiAgents::Decision do
                                         service_reason: 'sem_conexao')
   end
 
-  it 'answers with plain text when there is no JSON, and with responder for an unknown action' do
+  it 'picks the reply with text when the model answers with more than one JSON' do
+    text = '{"acao":"escalar","resposta":""} e {"acao":"responder","resposta":"Oi {com chaves} e \"aspas\""}'
+
+    expect(described_class.parse(text)).to have_attributes(action: 'responder', reply: 'Oi {com chaves} e "aspas"', json_count: 2)
+  end
+
+  it 'unwraps an output object and skips an invalid one' do
+    expect(described_class.parse('{"output":{"acao":"encerrar","resposta":"Tchau"}} {invalido}'))
+      .to have_attributes(action: 'encerrar', reply: 'Tchau')
+  end
+
+  it 'sends plain text as it is, decoding a JSON-encoded string' do
     expect(described_class.parse('Olá! Como posso ajudar?')).to have_attributes(action: 'responder', reply: 'Olá! Como posso ajudar?')
+    expect(described_class.parse('"Boa tarde!\n\nSobre planos..."').reply).to eq("Boa tarde!\n\nSobre planos...")
+  end
+
+  it 'turns an unknown action into a reply, and an empty reply into the default question' do
     expect(described_class.parse('{"acao": "voar", "resposta": "oi"}')).to have_attributes(action: 'responder', reply: 'oi')
+    expect(described_class.parse('{"acao": "responder"}').reply).to eq(described_class::DEFAULT_REPLY)
+  end
+
+  it 'marks an answer too long to be real' do
+    expect(described_class.parse({ acao: 'responder', resposta: 'x' * 6001 }.to_json)).to be_anomalous
   end
 end

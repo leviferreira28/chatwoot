@@ -1,36 +1,61 @@
-# Carries out the AI's decision in the conversation: the reply goes to the customer and the
-# action moves the conversation. "transferir" changes agent (the new one answers the same
-# message; after MAX_RETURNS returns it goes to people), "escalar" hands over to the team of
-# the reason of service with a note for it, "encerrar" resolves the conversation.
+# Carries out the AI's decision in the conversation: the reply goes into the turn's delivery
+# (balloons sent in order) and the action moves the conversation. "transferir" changes agent
+# (the new one answers the same message; after MAX_RETURNS returns it goes to people; an
+# unknown or same agent keeps the conversation, as in n8n), "escalar" hands over to the team
+# of the reason of service with a note for it, "encerrar" resolves the conversation. Moving
+# the conversation to the team or resolving it waits for the last balloon.
 class AiAgents::Actions
-  pattr_initialize [:conversation!, :session!, :agent!, :decision!, { summary: nil }]
+  pattr_initialize [:conversation!, :session!, :agent!, :decision!, :delivery!, { summary: nil }]
 
   # The agent that answers next in this turn, after a transfer; nil otherwise
   def perform
+    return unstable(I18n.t('ai_agents.engine.anomalous_reply', size: decision.reply.length)) if decision.anomalous?
+
     case decision.action
     when 'transferir' then transfer
     when 'escalar' then escalate
     when 'encerrar' then close
-    else outbox.reply(decision.reply) && nil
+    else say(decision.reply) && nil
     end
   end
 
-  # Every model failed, or the AI asked for something impossible: a person takes over
+  # Every model failed: a person takes over
   def hand_over(note)
-    outbox.reply(I18n.t('ai_agents.engine.hand_over_reply'))
+    say(I18n.t('ai_agents.engine.hand_over_reply'))
     hand_to_team(nil, note)
   end
 
   private
 
+  # The reply in balloons; too many balloons is an anomalous answer and a person takes over
+  def say(text)
+    return true if text.blank? || delivery.add(agent, text)
+
+    unstable(I18n.t('ai_agents.engine.too_many_balloons'))
+    false
+  end
+
+  def unstable(note)
+    delivery.add_instability(agent)
+    hand_to_team(nil, note)
+  end
+
   def transfer
     target = transfer_target
-    return hand_to_team(reason, I18n.t('ai_agents.engine.no_target', role: decision.new_agent)) if target.nil?
+    return keep_conversation if target.nil?
     return escalate if too_many_returns?(target)
 
-    outbox.reply(decision.reply) if decision.reply.present?
+    return nil unless say(decision.reply)
+
     record_transfer(target)
     target
+  end
+
+  # Transfer to an agent that doesn't exist or is this one: answers as a normal reply
+  def keep_conversation
+    log_activity(I18n.t('ai_agents.engine.no_target', role: decision.new_agent.presence || '-'))
+    say(decision.reply.presence || AiAgents::Decision::DEFAULT_REPLY)
+    nil
   end
 
   def transfer_target
@@ -48,26 +73,22 @@ class AiAgents::Actions
   end
 
   def escalate
-    outbox.reply(decision.reply) if decision.reply.present?
-    hand_to_team(reason, summary.presence || decision.reason)
+    hand_to_team(reason, summary.presence || decision.reason) if say(decision.reply)
     nil
   end
 
   def close
-    outbox.reply(decision.reply) if decision.reply.present?
-    conversation.resolved!
+    delivery.after_last('action' => 'resolve') if say(decision.reply)
     nil
   end
 
-  # Note for the team, the label and team of the reason, and the conversation back to people
+  # The note for the team now and the AI stops; the label, the team and the conversation back
+  # to people after the last balloon
   def hand_to_team(service_reason, details)
     outbox.note(I18n.t('ai_agents.engine.escalation_note', agent: agent.name, reason: service_reason&.name || '-',
                                                            details: details.presence || '-'))
     session.stop!
-    conversation.add_labels([service_reason.label_title]) if service_reason&.label_title.present?
-    conversation.update!(team: service_reason&.team || conversation.team, status: :open)
-    # A closed team: the customer learns now when it opens (sent once, also on team change)
-    Teams::OutOfOfficeMessageService.new(conversation: conversation).perform
+    delivery.after_last('action' => 'hand_to_team', 'team_id' => service_reason&.team_id, 'label' => service_reason&.label_title)
     nil
   end
 
