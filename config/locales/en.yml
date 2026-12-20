@@ -927,7 +927,7 @@ en:
         sem_cliente: Customer not identified. Identify the customer before listing the invoices.
         sem_fatura: No open invoices for this registration.
         unica: One invoice found → run enviar_fatura_cliente(id_fatura) with the id_fatura found.
-        multiplas: Several invoices found → list the numbered options to the customer and ask which one to send.
+        multiplas: 'Several invoices found → list them for the customer grouped by service, as they come in enderecos: one heading per service (📍 street and number — nome_servico), even when two services share an address, and below it that service''s invoices with the numero given (one sequence). Then ask which one to send.'
       enviar_fatura_cliente:
         description: Sends the customer one of the invoices listed in this conversation (summary, PDF and PIX copy-paste code). Then silently selects the invoice's contract.
         rules: Only sends an invoice listed by listar_faturas_cliente in this conversation. On the official API, the PIX code goes with the copy button.

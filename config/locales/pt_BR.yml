@@ -1047,7 +1047,7 @@ pt_BR:
         sem_cliente: Cliente não identificado. Identifique o cliente antes de listar as faturas.
         sem_fatura: Não constam faturas em aberto para este cadastro.
         unica: Fatura única encontrada → execute enviar_fatura_cliente(id_fatura) com o id_fatura encontrado.
-        multiplas: Foram encontradas várias faturas → liste as opções numeradas para o cliente e peça que escolha qual deseja receber.
+        multiplas: 'Foram encontradas várias faturas → liste para o cliente agrupando por serviço, como vêm em enderecos: um título por serviço (📍 rua e número — nome_servico), mesmo quando dois serviços ficam no mesmo endereço, e abaixo dele as faturas desse serviço com o numero que veio (sequência única). Depois peça que escolha qual deseja receber.'
       enviar_fatura_cliente:
         description: Envia ao cliente uma das faturas listadas nesta conversa (resumo, PDF e PIX copia e cola). Depois seleciona em silêncio o contrato da fatura.
         rules: Só envia fatura listada por listar_faturas_cliente nesta conversa. Na API oficial, o PIX vai com o botão de copiar.
