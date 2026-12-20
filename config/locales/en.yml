@@ -934,6 +934,7 @@ en:
         nao_listada: This invoice is not in this conversation's list. Run listar_faturas_cliente() and use an id_fatura from the list.
         resumo: "📄 *Invoice summary*\n\nHolder: *%{name}*\n🏠 Address: *%{address}*\n💰 Amount: *R$ %{amount}*\n📅 Due: *%{due}*"
         pix: "PIX copy-paste code of the R$ %{amount} invoice (due %{due}):\n\n%{pix}"
+        qrcode: Scan the QR Code to pay with PIX
         pix_botao: "Use the button below to pay with PIX. Amount: R$ %{amount}"
         pix_texto: "PIX copy-paste code of the R$ %{amount} invoice (due %{due}). The code comes in the next message."
         atividade: "%{agent} sent the invoice due %{due} (R$ %{amount}) to the customer"

@@ -37,8 +37,15 @@ class AiAgents::Delivery
   def deliver!
     return AiAgents::DeliveryJob.finish(@conversation, @after) if @parts.empty?
 
-    Redis::Alfred.set(format(SENDING_KEY, id: @conversation.id), 1, ex: AiAgents::DeliveryJob.total_seconds(@parts))
-    AiAgents::DeliveryJob.perform_later(@conversation.id, @parts, 0, @after)
+    wait = tools_busy_seconds
+    Redis::Alfred.set(format(SENDING_KEY, id: @conversation.id), 1, ex: wait + AiAgents::DeliveryJob.total_seconds(@parts))
+    AiAgents::DeliveryJob.set(wait: wait.seconds).perform_later(@conversation.id, @parts, 0, @after)
+  end
+
+  # A tool still sending (the invoice's QR code and PIX): the reply comes after it
+  def tools_busy_seconds
+    busy_until = Redis::Alfred.get(format(AgentTools::Sender::BUSY_KEY, id: @conversation.id)).to_i
+    [busy_until - Time.current.to_i, 0].max
   end
 
   def self.sending?(conversation)

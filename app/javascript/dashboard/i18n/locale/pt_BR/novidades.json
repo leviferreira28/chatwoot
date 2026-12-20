@@ -17,7 +17,7 @@
     "ENTRIES": {
       "AI_REPLY_FORMATTER": {
         "TITLE": "Respostas da IA formatadas como no n8n",
-        "TEXT": "As respostas da IA passam pelas mesmas regras do fluxo do n8n: formatação do WhatsApp corrigida, cada frase e item de lista na sua linha, pergunta e título de seção abrindo novo balão, código PIX sozinho no balão, e balões enviados um de cada vez com pausa de digitação. Quando a IA responde com mais de um JSON, vale o melhor deles. Resposta anômala (longa demais ou com balões demais) vira o aviso de instabilidade e passa para um atendente. Transferir para um agente que não existe mantém o atendimento com o agente atual."
+        "TEXT": "As respostas da IA passam pelas mesmas regras do fluxo do n8n: formatação do WhatsApp corrigida, cada frase e item de lista na sua linha, pergunta e título de seção abrindo novo balão, código PIX sozinho no balão, e balões enviados um de cada vez com pausa de digitação. Quando a IA responde com mais de um JSON, vale o melhor deles. Resposta anômala (longa demais ou com balões demais) vira o aviso de instabilidade e passa para um atendente. Transferir para um agente que não existe mantém o atendimento com o agente atual. No envio da fatura, voltou a imagem do QR Code do PIX, e a ordem ficou igual à do n8n: resumo, PDF e, com alguns segundos entre eles, o QR Code e o botão de copiar o PIX. A resposta da IA só sai depois deles."
       },
       "AI_ESCALATION_OUT_OF_OFFICE": {
         "TITLE": "Aviso de fora do horário ao escalar",

@@ -1054,6 +1054,7 @@ pt_BR:
         nao_listada: Esta fatura não está na lista desta conversa. Execute listar_faturas_cliente() e use um id_fatura da lista.
         resumo: "📄 *Resumo da Fatura*\n\nTitular: *%{name}*\n🏠 Endereço: *%{address}*\n💰 Valor: *R$ %{amount}*\n📅 Vencimento: *%{due}*"
         pix: "PIX copia e cola da fatura de R$ %{amount} (vencimento %{due}):\n\n%{pix}"
+        qrcode: Escaneie o QR Code para pagar via PIX
         pix_botao: "Use o botão abaixo para pagar via PIX. Valor: R$ %{amount}"
         pix_texto: "PIX copia e cola da fatura de R$ %{amount} (vencimento %{due}). O código vem na próxima mensagem."
         atividade: "%{agent} enviou a fatura de %{due} (R$ %{amount}) ao cliente"

@@ -84,23 +84,40 @@ RSpec.describe 'AgentTools HubSoft invoices' do # rubocop:disable RSpec/Describe
     expect(result).to include('success' => false, 'message' => I18n.t('agent_tools.tools.listar_faturas_cliente.sem_fatura'))
   end
 
-  it 'sends a listed invoice (summary, PDF and PIX) and selects its contract' do
-    allow(client).to receive(:get).and_return('faturas' => [invoice(10, 2, today - 5)])
+  def stub_pdf_download
     download = instance_double(Hubsoft::InvoicePdfDownload)
     allow(Hubsoft::InvoicePdfDownload).to receive(:new).with('https://hubsoft/pdf/10').and_return(download)
     allow(download).to receive(:upload) do |name|
       ActiveStorage::Blob.create_and_upload!(io: StringIO.new('%PDF-1.4'), filename: name, content_type: 'application/pdf')
     end
+  end
+
+  it 'sends a listed invoice (summary, PDF, QR code and PIX) and selects its contract' do
+    allow(client).to receive(:get).and_return('faturas' => [invoice(10, 2, today - 5)])
+    stub_pdf_download
+    stub_request(:get, %r{api\.qrserver\.com/v1/create-qr-code/}).to_return(status: 200, body: "\x89PNG\r\n".b + 'img')
     run('listar_faturas_cliente')
 
     expect(run('enviar_fatura_cliente', 'id_fatura' => '999')['success']).to be(false)
-    result = run('enviar_fatura_cliente', 'id_fatura' => '10')
+    result = perform_enqueued_jobs(only: AgentTools::PacedSendJob) { run('enviar_fatura_cliente', 'id_fatura' => '10') }
 
-    outgoing = conversation.messages.outgoing.order(:id)
+    outgoing = conversation.messages.outgoing.order(:id).to_a
     expect(result['success']).to be(true)
-    expect(outgoing.count).to eq(3)
+    # Summary, PDF, then a few seconds apart the QR code image and the PIX button, as in n8n
+    expect(outgoing.size).to eq(4)
+    expect(outgoing.second.attachments.first.file.content_type).to eq('application/pdf')
+    expect(outgoing.third.content).to eq(I18n.t('agent_tools.tools.enviar_fatura_cliente.qrcode'))
+    expect(outgoing.third.attachments.first.file.content_type).to eq('image/png')
     expect(outgoing.last.content_attributes['kz_interactive']).to include('type' => 'pix', 'code' => 'PIX10', 'amount' => 89.9)
-    expect(outgoing.second.attachments.count).to eq(1)
     expect(context.state.reload.data['contrato_selecionado']).to eq('2')
+  end
+
+  it 'schedules the QR code and the PIX apart, and makes the AI reply wait for them' do
+    allow(client).to receive(:get).and_return('faturas' => [invoice(10, 2, today - 5)])
+    stub_pdf_download
+    run('listar_faturas_cliente')
+
+    expect { run('enviar_fatura_cliente', 'id_fatura' => '10') }.to have_enqueued_job(AgentTools::PacedSendJob).exactly(2).times
+    expect(Redis::Alfred.get(format(AgentTools::Sender::BUSY_KEY, id: conversation.id)).to_i).to be > Time.current.to_i
   end
 end
