@@ -42,7 +42,7 @@ class MediaAnalysis::AnalyzeService
   private
 
   def analysed_kind?
-    attachment.message&.incoming? && kind.present? && setting&.media_types&.include?(kind) || false
+    (attachment.message&.incoming? && kind.present? && setting&.media_types&.include?(kind)) || false
   end
 
   def fits?
