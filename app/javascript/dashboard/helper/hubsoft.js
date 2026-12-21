@@ -20,8 +20,11 @@ export const SELECTED_SERVICE_ATTRIBUTE = 'hubsoft_servico_id';
 
 // "Rua A, 161 - Centro": services are told apart by their address; the plan name only
 // when HubSoft has no address for the service
-export const serviceOptionLabel = service =>
-  service.address_short || service.address || service.plan || '';
+// The service id first, as the team quotes it to HubSoft, then where it is
+export const serviceOptionLabel = service => {
+  const place = service.address_short || service.address || service.plan || '';
+  return service.id ? `${service.id} · ${place}` : place;
+};
 
 const currency = new Intl.NumberFormat('pt-BR', {
   style: 'currency',

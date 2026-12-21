@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "HUBSOFT_SERVICE_ID": {
+        "TITLE": "ID do serviço na escolha do serviço",
+        "TEXT": "No painel Financeiro, a lista de serviços do cliente mostra o ID do serviço no HubSoft antes do endereço, para diferenciar serviços no mesmo endereço e localizar mais rápido no HubSoft."
+      },
       "AI_INVOICE_ORDER": {
         "TITLE": "Fatura chega na ordem, e a pergunta da IA vem por último",
         "TEXT": "Na 2ª via, o resumo, o PDF, o QR Code e o botão do PIX agora saem um depois do outro: cada um só vai depois que o anterior foi enviado, com o intervalo entre balões das Regras gerais. A mensagem da IA (\"Posso ajudar com mais alguma coisa?\") só sai depois de tudo enviado."

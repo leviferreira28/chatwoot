@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "HUBSOFT_SERVICE_ID": {
+        "TITLE": "Service ID in the service choice",
+        "TEXT": "In the Financial panel, the customer's service list shows the HubSoft service ID before the address, to tell apart services at the same address and find them faster in HubSoft."
+      },
       "AI_INVOICE_ORDER": {
         "TITLE": "Invoice arrives in order, and the AI's question comes last",
         "TEXT": "For a duplicate invoice, the summary, PDF, QR code and PIX button now go one after the other: each is sent only after the previous one, with the balloon pause of the General rules. The AI's message (\"Anything else?\") only goes after everything was sent."
