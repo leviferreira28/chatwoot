@@ -42,6 +42,7 @@ RSpec.describe AiAgents::Turn do
   end
 
   before do
+    stub_const('AiAgents::ModelCall::RETRY_PAUSE_SECONDS', 0)
     session.start!(katia)
     customer_says('oi, minha internet caiu')
   end
@@ -65,6 +66,17 @@ RSpec.describe AiAgents::Turn do
     run_turn
 
     expect(ai_replies).to eq(['Respondi pela reserva.'])
+  end
+
+  it 'tries the main model again after a passing failure, before the fallback' do
+    stub_request(:post, openai).to_return({ status: 503, headers: json, body: { error: { message: 'busy' } }.to_json },
+                                          answer_with(acao: 'responder', resposta: 'Respondi no segundo pedido.'))
+    backup = stub_request(:post, deepseek)
+
+    run_turn
+
+    expect(ai_replies).to eq(['Respondi no segundo pedido.'])
+    expect(backup).not_to have_been_made
   end
 
   it 'hands over to people when every model fails' do

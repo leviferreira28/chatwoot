@@ -4,10 +4,11 @@
 #
 # Nothing is kept on OpenAI's side (store: false): the reasoning comes back encrypted and
 # goes with the next round of the same turn, so the model keeps its line of thought between
-# tool calls. Messages use Assistant::LlmClient's shape; an assistant message may carry the
+# tool calls. The cache key groups the requests of one agent, whose long prompt OpenAI then
+# reads from its cache (cheaper and faster). Messages use Assistant::LlmClient's shape; an assistant message may carry the
 # raw output items of its round (provider_items), sent back as they came.
 class Assistant::OpenaiResponses
-  pattr_initialize [:credential!, :model!, :reasoning_effort!]
+  pattr_initialize [:credential!, :model!, :reasoning_effort!, { cache_key: nil }]
 
   # { text:, tool_calls: [{ id:, name:, arguments: }], provider_items: }
   def chat(system:, messages:, tools:, post:)
@@ -25,7 +26,8 @@ class Assistant::OpenaiResponses
 
   def body(system, messages, tools)
     body = { model: model, instructions: system, input: messages.flat_map { |message| input_items(message) },
-             reasoning: { effort: reasoning_effort }, store: false, include: ['reasoning.encrypted_content'] }
+             reasoning: { effort: reasoning_effort }, store: false, include: ['reasoning.encrypted_content'],
+             prompt_cache_key: cache_key }.compact
     return body if tools.empty?
 
     body.merge(tools: tools.map { |tool| strict_tool(tool) }, tool_choice: 'auto')

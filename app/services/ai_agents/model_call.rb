@@ -1,12 +1,18 @@
 # Asks the agent's AI for one turn, running the tools it calls (up to MAX_STEPS rounds), and
 # returns its final text. A failing model hands the same turn to the next one of the agent's
-# order (main, then each fallback); when every one fails it raises AllFailed.
+# order (main, then each fallback); when every one fails it raises AllFailed. A passing failure
+# (rate limit, the service down for a moment, a timeout) is tried again on the same model
+# first, so a turn doesn't switch models for a hiccup.
 #
 # escalar() is the engine's own tool: it keeps the summary for the team and tells the model
 # to answer with acao "escalar".
 class AiAgents::ModelCall
   MAX_STEPS = 6
   MAX_TOOL_ANSWER = 8000
+  SAME_MODEL_RETRIES = 2
+  RETRY_PAUSE_SECONDS = 1
+  # 429 and 5xx answers, and network errors (no HTTP status in the message)
+  PASSING_FAILURE = /\A(429|5\d\d):|\A\D/
   ESCALATE_TOOL = {
     name: 'escalar',
     description: 'Passa o atendimento para a equipe humana. Chame antes de responder com acao "escalar". ' \
@@ -42,8 +48,7 @@ class AiAgents::ModelCall
   def ask(history)
     errors = []
     attempts.each do |credential, model|
-      client = Assistant::LlmClient.new(credential: credential, model: model, reasoning_effort: agent.reasoning_effort)
-      answer = client.chat(system: system, messages: history, tools: tools)
+      answer = ask_model(credential, model, history)
       @model_used = model
       return answer
     rescue Credentials::ChatCompletion::Error => e
@@ -51,6 +56,18 @@ class AiAgents::ModelCall
       @failures << errors.last
     end
     raise AllFailed, errors.join(' | ').presence || 'no model'
+  end
+
+  def ask_model(credential, model, history, retries = SAME_MODEL_RETRIES)
+    client = Assistant::LlmClient.new(credential: credential, model: model, reasoning_effort: agent.reasoning_effort,
+                                      cache_key: "kzchat-agent-#{agent.id}")
+    client.chat(system: system, messages: history, tools: tools)
+  rescue Credentials::ChatCompletion::Error => e
+    raise unless retries.positive? && e.message.match?(PASSING_FAILURE)
+
+    @failures << "#{model}: #{e.message}"
+    sleep(RETRY_PAUSE_SECONDS)
+    ask_model(credential, model, history, retries - 1)
   end
 
   def attempts

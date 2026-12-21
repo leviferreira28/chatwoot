@@ -21,7 +21,7 @@
       },
       "AI_REASONING": {
         "TITLE": "AI agents reason before answering, as in n8n",
-        "TEXT": "With OpenAI models, AI agents now use the same setup as n8n: Responses API, tools in strict mode and reasoning before answering. The reasoning level (none, low, medium or high) is in Choose model, and the default is low. Reasoning used to be off, which made decisions such as asking, transferring or escalating less stable. Each AI turn's log now also keeps the tools called, the escalation summary and the models that failed before the one that answered."
+        "TEXT": "With OpenAI models, AI agents now use the same setup as n8n: Responses API, tools in strict mode and reasoning before answering. The reasoning level (none, low, medium or high) is in Choose model, and the default is low. Reasoning used to be off, which made decisions such as asking, transferring or escalating less stable. Each AI turn's log now also keeps the tools called, the escalation summary and the models that failed before the one that answered. A passing failure of the main model (instability or rate limit) is tried again, up to twice, before moving to the fallback, and each agent's prompt uses OpenAI's cache, which makes answers cheaper and faster."
       },
       "AI_TRANSFER_DUPLICATE_FIX": {
         "TITLE": "AI hands to the right agent, no repeated message",
