@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KAIO_REPORT_VS_SYSTEM": {
+        "TITLE": "Kaio compares what the customer shows with the system",
+        "TEXT": "In Kaio's ready-made template (support), when the customer's photo, video or report contradicts the diagnosis (e.g. red light in the video, but the connection shows online for days), he neither concludes nor escalates from the media: he asks whether the problem is at the contract's address and happening now. Another address goes back to Katia to switch the contract; the same one follows the normal flow. To apply it, recreate Kaio from the ready-made templates or copy the new base."
+      },
       "AI_FEATURE_RESERVE": {
         "TITLE": "Reserve for the assistant and AI features",
         "TEXT": "In Artificial intelligence › Assistant and features, each item (assistant, write template with AI and media analysis) now has a reserve: another credential and model that take over by themselves when the main one fails. When the main one fails, administrators get an e-mail (at most one every 6 hours per item) and the warning shows on the item until the next save."

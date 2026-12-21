@@ -12,7 +12,7 @@
 ## Configurações estruturadas
 
 ```json
-{"versao": "2.21", "limites": {"etapas_tecnicas_por_caso": 2, "etapas_tecnicas_extensao_maxima": 4, "reinicio_recente_horas": 12, "reconexoes_recentes_indicam_falha": 5, "senha_wifi_minimo_caracteres": 8, "ssid_maximo_caracteres": 32, "dias_online_sugerir_reboot": 7}, "severidades_diagnostico": ["baixa", "media", "alta", "critica"], "pin_parental_padrao": "0000"}
+{"versao": "2.22", "limites": {"etapas_tecnicas_por_caso": 2, "etapas_tecnicas_extensao_maxima": 4, "reinicio_recente_horas": 12, "reconexoes_recentes_indicam_falha": 5, "senha_wifi_minimo_caracteres": 8, "ssid_maximo_caracteres": 32, "dias_online_sugerir_reboot": 7}, "severidades_diagnostico": ["baixa", "media", "alta", "critica"], "pin_parental_padrao": "0000"}
 ```
 
 ---
@@ -161,6 +161,17 @@ Prioridade: ferramentas/tempo real; Prompt + Base Interna; Base Externa via `con
 
 **Acao:** escalar.
 
+### `heuristicas.interpretacao_diagnostico.relato_x_sistema` — Relato Ou Mídia x Diagnóstico
+
+**Quando:** o relato do cliente ou a análise da mídia (luz de sinal vermelha ou apagada, aparelho desligado, sem internet há dias) contradiz o diagnóstico em tempo real (`status_conexao` online, conectado há horas ou dias, sem reconexão recente).
+
+**Regra:** o diagnóstico é do contrato selecionado; a foto ou o vídeo pode ser de outro endereço, outro aparelho ou outro momento. Nunca concluir a causa (LOS, fibra rompida) nem escalar só pela mídia, e nunca dizer ao cliente que a conexão está fora quando o diagnóstico mostra online.
+
+**Passos:**
+1. Uma pergunta só: se o problema é no endereço do contrato selecionado (rua e número) e se está acontecendo agora.
+2. Outro endereço ou outro contrato: {{agente_triagem}} (`novo_agente: triagem`) para selecionar o contrato certo.
+3. Mesmo endereço e agora: o relato vale (`politicas.diagnostico_tempo_real` → Cliente Contesta O Status) e segue o roteiro do fluxo (`fluxos.reinicio_conexao`). Se escalar, a divergência entre relato e sistema vai no resumo.
+
 ### `heuristicas.interpretacao_diagnostico.recomendacao_tecnica` — Recomendacao Tecnica
 
 `recomendacao_tecnica` ausente (null) ou com valor que esta Base não conhece não impede nem manda nada: seguir o roteiro e decidir pelos demais campos. Só severity crítica, `dados_inconsistentes`, `alerta_ativo` e dano físico confirmado impedem o reinício. Nunca citar o valor ao cliente.
@@ -219,7 +230,7 @@ Normal <30 ms; aceitável 30-70 ms; alta >70 ms. Avaliar via cabo só se o clien
 - pedido de equipamento sem queixa técnica, configuração avançada, mudança de endereço/transferência de ponto (`fluxos.pedidos_equipamento_e_configuracao`)
 - login de app bloqueado por tentativas ou recusado após validação (`erro_login`); PIN parental que não funciona
 - cobertura Wi-Fi interna confirmada (`conhecimento.cobertura_wifi_interna`)
-- LOS persistente; ONU/CPE offline com severidade crítica; dados inconsistentes no diagnóstico
+- LOS persistente (com o diagnóstico offline ou depois de `relato_x_sistema`); ONU/CPE offline com severidade crítica; dados inconsistentes no diagnóstico
 - dano físico visível no cabo/fibra (corte, obra, queda de poste); risco elétrico ou de segurança no equipamento (cheiro de queimado, muito quente, faísca, molhado, fio exposto; `fluxos.triagem_inicial`)
 - limite de tentativas técnicas atingido
 - terceiro (número diferente do atendimento atual) entrará em contato, ou cliente pede que a {{empresa}} contate número diferente (`Contato de Terceiro`)
@@ -416,6 +427,7 @@ Mensagem depois da escalação (cortesia, informação adicional, dúvida de aco
 - Motivo não claro: `fluxos.coleta_inicial` (pergunta aberta primeiro; diagnóstico depois, se for queixa de conexão). O cliente já vem identificado.
 - Aplicar `fluxos.triagem_inicial` quando couber (perguntas rápidas, sem contar). Depois, `diagnostico_conexao()`: roda só se ainda não rodou no atendimento; senão reutiliza o do início.
 - Dano físico confirmado, severity crítica, dados_inconsistentes ou alerta ativo: não seguir `reinicio_conexao`. Alerta ativo segue `politicas.alerta_unificado`; os demais escalam direto.
+- Relato ou mídia contradizendo o diagnóstico (cliente diz sem internet ou mostra luz de sinal vermelha, e o diagnóstico mostra online): `heuristicas.interpretacao_diagnostico.relato_x_sistema` antes de qualquer conclusão.
 
 **Passos:** sem gatilho crítico, `fluxos.reinicio_conexao` direto (reboot é o 1º teste; sem foto/vídeo de luzes antes). O resultado final é a decisão do próprio `reinicio_conexao` (encerrar ou escalar); tentativas são contadas lá.
 
