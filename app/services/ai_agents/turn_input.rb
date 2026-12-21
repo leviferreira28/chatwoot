@@ -74,14 +74,16 @@ class AiAgents::TurnInput
   end
 
   def attachment_text(file)
-    if file.audio?
-      transcription = file.meta&.dig('transcribed_text')
-      return transcription.present? ? "[áudio] #{transcription}" : '[áudio sem transcrição]'
-    end
+    return audio_text(file) if file.audio?
     return location_text(file) if file.location?
     return '[figurinha]' if file.file&.content_type == 'image/webp'
 
     file.image? ? '[imagem]' : "[#{file.file_type}]"
+  end
+
+  def audio_text(file)
+    transcription = file.meta&.dig('transcribed_text')
+    transcription.present? ? "[áudio] #{transcription}" : '[áudio sem transcrição]'
   end
 
   # The coordinates the location tools need, and the place name when WhatsApp sends one
