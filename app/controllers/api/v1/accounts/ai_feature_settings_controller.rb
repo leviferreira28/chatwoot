@@ -25,8 +25,8 @@ class Api::V1::Accounts::AiFeatureSettingsController < Api::V1::Accounts::BaseCo
   private
 
   def setting_attributes(setting)
-    attributes = params.require(:ai_feature_setting).permit(:credential_id, :model, :instructions, :assistant_name,
-                                                             disabled_tools: [], media_types: [])
+    attributes = params.require(:ai_feature_setting)
+                       .permit(:credential_id, :model, :instructions, :assistant_name, disabled_tools: [], media_types: [])
     extra = { 'disabled_tools' => attributes.delete(:disabled_tools), 'assistant_name' => attributes.delete(:assistant_name),
               'media_types' => attributes.delete(:media_types) }.compact
     attributes[:settings] = setting.settings.merge(extra) if extra.any?

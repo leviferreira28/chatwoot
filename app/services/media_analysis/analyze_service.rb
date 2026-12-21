@@ -17,6 +17,14 @@ class MediaAnalysis::AnalyzeService
     'pdf' if attachment.file? && attachment.file.attached? && attachment.file.content_type == 'application/pdf'
   end
 
+  # Right after the file is saved, when the account analyses media
+  def self.enqueue(attachment)
+    return unless attachment.image? || attachment.video? || attachment.file?
+    return unless attachment.account&.ai_feature_settings&.exists?(feature: AiFeatureSetting::MEDIA_FEATURE)
+
+    MediaAnalysis::AnalyzeJob.perform_later(attachment.id)
+  end
+
   def perform
     return unless pending?
 
@@ -28,14 +36,18 @@ class MediaAnalysis::AnalyzeService
 
   # A customer file the account analyses that has no description yet
   def pending?
-    message = attachment.message
-    return false unless message&.incoming? && kind && setting&.media_types&.include?(kind)
-
-    attachment.file.attached? && attachment.file.blob.byte_size <= MediaAnalysis::GeminiClient::MAX_FILE_SIZE &&
-      attachment.meta&.dig('ai_description').blank?
+    analysed_kind? && fits? && attachment.meta&.dig('ai_description').blank?
   end
 
   private
+
+  def analysed_kind?
+    attachment.message&.incoming? && kind.present? && setting&.media_types&.include?(kind) || false
+  end
+
+  def fits?
+    attachment.file.attached? && attachment.file.blob.byte_size <= MediaAnalysis::GeminiClient::MAX_FILE_SIZE
+  end
 
   def kind
     @kind ||= self.class.kind_of(attachment)

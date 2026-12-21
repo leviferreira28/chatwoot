@@ -45,8 +45,7 @@ class Attachment < ApplicationRecord
   validate :acceptable_file
   validate :file_blob_within_account, if: -> { attachment_changes['file']&.attachable.is_a?(String) }
   validates :external_url, length: { maximum: Limits::URL_LENGTH_LIMIT }
-  after_create_commit :enqueue_groq_transcription
-  after_create_commit :enqueue_media_analysis
+  after_create_commit :enqueue_ai_jobs
   enum :file_type, { image: 0, audio: 1, video: 2, file: 3, location: 4, fallback: 5, share: 6, story_mention: 7,
                      contact: 8, ig_reel: 9, ig_post: 10, ig_story: 11, embed: 12 }
 
@@ -85,24 +84,14 @@ class Attachment < ApplicationRecord
   private
 
   # The commit can run twice for one new attachment (the conversation autosaves the
-  # message again), so one job per attachment instance
-  def enqueue_groq_transcription
-    return unless audio?
-    return if @groq_transcription_enqueued
-    return unless account&.transcription_setting&.enabled?
+  # message again), so the jobs once per attachment instance: an audio's transcription and
+  # an image, PDF or video's media analysis (MediaAnalysis::AnalyzeService)
+  def enqueue_ai_jobs
+    return if @ai_jobs_enqueued
 
-    @groq_transcription_enqueued = true
-    AudioTranscriptions::TranscribeJob.perform_later(id)
-  end
-
-  # A customer's image, PDF or video, when the account turned media analysis on (Settings › IA)
-  def enqueue_media_analysis
-    return unless image? || video? || file?
-    return if @media_analysis_enqueued
-    return unless account&.ai_feature_settings&.exists?(feature: AiFeatureSetting::MEDIA_FEATURE)
-
-    @media_analysis_enqueued = true
-    MediaAnalysis::AnalyzeJob.perform_later(id)
+    @ai_jobs_enqueued = true
+    AudioTranscriptions::TranscribeJob.perform_later(id) if audio? && account&.transcription_setting&.enabled?
+    MediaAnalysis::AnalyzeService.enqueue(self)
   end
 
   def metadata_for_file_type
