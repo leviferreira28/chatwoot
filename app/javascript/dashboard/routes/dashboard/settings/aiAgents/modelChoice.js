@@ -2,6 +2,10 @@
 // Labels come from the model names, as the services don't say which model is fast or smart.
 
 export const MAX_FALLBACKS = 3;
+// How much an OpenAI model thinks before answering; low is what the n8n agents used
+export const REASONING_EFFORTS = ['none', 'low', 'medium', 'high'];
+export const DEFAULT_REASONING_EFFORT = 'low';
+export const usesReasoning = credential => credential?.provider === 'openai';
 // Models chosen for conversation with tools, at a fair price
 export const RECOMMENDED_MODELS = ['gemini-3.8-flash', 'deepseek-chat'];
 

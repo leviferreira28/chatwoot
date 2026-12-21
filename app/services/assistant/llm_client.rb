@@ -1,7 +1,8 @@
 # One turn of the agent's assistant with tools: sends the conversation so far and the tool
 # definitions, and returns the text and the tool calls the model asked for. OpenAI, Groq and
 # OpenAI-compatible services use chat completions with function tools; Anthropic its
-# messages API with tool_use blocks.
+# messages API with tool_use blocks. An OpenAI model given a reasoning effort (the AI agents)
+# goes through the Responses API instead (Assistant::OpenaiResponses).
 #
 # Messages: { role: 'user'|'assistant', content:, tool_calls: [{ id:, name:, arguments: }] }
 # and { role: 'tool', tool_call_id:, content: }.
@@ -13,10 +14,12 @@ class Assistant::LlmClient
   REASONING_OFF_HINT = 'reasoning_effort'.freeze
   REASONING_OFF_CACHE = 'assistant:reasoning_off:%<endpoint>s:%<model>s'.freeze
 
-  pattr_initialize [:credential!, :model!]
+  pattr_initialize [:credential!, :model!, { reasoning_effort: nil }]
 
   # { text:, tool_calls: [{ id:, name:, arguments: }] }
   def chat(system:, messages:, tools:)
+    return responses_api.chat(system: system, messages: messages, tools: tools, post: method(:post)) if responses_api?
+
     anthropic? ? ask_anthropic(system, messages, tools) : ask_openai_style(system, messages, tools)
   rescue HTTParty::Error, Net::OpenTimeout, Net::ReadTimeout, SocketError, Errno::ECONNREFUSED => e
     raise Credentials::ChatCompletion::Error, e.message
@@ -26,6 +29,14 @@ class Assistant::LlmClient
 
   def anthropic?
     credential.provider == 'anthropic'
+  end
+
+  def responses_api?
+    reasoning_effort.present? && credential.provider == 'openai'
+  end
+
+  def responses_api
+    Assistant::OpenaiResponses.new(credential: credential, model: model, reasoning_effort: reasoning_effort)
   end
 
   def ask_openai_style(system, messages, tools)

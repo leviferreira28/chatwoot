@@ -27,7 +27,7 @@ class AiAgents::ModelCall
       answer = ask(history)
       return answer[:text] if answer[:tool_calls].empty?
 
-      history << { role: 'assistant', content: answer[:text], tool_calls: answer[:tool_calls] }
+      history << { role: 'assistant', content: answer[:text], tool_calls: answer[:tool_calls], provider_items: answer[:provider_items] }
       answer[:tool_calls].each { |call| history << { role: 'tool', tool_call_id: call[:id], content: run(call) } }
     end
     raise AllFailed, 'too many tool rounds'
@@ -39,7 +39,8 @@ class AiAgents::ModelCall
   def ask(history)
     errors = []
     attempts.each do |credential, model|
-      answer = Assistant::LlmClient.new(credential: credential, model: model).chat(system: system, messages: history, tools: tools)
+      client = Assistant::LlmClient.new(credential: credential, model: model, reasoning_effort: agent.reasoning_effort)
+      answer = client.chat(system: system, messages: history, tools: tools)
       @model_used = model
       return answer
     rescue Credentials::ChatCompletion::Error => e

@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_REASONING": {
+        "TITLE": "AI agents reason before answering, as in n8n",
+        "TEXT": "With OpenAI models, AI agents now use the same setup as n8n: Responses API, tools in strict mode and reasoning before answering. The reasoning level (none, low, medium or high) is in Choose model, and the default is low. Reasoning used to be off, which made decisions such as asking, transferring or escalating less stable."
+      },
       "AI_TRANSFER_DUPLICATE_FIX": {
         "TITLE": "AI hands to the right agent, no repeated message",
         "TEXT": "When the subject belongs to another AI agent (e.g. a new installation for Júlia), the AI now transfers to it instead of handing over to the team. Automatic messages, such as the out-of-hours notice, are now confirmed on the linked connection: no longer resent by the official API nor shown twice."

@@ -157,7 +157,16 @@
       "FALLBACK": "Reserva",
       "NONE": "Nenhum modelo escolhido.",
       "CHOOSE": "Escolher modelo",
-      "CHANGE": "Trocar modelo"
+      "CHANGE": "Trocar modelo",
+      "REASONING_LABEL": "Raciocínio antes de responder",
+      "REASONING_HINT": "Só nos modelos da OpenAI. Baixo é o que os agentes do n8n usavam: pensa um pouco antes de decidir (perguntar, transferir ou escalar). Mais raciocínio deixa a resposta mais lenta e mais cara.",
+      "REASONING_SUMMARY": "Raciocínio: {level}",
+      "REASONING": {
+        "none": "Nenhum",
+        "low": "Baixo",
+        "medium": "Médio",
+        "high": "Alto"
+      }
     },
     "EDIT_TITLE": "Editar agente: {name}",
     "INBOX": {

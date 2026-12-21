@@ -5,16 +5,20 @@ import CredentialsAPI from 'dashboard/api/credentials';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import {
+  DEFAULT_REASONING_EFFORT,
   MAX_FALLBACKS,
+  REASONING_EFFORTS,
   sortModels,
   startingModel,
   suggestFallbacks,
   tagsOf,
+  usesReasoning,
 } from './modelChoice';
 
 // "Escolher modelo": the AI model an agent answers with, step by step. Service (one of the
 // AI credentials) → model (the key's own list, labelled) → fallbacks (suggested from
-// another service) → the final order, with a short test message to each model.
+// another service) → the final order, with a short test message to each model. An OpenAI
+// model also gets how much it reasons before answering.
 const props = defineProps({
   credentials: { type: Array, required: true },
 });
@@ -30,7 +34,12 @@ const TAG_CLASSES = {
 
 const dialogRef = ref(null);
 const step = ref('provider');
-const draft = ref({ credential_id: '', model: '', fallbacks: [] });
+const draft = ref({
+  credential_id: '',
+  model: '',
+  reasoning_effort: DEFAULT_REASONING_EFFORT,
+  fallbacks: [],
+});
 const search = ref('');
 // The models of each credential, loaded once each: { id: { list, error } }
 const modelsByCredential = ref({});
@@ -62,6 +71,7 @@ const open = current => {
   draft.value = {
     credential_id: current.credential_id || '',
     model: current.model || '',
+    reasoning_effort: current.reasoning_effort || DEFAULT_REASONING_EFFORT,
     fallbacks: current.fallbacks.map(item => ({ ...item })),
   };
   step.value = draft.value.credential_id ? 'model' : 'provider';
@@ -94,6 +104,10 @@ const typedModel = computed(() => {
     ? term
     : '';
 });
+const showsReasoning = computed(() =>
+  usesReasoning(credentialOf(draft.value.credential_id))
+);
+
 const modelsState = computed(
   () => modelsByCredential.value[draft.value.credential_id] || {}
 );
@@ -139,7 +153,10 @@ const attempts = computed(() =>
 const testOne = async (attempt, index) => {
   const startedAt = Date.now();
   try {
-    const { data } = await AiAgentsAPI.testModel(attempt);
+    const { data } = await AiAgentsAPI.testModel({
+      ...attempt,
+      reasoning_effort: draft.value.reasoning_effort,
+    });
     results.value[index] = {
       state: data.ok ? 'ok' : 'fail',
       ms: Date.now() - startedAt,
@@ -186,6 +203,7 @@ const apply = () => {
   emit('apply', {
     credential_id: draft.value.credential_id,
     model: draft.value.model,
+    reasoning_effort: draft.value.reasoning_effort,
     fallbacks: draft.value.fallbacks.filter(
       item => item.credential_id && item.model
     ),
@@ -355,6 +373,30 @@ defineExpose({ open });
         <span class="text-label-small text-n-slate-11">
           {{ $t('AI_AGENTS.MODEL_WIZARD.TAGS_HINT') }}
         </span>
+        <div v-if="showsReasoning" class="flex flex-col gap-2 pt-1">
+          <span class="text-label text-n-slate-12">
+            {{ $t('AI_AGENTS.MODEL_WIZARD.REASONING_LABEL') }}
+          </span>
+          <div class="flex flex-wrap gap-1 p-1 rounded-lg bg-n-alpha-1 w-fit">
+            <button
+              v-for="effort in REASONING_EFFORTS"
+              :key="effort"
+              type="button"
+              class="px-3 py-1 rounded-md text-label"
+              :class="
+                effort === draft.reasoning_effort
+                  ? 'bg-n-solid-1 text-n-slate-12 shadow-sm'
+                  : 'text-n-slate-11 hover:text-n-slate-12'
+              "
+              @click="draft.reasoning_effort = effort"
+            >
+              {{ $t(`AI_AGENTS.MODEL_WIZARD.REASONING.${effort}`) }}
+            </button>
+          </div>
+          <span class="text-label-small text-n-slate-11">
+            {{ $t('AI_AGENTS.MODEL_WIZARD.REASONING_HINT') }}
+          </span>
+        </div>
       </div>
 
       <div v-else-if="step === 'fallbacks'" class="flex flex-col gap-3">

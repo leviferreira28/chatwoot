@@ -157,7 +157,16 @@
       "FALLBACK": "Fallback",
       "NONE": "No model chosen.",
       "CHOOSE": "Choose model",
-      "CHANGE": "Change model"
+      "CHANGE": "Change model",
+      "REASONING_LABEL": "Reasoning before answering",
+      "REASONING_HINT": "OpenAI models only. Low is what the n8n agents used: it thinks a little before deciding (ask, transfer or escalate). More reasoning makes the answer slower and costlier.",
+      "REASONING_SUMMARY": "Reasoning: {level}",
+      "REASONING": {
+        "none": "None",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High"
+      }
     },
     "EDIT_TITLE": "Edit agent: {name}",
     "INBOX": {

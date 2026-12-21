@@ -5,6 +5,7 @@ import Button from 'dashboard/components-next/button/Button.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
 import { sectionsFor } from '../agentTools/toolGroups';
 import ModelWizard from './ModelWizard.vue';
+import { DEFAULT_REASONING_EFFORT, usesReasoning } from './modelChoice';
 import { channelIdsOf } from './channelChoice';
 
 const omit = (object, key) => {
@@ -72,6 +73,7 @@ watch(
         : props.tools.map(tool => tool.name),
       credential_id: agent.credential_id || '',
       model: agent.model || '',
+      reasoning_effort: agent.reasoning_effort || DEFAULT_REASONING_EFFORT,
       fallbacks: (agent.fallbacks || []).map(item => ({ ...item })),
       default_reason_id: agent.default_reason_id || '',
       active: agent.active !== false,
@@ -125,8 +127,8 @@ const toggleSection = section => {
     : [...new Set([...form.value.tools, ...names])];
 };
 
-const credentialName = id =>
-  props.credentials.find(item => item.id === id)?.name || '';
+const credentialOf = id => props.credentials.find(item => item.id === id);
+const credentialName = id => credentialOf(id)?.name || '';
 // The order the agent tries: the main model, then each fallback
 const modelOrder = computed(() =>
   [
@@ -392,6 +394,18 @@ const hasAgentsVariable = computed(() =>
             </span>
             <span class="font-mono text-sm text-n-slate-11">
               {{ item.model }}
+            </span>
+            <span
+              v-if="usesReasoning(credentialOf(item.credential_id))"
+              class="px-1.5 rounded bg-n-iris-3 text-n-iris-11 text-label-small"
+            >
+              {{
+                $t('AI_AGENTS.MODEL_WIZARD.REASONING_SUMMARY', {
+                  level: $t(
+                    `AI_AGENTS.MODEL_WIZARD.REASONING.${form.reasoning_effort}`
+                  ),
+                })
+              }}
             </span>
             <span class="text-label-small text-n-slate-11">
               {{

@@ -2,7 +2,8 @@
 # agent that takes the first message) and the preview of the prompt an agent would receive,
 # built from the form as it is, saved or not.
 class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
-  FIELDS = [:name, :role, :handoff_description, :prompt, :internal_base, :credential_id, :model, :default_reason_id, :active,
+  FIELDS = [:name, :role, :handoff_description, :prompt, :internal_base, :credential_id, :model, :reasoning_effort,
+            :default_reason_id, :active,
             { tools: [], fallbacks: [:credential_id, :model] }].freeze
   TEST_PROMPT = 'Responda apenas: ok'.freeze
 
@@ -43,7 +44,8 @@ class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
   # model the service doesn't have before customers do
   def test_model
     credential = Credential.available_to(Current.account).ai.find(params.require(:credential_id))
-    Assistant::LlmClient.new(credential: credential, model: params.require(:model))
+    effort = params[:reasoning_effort].presence_in(AiAgent::REASONING_EFFORTS)
+    Assistant::LlmClient.new(credential: credential, model: params.require(:model), reasoning_effort: effort)
                         .chat(system: TEST_PROMPT, messages: [{ role: 'user', content: 'oi' }], tools: [])
     render json: { ok: true }
   rescue Credentials::ChatCompletion::Error => e
@@ -78,7 +80,7 @@ class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
   end
 
   def present(agent)
-    agent.slice(:id, :name, :role, :handoff_description, :prompt, :internal_base, :tools, :credential_id, :model, :fallbacks,
+    agent.slice(:id, :name, :role, :handoff_description, :prompt, :internal_base, :tools, :credential_id, :model, :reasoning_effort, :fallbacks,
                 :default_reason_id, :active, :updated_at)
          .merge(credential_name: agent.credential&.name, channel_count: agent.ai_agent_inboxes.size)
   end

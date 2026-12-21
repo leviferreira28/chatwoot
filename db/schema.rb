@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_19_230012) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_21_000512) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -367,6 +367,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_19_230012) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.jsonb "fallbacks", default: [], null: false
+    t.string "reasoning_effort", default: "low", null: false
     t.index ["account_id", "name"], name: "index_ai_agents_on_account_id_and_name", unique: true
     t.index ["credential_id"], name: "index_ai_agents_on_credential_id"
     t.index ["default_reason_id"], name: "index_ai_agents_on_default_reason_id"

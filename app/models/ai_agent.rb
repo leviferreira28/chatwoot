@@ -10,6 +10,7 @@
 #  model               :string
 #  name                :string           not null
 #  prompt              :text             default(""), not null
+#  reasoning_effort    :string           default("low"), not null
 #  role                :string           not null
 #  tools               :string           default([]), not null, is an Array
 #  created_at          :datetime         not null
@@ -38,6 +39,8 @@ class AiAgent < ApplicationRecord
   MAX_PROMPT = 100_000
   MAX_INTERNAL_BASE = 150_000
   MAX_FALLBACKS = 3
+  # How much an OpenAI model thinks before answering; the other providers ignore it
+  REASONING_EFFORTS = %w[none low medium high].freeze
 
   belongs_to :account
   belongs_to :credential, optional: true
@@ -52,6 +55,7 @@ class AiAgent < ApplicationRecord
   validates :prompt, length: { maximum: MAX_PROMPT }
   validates :internal_base, length: { maximum: MAX_INTERNAL_BASE }
   validates :model, length: { maximum: 100 }
+  validates :reasoning_effort, inclusion: { in: REASONING_EFFORTS }
   validate :known_tools
   validate :credential_of_the_account
   validate :reason_of_the_account

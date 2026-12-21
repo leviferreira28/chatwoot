@@ -16,10 +16,11 @@ class AiAgentsAPI extends ApiClient {
   }
 
   // A short message to one model: { ok } or { ok: false, error }
-  testModel({ credential_id: credentialId, model }) {
+  testModel({ credential_id: credentialId, model, reasoning_effort: effort }) {
     return axios.post(`${this.url}/test_model`, {
       credential_id: credentialId,
       model,
+      reasoning_effort: effort,
     });
   }
 
