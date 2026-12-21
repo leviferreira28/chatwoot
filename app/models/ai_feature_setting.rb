@@ -18,7 +18,7 @@
 #  index_ai_feature_settings_on_credential_id            (credential_id)
 #
 
-# Which credential and model an account's AI feature uses (Settings › IA). Without one the
+# Which credential and model an account's AI feature uses (Inteligência artificial › Assistente e recursos). Without one the
 # feature stays off. Media analysis (customer images, PDFs and videos described for the AI
 # agents and the team) goes through Gemini, the one that reads all three.
 class AiFeatureSetting < ApplicationRecord
@@ -38,7 +38,7 @@ class AiFeatureSetting < ApplicationRecord
   validate :acceptable_assistant_name
   validate :media_through_gemini, if: -> { feature == MEDIA_FEATURE }
 
-  # The assistant's tools the administrator switched off (Settings › IA)
+  # The assistant's tools the administrator switched off (Inteligência artificial › Assistente e recursos)
   def disabled_tools
     Array(settings['disabled_tools'])
   end

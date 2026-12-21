@@ -17,7 +17,7 @@
     "ENTRIES": {
       "AI_MEDIA_ANALYSIS": {
         "TITLE": "Analysis of customers' images, PDFs and videos",
-        "TEXT": "In Settings › AI, the new Media analysis item uses a Gemini key to read the images, PDFs and videos customers send (receipts, documents, router lights, device labels). The description shows under the media in the conversation, as \"AI analysis\", and the AI agents get it in place of the file, waiting for the analysis before answering. Each kind of media can be turned on or off."
+        "TEXT": "In Artificial intelligence › Assistant and features, the new Media analysis item uses a Gemini key to read the images, PDFs and videos customers send (receipts, documents, router lights, device labels). The description shows under the media in the conversation, as \"AI analysis\", and the AI agents get it in place of the file, waiting for the analysis before answering. Each kind of media can be turned on or off."
       },
       "KNOWLEDGE_SITE_ASSISTANT": {
         "TITLE": "Knowledge base: read a whole site and items only for K-Zé",
@@ -41,7 +41,7 @@
       },
       "AI_LOCATION_HISTORY": {
         "TITLE": "AI gets the customer's location and reads more of the conversation",
-        "TEXT": "When the customer shares a location on WhatsApp, the AI gets the latitude, longitude and place name, so Júlia can check coverage by coordinates. In Tools › General rules you can set how many earlier messages the AI reads (default 50, was 20) and how long it waits for more messages before answering them together (default 8 seconds)."
+        "TEXT": "When the customer shares a location on WhatsApp, the AI gets the latitude, longitude and place name, so Júlia can check coverage by coordinates. In Artificial intelligence › Tools › General rules you can set how many earlier messages the AI reads (default 50, was 20) and how long it waits for more messages before answering them together (default 8 seconds)."
       },
       "AI_REASONING": {
         "TITLE": "AI agents reason before answering, as in n8n",

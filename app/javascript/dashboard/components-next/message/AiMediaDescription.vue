@@ -1,7 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue';
 
-// What the media analysis (Settings › IA) saw in a customer's image, PDF or video, under it
+// What the media analysis (Inteligência artificial › Assistente e recursos) saw in a customer's image, PDF or video, under it
 const props = defineProps({
   text: { type: String, required: true },
 });

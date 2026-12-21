@@ -1,5 +1,5 @@
 # Describes a file the customer sent (image, PDF or video) when the account turned media
-# analysis on (Settings › IA), with the instructions the n8n flows used. The text is kept in
+# analysis on (Inteligência artificial › Assistente e recursos), with the instructions the n8n flows used. The text is kept in
 # the attachment (meta "ai_description"): the conversation shows it under the file and the AI
 # agents read it in place of the file.
 class MediaAnalysis::AnalyzeService

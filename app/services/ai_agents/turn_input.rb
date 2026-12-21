@@ -3,7 +3,7 @@
 # blocks the system block describes (# Mensagem do cliente, # [nome_contato], # Agente atual,
 # # Data e Horário atual, # Contexto interno de handoff). Audio goes as its transcription,
 # a location as its coordinates, images, PDFs and videos with what the media analysis saw
-# in them (Settings › IA), other files as a short note.
+# in them (Inteligência artificial › Assistente e recursos), other files as a short note.
 class AiAgents::TurnInput
   MEDIA_LABELS = { 'image' => '[imagem]', 'pdf' => '[documento PDF]', 'video' => '[vídeo]' }.freeze
 
