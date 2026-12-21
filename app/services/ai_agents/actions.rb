@@ -3,13 +3,17 @@
 # (the new one answers the same message; after MAX_RETURNS returns it goes to people; an
 # unknown or same agent keeps the conversation, as in n8n), "escalar" hands over to the team
 # of the reason of service with a note for it, "encerrar" resolves the conversation. Moving
-# the conversation to the team or resolving it waits for the last balloon.
+# the conversation to the team or resolving it waits for the last balloon. Calling the
+# escalar() tool is the escalation, as in n8n (where the tool itself moved the ticket): the
+# conversation goes to the team even when the reply came with another action.
 class AiAgents::Actions
   pattr_initialize [:conversation!, :session!, :agent!, :decision!, :delivery!, { summary: nil }]
 
   # The agent that answers next in this turn, after a transfer; nil otherwise
   def perform
     return unstable(I18n.t('ai_agents.engine.anomalous_reply', size: decision.reply.length)) if decision.anomalous?
+
+    return escalate unless summary.nil?
 
     case decision.action
     when 'transferir' then transfer

@@ -105,6 +105,17 @@ RSpec.describe AiAgents::Turn do
     expect(saved_session.active).to be(false)
   end
 
+  it 'hands over to the team when the escalar tool was called, even if the reply came with another action' do
+    tool_call = { output: [{ type: 'function_call', call_id: 'c1', name: 'escalar', arguments: { resumo: 'planos sem dados' }.to_json }] }
+    stub_request(:post, openai).to_return({ status: 200, headers: json, body: tool_call.to_json },
+                                          answer_with(acao: 'responder', resposta: 'Vou confirmar com nossa equipe especializada.'))
+
+    run_turn
+
+    expect(saved_session.active).to be(false)
+    expect(conversation.messages.where(private: true).last.content).to include('planos sem dados')
+  end
+
   it "sends the team's out-of-office message when it escalates to a closed team" do
     team = create(:team, account: account, business_hours_enabled: true, business_hours: [], out_of_office_message: 'Voltamos às 8h.')
     account.service_reasons.create!(name: 'sem_conexao', description: 'Sem internet', team: team)

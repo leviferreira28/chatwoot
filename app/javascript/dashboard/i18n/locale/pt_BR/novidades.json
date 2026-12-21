@@ -17,7 +17,7 @@
     "ENTRIES": {
       "AI_HANDOFF_ONCE": {
         "TITLE": "Agente que recebe a transferência se apresenta uma vez só",
-        "TEXT": "Depois de receber uma transferência, o agente de IA (ex.: a Júlia) se apresentava de novo a cada mensagem. Agora o aviso de transferência vale só para a primeira resposta dele, como no n8n."
+        "TEXT": "Depois de receber uma transferência, o agente de IA (ex.: a Júlia) se apresentava de novo a cada mensagem. Agora o aviso de transferência vale só para a primeira resposta dele, como no n8n. E quando o agente chama a ferramenta de escalar, a conversa vai para a equipe mesmo que a resposta tenha vindo com outra ação (antes ela avisava que ia passar para a equipe e continuava na automação)."
       },
       "AI_LOCATION_HISTORY": {
         "TITLE": "IA recebe a localização do cliente e lê mais da conversa",

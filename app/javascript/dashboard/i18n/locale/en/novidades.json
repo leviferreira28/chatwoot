@@ -17,7 +17,7 @@
     "ENTRIES": {
       "AI_HANDOFF_ONCE": {
         "TITLE": "The agent that receives a transfer introduces itself once",
-        "TEXT": "After a transfer, the receiving AI agent (e.g. Júlia) introduced itself again on every message. The transfer notice now applies only to its first answer, as in n8n."
+        "TEXT": "After a transfer, the receiving AI agent (e.g. Júlia) introduced itself again on every message. The transfer notice now applies only to its first answer, as in n8n. And when the agent calls the escalation tool, the conversation goes to the team even if the reply came with another action (before, it said it would hand over and stayed in automation)."
       },
       "AI_LOCATION_HISTORY": {
         "TITLE": "AI gets the customer's location and reads more of the conversation",
