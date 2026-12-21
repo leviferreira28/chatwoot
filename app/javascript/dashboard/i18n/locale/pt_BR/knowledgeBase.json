@@ -73,7 +73,16 @@
     "SITE_GROUP_PAGES": "{count} página(s) · clique para abrir ou recolher",
     "SITE_REFRESH": "Ler o site de novo (atualiza todas as páginas)",
     "SITE_DELETE": "Remover o site inteiro",
-    "SITE_DELETE_CONFIRM": "Remover o site {url} da base, com as {count} página(s)? Não dá para desfazer."
+    "SITE_DELETE_CONFIRM": "Remover o site {url} da base, com as {count} página(s)? Não dá para desfazer.",
+    "GROUP_BY": "Agrupar por",
+    "GROUP_BY_OPTIONS": {
+      "site": "Site",
+      "role": "Função",
+      "category": "Categoria",
+      "group": "Agrupador"
+    },
+    "GROUP_NONE": "Sem valor",
+    "GROUP_ITEMS": "{count} item(ns) · clique para abrir ou recolher"
   },
   "MCP_SERVERS": {
     "SIDEBAR": "Servidores MCP",

@@ -263,32 +263,54 @@ const toggleOne = id => {
     : [...selectedIds.value, id];
 };
 
-// Pages read from the same site go together (group "site:<address>"), the rest one by one
+// How the list is grouped: by site (pages read from the same site; the rest one by one), or
+// every item by agent role, category or the "agrupador" field. Groups start collapsed.
 const SITE_PREFIX = 'site:';
+const GROUP_BY = ['site', 'role', 'category', 'group'];
+const groupBy = ref('site');
 const openSites = ref([]);
+
+const isSite = key => key.startsWith(SITE_PREFIX);
+
+// The groups an item goes in (an item for several roles is in each of them)
+const groupKeysOf = article => {
+  const group = article.group_name || '';
+  if (groupBy.value === 'site') return isSite(group) ? [group] : [];
+  if (groupBy.value === 'category') return [article.category || ''];
+  if (groupBy.value === 'group') return [group];
+  if (article.agent_mode === 'assistant') return ['assistant:'];
+  return article.agents.length ? article.agents : [''];
+};
+
+const groupLabel = key => {
+  if (isSite(key)) return key.slice(SITE_PREFIX.length);
+  if (key === 'assistant:') return t('KNOWLEDGE_BASE.AGENTS.MODES.assistant');
+  if (key) return key;
+  if (groupBy.value === 'role') return t('KNOWLEDGE_BASE.AGENTS.ALL');
+  return t('KNOWLEDGE_BASE.GROUP_NONE');
+};
 
 const siteGroups = computed(() => {
   const groups = {};
   filtered.value.forEach(article => {
-    const group = article.group_name || '';
-    if (!group.startsWith(SITE_PREFIX)) return;
-    groups[group] ||= {
-      group,
-      url: group.slice(SITE_PREFIX.length),
-      articles: [],
-    };
-    groups[group].articles.push(article);
+    groupKeysOf(article).forEach(key => {
+      groups[key] ||= { group: key, url: groupLabel(key), articles: [] };
+      groups[key].articles.push(article);
+    });
   });
-  return Object.values(groups).map(site => ({
-    ...site,
-    ids: site.articles.map(article => article.id),
-  }));
+  return Object.values(groups)
+    .sort((a, b) => a.url.localeCompare(b.url))
+    .map(site => ({
+      ...site,
+      isSite: isSite(site.group),
+      ids: site.articles.map(article => article.id),
+    }));
 });
 
 const looseArticles = computed(() =>
-  filtered.value.filter(
-    article => !(article.group_name || '').startsWith(SITE_PREFIX)
-  )
+  groupBy.value === 'site'
+    ? filtered.value.filter(article => !isSite(article.group_name || ''))
+    : []
 );
 
 const toggleOpen = group => {
@@ -399,12 +421,24 @@ onMounted(load);
         >
           {{ $t('KNOWLEDGE_BASE.CANNED_NOTE') }}
         </p>
-        <input
-          v-model="search"
-          type="search"
-          class="!mb-0"
-          :placeholder="$t('KNOWLEDGE_BASE.SEARCH')"
-        />
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            v-model="search"
+            type="search"
+            class="!mb-0 flex-1 min-w-[12rem]"
+            :placeholder="$t('KNOWLEDGE_BASE.SEARCH')"
+          />
+          <label
+            class="flex items-center gap-2 text-label-small text-n-slate-11"
+          >
+            {{ $t('KNOWLEDGE_BASE.GROUP_BY') }}
+            <select v-model="groupBy" class="!mb-0 !w-auto">
+              <option v-for="item in GROUP_BY" :key="item" :value="item">
+                {{ $t(`KNOWLEDGE_BASE.GROUP_BY_OPTIONS.${item}`) }}
+              </option>
+            </select>
+          </label>
+        </div>
         <div
           v-if="filtered.length"
           class="flex flex-wrap items-center gap-3 px-1 text-label-small text-n-slate-11"
@@ -461,7 +495,10 @@ onMounted(load);
                     : 'i-lucide-chevron-right'
                 "
               />
-              <span class="i-lucide-globe size-4 shrink-0 text-n-slate-11" />
+              <span
+                class="size-4 shrink-0 text-n-slate-11"
+                :class="site.isSite ? 'i-lucide-globe' : 'i-lucide-folder'"
+              />
               <span class="flex flex-col min-w-0">
                 <span
                   class="text-body-main font-medium text-n-slate-12 truncate"
@@ -470,14 +507,18 @@ onMounted(load);
                 </span>
                 <span class="text-label-small text-n-slate-11">
                   {{
-                    $t('KNOWLEDGE_BASE.SITE_GROUP_PAGES', {
-                      count: site.articles.length,
-                    })
+                    site.isSite
+                      ? $t('KNOWLEDGE_BASE.SITE_GROUP_PAGES', {
+                          count: site.articles.length,
+                        })
+                      : $t('KNOWLEDGE_BASE.GROUP_ITEMS', {
+                          count: site.articles.length,
+                        })
                   }}
                 </span>
               </span>
             </button>
-            <div class="flex gap-1 shrink-0">
+            <div v-if="site.isSite" class="flex gap-1 shrink-0">
               <Button
                 v-tooltip.top="$t('KNOWLEDGE_BASE.SITE_REFRESH')"
                 icon="i-lucide-refresh-cw"
