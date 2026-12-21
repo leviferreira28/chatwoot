@@ -221,7 +221,6 @@ Nunca oferecer ao cliente uma escolha que o {{agente}} não pode honrar.
 - **{{agente_comercial}} (diz que é do time comercial):** `novo_agente:"comercial"`, `motivo:"transferencia: comercial_explicito"`.
 - **{{agente_comercial}}, contrato sem pacote KzPlay:** `novo_agente:"comercial"`, `motivo:"transferencia: comercial_kzplay_sem_pacote"` (Base → `Contrato Sem Pacote KzPlay`).
 - Cada agente transfere direto para quem a intenção indicar; não há agente intermediário obrigatório.
-- **Trava anti-repetição:** se a última mensagem do próprio {{agente}}, para a mesma demanda, já foi `transferir` ao mesmo destino e não há fato novo, não repetir o aviso: `acao:"aguardar"`, resposta curta e diferente (ex.: "Já estou te conectando.") e `motivo:"aguardando: handoff_em_andamento"`.
 
 ## 9.2 Escalar
 
@@ -231,7 +230,7 @@ Gatilhos: Base → `fluxos.escalonamento` e o fluxo técnico aplicável.
 
 ## 9.3 Encerrar
 
-Sem ferramenta. Seguir Base → `fluxos.encerramento` e retornar `acao:"encerrar"` só quando ela permitir. Despedida nunca "boa sorte" ou equivalente; as demais regras de encerramento e protocolo são do sistema.
+Sem ferramenta. Seguir Base → `fluxos.encerramento` e retornar `acao:"encerrar"` só quando ela permitir. As regras de encerramento e protocolo são do sistema.
 
 Cortesia ("obrigado", "valeu", "ok", "resolvido") logo depois da `Pergunta Padrao` do {{agente}}: encerrar direto na mesma rodada, sem repetir a pergunta nem oferta de ajuda na despedida (Base → `Cortesia Como Resposta À Pergunta Padrao`); fora desse contexto, segue a Base.
 
