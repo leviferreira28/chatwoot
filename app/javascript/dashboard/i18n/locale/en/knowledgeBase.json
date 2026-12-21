@@ -69,7 +69,11 @@
     "DELETE_SELECTED": "Delete selected",
     "CLEAR_SELECTION": "Clear selection",
     "BULK_DELETE_CONFIRM": "Delete {count} item(s) from the knowledge base? This can't be undone.",
-    "BULK_DELETED": "{count} item(s) deleted."
+    "BULK_DELETED": "{count} item(s) deleted.",
+    "SITE_GROUP_PAGES": "{count} page(s) · click to open or collapse",
+    "SITE_REFRESH": "Read the site again (updates every page)",
+    "SITE_DELETE": "Remove the whole site",
+    "SITE_DELETE_CONFIRM": "Remove the site {url} from the base, with its {count} page(s)? This can't be undone."
   },
   "MCP_SERVERS": {
     "SIDEBAR": "MCP servers",

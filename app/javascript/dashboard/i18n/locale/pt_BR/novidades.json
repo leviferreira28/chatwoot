@@ -17,7 +17,7 @@
     "ENTRIES": {
       "KNOWLEDGE_SITE_ASSISTANT": {
         "TITLE": "Base de conhecimento: ler o site inteiro e itens só para o K-Zé",
-        "TEXT": "Em Endereço de site, a opção \"Ler o site inteiro\" lê também as páginas ligadas ao endereço, na mesma seção (ex.: a wiki do HubSoft), em segundo plano: cada página vira um item, e ler de novo uma delas atualiza o site todo. O novo modo \"Só para o assistente (K-Zé)\" deixa um item só para a equipe: os agentes de IA nunca leem. E o modo e as funções escolhidos agora também valem para itens criados por endereço e por arquivo. Na lista, dá para marcar vários itens (ou todos os da busca, como as páginas de um site) e excluir de uma vez; a busca também procura pelo endereço."
+        "TEXT": "Em Endereço de site, a opção \"Ler o site inteiro\" lê também as páginas ligadas ao endereço, na mesma seção (ex.: a wiki do HubSoft), em segundo plano: cada página vira um item, e ler de novo uma delas atualiza o site todo. O novo modo \"Só para o assistente (K-Zé)\" deixa um item só para a equipe: os agentes de IA nunca leem. E o modo e as funções escolhidos agora também valem para itens criados por endereço e por arquivo. Na lista, dá para marcar vários itens (ou todos os da busca, como as páginas de um site) e excluir de uma vez; a busca também procura pelo endereço. As páginas lidas de um mesmo site ficam agrupadas num cartão, que começa recolhido e abre com um clique, com as opções de ler o site de novo e de remover o site inteiro."
       },
       "AI_KNOWLEDGE_ROLE": {
         "TITLE": "Agentes encontram os artigos marcados para eles, e a resposta sempre vem no formato certo",

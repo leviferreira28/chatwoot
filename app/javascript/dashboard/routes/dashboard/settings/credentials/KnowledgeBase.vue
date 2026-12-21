@@ -8,6 +8,7 @@ import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Checkbox from 'dashboard/components-next/checkbox/Checkbox.vue';
+import KnowledgeArticleRow from './KnowledgeArticleRow.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
@@ -15,19 +16,9 @@ import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 // "Base de conhecimento": what the assistant consults to answer agents, and what the AI agents
 // read (always in their prompt, or by consulta). Standard messages are already consulted
 // directly, so they are not copied here.
-const SOURCE_ICONS = {
-  text: 'i-lucide-file-text',
-  file: 'i-lucide-paperclip',
-  url: 'i-lucide-globe',
-};
 const ACCEPTED_FILES = '.pdf,.txt,.md,.csv,.docx';
 const URL_PLACEHOLDER = 'https://';
 const AGENT_MODES = ['search', 'always', 'assistant'];
-const MODE_BADGES = {
-  search: 'bg-n-alpha-2 text-n-slate-11',
-  always: 'bg-n-teal-3 text-n-teal-11',
-  assistant: 'bg-n-iris-3 text-n-iris-11',
-};
 const SITE_DEFAULT_PAGES = 100;
 const SITE_MAX_PAGES = 300;
 const FORMATS = ['text', 'json'];
@@ -272,16 +263,52 @@ const toggleOne = id => {
     : [...selectedIds.value, id];
 };
 
-const removeSelected = async () => {
-  const count = selectedIds.value.length;
-  // eslint-disable-next-line no-alert
-  if (!window.confirm(t('KNOWLEDGE_BASE.BULK_DELETE_CONFIRM', { count })))
-    return;
+// Pages read from the same site go together (group "site:<address>"), the rest one by one
+const SITE_PREFIX = 'site:';
+const openSites = ref([]);
+
+const siteGroups = computed(() => {
+  const groups = {};
+  filtered.value.forEach(article => {
+    const group = article.group_name || '';
+    if (!group.startsWith(SITE_PREFIX)) return;
+    groups[group] ||= {
+      group,
+      url: group.slice(SITE_PREFIX.length),
+      articles: [],
+    };
+    groups[group].articles.push(article);
+  });
+  return Object.values(groups).map(site => ({
+    ...site,
+    ids: site.articles.map(article => article.id),
+  }));
+});
+
+const looseArticles = computed(() =>
+  filtered.value.filter(
+    article => !(article.group_name || '').startsWith(SITE_PREFIX)
+  )
+);
+
+const toggleOpen = group => {
+  openSites.value = openSites.value.includes(group)
+    ? openSites.value.filter(item => item !== group)
+    : [...openSites.value, group];
+};
+
+const toggleSite = site => {
+  const allIn = site.ids.every(id => selectedIds.value.includes(id));
+  const others = selectedIds.value.filter(id => !site.ids.includes(id));
+  selectedIds.value = allIn ? others : [...others, ...site.ids];
+};
+
+const deleteIds = async ids => {
   isDeleting.value = true;
   try {
-    const { data } = await KnowledgeArticlesAPI.bulkDelete(selectedIds.value);
+    const { data } = await KnowledgeArticlesAPI.bulkDelete(ids);
     useAlert(t('KNOWLEDGE_BASE.BULK_DELETED', { count: data.deleted }));
-    selectedIds.value = [];
+    selectedIds.value = selectedIds.value.filter(id => !ids.includes(id));
     await load();
   } catch (error) {
     useAlert(errorOf(error));
@@ -290,8 +317,22 @@ const removeSelected = async () => {
   }
 };
 
-const sizeLabel = article =>
-  t('KNOWLEDGE_BASE.SIZE', { count: article.size.toLocaleString('pt-BR') });
+const removeSite = site => {
+  const question = t('KNOWLEDGE_BASE.SITE_DELETE_CONFIRM', {
+    url: site.url,
+    count: site.ids.length,
+  });
+  // eslint-disable-next-line no-alert
+  if (window.confirm(question)) deleteIds(site.ids);
+};
+
+const removeSelected = () => {
+  const question = t('KNOWLEDGE_BASE.BULK_DELETE_CONFIRM', {
+    count: selectedIds.value.length,
+  });
+  // eslint-disable-next-line no-alert
+  if (window.confirm(question)) deleteIds([...selectedIds.value]);
+};
 
 onMounted(load);
 </script>
@@ -398,90 +439,90 @@ onMounted(load);
           {{ $t('KNOWLEDGE_BASE.EMPTY') }}
         </p>
         <div
-          v-for="article in filtered"
-          :key="article.id"
-          class="flex items-start gap-3 p-3 rounded-xl outline outline-1 outline-n-weak bg-n-solid-1"
+          v-for="site in siteGroups"
+          :key="site.group"
+          class="flex flex-col gap-2 p-3 rounded-xl outline outline-1 outline-n-weak bg-n-alpha-1"
         >
-          <Checkbox
-            class="mt-0.5"
-            :model-value="selectedIds.includes(article.id)"
-            @change="toggleOne(article.id)"
-          />
-          <span
-            class="mt-0.5 size-4 shrink-0 text-n-slate-11"
-            :class="SOURCE_ICONS[article.source]"
-          />
-          <div class="flex flex-col flex-1 min-w-0 gap-0.5">
-            <span class="text-body-main font-medium text-n-slate-12 truncate">
-              {{ article.title }}
-            </span>
-            <span class="text-label-small text-n-slate-11 truncate">
-              {{
-                article.source_url || article.file_name || sizeLabel(article)
-              }}
-            </span>
-            <span class="text-label-small text-n-slate-10 line-clamp-2">
-              {{ article.content }}
-            </span>
-            <div class="flex flex-wrap gap-1 mt-1">
+          <div class="flex items-center gap-3">
+            <Checkbox
+              :model-value="site.ids.every(id => selectedIds.includes(id))"
+              @change="toggleSite(site)"
+            />
+            <button
+              type="button"
+              class="flex items-center flex-1 min-w-0 gap-2 text-start"
+              @click="toggleOpen(site.group)"
+            >
               <span
-                class="px-1.5 py-0.5 rounded-md text-label-small"
-                :class="MODE_BADGES[article.agent_mode]"
-              >
-                {{ $t(`KNOWLEDGE_BASE.AGENTS.MODES.${article.agent_mode}`) }}
+                class="size-4 shrink-0 text-n-slate-11"
+                :class="
+                  openSites.includes(site.group)
+                    ? 'i-lucide-chevron-down'
+                    : 'i-lucide-chevron-right'
+                "
+              />
+              <span class="i-lucide-globe size-4 shrink-0 text-n-slate-11" />
+              <span class="flex flex-col min-w-0">
+                <span
+                  class="text-body-main font-medium text-n-slate-12 truncate"
+                >
+                  {{ site.url }}
+                </span>
+                <span class="text-label-small text-n-slate-11">
+                  {{
+                    $t('KNOWLEDGE_BASE.SITE_GROUP_PAGES', {
+                      count: site.articles.length,
+                    })
+                  }}
+                </span>
               </span>
-              <span
-                v-if="!article.active"
-                class="px-1.5 py-0.5 rounded-md text-label-small bg-n-ruby-3 text-n-ruby-11"
-              >
-                {{ $t('KNOWLEDGE_BASE.AGENTS.INACTIVE') }}
-              </span>
-              <span
-                v-if="article.category"
-                class="px-1.5 py-0.5 rounded-md text-label-small bg-n-alpha-2 text-n-slate-11"
-              >
-                {{ article.category }}
-              </span>
-              <span
-                class="px-1.5 py-0.5 rounded-md text-label-small bg-n-alpha-2 text-n-slate-11"
-              >
-                {{
-                  article.agents.length
-                    ? article.agents.join(', ')
-                    : $t('KNOWLEDGE_BASE.AGENTS.ALL')
-                }}
-              </span>
+            </button>
+            <div class="flex gap-1 shrink-0">
+              <Button
+                v-tooltip.top="$t('KNOWLEDGE_BASE.SITE_REFRESH')"
+                icon="i-lucide-refresh-cw"
+                :is-loading="busyId === site.articles[0].id"
+                slate
+                ghost
+                xs
+                @click="refresh(site.articles[0])"
+              />
+              <Button
+                v-tooltip.top="$t('KNOWLEDGE_BASE.SITE_DELETE')"
+                icon="i-lucide-trash-2"
+                :is-loading="isDeleting"
+                ruby
+                ghost
+                xs
+                @click="removeSite(site)"
+              />
             </div>
           </div>
-          <div class="flex gap-1 shrink-0">
-            <Button
-              v-if="article.source === 'url'"
-              v-tooltip.top="$t('KNOWLEDGE_BASE.REFRESH')"
-              icon="i-lucide-refresh-cw"
-              :is-loading="busyId === article.id"
-              slate
-              ghost
-              xs
-              @click="refresh(article)"
+          <template v-if="openSites.includes(site.group)">
+            <KnowledgeArticleRow
+              v-for="article in site.articles"
+              :key="article.id"
+              :article="article"
+              :selected="selectedIds.includes(article.id)"
+              :busy="busyId === article.id"
+              @toggle="toggleOne(article.id)"
+              @refresh="refresh(article)"
+              @edit="openEdit(article)"
+              @remove="remove(article)"
             />
-            <Button
-              v-tooltip.top="$t('KNOWLEDGE_BASE.EDIT')"
-              icon="i-lucide-pencil"
-              slate
-              ghost
-              xs
-              @click="openEdit(article)"
-            />
-            <Button
-              v-tooltip.top="$t('KNOWLEDGE_BASE.DELETE')"
-              icon="i-lucide-trash-2"
-              ruby
-              ghost
-              xs
-              @click="remove(article)"
-            />
-          </div>
+          </template>
         </div>
+        <KnowledgeArticleRow
+          v-for="article in looseArticles"
+          :key="article.id"
+          :article="article"
+          :selected="selectedIds.includes(article.id)"
+          :busy="busyId === article.id"
+          @toggle="toggleOne(article.id)"
+          @refresh="refresh(article)"
+          @edit="openEdit(article)"
+          @remove="remove(article)"
+        />
       </div>
 
       <Dialog

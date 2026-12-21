@@ -69,7 +69,11 @@
     "DELETE_SELECTED": "Excluir selecionados",
     "CLEAR_SELECTION": "Limpar seleção",
     "BULK_DELETE_CONFIRM": "Excluir {count} item(ns) da base de conhecimento? Não dá para desfazer.",
-    "BULK_DELETED": "{count} item(ns) excluído(s)."
+    "BULK_DELETED": "{count} item(ns) excluído(s).",
+    "SITE_GROUP_PAGES": "{count} página(s) · clique para abrir ou recolher",
+    "SITE_REFRESH": "Ler o site de novo (atualiza todas as páginas)",
+    "SITE_DELETE": "Remover o site inteiro",
+    "SITE_DELETE_CONFIRM": "Remover o site {url} da base, com as {count} página(s)? Não dá para desfazer."
   },
   "MCP_SERVERS": {
     "SIDEBAR": "Servidores MCP",
