@@ -118,12 +118,13 @@ RSpec.describe 'AgentTools HubSoft invoices' do # rubocop:disable RSpec/Describe
     expect(run('enviar_fatura_cliente', 'id_fatura' => '999')['success']).to be(false)
   end
 
-  it 'schedules the QR code and the PIX apart, and makes the AI reply wait for them' do
+  it 'queues the QR code and the PIX in one chain, and makes the AI reply wait for them' do
     allow(client).to receive(:get).and_return('faturas' => [invoice(10, 2, today - 5)])
     stub_pdf_download
     run('listar_faturas_cliente')
 
-    expect { run('enviar_fatura_cliente', 'id_fatura' => '10') }.to have_enqueued_job(AgentTools::PacedSendJob).exactly(2).times
-    expect(Redis::Alfred.get(format(AgentTools::Sender::BUSY_KEY, id: conversation.id)).to_i).to be > Time.current.to_i
+    expect { run('enviar_fatura_cliente', 'id_fatura' => '10') }.to have_enqueued_job(AgentTools::PacedSendJob).exactly(:once)
+    expect(Redis::Alfred.llen(format(AgentTools::Sender::QUEUE_KEY, id: conversation.id))).to eq(2)
+    expect(AgentTools::Sender.busy?(conversation)).to be(true)
   end
 end

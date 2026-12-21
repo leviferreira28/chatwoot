@@ -8,6 +8,7 @@ class AiAgents::DeliveryJob < ApplicationJob
 
   # Room for the queue and the WhatsApp send on top of the pauses
   SENDING_MARGIN = 15
+  TOOLS_WAIT = 1
 
   def self.pause_ms(account)
     AgentToolSetting.for(account).number('pausa_baloes_ms')
@@ -42,6 +43,8 @@ class AiAgents::DeliveryJob < ApplicationJob
     conversation = Conversation.find_by(id: conversation_id)
     return if conversation.nil?
     return self.class.finish(conversation, after_taken_over(after)) if conversation.assignee_id.present?
+    # The first balloon waits until a tool's own messages (invoice QR code, PIX) were all sent
+    return self.class.set(wait: TOOLS_WAIT.seconds).perform_later(conversation_id, parts, index, after) if waits_for_tools?(conversation, index)
 
     send_part(conversation, parts[index])
     return self.class.finish(conversation, after) if index == parts.size - 1
@@ -51,6 +54,10 @@ class AiAgents::DeliveryJob < ApplicationJob
   end
 
   private
+
+  def waits_for_tools?(conversation, index)
+    index.zero? && AgentTools::Sender.busy?(conversation)
+  end
 
   def after_taken_over(after)
     after&.dig('action') == 'hand_to_team' ? after : nil

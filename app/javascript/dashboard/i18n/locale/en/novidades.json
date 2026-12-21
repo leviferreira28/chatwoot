@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_INVOICE_ORDER": {
+        "TITLE": "Invoice arrives in order, and the AI's question comes last",
+        "TEXT": "For a duplicate invoice, the summary, PDF, QR code and PIX button now go one after the other: each is sent only after the previous one, with the balloon pause of the General rules. The AI's message (\"Anything else?\") only goes after everything was sent."
+      },
       "AI_HANDOFF_ONCE": {
         "TITLE": "The agent that receives a transfer introduces itself once",
         "TEXT": "After a transfer, the receiving AI agent (e.g. Júlia) introduced itself again on every message. The transfer notice now applies only to its first answer, as in n8n. And when the agent calls the escalation tool, the conversation goes to the team even if the reply came with another action (before, it said it would hand over and stayed in automation)."

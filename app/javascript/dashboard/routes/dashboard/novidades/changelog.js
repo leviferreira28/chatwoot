@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'AI_INVOICE_ORDER', area: 'AI', date: '2026-12-21', kind: 'fix' },
   { key: 'AI_HANDOFF_ONCE', area: 'AI', date: '2026-12-21', kind: 'fix' },
   { key: 'AI_LOCATION_HISTORY', area: 'AI', date: '2026-12-21' },
   { key: 'AI_REASONING', area: 'AI', date: '2026-12-20' },
