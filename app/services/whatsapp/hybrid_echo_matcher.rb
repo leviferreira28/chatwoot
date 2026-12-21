@@ -47,10 +47,11 @@ class Whatsapp::HybridEchoMatcher
 
   def recent_messages
     # Automatic messages (out-of-office, greeting) are templates and go out the same way. The
-    # newest ones (the echo comes seconds after the send), checked oldest first
+    # newest ones (the echo comes seconds after the send; reorder beats Message's default scope),
+    # checked oldest first
     @recent_messages ||= Message.where(message_type: %i[outgoing template])
                                 .where(conversation_id: conversations.select(:id), created_at: MATCH_WINDOW.ago..)
-                                .order(id: :desc).limit(CANDIDATE_LIMIT).to_a.reverse
+                                .reorder(id: :desc).limit(CANDIDATE_LIMIT).to_a.reverse
   end
 
   def candidates
