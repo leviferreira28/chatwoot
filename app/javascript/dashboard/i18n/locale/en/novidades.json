@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_LOCATION_HISTORY": {
+        "TITLE": "AI gets the customer's location and reads more of the conversation",
+        "TEXT": "When the customer shares a location on WhatsApp, the AI gets the latitude, longitude and place name, so Júlia can check coverage by coordinates. In Tools › General rules you can set how many earlier messages the AI reads (default 50, was 20) and how long it waits for more messages before answering them together (default 8 seconds)."
+      },
       "AI_REASONING": {
         "TITLE": "AI agents reason before answering, as in n8n",
         "TEXT": "With OpenAI models, AI agents now use the same setup as n8n: Responses API, tools in strict mode and reasoning before answering. The reasoning level (none, low, medium or high) is in Choose model, and the default is low. Reasoning used to be off, which made decisions such as asking, transferring or escalating less stable. Each AI turn's log now also keeps the tools called, the escalation summary and the models that failed before the one that answered."

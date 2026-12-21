@@ -38,7 +38,8 @@ class AiAgents::Intake
     return if conversation.assignee_id.present?
     return hand_to_people unless session.active? || start
 
-    AiAgents::ReplyJob.set(wait: AiAgents::ReplyJob::DEBOUNCE).perform_later(conversation.id, message.id)
+    wait = AgentToolSetting.for(conversation.account).number('espera_juntar_segundos').seconds
+    AiAgents::ReplyJob.set(wait: wait).perform_later(conversation.id, message.id)
   end
 
   def start

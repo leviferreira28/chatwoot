@@ -27,7 +27,9 @@
         "faturas_dias_atras": "Faturas: dias para trás",
         "faturas_dias_a_frente": "Faturas: dias à frente",
         "viabilidade_raio": "Raio da viabilidade (metros)",
-        "pausa_baloes_ms": "Intervalo entre os balões da resposta da IA (milissegundos; 1000 = 1 segundo)"
+        "pausa_baloes_ms": "Intervalo entre os balões da resposta da IA (milissegundos; 1000 = 1 segundo)",
+        "espera_juntar_segundos": "Quanto tempo a IA espera por mais mensagens do cliente antes de responder tudo junto (segundos)",
+        "historico_mensagens": "Quantas mensagens anteriores da conversa a IA lê a cada resposta"
       },
       "RANGE": "de {min} a {max}",
       "CRM_ID": "Origem do cadastro no HubSoft (id_crm)",

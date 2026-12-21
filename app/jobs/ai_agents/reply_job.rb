@@ -1,11 +1,10 @@
-# Runs the AI's turn for a conversation. Scheduled a few seconds after each customer
+# Runs the AI's turn for a conversation. Scheduled a few seconds (Ferramentas › Regras gerais) after each customer
 # message: only the job of the latest message runs, so messages sent in a row get one
 # answer. One turn at a time per conversation; an audio still being transcribed is waited
 # for a little.
 class AiAgents::ReplyJob < ApplicationJob
   queue_as :default
 
-  DEBOUNCE = 8.seconds
   RETRY_WAIT = 5.seconds
   MAX_WAITS = 3
   # Longer than a turn with tools and fallbacks can take

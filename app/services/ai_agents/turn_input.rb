@@ -2,9 +2,8 @@
 # to the customer as "assistant") and, last, the customer messages not answered yet in the
 # blocks the system block describes (# Mensagem do cliente, # [nome_contato], # Agente atual,
 # # Data e Horário atual, # Contexto interno de handoff). Audio goes as its transcription,
-# images and files as a short note.
+# a location as its coordinates, images and files as a short note.
 class AiAgents::TurnInput
-  HISTORY_LIMIT = 20
   TIME_ZONE = 'America/Bahia'.freeze
   WEEKDAYS = %w[domingo segunda-feira terça-feira quarta-feira quinta-feira sexta-feira sábado].freeze
 
@@ -56,10 +55,14 @@ class AiAgents::TurnInput
   def history
     earlier = conversation.messages.where(private: false, message_type: %i[incoming outgoing])
     earlier = earlier.where('messages.id < ?', pending.first.id) if pending.any?
-    earlier.reorder(id: :desc).limit(HISTORY_LIMIT).to_a.reverse.filter_map do |message|
+    earlier.reorder(id: :desc).limit(history_limit).to_a.reverse.filter_map do |message|
       content = text_of(message)
       { role: message.incoming? ? 'user' : 'assistant', content: content } if content.present?
     end
+  end
+
+  def history_limit
+    AgentToolSetting.for(conversation.account).number('historico_mensagens')
   end
 
   def handoff
@@ -75,8 +78,15 @@ class AiAgents::TurnInput
       transcription = file.meta&.dig('transcribed_text')
       return transcription.present? ? "[áudio] #{transcription}" : '[áudio sem transcrição]'
     end
+    return location_text(file) if file.location?
     return '[figurinha]' if file.file&.content_type == 'image/webp'
 
     file.image? ? '[imagem]' : "[#{file.file_type}]"
+  end
+
+  # The coordinates the location tools need, and the place name when WhatsApp sends one
+  def location_text(file)
+    place = file.fallback_title.present? ? " (#{file.fallback_title})" : ''
+    "[localização] latitude: #{file.coordinates_lat}, longitude: #{file.coordinates_long}#{place}"
   end
 end

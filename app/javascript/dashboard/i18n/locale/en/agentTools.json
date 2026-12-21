@@ -27,7 +27,9 @@
         "faturas_dias_atras": "Invoices: days back",
         "faturas_dias_a_frente": "Invoices: days ahead",
         "viabilidade_raio": "Viability radius (meters)",
-        "pausa_baloes_ms": "Pause between the balloons of the AI reply (milliseconds; 1000 = 1 second)"
+        "pausa_baloes_ms": "Pause between the balloons of the AI reply (milliseconds; 1000 = 1 second)",
+        "espera_juntar_segundos": "How long the AI waits for more customer messages before answering them together (seconds)",
+        "historico_mensagens": "How many earlier messages of the conversation the AI reads in each reply"
       },
       "RANGE": "{min} to {max}",
       "CRM_ID": "HubSoft registration origin (id_crm)",

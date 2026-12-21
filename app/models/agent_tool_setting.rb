@@ -14,7 +14,11 @@ class AgentToolSetting < ApplicationRecord
     'faturas_dias_a_frente' => [30, 0..120],
     'viabilidade_raio' => [250, 50..2000],
     # Pause between the balloons of an AI reply, in milliseconds (±20%)
-    'pausa_baloes_ms' => [1000, 300..6000]
+    'pausa_baloes_ms' => [1000, 300..6000],
+    # Seconds the AI waits for more customer messages before answering them together
+    'espera_juntar_segundos' => [8, 3..30],
+    # Earlier messages of the conversation the AI reads in each turn
+    'historico_mensagens' => [50, 10..100]
   }.freeze
   # A KzPlay package is recognised by these words in its name
   DEFAULT_KZPLAY_TERMS = %w[kzplay cdntv].freeze

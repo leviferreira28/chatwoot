@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_LOCATION_HISTORY": {
+        "TITLE": "IA recebe a localização do cliente e lê mais da conversa",
+        "TEXT": "Quando o cliente manda a localização pelo WhatsApp, a IA recebe a latitude, a longitude e o nome do lugar, e a Júlia pode consultar a viabilidade por coordenadas. Em Ferramentas › Regras gerais dá para ajustar quantas mensagens anteriores a IA lê (padrão 50, antes eram 20) e quanto tempo ela espera por mais mensagens antes de responder tudo junto (padrão 8 segundos)."
+      },
       "AI_REASONING": {
         "TITLE": "Agentes de IA raciocinam antes de responder, como no n8n",
         "TEXT": "Com modelos da OpenAI, os agentes de IA passam a usar a mesma configuração do n8n: Responses API, ferramentas em modo estrito e raciocínio antes de responder. O nível de raciocínio (nenhum, baixo, médio ou alto) fica em Escolher modelo, e o padrão é baixo. Antes, o raciocínio ficava desligado, o que deixava decisões como perguntar, transferir ou escalar menos estáveis. O registro de cada turno da IA também passa a guardar as ferramentas chamadas, o resumo da escalação e os modelos que falharam antes do que respondeu."

@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'AI_LOCATION_HISTORY', area: 'AI', date: '2026-12-21' },
   { key: 'AI_REASONING', area: 'AI', date: '2026-12-20' },
   {
     key: 'AI_TRANSFER_DUPLICATE_FIX',
