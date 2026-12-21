@@ -21,6 +21,10 @@ class KnowledgeArticlesAPI extends ApiClient {
     return axios.post(`${this.url}/import`, data);
   }
 
+  bulkDelete(ids) {
+    return axios.post(`${this.url}/bulk_delete`, { ids });
+  }
+
   refresh(id) {
     return axios.post(`${this.url}/${id}/refresh`);
   }

@@ -6,6 +6,8 @@
 # the background (KnowledgeBase::SiteCrawler), and refreshing one of its pages reads it all again.
 class Api::V1::Accounts::KnowledgeArticlesController < Api::V1::Accounts::BaseController
   LIST_LIMIT = 500
+  # The most items removed at once (a whole site read has up to 300 pages)
+  BULK_LIMIT = 500
   FIELDS = [:title, :content, :agent_mode, :category, :group_name, :keywords, :priority, :content_format, :active, { agents: [] }].freeze
   AGENT_FIELDS = %i[agent_mode agents category group_name keywords priority content_format active].freeze
   # What every page read from a site keeps from the form
@@ -36,6 +38,13 @@ class Api::V1::Accounts::KnowledgeArticlesController < Api::V1::Accounts::BaseCo
   def destroy
     @article.destroy!
     head :ok
+  end
+
+  # Removes the items selected on the screen (e.g. every page read from a site)
+  def bulk_delete
+    ids = Array(params.require(:ids)).first(BULK_LIMIT)
+    deleted = Current.account.knowledge_articles.where(id: ids).destroy_all.size
+    render json: { deleted: deleted }
   end
 
   def import

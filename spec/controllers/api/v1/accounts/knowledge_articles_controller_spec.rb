@@ -91,4 +91,16 @@ RSpec.describe 'Knowledge base API', type: :request do
     expect(KnowledgeBase::SiteCrawlJob).to have_been_enqueued
       .with(account.id, 'https://wiki.exemplo.com.br/pt-br/modulos/', 50, { 'agent_mode' => 'assistant' })
   end
+
+  it 'deletes the selected items at once, only from the account' do
+    pages = %w[PIX Boleto].map { |title| account.knowledge_articles.create!(title: title, content: 'Configuração') }
+    kept = account.knowledge_articles.create!(title: 'Planos', content: 'Start 100.')
+    other = create(:account).knowledge_articles.create!(title: 'Outra conta', content: 'Texto')
+
+    post "#{base}/bulk_delete", params: { ids: pages.map(&:id) + [other.id] }, headers: admin.create_new_auth_token, as: :json
+
+    expect(response.parsed_body['deleted']).to eq(2)
+    expect(account.knowledge_articles.pluck(:id)).to eq([kept.id])
+    expect(KnowledgeArticle.exists?(other.id)).to be(true)
+  end
 end

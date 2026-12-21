@@ -323,6 +323,7 @@ Rails.application.routes.draw do
           resources :knowledge_articles, only: [:index, :create, :update, :destroy] do
             post :refresh, on: :member
             post :import, on: :collection
+            post :bulk_delete, on: :collection
           end
           resources :mcp_servers, only: [:index, :create, :update, :destroy] do
             post :sync, on: :member

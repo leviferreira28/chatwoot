@@ -12,7 +12,7 @@
       "file": "Adicionar arquivo",
       "url": "Ler página de um site"
     },
-    "SEARCH": "Buscar na base…",
+    "SEARCH": "Buscar na base (título, endereço ou texto)…",
     "EMPTY": "Nada cadastrado ainda.",
     "SIZE": "{count} caracteres",
     "REFRESH": "Ler a página de novo",
@@ -63,7 +63,13 @@
     "WHOLE_SITE_HELP": "Lê também as páginas ligadas a este endereço, na mesma seção (ex.: tudo dentro de /pt-br/modulos/). Cada página vira um item. A leitura é feita em segundo plano e, ao ler de novo uma das páginas, o site todo é atualizado.",
     "SITE_PAGES": "Máximo de páginas (até {max})",
     "SITE_STARTED": "Lendo o site em segundo plano. As páginas aparecem na lista conforme são lidas; atualize a tela em alguns minutos.",
-    "SITE_REFRESHING": "Lendo o site de novo em segundo plano. Atualize a tela em alguns minutos."
+    "SITE_REFRESHING": "Lendo o site de novo em segundo plano. Atualize a tela em alguns minutos.",
+    "SELECT_ALL": "Selecionar todos ({count})",
+    "SELECTED": "{count} selecionado(s)",
+    "DELETE_SELECTED": "Excluir selecionados",
+    "CLEAR_SELECTION": "Limpar seleção",
+    "BULK_DELETE_CONFIRM": "Excluir {count} item(ns) da base de conhecimento? Não dá para desfazer.",
+    "BULK_DELETED": "{count} item(ns) excluído(s)."
   },
   "MCP_SERVERS": {
     "SIDEBAR": "Servidores MCP",

@@ -17,7 +17,7 @@
     "ENTRIES": {
       "KNOWLEDGE_SITE_ASSISTANT": {
         "TITLE": "Knowledge base: read a whole site and items only for K-Zé",
-        "TEXT": "In Site address, \"Read the whole site\" also reads the pages linked from the address, in the same section (e.g. the HubSoft wiki), in the background: each page becomes an item, and refreshing one updates the whole site. The new mode \"Only the assistant (K-Zé)\" keeps an item for the team only: AI agents never read it. The mode and roles chosen now also apply to items added by address or file."
+        "TEXT": "In Site address, \"Read the whole site\" also reads the pages linked from the address, in the same section (e.g. the HubSoft wiki), in the background: each page becomes an item, and refreshing one updates the whole site. The new mode \"Only the assistant (K-Zé)\" keeps an item for the team only: AI agents never read it. The mode and roles chosen now also apply to items added by address or file. In the list you can tick several items (or all those the search shows, like a site's pages) and delete them at once; the search also looks at the address."
       },
       "AI_KNOWLEDGE_ROLE": {
         "TITLE": "Agents find the articles marked for them, and the reply always comes in the right format",

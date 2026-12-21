@@ -7,6 +7,7 @@ import { readPdfText } from 'dashboard/helper/pdfText';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
+import Checkbox from 'dashboard/components-next/checkbox/Checkbox.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
@@ -61,12 +62,16 @@ const importInput = ref(null);
 const isImporting = ref(false);
 const selectedFile = ref(null);
 const search = ref('');
+const selectedIds = ref([]);
+const isDeleting = ref(false);
 
 const filtered = computed(() => {
   const term = search.value.trim().toLowerCase();
   if (!term) return articles.value;
   return articles.value.filter(article =>
-    `${article.title} ${article.content}`.toLowerCase().includes(term)
+    `${article.title} ${article.source_url || ''} ${article.content}`
+      .toLowerCase()
+      .includes(term)
   );
 });
 
@@ -248,6 +253,43 @@ const remove = async article => {
   }
 };
 
+// Select items (all those the search shows, e.g. every page of a site) to remove at once
+const allSelected = computed(
+  () =>
+    filtered.value.length > 0 &&
+    filtered.value.every(article => selectedIds.value.includes(article.id))
+);
+
+const toggleAll = () => {
+  selectedIds.value = allSelected.value
+    ? []
+    : filtered.value.map(article => article.id);
+};
+
+const toggleOne = id => {
+  selectedIds.value = selectedIds.value.includes(id)
+    ? selectedIds.value.filter(item => item !== id)
+    : [...selectedIds.value, id];
+};
+
+const removeSelected = async () => {
+  const count = selectedIds.value.length;
+  // eslint-disable-next-line no-alert
+  if (!window.confirm(t('KNOWLEDGE_BASE.BULK_DELETE_CONFIRM', { count })))
+    return;
+  isDeleting.value = true;
+  try {
+    const { data } = await KnowledgeArticlesAPI.bulkDelete(selectedIds.value);
+    useAlert(t('KNOWLEDGE_BASE.BULK_DELETED', { count: data.deleted }));
+    selectedIds.value = [];
+    await load();
+  } catch (error) {
+    useAlert(errorOf(error));
+  } finally {
+    isDeleting.value = false;
+  }
+};
+
 const sizeLabel = article =>
   t('KNOWLEDGE_BASE.SIZE', { count: article.size.toLocaleString('pt-BR') });
 
@@ -322,6 +364,36 @@ onMounted(load);
           class="!mb-0"
           :placeholder="$t('KNOWLEDGE_BASE.SEARCH')"
         />
+        <div
+          v-if="filtered.length"
+          class="flex flex-wrap items-center gap-3 px-1 text-label-small text-n-slate-11"
+        >
+          <label class="flex items-center gap-2 cursor-pointer">
+            <Checkbox :model-value="allSelected" @change="toggleAll" />
+            {{ $t('KNOWLEDGE_BASE.SELECT_ALL', { count: filtered.length }) }}
+          </label>
+          <template v-if="selectedIds.length">
+            <span>
+              {{ $t('KNOWLEDGE_BASE.SELECTED', { count: selectedIds.length }) }}
+            </span>
+            <Button
+              :label="$t('KNOWLEDGE_BASE.DELETE_SELECTED')"
+              icon="i-lucide-trash-2"
+              ruby
+              faded
+              xs
+              :is-loading="isDeleting"
+              @click="removeSelected"
+            />
+            <Button
+              :label="$t('KNOWLEDGE_BASE.CLEAR_SELECTION')"
+              slate
+              ghost
+              xs
+              @click="selectedIds = []"
+            />
+          </template>
+        </div>
         <p v-if="!filtered.length" class="m-0 text-body-main text-n-slate-11">
           {{ $t('KNOWLEDGE_BASE.EMPTY') }}
         </p>
@@ -330,6 +402,11 @@ onMounted(load);
           :key="article.id"
           class="flex items-start gap-3 p-3 rounded-xl outline outline-1 outline-n-weak bg-n-solid-1"
         >
+          <Checkbox
+            class="mt-0.5"
+            :model-value="selectedIds.includes(article.id)"
+            @change="toggleOne(article.id)"
+          />
           <span
             class="mt-0.5 size-4 shrink-0 text-n-slate-11"
             :class="SOURCE_ICONS[article.source]"
