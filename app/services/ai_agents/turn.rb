@@ -51,7 +51,7 @@ class AiAgents::Turn
     # The AI took a while: a person may have answered or taken the conversation meanwhile
     return unless still_with_ai?
 
-    log_step(agent, decision, call.model_used)
+    log_step(agent, decision, call)
     actions = AiAgents::Actions.new(conversation: conversation, session: session, agent: agent, decision: decision,
                                     delivery: delivery, summary: call.escalation_summary)
     next_agent = actions.perform
@@ -98,9 +98,11 @@ class AiAgents::Turn
     }
   end
 
-  def log_step(agent, decision, model)
+  def log_step(agent, decision, call)
     log(agent, 'step', decision.action, { 'agente' => agent.name, 'motivo' => decision.reason,
-                                          'motivo_atendimento' => decision.service_reason, 'modelo' => model })
+                                          'motivo_atendimento' => decision.service_reason, 'modelo' => call.model_used,
+                                          'ferramentas' => call.tools_called, 'resumo_escalacao' => call.escalation_summary,
+                                          'falhas' => call.failures }.compact_blank)
   end
 
   def log(agent, kind, title, details)

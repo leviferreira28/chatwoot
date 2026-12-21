@@ -17,7 +17,7 @@
     "ENTRIES": {
       "AI_REASONING": {
         "TITLE": "Agentes de IA raciocinam antes de responder, como no n8n",
-        "TEXT": "Com modelos da OpenAI, os agentes de IA passam a usar a mesma configuração do n8n: Responses API, ferramentas em modo estrito e raciocínio antes de responder. O nível de raciocínio (nenhum, baixo, médio ou alto) fica em Escolher modelo, e o padrão é baixo. Antes, o raciocínio ficava desligado, o que deixava decisões como perguntar, transferir ou escalar menos estáveis."
+        "TEXT": "Com modelos da OpenAI, os agentes de IA passam a usar a mesma configuração do n8n: Responses API, ferramentas em modo estrito e raciocínio antes de responder. O nível de raciocínio (nenhum, baixo, médio ou alto) fica em Escolher modelo, e o padrão é baixo. Antes, o raciocínio ficava desligado, o que deixava decisões como perguntar, transferir ou escalar menos estáveis. O registro de cada turno da IA também passa a guardar as ferramentas chamadas, o resumo da escalação e os modelos que falharam antes do que respondeu."
       },
       "AI_TRANSFER_DUPLICATE_FIX": {
         "TITLE": "IA transfere para o agente certo e sem mensagem repetida",

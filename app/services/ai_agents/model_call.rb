@@ -17,11 +17,14 @@ class AiAgents::ModelCall
 
   class AllFailed < StandardError; end
 
-  attr_reader :escalation_summary, :model_used
+  # For the turn's log: the tools called and the models that failed before the one that answered
+  attr_reader :escalation_summary, :model_used, :tools_called, :failures
 
   pattr_initialize [:agent!, :conversation!, :system!, :messages!]
 
   def perform
+    @tools_called = []
+    @failures = []
     history = messages.dup
     MAX_STEPS.times do
       answer = ask(history)
@@ -45,6 +48,7 @@ class AiAgents::ModelCall
       return answer
     rescue Credentials::ChatCompletion::Error => e
       errors << "#{model}: #{e.message}"
+      @failures << errors.last
     end
     raise AllFailed, errors.join(' | ').presence || 'no model'
   end
@@ -62,6 +66,7 @@ class AiAgents::ModelCall
   end
 
   def run(call)
+    @tools_called << call[:name]
     return escalate(call[:arguments]) if call[:name] == 'escalar'
     return { success: false, message: 'Ferramenta não liberada para este agente.' }.to_json unless agent.tools.include?(call[:name])
 

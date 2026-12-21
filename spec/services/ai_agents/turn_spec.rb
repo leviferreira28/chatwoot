@@ -11,7 +11,8 @@ RSpec.describe AiAgents::Turn do
                               fallbacks: [{ 'credential_id' => backup_key.id, 'model' => 'deepseek-chat' }])
   end
   let(:session) { AiAgents::Session.new(conversation) }
-  let(:openai) { 'https://api.openai.com/v1/chat/completions' }
+  # OpenAI agents answer through the Responses API (they reason before answering)
+  let(:openai) { 'https://api.openai.com/v1/responses' }
   let(:deepseek) { 'https://api.deepseek.com/v1/chat/completions' }
   let(:json) { { 'Content-Type' => 'application/json' } }
 
@@ -25,8 +26,11 @@ RSpec.describe AiAgents::Turn do
     perform_enqueued_jobs(only: AiAgents::DeliveryJob) { described_class.new(conversation: conversation).perform }
   end
 
+  # The same answer in both shapes: Responses API (OpenAI) and chat completions (the fallback)
   def answer_with(fields)
-    { status: 200, headers: json, body: { choices: [{ message: { content: fields.to_json } }] }.to_json }
+    text = fields.to_json
+    body = { output: [{ type: 'message', content: [{ type: 'output_text', text: text }] }], choices: [{ message: { content: text } }] }
+    { status: 200, headers: json, body: body.to_json }
   end
 
   def customer_says(content)
