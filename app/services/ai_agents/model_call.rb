@@ -97,8 +97,8 @@ class AiAgents::ModelCall
 
   def runner
     @runner ||= AgentTools::Runner.new(
-      context: AgentTools::Context.new(account: conversation.account, conversation: conversation, agent: agent.name, agent_role: agent.role,
-                                     simulate: false)
+      context: AgentTools::Context.new(account: conversation.account, conversation: conversation, agent: agent.name,
+                                       agent_role: agent.role, simulate: false)
     )
   end
 end

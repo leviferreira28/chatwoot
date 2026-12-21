@@ -49,11 +49,15 @@ class AiAgents::DeliveryJob < ApplicationJob
     send_part(conversation, parts[index])
     return self.class.finish(conversation, after) if index == parts.size - 1
 
-    wait = self.class.pause(self.class.pause_ms(conversation.account))
-    self.class.set(wait: wait.seconds).perform_later(conversation_id, parts, index + 1, after)
+    schedule_next(conversation, parts, index, after)
   end
 
   private
+
+  def schedule_next(conversation, parts, index, after)
+    wait = self.class.pause(self.class.pause_ms(conversation.account))
+    self.class.set(wait: wait.seconds).perform_later(conversation.id, parts, index + 1, after)
+  end
 
   def waits_for_tools?(conversation, index)
     index.zero? && AgentTools::Sender.busy?(conversation)
