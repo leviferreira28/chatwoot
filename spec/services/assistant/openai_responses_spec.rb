@@ -27,6 +27,17 @@ RSpec.describe Assistant::OpenaiResponses do
     expect(answer[:tool_calls]).to eq([{ id: 'call_1', name: 'listar_faturas_cliente', arguments: {} }])
   end
 
+  it 'asks for a JSON object when the caller wants the decision in JSON' do
+    json_client = Assistant::LlmClient.new(credential: credential, model: 'gpt-6-luna', reasoning_effort: 'low', json_output: true)
+    request = stub_request(:post, 'https://api.openai.com/v1/responses')
+              .with { |req| JSON.parse(req.body)['text'] == { 'format' => { 'type' => 'json_object' } } }
+              .to_return(status: 200, body: { output: [] }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+    json_client.chat(system: 'Responda em JSON', messages: [{ role: 'user', content: 'oi' }], tools: [])
+
+    expect(request).to have_been_made
+  end
+
   it 'sends back the reasoning of the round with the tool result' do
     request = stub_request(:post, 'https://api.openai.com/v1/responses').with do |req|
       input = JSON.parse(req.body)['input']

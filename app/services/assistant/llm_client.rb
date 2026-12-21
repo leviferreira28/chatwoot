@@ -14,7 +14,7 @@ class Assistant::LlmClient
   REASONING_OFF_HINT = 'reasoning_effort'.freeze
   REASONING_OFF_CACHE = 'assistant:reasoning_off:%<endpoint>s:%<model>s'.freeze
 
-  pattr_initialize [:credential!, :model!, { reasoning_effort: nil, cache_key: nil }]
+  pattr_initialize [:credential!, :model!, { reasoning_effort: nil, cache_key: nil, json_output: false }]
 
   # { text:, tool_calls: [{ id:, name:, arguments: }] }
   def chat(system:, messages:, tools:)
@@ -36,7 +36,8 @@ class Assistant::LlmClient
   end
 
   def responses_api
-    Assistant::OpenaiResponses.new(credential: credential, model: model, reasoning_effort: reasoning_effort, cache_key: cache_key)
+    Assistant::OpenaiResponses.new(credential: credential, model: model, reasoning_effort: reasoning_effort, cache_key: cache_key,
+                                   json_output: json_output)
   end
 
   def ask_openai_style(system, messages, tools)

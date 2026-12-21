@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_KNOWLEDGE_ROLE": {
+        "TITLE": "Agents find the articles marked for them, and the reply always comes in the right format",
+        "TEXT": "The knowledge base filtered articles by the agent's name (e.g. \"Júlia\") instead of the role marked on the article (e.g. \"comercial\"), so Júlia didn't see the plans. Both role and name now count. And with OpenAI models the AI's decision always comes as JSON, as in n8n."
+      },
       "HUBSOFT_SERVICE_ID": {
         "TITLE": "Service ID in the service choice",
         "TEXT": "In the Financial panel, the customer's service list shows the HubSoft service ID before the address, to tell apart services at the same address and find them faster in HubSoft."

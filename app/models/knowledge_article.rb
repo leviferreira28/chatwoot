@@ -57,9 +57,9 @@ class KnowledgeArticle < ApplicationRecord
   after_save :rebuild_chunks, if: -> { saved_change_to_content? || saved_change_to_title? || saved_change_to_keywords? }
 
   scope :active, -> { where(active: true) }
-  # The articles an agent of a role reads: those with no role, "todos" or that role
-  scope :for_agent, lambda { |role|
-    names = [ALL_AGENTS, role.to_s.downcase].uniq
+  # The articles an agent reads: those with no agent, "todos", its role or its name
+  scope :for_agent, lambda { |role_or_names|
+    names = ([ALL_AGENTS] + Array(role_or_names).compact_blank.map { |name| name.to_s.downcase }).uniq
     where(agents: []).or(where(arel_table[:agents].overlaps(names)))
   }
 

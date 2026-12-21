@@ -31,7 +31,7 @@ class AgentTools::Kzchat::ConsultarBaseConhecimento < AgentTools::Base
 
   def matching_articles(term, category)
     scope = context.account.knowledge_articles.active.where(agent_mode: 'search')
-    scope = scope.for_agent(context.agent_name) unless context.simulate
+    scope = scope.for_agent([context.agent_role, context.agent]) unless context.simulate
     scope = scope.where(category: category) if category
     chunks = KnowledgeChunk.where(account_id: context.account.id, knowledge_article_id: scope.select(:id)).search(term, limit: RESULTS * 4)
     ids = chunks.map(&:knowledge_article_id).uniq.first(RESULTS)

@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_KNOWLEDGE_ROLE": {
+        "TITLE": "Agentes encontram os artigos marcados para eles, e a resposta sempre vem no formato certo",
+        "TEXT": "A base de conhecimento filtrava os artigos pelo nome do agente (ex.: \"Júlia\"), e não pela função marcada no artigo (ex.: \"comercial\"). Por isso a Júlia não via os planos. Agora valem a função e o nome. E, com modelos da OpenAI, a decisão da IA sempre vem em JSON, como no n8n, sem cair em \"saída não JSON\"."
+      },
       "HUBSOFT_SERVICE_ID": {
         "TITLE": "ID do serviço na escolha do serviço",
         "TEXT": "No painel Financeiro, a lista de serviços do cliente mostra o ID do serviço no HubSoft antes do endereço, para diferenciar serviços no mesmo endereço e localizar mais rápido no HubSoft."

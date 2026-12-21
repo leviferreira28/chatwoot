@@ -1,6 +1,6 @@
 # Who calls an AI agent's tool and where: the account, the conversation (none in a test
-# session of the Tools screen), the agent's name and whether actions only pretend to run.
-AgentTools::Context = Struct.new(:account, :conversation, :user, :agent, :simulate, :test_phone, keyword_init: true) do
+# session of the Tools screen), the agent's name and role, and whether actions only pretend to run.
+AgentTools::Context = Struct.new(:account, :conversation, :user, :agent, :agent_role, :simulate, :test_phone, keyword_init: true) do
   def state
     @state ||= if conversation
                  AgentConversationState.for_conversation(conversation)

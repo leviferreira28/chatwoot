@@ -60,7 +60,7 @@ class AiAgents::ModelCall
 
   def ask_model(credential, model, history, retries = SAME_MODEL_RETRIES)
     client = Assistant::LlmClient.new(credential: credential, model: model, reasoning_effort: agent.reasoning_effort,
-                                      cache_key: "kzchat-agent-#{agent.id}")
+                                      cache_key: "kzchat-agent-#{agent.id}", json_output: true)
     client.chat(system: system, messages: history, tools: tools)
   rescue Credentials::ChatCompletion::Error => e
     raise unless retries.positive? && e.message.match?(PASSING_FAILURE)
@@ -97,7 +97,8 @@ class AiAgents::ModelCall
 
   def runner
     @runner ||= AgentTools::Runner.new(
-      context: AgentTools::Context.new(account: conversation.account, conversation: conversation, agent: agent.name, simulate: false)
+      context: AgentTools::Context.new(account: conversation.account, conversation: conversation, agent: agent.name, agent_role: agent.role,
+                                     simulate: false)
     )
   end
 end

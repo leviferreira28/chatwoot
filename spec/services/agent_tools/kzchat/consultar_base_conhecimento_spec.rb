@@ -4,8 +4,8 @@ RSpec.describe AgentTools::Kzchat::ConsultarBaseConhecimento do
   let(:account) { create(:account) }
   let(:conversation) { create(:conversation, account: account) }
 
-  def run(arguments, agent: 'Kaio', simulate: false)
-    context = AgentTools::Context.new(account: account, conversation: conversation, agent: agent, simulate: simulate)
+  def run(arguments, agent: 'Kaio', role: nil, simulate: false)
+    context = AgentTools::Context.new(account: account, conversation: conversation, agent: agent, agent_role: role, simulate: simulate)
     AgentTools::Runner.new(context: context).perform('consultar_base_conhecimento', arguments)
   end
 
@@ -21,6 +21,12 @@ RSpec.describe AgentTools::Kzchat::ConsultarBaseConhecimento do
 
     expect(result['success']).to be(true)
     expect(result['data']['itens'].pluck('titulo')).to eq(['Luzes da ONU'])
+  end
+
+  it 'finds the items marked for the agent role' do
+    account.knowledge_articles.create!(title: 'Planos Residenciais', content: 'Luz grátis na fibra.', agents: ['comercial'])
+
+    expect(run({ 'termo' => 'luz' }, agent: 'Júlia', role: 'comercial')['data']['itens'].pluck('titulo')).to include('Planos Residenciais')
   end
 
   it 'reads the items of every agent in a test' do
