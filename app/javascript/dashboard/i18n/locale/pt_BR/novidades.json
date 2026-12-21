@@ -21,7 +21,7 @@
       },
       "AI_MEDIA_ANALYSIS": {
         "TITLE": "Análise de imagens, PDFs e vídeos dos clientes",
-        "TEXT": "Em Inteligência artificial › Assistente e recursos, o novo item Análise de mídia usa uma chave do Gemini para ler as imagens, os PDFs e os vídeos que os clientes mandam (comprovantes, documentos, luzes do roteador, etiqueta de aparelho). A descrição aparece embaixo da mídia na conversa, em \"Análise da IA\", e os agentes de IA a recebem no lugar do arquivo, esperando a análise terminar antes de responder. Dá para ligar ou desligar cada tipo de mídia."
+        "TEXT": "Em Inteligência artificial › Assistente e recursos, o novo item Análise de mídia usa uma chave do Gemini para ler as imagens, os PDFs e os vídeos que os clientes mandam (comprovantes, documentos, luzes do roteador, etiqueta de aparelho). A descrição aparece embaixo da mídia na conversa, em \"Análise da IA\", e os agentes de IA a recebem no lugar do arquivo, esperando a análise terminar antes de responder. Dá para ligar ou desligar cada tipo de mídia. A análise aparece formatada, com negrito e listas."
       },
       "KNOWLEDGE_SITE_ASSISTANT": {
         "TITLE": "Base de conhecimento: ler o site inteiro e itens só para o K-Zé",

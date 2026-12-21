@@ -21,7 +21,7 @@
       },
       "AI_MEDIA_ANALYSIS": {
         "TITLE": "Analysis of customers' images, PDFs and videos",
-        "TEXT": "In Artificial intelligence › Assistant and features, the new Media analysis item uses a Gemini key to read the images, PDFs and videos customers send (receipts, documents, router lights, device labels). The description shows under the media in the conversation, as \"AI analysis\", and the AI agents get it in place of the file, waiting for the analysis before answering. Each kind of media can be turned on or off."
+        "TEXT": "In Artificial intelligence › Assistant and features, the new Media analysis item uses a Gemini key to read the images, PDFs and videos customers send (receipts, documents, router lights, device labels). The description shows under the media in the conversation, as \"AI analysis\", and the AI agents get it in place of the file, waiting for the analysis before answering. Each kind of media can be turned on or off. The analysis shows formatted, with bold and lists."
       },
       "KNOWLEDGE_SITE_ASSISTANT": {
         "TITLE": "Knowledge base: read a whole site and items only for K-Zé",
