@@ -141,8 +141,8 @@ RSpec.describe 'Credentials API', type: :request do
 
       put url, params: { ai_feature_setting: { credential_id: gemini.id, fallback_credential_id: reserve.id, fallback_model: 'gemini-lite' } },
                headers: admin.create_new_auth_token, as: :json
-      expect(response.parsed_body.slice('fallback_credential_id', 'fallback_model')).to eq('fallback_credential_id' => reserve.id,
-                                                                                             'fallback_model' => 'gemini-lite')
+      reserve_fields = { 'fallback_credential_id' => reserve.id, 'fallback_model' => 'gemini-lite' }
+      expect(response.parsed_body.slice('fallback_credential_id', 'fallback_model')).to eq(reserve_fields)
 
       put url, params: { ai_feature_setting: { credential_id: gemini.id, fallback_credential_id: '' } },
                headers: admin.create_new_auth_token, as: :json

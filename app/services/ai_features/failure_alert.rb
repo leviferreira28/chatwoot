@@ -9,7 +9,8 @@ class AiFeatures::FailureAlert
   pattr_initialize [:setting!, :model!, :error!]
 
   def perform
-    setting.update_columns(settings: setting.settings.merge('last_failure' => failure), updated_at: Time.current)
+    # A setting that no longer validates (its key removed meanwhile) still gets the e-mail
+    setting.update(settings: setting.settings.merge('last_failure' => failure))
     email if Redis::Alfred.set(format(EMAIL_KEY, id: setting.id), 1, nx: true, ex: EMAIL_INTERVAL)
     Rails.logger.warn("[AiFeatures] #{setting.feature}: #{model} failed (#{failure['error']})")
   end
