@@ -1,0 +1,42 @@
+<script setup>
+import { computed, ref } from 'vue';
+
+// What the media analysis (Settings › IA) saw in a customer's image, PDF or video, under it
+const props = defineProps({
+  text: { type: String, required: true },
+});
+
+const PREVIEW_LENGTH = 200;
+
+const isExpanded = ref(false);
+const isLong = computed(() => props.text.length > PREVIEW_LENGTH);
+const shown = computed(() =>
+  isLong.value && !isExpanded.value
+    ? `${props.text.slice(0, PREVIEW_LENGTH)}…`
+    : props.text
+);
+</script>
+
+<template>
+  <div
+    class="mt-2 p-3 text-sm bg-n-alpha-1 rounded-lg break-words whitespace-pre-line text-n-slate-12"
+    @click.stop
+  >
+    <span class="flex items-center gap-1 mb-1 text-label-small text-n-slate-11">
+      <span class="i-lucide-sparkles size-3" />
+      {{ $t('CONVERSATION.AI_MEDIA_DESCRIPTION') }}
+    </span>
+    {{ shown }}
+    <button
+      v-if="isLong"
+      class="block mt-1 p-0 border-0 bg-transparent text-n-slate-11 hover:text-n-slate-12 font-medium"
+      @click="isExpanded = !isExpanded"
+    >
+      {{
+        isExpanded
+          ? $t('CONVERSATION.VOICE_CALL.TRANSCRIPT_SHOW_LESS')
+          : $t('CONVERSATION.VOICE_CALL.TRANSCRIPT_SHOW_MORE')
+      }}
+    </button>
+  </div>
+</template>

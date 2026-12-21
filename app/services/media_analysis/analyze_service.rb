@@ -1,0 +1,61 @@
+# Describes a file the customer sent (image, PDF or video) when the account turned media
+# analysis on (Settings › IA), with the instructions the n8n flows used. The text is kept in
+# the attachment (meta "ai_description"): the conversation shows it under the file and the AI
+# agents read it in place of the file.
+class MediaAnalysis::AnalyzeService
+  LOG_TAG = '[MediaAnalysis]'.freeze
+  MAX_TEXT = 4000
+  # The n8n instructions, one per kind of file
+  PROMPTS = YAML.load_file(Rails.root.join('config/media_analysis_prompts.yml')).freeze
+
+  pattr_initialize [:attachment!]
+
+  def self.kind_of(attachment)
+    return 'image' if attachment.image?
+    return 'video' if attachment.video?
+
+    'pdf' if attachment.file? && attachment.file.attached? && attachment.file.content_type == 'application/pdf'
+  end
+
+  def perform
+    return unless pending?
+
+    text = attachment.file.blob.open { |file| client.describe(file.read, attachment.file.content_type, PROMPTS.fetch(kind)) }
+    return log("attachment #{attachment.id}: no text") if text.blank?
+
+    save(kind == 'pdf' ? MediaAnalysis::PdfSummary.new(text).to_s : text)
+  end
+
+  # A customer file the account analyses that has no description yet
+  def pending?
+    message = attachment.message
+    return false unless message&.incoming? && kind && setting&.media_types&.include?(kind)
+
+    attachment.file.attached? && attachment.file.blob.byte_size <= MediaAnalysis::GeminiClient::MAX_FILE_SIZE &&
+      attachment.meta&.dig('ai_description').blank?
+  end
+
+  private
+
+  def kind
+    @kind ||= self.class.kind_of(attachment)
+  end
+
+  def setting
+    @setting ||= attachment.message&.account&.ai_feature_settings&.find_by(feature: AiFeatureSetting::MEDIA_FEATURE)
+  end
+
+  def client
+    MediaAnalysis::GeminiClient.new(setting: setting)
+  end
+
+  def save(text)
+    attachment.update!(meta: (attachment.meta || {}).merge('ai_description' => text.strip.first(MAX_TEXT)))
+    attachment.message.reload.send_update_event
+    log("attachment #{attachment.id}: #{kind} described in #{text.length} characters")
+  end
+
+  def log(text)
+    Rails.logger.info("#{LOG_TAG} #{text}")
+  end
+end

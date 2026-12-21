@@ -2,8 +2,11 @@
 # to the customer as "assistant") and, last, the customer messages not answered yet in the
 # blocks the system block describes (# Mensagem do cliente, # [nome_contato], # Agente atual,
 # # Data e Horário atual, # Contexto interno de handoff). Audio goes as its transcription,
-# a location as its coordinates, images and files as a short note.
+# a location as its coordinates, images, PDFs and videos with what the media analysis saw
+# in them (Settings › IA), other files as a short note.
 class AiAgents::TurnInput
+  MEDIA_LABELS = { 'image' => '[imagem]', 'pdf' => '[documento PDF]', 'video' => '[vídeo]' }.freeze
+
   TIME_ZONE = 'America/Bahia'.freeze
   WEEKDAYS = %w[domingo segunda-feira terça-feira quarta-feira quinta-feira sexta-feira sábado].freeze
 
@@ -14,12 +17,10 @@ class AiAgents::TurnInput
   end
 
   # An audio still being transcribed: the turn waits a little for its text
+  # An audio still being transcribed, or an image, PDF or video still being described
   def waiting_transcription?
-    setting = conversation.account.transcription_setting
-    return false if setting.nil?
-
-    pending.any? do |message|
-      setting.transcribes?(message) && message.attachments.any? { |file| file.audio? && file.meta&.dig('transcribed_text').blank? }
+    waiting_audio? || pending.any? do |message|
+      message.attachments.any? { |file| MediaAnalysis::AnalyzeService.new(attachment: file).pending? }
     end
   end
 
@@ -61,6 +62,15 @@ class AiAgents::TurnInput
     end
   end
 
+  def waiting_audio?
+    setting = conversation.account.transcription_setting
+    return false if setting.nil?
+
+    pending.any? do |message|
+      setting.transcribes?(message) && message.attachments.any? { |file| file.audio? && file.meta&.dig('transcribed_text').blank? }
+    end
+  end
+
   def history_limit
     AgentToolSetting.for(conversation.account).number('historico_mensagens')
   end
@@ -78,7 +88,14 @@ class AiAgents::TurnInput
     return location_text(file) if file.location?
     return '[figurinha]' if file.file&.content_type == 'image/webp'
 
-    file.image? ? '[imagem]' : "[#{file.file_type}]"
+    media_text(file)
+  end
+
+  # Images, PDFs and videos go with what the media analysis saw in them
+  def media_text(file)
+    label = MEDIA_LABELS.fetch(MediaAnalysis::AnalyzeService.kind_of(file), "[#{file.file_type}]")
+    description = file.meta&.dig('ai_description')
+    description.present? ? "#{label} #{description}" : label
   end
 
   def audio_text(file)

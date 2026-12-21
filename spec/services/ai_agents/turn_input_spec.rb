@@ -26,4 +26,13 @@ RSpec.describe AiAgents::TurnInput do
 
     expect(input.messages.size).to eq(11)
   end
+
+  it 'gives what the media analysis saw in an image' do
+    message = customer_says(nil)
+    attachment = message.attachments.new(account_id: account.id, file_type: :image, meta: { 'ai_description' => 'Comprovante de PIX de R$ 60,00' })
+    attachment.file.attach(io: Rails.root.join('spec/assets/sample.png').open, filename: 'pix.png', content_type: 'image/png')
+    attachment.save!
+
+    expect(input.blocks).to include('[imagem] Comprovante de PIX de R$ 60,00')
+  end
 end

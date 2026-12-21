@@ -480,7 +480,8 @@
       "UNKNOWN": "Mensagem apagada",
       "BY_CONTACT": "Apagada pelo cliente no WhatsApp",
       "BY_AGENT": "Apagada por {name}"
-    }
+    },
+    "AI_MEDIA_DESCRIPTION": "Análise da IA"
   },
   "EMAIL_TRANSCRIPT": {
     "TITLE": "Enviar transcrição de conversa",

@@ -25,15 +25,18 @@ class Api::V1::Accounts::AiFeatureSettingsController < Api::V1::Accounts::BaseCo
   private
 
   def setting_attributes(setting)
-    attributes = params.require(:ai_feature_setting).permit(:credential_id, :model, :instructions, :assistant_name, disabled_tools: [])
-    extra = { 'disabled_tools' => attributes.delete(:disabled_tools), 'assistant_name' => attributes.delete(:assistant_name) }.compact
+    attributes = params.require(:ai_feature_setting).permit(:credential_id, :model, :instructions, :assistant_name,
+                                                             disabled_tools: [], media_types: [])
+    extra = { 'disabled_tools' => attributes.delete(:disabled_tools), 'assistant_name' => attributes.delete(:assistant_name),
+              'media_types' => attributes.delete(:media_types) }.compact
     attributes[:settings] = setting.settings.merge(extra) if extra.any?
     attributes
   end
 
   def present(feature, setting)
     { feature: feature, credential_id: setting&.credential_id, model: setting&.model, instructions: setting&.instructions,
-      disabled_tools: setting&.disabled_tools || [], assistant_name: setting&.assistant_name }
+      disabled_tools: setting&.disabled_tools || [], assistant_name: setting&.assistant_name,
+      media_types: setting&.media_types || AiFeatureSetting::MEDIA_TYPES }
   end
 
   def validate_feature

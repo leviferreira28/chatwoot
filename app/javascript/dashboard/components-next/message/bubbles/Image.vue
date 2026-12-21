@@ -8,6 +8,7 @@ import Button from 'next/button/Button.vue';
 import Icon from 'next/icon/Icon.vue';
 import { useSnakeCase } from 'dashboard/composables/useTransformKeys';
 import { useMessageContext } from '../provider.js';
+import AiMediaDescription from '../AiMediaDescription.vue';
 import { downloadFile } from '@chatwoot/utils';
 
 import GalleryView from 'dashboard/components/widgets/conversation/components/GalleryView.vue';
@@ -84,6 +85,10 @@ const handleImageError = () => {
         />
       </div>
     </div>
+    <AiMediaDescription
+      v-if="attachment.aiDescription"
+      :text="attachment.aiDescription"
+    />
   </BaseBubble>
   <GalleryView
     v-if="showGallery"

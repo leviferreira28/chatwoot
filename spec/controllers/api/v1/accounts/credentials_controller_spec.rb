@@ -117,5 +117,16 @@ RSpec.describe 'Credentials API', type: :request do
       linked = { 'feature' => 'template_writer', 'credential_id' => own.id, 'model' => 'llama-3.3-70b-versatile' }
       expect(response.parsed_body['payload']).to include(hash_including(linked))
     end
+
+    it 'analyses media only through Gemini, with the kinds chosen' do
+      openai = create(:credential, account: account, provider: 'openai')
+      put "#{features}/media_analysis", params: { ai_feature_setting: { credential_id: openai.id } }, headers: admin.create_new_auth_token, as: :json
+      expect(response).to have_http_status(:unprocessable_entity)
+
+      gemini = create(:credential, account: account, provider: 'gemini')
+      put "#{features}/media_analysis", params: { ai_feature_setting: { credential_id: gemini.id, media_types: %w[image pdf] } },
+                                        headers: admin.create_new_auth_token, as: :json
+      expect(response.parsed_body['media_types']).to eq(%w[image pdf])
+    end
   end
 end

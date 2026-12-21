@@ -6,7 +6,8 @@ class AiAgents::ReplyJob < ApplicationJob
   queue_as :default
 
   RETRY_WAIT = 5.seconds
-  MAX_WAITS = 3
+  # Up to 30 s for an audio transcription or a video being described (MediaAnalysis)
+  MAX_WAITS = 6
   # Longer than a turn with tools and fallbacks can take
   LOCK_SECONDS = 180
   LOCK_KEY = 'ai_agents:turn:%<id>d'.freeze

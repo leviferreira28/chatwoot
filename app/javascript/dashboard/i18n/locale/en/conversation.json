@@ -494,7 +494,8 @@
       "UNKNOWN": "Message deleted",
       "BY_CONTACT": "Deleted by the customer on WhatsApp",
       "BY_AGENT": "Deleted by {name}"
-    }
+    },
+    "AI_MEDIA_DESCRIPTION": "AI analysis"
   },
   "EMAIL_TRANSCRIPT": {
     "TITLE": "Send conversation transcript",

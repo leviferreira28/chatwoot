@@ -21,7 +21,15 @@ const AI_PROVIDERS = [
   'openai_compatible',
 ];
 // The kind of model each feature needs; the field only suggests models of that kind
-const FEATURE_MODEL_KINDS = { template_writer: 'text', copilot: 'text' };
+const FEATURE_MODEL_KINDS = {
+  template_writer: 'text',
+  copilot: 'text',
+  media_analysis: 'text',
+};
+// Media analysis reads images, PDFs and videos, which only Gemini does
+const MEDIA_FEATURE = 'media_analysis';
+const MEDIA_PROVIDER = 'gemini';
+const MEDIA_TYPES = ['image', 'pdf', 'video'];
 // The assistant also takes its own instructions and a choice of tools
 const ASSISTANT_FEATURE = 'copilot';
 
@@ -35,6 +43,17 @@ const savingFeature = ref(null);
 const aiCredentials = computed(() =>
   credentials.value.filter(item => AI_PROVIDERS.includes(item.provider))
 );
+
+const credentialsFor = row =>
+  row.feature === MEDIA_FEATURE
+    ? aiCredentials.value.filter(item => item.provider === MEDIA_PROVIDER)
+    : aiCredentials.value;
+
+const setMediaType = (row, type, enabled) => {
+  row.media_types = enabled
+    ? [...row.media_types, type]
+    : row.media_types.filter(item => item !== type);
+};
 
 const credentialLabel = credential =>
   credential.global
@@ -97,6 +116,7 @@ const load = async () => {
       instructions: row.instructions || '',
       assistant_name: row.assistant_name || '',
       disabled_tools: row.disabled_tools || [],
+      media_types: row.media_types || MEDIA_TYPES,
     }));
     rows.value.forEach(row => loadModels(row.credential_id));
     loadAssistantTools();
@@ -113,6 +133,9 @@ const save = async row => {
         ai_feature_setting: {
           credential_id: row.credential_id,
           model: row.model.trim(),
+          ...(row.feature === MEDIA_FEATURE
+            ? { media_types: row.media_types }
+            : {}),
           ...(row.feature === ASSISTANT_FEATURE
             ? {
                 instructions: row.instructions,
@@ -185,7 +208,7 @@ onMounted(load);
               >
                 <option value="">{{ $t('AI_FEATURES.OFF') }}</option>
                 <option
-                  v-for="credential in aiCredentials"
+                  v-for="credential in credentialsFor(row)"
                   :key="credential.id"
                   :value="credential.id"
                 >
@@ -223,6 +246,22 @@ onMounted(load);
               sm
               @click="save(row)"
             />
+          </div>
+          <div
+            v-if="row.feature === MEDIA_FEATURE && row.credential_id"
+            class="flex flex-wrap gap-4"
+          >
+            <label
+              v-for="type in MEDIA_TYPES"
+              :key="type"
+              class="flex items-center gap-2 text-label text-n-slate-12"
+            >
+              <Switch
+                :model-value="row.media_types.includes(type)"
+                @update:model-value="setMediaType(row, type, $event)"
+              />
+              {{ $t(`AI_FEATURES.MEDIA_TYPES.${type}`) }}
+            </label>
           </div>
           <template
             v-if="row.feature === ASSISTANT_FEATURE && row.credential_id"

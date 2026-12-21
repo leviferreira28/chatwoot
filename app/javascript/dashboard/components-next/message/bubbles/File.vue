@@ -5,6 +5,7 @@ import { useI18n } from 'vue-i18n';
 import { useMessageContext } from '../provider.js';
 import BaseAttachmentBubble from './BaseAttachment.vue';
 import FileIcon from 'next/icon/FileIcon.vue';
+import AiMediaDescription from '../AiMediaDescription.vue';
 
 const { attachments } = useMessageContext();
 
@@ -21,6 +22,8 @@ const fileName = computed(() => {
   }
   return t('CONVERSATION.UNKNOWN_FILE_TYPE');
 });
+
+const aiDescription = computed(() => attachments.value[0].aiDescription);
 
 const fileType = computed(() => {
   return fileName.value.split('.').pop();
@@ -41,5 +44,9 @@ const fileType = computed(() => {
     <template #icon>
       <FileIcon :file-type="fileType" class="size-4" />
     </template>
+    <div class="truncate text-sm text-n-slate-11">
+      {{ decodeURI(fileName) }}
+    </div>
+    <AiMediaDescription v-if="aiDescription" :text="aiDescription" />
   </BaseAttachmentBubble>
 </template>

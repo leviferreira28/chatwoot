@@ -19,9 +19,13 @@
 #
 
 # Which credential and model an account's AI feature uses (Settings › IA). Without one the
-# feature stays off.
+# feature stays off. Media analysis (customer images, PDFs and videos described for the AI
+# agents and the team) goes through Gemini, the one that reads all three.
 class AiFeatureSetting < ApplicationRecord
-  FEATURES = %w[template_writer copilot].freeze
+  FEATURES = %w[template_writer copilot media_analysis].freeze
+  MEDIA_FEATURE = 'media_analysis'.freeze
+  MEDIA_TYPES = %w[image pdf video].freeze
+  MEDIA_PROVIDER = 'gemini'.freeze
   # The assistant's name in the panels (its picture is the KzNet mascot, K-Zé)
   MAX_NAME_LENGTH = 40
 
@@ -32,6 +36,7 @@ class AiFeatureSetting < ApplicationRecord
   validates :instructions, length: { maximum: 8000 }
   validate :credential_available
   validate :acceptable_assistant_name
+  validate :media_through_gemini, if: -> { feature == MEDIA_FEATURE }
 
   # The assistant's tools the administrator switched off (Settings › IA)
   def disabled_tools
@@ -40,6 +45,11 @@ class AiFeatureSetting < ApplicationRecord
 
   def assistant_name
     settings['assistant_name'].presence
+  end
+
+  # The kinds of media analysed (all of them until the administrator turns one off)
+  def media_types
+    settings.key?('media_types') ? Array(settings['media_types']) & MEDIA_TYPES : MEDIA_TYPES
   end
 
   # The model to ask: the one chosen here, otherwise the credential's default
@@ -51,6 +61,10 @@ class AiFeatureSetting < ApplicationRecord
 
   def acceptable_assistant_name
     errors.add(:base, I18n.t('assistant.errors.name_too_long')) if assistant_name.to_s.length > MAX_NAME_LENGTH
+  end
+
+  def media_through_gemini
+    errors.add(:credential, :invalid) unless credential&.provider == MEDIA_PROVIDER
   end
 
   def credential_available
