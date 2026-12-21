@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { emitter } from 'shared/helpers/mitt';
 import { BUS_EVENTS } from 'shared/constants/busEvents';
 import AssistantAPI from 'dashboard/api/assistant';
+import { useMessageFormatter } from 'shared/composables/useMessageFormatter';
 import {
   assistantProfile,
   assistantSession,
@@ -22,6 +23,8 @@ const props = defineProps({
 });
 const emit = defineEmits(['close', 'toggleExpand']);
 
+// The assistant answers in Markdown (bold, lists, `code`): shown formatted, not with the marks
+const { formatMessage } = useMessageFormatter();
 const { t } = useI18n();
 
 const assistantName = computed(
@@ -237,6 +240,7 @@ const onKeydown = event => {
           :class="{ 'items-end': message.role === 'user' }"
         >
           <span
+            v-if="message.role === 'user' || message.failed"
             class="px-3 py-2 rounded-2xl text-body-main whitespace-pre-line break-words"
             :class="[
               message.role === 'user'
@@ -247,6 +251,11 @@ const onKeydown = event => {
           >
             {{ message.content }}
           </span>
+          <div
+            v-else
+            v-dompurify-html="formatMessage(message.content, false, false)"
+            class="px-3 py-2 rounded-2xl rounded-ss-md text-body-main break-words bg-n-alpha-2 text-n-slate-12 [&_p]:m-0 [&_p+p]:mt-2 [&_ul]:my-1 [&_ul]:list-disc [&_ul]:ps-4 [&_ol]:my-1 [&_ol]:list-decimal [&_ol]:ps-4 [&_code]:px-1 [&_code]:rounded [&_code]:bg-n-alpha-2"
+          />
           <button
             v-if="
               conversationId && message.role === 'assistant' && !message.failed

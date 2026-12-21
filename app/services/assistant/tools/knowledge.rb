@@ -61,7 +61,28 @@ class Assistant::Tools::Knowledge
     @help_texts ||= HELP_SOURCES.flat_map do |file, key|
       path = HELP_LOCALE_DIR.join(file)
       path.exist? ? leaf_texts(JSON.parse(path.read)[key]) : []
+    end + screen_help_texts
+  end
+
+  # The help of each settings screen: its title and HELP text with the hints of its fields
+  # (such as Filtros de mensagens and its "Só para estes números")
+  def screen_help_texts
+    HELP_LOCALE_DIR.glob('*.json').flat_map { |path| screen_helps(JSON.parse(path.read)) }
+  end
+
+  def screen_helps(node)
+    return [] unless node.is_a?(Hash)
+
+    own = node['HELP'].is_a?(String) ? [screen_help(node)] : []
+    own + node.values.flat_map { |value| screen_helps(value) }
+  end
+
+  def screen_help(node)
+    hints = node.filter_map do |key, value|
+      label = node[key.delete_suffix('_HINT')]
+      "#{label}: #{value}" if key.end_with?('_HINT') && value.is_a?(String) && label.is_a?(String)
     end
+    [[node['TITLE'], node['HELP']].select { |text| text.is_a?(String) }.join(': '), *hints].join(' ')
   end
 
   # Title and text side by side where an entry has both

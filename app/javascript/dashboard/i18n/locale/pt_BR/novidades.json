@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "ASSISTANT_SCREEN_HELP": {
+        "TITLE": "K-Zé conhece a ajuda de cada tela e responde formatado",
+        "TEXT": "O K-Zé passou a ler também a ajuda das telas de configuração e as dicas dos campos (por exemplo, o campo \"Só para estes números\" dos Filtros de mensagens, onde ficam os números de teste do /sair e do /limpar). As respostas dele aparecem formatadas, com negrito e listas, sem os asteriscos."
+      },
       "AI_SELECTED_SERVICE_PANEL": {
         "TITLE": "O serviço escolhido pela IA aparece no painel do cliente",
         "TEXT": "Quando um agente de IA escolhe o contrato do cliente, o painel Cliente (e Financeiro, Suporte e Rede) passa a mostrar esse mesmo serviço já selecionado, inclusive com mais de um cadastro no número. Antes o painel abria no primeiro cadastro e a equipe tinha que escolher de novo, mesmo depois de a IA escalar. Vale para as conversas a partir desta atualização."

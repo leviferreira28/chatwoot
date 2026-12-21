@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "ASSISTANT_SCREEN_HELP": {
+        "TITLE": "K-Zé knows each screen's help and answers formatted",
+        "TEXT": "K-Zé now also reads the help of the settings screens and the hints of their fields (for example the \"Only for these numbers\" field of Message filters, where the test numbers of /sair and /limpar go). His answers show formatted, with bold and lists, without the asterisks."
+      },
       "AI_SELECTED_SERVICE_PANEL": {
         "TITLE": "The service the AI chose shows in the customer panel",
         "TEXT": "When an AI agent picks the customer's contract, the Customer panel (and Finance, Support and Network) now shows that same service already selected, even with more than one registration on the number. Before, the panel opened on the first registration and the team had to choose again, even after the AI escalated. Applies to conversations from this update on."
