@@ -131,6 +131,22 @@ RSpec.describe AiAgents::Turn do
     expect(conversation.messages.activity.last.content).to include('Katia', 'Kaio')
   end
 
+  it 'gives the handoff only to the first answer of the agent that received it' do
+    account.ai_agents.create!(name: 'Kaio', role: 'suporte', credential: main_key, model: 'gpt-kaio', tools: [])
+    stub_request(:post, openai).with { |req| req.body.include?('"gpt-test"') }
+                               .to_return(answer_with(acao: 'transferir', novo_agente: 'suporte', resposta: '',
+                                                      motivo: 'transferencia: sem internet', motivo_atendimento: 'sem_conexao'))
+    kaio_turns = stub_request(:post, openai).with { |req| req.body.include?('"gpt-kaio"') }
+                                            .to_return(answer_with(acao: 'aguardar', resposta: 'Qual o seu CPF?'))
+
+    run_turn
+    customer_says('123')
+    run_turn
+
+    expect(kaio_turns.with { |req| req.body.include?('\\"reentrada\\":1') }).to have_been_made.once
+    expect(saved_session.handoff).to eq({})
+  end
+
   it 'sends nothing when a person answered while the AI was thinking' do
     stub_request(:post, openai).to_return(lambda do |_request|
       AiAgents::Session.new(conversation).stop!

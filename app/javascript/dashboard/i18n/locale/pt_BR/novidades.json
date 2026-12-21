@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_HANDOFF_ONCE": {
+        "TITLE": "Agente que recebe a transferência se apresenta uma vez só",
+        "TEXT": "Depois de receber uma transferência, o agente de IA (ex.: a Júlia) se apresentava de novo a cada mensagem. Agora o aviso de transferência vale só para a primeira resposta dele, como no n8n."
+      },
       "AI_LOCATION_HISTORY": {
         "TITLE": "IA recebe a localização do cliente e lê mais da conversa",
         "TEXT": "Quando o cliente manda a localização pelo WhatsApp, a IA recebe a latitude, a longitude e o nome do lugar, e a Júlia pode consultar a viabilidade por coordenadas. Em Ferramentas › Regras gerais dá para ajustar quantas mensagens anteriores a IA lê (padrão 50, antes eram 20) e quanto tempo ela espera por mais mensagens antes de responder tudo junto (padrão 8 segundos)."

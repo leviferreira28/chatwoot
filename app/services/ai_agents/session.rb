@@ -46,8 +46,10 @@ class AiAgents::Session
     save!('ativa' => true, 'agente_id' => agent.id)
   end
 
+  # The handoff goes only to the first answer of the agent that received it, as in n8n:
+  # on the next turns the agent doesn't take itself as just arrived (no new presentation)
   def answered!(message_id)
-    save!('ultima_id' => message_id)
+    save!('ultima_id' => message_id, 'handoff' => {})
   end
 
   # The conversation moves to another agent; coming back to one already visited counts as a return
