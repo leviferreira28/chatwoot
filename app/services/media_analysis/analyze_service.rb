@@ -28,7 +28,7 @@ class MediaAnalysis::AnalyzeService
   def perform
     return unless pending?
 
-    text = attachment.file.blob.open { |file| client.describe(file.read, attachment.file.content_type, PROMPTS.fetch(kind)) }
+    text = attachment.file.blob.open { |file| describe(file.read) }
     return log("attachment #{attachment.id}: no text") if text.blank?
 
     save(kind == 'pdf' ? MediaAnalysis::PdfSummary.new(text).to_s : text)
@@ -57,8 +57,11 @@ class MediaAnalysis::AnalyzeService
     @setting ||= attachment.message&.account&.ai_feature_settings&.find_by(feature: AiFeatureSetting::MEDIA_FEATURE)
   end
 
-  def client
-    MediaAnalysis::GeminiClient.new(setting: setting)
+  # The main credential first; the reserve when it fails. The last failure goes to the job's retries.
+  def describe(data)
+    setting.with_reserve(MediaAnalysis::GeminiClient::Error) do |credential, model|
+      MediaAnalysis::GeminiClient.new(credential: credential, model: model).describe(data, attachment.file.content_type, PROMPTS.fetch(kind))
+    end
   end
 
   def save(text)

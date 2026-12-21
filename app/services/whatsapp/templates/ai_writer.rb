@@ -37,8 +37,9 @@ class Whatsapp::Templates::AiWriter
     setting = account.ai_feature_settings.find_by(feature: FEATURE)
     raise Error, I18n.t('message_templates.errors.ai_not_linked') unless setting
 
-    text = Credentials::ChatCompletion.new(credential: setting.credential, model: setting.model_to_use,
-                                           system: SYSTEM, prompt: prompt).perform
+    text = setting.with_reserve(Credentials::ChatCompletion::Error) do |credential, model|
+      Credentials::ChatCompletion.new(credential: credential, model: model, system: SYSTEM, prompt: prompt).perform
+    end
     parse(text)
   rescue Credentials::ChatCompletion::Error => e
     raise Error, I18n.t('message_templates.errors.ai_failed', error: e.message)

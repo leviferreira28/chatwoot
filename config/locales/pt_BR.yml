@@ -1241,6 +1241,13 @@ pt_BR:
   whatsapp:
     meta_apps:
       installation: 'Principal'
+  ai_features:
+    names:
+      template_writer: 'Criar modelo com IA'
+      copilot: 'Assistente'
+      media_analysis: 'Análise de mídia'
+    alerts:
+      email_subject: 'A IA principal de %{feature} falhou'
   assistant:
     invoice_message: "Segue sua fatura:\nVencimento: %{due}\nValor: R$ %{amount}\nLinha digitável: %{barcode}\nPIX copia e cola: %{pix}\nLink: %{link}"
     results:

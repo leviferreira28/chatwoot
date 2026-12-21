@@ -1143,6 +1143,13 @@ en:
   whatsapp:
     meta_apps:
       installation: 'Main'
+  ai_features:
+    names:
+      template_writer: 'Write template with AI'
+      copilot: 'Assistant'
+      media_analysis: 'Media analysis'
+    alerts:
+      email_subject: 'The main AI of %{feature} failed'
   assistant:
     invoice_message: "Here is your invoice:\nDue: %{due}\nAmount: R$ %{amount}\nBarcode: %{barcode}\nPIX: %{pix}\nLink: %{link}"
     results:

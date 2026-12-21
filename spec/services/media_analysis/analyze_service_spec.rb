@@ -50,4 +50,22 @@ RSpec.describe MediaAnalysis::AnalyzeService do
     expect(described_class.new(attachment: customer_file('spec/assets/sample.pdf', 'application/pdf', message_type: :outgoing)).pending?)
       .to be(false)
   end
+
+  it 'uses the reserve when the main credential fails and warns the administrators' do
+    reserve = create(:credential, account: account, provider: 'gemini')
+    setting = account.ai_feature_settings.find_by(feature: 'media_analysis')
+    setting.update!(settings: { 'fallback' => { 'credential_id' => reserve.id, 'model' => 'gemini-lite' } })
+    stub_request(:post, gemini).to_return(status: 429, body: { error: { message: 'quota' } }.to_json)
+    reserve_request = stub_request(:post, gemini.sub('gemini-flash', 'gemini-lite'))
+                      .to_return(status: 200, headers: { 'Content-Type' => 'application/json' },
+                                 body: { candidates: [{ content: { parts: [{ text: 'Luzes do roteador acesas' }] } }] }.to_json)
+    attachment = customer_file('spec/assets/sample.png', 'image/png')
+    Redis::Alfred.delete(format(AiFeatures::FailureAlert::EMAIL_KEY, id: setting.id))
+
+    expect { described_class.new(attachment: attachment).perform }.to have_enqueued_job(ActionMailer::MailDeliveryJob)
+
+    expect(reserve_request).to have_been_made
+    expect(attachment.reload.meta['ai_description']).to eq('Luzes do roteador acesas')
+    expect(setting.reload.settings['last_failure']).to include('model' => 'models/gemini-flash', 'reserve' => true)
+  end
 end

@@ -1,0 +1,12 @@
+<p>Olá,</p>
+
+<p>A credencial principal de <strong>{{meta.feature}}</strong> (modelo {{meta.model}}) falhou: {{meta.error}}</p>
+{% if meta.reserve %}
+<p>A reserva assumiu e o recurso segue funcionando. Confira a chave, o limite de uso ou o modelo da principal.</p>
+{% else %}
+<p>Não há reserva configurada, então o recurso ficou sem resposta. Confira a chave, o limite de uso ou o modelo, ou cadastre uma reserva.</p>
+{% endif %}
+
+<p>
+Abra Inteligência artificial › Assistente e recursos <a href="{{action_url}}">aqui</a>.
+</p>

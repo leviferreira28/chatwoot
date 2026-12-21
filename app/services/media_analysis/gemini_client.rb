@@ -7,7 +7,7 @@ class MediaAnalysis::GeminiClient
 
   class Error < StandardError; end
 
-  pattr_initialize [:setting!]
+  pattr_initialize [:credential!, :model!]
 
   def describe(data, mime_type, prompt)
     response = HTTParty.post(url, headers: headers, body: body(data, mime_type, prompt).to_json, timeout: TIMEOUT)
@@ -22,11 +22,11 @@ class MediaAnalysis::GeminiClient
 
   # Gemini lists its models as "models/gemini-…"; the address takes the name alone
   def url
-    "#{BASE_URL}/models/#{setting.model_to_use.to_s.delete_prefix('models/')}:generateContent"
+    "#{BASE_URL}/models/#{model.to_s.delete_prefix('models/')}:generateContent"
   end
 
   def headers
-    { 'x-goog-api-key' => setting.credential.api_key, 'Content-Type' => 'application/json' }
+    { 'x-goog-api-key' => credential.api_key, 'Content-Type' => 'application/json' }
   end
 
   def body(data, mime_type, prompt)

@@ -26,7 +26,7 @@ class Assistant::Runner
   def perform
     history = cleaned_history
     MAX_STEPS.times do
-      answer = llm.chat(system: system_prompt, messages: history, tools: toolbox.tools.map(&:definition))
+      answer = ask(history)
       return { reply: answer[:text], pending_actions: [] } if answer[:tool_calls].empty?
 
       history << { role: 'assistant', content: answer[:text], tool_calls: answer[:tool_calls] }
@@ -38,8 +38,12 @@ class Assistant::Runner
 
   private
 
-  def llm
-    @llm ||= Assistant::LlmClient.new(credential: setting.credential, model: setting.model_to_use)
+  # The main credential first; the reserve when it fails
+  def ask(history)
+    setting.with_reserve(Credentials::ChatCompletion::Error) do |credential, model|
+      Assistant::LlmClient.new(credential: credential, model: model)
+                          .chat(system: system_prompt, messages: history, tools: toolbox.tools.map(&:definition))
+    end
   end
 
   def toolbox

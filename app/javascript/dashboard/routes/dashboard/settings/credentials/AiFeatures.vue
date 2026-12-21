@@ -60,9 +60,23 @@ const credentialLabel = credential =>
     ? t('AI_FEATURES.GLOBAL_OPTION', { name: credential.name })
     : credential.name;
 
-const defaultModelOf = row =>
-  credentials.value.find(item => item.id === Number(row.credential_id))
+const defaultModelOf = credentialId =>
+  credentials.value.find(item => item.id === Number(credentialId))
     ?.default_model || '';
+const modelPlaceholder = credentialId =>
+  defaultModelOf(credentialId)
+    ? t('AI_FEATURES.MODEL_DEFAULT', { model: defaultModelOf(credentialId) })
+    : '';
+
+// The reserve credential: the main one's choices, minus the main one
+const reserveCredentialsFor = row =>
+  credentialsFor(row).filter(item => item.id !== Number(row.credential_id));
+
+const failureTime = failure =>
+  new Date(failure.at).toLocaleString('pt-BR', {
+    dateStyle: 'short',
+    timeStyle: 'short',
+  });
 
 // Models of each credential, asked once to its service, for the model field suggestions
 const modelsByCredential = reactive({});
@@ -76,8 +90,8 @@ const loadModels = async credentialId => {
     modelsByCredential[credentialId] = [];
   }
 };
-const modelsOf = row =>
-  (modelsByCredential[row.credential_id] || []).filter(
+const modelsOf = (row, credentialId = row.credential_id) =>
+  (modelsByCredential[credentialId] || []).filter(
     model => model.kind === (FEATURE_MODEL_KINDS[row.feature] || 'text')
   );
 
@@ -117,8 +131,13 @@ const load = async () => {
       assistant_name: row.assistant_name || '',
       disabled_tools: row.disabled_tools || [],
       media_types: row.media_types || MEDIA_TYPES,
+      fallback_credential_id: row.fallback_credential_id || '',
+      fallback_model: row.fallback_model || '',
     }));
-    rows.value.forEach(row => loadModels(row.credential_id));
+    rows.value.forEach(row => {
+      loadModels(row.credential_id);
+      loadModels(row.fallback_credential_id);
+    });
     loadAssistantTools();
   } finally {
     isLoading.value = false;
@@ -133,6 +152,8 @@ const save = async row => {
         ai_feature_setting: {
           credential_id: row.credential_id,
           model: row.model.trim(),
+          fallback_credential_id: row.fallback_credential_id,
+          fallback_model: row.fallback_model.trim(),
           ...(row.feature === MEDIA_FEATURE
             ? { media_types: row.media_types }
             : {}),
@@ -148,6 +169,7 @@ const save = async row => {
     } else {
       await AiFeatureSettingsAPI.delete(row.feature);
     }
+    row.last_failure = null;
     useAlert(t('AI_FEATURES.SAVED'));
     if (row.feature === ASSISTANT_FEATURE) {
       loadAssistantTools();
@@ -224,13 +246,7 @@ onMounted(load);
                 :list="`models-${row.feature}`"
                 class="!mb-0"
                 :disabled="!row.credential_id"
-                :placeholder="
-                  defaultModelOf(row)
-                    ? $t('AI_FEATURES.MODEL_DEFAULT', {
-                        model: defaultModelOf(row),
-                      })
-                    : ''
-                "
+                :placeholder="modelPlaceholder(row.credential_id)"
               />
               <datalist :id="`models-${row.feature}`">
                 <option
@@ -247,6 +263,69 @@ onMounted(load);
               @click="save(row)"
             />
           </div>
+          <div
+            v-if="row.credential_id"
+            class="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto] items-end gap-3"
+          >
+            <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+              <span class="flex items-center gap-1">
+                {{ $t('AI_FEATURES.RESERVE') }}
+                <span
+                  v-tooltip.top="$t('AI_FEATURES.RESERVE_HELP')"
+                  class="i-lucide-circle-help size-3.5 text-n-slate-10"
+                />
+              </span>
+              <select
+                v-model="row.fallback_credential_id"
+                class="!mb-0"
+                @change="loadModels(row.fallback_credential_id)"
+              >
+                <option value="">{{ $t('AI_FEATURES.NO_RESERVE') }}</option>
+                <option
+                  v-for="credential in reserveCredentialsFor(row)"
+                  :key="credential.id"
+                  :value="credential.id"
+                >
+                  {{ credentialLabel(credential) }}
+                </option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+              {{ $t('AI_FEATURES.RESERVE_MODEL') }}
+              <input
+                v-model="row.fallback_model"
+                type="text"
+                :list="`reserve-models-${row.feature}`"
+                class="!mb-0"
+                :disabled="!row.fallback_credential_id"
+                :placeholder="modelPlaceholder(row.fallback_credential_id)"
+              />
+              <datalist :id="`reserve-models-${row.feature}`">
+                <option
+                  v-for="model in modelsOf(row, row.fallback_credential_id)"
+                  :key="model.id"
+                  :value="model.id"
+                />
+              </datalist>
+            </label>
+          </div>
+          <p
+            v-if="row.last_failure"
+            class="mb-0 px-3 py-2 rounded-lg bg-n-amber-2 text-label-small text-n-amber-11"
+          >
+            {{
+              $t(
+                row.last_failure.reserve
+                  ? 'AI_FEATURES.FAILURE_RESERVE'
+                  : 'AI_FEATURES.FAILURE_NO_RESERVE',
+                {
+                  time: failureTime(row.last_failure),
+                  model: row.last_failure.model,
+                  error: row.last_failure.error,
+                }
+              )
+            }}
+          </p>
           <div
             v-if="row.feature === MEDIA_FEATURE && row.credential_id"
             class="flex flex-wrap gap-4"

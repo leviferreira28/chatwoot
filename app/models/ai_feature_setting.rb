@@ -20,7 +20,8 @@
 
 # Which credential and model an account's AI feature uses (Inteligência artificial › Assistente e recursos). Without one the
 # feature stays off. Media analysis (customer images, PDFs and videos described for the AI
-# agents and the team) goes through Gemini, the one that reads all three.
+# agents and the team) goes through Gemini, the one that reads all three. A reserve credential
+# and model (settings "fallback") answer when the main one fails.
 class AiFeatureSetting < ApplicationRecord
   FEATURES = %w[template_writer copilot media_analysis].freeze
   MEDIA_FEATURE = 'media_analysis'.freeze
@@ -37,6 +38,7 @@ class AiFeatureSetting < ApplicationRecord
   validate :credential_available
   validate :acceptable_assistant_name
   validate :media_through_gemini, if: -> { feature == MEDIA_FEATURE }
+  validate :fallback_available
 
   # The assistant's tools the administrator switched off (Inteligência artificial › Assistente e recursos)
   def disabled_tools
@@ -57,7 +59,40 @@ class AiFeatureSetting < ApplicationRecord
     model.presence || credential.default_model
   end
 
+  def fallback_credential
+    return if settings.dig('fallback', 'credential_id').blank?
+
+    @fallback_credential ||= Credential.available_to(account).find_by(id: settings.dig('fallback', 'credential_id'))
+  end
+
+  # The [credential, model] pairs to try, in order: the main one, then the reserve
+  def attempts
+    main = [[credential, model_to_use]]
+    return main unless fallback_credential
+
+    main + [[fallback_credential, settings.dig('fallback', 'model').presence || fallback_credential.default_model]]
+  end
+
+  # Runs the block with the main credential and model; when it raises one of the errors, warns
+  # the administrators and runs it again with the reserve. The reserve's failure is raised.
+  def with_reserve(*errors)
+    attempts.each_with_index do |(attempt_credential, attempt_model), index|
+      return yield(attempt_credential, attempt_model)
+    rescue *errors => e
+      AiFeatures::FailureAlert.new(setting: self, model: attempt_model, error: e.message).perform if index.zero?
+      raise if index == attempts.size - 1
+    end
+  end
+
   private
+
+  def fallback_available
+    return if settings.dig('fallback', 'credential_id').blank?
+
+    reserve = fallback_credential
+    valid = reserve && Credential::AI_PROVIDERS.include?(reserve.provider) && (feature != MEDIA_FEATURE || reserve.provider == MEDIA_PROVIDER)
+    errors.add(:credential, :invalid) unless valid
+  end
 
   def acceptable_assistant_name
     errors.add(:base, I18n.t('assistant.errors.name_too_long')) if assistant_name.to_s.length > MAX_NAME_LENGTH

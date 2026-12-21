@@ -24,19 +24,38 @@ class Api::V1::Accounts::AiFeatureSettingsController < Api::V1::Accounts::BaseCo
 
   private
 
+  # A save also clears the last failure the card was showing
   def setting_attributes(setting)
     attributes = params.require(:ai_feature_setting)
-                       .permit(:credential_id, :model, :instructions, :assistant_name, disabled_tools: [], media_types: [])
-    extra = { 'disabled_tools' => attributes.delete(:disabled_tools), 'assistant_name' => attributes.delete(:assistant_name),
-              'media_types' => attributes.delete(:media_types) }.compact
-    attributes[:settings] = setting.settings.merge(extra) if extra.any?
+                       .permit(:credential_id, :model, :instructions, :assistant_name, :fallback_credential_id, :fallback_model,
+                               disabled_tools: [], media_types: [])
+    attributes[:settings] = setting.settings.except('last_failure').merge(settings_of(attributes))
     attributes
   end
 
+  def settings_of(attributes)
+    extra = { 'disabled_tools' => attributes.delete(:disabled_tools), 'assistant_name' => attributes.delete(:assistant_name),
+              'media_types' => attributes.delete(:media_types) }.compact
+    fallback = fallback_of(attributes.delete(:fallback_credential_id), attributes.delete(:fallback_model))
+    extra['fallback'] = fallback unless fallback.nil?
+    extra
+  end
+
+  # The reserve credential and model; an empty credential removes the reserve, a missing one keeps it
+  def fallback_of(credential_id, model)
+    return if credential_id.nil?
+    return {} if credential_id.blank?
+
+    { 'credential_id' => credential_id.to_i, 'model' => model.to_s.strip }
+  end
+
   def present(feature, setting)
-    { feature: feature, credential_id: setting&.credential_id, model: setting&.model, instructions: setting&.instructions,
-      disabled_tools: setting&.disabled_tools || [], assistant_name: setting&.assistant_name,
-      media_types: setting&.media_types || AiFeatureSetting::MEDIA_TYPES }
+    return { feature: feature, disabled_tools: [], media_types: AiFeatureSetting::MEDIA_TYPES } if setting.nil?
+
+    { feature: feature, credential_id: setting.credential_id, model: setting.model, instructions: setting.instructions,
+      disabled_tools: setting.disabled_tools, assistant_name: setting.assistant_name, media_types: setting.media_types,
+      fallback_credential_id: setting.settings.dig('fallback', 'credential_id'), fallback_model: setting.settings.dig('fallback', 'model'),
+      last_failure: setting.settings['last_failure'] }
   end
 
   def validate_feature

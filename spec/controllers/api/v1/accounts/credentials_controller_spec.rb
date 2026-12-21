@@ -128,5 +128,25 @@ RSpec.describe 'Credentials API', type: :request do
                                         headers: admin.create_new_auth_token, as: :json
       expect(response.parsed_body['media_types']).to eq(%w[image pdf])
     end
+
+    it 'keeps a reserve credential, refuses a reserve outside Gemini for media and removes it when emptied' do
+      gemini = create(:credential, account: account, provider: 'gemini')
+      reserve = create(:credential, account: account, provider: 'gemini')
+      openai = create(:credential, account: account, provider: 'openai')
+      url = "#{features}/media_analysis"
+
+      put url, params: { ai_feature_setting: { credential_id: gemini.id, fallback_credential_id: openai.id } },
+               headers: admin.create_new_auth_token, as: :json
+      expect(response).to have_http_status(:unprocessable_entity)
+
+      put url, params: { ai_feature_setting: { credential_id: gemini.id, fallback_credential_id: reserve.id, fallback_model: 'gemini-lite' } },
+               headers: admin.create_new_auth_token, as: :json
+      expect(response.parsed_body.slice('fallback_credential_id', 'fallback_model')).to eq('fallback_credential_id' => reserve.id,
+                                                                                             'fallback_model' => 'gemini-lite')
+
+      put url, params: { ai_feature_setting: { credential_id: gemini.id, fallback_credential_id: '' } },
+               headers: admin.create_new_auth_token, as: :json
+      expect(account.ai_feature_settings.find_by(feature: 'media_analysis').attempts.size).to eq(1)
+    end
   end
 end
