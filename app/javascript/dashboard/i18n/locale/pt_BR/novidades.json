@@ -25,7 +25,7 @@
       },
       "AI_INVOICE_ORDER": {
         "TITLE": "Fatura chega na ordem, e a pergunta da IA vem por último",
-        "TEXT": "Na 2ª via, o resumo, o PDF, o QR Code e o botão do PIX agora saem um depois do outro: cada um só vai depois que o anterior foi enviado, com o intervalo entre balões das Regras gerais. A mensagem da IA (\"Posso ajudar com mais alguma coisa?\") só sai depois de tudo enviado."
+        "TEXT": "Na 2ª via, o resumo, o PDF, o QR Code e o botão do PIX agora saem um depois do outro: cada um só vai depois que o anterior foi enviado, com o intervalo entre balões das Regras gerais. A mensagem da IA (\"Posso ajudar com mais alguma coisa?\") só sai depois de tudo enviado. Na caixa com envio híbrido, as respostas da IA, a fatura, o PDF e o QR Code também não são mais reenviados pela API oficial nem duplicados: o eco da Meta passou a ser procurado entre as mensagens mais recentes da conversa (antes, as mais antigas), e o negrito e o itálico do WhatsApp não atrapalham mais a comparação."
       },
       "AI_HANDOFF_ONCE": {
         "TITLE": "Agente que recebe a transferência se apresenta uma vez só",

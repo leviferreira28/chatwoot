@@ -46,10 +46,11 @@ class Whatsapp::HybridEchoMatcher
   end
 
   def recent_messages
-    # Automatic messages (out-of-office, greeting) are templates and go out the same way
+    # Automatic messages (out-of-office, greeting) are templates and go out the same way. The
+    # newest ones (the echo comes seconds after the send), checked oldest first
     @recent_messages ||= Message.where(message_type: %i[outgoing template])
                                 .where(conversation_id: conversations.select(:id), created_at: MATCH_WINDOW.ago..)
-                                .order(:id).limit(CANDIDATE_LIMIT).to_a
+                                .order(id: :desc).limit(CANDIDATE_LIMIT).to_a.reverse
   end
 
   def candidates
@@ -86,8 +87,9 @@ class Whatsapp::HybridEchoMatcher
     normalize(message.outgoing_content) == normalize(content)
   end
 
+  # WhatsApp marks bold and italic its own way (our "*" may come back as "_"): compare the words
   def normalize(text)
-    text.to_s.squish
+    text.to_s.delete('*_~').squish
   end
 
   def record_transport_success
