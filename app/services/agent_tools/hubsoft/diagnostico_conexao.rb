@@ -12,11 +12,20 @@ class AgentTools::Hubsoft::DiagnosticoConexao < AgentTools::Base
     contract = selected_contract!
     diagnosis = AgentTools::Hubsoft::ConnectionDiagnosis.new(sessions: sessions(contract), readings: readings(contract),
                                                              alert: alert(contract), now: Time.current).perform
-    success(text('resumo', status: diagnosis['status_conexao'], signal: diagnosis['nivel_sinal'], severity: diagnosis['severity'],
-                           action: diagnosis['action']), diagnosis.merge('contrato_id' => contract['contrato_id']))
+    success(summary(diagnosis, contract), diagnosis.merge('contrato_id' => contract['contrato_id']))
   end
 
   private
+
+  # With the connection online, the agent is told to check a report or media of no connection
+  # against the contract's address before concluding (n8n's diagnosis gave this guidance too)
+  def summary(diagnosis, contract)
+    summary = text('resumo', status: diagnosis['status_conexao'], signal: diagnosis['nivel_sinal'], severity: diagnosis['severity'],
+                             action: diagnosis['action'])
+    return summary unless diagnosis['status_conexao'] == 'Online'
+
+    "#{summary} #{text('confrontar_relato', address: contract['endereco_instalacao'].presence || '-')}"
+  end
 
   def sessions(contract)
     return [] if contract['pppoe_login'].blank?

@@ -960,6 +960,7 @@ en:
         description: Checks the selected contract's connection now (PPPoE sessions of the last days and the equipment's optical signal) and returns state, signal, reconnections, severity and the suggested next technical step.
         rules: The connection state comes only from the PPPoE log, never from the contract status. The alert is the HubSoft registration's warning. Without optical signal or with an alert, it never suggests a restart.
         resumo: "Connection %{status}, signal %{signal}, severity %{severity}. Suggested next step: %{action}. Use the fields to decide; tell the customer only the state, in plain words."
+        confrontar_relato: "The connection is online now: if the customer says there is no internet, or the photo or video shows a red signal light or the device off, that contradicts the system. Before concluding the cause or escalating, confirm it is at this contract's address (%{address}) and happening now."
       viabilidade_instalacao_endereco:
         description: Checks whether there is coverage at a full address the customer gave.
         rules: Uses the radius set on the Tools screen. The address is kept for the prospect registration.

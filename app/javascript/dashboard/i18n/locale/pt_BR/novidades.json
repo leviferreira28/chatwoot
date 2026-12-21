@@ -21,7 +21,7 @@
       },
       "KAIO_REPORT_VS_SYSTEM": {
         "TITLE": "Kaio compara o que o cliente mostra com o sistema",
-        "TEXT": "No modelo pronto do Kaio (suporte), quando a foto, o vídeo ou o relato do cliente contradiz o diagnóstico (ex.: luz vermelha no vídeo, mas a conexão aparece online há dias), ele não conclui nem escala pela mídia: pergunta se o problema é no endereço do contrato e se está acontecendo agora. Se for outro endereço, volta para a Katia trocar o contrato; se for o mesmo, segue o roteiro normal. Para valer, recrie o Kaio em Modelos prontos ou copie a base nova."
+        "TEXT": "No modelo pronto do Kaio (suporte), quando a foto, o vídeo ou o relato do cliente contradiz o diagnóstico (ex.: luz vermelha no vídeo, mas a conexão aparece online há dias), ele não conclui nem escala pela mídia: pergunta se o problema é no endereço do contrato e se está acontecendo agora. Se for outro endereço, volta para a Katia trocar o contrato; se for o mesmo, segue o roteiro normal. O próprio diagnóstico também avisa o agente quando a conexão está online, para conferir o endereço antes de concluir. Para a regra da base valer, recrie o Kaio em Modelos prontos ou copie a base nova."
       },
       "AI_FEATURE_RESERVE": {
         "TITLE": "Reserva para o assistente e os recursos de IA",

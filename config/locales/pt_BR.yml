@@ -1080,6 +1080,7 @@ pt_BR:
         description: Verifica agora a conexão do contrato selecionado (sessão PPPoE dos últimos dias e sinal óptico do equipamento) e devolve estado, sinal, reconexões, severidade e a próxima ação técnica sugerida.
         rules: O estado da conexão vem só do extrato PPPoE, nunca do status do contrato. O alerta é o aviso do cadastro no HubSoft. Sem sinal óptico ou com alerta, nunca sugere reinício.
         resumo: "Conexão %{status}, sinal %{signal}, severidade %{severity}. Próxima ação sugerida: %{action}. Use os campos para decidir; ao cliente, só o estado em palavras simples."
+        confrontar_relato: "A conexão está online agora: se o cliente diz que está sem internet, ou a foto ou o vídeo mostra luz de sinal vermelha ou aparelho desligado, isso contradiz o sistema. Antes de concluir a causa ou escalar, confirme se é no endereço deste contrato (%{address}) e se está acontecendo agora."
       viabilidade_instalacao_endereco:
         description: Verifica se há cobertura para instalação num endereço completo informado pelo cliente.
         rules: Usa o raio configurado na tela Ferramentas. O endereço fica guardado para o cadastro do prospecto.

@@ -74,6 +74,7 @@ RSpec.describe 'AgentTools HubSoft actions' do # rubocop:disable RSpec/DescribeC
 
     expect(result['data']).to include('contrato_id' => '5327', 'status_conexao' => 'Online', 'nivel_sinal' => 'Normal', 'alerta_ativo' => true,
                                       'alerta_mensagem' => 'Rede em manutenção')
+    expect(result['message']).to include(I18n.t('agent_tools.tools.diagnostico_conexao.confrontar_relato', address: '-')[0, 40])
   end
 
   context 'when simulating' do
