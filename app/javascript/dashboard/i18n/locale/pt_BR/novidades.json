@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KNOWLEDGE_SITE_ASSISTANT": {
+        "TITLE": "Base de conhecimento: ler o site inteiro e itens só para o K-Zé",
+        "TEXT": "Em Endereço de site, a opção \"Ler o site inteiro\" lê também as páginas ligadas ao endereço, na mesma seção (ex.: a wiki do HubSoft), em segundo plano: cada página vira um item, e ler de novo uma delas atualiza o site todo. O novo modo \"Só para o assistente (K-Zé)\" deixa um item só para a equipe: os agentes de IA nunca leem. E o modo e as funções escolhidos agora também valem para itens criados por endereço e por arquivo."
+      },
       "AI_KNOWLEDGE_ROLE": {
         "TITLE": "Agentes encontram os artigos marcados para eles, e a resposta sempre vem no formato certo",
         "TEXT": "A base de conhecimento filtrava os artigos pelo nome do agente (ex.: \"Júlia\"), e não pela função marcada no artigo (ex.: \"comercial\"). Por isso a Júlia não via os planos. Agora valem a função e o nome. E, com modelos da OpenAI, a decisão da IA sempre vem em JSON, como no n8n, sem cair em \"saída não JSON\"."

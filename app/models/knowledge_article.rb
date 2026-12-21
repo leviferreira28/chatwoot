@@ -30,10 +30,11 @@
 # chunks of about CHUNK_SIZE characters, which the search ranks.
 # For the AI agents an article is either always in their prompt ("always") or found by the
 # consultar_base_conhecimento tool ("search"), for the agent roles it lists (triagem, comercial,
-# suporte...; none or "todos": every role). The role, not the name the customer sees.
+# suporte...; none or "todos": every role). The role, not the name the customer sees. An
+# "assistant" article is read only by the team's assistant (K-Zé), never by the AI agents.
 class KnowledgeArticle < ApplicationRecord
   SOURCES = %w[text file url].freeze
-  AGENT_MODES = %w[search always].freeze
+  AGENT_MODES = %w[search always assistant].freeze
   FORMATS = %w[text json].freeze
   ALL_AGENTS = 'todos'.freeze
   CHUNK_SIZE = 1500

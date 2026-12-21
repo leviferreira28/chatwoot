@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'KNOWLEDGE_SITE_ASSISTANT', area: 'AI', date: '2026-12-21' },
   { key: 'AI_KNOWLEDGE_ROLE', area: 'AI', date: '2026-12-21', kind: 'fix' },
   { key: 'HUBSOFT_SERVICE_ID', area: 'HUBSOFT', date: '2026-12-21' },
   { key: 'AI_INVOICE_ORDER', area: 'AI', date: '2026-12-21', kind: 'fix' },

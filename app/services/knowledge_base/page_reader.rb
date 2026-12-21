@@ -1,5 +1,6 @@
 # Reads a web page for the knowledge base: its title and visible text, by paragraphs, without
-# menus, scripts and footers. Fetched through SafeFetch, which refuses private addresses.
+# menus, scripts and footers, and the pages it links to (for reading a whole site).
+# Fetched through SafeFetch, which refuses private addresses.
 class KnowledgeBase::PageReader
   MAX_BYTES = 3.megabytes
   NOISE = 'script, style, noscript, nav, header, footer, aside, form, svg, iframe'.freeze
@@ -9,17 +10,29 @@ class KnowledgeBase::PageReader
 
   pattr_initialize [:url!]
 
-  # { title:, content: }
+  # { title:, content:, links: }
   def perform
     document = Nokogiri::HTML(download)
+    links = links_of(document)
     document.css(NOISE).each(&:remove)
     content = text_of(document)
     raise Error, I18n.t('knowledge_base.errors.empty_page') if content.blank?
 
-    { title: title_of(document), content: content.first(KnowledgeArticle::MAX_CONTENT) }
+    { title: title_of(document), content: content.first(KnowledgeArticle::MAX_CONTENT), links: links }
   end
 
   private
+
+  # Absolute addresses, without the #part, of the links read before the menus are removed
+  def links_of(document)
+    document.css('a[href]').filter_map do |anchor|
+      link = URI.join(url, anchor['href'].strip)
+      link.fragment = nil
+      link.to_s if link.is_a?(URI::HTTP)
+    rescue URI::Error
+      nil
+    end.uniq
+  end
 
   def text_of(document)
     body = document.at_css('main, article') || document.at_css('body') || document

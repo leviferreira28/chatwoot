@@ -1328,6 +1328,7 @@ pt_BR:
       too_large: 'Arquivo grande demais (máximo 15 MB).'
       empty_file: 'O arquivo não tem texto.'
       file_type: 'Tipo de arquivo não aceito. Use PDF, DOCX, TXT, MD ou CSV.'
+      site_url: 'Use o endereço completo, começando com http:// ou https://, com até 95 caracteres.'
   credentials:
     errors:
       no_test_address: 'Esta credencial não tem endereço para testar. Ela será testada quando o servidor MCP for sincronizado.'

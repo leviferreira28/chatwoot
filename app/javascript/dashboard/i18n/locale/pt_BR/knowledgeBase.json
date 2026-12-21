@@ -36,11 +36,12 @@
     "AGENTS": {
       "SECTION": "Para os agentes de IA",
       "HELP_TITLE": "Como os agentes de IA usam a base",
-      "HELP": "Cada item tem um modo. \"Sempre no prompt\": o agente recebe o item inteiro em toda conversa (use para o essencial e curto, como dados da empresa e do financeiro). \"Consulta\": o agente busca o item pela ferramenta consultar_base_conhecimento quando precisa (use para catálogos e passo a passo longos). Funções: deixe vazio ou \"todos\" para todos os agentes lerem, ou escreva as funções que leem o item (triagem, comercial, suporte), separadas por vírgula. Vale a função do agente, não o nome que o cliente vê. Item desativado não vai para os agentes nem para o assistente. \"Importar JSON\" traz a base exportada da tabela antiga do n8n; itens com título repetido são pulados.",
+      "HELP": "Cada item tem um modo. \"Sempre no prompt\": o agente recebe o item inteiro em toda conversa (use para o essencial e curto, como dados da empresa e do financeiro). \"Consulta\": o agente busca o item pela ferramenta consultar_base_conhecimento quando precisa (use para catálogos e passo a passo longos). \"Só para o assistente\": só o K-Zé lê, os agentes de IA nunca (use para material interno da equipe, como a wiki do HubSoft). Funções: deixe vazio ou \"todos\" para todos os agentes lerem, ou escreva as funções que leem o item (triagem, comercial, suporte), separadas por vírgula. Vale a função do agente, não o nome que o cliente vê. Item desativado não vai para os agentes nem para o assistente. \"Importar JSON\" traz a base exportada da tabela antiga do n8n; itens com título repetido são pulados.",
       "MODE": "Modo",
       "MODES": {
         "search": "Consulta",
-        "always": "Sempre no prompt"
+        "always": "Sempre no prompt",
+        "assistant": "Só para o assistente (K-Zé)"
       },
       "FORMAT": "Formato do conteúdo",
       "FORMATS": {
@@ -57,7 +58,12 @@
       "KEYWORDS_HINT": "Ajudam a consulta a achar este item.",
       "ACTIVE": "Ativo",
       "INACTIVE": "Desativado"
-    }
+    },
+    "WHOLE_SITE": "Ler o site inteiro",
+    "WHOLE_SITE_HELP": "Lê também as páginas ligadas a este endereço, na mesma seção (ex.: tudo dentro de /pt-br/modulos/). Cada página vira um item. A leitura é feita em segundo plano e, ao ler de novo uma das páginas, o site todo é atualizado.",
+    "SITE_PAGES": "Máximo de páginas (até {max})",
+    "SITE_STARTED": "Lendo o site em segundo plano. As páginas aparecem na lista conforme são lidas; atualize a tela em alguns minutos.",
+    "SITE_REFRESHING": "Lendo o site de novo em segundo plano. Atualize a tela em alguns minutos."
   },
   "MCP_SERVERS": {
     "SIDEBAR": "Servidores MCP",

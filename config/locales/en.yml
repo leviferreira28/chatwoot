@@ -1230,6 +1230,7 @@ en:
       too_large: 'File too large (15 MB max).'
       empty_file: 'The file has no text.'
       file_type: 'File type not accepted. Use PDF, DOCX, TXT, MD or CSV.'
+      site_url: 'Use a full address starting with http:// or https://, up to 95 characters.'
   credentials:
     errors:
       no_test_address: 'This credential has no address to test; it is tested when the MCP server syncs.'

@@ -71,4 +71,24 @@ RSpec.describe 'Knowledge base API', type: :request do
 
     expect(account.knowledge_articles.last.slice(:title, :source_url)).to eq('title' => 'Planos KzNet', 'source_url' => 'https://kznet.com.br/planos')
   end
+
+  it 'keeps the mode chosen for a web page, as only for the assistant' do
+    reader = instance_double(KnowledgeBase::PageReader, perform: { title: 'Wiki', content: 'Configuração', links: [] })
+    allow(KnowledgeBase::PageReader).to receive(:new).and_return(reader)
+
+    post base, params: { source: 'url', url: 'https://wiki.exemplo.com.br/', knowledge_article: { agent_mode: 'assistant' } },
+               headers: admin.create_new_auth_token, as: :json
+
+    expect(account.knowledge_articles.last.agent_mode).to eq('assistant')
+  end
+
+  it 'reads a whole site in the background' do
+    post base, params: { source: 'site', url: 'https://wiki.exemplo.com.br/pt-br/modulos/', limit: 50,
+                         knowledge_article: { agent_mode: 'assistant' } },
+               headers: admin.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:accepted)
+    expect(KnowledgeBase::SiteCrawlJob).to have_been_enqueued
+      .with(account.id, 'https://wiki.exemplo.com.br/pt-br/modulos/', 50, { 'agent_mode' => 'assistant' })
+  end
 end

@@ -21,7 +21,14 @@ const SOURCE_ICONS = {
 };
 const ACCEPTED_FILES = '.pdf,.txt,.md,.csv,.docx';
 const URL_PLACEHOLDER = 'https://';
-const AGENT_MODES = ['search', 'always'];
+const AGENT_MODES = ['search', 'always', 'assistant'];
+const MODE_BADGES = {
+  search: 'bg-n-alpha-2 text-n-slate-11',
+  always: 'bg-n-teal-3 text-n-teal-11',
+  assistant: 'bg-n-iris-3 text-n-iris-11',
+};
+const SITE_DEFAULT_PAGES = 100;
+const SITE_MAX_PAGES = 300;
 const FORMATS = ['text', 'json'];
 const AGENT_DEFAULTS = {
   agent_mode: 'search',
@@ -43,7 +50,13 @@ const dialogRef = ref(null);
 const isSaving = ref(false);
 const mode = ref('text');
 const editing = ref(null);
-const form = ref({ title: '', content: '', url: '', ...AGENT_DEFAULTS });
+const URL_DEFAULTS = { url: '', wholeSite: false, pages: SITE_DEFAULT_PAGES };
+const form = ref({
+  title: '',
+  content: '',
+  ...URL_DEFAULTS,
+  ...AGENT_DEFAULTS,
+});
 const importInput = ref(null);
 const isImporting = ref(false);
 const selectedFile = ref(null);
@@ -70,7 +83,7 @@ const load = async () => {
 const openNew = newMode => {
   mode.value = newMode;
   editing.value = null;
-  form.value = { title: '', content: '', url: '', ...AGENT_DEFAULTS };
+  form.value = { title: '', content: '', ...URL_DEFAULTS, ...AGENT_DEFAULTS };
   selectedFile.value = null;
   dialogRef.value.open();
 };
@@ -81,7 +94,7 @@ const openEdit = article => {
   form.value = {
     title: article.title,
     content: article.content,
-    url: '',
+    ...URL_DEFAULTS,
     agent_mode: article.agent_mode,
     agents: article.agents.join(', '),
     category: article.category || '',
@@ -135,6 +148,16 @@ const articlePayload = () => ({
   active: form.value.active,
 });
 
+// One page, or the whole site in the background; the mode (e.g. only the assistant) goes too
+const createFromUrl = () =>
+  KnowledgeArticlesAPI.create({
+    source: form.value.wholeSite ? 'site' : 'url',
+    url: form.value.url,
+    title: form.value.wholeSite ? undefined : form.value.title,
+    limit: form.value.wholeSite ? form.value.pages : undefined,
+    knowledge_article: { agent_mode: form.value.agent_mode },
+  });
+
 const pickImport = () => importInput.value.click();
 
 const importFile = async event => {
@@ -163,18 +186,18 @@ const save = async () => {
     } else if (mode.value === 'file') {
       await createFromFile();
     } else if (mode.value === 'url') {
-      await KnowledgeArticlesAPI.create({
-        source: 'url',
-        url: form.value.url,
-        title: form.value.title,
-      });
+      await createFromUrl();
     } else {
       await KnowledgeArticlesAPI.create({
         knowledge_article: articlePayload(),
       });
     }
     dialogRef.value.close();
-    useAlert(t('KNOWLEDGE_BASE.SAVED'));
+    useAlert(
+      form.value.wholeSite
+        ? t('KNOWLEDGE_BASE.SITE_STARTED')
+        : t('KNOWLEDGE_BASE.SAVED')
+    );
     await load();
   } catch (error) {
     useAlert(error?.response ? errorOf(error) : error.message);
@@ -194,8 +217,12 @@ const canSave = computed(() => {
 const refresh = async article => {
   busyId.value = article.id;
   try {
-    await KnowledgeArticlesAPI.refresh(article.id);
-    useAlert(t('KNOWLEDGE_BASE.REFRESHED'));
+    const { data } = await KnowledgeArticlesAPI.refresh(article.id);
+    useAlert(
+      data.crawling
+        ? t('KNOWLEDGE_BASE.SITE_REFRESHING')
+        : t('KNOWLEDGE_BASE.REFRESHED')
+    );
     await load();
   } catch (error) {
     useAlert(errorOf(error));
@@ -322,11 +349,7 @@ onMounted(load);
             <div class="flex flex-wrap gap-1 mt-1">
               <span
                 class="px-1.5 py-0.5 rounded-md text-label-small"
-                :class="
-                  article.agent_mode === 'always'
-                    ? 'bg-n-teal-3 text-n-teal-11'
-                    : 'bg-n-alpha-2 text-n-slate-11'
-                "
+                :class="MODE_BADGES[article.agent_mode]"
               >
                 {{ $t(`KNOWLEDGE_BASE.AGENTS.MODES.${article.agent_mode}`) }}
               </span>
@@ -502,6 +525,40 @@ onMounted(load);
             />
             <span>{{ $t('KNOWLEDGE_BASE.URL_HELP') }}</span>
           </label>
+          <template v-if="mode === 'url' && !editing">
+            <label
+              class="flex items-start gap-2 text-label-small text-n-slate-12"
+            >
+              <Switch v-model="form.wholeSite" />
+              <span class="flex flex-col gap-0.5">
+                {{ $t('KNOWLEDGE_BASE.WHOLE_SITE') }}
+                <span class="text-n-slate-11">
+                  {{ $t('KNOWLEDGE_BASE.WHOLE_SITE_HELP') }}
+                </span>
+              </span>
+            </label>
+            <label
+              v-if="form.wholeSite"
+              class="flex flex-col gap-1 text-label-small text-n-slate-11"
+            >
+              {{ $t('KNOWLEDGE_BASE.SITE_PAGES', { max: SITE_MAX_PAGES }) }}
+              <input
+                v-model.number="form.pages"
+                type="number"
+                min="1"
+                :max="SITE_MAX_PAGES"
+                class="!mb-0"
+              />
+            </label>
+            <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+              {{ $t('KNOWLEDGE_BASE.AGENTS.MODE') }}
+              <select v-model="form.agent_mode" class="!mb-0">
+                <option v-for="item in AGENT_MODES" :key="item" :value="item">
+                  {{ $t(`KNOWLEDGE_BASE.AGENTS.MODES.${item}`) }}
+                </option>
+              </select>
+            </label>
+          </template>
           <label
             v-else
             class="flex flex-col gap-1 text-label-small text-n-slate-11"

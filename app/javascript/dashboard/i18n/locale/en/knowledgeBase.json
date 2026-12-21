@@ -36,11 +36,12 @@
     "AGENTS": {
       "SECTION": "For the AI agents",
       "HELP_TITLE": "How the AI agents use the base",
-      "HELP": "Each item has a mode. \"Always in prompt\": the agent gets the whole item in every conversation (use it for short essentials, such as company and billing data). \"Consulta\": the agent looks the item up with the consultar_base_conhecimento tool when it needs it (use it for catalogs and long step-by-steps). Roles: leave empty or \"todos\" for every agent, or type the roles that read the item (triagem, comercial, suporte), separated by commas. What counts is the agent's role, not the name the customer sees. An inactive item reaches neither the agents nor the assistant. \"Import JSON\" brings the base exported from the old n8n table; items with a repeated title are skipped.",
+      "HELP": "Each item has a mode. \"Always in prompt\": the agent gets the whole item in every conversation (use it for short essentials, such as company and billing data). \"Consulta\": the agent looks the item up with the consultar_base_conhecimento tool when it needs it (use it for catalogs and long step-by-steps). Roles: leave empty or \"todos\" for every agent, or type the roles that read the item (triagem, comercial, suporte), separated by commas. What counts is the agent's role, not the name the customer sees. An inactive item reaches neither the agents nor the assistant. \"Import JSON\" brings the base exported from the old n8n table; items with a repeated title are skipped. \"Only the assistant\": only K-Zé reads it, never the AI agents (for internal team material, such as the HubSoft wiki).",
       "MODE": "Mode",
       "MODES": {
         "search": "Consulta",
-        "always": "Always in prompt"
+        "always": "Always in prompt",
+        "assistant": "Only the assistant (K-Zé)"
       },
       "FORMAT": "Content format",
       "FORMATS": {
@@ -57,7 +58,12 @@
       "KEYWORDS_HINT": "Help the consulta find this item.",
       "ACTIVE": "On",
       "INACTIVE": "Off"
-    }
+    },
+    "WHOLE_SITE": "Read the whole site",
+    "WHOLE_SITE_HELP": "Also reads the pages linked from this address, in the same section (e.g. everything under /pt-br/modulos/). Each page becomes an item. It runs in the background, and refreshing one of the pages updates the whole site.",
+    "SITE_PAGES": "Maximum pages (up to {max})",
+    "SITE_STARTED": "Reading the site in the background. Pages show up in the list as they are read; refresh the screen in a few minutes.",
+    "SITE_REFRESHING": "Reading the site again in the background. Refresh the screen in a few minutes."
   },
   "MCP_SERVERS": {
     "SIDEBAR": "MCP servers",
