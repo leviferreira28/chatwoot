@@ -56,7 +56,9 @@ class AgentConversationState < ApplicationRecord
   # Read again under a row lock before writing: the AI's turn and its tools keep their own
   # copies, and a write from an old copy would undo what the other saved
   def store!(changes)
-    with_lock { update!(data: data.merge(changes.stringify_keys)) }
+    changes = changes.stringify_keys
+    with_lock { update!(data: data.merge(changes)) }
+    show_selected_service(changes['contrato_selecionado']) if changes['contrato_selecionado'].present?
   end
 
   def bump_counter!(name)
@@ -65,5 +67,18 @@ class AgentConversationState < ApplicationRecord
 
   def reset!
     with_lock { update!(data: {}) }
+  end
+
+  private
+
+  # The contract the AI chose is the service of the HubSoft panel (conversation attribute
+  # hubsoft_servico_id), the same one the team would pick there
+  def show_selected_service(contract_id)
+    return if conversation.nil?
+
+    attribute = Hubsoft::CustomerLookupService::SELECTED_SERVICE_ATTRIBUTE
+    return if conversation.custom_attributes&.dig(attribute).to_s == contract_id.to_s
+
+    conversation.update!(custom_attributes: (conversation.custom_attributes || {}).merge(attribute => contract_id.to_i))
   end
 end

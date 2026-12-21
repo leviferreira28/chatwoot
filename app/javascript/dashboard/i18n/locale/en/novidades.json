@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_SELECTED_SERVICE_PANEL": {
+        "TITLE": "The service the AI chose shows in the customer panel",
+        "TEXT": "When an AI agent picks the customer's contract, the Customer panel (and Finance, Support and Network) now shows that same service already selected, even with more than one registration on the number. Before, the panel opened on the first registration and the team had to choose again, even after the AI escalated. Applies to conversations from this update on."
+      },
       "KAIO_REPORT_VS_SYSTEM": {
         "TITLE": "Kaio compares what the customer shows with the system",
         "TEXT": "In Kaio's ready-made template (support), when the customer's photo, video or report contradicts the diagnosis (e.g. red light in the video, but the connection shows online for days), he neither concludes nor escalates from the media: he asks whether the problem is at the contract's address and happening now. Another address goes back to Katia to switch the contract; the same one follows the normal flow. To apply it, recreate Kaio from the ready-made templates or copy the new base."

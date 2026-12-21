@@ -90,6 +90,7 @@ RSpec.describe 'AgentTools HubSoft identification' do # rubocop:disable RSpec/De
     result = run('selecionar_contrato', 'contrato_id' => '2')
     expect(result.dig('data', 'contrato_selecionado', 'contrato_id')).to eq('2')
     expect(result.to_json).not_to include('SN2')
+    expect(conversation.reload.custom_attributes['hubsoft_servico_id']).to eq(2)
   end
 
   it 'marks the contracts that have KzPlay' do

@@ -91,6 +91,12 @@ const currentService = computed(
     services.value[0]
 );
 
+// With more than one registration on the number, the one of the saved service
+const savedCustomerIndex = () =>
+  customers.value.findIndex(item =>
+    item.services.some(service => service.id === savedServiceId.value)
+  );
+
 const load = async (search = {}, isContactLookup = !search.termo) => {
   isLoading.value = true;
   errorMessage.value = '';
@@ -103,11 +109,7 @@ const load = async (search = {}, isContactLookup = !search.termo) => {
     // The conversation's own lookup also feeds the alert strip; a manual search may be
     // someone else, so it doesn't
     if (isContactLookup) recordAlerts(props.conversationId, customers.value);
-    // With more than one registration on the number, open the one of the saved service
-    const savedIndex = customers.value.findIndex(item =>
-      item.services.some(service => service.id === savedServiceId.value)
-    );
-    customerIndex.value = Math.max(savedIndex, 0);
+    customerIndex.value = Math.max(savedCustomerIndex(), 0);
   } catch (error) {
     customers.value = [];
     errorMessage.value =
@@ -149,6 +151,12 @@ const searchManually = () => {
   if (!searchTerm.value.trim()) return;
   load({ busca: searchType.value, termo: searchTerm.value.trim() });
 };
+
+// The AI agent (or a colleague) chose a service: open its registration
+watch(savedServiceId, () => {
+  const index = savedCustomerIndex();
+  if (index >= 0) customerIndex.value = index;
+});
 
 watch(
   () => props.conversationId,
