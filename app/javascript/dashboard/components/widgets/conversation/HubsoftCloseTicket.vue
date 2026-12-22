@@ -3,7 +3,6 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import HubsoftAPI from 'dashboard/api/hubsoft';
-import TasksAPI from 'dashboard/api/captain/tasks';
 import Button from 'dashboard/components-next/button/Button.vue';
 import { SELECTED_SERVICE_ATTRIBUTE } from 'dashboard/helper/hubsoft';
 
@@ -76,8 +75,8 @@ const plainText = text =>
 const summarize = async () => {
   isSummarizing.value = true;
   try {
-    const { data } = await TasksAPI.summarize(props.conversation.id);
-    const summary = plainText(data.message || '');
+    const { data } = await HubsoftAPI.ticketSummary(props.conversation.id);
+    const summary = plainText(data.summary || '');
     if (summary) description.value = summary;
   } catch (error) {
     useAlert(error?.response?.data?.error || t('HUBSOFT_CLOSE_TICKET.ERROR'));

@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "HUBSOFT_SUMMARY_SECTIONS": {
+        "TITLE": "HubSoft summary in sections",
+        "TEXT": "The summary button, in the close dialog and in the Support tab, now reads the whole conversation, the agent's messages and internal notes included, and writes the description in sections: Customer report, AI's part, Agent's part, Solution and, if any, Pending. The Assistant's AI writes it (Artificial intelligence › Assistant and features), with its reserve."
+      },
       "GREETING_ON_START_SERVER": {
         "TITLE": "Greeting guaranteed on Start",
         "TEXT": "Sometimes the greeting did not go out when clicking Start, since it depended on the reply box loading in time. Now the server itself sends the Standard messages greeting in the same click, as your reply and with your signature (if it is on for the channel). With the WhatsApp 24-hour window closed, the greeting waits in the reply box for you, except on the hybrid inbox, which sends through its linked WhatsApp."

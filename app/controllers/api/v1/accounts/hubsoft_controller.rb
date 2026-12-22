@@ -6,7 +6,7 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
   TICKET_TYPES_CACHE_TTL = 10.minutes
 
   before_action :fetch_setting, except: [:status]
-  before_action :fetch_conversation, only: [:customers, :trust_unlock, :create_ticket, :reboot_cpe, :send_invoice_pdf]
+  before_action :fetch_conversation, only: [:customers, :trust_unlock, :create_ticket, :ticket_summary, :reboot_cpe, :send_invoice_pdf]
   before_action :validate_search, only: [:customers]
 
   def customers
@@ -80,6 +80,14 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
       open_order: flag(:open_order), closed: flag(:closed), skip_pending: flag(:skip_pending)
     ).perform
     render json: result
+  end
+
+  # "Gerar resumo": the AI writes the description from the whole conversation, in sections
+  def ticket_summary
+    params.require(:conversation_id)
+    render json: { summary: Hubsoft::TicketSummary.new(conversation: @conversation).perform }
+  rescue Hubsoft::TicketSummary::Error => e
+    render_could_not_create_error(e.message)
   end
 
   rescue_from Hubsoft::Client::Error do |error|

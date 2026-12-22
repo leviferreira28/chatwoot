@@ -1000,6 +1000,9 @@ en:
         mensagem: "Here is your KzPlay access:\n\nLogin: *%{login}*\nPassword: *%{password}*"
         enviado: KzPlay login and password sent to the customer. Don't repeat them; ask if they could log in.
   hubsoft:
+    summary:
+      not_linked: 'Pick the Assistant AI key in Artificial intelligence › Assistant and features to generate the summary'
+      failed: 'The AI could not write the summary: %{error}'
     network:
       disconnect:
         done: 'Disconnection requested'

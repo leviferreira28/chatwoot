@@ -261,6 +261,27 @@ RSpec.describe 'HubSoft API', type: :request do
     expect(conversation.messages.activity.last.content).to include('2026121201', 'already closed')
   end
 
+  it "writes the record's summary in sections from the whole conversation with the Assistant's AI" do
+    credential = create(:credential, account: account, provider: 'openai', api_key: 'sk-test-123456')
+    account.ai_feature_settings.create!(feature: 'copilot', credential: credential, model: 'gpt-4.1-mini')
+    create(:message, conversation: conversation, account: account, inbox: inbox, message_type: :incoming, content: 'Estou sem internet')
+    create(:message, conversation: conversation, account: account, inbox: inbox, message_type: :outgoing, sender: nil,
+                     content: 'Reiniciei seu equipamento', content_attributes: { 'ai_agent' => { 'id' => 1, 'name' => 'Kaio' } })
+    create(:message, conversation: conversation, account: account, inbox: inbox, message_type: :outgoing, sender: agent,
+                     content: 'Troquei o cabo de rede e voltou')
+    summary = "Relato do cliente: sem internet.\nSolução: cabo trocado."
+    request = stub_request(:post, 'https://api.openai.com/v1/chat/completions')
+              .with(body: a_string_including('Cliente: Estou sem internet', 'Agente de IA Kaio: Reiniciei seu equipamento',
+                                             "Atendente #{agent.available_name}: Troquei o cabo de rede e voltou", 'Atendimento do atendente'))
+              .to_return(status: 200, body: { choices: [{ message: { content: summary } }] }.to_json,
+                         headers: { 'Content-Type' => 'application/json' })
+
+    post "#{url}/ticket_summary", params: { conversation_id: conversation.display_id }, headers: agent.create_new_auth_token, as: :json
+
+    expect(request).to have_been_requested
+    expect(response.parsed_body['summary']).to eq(summary)
+  end
+
   it 'requires the conversation to open a ticket' do
     post "#{url}/create_ticket", params: { service_id: 11_000, description: 'Sem internet' }, headers: agent.create_new_auth_token, as: :json
 

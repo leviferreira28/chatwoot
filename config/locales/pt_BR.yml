@@ -1120,6 +1120,9 @@ pt_BR:
         mensagem: "Seguem seus dados de acesso ao KzPlay:\n\nLogin: *%{login}*\nSenha: *%{password}*"
         enviado: Login e senha do KzPlay enviados ao cliente. Não repita os dados; pergunte se conseguiu acessar.
   hubsoft:
+    summary:
+      not_linked: 'Escolha a chave de IA do Assistente em Inteligência artificial › Assistente e recursos para gerar o resumo'
+      failed: 'A IA não conseguiu gerar o resumo: %{error}'
     network:
       disconnect:
         done: 'Desconexão solicitada'

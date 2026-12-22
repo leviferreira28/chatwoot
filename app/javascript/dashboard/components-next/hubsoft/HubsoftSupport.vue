@@ -4,7 +4,6 @@ import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import HubsoftAPI from 'dashboard/api/hubsoft';
 import { HUBSOFT_RESULT_ALERT } from 'dashboard/helper/hubsoft';
-import TasksAPI from 'dashboard/api/captain/tasks';
 import Button from 'dashboard/components-next/button/Button.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import CustomerRecurrence from 'dashboard/components-next/Conversation/recurrence/CustomerRecurrence.vue';
@@ -70,12 +69,13 @@ const plainText = text =>
     .replace(/^#+\s*/gm, '')
     .trim();
 
-// The AI summary of the conversation fills the ticket description, for the agent to review
+// The AI summary of the whole conversation, in sections (customer, AI, agent, solution),
+// fills the ticket description for the agent to review
 const summarizeIntoDescription = async () => {
   isSummarizing.value = true;
   try {
-    const response = await TasksAPI.summarize(props.conversationId);
-    const summary = plainText(response.data.message || '');
+    const response = await HubsoftAPI.ticketSummary(props.conversationId);
+    const summary = plainText(response.data.summary || '');
     if (summary) description.value = summary;
   } catch (error) {
     useAlert(error?.response?.data?.error || t('HUBSOFT.SUMMARY_ERROR'));
