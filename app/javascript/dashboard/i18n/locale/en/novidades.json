@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_PLAN_SPEEDS": {
+        "TITLE": "AI agents know the plan speed for the whole conversation",
+        "TEXT": "The plan's download and upload speed (from HubSoft) reached the AI agent only in the message where it looked the customer up; in the next ones it said it didn't have it. The chosen contract now carries the speeds in every message of the conversation."
+      },
       "INACTIVE_EVOLUTION_PAUSE": {
         "TITLE": "Inactive inbox also pauses Evolution API and Evolution Go",
         "TEXT": "Inactivating a WhatsApp QR inbox on Evolution API or Evolution Go now pauses its connection, as Zapo already did. Those two can't pause without erasing the session, so the session stays linked on the phone and KzChat ignores everything it reports until the inbox is reactivated, with no new QR code. Inboxes inactivated before this update: reactivate and inactivate them again."

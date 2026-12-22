@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_PLAN_SPEEDS": {
+        "TITLE": "Agentes de IA sabem a velocidade do plano a conversa toda",
+        "TEXT": "A velocidade de download e upload do plano (do HubSoft) chegava ao agente de IA só na mensagem em que ele buscava o cliente; nas seguintes ele dizia não ter essa informação. Agora o contrato escolhido leva as velocidades em todas as mensagens da conversa."
+      },
       "INACTIVE_EVOLUTION_PAUSE": {
         "TITLE": "Caixa inativa pausa também Evolution API e Evolution Go",
         "TEXT": "Ao inativar uma caixa de WhatsApp por QR ligada à Evolution API ou ao Evolution Go, a conexão passa a ficar pausada, como já acontecia com o Zapo. Essas duas não têm como pausar sem apagar a sessão, então a sessão continua vinculada no celular e o KzChat ignora tudo o que ela avisa até a caixa ser reativada, sem pedir QR de novo. Caixas inativadas antes desta atualização: reative e inative de novo."

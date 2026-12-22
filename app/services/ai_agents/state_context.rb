@@ -15,7 +15,7 @@ class AiAgents::StateContext
 
   def contract
     selected = state.selected_contract
-    return contract_line(selected) if selected
+    return selected_line(selected) if selected
 
     contracts = Array(state.invoice_customer&.dig('contratos'))
     return 'nenhum' if contracts.empty?
@@ -31,6 +31,14 @@ class AiAgents::StateContext
 
   def customer_line(customer)
     "cliente_id #{customer['cliente_id']} — #{customer['nome_cliente']} — CPF/CNPJ final #{customer['cpf_cnpj'].to_s.last(4)}"
+  end
+
+  # The chosen contract also carries the plan's speeds, which a later turn may be asked about
+  def selected_line(contract)
+    speeds = contract.values_at('plano_download', 'plano_upload')
+    return contract_line(contract) if speeds.all?(&:blank?)
+
+    "#{contract_line(contract)} — velocidade do plano: download #{speeds[0].presence || '-'}, upload #{speeds[1].presence || '-'}"
   end
 
   def contract_line(contract)
