@@ -23,8 +23,9 @@ class Hubsoft::TicketSummary
     Atendimento do atendente: o que o atendente verificou, orientou e fez. Omita a seção se nenhum atendente participou.
     Solução: como terminou (resolvido e como, pendente, encaminhado e para onde).
     Pendências: o que ainda falta fazer. Omita a seção se não houver.
-    Uma ou duas frases objetivas por seção, só com o que está na conversa, sem saudações, sem inventar e
-    sem CPF, senhas, códigos PIX ou dados de cartão. Responda só com o registro.
+    É para leitura rápida: uma frase curta e objetiva por seção (no máximo duas quando indispensável), sem
+    detalhes repetidos, e o registro inteiro com até 600 caracteres. Só o que está na conversa, sem
+    saudações, sem inventar e sem CPF, senhas, códigos PIX ou dados de cartão. Responda só com o registro.
   PROMPT
 
   class Error < StandardError; end
