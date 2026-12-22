@@ -37,7 +37,7 @@ describe Hubsoft::CustomerLookupService do
 
   it 'names a service by its short installation address, or the registration one without it' do
     services = [
-      { 'id_cliente_servico' => 1, 'nome' => 'Fibra 60Mb',
+      { 'id_cliente_servico' => 1, 'nome' => 'Fibra 60Mb', 'velocidade_download' => '60 Mb', 'velocidade_upload' => '30 Mb',
         'endereco_instalacao' => { 'endereco' => 'Rua A', 'numero' => '161', 'bairro' => 'Centro', 'completo' => 'Rua A, 161 - Centro, Feira' } },
       { 'id_cliente_servico' => 2, 'nome' => 'Fibra 100Mb', 'endereco_instalacao' => nil,
         'endereco_cadastral' => { 'logradouro' => 'Av. B', 'numero' => '20', 'bairro' => 'Kalilândia' } }
@@ -47,6 +47,7 @@ describe Hubsoft::CustomerLookupService do
     result = described_class.new(client: client, conversation: conversation).perform
 
     expect(result.first[:services].pluck(:address_short)).to eq(['Rua A, 161 - Centro', 'Av. B, 20 - Kalilândia'])
+    expect(result.first[:services].map { |service| service.values_at(:download, :upload) }).to eq([['60 Mb', '30 Mb'], [nil, nil]])
   end
 
   it "shows each service's alert on it and keeps on the customer only the alerts of no service" do

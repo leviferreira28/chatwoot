@@ -17,7 +17,7 @@
     "ENTRIES": {
       "AI_PLAN_SPEEDS": {
         "TITLE": "Agentes de IA sabem a velocidade do plano a conversa toda",
-        "TEXT": "A velocidade de download e upload do plano (do HubSoft) chegava ao agente de IA só na mensagem em que ele buscava o cliente; nas seguintes ele dizia não ter essa informação. Agora o contrato escolhido leva as velocidades em todas as mensagens da conversa."
+        "TEXT": "A velocidade de download e upload do plano (do HubSoft) chegava ao agente de IA só na mensagem em que ele buscava o cliente; nas seguintes ele dizia não ter essa informação. Agora o contrato escolhido leva as velocidades em todas as mensagens da conversa. No painel do cliente (Cliente e Rede), as velocidades aparecem embaixo do nome do plano."
       },
       "INACTIVE_EVOLUTION_PAUSE": {
         "TITLE": "Caixa inativa pausa também Evolution API e Evolution Go",

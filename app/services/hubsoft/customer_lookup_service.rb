@@ -123,7 +123,7 @@ class Hubsoft::CustomerLookupService
   end
 
   def present_service(service)
-    service_summary(service).merge(packages: Array(service['pacotes']).map { |package| present_package(package) })
+    service_summary(service).merge(plan_speeds(service), packages: Array(service['pacotes']).map { |package| present_package(package) })
   end
 
   def service_summary(service)
@@ -135,6 +135,11 @@ class Hubsoft::CustomerLookupService
       connected: connection['conectado'], connection_text: connection['status_txt_resumido'],
       last_ip: connection['ultimo_ipv4'], alert: service['alerta'] ? alert_text(service['alerta_mensagens']) : nil
     }
+  end
+
+  # The plan's speeds as HubSoft writes them, shown beside the plan name
+  def plan_speeds(service)
+    { download: service['velocidade_download'].presence, upload: service['velocidade_upload'].presence }
   end
 
   # A package (SVA, TV, app) of the service; HubSoft may nest its data under "pacote"

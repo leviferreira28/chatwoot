@@ -6,7 +6,11 @@ import { useAlert } from 'dashboard/composables';
 import HubsoftAPI from 'dashboard/api/hubsoft';
 import HubsoftNetworkAPI from 'dashboard/api/hubsoftNetwork';
 import { hubsoftShowPppoePassword } from 'dashboard/composables/useConversationSideTabs';
-import { formatCurrency, statusClass } from 'dashboard/helper/hubsoft';
+import {
+  formatCurrency,
+  planSpeeds,
+  statusClass,
+} from 'dashboard/helper/hubsoft';
 import Button from 'dashboard/components-next/button/Button.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import HubsoftConnectionLog from './HubsoftConnectionLog.vue';
@@ -138,6 +142,12 @@ const runAction = async action => {
             price: formatCurrency(service.price),
           })
         }}
+        <span
+          v-if="planSpeeds(service)"
+          class="block text-label-small text-n-slate-11"
+        >
+          {{ planSpeeds(service) }}
+        </span>
       </dd>
       <template v-if="service.last_ip">
         <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.IP') }}</dt>

@@ -10,6 +10,7 @@ import {
   SEARCH_TYPES,
   SELECTED_SERVICE_ATTRIBUTE,
   formatCurrency,
+  planSpeeds,
   serviceOptionLabel,
 } from 'dashboard/helper/hubsoft';
 import Button from 'dashboard/components-next/button/Button.vue';
@@ -343,7 +344,15 @@ watch(
           <dd class="text-n-slate-12">{{ services.length }}</dd>
           <template v-if="currentService">
             <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.PLAN') }}</dt>
-            <dd class="text-n-slate-12">{{ currentService.plan }}</dd>
+            <dd class="text-n-slate-12">
+              {{ currentService.plan }}
+              <span
+                v-if="planSpeeds(currentService)"
+                class="block text-label-small text-n-slate-11"
+              >
+                {{ planSpeeds(currentService) }}
+              </span>
+            </dd>
             <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.STATUS') }}</dt>
             <dd class="text-n-slate-12">{{ currentService.status }}</dd>
             <dt class="text-n-slate-11">{{ $t('HUBSOFT.FIELDS.ADDRESS') }}</dt>

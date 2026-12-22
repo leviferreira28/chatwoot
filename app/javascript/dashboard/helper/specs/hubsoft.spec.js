@@ -3,6 +3,7 @@ import {
   formatCurrency,
   formatDueDate,
   isOverdue,
+  planSpeeds,
   serviceOptionLabel,
   statusClass,
 } from '../hubsoft';
@@ -58,5 +59,14 @@ describe('debtSummary', () => {
       daysOverdue: 23,
     });
     expect(debtSummary([], new Date(2026, 11, 16)).daysOverdue).toBe(0);
+  });
+});
+
+describe('planSpeeds', () => {
+  it('shows download and upload, and nothing without them', () => {
+    expect(planSpeeds({ download: '60 Mb', upload: '30 Mb' })).toBe(
+      '↓ 60 Mb · ↑ 30 Mb'
+    );
+    expect(planSpeeds({})).toBe('');
   });
 });

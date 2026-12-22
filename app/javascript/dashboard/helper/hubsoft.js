@@ -94,3 +94,12 @@ export const debtSummary = (invoices, today = new Date()) => {
     daysOverdue,
   };
 };
+
+// "↓ 60 Mb · ↑ 30 Mb": the plan's speeds from HubSoft, empty when it has none
+export const planSpeeds = service =>
+  [
+    service?.download && `↓ ${service.download}`,
+    service?.upload && `↑ ${service.upload}`,
+  ]
+    .filter(Boolean)
+    .join(' · ');
