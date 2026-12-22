@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "PRIORITY_FAIR_QUEUE": {
+        "TITLE": "Fila por prioridade e por ordem de chegada",
+        "TEXT": "A ordem padrão da lista de conversas agora é \"Prioridade: Maior primeiro, Criação: Mais antiga primeiro\". As Urgentes e Altas continuam no topo, e dentro de cada prioridade quem chegou primeiro fica em cima, como uma fila: um cliente que manda várias mensagens não passa na frente de quem espera há mais tempo. Conversas sem prioridade ficam por último. Quem já escolheu outra ordem no menu de ordenação continua com a sua."
+      },
       "SORT_MENU_FULL_TEXT": {
         "TITLE": "Opções de ordenação aparecem inteiras",
         "TEXT": "No filtro da lista de conversas, o menu de ordenação cortava o texto das opções mais longas (como \"Prioridade: Maior primeiro, Criado em: Antigos primeiro\"). Agora o menu se ajusta e mostra o texto completo. Ao passar o mouse, o texto completo também aparece, no botão e nas opções."

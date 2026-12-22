@@ -226,9 +226,10 @@ RSpec.describe 'HubSoft API', type: :request do
   it 'keeps a ticket of the same type opened today, already closed, instead of a second record' do
     stub_ticket_checks
     today = { protocolo: '2026122202', tipo_atendimento: 'SEM ACESSO A INTERNET', data_cadastro: Time.zone.now.strftime('%Y-%m-%d %H:%M:%S') }
-    stub_request(:get, "#{base}/api/v1/integracao/cliente/atendimento").with(query: hash_including(apenas_pendente: 'nao'))
-                                                                        .to_return(status: 200, body: { atendimentos: [today] }.to_json,
-                                                                                   headers: { 'Content-Type' => 'application/json' })
+    today_tickets = { atendimentos: [today] }.to_json
+    stub_request(:get, "#{base}/api/v1/integracao/cliente/atendimento")
+      .with(query: hash_including(apenas_pendente: 'nao'))
+      .to_return(status: 200, body: today_tickets, headers: { 'Content-Type' => 'application/json' })
     request = stub_request(:post, "#{base}/api/v1/integracao/atendimento")
 
     post "#{url}/create_ticket", params: { service_id: 11_000, ticket_type_id: 109, description: 'Sem internet', closed: true, skip_pending: true,

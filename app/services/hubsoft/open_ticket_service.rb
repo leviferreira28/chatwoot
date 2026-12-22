@@ -59,9 +59,14 @@ class Hubsoft::OpenTicketService
     type_name = ticket_type_name
     return if type_name.nil?
 
-    pending = tickets(pending: true).find { |ticket| same_type?(ticket, type_name) }
-    return pending if pending || !skip_pending
+    pending_of_type(type_name) || (opened_today_of_type(type_name) if skip_pending)
+  end
 
+  def pending_of_type(type_name)
+    tickets(pending: true).find { |ticket| same_type?(ticket, type_name) }
+  end
+
+  def opened_today_of_type(type_name)
     tickets(pending: false).find { |ticket| same_type?(ticket, type_name) && today?(ticket) }
   end
 

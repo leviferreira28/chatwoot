@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "PRIORITY_FAIR_QUEUE": {
+        "TITLE": "Queue by priority and arrival",
+        "TEXT": "The conversation list's default order is now \"Priority: Highest first, Created: Oldest first\". Urgent and high stay on top, and within each priority whoever arrived first is on top, like a queue: a customer sending many messages doesn't jump ahead of whoever has been waiting longer. Conversations without priority come last. Anyone who picked another order in the sort menu keeps theirs."
+      },
       "SORT_MENU_FULL_TEXT": {
         "TITLE": "Sort options show in full",
         "TEXT": "In the conversation list filter, the sort menu cut the text of the longer options (such as \"Priority: Highest first, Created at: Oldest first\"). The menu now fits and shows the full text. Hovering also shows the full text, on the button and on the options."
