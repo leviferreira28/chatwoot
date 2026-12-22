@@ -8,8 +8,8 @@ import { SELECTED_SERVICE_ATTRIBUTE } from 'dashboard/helper/hubsoft';
 
 // Registering the conversation in HubSoft before closing it, in the close dialog: the type,
 // the summary (blank; the AI writes it on a click, from the whole conversation) and the
-// agent's observations, then "Registrar no HubSoft", which opens it already closed and shows
-// the protocol. Resolving is a separate step; the account may require the record first. A
+// agent's observations and whether it is finalizado or stays open for a colleague (with a
+// service order if needed), then "Registrar no HubSoft", which shows the protocol. Resolving is a separate step; the account may require the record first. A
 // conversation already registered (in the Suporte tab, or a ticket of the same type pending
 // or opened today, which the server keeps instead of a second one) needs nothing more.
 const props = defineProps({
@@ -20,6 +20,10 @@ const props = defineProps({
 const { t } = useI18n();
 
 const justRegistered = ref(null);
+// Finalizado (default) or left open for a colleague to follow up, optionally with a service order
+const STATUSES = ['closed', 'open'];
+const ticketStatus = ref('closed');
+const openOrder = ref(false);
 const isRegistering = ref(false);
 const ticketTypeId = ref('');
 const description = ref('');
@@ -57,6 +61,8 @@ watch(
   () => {
     const handoff = props.conversation.additional_attributes?.ai_handoff || {};
     justRegistered.value = null;
+    ticketStatus.value = 'closed';
+    openOrder.value = false;
     ticketTypeId.value = handoff.ticket_type_id || '';
     description.value = '';
     observations.value = '';
@@ -85,7 +91,8 @@ const summarize = async () => {
   }
 };
 
-// Opens it in HubSoft already closed; the conversation stays open until resolved
+// Opens it in HubSoft (finalizado, or open for follow-up); the conversation stays open until
+// resolved
 const register = async () => {
   if (!canRegister.value) return;
   isRegistering.value = true;
@@ -100,7 +107,8 @@ const register = async () => {
       ]
         .filter(Boolean)
         .join('\n\n'),
-      closed: true,
+      closed: ticketStatus.value === 'closed',
+      openOrder: ticketStatus.value === 'open' && openOrder.value,
       skipPending: true,
       conversationId: props.conversation.id,
     });
@@ -187,6 +195,34 @@ defineExpose({ isComplete });
             :placeholder="t('HUBSOFT_CLOSE_TICKET.OBSERVATIONS_PLACEHOLDER')"
           />
         </label>
+        <div class="flex flex-col gap-1">
+          <span class="text-label-small text-n-slate-11">
+            {{ $t('HUBSOFT_CLOSE_TICKET.STATUS') }}
+          </span>
+          <div class="flex gap-2">
+            <button
+              v-for="status in STATUSES"
+              :key="status"
+              type="button"
+              class="flex-1 px-3 py-1.5 rounded-lg text-label-small outline outline-1"
+              :class="
+                ticketStatus === status
+                  ? 'outline-n-brand bg-n-brand/10 text-n-slate-12'
+                  : 'outline-n-weak text-n-slate-11'
+              "
+              @click="ticketStatus = status"
+            >
+              {{ $t(`HUBSOFT_CLOSE_TICKET.STATUSES.${status}`) }}
+            </button>
+          </div>
+          <label
+            v-if="ticketStatus === 'open'"
+            class="flex items-center gap-2 text-label-small text-n-slate-11"
+          >
+            <input v-model="openOrder" type="checkbox" class="!m-0" />
+            {{ $t('HUBSOFT_CLOSE_TICKET.OPEN_ORDER') }}
+          </label>
+        </div>
         <div class="flex items-center justify-between gap-2">
           <span class="text-label-small text-n-slate-11">
             {{

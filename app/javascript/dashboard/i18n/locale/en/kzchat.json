@@ -685,7 +685,7 @@
   },
   "HUBSOFT_TICKET_ON_CLOSE": {
     "TITLE": "HubSoft record on close",
-    "NOTE": "When closing a conversation, the dialog has the HubSoft record: reason, AI summary and the agent's observations, with the Register in HubSoft button (opened already closed). With this switch on, the record is required before resolving. If the conversation was already registered, or the service already has a ticket of the same type pending or opened today, no new one is opened. Conversations closed by AI agents are registered by themselves.",
+    "NOTE": "When closing a conversation, the dialog has the HubSoft record: reason, AI summary and the agent's observations, with the Register in HubSoft button (finished, or open for a colleague to follow up). With this switch on, the record is required before resolving. If the conversation was already registered, or the service already has a ticket of the same type pending or opened today, no new one is opened. Conversations closed by AI agents are registered by themselves.",
     "REQUIRED": "Required: agents close only after registering it in HubSoft",
     "SAVED": "Setting saved",
     "ERROR": "Could not save"
@@ -693,7 +693,7 @@
   "HUBSOFT_CLOSE_TICKET": {
     "TITLE": "Register in HubSoft",
     "DONE": "Registered in HubSoft: ticket {protocol} ({type}). Now resolve the conversation.",
-    "HELP": "Fill in the reason, write the summary and click Register in HubSoft: the ticket opens already closed, on the service chosen in the Customer tab, and shows its protocol. Then resolve the conversation. If the conversation was already registered, or the service already has a ticket of the same type pending or opened today, no new one is opened. When the AI handed the conversation over, it suggests the reason.",
+    "HELP": "Fill in the reason, write the summary, choose whether the ticket is Finished or Open (for a colleague to follow up, with a service order if needed) and click Register in HubSoft: its protocol shows. Then resolve the conversation. If the conversation was already registered, or the service already has a ticket of the same type pending or opened today, no new one is opened. When the AI handed the conversation over, it suggests the reason.",
     "NO_SERVICE": "Pick the customer's service in the Customer tab to register.",
     "TYPE": "Reason (ticket type)",
     "DESCRIPTION": "Summary",
@@ -704,6 +704,12 @@
     "ERROR": "Could not register in HubSoft; the conversation stays open",
     "REGISTER": "Register in HubSoft",
     "REQUIRED": "Required: register before resolving.",
-    "OPTIONAL": "Optional: you can resolve without registering."
+    "OPTIONAL": "Optional: you can resolve without registering.",
+    "STATUS": "Register as",
+    "STATUSES": {
+      "closed": "Finished",
+      "open": "Open (a colleague follows up)"
+    },
+    "OPEN_ORDER": "Also open a service order (technical visit)"
   }
 }
