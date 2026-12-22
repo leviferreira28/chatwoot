@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "SORT_MENU_FULL_TEXT": {
+        "TITLE": "Sort options show in full",
+        "TEXT": "In the conversation list filter, the sort menu cut the text of the longer options (such as \"Priority: Highest first, Created at: Oldest first\"). The menu now fits and shows the full text."
+      },
       "NOVIDADES_TABS": {
         "TITLE": "Novidades split into tabs",
         "TEXT": "The Novidades page now has two tabs, New features and Fixes, with the count of new items in each. Inside each tab you can view by update or by area."

@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "SORT_MENU_FULL_TEXT": {
+        "TITLE": "Opções de ordenação aparecem inteiras",
+        "TEXT": "No filtro da lista de conversas, o menu de ordenação cortava o texto das opções mais longas (como \"Prioridade: Maior primeiro, Criado em: Antigos primeiro\"). Agora o menu se ajusta e mostra o texto completo."
+      },
       "NOVIDADES_TABS": {
         "TITLE": "Novidades separadas em abas",
         "TEXT": "A página Novidades agora tem duas abas, Novidades e Correções, com a quantidade de itens novos em cada uma. Dentro de cada aba dá para ver por atualização ou por função."

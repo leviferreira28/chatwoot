@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'SORT_MENU_FULL_TEXT', area: 'LIST', date: '2026-12-22', kind: 'fix' },
   { key: 'NOVIDADES_TABS', area: 'LIST', date: '2026-12-22' },
   { key: 'AI_AGENT_PHOTO', area: 'AI', date: '2026-12-22' },
   { key: 'AI_REPORTS_SEPARATED', area: 'AI', date: '2026-12-22', kind: 'fix' },
