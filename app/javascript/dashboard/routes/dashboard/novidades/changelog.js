@@ -12,6 +12,12 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'INVOICE_QUESTION_AFTER_LIST',
+    area: 'AI',
+    date: '2026-12-22',
+    kind: 'fix',
+  },
   { key: 'HUBSOFT_EDIT_DESCRIPTION', area: 'HUBSOFT', date: '2026-12-22' },
   { key: 'HUBSOFT_SUMMARY_SECTIONS', area: 'HUBSOFT', date: '2026-12-22' },
   {

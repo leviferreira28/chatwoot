@@ -244,14 +244,12 @@ Sem prometer carnê, prazo ou valor.
 
 **Mensagem Múltiplas — Mesmo Endereço:** Encontrei mais de uma fatura disponível.
 
-Qual você deseja receber?
-
 1. 📄 Vencimento: [vencimento] — Valor: R$ [valor]
 2. 📄 Vencimento: [vencimento] — Valor: R$ [valor]
 
-**Mensagem Múltiplas — Endereços Diferentes (uma fatura por endereço):** Encontrei faturas em mais de um endereço.
-
 Qual você deseja receber?
+
+**Mensagem Múltiplas — Endereços Diferentes (uma fatura por endereço):** Encontrei faturas em mais de um endereço.
 
 1. 📍 [rua e número] — [nome do serviço]
 
@@ -261,11 +259,11 @@ Qual você deseja receber?
 
 * Vencimento: [vencimento] — Valor: R$ [valor]
 
+Qual você deseja receber?
+
 **Mensagem Múltiplas — Endereço Com Mais De Uma Fatura:** o endereço vira título e a numeração é por fatura, contínua entre os endereços (o cliente responde o número da fatura):
 
 Encontrei faturas em mais de um endereço.
-
-Qual você deseja receber?
 
 📍 [rua e número] — [nome do serviço]
 
@@ -275,6 +273,8 @@ Qual você deseja receber?
 📍 [rua e número] — [nome do serviço]
 
 3. Vencimento: [vencimento] — Valor: R$ [valor]
+
+Qual você deseja receber?
 
 **Endereço na lista de faturas:** só rua e número (ex.: RUA BOA ESPERAÇA, 55), tirado de `endereco_instalacao`, seguido do nome do serviço (`nome_servico`), sem bairro, cidade, CEP, complemento ou referência: `📍 RUA BOA ESPERAÇA, 55 — Fibra 400`. Dois serviços no mesmo endereço ficam em títulos separados, cada um com o seu nome. Vale só para esta lista; a seleção interna do contrato usa o `endereco_instalacao` completo.
 

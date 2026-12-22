@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "INVOICE_QUESTION_AFTER_LIST": {
+        "TITLE": "Invoice question after the list",
+        "TEXT": "When the customer has more than one invoice, \"Qual você deseja receber?\" now comes after the invoice list, as the last balloon, not before. It is in Katia's (triage) ready-made template: to apply it, recreate Katia from the templates or make the same change in her Base."
+      },
       "HUBSOFT_EDIT_DESCRIPTION": {
         "TITLE": "Edit an open HubSoft ticket's description",
         "TEXT": "Open HubSoft tickets have an \"Edit description in HubSoft\" button: in the Support tab (open list) and in the close dialog, when the conversation has an open ticket on record. It opens the opening description for review, with \"Use AI summary\" (the sectioned summary of the whole conversation), and the option to close the ticket when saving. The description is what the team reads later, so everything that happened stays there. Each edit is noted in the conversation."
