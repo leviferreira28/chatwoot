@@ -81,14 +81,17 @@ class Hubsoft::Client
   def request_token
     response = HTTParty.post(
       "#{setting.api_url}/oauth/token",
-      body: { client_id: setting.client_id, client_secret: setting.client_secret, username: setting.username,
-              password: setting.password, grant_type: 'password' }.to_json,
-      headers: { 'Content-Type' => 'application/json' }, timeout: TIMEOUT_SECONDS
+      body: credentials.to_json, headers: { 'Content-Type' => 'application/json' }, timeout: TIMEOUT_SECONDS
     )
     raise Error, I18n.t('hubsoft.errors.login', error: response.parsed_response.try(:[], 'message') || response.code) unless response.success?
 
     Rails.cache.write(token_cache_key, response['access_token'], expires_in: response['expires_in'].to_i.seconds - TOKEN_SAFETY_MARGIN)
     response['access_token']
+  end
+
+  def credentials
+    { client_id: setting.client_id, client_secret: setting.client_secret, username: setting.username, password: setting.password,
+      grant_type: 'password' }
   end
 
   # Saving new credentials changes updated_at and drops the old token

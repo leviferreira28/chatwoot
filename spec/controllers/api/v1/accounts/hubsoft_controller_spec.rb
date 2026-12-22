@@ -300,8 +300,8 @@ RSpec.describe 'HubSoft API', type: :request do
 
     expect(request).to have_been_requested
     expect(response.parsed_body).to eq('message' => 'Atendimento atualizado com sucesso', 'protocol' => '2026120901')
-    expect(conversation.messages.activity.last.content).to eq(I18n.t('hubsoft.ticket.activity_updated_closed', agent: agent.available_name,
-                                                                                                             protocol: '2026120901'))
+    note = I18n.t('hubsoft.ticket.activity_updated_closed', agent: agent.available_name, protocol: '2026120901')
+    expect(conversation.messages.activity.last.content).to eq(note)
     expect(conversation.reload.additional_attributes['hubsoft_ticket']['open']).to be(false)
   end
 

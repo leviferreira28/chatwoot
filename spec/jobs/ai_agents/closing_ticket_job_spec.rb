@@ -47,7 +47,7 @@ RSpec.describe AiAgents::ClosingTicketJob do
     expect(conversation.messages.activity.last.content).to include('Katia', '2026122201')
   end
 
-  it "uses the opening and closing the agent wrote itself, with no other AI call" do
+  it 'uses the opening and closing the agent wrote itself, with no other AI call' do
     state.store!('clientes' => [{ 'cliente_id' => '8', 'contratos' => [{ 'contrato_id' => '11000' }] }], 'contrato_selecionado' => '11000')
     request = stub_request(:post, "#{base}/api/v1/integracao/atendimento")
               .with(body: hash_including('descricao' => a_string_including('Katia', 'Pediu a 2ª via.'),

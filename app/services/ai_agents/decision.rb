@@ -49,12 +49,18 @@ class AiAgents::Decision
     @new_agent = fields['novo_agente'].to_s.strip.downcase
     @reason = fields['motivo'].to_s.strip.presence || 'fluxo_ativo'
     @service_reason = fields['motivo_atendimento'].to_s.strip
-    @record_opening = fields['registro_abertura'].to_s.strip
-    @record_closing = fields['registro_fechamento'].to_s.strip
+    read_record(fields)
     @json_count = json_count
   end
 
   def anomalous?
     reply.length > MAX_REPLY_CHARS
+  end
+
+  private
+
+  def read_record(fields)
+    @record_opening = fields['registro_abertura'].to_s.strip
+    @record_closing = fields['registro_fechamento'].to_s.strip
   end
 end
