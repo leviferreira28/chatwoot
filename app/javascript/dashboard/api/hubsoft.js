@@ -32,13 +32,6 @@ class HubsoftAPI extends ApiClient {
     return axios.get(`${this.url}/ticket_types`);
   }
 
-  // The AI's description of the whole conversation, for the record on close
-  ticketSummary(conversationId) {
-    return axios.post(`${this.url}/ticket_summary`, {
-      conversation_id: conversationId,
-    });
-  }
-
   createTicket({
     serviceId,
     ticketTypeId,

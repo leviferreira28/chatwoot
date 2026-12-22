@@ -3,7 +3,7 @@
 # conversation so the team can follow it. An agent who only wants to register a contact
 # opens it already closed. A pending ticket of the same type on the service stops a second
 # one from being opened: an error, or with skip_pending a note in the conversation and no
-# ticket (closing a conversation, by an agent or an AI agent). Without a user (an AI agent)
+# ticket (the Suporte tab and AI agents). Either one is kept as the conversation's record. Without a user (an AI agent)
 # the author_name signs it.
 class Hubsoft::OpenTicketService
   CLOSED_STATUS_PREFIXES = %w[resolvido finalizado fechado].freeze
@@ -21,6 +21,7 @@ class Hubsoft::OpenTicketService
     ticket = response['atendimento'] || {}
     message = response['msg'].presence || I18n.t('hubsoft.ticket.done', protocol: ticket['protocolo'])
     record_activity(ticket)
+    remember(ticket)
     { message: message, protocol: ticket['protocolo'] }
   end
 
@@ -65,7 +66,15 @@ class Hubsoft::OpenTicketService
       account_id: conversation.account_id, inbox_id: conversation.inbox_id, message_type: :activity,
       content: I18n.t('hubsoft.ticket.activity_skipped', agent: author, protocol: pending['protocolo'], type: pending['tipo_atendimento'])
     )
+    remember(pending)
     { message: I18n.t('hubsoft.ticket.skipped', protocol: pending['protocolo']), protocol: pending['protocolo'], skipped: true }
+  end
+
+  # The conversation's record in HubSoft (opened now or the pending one kept), which the close
+  # dialog shows and the "required" setting asks for
+  def remember(ticket)
+    record = { 'protocol' => ticket['protocolo'], 'type' => ticket['tipo_atendimento'] }.compact
+    conversation.update!(additional_attributes: (conversation.additional_attributes || {}).merge('hubsoft_ticket' => record))
   end
 
   def author

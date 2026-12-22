@@ -1158,9 +1158,6 @@ pt_BR:
       requested: 'Reinício da CPE enviado ao HubSoft. O resultado aparece na conversa em instantes.'
       failed: '⚠️ %{agent} pediu o reinício da CPE do serviço %{service}, mas o HubSoft não confirmou: %{result}'
       activity: '🔄 %{agent} reiniciou a CPE do serviço %{service} do HubSoft: %{result}'
-    summary:
-      not_linked: 'Escolha a chave de IA do Assistente em Inteligência artificial › Assistente e recursos para gerar o resumo'
-      failed: 'A IA não conseguiu gerar o resumo: %{error}'
     ticket:
       done: 'Atendimento aberto, protocolo %{protocol}'
       activity: '🎫 %{agent} abriu o atendimento %{protocol} (%{type}) no HubSoft para o serviço %{service}'

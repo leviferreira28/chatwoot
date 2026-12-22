@@ -193,6 +193,7 @@ RSpec.describe 'HubSoft API', type: :request do
     expect(request).to have_been_requested
     expect(response.parsed_body).to eq('message' => 'Atendimento aberto. Protocolo: 2026120901', 'protocol' => '2026120901')
     expect(conversation.messages.activity.last.content).to include('2026120901')
+    expect(conversation.reload.additional_attributes['hubsoft_ticket']).to eq('protocol' => '2026120901', 'type' => 'SEM ACESSO A INTERNET')
   end
 
   it 'does not open a second ticket while one of the same type is pending on the service' do
@@ -208,7 +209,7 @@ RSpec.describe 'HubSoft API', type: :request do
     expect(response.parsed_body['error']).to eq('Ticket 2026120801 is already open for this reason')
   end
 
-  it 'keeps the pending ticket of the same type when closing a conversation, without an error' do
+  it 'keeps the pending ticket of the same type as the record, without an error' do
     stub_ticket_checks(pending: [{ protocolo: '2026120801', tipo_atendimento: 'Sem acesso a internet' }])
     request = stub_request(:post, "#{base}/api/v1/integracao/atendimento")
 
@@ -219,6 +220,7 @@ RSpec.describe 'HubSoft API', type: :request do
     expect(request).not_to have_been_requested
     expect(response.parsed_body).to include('protocol' => '2026120801', 'skipped' => true)
     expect(conversation.messages.activity.last.content).to include('2026120801')
+    expect(conversation.reload.additional_attributes['hubsoft_ticket']['protocol']).to eq('2026120801')
   end
 
   it 'registers a ticket already closed, with the resolved status and no service order' do
@@ -240,23 +242,6 @@ RSpec.describe 'HubSoft API', type: :request do
     expect(request).to have_been_requested
     expect(WebMock).not_to have_requested(:post, "#{base}/api/v1/integracao/atendimento").with(body: hash_including('abrir_os' => true))
     expect(conversation.messages.activity.last.content).to include('2026121201', 'already closed')
-  end
-
-  it "writes the close record's summary from the whole conversation with the Assistant's AI" do
-    credential = create(:credential, account: account, provider: 'openai', api_key: 'sk-test-123456')
-    account.ai_feature_settings.create!(feature: 'copilot', credential: credential, model: 'gpt-4.1-mini')
-    create(:message, conversation: conversation, account: account, inbox: inbox, message_type: :incoming, content: 'Estou sem internet')
-    create(:message, conversation: conversation, account: account, inbox: inbox, message_type: :outgoing, sender: nil,
-                     content: 'Reiniciei seu equipamento', content_attributes: { 'ai_agent' => { 'id' => 1, 'name' => 'Kaio' } })
-    request = stub_request(:post, 'https://api.openai.com/v1/chat/completions')
-              .with(body: a_string_including('Cliente: Estou sem internet', 'Agente de IA Kaio: Reiniciei seu equipamento'))
-              .to_return(status: 200, body: { choices: [{ message: { content: 'Cliente sem internet; reinício feito; resolvido.' } }] }.to_json,
-                         headers: { 'Content-Type' => 'application/json' })
-
-    post "#{url}/ticket_summary", params: { conversation_id: conversation.display_id }, headers: agent.create_new_auth_token, as: :json
-
-    expect(request).to have_been_requested
-    expect(response.parsed_body['summary']).to eq('Cliente sem internet; reinício feito; resolvido.')
   end
 
   it 'requires the conversation to open a ticket' do

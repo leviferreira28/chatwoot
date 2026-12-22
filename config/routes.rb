@@ -202,7 +202,6 @@ Rails.application.routes.draw do
               get :tickets
               get :ticket_types
               post :create_ticket
-              post :ticket_summary
               post :reboot_cpe
               post :send_invoice_pdf
             end
