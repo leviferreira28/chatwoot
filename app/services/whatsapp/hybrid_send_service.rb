@@ -1,12 +1,16 @@
 # Hybrid mode: a session message of an official WhatsApp inbox goes out through the
-# unofficial session on the same number, which is not bound to the 24 hour window. The
-# message waits for Meta's echo of it, which proves WhatsApp's servers got it
-# (Whatsapp::HybridEchoMatcher). Without the echo in CONFIRMATION_WAIT the official API sends
-# it once (Whatsapp::HybridConfirmationJob). A session that refuses or doesn't confirm counts
+# unofficial session on the same number, which is not bound to the 24 hour window.
+# WhatsApp's server acknowledging the message proves it went out (CONFIRMED): engines that
+# send only after that ack (Evolution Go, Zapo) confirm right away; Evolution API reports
+# the ack as a receipt (Whatsapp::HybridTransportReceipt). Meta's echo of the message also
+# confirms it and gives it Meta's id (Whatsapp::HybridEchoMatcher). With neither in
+# CONFIRMATION_WAIT the official API sends it once (Whatsapp::HybridConfirmationJob): a
+# confirmed message is never sent twice. A session that refuses or doesn't confirm counts
 # as a failure of Whatsapp::HybridTransportBreaker, which pauses it after repeated failures.
 # Reactions have no echo the inbox reads, so the session's answer is their confirmation.
 class Whatsapp::HybridSendService
   AWAITING_ECHO = 'awaiting_echo'.freeze
+  CONFIRMED = 'confirmed'.freeze
   OFFICIAL_FALLBACK = 'official_fallback'.freeze
   OFFICIAL_RESENT = 'official_resent'.freeze
   SENT = 'sent'.freeze
@@ -69,9 +73,16 @@ class Whatsapp::HybridSendService
   def await_confirmation(transport_id, extra_transport_ids)
     return mark(SENT, hybrid_transport_id: transport_id) if Whatsapp::InteractiveMessage.new(message).reaction_target
 
-    extra = extra_transport_ids.compact.presence
-    mark(AWAITING_ECHO, { hybrid_transport_id: transport_id, hybrid_extra_transport_ids: extra }.compact)
+    ids = { hybrid_transport_id: transport_id, hybrid_extra_transport_ids: extra_transport_ids.compact.presence }.compact
+    return confirm(ids) if transport_connection.client.send_confirmed?
+
+    mark(AWAITING_ECHO, ids)
     Whatsapp::HybridConfirmationJob.set(wait: confirmation_wait).perform_later(message)
+  end
+
+  def confirm(ids)
+    mark(CONFIRMED, ids)
+    breaker.record_success
   end
 
   def confirmation_wait

@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'HYBRID_SERVER_ACK', area: 'WHATSAPP', date: '2026-12-21', kind: 'fix' },
   { key: 'ASSISTANT_SCREEN_HELP', area: 'AI', date: '2026-12-21', kind: 'fix' },
   { key: 'AI_SELECTED_SERVICE_PANEL', area: 'AI', date: '2026-12-21', kind: 'fix' },
   { key: 'KAIO_REPORT_VS_SYSTEM', area: 'AI', date: '2026-12-21', kind: 'fix' },

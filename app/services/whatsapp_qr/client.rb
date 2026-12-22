@@ -8,6 +8,9 @@
 #   parse_event(payload) -> WhatsappQr::Event; and, per server, instance_count. Text and media
 #   take quoted: { id:, from_me: } to reply to a message. Only Zapo links with a pairing code.
 #   Engines with a vCard call add send_contact(number:, full_name:, phone:); the others send the card as text.
+#   send_confirmed? says whether a send returns only after WhatsApp's server acknowledged the
+#   message (whatsmeow and zapo wait for that ack); Evolution API answers before it and reports
+#   the ack later as a :receipt event.
 class WhatsappQr::Client
   TIMEOUT_SECONDS = 30
   MEDIA_MESSAGES = {
@@ -24,6 +27,10 @@ class WhatsappQr::Client
       'evolution_go' => WhatsappQr::EvolutionGoClient, 'evolution_api' => WhatsappQr::EvolutionApiClient,
       'zapo' => WhatsappQr::ZapoClient
     }.fetch(provider)
+  end
+
+  def send_confirmed?
+    false
   end
 
   # Number of instances on the provider's server, which proves its address and key

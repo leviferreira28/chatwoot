@@ -48,15 +48,53 @@ describe Whatsapp::HybridSendService do
     }.with_indifferent_access
   end
 
-  it 'sends through the unofficial session and waits for the echo' do
+  it 'counts a send as confirmed when the engine answers after WhatsApp acknowledged it, with no resend' do
     evolution_send.with(body: { number: '5575999990000', text: 'Seu boleto está em dia' }.to_json, headers: { 'apikey' => transport.instance_token })
                   .to_return(status: 200, body: { message: 'success', data: { Info: { ID: '3EB0AA' } } }.to_json,
                              headers: { 'Content-Type' => 'application/json' })
 
-    expect { described_class.new(message: message).perform }.to have_enqueued_job(Whatsapp::HybridConfirmationJob).with(message)
+    expect { described_class.new(message: message).perform }.not_to have_enqueued_job(Whatsapp::HybridConfirmationJob)
 
-    expect(message.reload.content_attributes).to include('hybrid_state' => 'awaiting_echo', 'hybrid_transport_id' => '3EB0AA')
-    expect(message.source_id).to be_nil
+    expect(message.reload.content_attributes).to include('hybrid_state' => 'confirmed', 'hybrid_transport_id' => '3EB0AA')
+    echo = "wamid.#{Base64.strict_encode64("\x18\x0D5575999990000\x15\x02\x00\x11\x18\x063EB0AA\x00")}"
+    expect do
+      Whatsapp::IncomingMessageWhatsappCloudService.new(inbox: official.inbox, params: echo_params(echo, 'Seu boleto está em dia'),
+                                                        outgoing_echo: true).perform
+    end.not_to change(Message, :count)
+    expect(message.reload.source_id).to eq(echo)
+  end
+
+  context 'with Evolution API, which answers the send before WhatsApp acknowledges it' do
+    let(:transport) { create(:whatsapp_qr_connection, provider: 'evolution_api') }
+    let(:api_send) { stub_request(:post, "http://evo-api.test/message/sendText/#{transport.instance_name}") }
+
+    around do |example|
+      with_modified_env(EVOLUTION_API_URL: 'http://evo-api.test', EVOLUTION_API_KEY: 'api-server-key') { example.run }
+    end
+
+    it "waits for the ack, and the session's receipt confirms the message so it is never resent" do
+      api_send.to_return(status: 201, body: { key: { id: 'BAE9' } }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+      expect { described_class.new(message: message).perform }.to have_enqueued_job(Whatsapp::HybridConfirmationJob).with(message)
+      expect(message.reload.content_attributes).to include('hybrid_state' => 'awaiting_echo', 'hybrid_transport_id' => 'BAE9')
+
+      receipt = { 'event' => 'messages.update', 'data' => { 'keyId' => 'BAE9', 'fromMe' => true, 'status' => 'SERVER_ACK' } }
+      WhatsappQr::WebhookEventJob.perform_now(transport.id, receipt)
+      Whatsapp::HybridConfirmationJob.perform_now(message)
+
+      expect(message.reload.content_attributes['hybrid_state']).to eq('confirmed')
+      expect(official_send).not_to have_been_requested
+    end
+
+    it 'waits longer for the ack of a text with a link, while the session builds the preview' do
+      message.update!(content: 'Sua fatura: https://api.kznet.hubsoft.com.br/pdf/fatura/abc')
+      api_send.to_return(status: 201, body: { key: { id: 'BAE8' } }.to_json, headers: { 'Content-Type' => 'application/json' })
+
+      freeze_time do
+        expect { described_class.new(message: message).perform }
+          .to have_enqueued_job(Whatsapp::HybridConfirmationJob).with(message).at(60.seconds.from_now)
+      end
+    end
   end
 
   it 'resends through the official API once when WhatsApp does not confirm, and swallows a late echo' do
@@ -159,16 +197,6 @@ describe Whatsapp::HybridSendService do
 
     expect(described_class).to have_received(:new).with(message: message)
     expect(message.reload.status).not_to eq('failed')
-  end
-
-  it 'waits longer for the echo of a text with a link, while the session builds the preview' do
-    message.update!(content: 'Sua fatura: https://api.kznet.hubsoft.com.br/pdf/fatura/abc')
-    evolution_send.to_return(status: 200, body: { data: { Info: { ID: '3EB0DD' } } }.to_json, headers: { 'Content-Type' => 'application/json' })
-
-    freeze_time do
-      expect { described_class.new(message: message).perform }
-        .to have_enqueued_job(Whatsapp::HybridConfirmationJob).with(message).at(60.seconds.from_now)
-    end
   end
 
   it 'sends PIX through the official API while the window is open, since session buttons do not show on phones' do

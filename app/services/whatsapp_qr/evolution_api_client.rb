@@ -1,7 +1,9 @@
 # Evolution API v2 (Baileys). Instances are addressed by name; every call takes the
 # server key. Media in the webhook comes inline (base64).
 class WhatsappQr::EvolutionApiClient < WhatsappQr::Client
-  EVENTS = %w[MESSAGES_UPSERT CONNECTION_UPDATE].freeze
+  EVENTS = %w[MESSAGES_UPSERT MESSAGES_UPDATE CONNECTION_UPDATE].freeze
+  # Statuses of messages.update that prove WhatsApp's server has the message
+  CONFIRMED_STATUSES = %w[SERVER_ACK DELIVERY_ACK READ PLAYED].freeze
   MEDIA_TYPES = { image: 'image', video: 'video', audio: 'audio' }.freeze
 
   def create_instance
@@ -83,6 +85,7 @@ class WhatsappQr::EvolutionApiClient < WhatsappQr::Client
     data = payload['data'] || {}
     case payload['event']
     when 'messages.upsert' then parse_message(data)
+    when 'messages.update' then parse_receipt(payload['data'])
     when 'connection.update' then parse_connection(data)
     else WhatsappQr::Event.ignored
     end
@@ -117,6 +120,13 @@ class WhatsappQr::EvolutionApiClient < WhatsappQr::Client
       from_me: key['fromMe'] == true, push_name: data['pushName']
     }.merge(parse_message_content(data['message'] || {}, id: key['id']))
     WhatsappQr::Event.new(kind: :message, message: message)
+  end
+
+  # A status of messages we sent (one update or a list of them)
+  def parse_receipt(data)
+    updates = Array.wrap(data).select { |update| update.is_a?(Hash) && update['fromMe'] == true }
+    ids = updates.select { |update| CONFIRMED_STATUSES.include?(update['status'].to_s) }.filter_map { |update| update['keyId'] }
+    ids.any? ? WhatsappQr::Event.new(kind: :receipt, message: { ids: ids }) : WhatsappQr::Event.ignored
   end
 
   def parse_connection(data)

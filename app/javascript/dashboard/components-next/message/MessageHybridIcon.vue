@@ -12,6 +12,7 @@ const { contentAttributes } = useMessageContext();
 
 const ROUTES = {
   awaiting_echo: { icon: 'i-lucide-shuffle', tone: 'text-n-iris-11' },
+  confirmed: { icon: 'i-lucide-shuffle', tone: 'text-n-iris-11' },
   sent: { icon: 'i-lucide-shuffle', tone: 'text-n-iris-11' },
   official_resent: { icon: 'i-lucide-refresh-cw', tone: 'text-n-amber-11' },
   official_fallback: { icon: 'i-lucide-badge-check', tone: 'text-n-amber-11' },

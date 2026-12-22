@@ -14,7 +14,7 @@
 class Whatsapp::HybridEchoMatcher
   MATCH_WINDOW = 10.minutes
   CANDIDATE_LIMIT = 20
-  WAITING_STATES = [Whatsapp::HybridSendService::AWAITING_ECHO].freeze
+  WAITING_STATES = [Whatsapp::HybridSendService::AWAITING_ECHO, Whatsapp::HybridSendService::CONFIRMED].freeze
   RESENT_STATES = ['resending', Whatsapp::HybridSendService::OFFICIAL_RESENT].freeze
 
   pattr_initialize [:inbox!, :conversations!, :source_id!, :content, :media]

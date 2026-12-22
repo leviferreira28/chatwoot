@@ -69,6 +69,11 @@ class WhatsappQr::EvolutionGoClient < WhatsappQr::Client
     avatar && "data:image/jpeg;base64,#{avatar}"
   end
 
+  # The send answers only after WhatsApp's server acknowledged the message
+  def send_confirmed?
+    true
+  end
+
   def parse_event(payload)
     event = payload['event']
     data = payload['data'] || {}

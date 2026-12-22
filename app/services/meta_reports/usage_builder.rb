@@ -5,7 +5,8 @@
 # tier (MetaReports::ServiceQuota). The saving is what the linked messages would have added
 # to that. Meta's own volume and cost (MetaReports::MetaPricingFetcher) come beside it.
 class MetaReports::UsageBuilder
-  LINKED_STATE = Whatsapp::HybridSendService::SENT
+  # Matched to Meta's echo, or confirmed by WhatsApp's server ack before an echo came
+  LINKED_STATES = [Whatsapp::HybridSendService::SENT, Whatsapp::HybridSendService::CONFIRMED].freeze
   SERVICE = 'SERVICE'.freeze
 
   pattr_initialize [:account!, :since!, :until!, { inbox_id: nil, time_zone: 'UTC' }]
@@ -44,7 +45,7 @@ class MetaReports::UsageBuilder
   end
 
   def linked_flag
-    Arel::Nodes::Grouping.new(Arel::Nodes::Equality.new(state_node, Arel::Nodes.build_quoted(LINKED_STATE)))
+    Arel::Nodes::Grouping.new(Arel::Nodes::In.new(state_node, LINKED_STATES.map { |state| Arel::Nodes.build_quoted(state) }))
   end
 
   def official_inboxes
@@ -87,13 +88,13 @@ class MetaReports::UsageBuilder
   end
 
   def linked_count(counts)
-    counts.sum { |(state, _category), total| state == LINKED_STATE ? total : 0 }
+    counts.sum { |(state, _category), total| LINKED_STATES.include?(state) ? total : 0 }
   end
 
   # By category: SERVICE for non-template messages, the template's category otherwise
   def official_counts(counts)
     counts.each_with_object(Hash.new(0)) do |((state, category), total), result|
-      next if state == LINKED_STATE
+      next if LINKED_STATES.include?(state)
 
       result[category.presence&.upcase || SERVICE] += total
     end

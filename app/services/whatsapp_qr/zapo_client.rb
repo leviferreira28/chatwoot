@@ -70,6 +70,11 @@ class WhatsappQr::ZapoClient < WhatsappQr::Client
     request(:post, "#{instance_path}/pairing-code", { phone: phone }, key: server_key)['code']
   end
 
+  # The send answers only after WhatsApp's server acknowledged the message
+  def send_confirmed?
+    true
+  end
+
   def parse_event(payload)
     data = payload['data'] || {}
     case payload['event']

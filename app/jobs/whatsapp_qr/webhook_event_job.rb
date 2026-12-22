@@ -9,6 +9,7 @@ class WhatsappQr::WebhookEventJob < ApplicationJob
     case event.kind
     when :message then receive_message(connection, event.message)
     when :revoked then connection.inbox.messages.find_by(source_id: event.message[:id])&.mark_deleted!
+    when :receipt then Whatsapp::HybridTransportReceipt.new(connection: connection, transport_ids: event.message[:ids]).perform
     when :connected
       connection.update!(status: :connected, connected_at: connection.connected_at || Time.current,
                          phone_number: event.phone_number || connection.phone_number)

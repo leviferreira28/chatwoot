@@ -219,6 +219,16 @@ const stopSession = async id => {
   await session.client.disconnect().catch(() => undefined);
 };
 
+// zapo answers a send after WhatsApp's server <ack>; an ack carrying an error means the server
+// refused the message, so the send fails (KzChat then uses the official API) instead of
+// reporting an id of a message that never went out
+const sentId = result => {
+  if (result?.ack?.error) {
+    throw Object.assign(new Error(`WhatsApp refused the message (ack error ${result.ack.error})`), { status: 502 });
+  }
+  return { id: result.id };
+};
+
 const requireOpenSession = id => {
   const session = sessions.get(id);
   if (!session || session.status !== 'open') {
@@ -391,7 +401,7 @@ const routes = [
       { type: 'text', text: String(body.text || '') },
       quoteOption(body.number, body.quoted)
     );
-    return { id: result.id };
+    return sentId(result);
   }],
 
   ['POST', /^\/instances\/([\w-]+)\/send\/media$/, async ({ params: [id], body }) => {
@@ -400,7 +410,7 @@ const routes = [
     const type = SEND_TYPES[body.file_type] || 'document';
     const content = outgoingMedia({ type, bytes, mimetype, caption: body.caption, filename: body.filename });
     const result = await session.client.message.send(jidFromPhone(body.number), content, quoteOption(body.number, body.quoted));
-    return { id: result.id };
+    return sentId(result);
   }],
 
   ['POST', /^\/instances\/([\w-]+)\/send\/reaction$/, async ({ params: [id], body }) => {
@@ -411,7 +421,7 @@ const routes = [
       emoji: String(body.emoji || ''),
       target: { remoteJid: jid, id: String(body.message_id), fromMe: body.from_me === true },
     });
-    return { id: result.id };
+    return sentId(result);
   }],
 
   ['POST', /^\/instances\/([\w-]+)\/send\/copy$/, async ({ params: [id], body }) => {
@@ -423,7 +433,7 @@ const routes = [
       secret: randomBytes(32),
     });
     const result = await session.client.message.send(jidFromPhone(body.number), content);
-    return { id: result.id };
+    return sentId(result);
   }],
 
   ['POST', /^\/instances\/([\w-]+)\/send\/revoke$/, async ({ params: [id], body }) => {
@@ -433,7 +443,7 @@ const routes = [
       type: 'revoke',
       target: { remoteJid: jid, id: String(body.message_id), fromMe: true },
     });
-    return { id: result.id };
+    return sentId(result);
   }],
 
   ['GET', /^\/instances\/([\w-]+)\/profile-picture$/, async ({ params: [id], query }) => {

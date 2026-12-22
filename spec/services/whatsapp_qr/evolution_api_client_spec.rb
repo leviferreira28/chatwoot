@@ -23,6 +23,19 @@ describe WhatsappQr::EvolutionApiClient do
     expect(event.message[:media]).to include(file_type: :image, base64: 'anBn', mime_type: 'image/jpeg', filename: start_with('BAE5.'))
   end
 
+  it 'reads the server acks of messages we sent as a receipt, and ignores pending ones and the customer side' do
+    event = client.parse_event('event' => 'messages.update', 'data' => [
+                                 { 'keyId' => 'BAE7', 'fromMe' => true, 'status' => 'SERVER_ACK' },
+                                 { 'keyId' => 'BAE8', 'fromMe' => true, 'status' => 'PENDING' },
+                                 { 'keyId' => 'BAE9', 'fromMe' => false, 'status' => 'READ' }
+                               ])
+
+    expect(event.kind).to eq(:receipt)
+    expect(event.message).to eq(ids: ['BAE7'])
+    expect(client.parse_event('event' => 'messages.update', 'data' => { 'keyId' => 'BAE8', 'fromMe' => true, 'status' => 'PENDING' }).kind)
+      .to eq(:ignored)
+  end
+
   it "reads a customer's reaction, empty when taken back" do
     event = client.parse_event(
       'event' => 'messages.upsert',
@@ -45,7 +58,7 @@ describe WhatsappQr::EvolutionApiClient do
   it 'sets the webhook and asks for the QR code when connecting' do
     webhook = stub_request(:post, "http://evo-api.test/webhook/set/#{name}")
               .with(body: { webhook: { enabled: true, url: 'https://chat.test/hook', byEvents: false, base64: true,
-                                       events: %w[MESSAGES_UPSERT CONNECTION_UPDATE] } }.to_json,
+                                       events: %w[MESSAGES_UPSERT MESSAGES_UPDATE CONNECTION_UPDATE] } }.to_json,
                     headers: { 'apikey' => 'api-server-key' })
               .to_return(status: 200, body: {}.to_json, headers: json)
     stub_request(:get, "http://evo-api.test/instance/connect/#{name}")
