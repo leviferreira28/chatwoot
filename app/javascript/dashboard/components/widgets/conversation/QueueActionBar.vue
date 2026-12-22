@@ -25,16 +25,18 @@ const props = defineProps({
   state: { type: String, required: true },
 });
 
-const emit = defineEmits(['accepted']);
+const emit = defineEmits(['accepted', 'taken']);
 
 const { t } = useI18n();
 const store = useStore();
 const currentUser = useMapGetter('getCurrentUser');
 const { requestReturn } = useReturnToQueue();
 const { can } = useKzPermissions();
-const { template: greetingTemplate, greetingText } = useStandardGreeting(
-  () => props.conversation
-);
+const {
+  template: greetingTemplate,
+  onTake: greetingOnTake,
+  greetingText,
+} = useStandardGreeting(() => props.conversation);
 
 const COUNTDOWN_TICK_MS = 1000;
 
@@ -96,6 +98,10 @@ const take = async () => {
     });
     await openForAgents();
     useAlert(t('CONVERSATION_QUEUE.TAKEN'));
+    // "Mensagens padrão" may leave the greeting in the reply box for the agent to send
+    if (greetingOnTake.value && greetingTemplate.value) {
+      emit('taken', greetingText());
+    }
   } catch (error) {
     useAlert(t('CONVERSATION_QUEUE.ERROR'));
   } finally {

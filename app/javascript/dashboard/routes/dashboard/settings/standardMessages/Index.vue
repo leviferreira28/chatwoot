@@ -7,22 +7,26 @@ import { STANDARD_MESSAGE_VARIABLES } from 'dashboard/helper/standardMessages';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
+import Switch from 'dashboard/components-next/switch/Switch.vue';
 import StoreLocations from './StoreLocations.vue';
 
-// "Mensagens padrão": the greeting offered to the agent who takes a conversation (never
-// sent by itself) and the closing message used when closing with a farewell
+// "Mensagens padrão": the greeting (sent on "Iniciar atendimento", optionally left in the
+// reply box on "Assumir") and the closing message used when closing with a farewell
 const MESSAGES = ['greeting_message', 'closing_message'];
 
 const { t } = useI18n();
 const { currentAccount, updateAccount } = useAccount();
 
 const values = ref({});
+// Taking from Espera or Automação leaves the greeting in the reply box for the agent to send
+const greetingOnTake = ref(false);
 const isSaving = ref(false);
 
 const load = account => {
   values.value = Object.fromEntries(
     MESSAGES.map(key => [key, account?.settings?.[key] || ''])
   );
+  greetingOnTake.value = account?.settings?.greeting_on_take === true;
 };
 load(currentAccount.value);
 watch(currentAccount, load);
@@ -46,9 +50,12 @@ const save = async () => {
   isSaving.value = true;
   try {
     await updateAccount(
-      Object.fromEntries(
-        MESSAGES.map(key => [key, values.value[key].trim() || null])
-      ),
+      {
+        ...Object.fromEntries(
+          MESSAGES.map(key => [key, values.value[key].trim() || null])
+        ),
+        greeting_on_take: greetingOnTake.value,
+      },
       { silent: true }
     );
     useAlert(t('STANDARD_MESSAGES.SAVED'));
@@ -109,6 +116,17 @@ const save = async () => {
               {{ variableLabel(variable) }}
             </button>
           </div>
+          <label
+            v-if="key === 'greeting_message'"
+            class="flex items-center gap-2 mt-1 text-body-main text-n-slate-12"
+          >
+            <Switch v-model="greetingOnTake" />
+            {{ $t('STANDARD_MESSAGES.GREETING_ON_TAKE') }}
+            <span
+              v-tooltip.top="$t('STANDARD_MESSAGES.GREETING_ON_TAKE_HELP')"
+              class="i-lucide-circle-help size-3.5 text-n-slate-10"
+            />
+          </label>
         </div>
         <div>
           <Button

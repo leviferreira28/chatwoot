@@ -21,6 +21,11 @@ export function useStandardGreeting(chat) {
     () => currentAccount.value?.settings?.greeting_message || ''
   );
 
+  // Taking from Espera or Automação leaves the greeting in the reply box (not sent)
+  const onTake = computed(
+    () => currentAccount.value?.settings?.greeting_on_take === true
+  );
+
   const greetingText = () => {
     const conversation = toValue(chat);
     return renderStandardMessage(template.value, {
@@ -33,5 +38,5 @@ export function useStandardGreeting(chat) {
     });
   };
 
-  return { template, greetingText };
+  return { template, onTake, greetingText };
 }

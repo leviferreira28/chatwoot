@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "GREETING_ON_TAKE": {
+        "TITLE": "Greeting in the reply box on take",
+        "TEXT": "In Standard messages, a new option leaves the greeting ready in the reply box when an agent takes a conversation from Waiting or Automation. It doesn't go out by itself: the agent reviews and sends it. An existing draft is kept. On \"Start\" the greeting still goes out right away."
+      },
       "ESCALATION_PRIORITY": {
         "TITLE": "Priority on conversations escalated by AI",
         "TEXT": "Each service reason now has a Priority (None, Low, Medium, High or Urgent), and the conversation reaches the team with it when an AI agent escalates or transfers. The KzNet template reasons come filled in (e.g. no access, block and cancellation High; slowness, TV and sales Medium; invoices Low). The priority goes up to Urgent by itself when the connection diagnosis was critical or the contract has an active HubSoft alert, and it never lowers a priority someone set. The conversation list now shows Urgent and High on top; anyone who already picked another order in the sort menu keeps theirs."

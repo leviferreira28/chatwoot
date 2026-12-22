@@ -223,7 +223,9 @@
       "REMOVE": "Remove store",
       "SAVED": "Stores saved",
       "ERROR": "Could not save the stores"
-    }
+    },
+    "GREETING_ON_TAKE": "When taking from Waiting or Automation, leave the greeting in the reply box",
+    "GREETING_ON_TAKE_HELP": "The agent reviews and sends the greeting when ready (it doesn't go out by itself). Useful in Automation, where the customer may already have the AI agent's greeting. On \"Start\" the greeting still goes out right away."
   },
   "FUNCTION_SEARCH": {
     "BUTTON": "Search functions",

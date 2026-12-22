@@ -223,7 +223,9 @@
       "REMOVE": "Remover loja",
       "SAVED": "Lojas salvas",
       "ERROR": "Não foi possível salvar as lojas"
-    }
+    },
+    "GREETING_ON_TAKE": "Ao assumir da Espera ou da Automação, deixar a saudação na caixa de resposta",
+    "GREETING_ON_TAKE_HELP": "O atendente confere e envia a saudação quando quiser (ela não sai sozinha). Útil na Automação, onde o cliente pode já ter recebido a saudação do agente de IA. Em \"Iniciar atendimento\" a saudação continua saindo na hora."
   },
   "FUNCTION_SEARCH": {
     "BUTTON": "Buscar funções",

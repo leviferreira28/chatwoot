@@ -594,13 +594,14 @@ RSpec.describe 'Accounts API', type: :request do
 
       it 'saves the standard greeting and closing messages' do
         patch "/api/v1/accounts/#{account.id}",
-              params: { greeting_message: '{saudacao}, {nome_cliente}!', closing_message: 'Obrigado!' },
+              params: { greeting_message: '{saudacao}, {nome_cliente}!', closing_message: 'Obrigado!', greeting_on_take: true },
               headers: admin.create_new_auth_token,
               as: :json
 
         expect(response).to have_http_status(:success)
         expect(account.reload.greeting_message).to eq('{saudacao}, {nome_cliente}!')
         expect(account.closing_message).to eq('Obrigado!')
+        expect(account.greeting_on_take).to be(true)
       end
 
       it 'saves the store locations agents send' do

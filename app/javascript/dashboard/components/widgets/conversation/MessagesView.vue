@@ -440,15 +440,20 @@ export default {
 
   methods: {
     // "Iniciar atendimento" opens the reply box; the standard greeting goes out through it
+    sendGreetingAfterAccept(greeting) {
+      if (greeting) this.withReplyBox(box => box.sendGreeting(greeting));
+    },
+    draftGreetingAfterTake(greeting) {
+      this.withReplyBox(box => box.draftGreeting(greeting));
+    },
     // The reply box takes the queue bar's place once the conversation updates; wait for it
-    sendGreetingAfterAccept(greeting, attempt = 0) {
-      if (!greeting) return;
+    withReplyBox(action, attempt = 0) {
       this.$nextTick(() => {
         if (this.replyBoxRef) {
-          this.replyBoxRef.sendGreeting(greeting);
+          action(this.replyBoxRef);
         } else if (attempt < GREETING_RETRIES) {
           setTimeout(
-            () => this.sendGreetingAfterAccept(greeting, attempt + 1),
+            () => this.withReplyBox(action, attempt + 1),
             GREETING_RETRY_MS
           );
         }
@@ -726,6 +731,7 @@ export default {
       :conversation="currentChat"
       :state="conversationQueueState"
       @accepted="sendGreetingAfterAccept"
+      @taken="draftGreetingAfterTake"
     />
     <div v-else class="flex relative flex-col bg-n-surface-1">
       <div

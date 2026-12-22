@@ -1051,6 +1051,16 @@ export default {
           });
     },
     // The standard greeting goes out as a normal reply, or into the editor to be changed
+    // Taking a conversation may leave the greeting in the editor for the agent to send;
+    // a draft the agent already has stays
+    draftGreeting(text) {
+      if (this.isPrivate && this.canSendPublicReply) {
+        this.setReplyMode(REPLY_EDITOR_MODES.REPLY);
+      }
+      this.$nextTick(() => {
+        if (!this.message.trim()) this.message = text;
+      });
+    },
     // The greeting goes out on its own, not through the editor: right after "Iniciar
     // atendimento" the editor may still be loading a draft or a Copilot suggestion, which
     // replaced the greeting and nothing was sent. Without a public reply (WhatsApp window
