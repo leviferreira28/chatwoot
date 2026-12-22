@@ -721,6 +721,9 @@
     "CLOSE": "Close the ticket when saving",
     "CANCEL": "Cancel",
     "SAVE": "Save in HubSoft",
-    "ERROR": "Could not update the ticket in HubSoft"
+    "ERROR": "Could not update the ticket in HubSoft",
+    "CLOSING": "What was done and the solution (goes at the end of the description, under \"Fechamento:\"; HubSoft's edit does not save the closing field)",
+    "CLOSING_PLACEHOLDER": "What was done (AI and agent), the solution and what is pending",
+    "CLOSING_HEADING": "Fechamento:"
   }
 }

@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "EDIT_DESCRIPTION_CLOSING": {
+        "TITLE": "Closing recorded when finishing through Edit description",
+        "TEXT": "When finishing an open ticket through \"Edit description in HubSoft\", a field for what was done and the solution shows, and \"Use AI summary\" fills the opening and that field separately. Since HubSoft's edit does not save the closing field (it shows \"Fechamento automático.\"), that text goes at the end of the description, in a \"Fechamento:\" section, so nothing is lost."
+      },
       "CLOSE_SUMMARY_NO_RESOLVE": {
         "TITLE": "Writing the summary no longer resolves the conversation",
         "TEXT": "In the close dialog, clicking \"Write summary of the conversation\" (and the other buttons of the HubSoft part) resolved the conversation right away, as if it were the confirm button. Now those buttons only do what they say; the conversation is resolved only by the dialog's confirm button."

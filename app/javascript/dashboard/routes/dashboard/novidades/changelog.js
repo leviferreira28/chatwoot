@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'EDIT_DESCRIPTION_CLOSING',
+    area: 'HUBSOFT',
+    date: '2026-12-22',
+    kind: 'fix',
+  },
+  {
     key: 'CLOSE_SUMMARY_NO_RESOLVE',
     area: 'SERVICE',
     date: '2026-12-22',

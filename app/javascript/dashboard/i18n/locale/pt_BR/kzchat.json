@@ -721,6 +721,9 @@
     "CLOSE": "Finalizar o atendimento ao salvar",
     "CANCEL": "Cancelar",
     "SAVE": "Salvar no HubSoft",
-    "ERROR": "Não foi possível atualizar o atendimento no HubSoft"
+    "ERROR": "Não foi possível atualizar o atendimento no HubSoft",
+    "CLOSING": "O que foi feito e a solução (vai no fim da descrição, em \"Fechamento:\"; a edição do HubSoft não grava o campo de fechamento)",
+    "CLOSING_PLACEHOLDER": "O que foi feito (IA e atendente), a solução e o que ficou pendente",
+    "CLOSING_HEADING": "Fechamento:"
   }
 }
