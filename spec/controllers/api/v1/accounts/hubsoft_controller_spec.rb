@@ -135,6 +135,7 @@ RSpec.describe 'HubSoft API', type: :request do
       .with(query: hash_including(busca: 'id_cliente_servico', termo_busca: '11000', apenas_pendente: 'nao', order_type: 'desc'))
       .to_return(status: 200, body: { atendimentos: [{ id_atendimento: 300, protocolo: '2018111610', tipo_atendimento: 'SAC',
                                                        status: 'Aguardando Análise', data_cadastro: '16/11/2018',
+                                                       descricao_abertura: 'Sem internet', descricao_fechamento: 'Cabo trocado',
                                                        ordens_servico: [{ numero_ordem_servico: '320',
                                                                           status: 'aguardando_agendamento' }] }] }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
@@ -142,7 +143,8 @@ RSpec.describe 'HubSoft API', type: :request do
     get "#{url}/tickets", params: { service_id: 11_000 }, headers: agent.create_new_auth_token, as: :json
 
     ticket = response.parsed_body['payload'].first
-    expect(ticket).to include('protocol' => '2018111610', 'type' => 'SAC', 'status' => 'Aguardando Análise')
+    expect(ticket).to include('protocol' => '2018111610', 'type' => 'SAC', 'status' => 'Aguardando Análise',
+                              'description' => 'Sem internet', 'closing_description' => 'Cabo trocado')
     expect(ticket['orders']).to eq([{ 'number' => '320', 'status' => 'aguardando_agendamento' }])
   end
 

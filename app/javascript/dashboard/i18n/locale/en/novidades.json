@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "HUBSOFT_TICKET_LIST_DETAILS": {
+        "TITLE": "Shorter ticket history, with the full description",
+        "TEXT": "In the Support tab, the Open and History ticket lists show the 5 newest, with \"Show more\" for the next ones, up to the last 30. On each ticket, \"See full description\" opens the full opening and closing descriptions, separately."
+      },
       "CUSTOMER_CHOICE_WORDING": {
         "TITLE": "Friendlier question when picking the customer record",
         "TEXT": "When the phone has more than one customer record, Katia now asks \"Para qual deles você deseja atendimento?\" instead of \"Qual deles é o seu?\", and Sales asks \"Qual deles você quer usar para o novo serviço?\". It is in the ready-made templates: to apply it, recreate Katia and the Sales agent from the templates or make the same change in Katia's Prompt and the Sales Base."

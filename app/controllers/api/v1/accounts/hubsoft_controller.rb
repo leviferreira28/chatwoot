@@ -2,7 +2,8 @@
 # invoices of a service (sent as text, PIX or PDF), trust unlock, CPE restart and support
 # tickets (atendimentos). Available to every agent of the account.
 class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
-  TICKET_LIMIT = 10
+  # The Suporte tab shows 5 at a time ("Mostrar mais") out of these
+  TICKET_LIMIT = 30
   TICKET_TYPES_CACHE_TTL = 10.minutes
 
   before_action :fetch_setting, except: [:status]
@@ -139,7 +140,8 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
     {
       id: ticket['id_atendimento'], protocol: ticket['protocolo'], type: ticket['tipo_atendimento'], status: ticket['status'],
       opened_on: ticket['data_cadastro'], closed_on: ticket['data_fechamento'], description: ticket['descricao_abertura'],
-      responsible: ticket['usuario_responsavel'], orders: orders.map { |order| { number: order['numero_ordem_servico'], status: order['status'] } }
+      closing_description: ticket['descricao_fechamento'], responsible: ticket['usuario_responsavel'],
+      orders: orders.map { |order| { number: order['numero_ordem_servico'], status: order['status'] } }
     }
   end
 

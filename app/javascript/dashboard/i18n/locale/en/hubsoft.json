@@ -199,6 +199,11 @@
           "CONFIRM": "Clear the Layer2 MAC of {login}?"
         }
       }
-    }
+    },
+    "TICKET_OPENING": "Opening description",
+    "TICKET_CLOSING": "Closing description",
+    "TICKET_SHOW_DETAILS": "See full description",
+    "TICKET_HIDE_DETAILS": "Hide description",
+    "TICKETS_SHOW_MORE": "Show more ({count} left)"
   }
 }

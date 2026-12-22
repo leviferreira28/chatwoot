@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "HUBSOFT_TICKET_LIST_DETAILS": {
+        "TITLE": "Histórico de chamados mais enxuto, com a descrição completa",
+        "TEXT": "Na aba Suporte, as listas de chamados Abertos e Histórico mostram os 5 mais recentes, com o botão \"Mostrar mais\" para ver os seguintes, até os 30 últimos. Em cada chamado, \"Ver descrição completa\" abre a descrição da abertura e a do fechamento inteiras, separadas."
+      },
       "CUSTOMER_CHOICE_WORDING": {
         "TITLE": "Pergunta mais amigável na escolha do cadastro",
         "TEXT": "Quando o telefone tem mais de um cadastro, a Katia agora pergunta \"Para qual deles você deseja atendimento?\" no lugar de \"Qual deles é o seu?\", e o Comercial pergunta \"Qual deles você quer usar para o novo serviço?\". Está nos modelos prontos: para aplicar, recrie a Katia e o agente Comercial em Modelos prontos ou faça a mesma troca no Prompt da Katia e na Base do Comercial."

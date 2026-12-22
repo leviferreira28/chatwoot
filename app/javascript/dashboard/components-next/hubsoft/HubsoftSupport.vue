@@ -59,9 +59,29 @@ const tabs = computed(() => [
   },
   { key: TABS.HISTORY, label: t('HUBSOFT.TICKET_HISTORY') },
 ]);
-const visibleTickets = computed(() =>
+// 5 at a time, with "Mostrar mais"; a ticket opens to show its opening and closing descriptions
+const TICKETS_PAGE = 5;
+const shownCount = ref(TICKETS_PAGE);
+const expandedTicketId = ref(null);
+const tabTickets = computed(() =>
   activeTab.value === TABS.OPEN ? openTickets.value : tickets.value
 );
+const visibleTickets = computed(() =>
+  tabTickets.value.slice(0, shownCount.value)
+);
+const hiddenCount = computed(
+  () => tabTickets.value.length - visibleTickets.value.length
+);
+const showMore = () => {
+  shownCount.value += TICKETS_PAGE;
+};
+const toggleTicket = id => {
+  expandedTicketId.value = expandedTicketId.value === id ? null : id;
+};
+watch(activeTab, () => {
+  shownCount.value = TICKETS_PAGE;
+  expandedTicketId.value = null;
+});
 
 // HubSoft keeps the description as plain text: drop the summary's markdown marks
 const plainText = text =>
@@ -315,9 +335,40 @@ watch(activeTab, tab => {
               })
             }}
           </span>
-          <span v-if="ticket.description" class="text-n-slate-11 line-clamp-2">
+          <template v-if="expandedTicketId === ticket.id">
+            <span class="mt-1 font-medium text-n-slate-12">
+              {{ $t('HUBSOFT.TICKET_OPENING') }}
+            </span>
+            <span class="text-n-slate-11 whitespace-pre-line break-words">
+              {{ ticket.description || '-' }}
+            </span>
+            <template v-if="ticket.closing_description">
+              <span class="mt-1 font-medium text-n-slate-12">
+                {{ $t('HUBSOFT.TICKET_CLOSING') }}
+              </span>
+              <span class="text-n-slate-11 whitespace-pre-line break-words">
+                {{ ticket.closing_description }}
+              </span>
+            </template>
+          </template>
+          <span
+            v-else-if="ticket.description"
+            class="text-n-slate-11 line-clamp-2"
+          >
             {{ ticket.description }}
           </span>
+          <button
+            v-if="ticket.description || ticket.closing_description"
+            type="button"
+            class="self-start text-n-brand hover:underline"
+            @click="toggleTicket(ticket.id)"
+          >
+            {{
+              expandedTicketId === ticket.id
+                ? $t('HUBSOFT.TICKET_HIDE_DETAILS')
+                : $t('HUBSOFT.TICKET_SHOW_DETAILS')
+            }}
+          </button>
           <span
             v-for="order in ticket.orders"
             :key="order.number"
@@ -333,6 +384,14 @@ watch(activeTab, tab => {
             @saved="loadTickets"
           />
         </div>
+        <button
+          v-if="hiddenCount > 0"
+          type="button"
+          class="py-1.5 rounded-lg outline outline-1 outline-n-weak text-label-small text-n-slate-11 hover:text-n-slate-12"
+          @click="showMore"
+        >
+          {{ $t('HUBSOFT.TICKETS_SHOW_MORE', { count: hiddenCount }) }}
+        </button>
       </template>
     </div>
   </div>

@@ -199,6 +199,11 @@
           "CONFIRM": "Limpar o MAC Layer2 (ONU) do login {login}?"
         }
       }
-    }
+    },
+    "TICKET_OPENING": "Descrição da abertura",
+    "TICKET_CLOSING": "Descrição do fechamento",
+    "TICKET_SHOW_DETAILS": "Ver descrição completa",
+    "TICKET_HIDE_DETAILS": "Ocultar descrição",
+    "TICKETS_SHOW_MORE": "Mostrar mais ({count} restantes)"
   }
 }
