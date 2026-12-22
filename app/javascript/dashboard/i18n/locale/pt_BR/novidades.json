@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "GREETING_ON_START_SERVER": {
+        "TITLE": "Saudação garantida ao Iniciar atendimento",
+        "TEXT": "Às vezes a saudação não saía ao clicar em Iniciar atendimento, porque dependia da caixa de resposta carregar a tempo. Agora o próprio servidor envia a saudação de Mensagens padrão no mesmo clique, como resposta sua e com a sua assinatura (se ela estiver ligada no canal). Com a janela de 24 horas do WhatsApp fechada, a saudação fica na caixa de resposta para você decidir, exceto na caixa híbrida, que envia pelo WhatsApp vinculado."
+      },
       "AI_TYPING": {
         "TITLE": "\"Digitando...\" enquanto a IA responde",
         "TEXT": "O cliente vê \"digitando...\" no WhatsApp quando o agente de IA começa a pensar (depois da espera para juntar as mensagens) e antes de cada balão da resposta. Funciona nas caixas do Evolution Go e na caixa híbrida, que mostra pelo WhatsApp vinculado. Na API oficial da Meta sem vínculo, o \"digitando...\" vem junto com os tiques azuis na mensagem do cliente, porque é assim que o WhatsApp mostra. Entre os balões há 1 segundo a mais, para o \"digitando...\" aparecer depois do balão anterior."

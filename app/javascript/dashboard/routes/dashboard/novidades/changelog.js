@@ -12,6 +12,12 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'GREETING_ON_START_SERVER',
+    area: 'SERVICE',
+    date: '2026-12-22',
+    kind: 'fix',
+  },
   { key: 'AI_TYPING', area: 'AI', date: '2026-12-22' },
   { key: 'AI_CHANNEL_LOCK', area: 'AI', date: '2026-12-22' },
   { key: 'PRIORITY_FAIR_QUEUE', area: 'LIST', date: '2026-12-22' },

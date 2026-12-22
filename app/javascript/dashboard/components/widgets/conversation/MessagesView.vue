@@ -440,11 +440,10 @@ export default {
 
   methods: {
     // "Iniciar atendimento" opens the reply box; the standard greeting goes out through it
-    sendGreetingAfterAccept(greeting) {
-      if (greeting) this.withReplyBox(box => box.sendGreeting(greeting));
-    },
-    draftGreetingAfterTake(greeting) {
-      this.withReplyBox(box => box.draftGreeting(greeting));
+    // After taking (if Mensagens padrão asks) or starting out of the WhatsApp window, the
+    // greeting waits in the reply box; on start the server already sent it otherwise
+    draftGreeting(greeting) {
+      if (greeting) this.withReplyBox(box => box.draftGreeting(greeting));
     },
     // The reply box takes the queue bar's place once the conversation updates; wait for it
     withReplyBox(action, attempt = 0) {
@@ -730,8 +729,8 @@ export default {
       v-if="conversationQueueState"
       :conversation="currentChat"
       :state="conversationQueueState"
-      @accepted="sendGreetingAfterAccept"
-      @taken="draftGreetingAfterTake"
+      @accepted="draftGreeting"
+      @taken="draftGreeting"
     />
     <div v-else class="flex relative flex-col bg-n-surface-1">
       <div

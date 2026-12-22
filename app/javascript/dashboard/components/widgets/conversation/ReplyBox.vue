@@ -1061,10 +1061,9 @@ export default {
         if (!this.message.trim()) this.message = text;
       });
     },
-    // The greeting goes out on its own, not through the editor: right after "Iniciar
-    // atendimento" the editor may still be loading a draft or a Copilot suggestion, which
-    // replaced the greeting and nothing was sent. Without a public reply (WhatsApp window
-    // closed) it waits in the editor for the agent instead.
+    // "Enviar saudação": the greeting goes out on its own, not through the editor, so a
+    // draft or a Copilot suggestion loading meanwhile cannot replace it. Without a public
+    // reply (WhatsApp window closed) it waits in the editor for the agent instead.
     sendGreeting(text) {
       if (this.isEditorDisabled || !this.canSendPublicReply) {
         this.message = text;

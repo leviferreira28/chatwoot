@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "GREETING_ON_START_SERVER": {
+        "TITLE": "Greeting guaranteed on Start",
+        "TEXT": "Sometimes the greeting did not go out when clicking Start, since it depended on the reply box loading in time. Now the server itself sends the Standard messages greeting in the same click, as your reply and with your signature (if it is on for the channel). With the WhatsApp 24-hour window closed, the greeting waits in the reply box for you, except on the hybrid inbox, which sends through its linked WhatsApp."
+      },
       "AI_TYPING": {
         "TITLE": "\"Typing...\" while the AI answers",
         "TEXT": "The customer sees \"typing...\" on WhatsApp when the AI agent starts thinking (after the wait to gather messages) and before each balloon of its reply. It works on Evolution Go inboxes and on the hybrid inbox, through its linked WhatsApp. On Meta's official API without a link, \"typing...\" comes with the blue ticks on the customer's message, since that is how WhatsApp shows it. Balloons are 1 second further apart, so \"typing...\" shows after the balloon before."

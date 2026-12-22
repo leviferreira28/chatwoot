@@ -109,7 +109,8 @@ const take = async () => {
   }
 };
 
-// The reply box opens and the greeting goes out through it (signature and route included)
+// The server sends the greeting in the same step; out of the WhatsApp window it could not,
+// so it waits in the reply box for the agent
 const accept = async () => {
   isBusy.value = true;
   try {
@@ -119,7 +120,9 @@ const accept = async () => {
       additional_attributes: data.additional_attributes,
       updated_at: data.updated_at,
     });
-    emit('accepted', greetingTemplate.value ? greetingText() : '');
+    const waitsInEditor =
+      data.greeting === 'window_closed' && greetingTemplate.value;
+    emit('accepted', waitsInEditor ? greetingText() : '');
   } catch (error) {
     useAlert(error?.response?.data?.error || t('CONVERSATION_QUEUE.ERROR'));
   } finally {
