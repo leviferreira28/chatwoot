@@ -35,7 +35,8 @@ RSpec.describe AiAgents::DeliveryJob do
   it 'hands the conversation to the team after the last balloon' do
     team = create(:team, account: account)
 
-    described_class.perform_now(conversation.id, parts, 1, { 'action' => 'hand_to_team', 'team_id' => team.id, 'label' => 'segunda_via' }, typed: true)
+    after = { 'action' => 'hand_to_team', 'team_id' => team.id, 'label' => 'segunda_via' }
+    described_class.perform_now(conversation.id, parts, 1, after, typed: true)
 
     expect(conversation.reload).to have_attributes(team: team, status: 'open')
     expect(conversation.label_list).to include('segunda_via')
