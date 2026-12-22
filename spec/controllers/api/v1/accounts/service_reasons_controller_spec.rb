@@ -16,8 +16,8 @@ RSpec.describe 'Service reasons API', type: :request do
     id = response.parsed_body['id']
 
     get url, headers: admin.create_new_auth_token, as: :json
-    expect(response.parsed_body['payload'].first).to include('name' => 'segunda_via', 'team_name' => team.name, 'auto_close' => true,
-                                                                   'priority' => 'low')
+    saved = { 'name' => 'segunda_via', 'team_name' => team.name, 'auto_close' => true, 'priority' => 'low' }
+    expect(response.parsed_body['payload'].first).to include(saved)
 
     patch "#{url}/#{id}", params: { service_reason: { active: false } }, headers: admin.create_new_auth_token, as: :json
     expect(account.service_reasons.find(id).active).to be(false)
