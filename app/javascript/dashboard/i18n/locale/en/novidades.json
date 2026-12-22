@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_PROMPTS_BY_INTENT": {
+        "TITLE": "Katia and Sales templates by intent",
+        "TEXT": "In Katia's (triage) and the Sales agent's ready-made templates, fixed sentences became a description of what to say or ask, so replies sound natural and not repeated: escalation notices (one rule, which may cite the subject), simple replies on invoices, booklet, receipts, blocking and unblocking, and the Sales greetings and questions. Lists and cards (record, contract, invoices, plans), app links, data requests, Katia's greeting and transfers and the \"No CPF/CNPJ\" notice stay literal. When to escalate, the gates and the order of questions did not change. To apply it, recreate Katia and Sales from the templates."
+      },
       "EDIT_DESCRIPTION_CLOSING": {
         "TITLE": "Closing recorded when finishing through Edit description",
         "TEXT": "When finishing an open ticket through \"Edit description in HubSoft\", a field for what was done and the solution shows, and \"Use AI summary\" fills the opening and that field separately. Since HubSoft's edit does not save the closing field (it shows \"Fechamento automático.\"), that text goes at the end of the description, in a \"Fechamento:\" section, so nothing is lost."

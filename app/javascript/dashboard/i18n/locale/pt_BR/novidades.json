@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_PROMPTS_BY_INTENT": {
+        "TITLE": "Modelos da Katia e do Comercial por intenção",
+        "TEXT": "Nos modelos prontos da Katia (triagem) e do agente Comercial, as frases prontas viraram a descrição do que dizer ou perguntar, para as respostas soarem naturais e não repetidas: avisos ao escalar (uma regra só, podendo citar o assunto), respostas simples de fatura, carnê, comprovante, bloqueio e desbloqueio, saudações e perguntas do Comercial. Continuam literais as listas e cards (cadastro, contrato, faturas, planos), os links do app, os pedidos de dados, a saudação e as transferências da Katia e o aviso de \"Sem CPF/CNPJ\". As regras de quando escalar, os gates e a ordem das perguntas não mudaram. Para aplicar, recrie a Katia e o Comercial em Modelos prontos."
+      },
       "EDIT_DESCRIPTION_CLOSING": {
         "TITLE": "Fechamento registrado ao finalizar por Editar descrição",
         "TEXT": "Ao finalizar um atendimento em aberto pelo \"Editar descrição no HubSoft\", aparece o campo do que foi feito e a solução, e \"Usar resumo da IA\" preenche a abertura e esse campo separados. Como a edição do HubSoft não grava o campo de fechamento (ele mostra \"Fechamento automático.\"), esse texto vai no fim da descrição, na seção \"Fechamento:\", e nada se perde."
