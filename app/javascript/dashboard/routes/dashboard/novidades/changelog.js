@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'SIDE_PANEL_READ_ONLY', area: 'SERVICE', date: '2026-12-21' },
   { key: 'AI_PLAN_SPEEDS', area: 'AI', date: '2026-12-21', kind: 'fix' },
   { key: 'INACTIVE_EVOLUTION_PAUSE', area: 'WHATSAPP', date: '2026-12-21', kind: 'fix' },
   { key: 'HYBRID_SERVER_ACK', area: 'WHATSAPP', date: '2026-12-21', kind: 'fix' },

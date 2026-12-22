@@ -33,10 +33,16 @@ const onToggle = () => {
 
 <template>
   <div class="text-sm">
-    <button
+    <!-- Not a <button>: a read-only side panel (a disabled fieldset) still opens its sections -->
+    <div
+      role="button"
+      tabindex="0"
+      :aria-expanded="isOpen"
       class="flex items-center select-none w-full rounded-lg bg-n-slate-2 outline outline-1 outline-n-weak m-0 cursor-grab justify-between py-2 px-4 drag-handle"
       :class="{ 'rounded-bl-none rounded-br-none': isOpen }"
       @click.stop="onToggle"
+      @keydown.enter.prevent="onToggle"
+      @keydown.space.prevent="onToggle"
     >
       <div class="flex justify-between">
         <EmojiOrIcon class="inline-block w-5" :icon="icon" :emoji="emoji" />
@@ -51,7 +57,7 @@ const onToggle = () => {
           <fluent-icon v-else size="24" icon="add" type="solid" />
         </div>
       </div>
-    </button>
+    </div>
     <div
       v-if="isOpen"
       class="outline outline-1 outline-n-weak -mt-[-1px] border-t-0 rounded-br-lg rounded-bl-lg"

@@ -5,7 +5,8 @@
     "FINANCE": "Finance",
     "SUPPORT": "Support",
     "NETWORK": "Network",
-    "LEAD": "Lead"
+    "LEAD": "Lead",
+    "READ_ONLY": "Read only: take or start the conversation to edit or run actions."
   },
   "CONVERSATION_TIMER": {
     "ELAPSED": "Elapsed time",

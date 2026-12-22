@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "SIDE_PANEL_READ_ONLY": {
+        "TITLE": "Contact and customer tabs read only until taken",
+        "TEXT": "While the conversation hasn't been taken or started yet (Waiting, Automation or waiting for \"Start\"), the Contact, Customer, Finance, Support, Network and Lead tabs are read only: everything can be seen and sections opened, but nothing edited or run (send an invoice, open a ticket, restart equipment, pick a service). A note at the top of the panel says so. Taking or starting the conversation turns everything back on."
+      },
       "AI_PLAN_SPEEDS": {
         "TITLE": "AI agents know the plan speed for the whole conversation",
         "TEXT": "The plan's download and upload speed (from HubSoft) reached the AI agent only in the message where it looked the customer up; in the next ones it said it didn't have it. The chosen contract now carries the speeds in every message of the conversation. In the customer panel (Customer and Network), the speeds show under the plan name."

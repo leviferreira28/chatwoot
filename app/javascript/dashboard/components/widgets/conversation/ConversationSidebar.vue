@@ -4,6 +4,7 @@ import ContactPanel from 'dashboard/routes/dashboard/conversation/ContactPanel.v
 import HubsoftPanel from 'dashboard/components-next/hubsoft/HubsoftPanel.vue';
 import HubsoftLead from 'dashboard/components-next/hubsoft/HubsoftLead.vue';
 import { HUBSOFT_SECTIONS } from 'dashboard/helper/hubsoft';
+import { queueState } from 'dashboard/helper/conversationQueue';
 import {
   CONTACT_TAB,
   useConversationSideTabs,
@@ -36,6 +37,10 @@ const activeTab = computed(() => {
   }
   return null;
 });
+
+// Until an agent takes or starts the conversation (Espera, Automação, Iniciar atendimento),
+// its contact and customer tabs are for reading: nothing in them can be changed or run
+const isReadOnly = computed(() => Boolean(queueState(props.currentChat)));
 
 const isSmallScreen = computed(
   () => windowWidth.value < wootConstants.SMALL_SCREEN_BREAKPOINT
@@ -119,7 +124,17 @@ onBeforeUnmount(closeContactPanel);
         <span class="i-lucide-x size-4" />
       </button>
     </div>
-    <div class="flex flex-1 overflow-auto">
+    <p
+      v-if="isReadOnly"
+      class="flex items-center gap-2 mb-0 px-4 py-2 border-b border-n-weak text-label-small text-n-slate-11"
+    >
+      <span class="i-lucide-lock size-3.5 shrink-0" />
+      {{ $t('CONVERSATION_SIDE_TABS.READ_ONLY') }}
+    </p>
+    <fieldset
+      :disabled="isReadOnly"
+      class="flex flex-1 min-w-0 m-0 p-0 border-0 overflow-auto"
+    >
       <ContactPanel
         v-if="activeSideTab === CONTACT_TAB"
         :conversation-id="currentChat.id"
@@ -136,6 +151,6 @@ onBeforeUnmount(closeContactPanel);
         :conversation-id="currentChat.id"
         :section="activeSideTab"
       />
-    </div>
+    </fieldset>
   </div>
 </template>

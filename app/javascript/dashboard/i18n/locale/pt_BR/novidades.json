@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "SIDE_PANEL_READ_ONLY": {
+        "TITLE": "Abas do contato e do cliente em modo leitura até assumir",
+        "TEXT": "Enquanto o atendimento ainda não foi assumido ou iniciado (Espera, Automação ou aguardando \"Iniciar atendimento\"), as abas Contato, Cliente, Financeiro, Suporte, Rede e Lead ficam só para leitura: dá para ver tudo e abrir as seções, mas não editar nem executar ações (enviar fatura, abrir chamado, reiniciar equipamento, escolher serviço). Um aviso no topo do painel explica. Ao assumir ou iniciar, tudo volta a funcionar."
+      },
       "AI_PLAN_SPEEDS": {
         "TITLE": "Agentes de IA sabem a velocidade do plano a conversa toda",
         "TEXT": "A velocidade de download e upload do plano (do HubSoft) chegava ao agente de IA só na mensagem em que ele buscava o cliente; nas seguintes ele dizia não ter essa informação. Agora o contrato escolhido leva as velocidades em todas as mensagens da conversa. No painel do cliente (Cliente e Rede), as velocidades aparecem embaixo do nome do plano."
