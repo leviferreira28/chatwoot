@@ -22,6 +22,7 @@ RSpec.describe AiAgents::ClosingTicketJob do
     stub_request(:get, "#{base}/api/v1/integracao/configuracao/tipo_atendimento")
       .to_return(status: 200, body: { tipos_atendimento: [{ id_tipo_atendimento: 109, descricao: 'SEGUNDA VIA' }] }.to_json, headers: json)
     stub_request(:get, "#{base}/api/v1/integracao/cliente/atendimento")
+      .with(query: hash_including({}))
       .to_return(status: 200, body: { atendimentos: [] }.to_json, headers: json)
     stub_request(:get, "#{base}/api/v1/integracao/configuracao/status_atendimento")
       .to_return(status: 200, body: { status_atendimento: [{ id_atendimento_status: 24, prefixo: 'resolvido' }] }.to_json, headers: json)

@@ -103,8 +103,8 @@ RSpec.describe AiAgents::Turn do
     expect(conversation.label_list).to include('sem_conexao')
     expect(conversation.messages.where(private: true).last.content).to include('Katia', 'sem_conexao', 'sem sinal após reinício')
     expect(saved_session.active).to be(false)
-    # Reports: the AI's reply is a bot reply, and the team's waiting starts at the handover
-    expect(conversation.messages.outgoing.where(private: false).last).to be_bot_response
+    # Reports: the AI's reply carries its agent (what counts it as a bot reply), and the team's waiting starts at the handover
+    expect(conversation.messages.outgoing.where(private: false).last.content_attributes['ai_agent']).to include('name' => 'Katia')
     expect(conversation.waiting_since).to be_within(1.minute).of(Time.current)
   end
 
