@@ -685,15 +685,15 @@
   },
   "HUBSOFT_TICKET_ON_CLOSE": {
     "TITLE": "Registro no HubSoft ao encerrar",
-    "NOTE": "Ao encerrar uma conversa, a janela já registra o atendimento no HubSoft (motivo, resumo gerado pela IA e observações do atendente), aberto já fechado. Com esta chave ligada, o registro é obrigatório para encerrar. Se a conversa já foi registrada, ou se o serviço já tem um atendimento do mesmo tipo pendente ou aberto hoje, nenhum novo é aberto. As conversas encerradas pelos agentes de IA são registradas sozinhas.",
+    "NOTE": "Ao encerrar uma conversa, a janela traz o registro no HubSoft: motivo, resumo gerado pela IA e observações do atendente, com o botão Registrar no HubSoft (abre já fechado). Com esta chave ligada, o registro é obrigatório antes de resolver. Se a conversa já foi registrada, ou se o serviço já tem um atendimento do mesmo tipo pendente ou aberto hoje, nenhum novo é aberto. As conversas encerradas pelos agentes de IA são registradas sozinhas.",
     "REQUIRED": "Obrigatório: o atendente só encerra depois de registrar no HubSoft",
     "SAVED": "Configuração salva",
     "ERROR": "Não foi possível salvar"
   },
   "HUBSOFT_CLOSE_TICKET": {
     "TITLE": "Registrar no HubSoft",
-    "DONE": "Já registrado no HubSoft: atendimento {protocol} ({type})",
-    "HELP": "Abre o atendimento no HubSoft já fechado, no serviço escolhido na aba Cliente, ao encerrar. Se a conversa já foi registrada, ou se o serviço já tem um atendimento do mesmo tipo pendente ou aberto hoje, nenhum novo é aberto. Quando a IA passou a conversa, o tipo e o resumo vêm sugeridos por ela.",
+    "DONE": "Registrado no HubSoft: atendimento {protocol} ({type}). Agora é só resolver.",
+    "HELP": "Preencha o motivo, gere o resumo e clique em Registrar no HubSoft: o atendimento abre já fechado, no serviço escolhido na aba Cliente, e mostra o protocolo. Depois é só resolver a conversa. Se a conversa já foi registrada, ou se o serviço já tem um atendimento do mesmo tipo pendente ou aberto hoje, nenhum novo é aberto. Quando a IA passou a conversa, o motivo vem sugerido por ela.",
     "NO_SERVICE": "Escolha o serviço do cliente na aba Cliente para registrar.",
     "TYPE": "Motivo (tipo de atendimento)",
     "DESCRIPTION": "Resumo do atendimento",
@@ -701,6 +701,9 @@
     "SUMMARY": "Gerar resumo do atendimento",
     "OBSERVATIONS": "Observações do atendente",
     "OBSERVATIONS_PLACEHOLDER": "Opcional: algo a mais que deve ficar no registro",
-    "ERROR": "Não foi possível registrar no HubSoft; a conversa continua aberta"
+    "ERROR": "Não foi possível registrar no HubSoft; a conversa continua aberta",
+    "REGISTER": "Registrar no HubSoft",
+    "REQUIRED": "Obrigatório: registre antes de resolver.",
+    "OPTIONAL": "Opcional: dá para resolver sem registrar."
   }
 }

@@ -22,9 +22,9 @@ import HubsoftCloseTicket from './HubsoftCloseTicket.vue';
 
 // Closes a conversation from the list: the usual way (with the satisfaction survey
 // when the inbox has it), with a farewell message, or directly. Agents see the ways the
-// administrator allowed them (Configurações > Fluxo de conversas). With HubSoft, the
-// conversation is registered there in the same step, already closed (offered, or required by
-// the account), unless it already was.
+// administrator allowed them (Configurações > Fluxo de conversas). With HubSoft, the agent
+// registers it there first, in the same window (its own button), and then resolves; the
+// account may require the record before resolving.
 const { t } = useI18n();
 const store = useStore();
 const { isAdmin } = useAdmin();
@@ -107,25 +107,9 @@ const open = chat => {
   dialogRef.value.open();
 };
 
-// Registered in HubSoft first: a failure keeps the conversation open, with the reason
-const registerTicket = async () => {
-  try {
-    const message = await ticketRef.value?.register();
-    if (message) useAlert(message);
-    return true;
-  } catch (error) {
-    useAlert(error?.response?.data?.error || t('HUBSOFT_CLOSE_TICKET.ERROR'));
-    return false;
-  }
-};
-
 const close = async () => {
   if (!isReady.value) return;
   isSaving.value = true;
-  if (isHubsoftEnabled.value && !(await registerTicket())) {
-    isSaving.value = false;
-    return;
-  }
   try {
     await ConversationApi.toggleStatus({
       conversationId: conversation.value.id,

@@ -5,14 +5,14 @@ import { useAlert } from 'dashboard/composables';
 import HubsoftAPI from 'dashboard/api/hubsoft';
 import TasksAPI from 'dashboard/api/captain/tasks';
 import Button from 'dashboard/components-next/button/Button.vue';
-import Switch from 'dashboard/components-next/switch/Switch.vue';
 import { SELECTED_SERVICE_ATTRIBUTE } from 'dashboard/helper/hubsoft';
 
-// Registering the conversation in HubSoft as part of closing it, all in the close dialog: the
-// type, the summary of the whole conversation (the AI writes it on a click: what the AI agent
-// and the agent did) and the agent's observations, opened already closed. A conversation
-// already registered (in the Suporte tab, or a ticket of the same type pending or opened
-// today, which the server keeps instead of a second one) needs nothing more, required or not.
+// Registering the conversation in HubSoft before closing it, in the close dialog: the type,
+// the summary (blank; the AI writes it on a click, from the whole conversation) and the
+// agent's observations, then "Registrar no HubSoft", which opens it already closed and shows
+// the protocol. Resolving is a separate step; the account may require the record first. A
+// conversation already registered (in the Suporte tab, or a ticket of the same type pending
+// or opened today, which the server keeps instead of a second one) needs nothing more.
 const props = defineProps({
   conversation: { type: Object, required: true },
   required: { type: Boolean, default: false },
@@ -20,7 +20,8 @@ const props = defineProps({
 
 const { t } = useI18n();
 
-const enabled = ref(true);
+const justRegistered = ref(null);
+const isRegistering = ref(false);
 const ticketTypeId = ref('');
 const description = ref('');
 const observations = ref('');
@@ -28,19 +29,18 @@ const ticketTypes = ref([]);
 const isSummarizing = ref(false);
 
 const record = computed(
-  () => props.conversation.additional_attributes?.hubsoft_ticket
+  () =>
+    props.conversation.additional_attributes?.hubsoft_ticket ||
+    justRegistered.value
 );
 const serviceId = computed(
   () => props.conversation.custom_attributes?.[SELECTED_SERVICE_ATTRIBUTE]
 );
-const isRegistering = computed(
-  () => !record.value && (props.required || enabled.value)
+const canRegister = computed(() =>
+  Boolean(serviceId.value && ticketTypeId.value && description.value.trim())
 );
-const isComplete = computed(
-  () =>
-    !isRegistering.value ||
-    Boolean(serviceId.value && ticketTypeId.value && description.value.trim())
-);
+// Required by the account: resolving waits for the record
+const isComplete = computed(() => !props.required || Boolean(record.value));
 
 const loadTicketTypes = async () => {
   if (ticketTypes.value.length) return;
@@ -52,14 +52,14 @@ const loadTicketTypes = async () => {
   }
 };
 
-// The AI agent's handover suggests the type and the summary
+// The AI agent's handover suggests the type; the summary starts blank
 watch(
   () => props.conversation.id,
   () => {
     const handoff = props.conversation.additional_attributes?.ai_handoff || {};
-    enabled.value = true;
+    justRegistered.value = null;
     ticketTypeId.value = handoff.ticket_type_id || '';
-    description.value = handoff.summary || '';
+    description.value = '';
     observations.value = '';
     loadTicketTypes();
   },
@@ -86,27 +86,36 @@ const summarize = async () => {
   }
 };
 
-// Registers before the conversation closes; returns the message for the agent, or throws
+// Opens it in HubSoft already closed; the conversation stays open until resolved
 const register = async () => {
-  if (!isRegistering.value) return null;
+  if (!canRegister.value) return;
+  isRegistering.value = true;
   const notes = observations.value.trim();
-  const { data } = await HubsoftAPI.createTicket({
-    serviceId: serviceId.value,
-    ticketTypeId: ticketTypeId.value,
-    description: [
-      description.value.trim(),
-      notes && `${t('HUBSOFT_CLOSE_TICKET.OBSERVATIONS')}: ${notes}`,
-    ]
-      .filter(Boolean)
-      .join('\n\n'),
-    closed: true,
-    skipPending: true,
-    conversationId: props.conversation.id,
-  });
-  return data.message;
+  try {
+    const { data } = await HubsoftAPI.createTicket({
+      serviceId: serviceId.value,
+      ticketTypeId: ticketTypeId.value,
+      description: [
+        description.value.trim(),
+        notes && `${t('HUBSOFT_CLOSE_TICKET.OBSERVATIONS')}: ${notes}`,
+      ]
+        .filter(Boolean)
+        .join('\n\n'),
+      closed: true,
+      skipPending: true,
+      conversationId: props.conversation.id,
+    });
+    const type = ticketTypes.value.find(item => item.id === ticketTypeId.value);
+    justRegistered.value = { protocol: data.protocol, type: type?.name };
+    useAlert(data.message);
+  } catch (error) {
+    useAlert(error?.response?.data?.error || t('HUBSOFT_CLOSE_TICKET.ERROR'));
+  } finally {
+    isRegistering.value = false;
+  }
 };
 
-defineExpose({ isComplete, register });
+defineExpose({ isComplete });
 </script>
 
 <template>
@@ -114,9 +123,7 @@ defineExpose({ isComplete, register });
     class="flex flex-col gap-2 p-3 mt-1 rounded-xl outline outline-1 outline-n-weak"
   >
     <div class="flex items-center gap-2">
-      <Switch v-if="!required && !record" v-model="enabled" />
       <span
-        v-else
         class="size-4"
         :class="
           record
@@ -140,7 +147,7 @@ defineExpose({ isComplete, register });
         class="i-lucide-circle-help size-3.5 text-n-slate-10"
       />
     </div>
-    <template v-if="isRegistering">
+    <template v-if="!record">
       <p v-if="!serviceId" class="mb-0 text-label-small text-n-ruby-11">
         {{ $t('HUBSOFT_CLOSE_TICKET.NO_SERVICE') }}
       </p>
@@ -181,6 +188,23 @@ defineExpose({ isComplete, register });
             :placeholder="t('HUBSOFT_CLOSE_TICKET.OBSERVATIONS_PLACEHOLDER')"
           />
         </label>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-label-small text-n-slate-11">
+            {{
+              required
+                ? $t('HUBSOFT_CLOSE_TICKET.REQUIRED')
+                : $t('HUBSOFT_CLOSE_TICKET.OPTIONAL')
+            }}
+          </span>
+          <Button
+            :label="$t('HUBSOFT_CLOSE_TICKET.REGISTER')"
+            icon="i-lucide-file-check"
+            sm
+            :disabled="!canRegister"
+            :is-loading="isRegistering"
+            @click="register"
+          />
+        </div>
       </template>
     </template>
   </div>
