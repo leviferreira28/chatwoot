@@ -19,7 +19,7 @@ RSpec.describe AiAgents::DeliveryJob do
     allow(AiAgents::Typing).to receive(:new).with(conversation: conversation).and_return(typing)
 
     expect { described_class.perform_now(conversation.id, parts, 1, nil) }
-      .to have_enqueued_job(described_class).with(conversation.id, parts, 1, nil, true)
+      .to have_enqueued_job(described_class).with(conversation.id, parts, 1, nil, typed: true)
     expect(typing).to have_received(:show)
     expect(conversation.messages.outgoing.count).to eq(0)
   end
@@ -35,7 +35,7 @@ RSpec.describe AiAgents::DeliveryJob do
   it 'hands the conversation to the team after the last balloon' do
     team = create(:team, account: account)
 
-    described_class.perform_now(conversation.id, parts, 1, { 'action' => 'hand_to_team', 'team_id' => team.id, 'label' => 'segunda_via' }, true)
+    described_class.perform_now(conversation.id, parts, 1, { 'action' => 'hand_to_team', 'team_id' => team.id, 'label' => 'segunda_via' }, typed: true)
 
     expect(conversation.reload).to have_attributes(team: team, status: 'open')
     expect(conversation.label_list).to include('segunda_via')

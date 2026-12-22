@@ -38,7 +38,7 @@ describe AiAgents::Typing do
     end
 
     expect(presence).to have_been_requested
-    expect(a_request(:post, %r{graph.facebook.com})).not_to have_been_made
+    expect(a_request(:post, /graph\.facebook\.com/)).not_to have_been_made
   end
 
   it 'never gets in the way of the reply when WhatsApp fails' do

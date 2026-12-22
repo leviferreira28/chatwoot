@@ -64,7 +64,7 @@ class AiAgents::DeliveryJob < ApplicationJob
     Conversation.priorities.fetch(wanted) > Conversation.priorities.fetch(current) ? wanted : current
   end
 
-  def perform(conversation_id, parts, index, after, typed = false)
+  def perform(conversation_id, parts, index, after, typed: false)
     conversation = Conversation.find_by(id: conversation_id)
     return if conversation.nil?
     return self.class.finish(conversation, after_taken_over(after)) if conversation.assignee_id.present?
@@ -88,7 +88,7 @@ class AiAgents::DeliveryJob < ApplicationJob
   def type_first(conversation, parts, index, after)
     AiAgents::Typing.new(conversation: conversation).show
     wait = self.class.pause(self.class.pause_ms(conversation.account))
-    self.class.set(wait: wait.seconds).perform_later(conversation.id, parts, index, after, true)
+    self.class.set(wait: wait.seconds).perform_later(conversation.id, parts, index, after, typed: true)
   end
 
   def waits_for_tools?(conversation, index)
