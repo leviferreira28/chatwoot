@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'CLOSE_SUMMARY_NO_RESOLVE',
+    area: 'SERVICE',
+    date: '2026-12-22',
+    kind: 'fix',
+  },
+  {
     key: 'CLOSE_HELP_IN_FRONT',
     area: 'SERVICE',
     date: '2026-12-22',

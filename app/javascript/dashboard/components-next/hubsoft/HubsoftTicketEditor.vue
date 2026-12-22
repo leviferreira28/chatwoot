@@ -75,6 +75,7 @@ const save = async () => {
   <div class="flex flex-col gap-2">
     <div v-if="!isOpen">
       <Button
+        type="button"
         :label="$t('HUBSOFT_TICKET_EDITOR.EDIT')"
         icon="i-lucide-pencil"
         link
@@ -88,6 +89,7 @@ const save = async () => {
           {{ $t('HUBSOFT_TICKET_EDITOR.HINT') }}
         </span>
         <Button
+          type="button"
           :label="$t('HUBSOFT_TICKET_EDITOR.SUMMARY')"
           icon="i-lucide-sparkles"
           link
@@ -103,6 +105,7 @@ const save = async () => {
       </label>
       <div class="flex justify-end gap-2">
         <Button
+          type="button"
           :label="$t('HUBSOFT_TICKET_EDITOR.CANCEL')"
           slate
           faded
@@ -110,6 +113,7 @@ const save = async () => {
           @click="isOpen = false"
         />
         <Button
+          type="button"
           :label="$t('HUBSOFT_TICKET_EDITOR.SAVE')"
           icon="i-lucide-save"
           xs

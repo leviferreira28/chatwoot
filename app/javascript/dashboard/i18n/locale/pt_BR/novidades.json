@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "CLOSE_SUMMARY_NO_RESOLVE": {
+        "TITLE": "Gerar resumo não encerra mais a conversa",
+        "TEXT": "Na janela de encerrar, clicar em \"Gerar resumo do atendimento\" (e nos outros botões da parte do HubSoft) resolvia a conversa na hora, como se fosse o botão de confirmar. Agora esses botões só fazem o que dizem; a conversa só é resolvida no botão de confirmar da janela."
+      },
       "CLOSE_HELP_IN_FRONT": {
         "TITLE": "Ajuda do HubSoft visível na janela de encerrar",
         "TEXT": "O balão de ajuda do \"Registrar no HubSoft\", na janela de encerrar, aparecia atrás da janela. Agora abre por cima dela, ao clicar no \"?\"."

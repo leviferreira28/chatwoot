@@ -245,6 +245,7 @@ defineExpose({ isComplete });
             {{ $t('HUBSOFT_CLOSE_TICKET.DESCRIPTION') }}
           </span>
           <Button
+            type="button"
             :label="$t('HUBSOFT_CLOSE_TICKET.SUMMARY')"
             icon="i-lucide-sparkles"
             link
@@ -289,6 +290,7 @@ defineExpose({ isComplete });
             }}
           </span>
           <Button
+            type="button"
             :label="$t('HUBSOFT_CLOSE_TICKET.REGISTER')"
             icon="i-lucide-file-check"
             sm

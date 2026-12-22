@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "CLOSE_SUMMARY_NO_RESOLVE": {
+        "TITLE": "Writing the summary no longer resolves the conversation",
+        "TEXT": "In the close dialog, clicking \"Write summary of the conversation\" (and the other buttons of the HubSoft part) resolved the conversation right away, as if it were the confirm button. Now those buttons only do what they say; the conversation is resolved only by the dialog's confirm button."
+      },
       "CLOSE_HELP_IN_FRONT": {
         "TITLE": "HubSoft help visible in the close dialog",
         "TEXT": "The \"Register in HubSoft\" help balloon in the close dialog showed behind the dialog. Now it opens over it when clicking \"?\"."
