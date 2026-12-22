@@ -50,7 +50,8 @@ RSpec.describe AiAgents::ClosingTicketJob do
   it 'uses the opening and closing the agent wrote itself, with no other AI call' do
     state.store!('clientes' => [{ 'cliente_id' => '8', 'contratos' => [{ 'contrato_id' => '11000' }] }], 'contrato_selecionado' => '11000')
     request = stub_request(:post, "#{base}/api/v1/integracao/atendimento")
-              .with(body: hash_including('descricao' => a_string_including('Katia', 'Pediu a 2ª via.'),
+              .with(body: hash_including('descricao' => a_string_including('Katia', ConversationTools::Protocol.for(conversation),
+                                                                           'Pediu a 2ª via.'),
                                          'parametros_fechamento' => hash_including(
                                            'descricao_fechamento' => a_string_including('Fatura enviada; resolvido.')
                                          )))

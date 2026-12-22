@@ -282,8 +282,9 @@ RSpec.describe 'HubSoft API', type: :request do
     post "#{url}/ticket_summary", params: { conversation_id: conversation.display_id }, headers: agent.create_new_auth_token, as: :json
 
     expect(request).to have_been_requested
-    expect(response.parsed_body).to eq('opening' => 'Relato do cliente: sem internet.', 'closing' => 'Solução: cabo trocado.',
-                                       'summary' => "Relato do cliente: sem internet.\nSolução: cabo trocado.")
+    opening = "#{I18n.t('hubsoft.summary.protocol', protocol: ConversationTools::Protocol.for(conversation))}\nRelato do cliente: sem internet."
+    expect(response.parsed_body).to eq('opening' => opening, 'closing' => 'Solução: cabo trocado.',
+                                       'summary' => "#{opening}\nSolução: cabo trocado.")
   end
 
   it "rewrites an open ticket's description and closes it, marking the conversation's record closed" do

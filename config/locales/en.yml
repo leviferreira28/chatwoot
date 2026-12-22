@@ -1001,6 +1001,7 @@ en:
         enviado: KzPlay login and password sent to the customer. Don't repeat them; ask if they could log in.
   hubsoft:
     summary:
+      protocol: 'KzChat protocol: %{protocol}'
       not_linked: 'Pick the Assistant AI key in Artificial intelligence › Assistant and features to generate the summary'
       failed: 'The AI could not write the summary: %{error}'
     network:

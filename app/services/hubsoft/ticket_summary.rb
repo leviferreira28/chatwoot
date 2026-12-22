@@ -3,7 +3,8 @@
 # conversation, its notes included. The opening (the customer's report) goes to the ticket's
 # opening description; the closing (what the AI agent and the agent did, the solution, what is
 # pending) to its closing description when it is registered finished. summary has both, for a
-# ticket left open. No CPF, passwords or card data.
+# ticket left open. The opening starts with the conversation's KzChat protocol when the text
+# does not have it. No CPF, passwords or card data.
 class Hubsoft::TicketSummary
   FEATURE = 'copilot'.freeze
   MESSAGE_LIMIT = 120
@@ -30,6 +31,14 @@ class Hubsoft::TicketSummary
 
   pattr_initialize [:conversation!]
 
+  # The KzChat protocol on top of the opening, unless the text already has it
+  def self.with_protocol(conversation, text)
+    protocol = ConversationTools::Protocol.for(conversation)
+    return text if text.to_s.include?(protocol)
+
+    [I18n.t('hubsoft.summary.protocol', protocol: protocol), text].compact_blank.join("\n")
+  end
+
   def perform
     setting = conversation.account.ai_feature_settings.find_by(feature: FEATURE)
     raise Error, I18n.t('hubsoft.summary.not_linked') if setting&.credential.nil?
@@ -50,7 +59,8 @@ class Hubsoft::TicketSummary
   # { opening:, closing:, summary: } — without the mark, all of it is the opening
   def split(text)
     opening, closing = text.split(/^\s*=+\s*FECHAMENTO\s*=+\s*$/i, 2).map(&:strip)
-    { opening: opening.to_s, closing: closing.to_s, summary: [opening, closing].compact_blank.join("\n") }
+    opening = self.class.with_protocol(conversation, opening)
+    { opening: opening, closing: closing.to_s, summary: [opening, closing].compact_blank.join("\n") }
   end
 
   def transcript

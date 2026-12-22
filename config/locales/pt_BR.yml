@@ -1121,6 +1121,7 @@ pt_BR:
         enviado: Login e senha do KzPlay enviados ao cliente. Não repita os dados; pergunte se conseguiu acessar.
   hubsoft:
     summary:
+      protocol: 'Protocolo KzChat: %{protocol}'
       not_linked: 'Escolha a chave de IA do Assistente em Inteligência artificial › Assistente e recursos para gerar o resumo'
       failed: 'A IA não conseguiu gerar o resumo: %{error}'
     network:

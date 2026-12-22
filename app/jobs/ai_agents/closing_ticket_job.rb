@@ -31,14 +31,16 @@ class AiAgents::ClosingTicketJob < ApplicationJob
   # The agent's own opening and closing first (it knows what its tools found), then the
   # Assistant's AI, then the agent's one-line summary as the opening
   def split_record(conversation, ticket)
-    return [opening_with_origin(ticket, ticket['opening']), ticket['closing']] if ticket['opening'].present? && ticket['closing'].present?
+    if ticket['opening'].present? && ticket['closing'].present?
+      return [opening_with_origin(ticket, Hubsoft::TicketSummary.with_protocol(conversation, ticket['opening'])), ticket['closing']]
+    end
 
     record = Hubsoft::TicketSummary.new(conversation: conversation).perform
-    return [ticket['description'], nil] if record[:opening].blank? || record[:closing].blank?
+    return [Hubsoft::TicketSummary.with_protocol(conversation, ticket['description']), nil] if record[:closing].blank?
 
     [opening_with_origin(ticket, record[:opening]), record[:closing]]
   rescue Hubsoft::TicketSummary::Error
-    [ticket['description'], nil]
+    [Hubsoft::TicketSummary.with_protocol(conversation, ticket['description']), nil]
   end
 
   def opening_with_origin(ticket, opening)
