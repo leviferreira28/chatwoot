@@ -78,6 +78,7 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
     result = Hubsoft::OpenTicketService.new(
       client: client, user: Current.user, conversation: @conversation, service_id: params.require(:service_id).to_i,
       ticket_type_id: params[:ticket_type_id].presence&.to_i, description: params.require(:description),
+      closing_description: params[:closing_description].presence,
       open_order: flag(:open_order), closed: flag(:closed), skip_pending: flag(:skip_pending)
     ).perform
     render json: result
@@ -96,7 +97,7 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
   # "Gerar resumo": the AI writes the description from the whole conversation, in sections
   def ticket_summary
     params.require(:conversation_id)
-    render json: { summary: Hubsoft::TicketSummary.new(conversation: @conversation).perform }
+    render json: Hubsoft::TicketSummary.new(conversation: @conversation).perform
   rescue Hubsoft::TicketSummary::Error => e
     render_could_not_create_error(e.message)
   end

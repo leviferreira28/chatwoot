@@ -29,6 +29,8 @@ const isRegistering = ref(false);
 const ticketTypeId = ref('');
 const description = ref('');
 const observations = ref('');
+// Finalizado: what was done and how it ended goes to HubSoft's closing description
+const closingText = ref('');
 const ticketTypes = ref([]);
 const isSummarizing = ref(false);
 
@@ -66,6 +68,7 @@ watch(
     openOrder.value = false;
     ticketTypeId.value = handoff.ticket_type_id || '';
     description.value = '';
+    closingText.value = '';
     observations.value = '';
     loadTicketTypes();
   },
@@ -83,8 +86,12 @@ const summarize = async () => {
   isSummarizing.value = true;
   try {
     const { data } = await HubsoftAPI.ticketSummary(props.conversation.id);
-    const summary = plainText(data.summary || '');
-    if (summary) description.value = summary;
+    if (ticketStatus.value === 'closed') {
+      description.value = plainText(data.opening || '');
+      closingText.value = plainText(data.closing || '');
+    } else {
+      description.value = plainText(data.summary || '');
+    }
   } catch (error) {
     useAlert(error?.response?.data?.error || t('HUBSOFT_CLOSE_TICKET.ERROR'));
   } finally {
@@ -92,23 +99,41 @@ const summarize = async () => {
   }
 };
 
+// Left open, the closing written so far joins the opening description: it has no closing yet
+watch(ticketStatus, status => {
+  if (status === 'open' && closingText.value.trim()) {
+    description.value = [description.value.trim(), closingText.value.trim()]
+      .filter(Boolean)
+      .join('\n');
+    closingText.value = '';
+  }
+});
+
+const withNotes = text => {
+  const notes = observations.value.trim();
+  return [
+    text.trim(),
+    notes && `${t('HUBSOFT_CLOSE_TICKET.OBSERVATIONS')}: ${notes}`,
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+};
+
 // Opens it in HubSoft (finalizado, or open for follow-up); the conversation stays open until
-// resolved
+// resolved. The agent's observations go with the closing when finalizado.
 const register = async () => {
   if (!canRegister.value) return;
   isRegistering.value = true;
-  const notes = observations.value.trim();
+  const isClosed = ticketStatus.value === 'closed';
   try {
     const { data } = await HubsoftAPI.createTicket({
       serviceId: serviceId.value,
       ticketTypeId: ticketTypeId.value,
-      description: [
-        description.value.trim(),
-        notes && `${t('HUBSOFT_CLOSE_TICKET.OBSERVATIONS')}: ${notes}`,
-      ]
-        .filter(Boolean)
-        .join('\n\n'),
-      closed: ticketStatus.value === 'closed',
+      description: isClosed
+        ? description.value.trim()
+        : withNotes(description.value),
+      closingDescription: isClosed ? withNotes(closingText.value) : undefined,
+      closed: isClosed,
       openOrder: ticketStatus.value === 'open' && openOrder.value,
       skipPending: true,
       conversationId: props.conversation.id,
@@ -186,34 +211,6 @@ defineExpose({ isComplete });
             {{ type.name }}
           </option>
         </select>
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-label-small text-n-slate-11">
-            {{ $t('HUBSOFT_CLOSE_TICKET.DESCRIPTION') }}
-          </span>
-          <Button
-            :label="$t('HUBSOFT_CLOSE_TICKET.SUMMARY')"
-            icon="i-lucide-sparkles"
-            link
-            xs
-            :is-loading="isSummarizing"
-            @click="summarize"
-          />
-        </div>
-        <textarea
-          v-model="description"
-          rows="4"
-          class="!mb-0"
-          :placeholder="t('HUBSOFT_CLOSE_TICKET.DESCRIPTION_PLACEHOLDER')"
-        />
-        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
-          {{ $t('HUBSOFT_CLOSE_TICKET.OBSERVATIONS') }}
-          <textarea
-            v-model="observations"
-            rows="2"
-            class="!mb-0"
-            :placeholder="t('HUBSOFT_CLOSE_TICKET.OBSERVATIONS_PLACEHOLDER')"
-          />
-        </label>
         <div class="flex flex-col gap-1">
           <span class="text-label-small text-n-slate-11">
             {{ $t('HUBSOFT_CLOSE_TICKET.STATUS') }}
@@ -242,6 +239,46 @@ defineExpose({ isComplete });
             {{ $t('HUBSOFT_CLOSE_TICKET.OPEN_ORDER') }}
           </label>
         </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-label-small text-n-slate-11">
+            {{ $t('HUBSOFT_CLOSE_TICKET.DESCRIPTION') }}
+          </span>
+          <Button
+            :label="$t('HUBSOFT_CLOSE_TICKET.SUMMARY')"
+            icon="i-lucide-sparkles"
+            link
+            xs
+            :is-loading="isSummarizing"
+            @click="summarize"
+          />
+        </div>
+        <textarea
+          v-model="description"
+          :rows="ticketStatus === 'closed' ? 2 : 4"
+          class="!mb-0"
+          :placeholder="t('HUBSOFT_CLOSE_TICKET.DESCRIPTION_PLACEHOLDER')"
+        />
+        <label
+          v-if="ticketStatus === 'closed'"
+          class="flex flex-col gap-1 text-label-small text-n-slate-11"
+        >
+          {{ $t('HUBSOFT_CLOSE_TICKET.CLOSING') }}
+          <textarea
+            v-model="closingText"
+            rows="4"
+            class="!mb-0"
+            :placeholder="t('HUBSOFT_CLOSE_TICKET.CLOSING_PLACEHOLDER')"
+          />
+        </label>
+        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+          {{ $t('HUBSOFT_CLOSE_TICKET.OBSERVATIONS') }}
+          <textarea
+            v-model="observations"
+            rows="2"
+            class="!mb-0"
+            :placeholder="t('HUBSOFT_CLOSE_TICKET.OBSERVATIONS_PLACEHOLDER')"
+          />
+        </label>
         <div class="flex items-center justify-between gap-2">
           <span class="text-label-small text-n-slate-11">
             {{

@@ -696,8 +696,8 @@
     "HELP": "Preencha o motivo, gere o resumo, escolha se o atendimento fica Finalizado ou Em aberto (para outro colaborador dar andamento, com ordem de serviço se precisar) e clique em Registrar no HubSoft: aparece o protocolo. Depois é só resolver a conversa. Se a conversa já foi registrada, ou se o serviço já tem um atendimento do mesmo tipo pendente ou aberto hoje, nenhum novo é aberto. Quando a IA passou a conversa, o motivo vem sugerido por ela.",
     "NO_SERVICE": "Escolha o serviço do cliente na aba Cliente para registrar.",
     "TYPE": "Motivo (tipo de atendimento)",
-    "DESCRIPTION": "Resumo do atendimento",
-    "DESCRIPTION_PLACEHOLDER": "O que o cliente pediu, o que foi feito e como terminou",
+    "DESCRIPTION": "Descrição da abertura",
+    "DESCRIPTION_PLACEHOLDER": "O que o cliente pediu ou relatou",
     "SUMMARY": "Gerar resumo do atendimento",
     "OBSERVATIONS": "Observações do atendente",
     "OBSERVATIONS_PLACEHOLDER": "Opcional: algo a mais que deve ficar no registro",
@@ -710,7 +710,9 @@
       "closed": "Finalizado",
       "open": "Em aberto (outro colaborador dá andamento)"
     },
-    "OPEN_ORDER": "Abrir também ordem de serviço (visita técnica)"
+    "OPEN_ORDER": "Abrir também ordem de serviço (visita técnica)",
+    "CLOSING": "Descrição do fechamento",
+    "CLOSING_PLACEHOLDER": "O que foi feito (IA e atendente), a solução e o que ficou pendente"
   },
   "HUBSOFT_TICKET_EDITOR": {
     "EDIT": "Editar descrição no HubSoft",

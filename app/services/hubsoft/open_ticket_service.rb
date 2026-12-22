@@ -9,7 +9,7 @@ class Hubsoft::OpenTicketService
   CLOSED_STATUS_PREFIXES = %w[resolvido finalizado fechado].freeze
   PENDING_LIMIT = 50
 
-  pattr_initialize [:client!, :conversation!, :service_id!, :description!, :user, :author_name, :ticket_type_id, :open_order,
+  pattr_initialize [:client!, :conversation!, :service_id!, :description!, :user, :author_name, :ticket_type_id, :open_order, :closing_description,
                     { closed: false, skip_pending: false }]
 
   def perform
@@ -39,8 +39,14 @@ class Hubsoft::OpenTicketService
   def closing_payload
     {
       id_atendimento_status: closed_status_id,
-      parametros_fechamento: { descricao_fechamento: I18n.t('hubsoft.ticket.closing_description', agent: author) }
+      parametros_fechamento: { descricao_fechamento: closing_text }
     }
+  end
+
+  # What was done and how it ended (the AI summary's closing, reviewed), signed by who closed it
+  def closing_text
+    signature = I18n.t('hubsoft.ticket.closing_description', agent: author)
+    closing_description.present? ? "#{closing_description}\n#{signature}" : signature
   end
 
   def closed_status_id

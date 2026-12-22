@@ -696,8 +696,8 @@
     "HELP": "Fill in the reason, write the summary, choose whether the ticket is Finished or Open (for a colleague to follow up, with a service order if needed) and click Register in HubSoft: its protocol shows. Then resolve the conversation. If the conversation was already registered, or the service already has a ticket of the same type pending or opened today, no new one is opened. When the AI handed the conversation over, it suggests the reason.",
     "NO_SERVICE": "Pick the customer's service in the Customer tab to register.",
     "TYPE": "Reason (ticket type)",
-    "DESCRIPTION": "Summary",
-    "DESCRIPTION_PLACEHOLDER": "What the customer asked, what was done and how it ended",
+    "DESCRIPTION": "Opening description",
+    "DESCRIPTION_PLACEHOLDER": "What the customer asked or reported",
     "SUMMARY": "Write summary of the conversation",
     "OBSERVATIONS": "Agent's observations",
     "OBSERVATIONS_PLACEHOLDER": "Optional: anything else for the record",
@@ -710,7 +710,9 @@
       "closed": "Finished",
       "open": "Open (a colleague follows up)"
     },
-    "OPEN_ORDER": "Also open a service order (technical visit)"
+    "OPEN_ORDER": "Also open a service order (technical visit)",
+    "CLOSING": "Closing description",
+    "CLOSING_PLACEHOLDER": "What was done (AI and agent), the solution and what is pending"
   },
   "HUBSOFT_TICKET_EDITOR": {
     "EDIT": "Edit description in HubSoft",

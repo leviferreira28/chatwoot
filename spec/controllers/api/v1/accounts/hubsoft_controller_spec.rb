@@ -249,13 +249,14 @@ RSpec.describe 'HubSoft API', type: :request do
       .to_return(status: 200, body: { status_atendimento: [{ id_atendimento_status: 22, prefixo: 'pendente' },
                                                            { id_atendimento_status: 24, prefixo: 'resolvido' }] }.to_json,
                  headers: { 'Content-Type' => 'application/json' })
+    closing = "Solução: orientado.\n#{I18n.t('hubsoft.ticket.closing_description', agent: agent.available_name)}"
     request = stub_request(:post, "#{base}/api/v1/integracao/atendimento")
-              .with(body: hash_including('id_atendimento_status' => 24, 'parametros_fechamento' => hash_including('descricao_fechamento')))
+              .with(body: hash_including('id_atendimento_status' => 24, 'parametros_fechamento' => { 'descricao_fechamento' => closing }))
               .to_return(status: 200, headers: { 'Content-Type' => 'application/json' },
                          body: { status: 'success', atendimento: { protocolo: '2026121201', tipo_atendimento: 'SEM ACESSO A INTERNET' } }.to_json)
 
     post "#{url}/create_ticket", params: { service_id: 11_000, ticket_type_id: 109, description: 'Dúvida resolvida', closed: true, open_order: true,
-                                           conversation_id: conversation.display_id },
+                                           closing_description: 'Solução: orientado.', conversation_id: conversation.display_id },
                                  headers: agent.create_new_auth_token, as: :json
 
     expect(request).to have_been_requested
@@ -271,17 +272,18 @@ RSpec.describe 'HubSoft API', type: :request do
                      content: 'Reiniciei seu equipamento', content_attributes: { 'ai_agent' => { 'id' => 1, 'name' => 'Kaio' } })
     create(:message, conversation: conversation, account: account, inbox: inbox, message_type: :outgoing, sender: agent,
                      content: 'Troquei o cabo de rede e voltou')
-    summary = "Relato do cliente: sem internet.\nSolução: cabo trocado."
+    written = "Relato do cliente: sem internet.\n=== FECHAMENTO ===\nSolução: cabo trocado."
     request = stub_request(:post, 'https://api.openai.com/v1/chat/completions')
               .with(body: a_string_including('Cliente: Estou sem internet', 'Agente de IA Kaio: Reiniciei seu equipamento',
                                              "Atendente #{agent.available_name}: Troquei o cabo de rede e voltou", 'Atendimento do atendente'))
-              .to_return(status: 200, body: { choices: [{ message: { content: summary } }] }.to_json,
+              .to_return(status: 200, body: { choices: [{ message: { content: written } }] }.to_json,
                          headers: { 'Content-Type' => 'application/json' })
 
     post "#{url}/ticket_summary", params: { conversation_id: conversation.display_id }, headers: agent.create_new_auth_token, as: :json
 
     expect(request).to have_been_requested
-    expect(response.parsed_body['summary']).to eq(summary)
+    expect(response.parsed_body).to eq('opening' => 'Relato do cliente: sem internet.', 'closing' => 'Solução: cabo trocado.',
+                                       'summary' => "Relato do cliente: sem internet.\nSolução: cabo trocado.")
   end
 
   it "rewrites an open ticket's description and closes it, marking the conversation's record closed" do
