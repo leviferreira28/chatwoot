@@ -20,13 +20,16 @@
 
 # Which credential and model an account's AI feature uses (Inteligência artificial › Assistente e recursos). Without one the
 # feature stays off. Media analysis (customer images, PDFs and videos described for the AI
-# agents and the team) goes through Gemini, the one that reads all three. A reserve credential
-# and model (settings "fallback") answer when the main one fails.
+# agents and the team) goes through Gemini, which reads all three, or OpenAI, which reads images
+# and PDFs (videos then go to a Gemini reserve). A reserve credential and model (settings
+# "fallback") answer when the main one fails.
 class AiFeatureSetting < ApplicationRecord
   FEATURES = %w[template_writer copilot media_analysis].freeze
   MEDIA_FEATURE = 'media_analysis'.freeze
   MEDIA_TYPES = %w[image pdf video].freeze
-  MEDIA_PROVIDER = 'gemini'.freeze
+  MEDIA_PROVIDERS = %w[gemini openai].freeze
+  # What each media provider reads
+  MEDIA_READS = { 'gemini' => %w[image pdf video], 'openai' => %w[image pdf] }.freeze
   # The assistant's name in the panels (its picture is the KzNet mascot, K-Zé)
   MAX_NAME_LENGTH = 40
 
@@ -37,7 +40,7 @@ class AiFeatureSetting < ApplicationRecord
   validates :instructions, length: { maximum: 8000 }
   validate :credential_available
   validate :acceptable_assistant_name
-  validate :media_through_gemini, if: -> { feature == MEDIA_FEATURE }
+  validate :media_provider, if: -> { feature == MEDIA_FEATURE }
   validate :fallback_available
 
   # The assistant's tools the administrator switched off (Inteligência artificial › Assistente e recursos)
@@ -75,12 +78,16 @@ class AiFeatureSetting < ApplicationRecord
 
   # Runs the block with the main credential and model; when it raises one of the errors, warns
   # the administrators and runs it again with the reserve. The reserve's failure is raised.
-  def with_reserve(*errors)
-    attempts.each_with_index do |(attempt_credential, attempt_model), index|
+  # usable: only the credentials that can do this job (e.g. media analysis of a video); none, nil
+  def with_reserve(*errors, usable: nil)
+    tries = usable ? attempts.select { |attempt_credential, _model| usable.call(attempt_credential) } : attempts
+    return if tries.empty?
+
+    tries.each_with_index do |(attempt_credential, attempt_model), index|
       return yield(attempt_credential, attempt_model)
     rescue *errors => e
       AiFeatures::FailureAlert.new(setting: self, model: attempt_model, error: e.message).perform if index.zero?
-      raise if index == attempts.size - 1
+      raise if index == tries.size - 1
     end
   end
 
@@ -90,7 +97,7 @@ class AiFeatureSetting < ApplicationRecord
     return if settings.dig('fallback', 'credential_id').blank?
 
     reserve = fallback_credential
-    valid = reserve && Credential::AI_PROVIDERS.include?(reserve.provider) && (feature != MEDIA_FEATURE || reserve.provider == MEDIA_PROVIDER)
+    valid = reserve && Credential::AI_PROVIDERS.include?(reserve.provider) && (feature != MEDIA_FEATURE || MEDIA_PROVIDERS.include?(reserve.provider))
     errors.add(:credential, :invalid) unless valid
   end
 
@@ -98,8 +105,8 @@ class AiFeatureSetting < ApplicationRecord
     errors.add(:base, I18n.t('assistant.errors.name_too_long')) if assistant_name.to_s.length > MAX_NAME_LENGTH
   end
 
-  def media_through_gemini
-    errors.add(:credential, :invalid) unless credential&.provider == MEDIA_PROVIDER
+  def media_provider
+    errors.add(:credential, :invalid) unless MEDIA_PROVIDERS.include?(credential&.provider)
   end
 
   def credential_available

@@ -28,7 +28,8 @@ const FEATURE_MODEL_KINDS = {
 };
 // Media analysis reads images, PDFs and videos, which only Gemini does
 const MEDIA_FEATURE = 'media_analysis';
-const MEDIA_PROVIDER = 'gemini';
+// Gemini reads images, PDFs and videos; OpenAI images and PDFs (videos need a Gemini key)
+const MEDIA_PROVIDERS = ['gemini', 'openai'];
 const MEDIA_TYPES = ['image', 'pdf', 'video'];
 // The assistant also takes its own instructions and a choice of tools
 const ASSISTANT_FEATURE = 'copilot';
@@ -46,7 +47,9 @@ const aiCredentials = computed(() =>
 
 const credentialsFor = row =>
   row.feature === MEDIA_FEATURE
-    ? aiCredentials.value.filter(item => item.provider === MEDIA_PROVIDER)
+    ? aiCredentials.value.filter(item =>
+        MEDIA_PROVIDERS.includes(item.provider)
+      )
     : aiCredentials.value;
 
 const setMediaType = (row, type, enabled) => {
@@ -69,6 +72,17 @@ const modelPlaceholder = credentialId =>
     : '';
 
 // The reserve credential: the main one's choices, minus the main one
+// Media analysis with no Gemini key (main or reserve): videos are not described
+const videoWithoutGemini = row => {
+  const ids = [row.credential_id, row.fallback_credential_id].map(Number);
+  const chosen = aiCredentials.value.filter(item => ids.includes(item.id));
+  return (
+    row.media_types.includes('video') &&
+    chosen.length > 0 &&
+    !chosen.some(item => item.provider === 'gemini')
+  );
+};
+
 const reserveCredentialsFor = row =>
   credentialsFor(row).filter(item => item.id !== Number(row.credential_id));
 
@@ -342,6 +356,12 @@ onMounted(load);
               {{ $t(`AI_FEATURES.MEDIA_TYPES.${type}`) }}
             </label>
           </div>
+          <p
+            v-if="row.feature === MEDIA_FEATURE && videoWithoutGemini(row)"
+            class="mb-0 px-3 py-2 rounded-lg bg-n-amber-2 text-label-small text-n-amber-11"
+          >
+            {{ $t('AI_FEATURES.VIDEO_NEEDS_GEMINI') }}
+          </p>
           <template
             v-if="row.feature === ASSISTANT_FEATURE && row.credential_id"
           >

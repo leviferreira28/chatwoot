@@ -68,4 +68,41 @@ RSpec.describe MediaAnalysis::AnalyzeService do
     expect(attachment.reload.meta['ai_description']).to eq('Luzes do roteador acesas')
     expect(setting.reload.settings['last_failure']).to include('model' => 'models/gemini-flash', 'reserve' => true)
   end
+
+  context 'with OpenAI as the main credential' do
+    let(:openai) { create(:credential, account: account, provider: 'openai', api_key: 'sk-test-123456') }
+
+    before do
+      account.ai_feature_settings.find_by(feature: 'media_analysis').update!(credential: openai, model: 'gpt-4.1-mini')
+    end
+
+    it 'describes an image with OpenAI' do
+      request = stub_request(:post, 'https://api.openai.com/v1/chat/completions')
+                .with(body: a_string_including('image_url', 'data:image/png;base64,'))
+                .to_return(status: 200, headers: { 'Content-Type' => 'application/json' },
+                           body: { choices: [{ message: { content: 'Comprovante de PIX de R$ 60,00' } }] }.to_json)
+      attachment = customer_file('spec/assets/sample.png', 'image/png')
+
+      described_class.new(attachment: attachment).perform
+
+      expect(request).to have_been_made
+      expect(attachment.reload.meta['ai_description']).to eq('Comprovante de PIX de R$ 60,00')
+    end
+
+    it 'leaves a video for a Gemini reserve and does not wait for it without one' do
+      attachment = customer_file('spec/assets/sample.png', 'image/png')
+      allow(described_class).to receive(:kind_of).and_return('video')
+
+      expect(described_class.new(attachment: attachment).pending?).to be(false)
+
+      setting = account.ai_feature_settings.find_by(feature: 'media_analysis')
+      setting.update!(settings: { 'fallback' => { 'credential_id' => credential.id, 'model' => 'models/gemini-flash' } })
+      request = gemini_says('Vídeo das luzes do roteador')
+
+      described_class.new(attachment: attachment.reload).perform
+
+      expect(request).to have_been_made
+      expect(WebMock).not_to have_requested(:post, 'https://api.openai.com/v1/chat/completions')
+    end
+  end
 end

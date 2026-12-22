@@ -21,6 +21,7 @@ import {
   isCallbackLate,
 } from 'dashboard/helper/conversationCallback';
 import AdReferralBadge from './tools/AdReferralBadge.vue';
+import { openQuickRead } from 'dashboard/composables/useQuickRead';
 
 const props = defineProps({
   chat: { type: Object, required: true },
@@ -211,6 +212,16 @@ watch(
           class="flex items-center flex-shrink-0 gap-0.5 ms-auto leading-4 text-xxs"
         >
           <span class="hidden items-center gap-0.5 group-hover:flex">
+            <button
+              type="button"
+              class="flex items-center !p-0.5 !m-0 !min-h-0 !h-auto rounded text-n-slate-10 hover:text-n-slate-12 hover:bg-n-alpha-3 hover:shadow-sm transition-colors"
+              :title="$t('QUICK_READ.ACTION')"
+              @click.stop="
+                openQuickRead({ id: chat.id, title: currentContact.name })
+              "
+            >
+              <Icon icon="i-lucide-eye" class="size-3.5" />
+            </button>
             <button
               type="button"
               class="flex items-center !p-0.5 !m-0 !min-h-0 !h-auto rounded text-n-slate-10 hover:text-n-slate-12 hover:bg-n-alpha-3 hover:shadow-sm transition-colors"

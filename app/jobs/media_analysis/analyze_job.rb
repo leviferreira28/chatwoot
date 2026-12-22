@@ -5,7 +5,7 @@ class MediaAnalysis::AnalyzeJob < ApplicationJob
 
   # Some channels save the attachment before its file is uploaded
   retry_on ActiveStorage::FileNotFoundError, wait: 5.seconds, attempts: 3
-  retry_on MediaAnalysis::GeminiClient::Error, wait: 15.seconds, attempts: 2 do |job, error|
+  retry_on MediaAnalysis::GeminiClient::Error, MediaAnalysis::OpenaiClient::Error, wait: 15.seconds, attempts: 2 do |job, error|
     Rails.logger.warn("[MediaAnalysis] failed for attachment #{job.arguments.first}: #{error.message}")
   end
 

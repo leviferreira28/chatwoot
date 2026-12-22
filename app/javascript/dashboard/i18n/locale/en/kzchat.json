@@ -725,5 +725,29 @@
     "CLOSING": "What was done and the solution (goes at the end of the description, under \"Fechamento:\"; HubSoft's edit does not save the closing field)",
     "CLOSING_PLACEHOLDER": "What was done (AI and agent), the solution and what is pending",
     "CLOSING_HEADING": "Fechamento:"
+  },
+  "QUICK_READ": {
+    "ACTION": "Quick read",
+    "TITLE": "Quick read · #{id} {name}",
+    "NOTE": "Internal note",
+    "CUSTOMER": "Customer",
+    "SYSTEM": "System",
+    "SUMMARY": "AI summary",
+    "SUMMARY_ERROR": "Could not write the summary",
+    "OPEN": "Open conversation",
+    "OLDER": "Load earlier messages",
+    "EMPTY": "No messages in this conversation.",
+    "LOAD_ERROR": "Could not load the messages",
+    "CLOSE": "Close",
+    "FILE": {
+      "image": "image",
+      "audio": "audio",
+      "video": "video",
+      "file": "file",
+      "location": "location",
+      "contact": "contact"
+    },
+    "ATTACHMENTS": "📎 {files}",
+    "LINE": "{who} · {time}"
   }
 }

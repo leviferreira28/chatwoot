@@ -36,7 +36,7 @@ class MediaAnalysis::AnalyzeService
 
   # A customer file the account analyses that has no description yet
   def pending?
-    analysed_kind? && fits? && attachment.meta&.dig('ai_description').blank?
+    analysed_kind? && fits? && readable? && attachment.meta&.dig('ai_description').blank?
   end
 
   private
@@ -53,15 +53,29 @@ class MediaAnalysis::AnalyzeService
     @kind ||= self.class.kind_of(attachment)
   end
 
+  # A video needs Gemini (main or reserve); images and PDFs are read by both
+  def readable?
+    setting.attempts.any? { |credential, _model| reads?(credential) }
+  end
+
+  def reads?(credential)
+    AiFeatureSetting::MEDIA_READS.fetch(credential.provider, []).include?(kind)
+  end
+
   def setting
     @setting ||= attachment.message&.account&.ai_feature_settings&.find_by(feature: AiFeatureSetting::MEDIA_FEATURE)
   end
 
   # The main credential first; the reserve when it fails. The last failure goes to the job's retries.
   def describe(data)
-    setting.with_reserve(MediaAnalysis::GeminiClient::Error) do |credential, model|
-      MediaAnalysis::GeminiClient.new(credential: credential, model: model).describe(data, attachment.file.content_type, PROMPTS.fetch(kind))
+    errors = [MediaAnalysis::GeminiClient::Error, MediaAnalysis::OpenaiClient::Error]
+    setting.with_reserve(*errors, usable: method(:reads?)) do |credential, model|
+      client_for(credential).new(credential: credential, model: model).describe(data, attachment.file.content_type, PROMPTS.fetch(kind))
     end
+  end
+
+  def client_for(credential)
+    credential.provider == 'openai' ? MediaAnalysis::OpenaiClient : MediaAnalysis::GeminiClient
   end
 
   def save(text)

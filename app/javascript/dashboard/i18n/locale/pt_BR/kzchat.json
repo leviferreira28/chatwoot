@@ -725,5 +725,29 @@
     "CLOSING": "O que foi feito e a solução (vai no fim da descrição, em \"Fechamento:\"; a edição do HubSoft não grava o campo de fechamento)",
     "CLOSING_PLACEHOLDER": "O que foi feito (IA e atendente), a solução e o que ficou pendente",
     "CLOSING_HEADING": "Fechamento:"
+  },
+  "QUICK_READ": {
+    "ACTION": "Leitura rápida",
+    "TITLE": "Leitura rápida · #{id} {name}",
+    "NOTE": "Nota interna",
+    "CUSTOMER": "Cliente",
+    "SYSTEM": "Sistema",
+    "SUMMARY": "Resumo da IA",
+    "SUMMARY_ERROR": "Não foi possível gerar o resumo",
+    "OPEN": "Abrir conversa",
+    "OLDER": "Carregar mensagens anteriores",
+    "EMPTY": "Sem mensagens nesta conversa.",
+    "LOAD_ERROR": "Não foi possível carregar as mensagens",
+    "CLOSE": "Fechar",
+    "FILE": {
+      "image": "imagem",
+      "audio": "áudio",
+      "video": "vídeo",
+      "file": "arquivo",
+      "location": "localização",
+      "contact": "contato"
+    },
+    "ATTACHMENTS": "📎 {files}",
+    "LINE": "{who} · {time}"
   }
 }

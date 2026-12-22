@@ -15,6 +15,14 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "QUICK_READ": {
+        "TITLE": "Leitura rápida das conversas",
+        "TEXT": "Passando o mouse sobre uma conversa na lista ou em Conversas anteriores do contato, o ícone de olho 👁 abre a conversa numa janela só de leitura: mensagens com quem falou, data e hora, notas internas destacadas, \"Carregar mensagens anteriores\", um \"Resumo da IA\" curto num clique e o botão \"Abrir conversa\". Não marca como lida, não atribui e não muda nada. Cada um só lê o que já pode ver. Para acompanhar ao vivo, o Monitor ao vivo continua com a sua própria visualização."
+      },
+      "MEDIA_OPENAI": {
+        "TITLE": "OpenAI na análise de mídia",
+        "TEXT": "Em Inteligência artificial › Assistente e recursos › Análise de mídia, dá para usar uma chave da OpenAI, como principal ou reserva, além do Gemini. A OpenAI lê imagens e PDFs; os vídeos continuam com o Gemini, e sem uma chave do Gemini (principal ou reserva) a tela avisa que os vídeos ficam sem descrição."
+      },
       "QR_LOCATION_RECEIVED": {
         "TITLE": "Localização recebida nas caixas não oficiais",
         "TEXT": "Nas caixas do Evolution Go e da Evolution API, a localização que o cliente envia agora aparece na conversa como mapa, igual à API oficial, e os agentes de IA a usam (por exemplo, na viabilidade do Comercial). Se o cliente compartilhar a localização em tempo real, vale o primeiro ponto. O pedido de localização agora avisa que não precisa ser em tempo real."

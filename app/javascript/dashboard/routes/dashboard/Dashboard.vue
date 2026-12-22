@@ -47,10 +47,12 @@ import TrialBanner from 'dashboard/components-next/kzPlans/TrialBanner.vue';
 import { useRecentPages } from 'dashboard/composables/useRecentPages';
 
 import MobileSidebarLauncher from 'dashboard/components-next/sidebar/MobileSidebarLauncher.vue';
+import QuickReadDialog from 'dashboard/components/widgets/conversation/QuickReadDialog.vue';
 import { useCallsStore } from 'dashboard/stores/calls';
 
 export default {
   components: {
+    QuickReadDialog,
     NovidadesNotice,
     TemplateStatusToast,
     WhatsappQrLostBanner,
@@ -242,6 +244,7 @@ export default {
           :show="showCreateAccountModal"
           @close-account-create-modal="closeCreateAccountModal"
         />
+        <QuickReadDialog />
         <WootKeyShortcutModal
           v-model:show="showShortcutModal"
           @close="closeKeyShortcutModal"

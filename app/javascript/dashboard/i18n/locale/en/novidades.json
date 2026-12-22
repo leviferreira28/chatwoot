@@ -15,6 +15,14 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "QUICK_READ": {
+        "TITLE": "Quick read of conversations",
+        "TEXT": "Hovering a conversation in the list or in the contact's previous conversations, the eye icon 👁 opens it in a read-only dialog: messages with who spoke, date and time, internal notes highlighted, \"Load earlier messages\", a short \"AI summary\" on a click and \"Open conversation\". It doesn't mark it as read, assign it or change anything. Everyone reads only what they can already see. To follow live, the Live monitor keeps its own view."
+      },
+      "MEDIA_OPENAI": {
+        "TITLE": "OpenAI in media analysis",
+        "TEXT": "In Artificial intelligence › Assistant and features › Media analysis, an OpenAI key can be used, as main or reserve, besides Gemini. OpenAI reads images and PDFs; videos stay with Gemini, and without a Gemini key (main or reserve) the screen warns that videos get no description."
+      },
       "QR_LOCATION_RECEIVED": {
         "TITLE": "Location received on unofficial inboxes",
         "TEXT": "On Evolution Go and Evolution API inboxes, a location the customer sends now shows in the conversation as a map, as on the official API, and the AI agents use it (e.g. Sales' coverage check). If the customer shares a live location, its first point counts. The location request now says it doesn't need to be live."
