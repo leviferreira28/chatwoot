@@ -21,10 +21,18 @@ class WhatsappQr::WebhookEventJob < ApplicationJob
   private
 
   # As the transport of an official inbox (hybrid mode) the session receives the same
-  # messages the official number does; the official inbox keeps them, so here they are dropped
+  # messages the official number does; the official inbox keeps them, so here they are dropped,
+  # except that the session's copy of a message it sent confirms it
   def receive_message(connection, message)
-    return if connection.hybrid_transport?
+    return confirm_own_message(connection, message) if connection.hybrid_transport?
 
     WhatsappQr::IncomingMessageService.new(inbox: connection.inbox, message: message).perform
+  end
+
+  # The session's own copy of a message it sent proves WhatsApp has it, like a receipt
+  def confirm_own_message(connection, message)
+    return unless message[:from_me] && message[:id].present?
+
+    Whatsapp::HybridTransportReceipt.new(connection: connection, transport_ids: [message[:id]]).perform
   end
 end

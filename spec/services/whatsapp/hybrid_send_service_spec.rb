@@ -86,6 +86,18 @@ describe Whatsapp::HybridSendService do
       expect(official_send).not_to have_been_requested
     end
 
+    it "takes the session's own copy of the message as its confirmation" do
+      api_send.to_return(status: 201, body: { key: { id: 'BAE7' } }.to_json, headers: { 'Content-Type' => 'application/json' })
+      described_class.new(message: message).perform
+
+      copy = { 'event' => 'messages.upsert',
+               'data' => { 'key' => { 'id' => 'BAE7', 'remoteJid' => '5575999990000@s.whatsapp.net', 'fromMe' => true },
+                           'message' => { 'conversation' => 'Seu boleto está em dia' } } }
+      expect { WhatsappQr::WebhookEventJob.perform_now(transport.id, copy) }.not_to change(Message, :count)
+
+      expect(message.reload.content_attributes['hybrid_state']).to eq('confirmed')
+    end
+
     it 'waits longer for the ack of a text with a link, while the session builds the preview' do
       message.update!(content: 'Sua fatura: https://api.kznet.hubsoft.com.br/pdf/fatura/abc')
       api_send.to_return(status: 201, body: { key: { id: 'BAE8' } }.to_json, headers: { 'Content-Type' => 'application/json' })

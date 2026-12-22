@@ -21,7 +21,7 @@
       },
       "HYBRID_SERVER_ACK": {
         "TITLE": "Fim das mensagens duplicadas no WhatsApp vinculado",
-        "TEXT": "No modo híbrido, a mensagem enviada pelo WhatsApp vinculado passa a valer como enviada quando o próprio servidor do WhatsApp confirma o recebimento (Evolution Go e Zapo confirmam no envio; Evolution API avisa logo depois). Antes, o sistema esperava o eco da Meta, que às vezes atrasa ou não vem para aparelhos vinculados, e reenviava pela API oficial algo que já tinha chegado, duplicando a mensagem no celular do cliente. A API oficial agora só reenvia quando o vinculado falha de verdade. Na caixa vinculada pela Evolution API, salve ou reconecte a caixa uma vez para ativar o novo aviso."
+        "TEXT": "No modo híbrido, a mensagem enviada pelo WhatsApp vinculado passa a valer como enviada quando o próprio servidor do WhatsApp confirma o recebimento (Evolution Go e Zapo confirmam no envio; Evolution API avisa logo depois). Antes, o sistema esperava o eco da Meta, que às vezes atrasa ou não vem para aparelhos vinculados, e reenviava pela API oficial algo que já tinha chegado, duplicando a mensagem no celular do cliente. A cópia que a própria sessão vinculada recebe da mensagem enviada também confirma o envio, e o prazo antes do reenvio passou de 20 para 40 segundos. A API oficial agora só reenvia quando o vinculado falha de verdade. Na caixa vinculada pela Evolution API, salve ou reconecte a caixa uma vez para ativar o novo aviso."
       },
       "ASSISTANT_SCREEN_HELP": {
         "TITLE": "K-Zé conhece a ajuda de cada tela e responde formatado",

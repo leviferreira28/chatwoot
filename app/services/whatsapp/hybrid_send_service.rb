@@ -14,7 +14,8 @@ class Whatsapp::HybridSendService
   OFFICIAL_FALLBACK = 'official_fallback'.freeze
   OFFICIAL_RESENT = 'official_resent'.freeze
   SENT = 'sent'.freeze
-  TEXT_CONFIRMATION_WAIT = 20.seconds
+  # Echoes and session copies have been seen 23-27 s after the send
+  TEXT_CONFIRMATION_WAIT = 40.seconds
   # Files, and texts with a link (the session builds the link preview first), take longer
   SLOW_CONFIRMATION_WAIT = 60.seconds
   LINK_PATTERN = %r{https?://}

@@ -21,7 +21,7 @@
       },
       "HYBRID_SERVER_ACK": {
         "TITLE": "No more duplicated messages on the linked WhatsApp",
-        "TEXT": "In hybrid mode, a message sent through the linked WhatsApp now counts as sent when WhatsApp's own server confirms it (Evolution Go and Zapo confirm on send; Evolution API reports it right after). Before, the system waited for Meta's echo, which sometimes is late or never comes for linked devices, and resent through the official API something that had already arrived, duplicating the message on the customer's phone. The official API now resends only when the linked session really fails. On an inbox linked through Evolution API, save or reconnect the inbox once to turn the new report on."
+        "TEXT": "In hybrid mode, a message sent through the linked WhatsApp now counts as sent when WhatsApp's own server confirms it (Evolution Go and Zapo confirm on send; Evolution API reports it right after). Before, the system waited for Meta's echo, which sometimes is late or never comes for linked devices, and resent through the official API something that had already arrived, duplicating the message on the customer's phone. The linked session's own copy of the sent message also confirms it, and the wait before a resend went from 20 to 40 seconds. The official API now resends only when the linked session really fails. On an inbox linked through Evolution API, save or reconnect the inbox once to turn the new report on."
       },
       "ASSISTANT_SCREEN_HELP": {
         "TITLE": "K-Zé knows each screen's help and answers formatted",
