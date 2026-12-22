@@ -55,4 +55,13 @@ describe WhatsappQr::IncomingMessageService do
     expect(attachment).to have_attributes(file_type: 'image')
     expect(attachment.file.download).to eq('jpeg-bytes')
   end
+
+  it 'attaches a location the customer sent' do
+    location = { latitude: -11.66, longitude: -39.0, name: 'Casa', address: 'Rua A, 10' }
+
+    described_class.new(inbox: inbox, message: message(text: nil, location: location)).perform
+
+    attachment = inbox.messages.last.attachments.first
+    expect(attachment).to have_attributes(file_type: 'location', coordinates_lat: -11.66, coordinates_long: -39.0, fallback_title: 'Casa, Rua A, 10')
+  end
 end

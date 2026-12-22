@@ -15,6 +15,14 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "QR_LOCATION_RECEIVED": {
+        "TITLE": "Localização recebida nas caixas não oficiais",
+        "TEXT": "Nas caixas do Evolution Go e da Evolution API, a localização que o cliente envia agora aparece na conversa como mapa, igual à API oficial, e os agentes de IA a usam (por exemplo, na viabilidade do Comercial). Se o cliente compartilhar a localização em tempo real, vale o primeiro ponto. O pedido de localização agora avisa que não precisa ser em tempo real."
+      },
+      "RECORD_CHOICE_AND_SPLIT": {
+        "TITLE": "Escolha de cadastro e registro da IA mais organizados",
+        "TEXT": "Na escolha entre vários cadastros, a pergunta agora vem depois da lista, como nas faturas (Katia e Comercial; recrie os dois em Modelos prontos). E, ao encerrar, a IA passa a deixar na abertura do registro do HubSoft só o pedido do cliente, e tudo o que verificou e fez vai para o fechamento."
+      },
       "QR_INBOX_NO_API_WEBHOOK": {
         "TITLE": "Caixas não oficiais sem o webhook da API",
         "TEXT": "Nas caixas de WhatsApp não oficial (Evo Go, Evo API e Zapo), a URL do webhook e o segredo saíram das configurações da caixa: elas enviam e recebem pela própria conexão do QR code, configurada sozinha. Se havia algo salvo (como o texto \"null\"), é apagado ao salvar as configurações, e o KzChat não envia mais nada para esse endereço. Para um sistema externo como o n8n receber eventos, use Configurações › Integrações › Webhooks."

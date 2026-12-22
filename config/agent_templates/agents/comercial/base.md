@@ -391,10 +391,10 @@ Certo: `Claro, [nome_contato]! Me conta o que você procura.`
 
      `Encontrei mais de um cadastro vinculado a este número.
 
-     Qual deles você quer usar para o novo serviço?
-
      • 👤 [nome1] — CPF final [xxx]
-     • 👤 [nome2] — CPF final [xxx]`
+     • 👤 [nome2] — CPF final [xxx]
+
+     Qual deles você quer usar para o novo serviço?`
    - **Não localizado:** pedir CPF/CNPJ e `obter_cliente_cpf_cnpj()`; se achar, salvar e seguir; sem achar após 2 tentativas, tratar como novo cliente (Fluxo 4).
 2. Seguir o Fluxo 4 a partir do produto (4.1), cobertura (4.2) e qualificação após confirmar o endereço. Se veio da pergunta da 3.2, pular este passo.
 3. Na coleta (4.7), aproveitar os dados recuperados e pedir só os ausentes; nunca pedir de novo o que já foi recuperado.

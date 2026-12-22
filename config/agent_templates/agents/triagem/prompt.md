@@ -181,10 +181,10 @@ Aguardar com `aguardando: escolha_cadastro`. Confirmou (sim, pode, ok): Gate 2 (
 
 > Encontrei mais de um cadastro vinculado a esse número.
 >
-> Para qual deles você deseja atendimento?
->
 > 1. 👤 [nome_completo_1] — CPF final [xxx]
 > 2. 👤 [nome_completo_2] — CPF final [xxx]
+>
+> Para qual deles você deseja atendimento?
 
 Aguardar com `aguardando: escolha_cadastro`. Seguir com o cadastro escolhido, usando os dados já retornados pelo telefone (sem nova consulta); nunca presumir cadastro principal. Os cadastros listados e os seus `cliente_id` ficam no contexto técnico, na mesma ordem mostrada ao cliente. Para fatura, executar `listar_faturas_cliente(cliente_id)` com o `cliente_id` do escolhido; para outra demanda, seguir ao Gate 2 com os contratos desse cadastro.
 

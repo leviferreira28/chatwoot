@@ -15,6 +15,14 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "QR_LOCATION_RECEIVED": {
+        "TITLE": "Location received on unofficial inboxes",
+        "TEXT": "On Evolution Go and Evolution API inboxes, a location the customer sends now shows in the conversation as a map, as on the official API, and the AI agents use it (e.g. Sales' coverage check). If the customer shares a live location, its first point counts. The location request now says it doesn't need to be live."
+      },
+      "RECORD_CHOICE_AND_SPLIT": {
+        "TITLE": "Record choice and AI record better organized",
+        "TEXT": "When choosing among several customer records, the question now comes after the list, as with invoices (Katia and Sales; recreate both from the templates). And when closing, the AI now keeps only the customer's request in the HubSoft record's opening, and everything it checked and did goes to the closing."
+      },
       "QR_INBOX_NO_API_WEBHOOK": {
         "TITLE": "Unofficial inboxes without the API webhook",
         "TEXT": "On unofficial WhatsApp inboxes (Evo Go, Evo API and Zapo), the webhook URL and secret left the inbox settings: they send and receive through their own QR connection, set up automatically. Anything saved there (such as the text \"null\") is cleared when saving the settings, and KzChat no longer sends anything to that address. For an external system like n8n to receive events, use Settings › Integrations › Webhooks."

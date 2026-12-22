@@ -19,7 +19,7 @@ class WhatsappQr::IncomingMessageService
   private
 
   def nothing_to_show?
-    message[:text].blank? && message[:media].nil? && reaction.nil?
+    message[:text].blank? && message[:media].nil? && message[:location].nil? && reaction.nil?
   end
 
   def phone
@@ -66,7 +66,17 @@ class WhatsappQr::IncomingMessageService
       sender: from_me? ? nil : contact, content_attributes: content_attributes
     )
     attach_media(record) if message[:media]
+    attach_location(record) if message[:location]
     record.save!
+  end
+
+  # The same location attachment as the official API, which the AI agents and the map read
+  def attach_location(record)
+    location = message[:location]
+    record.attachments.new(
+      account_id: inbox.account_id, file_type: :location, coordinates_lat: location[:latitude], coordinates_long: location[:longitude],
+      fallback_title: [location[:name], location[:address]].compact_blank.join(', ').first(255)
+    )
   end
 
   def attach_media(record)

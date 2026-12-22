@@ -236,7 +236,7 @@
   "COMPOSER_EXTRAS": {
     "BUTTON": "More send options",
     "REQUEST_LOCATION": "Request location",
-    "LOCATION_REQUEST_TEXT": "Could you send your current location, please?",
+    "LOCATION_REQUEST_TEXT": "Could you send your current location, please? It doesn't need to be your live location.",
     "STORE": "Send store location",
     "STORE_NAMED": "Location: {name}",
     "NO_STORE": "Add stores under Messages › Standard messages to send their location.",

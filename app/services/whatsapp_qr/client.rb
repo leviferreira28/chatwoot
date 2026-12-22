@@ -129,7 +129,18 @@ class WhatsappQr::Client
     media_key = MEDIA_MESSAGES.keys.find { |key| message[key].present? }
     media = message[media_key] || {}
     text = message['conversation'].presence || message.dig('extendedTextMessage', 'text').presence || media['caption'].presence
-    { text: text, media: media_key && parsed_media(message, media, MEDIA_MESSAGES[media_key], id), reaction: parsed_reaction(message) }
+    { text: text, media: media_key && parsed_media(message, media, MEDIA_MESSAGES[media_key], id), reaction: parsed_reaction(message),
+      location: parsed_location(message) }
+  end
+
+  # A location the customer sent: the current one or, if they shared it in real time, its
+  # first point (later updates of a live location are not followed)
+  def parsed_location(message)
+    location = message['locationMessage'] || message['liveLocationMessage']
+    return if location.blank? || location['degreesLatitude'].blank? || location['degreesLongitude'].blank?
+
+    { latitude: location['degreesLatitude'], longitude: location['degreesLongitude'], name: location['name'].presence,
+      address: location['address'].presence }
   end
 
   # A customer's reaction: the emoji (empty when they take it back) and the message it points

@@ -34,6 +34,16 @@ describe WhatsappQr::EvolutionGoClient do
     expect(event.message[:reaction]).to eq(emoji: '👍', target_id: '3EB0OUT')
   end
 
+  it 'reads a location, current or shared in real time' do
+    event = client.parse_event(
+      'event' => 'Message',
+      'data' => { 'Info' => { 'ID' => 'LOC1', 'Chat' => '5575999990000@s.whatsapp.net', 'IsFromMe' => false },
+                  'Message' => { 'liveLocationMessage' => { 'degreesLatitude' => -11.66, 'degreesLongitude' => -39.0 } } }
+    )
+
+    expect(event.message[:location]).to eq(latitude: -11.66, longitude: -39.0, name: nil, address: nil)
+  end
+
   it 'ignores group messages and reads the session number when it pairs' do
     expect(client.parse_event('event' => 'Message', 'data' => { 'Info' => { 'IsGroup' => true } }).kind).to eq(:ignored)
 

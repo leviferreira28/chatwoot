@@ -12,6 +12,13 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'QR_LOCATION_RECEIVED', area: 'WHATSAPP', date: '2026-12-22' },
+  {
+    key: 'RECORD_CHOICE_AND_SPLIT',
+    area: 'AI',
+    date: '2026-12-22',
+    kind: 'fix',
+  },
   {
     key: 'QR_INBOX_NO_API_WEBHOOK',
     area: 'WHATSAPP',
