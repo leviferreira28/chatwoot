@@ -685,16 +685,22 @@
   },
   "HUBSOFT_TICKET_ON_CLOSE": {
     "TITLE": "HubSoft record on close",
-    "NOTE": "When closing a conversation, the dialog shows whether it was registered in HubSoft or an \"Open ticket\" button (Support tab). With this switch on, the conversation only closes after the ticket is opened (it can be already closed). If the service already has a pending ticket of the same type, no new one is opened and it counts as the record. Conversations closed by AI agents are registered by themselves.",
+    "NOTE": "When closing a conversation, the dialog registers it in HubSoft (reason, AI summary and the agent's observations), opened already closed. With this switch on, the record is required to close. If the conversation was already registered, or the service already has a ticket of the same type pending or opened today, no new one is opened. Conversations closed by AI agents are registered by themselves.",
     "REQUIRED": "Required: agents close only after registering it in HubSoft",
     "SAVED": "Setting saved",
     "ERROR": "Could not save"
   },
-  "HUBSOFT_CLOSE_RECORD": {
-    "DONE": "Registered in HubSoft: ticket {protocol} ({type})",
-    "MISSING": "No HubSoft ticket registered in this conversation",
-    "REQUIRED": "Required: open the ticket (it can be already closed) before closing.",
-    "OPTIONAL": "Optional: register it if it should stay in the customer's history.",
-    "OPEN": "Open ticket"
+  "HUBSOFT_CLOSE_TICKET": {
+    "TITLE": "Register in HubSoft",
+    "DONE": "Already registered in HubSoft: ticket {protocol} ({type})",
+    "HELP": "Opens the HubSoft ticket already closed, on the service chosen in the Customer tab, when closing. If the conversation was already registered, or the service already has a ticket of the same type pending or opened today, no new one is opened. When the AI handed the conversation over, it suggests the type and summary.",
+    "NO_SERVICE": "Pick the customer's service in the Customer tab to register.",
+    "TYPE": "Reason (ticket type)",
+    "DESCRIPTION": "Summary",
+    "DESCRIPTION_PLACEHOLDER": "What the customer asked, what was done and how it ended",
+    "SUMMARY": "Write summary of the conversation",
+    "OBSERVATIONS": "Agent's observations",
+    "OBSERVATIONS_PLACEHOLDER": "Optional: anything else for the record",
+    "ERROR": "Could not register in HubSoft; the conversation stays open"
   }
 }

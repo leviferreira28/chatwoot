@@ -223,6 +223,22 @@ RSpec.describe 'HubSoft API', type: :request do
     expect(conversation.reload.additional_attributes['hubsoft_ticket']['protocol']).to eq('2026120801')
   end
 
+  it 'keeps a ticket of the same type opened today, already closed, instead of a second record' do
+    stub_ticket_checks
+    today = { protocolo: '2026122202', tipo_atendimento: 'SEM ACESSO A INTERNET', data_cadastro: Time.zone.now.strftime('%Y-%m-%d %H:%M:%S') }
+    stub_request(:get, "#{base}/api/v1/integracao/cliente/atendimento").with(query: hash_including(apenas_pendente: 'nao'))
+                                                                        .to_return(status: 200, body: { atendimentos: [today] }.to_json,
+                                                                                   headers: { 'Content-Type' => 'application/json' })
+    request = stub_request(:post, "#{base}/api/v1/integracao/atendimento")
+
+    post "#{url}/create_ticket", params: { service_id: 11_000, ticket_type_id: 109, description: 'Sem internet', closed: true, skip_pending: true,
+                                           conversation_id: conversation.display_id },
+                                 headers: agent.create_new_auth_token, as: :json
+
+    expect(request).not_to have_been_requested
+    expect(response.parsed_body).to include('protocol' => '2026122202', 'skipped' => true)
+  end
+
   it 'registers a ticket already closed, with the resolved status and no service order' do
     contact.update!(name: 'Maria Silva')
     stub_ticket_checks

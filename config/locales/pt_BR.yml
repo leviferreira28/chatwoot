@@ -1164,8 +1164,8 @@ pt_BR:
       activity_with_order: '🎫 %{agent} abriu o atendimento %{protocol} (%{type}) com ordem de serviço no HubSoft para o serviço %{service}'
       activity_closed: '📝 %{agent} registrou o atendimento %{protocol} (%{type}) já fechado no HubSoft para o serviço %{service}'
       closing_description: 'Registrado e fechado pelo KzChat por %{agent}'
-      skipped: 'Já existe o atendimento nº %{protocol} pendente desse tipo; nenhum novo foi aberto'
-      activity_skipped: '📝 %{agent}: o HubSoft já tem o atendimento %{protocol} (%{type}) pendente desse tipo no serviço, então nenhum novo foi aberto'
+      skipped: 'Já existe o atendimento nº %{protocol} desse tipo (pendente ou aberto hoje); nenhum novo foi aberto'
+      activity_skipped: '📝 %{agent}: o HubSoft já tem o atendimento %{protocol} (%{type}) desse tipo no serviço, pendente ou aberto hoje, então nenhum novo foi aberto'
   media_backup:
     errors:
       no_accounts: 'Marque ao menos um tenant ou escolha todos'

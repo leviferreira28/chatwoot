@@ -2,9 +2,9 @@
 # service, on behalf of the conversation contact, and records the protocol in the
 # conversation so the team can follow it. An agent who only wants to register a contact
 # opens it already closed. A pending ticket of the same type on the service stops a second
-# one from being opened: an error, or with skip_pending a note in the conversation and no
-# ticket (the Suporte tab and AI agents). Either one is kept as the conversation's record. Without a user (an AI agent)
-# the author_name signs it.
+# one from being opened (an error). With skip_pending (closing a conversation, the Suporte
+# tab, AI agents) that ticket, or one of the same type opened today, is kept instead, with a
+# note, as the conversation's record. Without a user (an AI agent) the author_name signs it.
 class Hubsoft::OpenTicketService
   CLOSED_STATUS_PREFIXES = %w[resolvido finalizado fechado].freeze
   PENDING_LIMIT = 50
@@ -13,9 +13,9 @@ class Hubsoft::OpenTicketService
                     { closed: false, skip_pending: false }]
 
   def perform
-    pending = pending_of_type
-    return skipped(pending) if pending && skip_pending
-    raise Hubsoft::Client::Error, I18n.t('hubsoft.errors.pending_ticket', protocol: pending['protocolo']) if pending
+    existing = existing_of_type
+    return skipped(existing) if existing && skip_pending
+    raise Hubsoft::Client::Error, I18n.t('hubsoft.errors.pending_ticket', protocol: existing['protocolo']) if existing
 
     response = client.post('atendimento', payload)
     ticket = response['atendimento'] || {}
@@ -51,23 +51,37 @@ class Hubsoft::OpenTicketService
     status['id_atendimento_status']
   end
 
-  # The pending ticket of the same type on the service, if any
-  def pending_of_type
+  # The ticket of the same type already on the service: a pending one, or (when it may be kept
+  # instead) one opened today, even if already closed
+  def existing_of_type
     return if ticket_type_id.blank?
 
     type_name = ticket_type_name
     return if type_name.nil?
 
-    pending_tickets.find { |ticket| ticket['tipo_atendimento'].to_s.casecmp?(type_name.to_s) }
+    pending = tickets(pending: true).find { |ticket| same_type?(ticket, type_name) }
+    return pending if pending || !skip_pending
+
+    tickets(pending: false).find { |ticket| same_type?(ticket, type_name) && today?(ticket) }
   end
 
-  def skipped(pending)
+  def same_type?(ticket, type_name)
+    ticket['tipo_atendimento'].to_s.casecmp?(type_name.to_s)
+  end
+
+  def today?(ticket)
+    Date.parse(ticket['data_cadastro'].to_s) == Time.zone.today
+  rescue Date::Error
+    false
+  end
+
+  def skipped(existing)
     conversation.messages.create!(
       account_id: conversation.account_id, inbox_id: conversation.inbox_id, message_type: :activity,
-      content: I18n.t('hubsoft.ticket.activity_skipped', agent: author, protocol: pending['protocolo'], type: pending['tipo_atendimento'])
+      content: I18n.t('hubsoft.ticket.activity_skipped', agent: author, protocol: existing['protocolo'], type: existing['tipo_atendimento'])
     )
-    remember(pending)
-    { message: I18n.t('hubsoft.ticket.skipped', protocol: pending['protocolo']), protocol: pending['protocolo'], skipped: true }
+    remember(existing)
+    { message: I18n.t('hubsoft.ticket.skipped', protocol: existing['protocolo']), protocol: existing['protocolo'], skipped: true }
   end
 
   # The conversation's record in HubSoft (opened now or the pending one kept), which the close
@@ -86,8 +100,9 @@ class Hubsoft::OpenTicketService
     types.find { |type| type['id_tipo_atendimento'].to_i == ticket_type_id.to_i }&.dig('descricao')
   end
 
-  def pending_tickets
-    Array(client.get('cliente/atendimento', busca: 'id_cliente_servico', termo_busca: service_id.to_i, apenas_pendente: 'sim',
+  def tickets(pending:)
+    Array(client.get('cliente/atendimento', busca: 'id_cliente_servico', termo_busca: service_id.to_i,
+                                            apenas_pendente: pending ? 'sim' : 'nao', order_by: 'data_cadastro', order_type: 'desc',
                                             limit: PENDING_LIMIT)['atendimentos'])
   rescue Hubsoft::Client::EmptyResult
     []

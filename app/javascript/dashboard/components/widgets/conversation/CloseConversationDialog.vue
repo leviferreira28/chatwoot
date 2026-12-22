@@ -18,13 +18,13 @@ import {
   isHubsoftEnabled,
   loadHubsoftStatus,
 } from 'dashboard/composables/useConversationSideTabs';
-import HubsoftCloseRecord from './HubsoftCloseRecord.vue';
+import HubsoftCloseTicket from './HubsoftCloseTicket.vue';
 
 // Closes a conversation from the list: the usual way (with the satisfaction survey
 // when the inbox has it), with a farewell message, or directly. Agents see the ways the
-// administrator allowed them (Configurações > Fluxo de conversas). With HubSoft, it shows
-// whether the conversation was registered there (Suporte tab), and waits for it when the
-// account requires it.
+// administrator allowed them (Configurações > Fluxo de conversas). With HubSoft, the
+// conversation is registered there in the same step, already closed (offered, or required by
+// the account), unless it already was.
 const { t } = useI18n();
 const store = useStore();
 const { isAdmin } = useAdmin();
@@ -53,16 +53,14 @@ const mode = ref('default');
 const farewellMessage = ref('');
 const isSaving = ref(false);
 
-// The conversation as the store has it now: its HubSoft record arrives live once the agent
-// opens the atendimento in the Suporte tab
+// The conversation as the store has it now: a HubSoft record made in the Suporte tab arrives
+// live
 const liveConversation = computed(
   () =>
     store.getters.getConversationById(conversation.value?.id) ||
     conversation.value
 );
-const hubsoftRecord = computed(
-  () => liveConversation.value?.additional_attributes?.hubsoft_ticket
-);
+const ticketRef = ref(null);
 
 const isTicketRequired = computed(
   () => currentAccount.value?.settings?.hubsoft_ticket_required === true
@@ -98,7 +96,7 @@ const options = computed(() =>
 const isReady = computed(
   () =>
     (mode.value !== 'farewell' || farewellMessage.value.trim().length > 0) &&
-    !(isHubsoftEnabled.value && isTicketRequired.value && !hubsoftRecord.value)
+    !(isHubsoftEnabled.value && ticketRef.value?.isComplete === false)
 );
 
 const open = chat => {
@@ -109,9 +107,25 @@ const open = chat => {
   dialogRef.value.open();
 };
 
+// Registered in HubSoft first: a failure keeps the conversation open, with the reason
+const registerTicket = async () => {
+  try {
+    const message = await ticketRef.value?.register();
+    if (message) useAlert(message);
+    return true;
+  } catch (error) {
+    useAlert(error?.response?.data?.error || t('HUBSOFT_CLOSE_TICKET.ERROR'));
+    return false;
+  }
+};
+
 const close = async () => {
   if (!isReady.value) return;
   isSaving.value = true;
+  if (isHubsoftEnabled.value && !(await registerTicket())) {
+    isSaving.value = false;
+    return;
+  }
   try {
     await ConversationApi.toggleStatus({
       conversationId: conversation.value.id,
@@ -180,11 +194,11 @@ defineExpose({ open });
         rows="3"
         class="!mb-0 mt-1"
       />
-      <HubsoftCloseRecord
+      <HubsoftCloseTicket
         v-if="isHubsoftEnabled && conversation"
+        ref="ticketRef"
         :conversation="liveConversation"
         :required="isTicketRequired"
-        @open-ticket="dialogRef.close()"
       />
     </div>
   </Dialog>
