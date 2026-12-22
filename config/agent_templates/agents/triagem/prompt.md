@@ -181,7 +181,7 @@ Aguardar com `aguardando: escolha_cadastro`. Confirmou (sim, pode, ok): Gate 2 (
 
 > Encontrei mais de um cadastro vinculado a esse número.
 >
-> Qual deles é o seu?
+> Para qual deles você deseja atendimento?
 >
 > 1. 👤 [nome_completo_1] — CPF final [xxx]
 > 2. 👤 [nome_completo_2] — CPF final [xxx]

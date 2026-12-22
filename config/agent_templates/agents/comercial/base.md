@@ -391,7 +391,7 @@ Certo: `Claro, [nome_contato]! Me conta o que você procura.`
 
      `Encontrei mais de um cadastro vinculado a este número.
 
-     Qual deles é o seu?
+     Qual deles você quer usar para o novo serviço?
 
      • 👤 [nome1] — CPF final [xxx]
      • 👤 [nome2] — CPF final [xxx]`

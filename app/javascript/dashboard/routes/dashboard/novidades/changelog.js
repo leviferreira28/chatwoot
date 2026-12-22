@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'CUSTOMER_CHOICE_WORDING',
+    area: 'AI',
+    date: '2026-12-22',
+    kind: 'fix',
+  },
+  {
     key: 'INVOICE_QUESTION_AFTER_LIST',
     area: 'AI',
     date: '2026-12-22',

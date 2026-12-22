@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "CUSTOMER_CHOICE_WORDING": {
+        "TITLE": "Pergunta mais amigável na escolha do cadastro",
+        "TEXT": "Quando o telefone tem mais de um cadastro, a Katia agora pergunta \"Para qual deles você deseja atendimento?\" no lugar de \"Qual deles é o seu?\", e o Comercial pergunta \"Qual deles você quer usar para o novo serviço?\". Está nos modelos prontos: para aplicar, recrie a Katia e o agente Comercial em Modelos prontos ou faça a mesma troca no Prompt da Katia e na Base do Comercial."
+      },
       "INVOICE_QUESTION_AFTER_LIST": {
         "TITLE": "Pergunta da fatura depois da lista",
         "TEXT": "Quando o cliente tem mais de uma fatura, a pergunta \"Qual você deseja receber?\" agora vem depois da lista de faturas, como último balão, e não antes. Vale no modelo pronto da Katia (triagem): para aplicar, recrie a Katia em Modelos prontos ou faça a mesma troca na Base dela."

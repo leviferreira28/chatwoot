@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "CUSTOMER_CHOICE_WORDING": {
+        "TITLE": "Friendlier question when picking the customer record",
+        "TEXT": "When the phone has more than one customer record, Katia now asks \"Para qual deles você deseja atendimento?\" instead of \"Qual deles é o seu?\", and Sales asks \"Qual deles você quer usar para o novo serviço?\". It is in the ready-made templates: to apply it, recreate Katia and the Sales agent from the templates or make the same change in Katia's Prompt and the Sales Base."
+      },
       "INVOICE_QUESTION_AFTER_LIST": {
         "TITLE": "Invoice question after the list",
         "TEXT": "When the customer has more than one invoice, \"Qual você deseja receber?\" now comes after the invoice list, as the last balloon, not before. It is in Katia's (triage) ready-made template: to apply it, recreate Katia from the templates or make the same change in her Base."
