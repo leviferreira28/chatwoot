@@ -1044,6 +1044,8 @@ en:
       activity_with_order: '🎫 %{agent} opened HubSoft ticket %{protocol} (%{type}) with a service order for service %{service}'
       activity_closed: '📝 %{agent} registered the already closed ticket %{protocol} (%{type}) in HubSoft for service %{service}'
       closing_description: 'Registered and closed in KzChat by %{agent}'
+      skipped: 'Ticket %{protocol} of this type is already pending; no new one was opened'
+      activity_skipped: '📝 %{agent}: HubSoft already has pending ticket %{protocol} (%{type}) of this type on the service, so no new one was opened'
   media_backup:
     errors:
       no_accounts: 'Check at least one tenant or choose all'
@@ -1212,6 +1214,13 @@ en:
       ai_failed: 'The AI did not answer: %{error}'
       ai_format: 'The AI answered in another format; try again'
   ai_agents:
+    ticket:
+      author: '%{agent} (AI agent)'
+      description: 'Handled by AI agent %{agent} in KzChat (conversation #%{conversation}). Reason: %{reason}. Summary: %{summary}'
+      failed: '⚠️ The conversation the AI closed was not registered in HubSoft: %{error}'
+      skipped:
+        no_service: 'ℹ️ The conversation the AI closed was not registered in HubSoft: no contract was chosen in the conversation'
+        no_type: 'ℹ️ The conversation the AI closed was not registered in HubSoft: the service reason has no HubSoft ticket type'
     prompt:
       internal_base: Internal base
       knowledge: Knowledge base
@@ -1225,6 +1234,11 @@ en:
       no_target: 'Asked to transfer to "%{role}", but no active agent has that role'
       transferred: '%{from} transferred to %{to}: %{reason}'
       escalation_note: "🤖 %{agent} handed the conversation to the team.\nReason: %{reason}\nSummary: %{details}"
+      escalation_contract: 'Contract: %{contract}'
+      escalation_fields:
+        relato: "Customer's report"
+        feito: 'Already done'
+        sugestao: 'Next step'
       filter_handoff: 'Message caught by the filter "%{pattern}": goes to a person.'
       reset_note: 'AI memory cleared in this conversation (test command).'
   knowledge_base:

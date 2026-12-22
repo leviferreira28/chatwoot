@@ -24,6 +24,17 @@ class AiAgentsAPI extends ApiClient {
     });
   }
 
+  // The photo on the agent's messages
+  uploadAvatar(id, file) {
+    const data = new FormData();
+    data.append('avatar', file);
+    return axios.post(`${this.url}/${id}/avatar`, data);
+  }
+
+  removeAvatar(id) {
+    return axios.delete(`${this.url}/${id}/avatar`);
+  }
+
   saveChannels(channels) {
     return axios.patch(`${this.url}/channels`, { channels });
   }

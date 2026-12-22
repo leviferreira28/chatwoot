@@ -5,6 +5,7 @@ import Button from 'dashboard/components-next/button/Button.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
 import { sectionsFor } from '../agentTools/toolGroups';
 import ModelWizard from './ModelWizard.vue';
+import AgentPhoto from './AgentPhoto.vue';
 import { DEFAULT_REASONING_EFFORT, usesReasoning } from './modelChoice';
 import { channelIdsOf } from './channelChoice';
 
@@ -253,6 +254,7 @@ const hasAgentsVariable = computed(() =>
     </ol>
 
     <div v-if="tab === 'identity'" class="flex flex-col gap-3">
+      <AgentPhoto :agent="agent" :name="form.name" />
       <div class="grid gap-3 sm:grid-cols-2">
         <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
           {{ $t('AI_AGENTS.FORM.NAME') }}
@@ -463,8 +465,16 @@ const hasAgentsVariable = computed(() =>
           :model-value="hasChannel(channel.inbox_id)"
           @update:model-value="toggleChannel(channel.inbox_id)"
         />
-        <span class="flex-1 text-body-main text-n-slate-12">
-          {{ channel.name }}
+        <span class="flex flex-col flex-1">
+          <span class="text-body-main text-n-slate-12">
+            {{ channel.name }}
+          </span>
+          <span
+            v-if="channel.agent_bot && hasChannel(channel.inbox_id)"
+            class="text-label-small text-n-ruby-11"
+          >
+            {{ $t('AI_AGENTS.CHANNELS.AGENT_BOT', { bot: channel.agent_bot }) }}
+          </span>
         </span>
         <span
           v-if="ownerOf(channel)"

@@ -20,7 +20,9 @@
       "NONE": "Nenhum canal na conta.",
       "CONFIRM_ON": "Ligar a IA em {names}? A partir daí ela responde os clientes desse canal.",
       "ANSWERS": "Atende a primeira mensagem de: {names}",
-      "BY_TRANSFER": "Sem canal: recebe conversas por transferência"
+      "BY_TRANSFER": "Sem canal: recebe conversas por transferência",
+      "AGENT_BOT": "O robô \"{bot}\" também está ligado neste canal: os dois vão responder. Desligue o robô nas configurações da caixa.",
+      "AGENT_BOT_WARNING": "Na caixa \"{channel}\", o agente de IA e o robô \"{bot}\" estão ligados juntos, e os dois respondem o cliente. Desligue o robô em Configurações › Caixas de entrada › {channel} › Robô."
     },
     "TABS": {
       "identity": "Identidade",
@@ -177,6 +179,13 @@
       "BOT_WARNING": "Este canal também tem o robô {name} vinculado: os dois responderiam juntos. Desvincule-o em Configuração do Bot.",
       "SAVE": "Salvar",
       "SAVED": "Agente de IA do canal salvo"
+    },
+    "PHOTO": {
+      "TITLE": "Foto nas mensagens",
+      "CHOOSE": "Escolher foto",
+      "REMOVE": "Remover",
+      "AFTER_SAVE": "Salve o agente para escolher a foto. Sem foto, aparece a inicial do nome.",
+      "ERROR": "Não foi possível salvar a foto (use PNG, JPG, WEBP ou GIF)"
     }
   }
 }

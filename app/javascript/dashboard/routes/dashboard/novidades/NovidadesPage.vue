@@ -16,17 +16,38 @@ import {
   seenMarker,
 } from './changelog';
 
-// "Novidades": what changed in KzChat, by update (its new features and its fixes) or by
-// area, with the entries that arrived since the agent's last visit marked as new
+// "Novidades": what changed in KzChat, in two tabs (new features and fixes), each one by
+// update or by area, with the entries that arrived since the agent's last visit marked as new
 const VIEWS = Object.freeze({ UPDATE: 'update', AREA: 'area' });
+const TABS = Object.freeze({ FEATURES: 'FEATURES', FIXES: 'FIXES' });
 
 const { uiSettings, updateUISettings } = useUISettings();
 const { startTour, isOpen: isTourOpen } = useGuidedTour();
 const lastSeen = ref(null);
 const selectedArea = ref('');
 const view = ref(VIEWS.UPDATE);
+const tab = ref(TABS.FEATURES);
 
-const updates = computed(() => groupByUpdate(CHANGELOG));
+const isFix = entry => entry.kind === 'fix';
+const entriesOf = key =>
+  CHANGELOG.filter(entry => isFix(entry) === (key === TABS.FIXES));
+const tabEntries = computed(() => entriesOf(tab.value));
+const newCount = key =>
+  entriesOf(key).filter(entry => isNewEntry(entry, lastSeen.value)).length;
+
+// The areas that have entries in the open tab, for its filter
+const tabAreas = computed(() =>
+  CHANGELOG_AREAS.filter(area =>
+    tabEntries.value.some(entry => entry.area === area)
+  )
+);
+
+const updates = computed(() =>
+  groupByUpdate(tabEntries.value).map(update => ({
+    date: update.date,
+    entries: tab.value === TABS.FIXES ? update.fixes : update.features,
+  }))
+);
 
 const areas = computed(() =>
   CHANGELOG_AREAS.filter(
@@ -34,9 +55,9 @@ const areas = computed(() =>
   )
     .map(area => ({
       key: area,
-      entries: CHANGELOG.filter(entry => entry.area === area).sort((a, b) =>
-        b.date.localeCompare(a.date)
-      ),
+      entries: tabEntries.value
+        .filter(entry => entry.area === area)
+        .sort((a, b) => b.date.localeCompare(a.date)),
     }))
     .filter(area => area.entries.length)
 );
@@ -44,6 +65,7 @@ const areas = computed(() =>
 const formatDate = date => date.split('-').reverse().join('/');
 
 const startNovidadesTour = () => {
+  tab.value = TABS.FEATURES;
   view.value = VIEWS.UPDATE;
   nextTick(() => startTour(NOVIDADES_TOUR_STEPS, NOVIDADES_TOUR_DONE_KEY));
 };
@@ -80,6 +102,39 @@ onMounted(() => {
           {{ $t('NOVIDADES.DESCRIPTION') }}
         </p>
       </header>
+      <nav class="flex gap-4 border-b border-n-weak">
+        <button
+          v-for="key in [TABS.FEATURES, TABS.FIXES]"
+          :key="key"
+          type="button"
+          class="flex items-center gap-1.5 pb-2 -mb-px border-b-2 text-body-main font-medium"
+          :class="
+            tab === key
+              ? key === TABS.FIXES
+                ? 'border-n-amber-9 text-n-amber-11'
+                : 'border-n-teal-9 text-n-teal-11'
+              : 'border-transparent text-n-slate-11 hover:text-n-slate-12'
+          "
+          @click="
+            tab = key;
+            selectedArea = '';
+          "
+        >
+          <span
+            class="size-4"
+            :class="
+              key === TABS.FIXES ? 'i-lucide-wrench' : 'i-lucide-sparkles'
+            "
+          />
+          {{ $t(`NOVIDADES.${key}`) }}
+          <span
+            v-if="newCount(key)"
+            class="px-1.5 py-px rounded-md bg-n-teal-3 text-n-teal-11 text-xxs"
+          >
+            {{ newCount(key) }}
+          </span>
+        </button>
+      </nav>
       <div
         data-tour="novidades-views"
         class="flex gap-1 p-0.5 self-start rounded-lg bg-n-alpha-2"
@@ -114,63 +169,37 @@ onMounted(() => {
           <h2 class="text-heading-3 text-n-slate-12">
             {{ $t('NOVIDADES.UPDATE_OF', { date: formatDate(update.date) }) }}
           </h2>
-          <template
-            v-for="group in [
-              { key: 'FEATURES', entries: update.features },
-              { key: 'FIXES', entries: update.fixes },
-            ]"
-            :key="group.key"
+          <article
+            v-for="entry in update.entries"
+            :key="entry.key"
+            class="flex flex-col gap-1 p-4 rounded-xl outline outline-1 outline-n-weak bg-n-solid-1"
           >
-            <div v-if="group.entries.length" class="flex flex-col gap-2">
-              <h3
-                class="flex items-center gap-1.5 text-label-small font-medium uppercase tracking-wide"
-                :class="
-                  group.key === 'FIXES' ? 'text-n-amber-11' : 'text-n-teal-11'
-                "
+            <div class="flex items-center gap-2">
+              <h4 class="text-body-main font-medium text-n-slate-12">
+                {{ $t(`NOVIDADES.ENTRIES.${entry.key}.TITLE`) }}
+              </h4>
+              <span
+                v-if="isNewEntry(entry, lastSeen)"
+                data-tour="novidades-new"
+                class="px-1.5 py-px rounded-md bg-n-teal-3 text-n-teal-11 text-xxs font-medium"
               >
-                <span
-                  class="size-3.5"
-                  :class="
-                    group.key === 'FIXES'
-                      ? 'i-lucide-wrench'
-                      : 'i-lucide-sparkles'
-                  "
-                />
-                {{ $t(`NOVIDADES.${group.key}`) }}
-              </h3>
-              <article
-                v-for="entry in group.entries"
-                :key="entry.key"
-                class="flex flex-col gap-1 p-4 rounded-xl outline outline-1 outline-n-weak bg-n-solid-1"
-              >
-                <div class="flex items-center gap-2">
-                  <h4 class="text-body-main font-medium text-n-slate-12">
-                    {{ $t(`NOVIDADES.ENTRIES.${entry.key}.TITLE`) }}
-                  </h4>
-                  <span
-                    v-if="isNewEntry(entry, lastSeen)"
-                    data-tour="novidades-new"
-                    class="px-1.5 py-px rounded-md bg-n-teal-3 text-n-teal-11 text-xxs font-medium"
-                  >
-                    {{ $t('NOVIDADES.NEW') }}
-                  </span>
-                  <span class="ms-auto text-label-small text-n-slate-10">
-                    {{ $t(`NOVIDADES.AREAS.${entry.area}`) }}
-                  </span>
-                </div>
-                <p class="text-body-main text-n-slate-11">
-                  {{ $t(`NOVIDADES.ENTRIES.${entry.key}.TEXT`) }}
-                </p>
-              </article>
+                {{ $t('NOVIDADES.NEW') }}
+              </span>
+              <span class="ms-auto text-label-small text-n-slate-10">
+                {{ $t(`NOVIDADES.AREAS.${entry.area}`) }}
+              </span>
             </div>
-          </template>
+            <p class="text-body-main text-n-slate-11">
+              {{ $t(`NOVIDADES.ENTRIES.${entry.key}.TEXT`) }}
+            </p>
+          </article>
         </section>
       </template>
 
       <template v-else>
         <div class="flex flex-wrap gap-2">
           <button
-            v-for="area in ['', ...CHANGELOG_AREAS]"
+            v-for="area in ['', ...tabAreas]"
             :key="area || 'all'"
             type="button"
             class="px-3 py-1 rounded-full text-label-small outline outline-1"

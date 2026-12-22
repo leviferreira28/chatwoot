@@ -208,6 +208,19 @@ RSpec.describe 'HubSoft API', type: :request do
     expect(response.parsed_body['error']).to eq('Ticket 2026120801 is already open for this reason')
   end
 
+  it 'keeps the pending ticket of the same type when closing a conversation, without an error' do
+    stub_ticket_checks(pending: [{ protocolo: '2026120801', tipo_atendimento: 'Sem acesso a internet' }])
+    request = stub_request(:post, "#{base}/api/v1/integracao/atendimento")
+
+    post "#{url}/create_ticket", params: { service_id: 11_000, ticket_type_id: 109, description: 'Sem internet', closed: true, skip_pending: true,
+                                           conversation_id: conversation.display_id },
+                                 headers: agent.create_new_auth_token, as: :json
+
+    expect(request).not_to have_been_requested
+    expect(response.parsed_body).to include('protocol' => '2026120801', 'skipped' => true)
+    expect(conversation.messages.activity.last.content).to include('2026120801')
+  end
+
   it 'registers a ticket already closed, with the resolved status and no service order' do
     contact.update!(name: 'Maria Silva')
     stub_ticket_checks

@@ -52,6 +52,10 @@ const channelNames = agent =>
     .filter(channel => channel.ai_agent_id === agent.id)
     .map(channel => channel.name)
     .join(', ');
+// Channels where an AI agent and an Agent Bot both answer
+const botConflicts = computed(() =>
+  channels.value.filter(channel => channel.ai_agent_id && channel.agent_bot)
+);
 const editorTitle = computed(() =>
   editing.value?.id
     ? t('AI_AGENTS.EDIT_TITLE', { name: editing.value.name })
@@ -196,6 +200,19 @@ onMounted(async () => {
     </template>
     <template #body>
       <div class="flex flex-col gap-4">
+        <p
+          v-for="channel in botConflicts"
+          :key="channel.inbox_id"
+          class="flex items-start gap-2 mb-0 px-3 py-2 rounded-lg bg-n-ruby-2 text-label-small text-n-ruby-11"
+        >
+          <span class="i-lucide-triangle-alert size-4 shrink-0 mt-px" />
+          {{
+            $t('AI_AGENTS.CHANNELS.AGENT_BOT_WARNING', {
+              channel: channel.name,
+              bot: channel.agent_bot,
+            })
+          }}
+        </p>
         <section
           v-if="showTemplates"
           class="flex flex-col gap-3 p-4 rounded-xl outline outline-1 outline-n-weak bg-n-solid-1"

@@ -3,7 +3,8 @@
 # (the new one answers the same message; after MAX_RETURNS returns it goes to people; an
 # unknown or same agent keeps the conversation, as in n8n), "escalar" hands over to the team
 # of the reason of service with a note for it, "encerrar" resolves the conversation. Moving
-# the conversation to the team or resolving it waits for the last balloon. Calling the
+# the conversation to the team or resolving it waits for the last balloon; a resolved one is
+# registered in HubSoft already closed, a handed over one only gets the note for the team. Calling the
 # escalar() tool is the escalation, as in n8n (where the tool itself moved the ticket): the
 # conversation goes to the team even when the reply came with another action.
 class AiAgents::Actions
@@ -81,8 +82,13 @@ class AiAgents::Actions
     nil
   end
 
+  # Closed after the last balloon, and registered in HubSoft already closed (AiAgents::ClosingTicketJob)
   def close
-    delivery.after_last('action' => 'resolve') if say(decision.reply)
+    return nil unless say(decision.reply)
+
+    ticket = AiAgents::ClosingTicket.new(conversation: conversation, state: session.state, agent: agent, service_reason: reason,
+                                         summary: decision.reason).payload
+    delivery.after_last({ 'action' => 'resolve', 'ticket' => ticket }.compact)
     nil
   end
 
@@ -90,12 +96,20 @@ class AiAgents::Actions
   # to people after the last balloon
   def hand_to_team(service_reason, details)
     outbox.note(I18n.t('ai_agents.engine.escalation_note', agent: agent.name, reason: service_reason&.name || '-',
-                                                           details: details.presence || '-'))
+                                                           details: details.presence || '-') + contract_line)
     session.stop!
     priority = AiAgents::EscalationPriority.new(state: session.state, service_reason: service_reason).value
     delivery.after_last('action' => 'hand_to_team', 'team_id' => service_reason&.team_id, 'label' => service_reason&.label_title,
-                        'priority' => priority)
+                        'priority' => priority, 'handoff' => { 'ticket_type_id' => service_reason&.hubsoft_ticket_type_id,
+                                                               'summary' => details.presence }.compact)
     nil
+  end
+
+  # The contract the conversation is about, for the team (plan, address, speeds)
+  def contract_line
+    return '' if session.state.selected_contract.nil?
+
+    "\n#{I18n.t('ai_agents.engine.escalation_contract', contract: AiAgents::StateContext.new(session.state).contract)}"
   end
 
   def reason

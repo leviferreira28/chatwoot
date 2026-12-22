@@ -38,6 +38,7 @@ class HubsoftAPI extends ApiClient {
     description,
     openOrder,
     closed,
+    skipPending,
     conversationId,
   }) {
     return axios.post(`${this.url}/create_ticket`, {
@@ -46,6 +47,7 @@ class HubsoftAPI extends ApiClient {
       description,
       open_order: openOrder,
       closed,
+      skip_pending: skipPending,
       conversation_id: conversationId,
     });
   }

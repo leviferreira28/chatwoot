@@ -34,6 +34,8 @@
 # agent shares come from the system block (AiAgents::PromptBuilder), never from its prompt.
 class AiAgent < ApplicationRecord
   include KzAuditable
+  # The photo on its messages in the conversation; without one, the initial of its name
+  include Avatarable
   kz_audited screen: 'ai_agents', label: :name
 
   MAX_PROMPT = 100_000

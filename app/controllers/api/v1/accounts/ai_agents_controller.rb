@@ -8,7 +8,7 @@ class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
   TEST_PROMPT = 'Responda apenas: ok'.freeze
 
   before_action -> { check_authorization(AiAgent) }
-  before_action :fetch_agent, only: [:update, :destroy]
+  before_action :fetch_agent, only: [:update, :destroy, :avatar, :destroy_avatar]
 
   def index
     agents = Current.account.ai_agents.ordered
@@ -27,6 +27,17 @@ class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
   def destroy
     @agent.destroy!
     head :ok
+  end
+
+  # The photo shown on the agent's messages in the conversation (multipart "avatar")
+  def avatar
+    @agent.update!(avatar: params.require(:avatar))
+    render json: present(@agent)
+  end
+
+  def destroy_avatar
+    @agent.avatar.purge
+    render json: present(@agent.reload)
   end
 
   # "Modelos prontos": one agent per role, to start from
@@ -74,14 +85,16 @@ class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
 
   def channels
     assigned = Current.account.ai_agent_inboxes.pluck(:inbox_id, :ai_agent_id).to_h
-    Current.account.inboxes.order(:name).map do |inbox|
-      { inbox_id: inbox.id, name: inbox.name, channel_type: inbox.channel_type, ai_agent_id: assigned[inbox.id] }
+    Current.account.inboxes.includes(:agent_bot).order(:name).map do |inbox|
+      # An Agent Bot on the channel answers too: the screen warns when both are on
+      { inbox_id: inbox.id, name: inbox.name, channel_type: inbox.channel_type, ai_agent_id: assigned[inbox.id],
+        agent_bot: inbox.agent_bot&.name }
     end
   end
 
   def present(agent)
     agent.slice(:id, :name, :role, :handoff_description, :prompt, :internal_base, :tools, :credential_id, :model, :reasoning_effort, :fallbacks,
                 :default_reason_id, :active, :updated_at)
-         .merge(credential_name: agent.credential&.name, channel_count: agent.ai_agent_inboxes.size)
+         .merge(credential_name: agent.credential&.name, channel_count: agent.ai_agent_inboxes.size, avatar_url: agent.avatar_url)
   end
 end

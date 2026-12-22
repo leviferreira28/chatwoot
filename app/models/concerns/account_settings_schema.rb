@@ -28,6 +28,7 @@ module AccountSettingsSchema
         'whatsapp_strip_ninth_digit': { 'type': %w[boolean null] },
         'greeting_message': { 'type': %w[string null], 'maxLength': 1000 },
         'greeting_on_take': { 'type': %w[boolean null] },
+        'hubsoft_ticket_required': { 'type': %w[boolean null] },
         'closing_message': { 'type': %w[string null], 'maxLength': 1000 },
         'agent_close_modes': {
           'type': %w[array null], 'minItems': 1, 'uniqueItems': true,

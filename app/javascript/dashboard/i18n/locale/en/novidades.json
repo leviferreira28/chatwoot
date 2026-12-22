@@ -15,6 +15,26 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "NOVIDADES_TABS": {
+        "TITLE": "Novidades split into tabs",
+        "TEXT": "The Novidades page now has two tabs, New features and Fixes, with the count of new items in each. Inside each tab you can view by update or by area."
+      },
+      "AI_AGENT_PHOTO": {
+        "TITLE": "AI agent name and photo on messages",
+        "TEXT": "Messages sent by AI agents show the agent's name and photo, with an AI badge, instead of the generic avatar. The photo is picked in Agents, Identity step; without one, the initial of the name shows. Hovering shows \"Sent by Katia (AI agent)\"."
+      },
+      "AI_REPORTS_SEPARATED": {
+        "TITLE": "AI no longer weighs on agents' response times",
+        "TEXT": "AI agent replies now count as bot replies in reports. When the AI hands the conversation to the team, the agent's first response and reply times start at the handover, not at the start of the AI conversation."
+      },
+      "AI_AGENT_BOT_WARNING": {
+        "TITLE": "Warning for an old bot alongside an AI agent",
+        "TEXT": "The Agents screen warns when an inbox has both an AI agent and a bot (Agent Bot) on, since both answer the customer. The warning also shows in each agent's channels step."
+      },
+      "HUBSOFT_TICKET_ON_CLOSE": {
+        "TITLE": "HubSoft record on close",
+        "TEXT": "When closing a conversation, the agent sees \"Register in HubSoft\": the ticket opens already closed on the chosen service, with the type and a summary. When the AI handed the conversation over, it suggests the type and summary. Conversation workflow can make it required. If the service already has a pending ticket of the same type, no new one is opened. When an AI agent closes a conversation, it registers it in HubSoft itself, already closed and with the summary. When it hands over to the team, it opens no ticket: it leaves the note with the customer's report, what was done, what can be done and the contract."
+      },
       "GREETING_ON_TAKE": {
         "TITLE": "Greeting in the reply box on take",
         "TEXT": "In Standard messages, a new option leaves the greeting ready in the reply box when an agent takes a conversation from Waiting or Automation. It doesn't go out by itself: the agent reviews and sends it. An existing draft is kept. On \"Start\" the greeting still goes out right away."

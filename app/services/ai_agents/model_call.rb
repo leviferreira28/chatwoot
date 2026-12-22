@@ -17,9 +17,19 @@ class AiAgents::ModelCall
     name: 'escalar',
     description: 'Passa o atendimento para a equipe humana. Chame antes de responder com acao "escalar". ' \
                  'Assunto de outro agente de IA da equipe não usa esta ferramenta: responda com acao "transferir".',
-    parameters: { type: 'object', properties: { resumo: { type: 'string', description: 'O problema e o que já foi feito, em uma linha.' } },
-                  required: ['resumo'] }
+    parameters: {
+      type: 'object',
+      properties: {
+        resumo: { type: 'string', description: 'O problema e o que já foi feito, em uma linha.' },
+        relato: { type: 'string', description: 'O que o cliente relatou, com as palavras dele quando ajudar.' },
+        feito: { type: 'string', description: 'O que já foi verificado ou tentado (ferramentas, testes, resultados).' },
+        sugestao: { type: 'string', description: 'O que o atendente pode fazer a seguir.' }
+      },
+      required: ['resumo']
+    }
   }.freeze
+  # The extra fields of escalar(), each one a line of the note for the team
+  ESCALATION_FIELDS = %w[relato feito sugestao].freeze
 
   class AllFailed < StandardError; end
 
@@ -91,8 +101,16 @@ class AiAgents::ModelCall
   end
 
   def escalate(arguments)
-    @escalation_summary = arguments.to_h['resumo'].to_s.strip
+    @escalation_summary = escalation_text(arguments.to_h)
     { success: true, message: 'Registrado. Responda com acao "escalar" e avise o cliente que um atendente vai continuar.' }.to_json
+  end
+
+  def escalation_text(arguments)
+    lines = ESCALATION_FIELDS.filter_map do |field|
+      value = arguments[field].to_s.strip
+      "#{I18n.t("ai_agents.engine.escalation_fields.#{field}")}: #{value}" if value.present?
+    end
+    [arguments['resumo'].to_s.strip, *lines].compact_blank.join("\n")
   end
 
   def runner

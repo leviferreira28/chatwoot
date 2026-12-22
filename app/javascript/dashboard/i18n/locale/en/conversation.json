@@ -495,7 +495,9 @@
       "BY_CONTACT": "Deleted by the customer on WhatsApp",
       "BY_AGENT": "Deleted by {name}"
     },
-    "AI_MEDIA_DESCRIPTION": "AI analysis"
+    "AI_MEDIA_DESCRIPTION": "AI analysis",
+    "SENT_BY_AI_AGENT": "Sent by {name} (AI agent)",
+    "AI_BADGE": "AI"
   },
   "EMAIL_TRANSCRIPT": {
     "TITLE": "Send conversation transcript",

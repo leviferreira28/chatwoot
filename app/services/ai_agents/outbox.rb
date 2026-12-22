@@ -18,6 +18,7 @@ class AiAgents::Outbox
   def create(content, private:)
     conversation.messages.create!(account: conversation.account, inbox: conversation.inbox, message_type: :outgoing,
                                   private: private, content: content,
-                                  content_attributes: { 'ai_agent' => { 'id' => agent.id, 'name' => agent.name } })
+                                  content_attributes: { 'ai_agent' => { 'id' => agent.id, 'name' => agent.name,
+                                                                        'avatar_url' => agent.avatar_url.presence }.compact })
   end
 end

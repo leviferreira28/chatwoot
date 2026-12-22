@@ -15,7 +15,7 @@ export const hubsoftMaxPromiseDays = ref(1);
 export const hubsoftShowPppoePassword = ref(false);
 let hubsoftStatusRequest = null;
 
-const loadHubsoftStatus = () => {
+export const loadHubsoftStatus = () => {
   hubsoftStatusRequest ??= HubsoftAPI.status()
     .then(response => {
       isHubsoftEnabled.value = response.data.enabled;

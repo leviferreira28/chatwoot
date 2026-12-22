@@ -20,7 +20,9 @@
       "NONE": "No channel in the account.",
       "CONFIRM_ON": "Turn the AI on in {names}? From then on it answers the customers of that channel.",
       "ANSWERS": "Takes the first message of: {names}",
-      "BY_TRANSFER": "No channel: gets conversations by transfer"
+      "BY_TRANSFER": "No channel: gets conversations by transfer",
+      "AGENT_BOT": "The \"{bot}\" bot is also on in this channel: both will answer. Turn the bot off in the inbox settings.",
+      "AGENT_BOT_WARNING": "In the \"{channel}\" inbox, the AI agent and the \"{bot}\" bot are both on, and both answer the customer. Turn the bot off in Settings › Inboxes › {channel} › Bot."
     },
     "TABS": {
       "identity": "Identity",
@@ -177,6 +179,13 @@
       "BOT_WARNING": "This channel also has the bot {name} linked: both would answer. Unlink it in Bot Configuration.",
       "SAVE": "Save",
       "SAVED": "Channel AI agent saved"
+    },
+    "PHOTO": {
+      "TITLE": "Photo on messages",
+      "CHOOSE": "Choose photo",
+      "REMOVE": "Remove",
+      "AFTER_SAVE": "Save the agent to choose its photo. Without one, the initial of its name shows.",
+      "ERROR": "Could not save the photo (use PNG, JPG, WEBP or GIF)"
     }
   }
 }

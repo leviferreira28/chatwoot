@@ -2,15 +2,21 @@
 # service, on behalf of the conversation contact, and records the protocol in the
 # conversation so the team can follow it. An agent who only wants to register a contact
 # opens it already closed. A pending ticket of the same type on the service stops a second
-# one from being opened.
+# one from being opened: an error, or with skip_pending a note in the conversation and no
+# ticket (closing a conversation, by an agent or an AI agent). Without a user (an AI agent)
+# the author_name signs it.
 class Hubsoft::OpenTicketService
   CLOSED_STATUS_PREFIXES = %w[resolvido finalizado fechado].freeze
   PENDING_LIMIT = 50
 
-  pattr_initialize [:client!, :user!, :conversation!, :service_id!, :description!, :ticket_type_id, :open_order, { closed: false }]
+  pattr_initialize [:client!, :conversation!, :service_id!, :description!, :user, :author_name, :ticket_type_id, :open_order,
+                    { closed: false, skip_pending: false }]
 
   def perform
-    ensure_no_pending_ticket!
+    pending = pending_of_type
+    return skipped(pending) if pending && skip_pending
+    raise Hubsoft::Client::Error, I18n.t('hubsoft.errors.pending_ticket', protocol: pending['protocolo']) if pending
+
     response = client.post('atendimento', payload)
     ticket = response['atendimento'] || {}
     message = response['msg'].presence || I18n.t('hubsoft.ticket.done', protocol: ticket['protocolo'])
@@ -32,7 +38,7 @@ class Hubsoft::OpenTicketService
   def closing_payload
     {
       id_atendimento_status: closed_status_id,
-      parametros_fechamento: { descricao_fechamento: I18n.t('hubsoft.ticket.closing_description', agent: user.available_name) }
+      parametros_fechamento: { descricao_fechamento: I18n.t('hubsoft.ticket.closing_description', agent: author) }
     }
   end
 
@@ -44,12 +50,26 @@ class Hubsoft::OpenTicketService
     status['id_atendimento_status']
   end
 
-  def ensure_no_pending_ticket!
+  # The pending ticket of the same type on the service, if any
+  def pending_of_type
     return if ticket_type_id.blank?
 
     type_name = ticket_type_name
-    pending = pending_tickets.find { |ticket| ticket['tipo_atendimento'].to_s.casecmp?(type_name.to_s) }
-    raise Hubsoft::Client::Error, I18n.t('hubsoft.errors.pending_ticket', protocol: pending['protocolo']) if pending && type_name
+    return if type_name.nil?
+
+    pending_tickets.find { |ticket| ticket['tipo_atendimento'].to_s.casecmp?(type_name.to_s) }
+  end
+
+  def skipped(pending)
+    conversation.messages.create!(
+      account_id: conversation.account_id, inbox_id: conversation.inbox_id, message_type: :activity,
+      content: I18n.t('hubsoft.ticket.activity_skipped', agent: author, protocol: pending['protocolo'], type: pending['tipo_atendimento'])
+    )
+    { message: I18n.t('hubsoft.ticket.skipped', protocol: pending['protocolo']), protocol: pending['protocolo'], skipped: true }
+  end
+
+  def author
+    author_name.presence || user.available_name
   end
 
   def ticket_type_name
@@ -71,7 +91,7 @@ class Hubsoft::OpenTicketService
   def record_activity(ticket)
     conversation.messages.create!(
       account_id: conversation.account_id, inbox_id: conversation.inbox_id, message_type: :activity,
-      content: I18n.t(activity_key, agent: user.available_name, protocol: ticket['protocolo'], type: ticket['tipo_atendimento'], service: service_id)
+      content: I18n.t(activity_key, agent: author, protocol: ticket['protocolo'], type: ticket['tipo_atendimento'], service: service_id)
     )
   end
 

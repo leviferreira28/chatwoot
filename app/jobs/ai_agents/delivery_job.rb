@@ -27,16 +27,30 @@ class AiAgents::DeliveryJob < ApplicationJob
     Redis::Alfred.delete(format(AiAgents::Delivery::SENDING_KEY, id: conversation.id))
     case after&.dig('action')
     when 'hand_to_team' then hand_to_team(conversation, after)
-    when 'resolve' then conversation.resolved!
+    when 'resolve' then resolve(conversation, after['ticket'])
     end
+  end
+
+  def self.resolve(conversation, ticket)
+    conversation.resolved!
+    AiAgents::ClosingTicketJob.perform_later(conversation.id, ticket) if ticket
   end
 
   def self.hand_to_team(conversation, after)
     conversation.add_labels([after['label']]) if after['label'].present?
     team = conversation.account.teams.find_by(id: after['team_id']) || conversation.team
-    conversation.update!(team: team, status: :open, priority: raised_priority(conversation.priority, after['priority']))
+    conversation.update!(team: team, status: :open, priority: raised_priority(conversation.priority, after['priority']),
+                         additional_attributes: with_handoff(conversation, after['handoff']), waiting_since: Time.current)
+    # The team's reports count from here (first response, reply time), not from the AI's part
+    conversation.dispatch_bot_handoff_event
     # A closed team: the customer learns now when it opens (sent once, also on team change)
     Teams::OutOfOfficeMessageService.new(conversation: conversation).perform
+  end
+
+  # The reason's HubSoft type and the summary, offered when an agent closes the conversation
+  def self.with_handoff(conversation, handoff)
+    attributes = conversation.additional_attributes || {}
+    handoff.present? ? attributes.merge('ai_handoff' => handoff) : attributes
   end
 
   # The handover never lowers a priority someone already set
@@ -77,6 +91,7 @@ class AiAgents::DeliveryJob < ApplicationJob
 
   def send_part(conversation, part)
     conversation.messages.create!(account: conversation.account, inbox: conversation.inbox, message_type: :outgoing, content: part['text'],
-                                  content_attributes: { 'ai_agent' => { 'id' => part['agent_id'], 'name' => part['agent_name'] } })
+                                  content_attributes: { 'ai_agent' => { 'id' => part['agent_id'], 'name' => part['agent_name'],
+                                                                        'avatar_url' => part['agent_avatar'] }.compact })
   end
 end

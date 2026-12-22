@@ -1164,6 +1164,8 @@ pt_BR:
       activity_with_order: '🎫 %{agent} abriu o atendimento %{protocol} (%{type}) com ordem de serviço no HubSoft para o serviço %{service}'
       activity_closed: '📝 %{agent} registrou o atendimento %{protocol} (%{type}) já fechado no HubSoft para o serviço %{service}'
       closing_description: 'Registrado e fechado pelo KzChat por %{agent}'
+      skipped: 'Já existe o atendimento nº %{protocol} pendente desse tipo; nenhum novo foi aberto'
+      activity_skipped: '📝 %{agent}: o HubSoft já tem o atendimento %{protocol} (%{type}) pendente desse tipo no serviço, então nenhum novo foi aberto'
   media_backup:
     errors:
       no_accounts: 'Marque ao menos um tenant ou escolha todos'
@@ -1310,6 +1312,13 @@ pt_BR:
       ai_failed: 'A IA não respondeu: %{error}'
       ai_format: 'A IA respondeu fora do formato; tente de novo'
   ai_agents:
+    ticket:
+      author: '%{agent} (agente de IA)'
+      description: 'Atendimento feito pelo agente de IA %{agent} no KzChat (conversa #%{conversation}). Motivo: %{reason}. Resumo: %{summary}'
+      failed: '⚠️ O atendimento encerrado pela IA não foi registrado no HubSoft: %{error}'
+      skipped:
+        no_service: 'ℹ️ O atendimento encerrado pela IA não foi registrado no HubSoft: nenhum contrato foi escolhido na conversa'
+        no_type: 'ℹ️ O atendimento encerrado pela IA não foi registrado no HubSoft: o motivo de atendimento não tem tipo de atendimento do HubSoft'
     prompt:
       internal_base: Base interna
       knowledge: Base de conhecimento
@@ -1323,6 +1332,11 @@ pt_BR:
       no_target: 'Pediu para transferir para "%{role}", mas não há agente ativo com essa função'
       transferred: '%{from} transferiu para %{to}: %{reason}'
       escalation_note: "🤖 %{agent} passou o atendimento para a equipe.\nMotivo: %{reason}\nResumo: %{details}"
+      escalation_contract: 'Contrato: %{contract}'
+      escalation_fields:
+        relato: 'Relato do cliente'
+        feito: 'Já feito'
+        sugestao: 'Pode ser feito'
       filter_handoff: 'Mensagem pega pelo filtro "%{pattern}": passa para um atendente.'
       reset_note: 'Memória da IA apagada nesta conversa (comando de teste).'
   knowledge_base:

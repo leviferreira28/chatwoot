@@ -221,6 +221,10 @@ Rails.application.routes.draw do
           end
           resources :ai_agent_filters, only: [:index, :create, :update, :destroy]
           resources :ai_agents, only: [:index, :create, :update, :destroy] do
+            member do
+              post :avatar
+              delete :avatar, action: :destroy_avatar
+            end
             collection do
               get :templates
               post :preview

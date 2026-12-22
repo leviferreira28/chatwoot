@@ -103,6 +103,9 @@ RSpec.describe AiAgents::Turn do
     expect(conversation.label_list).to include('sem_conexao')
     expect(conversation.messages.where(private: true).last.content).to include('Katia', 'sem_conexao', 'sem sinal após reinício')
     expect(saved_session.active).to be(false)
+    # Reports: the AI's reply is a bot reply, and the team's waiting starts at the handover
+    expect(conversation.messages.outgoing.where(private: false).last).to be_bot_response
+    expect(conversation.waiting_since).to be_within(1.minute).of(Time.current)
   end
 
   it "gives the conversation the reason's priority, urgent after a critical diagnosis, and never lowers it" do
@@ -120,14 +123,19 @@ RSpec.describe AiAgents::Turn do
   end
 
   it 'hands over to the team when the escalar tool was called, even if the reply came with another action' do
-    tool_call = { output: [{ type: 'function_call', call_id: 'c1', name: 'escalar', arguments: { resumo: 'planos sem dados' }.to_json }] }
+    arguments = { resumo: 'planos sem dados', relato: 'quer o plano de 600', feito: 'base consultada', sugestao: 'passar os valores' }
+    tool_call = { output: [{ type: 'function_call', call_id: 'c1', name: 'escalar', arguments: arguments.to_json }] }
     stub_request(:post, openai).to_return({ status: 200, headers: json, body: tool_call.to_json },
                                           answer_with(acao: 'responder', resposta: 'Vou confirmar com nossa equipe especializada.'))
 
     run_turn
 
     expect(saved_session.active).to be(false)
-    expect(conversation.messages.where(private: true).last.content).to include('planos sem dados')
+    labels = %w[relato feito sugestao].index_with { |field| I18n.t("ai_agents.engine.escalation_fields.#{field}") }
+    expect(conversation.messages.where(private: true).last.content)
+      .to include('planos sem dados', "#{labels['relato']}: quer o plano de 600", "#{labels['feito']}: base consultada",
+                  "#{labels['sugestao']}: passar os valores")
+    expect(conversation.reload.additional_attributes['ai_handoff']['summary']).to include('planos sem dados')
   end
 
   it "sends the team's out-of-office message when it escalates to a closed team" do

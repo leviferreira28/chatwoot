@@ -15,6 +15,26 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "NOVIDADES_TABS": {
+        "TITLE": "Novidades separadas em abas",
+        "TEXT": "A página Novidades agora tem duas abas, Novidades e Correções, com a quantidade de itens novos em cada uma. Dentro de cada aba dá para ver por atualização ou por função."
+      },
+      "AI_AGENT_PHOTO": {
+        "TITLE": "Nome e foto do agente de IA nas mensagens",
+        "TEXT": "As mensagens enviadas pelos agentes de IA mostram o nome e a foto do agente, com um selo IA, no lugar do avatar genérico. A foto é escolhida em Agentes, na etapa Identidade; sem foto, aparece a inicial do nome. Ao passar o mouse, aparece \"Enviado por Katia (agente de IA)\"."
+      },
+      "AI_REPORTS_SEPARATED": {
+        "TITLE": "A IA não pesa mais no tempo de resposta dos atendentes",
+        "TEXT": "As respostas dos agentes de IA passam a contar como respostas de robô nos relatórios. Quando a IA passa a conversa para o time, o tempo de primeira resposta e o tempo de resposta do atendente começam a contar a partir da passagem, e não do início da conversa com a IA."
+      },
+      "AI_AGENT_BOT_WARNING": {
+        "TITLE": "Aviso de robô antigo junto com agente de IA",
+        "TEXT": "A tela Agentes avisa quando uma caixa tem um agente de IA e um robô (Agent Bot) ligados juntos, porque os dois respondem o cliente. O aviso também aparece na etapa de canais de cada agente."
+      },
+      "HUBSOFT_TICKET_ON_CLOSE": {
+        "TITLE": "Registro no HubSoft ao encerrar",
+        "TEXT": "Ao encerrar uma conversa, o atendente vê \"Registrar no HubSoft\": o atendimento abre já fechado no serviço escolhido, com o tipo e um resumo. Quando a IA passou a conversa, o tipo e o resumo vêm sugeridos por ela. Em Fluxo de conversas dá para tornar o registro obrigatório. Se já houver um atendimento pendente do mesmo tipo no serviço, nenhum novo é aberto. Quando um agente de IA encerra o atendimento, ele mesmo registra no HubSoft, já fechado e com o resumo. Quando passa para o time, não abre atendimento: deixa a nota com o relato do cliente, o que já foi feito, o que pode ser feito e o contrato."
+      },
       "GREETING_ON_TAKE": {
         "TITLE": "Saudação na caixa de resposta ao assumir",
         "TEXT": "Em Mensagens padrão, uma nova opção deixa a saudação pronta na caixa de resposta quando o atendente assume um atendimento da Espera ou da Automação. Ela não sai sozinha: o atendente confere e envia. Se já houver um rascunho, ele é mantido. Em \"Iniciar atendimento\" a saudação continua saindo na hora."

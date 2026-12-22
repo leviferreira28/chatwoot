@@ -22,6 +22,18 @@ RSpec.describe 'AI agents API', type: :request do
     expect(account.ai_agents.count).to eq(0)
   end
 
+  it "saves and removes the agent's photo for its messages" do
+    agent = account.ai_agents.create!(name: 'Katia', role: 'triagem')
+    photo = Rack::Test::UploadedFile.new(Rails.root.join('spec/assets/avatar.png'), 'image/png')
+
+    post "#{url}/#{agent.id}/avatar", params: { avatar: photo }, headers: admin.create_new_auth_token
+    expect(response.parsed_body['avatar_url']).to be_present
+    expect(agent.reload.avatar).to be_attached
+
+    delete "#{url}/#{agent.id}/avatar", headers: admin.create_new_auth_token, as: :json
+    expect(agent.reload.avatar).not_to be_attached
+  end
+
   it 'previews the prompt of the form as it is, without saving' do
     post "#{url}/preview", params: { ai_agent: { name: 'Julia', role: 'comercial', prompt: 'Você vende planos.' } },
                            headers: admin.create_new_auth_token, as: :json
@@ -74,6 +86,15 @@ RSpec.describe 'AI agents API', type: :request do
     patch "#{url}/channels", params: { channels: [{ inbox_id: inbox.id, ai_agent_id: nil }] },
                              headers: admin.create_new_auth_token, as: :json
     expect(inbox.reload.ai_agent_inbox).to be_nil
+  end
+
+  it 'says which channels also have an Agent Bot on' do
+    bot = create(:agent_bot, account: account, name: 'Robô antigo')
+    create(:agent_bot_inbox, agent_bot: bot, inbox: inbox, account: account)
+
+    get url, headers: admin.create_new_auth_token, as: :json
+
+    expect(response.parsed_body['channels']).to include(a_hash_including('inbox_id' => inbox.id, 'agent_bot' => 'Robô antigo'))
   end
 
   it 'lists the ready-made agents' do

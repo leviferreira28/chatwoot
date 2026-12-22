@@ -30,4 +30,12 @@ class AiAgentPolicy < ApplicationPolicy
   def channels_update?
     @account_user.administrator?
   end
+
+  def avatar?
+    @account_user.administrator?
+  end
+
+  def destroy_avatar?
+    @account_user.administrator?
+  end
 end

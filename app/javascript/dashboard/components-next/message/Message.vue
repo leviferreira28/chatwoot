@@ -574,6 +574,12 @@ const avatarInfo = computed(() => {
     };
   }
 
+  // An AI agent's message (KzNet): its name and photo, the initial without one
+  const aiAgent = props.contentAttributes?.aiAgent;
+  if (aiAgent?.name) {
+    return { name: aiAgent.name, src: aiAgent.avatarUrl || '' };
+  }
+
   // If no sender, check for Slack (or other integration) sender info
   if (!props.sender) {
     const { senderName, senderAvatarUrl } = props.additionalAttributes || {};
@@ -606,6 +612,11 @@ const avatarTooltip = computed(() => {
     return replaceInstallationName(t('CONVERSATION.NATIVE_APP_ADVISORY'));
   }
   if (avatarInfo.value.name === '') return '';
+  if (props.contentAttributes?.aiAgent?.name) {
+    return t('CONVERSATION.SENT_BY_AI_AGENT', {
+      name: props.contentAttributes.aiAgent.name,
+    });
+  }
   return `${t('CONVERSATION.SENT_BY')} ${avatarInfo.value.name}`;
 });
 
@@ -673,7 +684,15 @@ provideMessageContext({
         v-tooltip.left-end="avatarTooltip"
         class="[grid-area:avatar] flex items-end"
       >
-        <Avatar v-bind="avatarInfo" :size="24" />
+        <span class="relative inline-flex">
+          <Avatar v-bind="avatarInfo" :size="24" />
+          <span
+            v-if="contentAttributes?.aiAgent?.name"
+            class="absolute -bottom-1 -end-1 px-0.5 rounded bg-n-iris-9 text-white text-xxs leading-3 font-semibold"
+          >
+            {{ $t('CONVERSATION.AI_BADGE') }}
+          </span>
+        </span>
       </div>
       <div
         class="[grid-area:bubble] flex min-w-0"

@@ -481,7 +481,9 @@
       "BY_CONTACT": "Apagada pelo cliente no WhatsApp",
       "BY_AGENT": "Apagada por {name}"
     },
-    "AI_MEDIA_DESCRIPTION": "Análise da IA"
+    "AI_MEDIA_DESCRIPTION": "Análise da IA",
+    "SENT_BY_AI_AGENT": "Enviado por {name} (agente de IA)",
+    "AI_BADGE": "IA"
   },
   "EMAIL_TRANSCRIPT": {
     "TITLE": "Enviar transcrição de conversa",

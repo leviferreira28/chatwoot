@@ -453,8 +453,9 @@ class Message < ApplicationRecord
   end
 
   def bot_response?
-    # Check if this is a response from AgentBot or Captain::Assistant
-    outgoing? && sender_type.in?(BOT_SENDER_TYPES)
+    # Check if this is a response from AgentBot or Captain::Assistant, or from a KzChat AI
+    # agent (no sender, the agent in content_attributes): none of them is a person's reply
+    outgoing? && (sender_type.in?(BOT_SENDER_TYPES) || content_attributes['ai_agent'].present?)
   end
 
   def dispatch_create_events

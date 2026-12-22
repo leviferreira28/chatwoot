@@ -21,12 +21,12 @@ class AiAgents::Delivery
     result = AiAgents::ReplyFormatter.perform(text)
     return false if result.too_many
 
-    result.parts.each { |part| @parts << { 'text' => part, 'agent_id' => agent.id, 'agent_name' => agent.name } }
+    result.parts.each { |part| @parts << { 'text' => part }.merge(sender(agent)) }
     true
   end
 
   def add_instability(agent)
-    @parts << { 'text' => INSTABILITY_REPLY, 'agent_id' => agent.id, 'agent_name' => agent.name }
+    @parts << { 'text' => INSTABILITY_REPLY }.merge(sender(agent))
   end
 
   # { 'action' => 'hand_to_team', 'team_id' =>, 'label' =>, 'priority' => } or { 'action' => 'resolve' }
@@ -45,5 +45,12 @@ class AiAgents::Delivery
 
   def self.sending?(conversation)
     Redis::Alfred.exists?(format(SENDING_KEY, id: conversation.id))
+  end
+
+  private
+
+  # Who the balloon shows as its sender in the conversation (name and photo)
+  def sender(agent)
+    { 'agent_id' => agent.id, 'agent_name' => agent.name, 'agent_avatar' => agent.avatar_url.presence }.compact
   end
 end

@@ -77,8 +77,7 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
     result = Hubsoft::OpenTicketService.new(
       client: client, user: Current.user, conversation: @conversation, service_id: params.require(:service_id).to_i,
       ticket_type_id: params[:ticket_type_id].presence&.to_i, description: params.require(:description),
-      open_order: ActiveModel::Type::Boolean.new.cast(params[:open_order]) || false,
-      closed: ActiveModel::Type::Boolean.new.cast(params[:closed]) || false
+      open_order: flag(:open_order), closed: flag(:closed), skip_pending: flag(:skip_pending)
     ).perform
     render json: result
   end
@@ -88,6 +87,10 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
   end
 
   private
+
+  def flag(name)
+    ActiveModel::Type::Boolean.new.cast(params[name]) || false
+  end
 
   def fetch_setting
     @setting = Current.account.hubsoft_setting

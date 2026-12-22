@@ -682,5 +682,20 @@
     "CLOSE": "Close",
     "ALERT_TITLE": "Appointment at {time}",
     "MORE_ALERTS": "+{count} appointments"
+  },
+  "HUBSOFT_TICKET_ON_CLOSE": {
+    "TITLE": "HubSoft record on close",
+    "NOTE": "When closing a conversation, the agent is offered to open the HubSoft ticket already closed, with the type and a summary. If the service already has a pending ticket of the same type, no new one is opened. Conversations closed by AI agents are registered by themselves.",
+    "REQUIRED": "Required: agents close only after registering it in HubSoft",
+    "SAVED": "Setting saved",
+    "ERROR": "Could not save"
+  },
+  "HUBSOFT_CLOSE_TICKET": {
+    "TITLE": "Register in HubSoft",
+    "HELP": "Opens the HubSoft ticket already closed, on the service chosen in the Customer tab, with the type and summary below. If the service already has a pending ticket of the same type, no new one is opened. When the AI handed the conversation over, it suggests the type and summary.",
+    "NO_SERVICE": "Pick the customer's service in the Customer tab to register.",
+    "TYPE": "Ticket type",
+    "DESCRIPTION": "Summary: what the customer asked and what was done",
+    "ERROR": "Could not register in HubSoft; the conversation stays open"
   }
 }

@@ -18,10 +18,11 @@ module AccountKznet
     # whether typed WhatsApp numbers drop the mobile ninth digit (Whatsapp::PhoneFormat), the
     # standard greeting (offered to the agent who takes a conversation; greeting_on_take leaves
     # it in the reply box when taking from Espera or Automação) and closing messages,
-    # the store addresses agents send as a location, and the close modes agents may use
+    # the store addresses agents send as a location, the close modes agents may use and whether
+    # closing requires registering the conversation in HubSoft (otherwise only offered)
     store_accessor :settings, :agents_hand_to_bot, :auto_national_holidays, :national_holidays_years,
                    :whatsapp_strip_ninth_digit, :greeting_message, :greeting_on_take, :closing_message, :store_locations,
-                   :agent_close_modes
+                   :agent_close_modes, :hubsoft_ticket_required
     # Carteirização: for how many days a customer kept by an agent goes back to them, and
     # whether agents (not only administrators) may keep customers
     store_accessor :settings, :loyalty_days, :agents_mark_loyalty
