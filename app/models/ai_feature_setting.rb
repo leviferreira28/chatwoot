@@ -80,7 +80,7 @@ class AiFeatureSetting < ApplicationRecord
   # the administrators and runs it again with the reserve. The reserve's failure is raised.
   # usable: only the credentials that can do this job (e.g. media analysis of a video); none, nil
   def with_reserve(*errors, usable: nil)
-    tries = usable ? attempts.select { |attempt_credential, _model| usable.call(attempt_credential) } : attempts
+    tries = usable_attempts(usable)
     return if tries.empty?
 
     tries.each_with_index do |(attempt_credential, attempt_model), index|
@@ -92,6 +92,12 @@ class AiFeatureSetting < ApplicationRecord
   end
 
   private
+
+  def usable_attempts(usable)
+    return attempts unless usable
+
+    attempts.select { |attempt_credential, _model| usable.call(attempt_credential) }
+  end
 
   def fallback_available
     return if settings.dig('fallback', 'credential_id').blank?

@@ -9,8 +9,12 @@ class MediaAnalysis::OpenaiClient
   pattr_initialize [:credential!, :model!]
 
   def describe(data, mime_type, prompt)
-    response = HTTParty.post("#{credential.endpoint}/chat/completions", headers: headers, body: body(data, mime_type, prompt).to_json,
-                                                                         timeout: TIMEOUT)
+    response = HTTParty.post(
+      "#{credential.endpoint}/chat/completions",
+      headers: headers,
+      body: body(data, mime_type, prompt).to_json,
+      timeout: TIMEOUT
+    )
     raise Error, "#{response.code}: #{response.parsed_response.to_s.first(300)}" unless response.success?
 
     response.parsed_response.dig('choices', 0, 'message', 'content').to_s
