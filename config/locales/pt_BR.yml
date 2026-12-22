@@ -1323,6 +1323,7 @@ pt_BR:
       transport: 'O canal %{channel} é usado como transporte do canal %{hybrid} (modo híbrido) e não pode ter agente de IA. Ligue a IA no canal %{hybrid}.'
       transport_with_agent: 'O canal %{channel} tem um agente de IA ligado. Desligue a IA nele antes de usá-lo como transporte.'
     ticket:
+      origin: 'Atendimento feito pelo agente de IA %{agent} no KzChat (conversa #%{conversation}). Motivo: %{reason}.'
       author: '%{agent} (agente de IA)'
       description: 'Atendimento feito pelo agente de IA %{agent} no KzChat (conversa #%{conversation}). Motivo: %{reason}. Resumo: %{summary}'
       failed: '⚠️ O atendimento encerrado pela IA não foi registrado no HubSoft: %{error}'

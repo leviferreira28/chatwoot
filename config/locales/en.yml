@@ -1225,6 +1225,7 @@ en:
       transport: 'Channel %{channel} is the transport of channel %{hybrid} (hybrid mode) and cannot have an AI agent. Turn the AI on in channel %{hybrid}.'
       transport_with_agent: 'Channel %{channel} has an AI agent on. Turn the AI off there before using it as a transport.'
     ticket:
+      origin: 'Handled by AI agent %{agent} in KzChat (conversation #%{conversation}). Reason: %{reason}.'
       author: '%{agent} (AI agent)'
       description: 'Handled by AI agent %{agent} in KzChat (conversation #%{conversation}). Reason: %{reason}. Summary: %{summary}'
       failed: '⚠️ The conversation the AI closed was not registered in HubSoft: %{error}'
