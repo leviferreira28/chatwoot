@@ -20,6 +20,13 @@ RSpec.describe AiAgents::Decision do
       .to have_attributes(action: 'encerrar', reply: 'Tchau')
   end
 
+  it "reads the record's opening and closing the agent writes when closing" do
+    decision = described_class.parse('{"acao":"encerrar","resposta":"Até logo","registro_abertura":" Pediu a 2ª via. ",' \
+                                     '"registro_fechamento":"Fatura enviada; resolvido."}')
+
+    expect(decision).to have_attributes(record_opening: 'Pediu a 2ª via.', record_closing: 'Fatura enviada; resolvido.')
+  end
+
   it 'sends plain text as it is, decoding a JSON-encoded string' do
     expect(described_class.parse('Olá! Como posso ajudar?')).to have_attributes(action: 'responder', reply: 'Olá! Como posso ajudar?')
     expect(described_class.parse('"Boa tarde!\n\nSobre planos..."').reply).to eq("Boa tarde!\n\nSobre planos...")

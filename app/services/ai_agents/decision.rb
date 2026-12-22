@@ -12,6 +12,8 @@ class AiAgents::Decision
   DEFAULT_REPLY = 'Certo. Pode me explicar melhor como posso ajudar?'.freeze
 
   attr_reader :action, :reply, :new_agent, :reason, :service_reason, :json_count
+  # Only on "encerrar": the HubSoft record's opening and closing, written by the agent itself
+  attr_reader :record_opening, :record_closing
 
   def self.parse(text)
     objects = AiAgents::Decision::JsonScanner.new(text.to_s).objects
@@ -47,6 +49,8 @@ class AiAgents::Decision
     @new_agent = fields['novo_agente'].to_s.strip.downcase
     @reason = fields['motivo'].to_s.strip.presence || 'fluxo_ativo'
     @service_reason = fields['motivo_atendimento'].to_s.strip
+    @record_opening = fields['registro_abertura'].to_s.strip
+    @record_closing = fields['registro_fechamento'].to_s.strip
     @json_count = json_count
   end
 

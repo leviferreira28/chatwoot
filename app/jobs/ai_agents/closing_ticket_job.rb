@@ -1,7 +1,8 @@
 # Registers in HubSoft, already closed, the conversation an AI agent closed
 # (AiAgents::ClosingTicket), split as the close dialog does: the opening description with the
-# customer's report, the closing one with what was done and the solution (Hubsoft::TicketSummary).
-# Without the Assistant's AI, the agent's own summary is the opening. A pending atendimento of
+# customer's report, the closing one with what was done and the solution, as the agent wrote
+# them or, if it did not, as the Assistant's AI writes them (Hubsoft::TicketSummary). Without
+# either, the agent's one-line summary is the opening. A pending atendimento of
 # the same type is kept instead of a new one; whatever stops the registration shows as a note.
 class AiAgents::ClosingTicketJob < ApplicationJob
   queue_as :default
@@ -27,13 +28,21 @@ class AiAgents::ClosingTicketJob < ApplicationJob
     ).perform
   end
 
+  # The agent's own opening and closing first (it knows what its tools found), then the
+  # Assistant's AI, then the agent's one-line summary as the opening
   def split_record(conversation, ticket)
+    return [opening_with_origin(ticket, ticket['opening']), ticket['closing']] if ticket['opening'].present? && ticket['closing'].present?
+
     record = Hubsoft::TicketSummary.new(conversation: conversation).perform
     return [ticket['description'], nil] if record[:opening].blank? || record[:closing].blank?
 
-    [[ticket['origin'], record[:opening]].compact_blank.join("\n"), record[:closing]]
+    [opening_with_origin(ticket, record[:opening]), record[:closing]]
   rescue Hubsoft::TicketSummary::Error
     [ticket['description'], nil]
+  end
+
+  def opening_with_origin(ticket, opening)
+    [ticket['origin'], opening].compact_blank.join("\n")
   end
 
   def note(conversation, content)

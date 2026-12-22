@@ -87,7 +87,8 @@ class AiAgents::Actions
     return nil unless say(decision.reply)
 
     ticket = AiAgents::ClosingTicket.new(conversation: conversation, state: session.state, agent: agent, service_reason: reason,
-                                         summary: decision.reason).payload
+                                         summary: decision.reason, opening: decision.record_opening,
+                                         closing: decision.record_closing).payload
     delivery.after_last({ 'action' => 'resolve', 'ticket' => ticket }.compact)
     nil
   end
