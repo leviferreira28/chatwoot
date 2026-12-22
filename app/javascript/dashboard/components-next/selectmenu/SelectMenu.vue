@@ -30,6 +30,10 @@ const isOpen = ref(false);
 
 const labelValue = computed(() => props.label);
 
+// A text too long for its button shows whole on hover (KzNet)
+const LONG_LABEL = 22;
+const hoverText = text => (text && text.length > LONG_LABEL ? text : '');
+
 const toggleMenu = () => {
   isOpen.value = !isOpen.value;
 };
@@ -51,6 +55,7 @@ const handleSelect = value => {
       trailing-icon
       color="slate"
       variant="faded"
+      v-tooltip.top="hoverText(labelValue)"
       class="!w-fit max-w-40"
       :class="{ 'dark:!bg-n-alpha-2 !bg-n-slate-9/20': isOpen }"
       :label="labelValue"
@@ -71,6 +76,7 @@ const handleSelect = value => {
       <Button
         v-for="option in options"
         :key="option.value"
+        v-tooltip.left="hoverText(option.label)"
         :label="option.label"
         :icon="option.value === modelValue ? 'i-lucide-check' : ''"
         size="sm"
