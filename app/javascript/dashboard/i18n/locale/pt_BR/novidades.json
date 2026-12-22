@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "QR_INBOX_NO_API_WEBHOOK": {
+        "TITLE": "Caixas não oficiais sem o webhook da API",
+        "TEXT": "Nas caixas de WhatsApp não oficial (Evo Go, Evo API e Zapo), a URL do webhook e o segredo saíram das configurações da caixa: elas enviam e recebem pela própria conexão do QR code, configurada sozinha. Se havia algo salvo (como o texto \"null\"), é apagado ao salvar as configurações, e o KzChat não envia mais nada para esse endereço. Para um sistema externo como o n8n receber eventos, use Configurações › Integrações › Webhooks."
+      },
       "AI_PROMPTS_BY_INTENT": {
         "TITLE": "Modelos da Katia e do Comercial por intenção",
         "TEXT": "Nos modelos prontos da Katia (triagem) e do agente Comercial, as frases prontas viraram a descrição do que dizer ou perguntar, para as respostas soarem naturais e não repetidas: avisos ao escalar (uma regra só, podendo citar o assunto), respostas simples de fatura, carnê, comprovante, bloqueio e desbloqueio, saudações e perguntas do Comercial. Continuam literais as listas e cards (cadastro, contrato, faturas, planos), os links do app, os pedidos de dados, a saudação e as transferências da Katia e o aviso de \"Sem CPF/CNPJ\". As regras de quando escalar, os gates e a ordem das perguntas não mudaram. Para aplicar, recrie a Katia e o Comercial em Modelos prontos."

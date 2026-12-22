@@ -143,9 +143,12 @@ class WebhookListener < BaseListener
     end
   end
 
+  # KzNet: an unofficial WhatsApp inbox (QR session) sends and receives through its own
+  # connection; its API webhook is not used (an external system subscribes to the account
+  # webhooks instead)
   def deliver_api_inbox_webhooks(payload, inbox)
     return unless inbox.channel_type == 'Channel::Api'
-    return if inbox.channel.webhook_url.blank?
+    return if inbox.channel.webhook_url.blank? || inbox.whatsapp_qr_connection.present?
 
     WebhookJob.perform_later(inbox.channel.webhook_url, payload, :api_inbox_webhook,
                              secret: inbox.channel.secret, delivery_id: SecureRandom.uuid)

@@ -12,6 +12,12 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'QR_INBOX_NO_API_WEBHOOK',
+    area: 'WHATSAPP',
+    date: '2026-12-22',
+    kind: 'fix',
+  },
   { key: 'AI_PROMPTS_BY_INTENT', area: 'AI', date: '2026-12-22' },
   {
     key: 'EDIT_DESCRIPTION_CLOSING',

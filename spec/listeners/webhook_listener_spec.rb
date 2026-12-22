@@ -108,6 +108,20 @@ describe WebhookListener do
         listener.message_created(api_event)
       end
 
+      context 'with an unofficial WhatsApp inbox' do
+        include_context 'with WhatsApp QR encryption'
+
+        it 'does not trigger its API webhook, even with a URL saved' do
+          channel_api = create(:channel_api, webhook_url: 'https://example.com/hook', account: account)
+          create(:whatsapp_qr_connection, inbox: channel_api.inbox)
+          api_conversation = create(:conversation, account: account, inbox: channel_api.inbox, assignee: user)
+          api_message = create(:message, message_type: 'outgoing', account: account, inbox: channel_api.inbox, conversation: api_conversation)
+          api_event = Events::Base.new(event_name, Time.zone.now, message: api_message)
+          expect(WebhookJob).not_to receive(:perform_later)
+          listener.message_created(api_event)
+        end
+      end
+
       it 'does not trigger webhook if webhook_url is not present' do
         channel_api = create(:channel_api, webhook_url: nil, account: account)
         api_inbox = channel_api.inbox

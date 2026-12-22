@@ -759,7 +759,8 @@ export default {
           channel: {
             widget_color: this.inbox.widget_color,
             website_url: this.channelWebsiteUrl,
-            webhook_url: this.webhookUrl,
+            // KzNet: an unofficial WhatsApp inbox has no API webhook (cleared on save)
+            webhook_url: this.inbox.whatsapp_qr_provider ? '' : this.webhookUrl,
             welcome_title: this.channelWelcomeTitle || '',
             welcome_tagline: this.channelWelcomeTagline || '',
             selectedFeatureFlags: this.selectedFeatureFlags,
@@ -1019,7 +1020,7 @@ export default {
               />
             </SettingsFieldSection>
             <SettingsFieldSection
-              v-if="isAPIInbox"
+              v-if="isAPIInbox && !inbox.whatsapp_qr_provider"
               :label="
                 $t('INBOX_MGMT.ADD.WEBSITE_CHANNEL.CHANNEL_WEBHOOK_URL.LABEL')
               "
@@ -1045,7 +1046,7 @@ export default {
             </SettingsFieldSection>
 
             <SettingsFieldSection
-              v-if="isAPIInbox && inbox.secret"
+              v-if="isAPIInbox && inbox.secret && !inbox.whatsapp_qr_provider"
               :label="
                 $t(
                   'INBOX_MGMT.ADD.WEBSITE_CHANNEL.CHANNEL_WEBHOOK_SECRET.LABEL'
@@ -1482,7 +1483,9 @@ export default {
               <NextButton
                 v-if="isAPIInbox"
                 type="submit"
-                :disabled="v$.webhookUrl.$invalid"
+                :disabled="
+                  !inbox.whatsapp_qr_provider && v$.webhookUrl.$invalid
+                "
                 :label="$t('INBOX_MGMT.SETTINGS_POPUP.UPDATE')"
                 :is-loading="uiFlags.isUpdating"
                 @click="updateInbox"

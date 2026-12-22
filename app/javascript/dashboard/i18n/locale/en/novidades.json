@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "QR_INBOX_NO_API_WEBHOOK": {
+        "TITLE": "Unofficial inboxes without the API webhook",
+        "TEXT": "On unofficial WhatsApp inboxes (Evo Go, Evo API and Zapo), the webhook URL and secret left the inbox settings: they send and receive through their own QR connection, set up automatically. Anything saved there (such as the text \"null\") is cleared when saving the settings, and KzChat no longer sends anything to that address. For an external system like n8n to receive events, use Settings › Integrations › Webhooks."
+      },
       "AI_PROMPTS_BY_INTENT": {
         "TITLE": "Katia and Sales templates by intent",
         "TEXT": "In Katia's (triage) and the Sales agent's ready-made templates, fixed sentences became a description of what to say or ask, so replies sound natural and not repeated: escalation notices (one rule, which may cite the subject), simple replies on invoices, booklet, receipts, blocking and unblocking, and the Sales greetings and questions. Lists and cards (record, contract, invoices, plans), app links, data requests, Katia's greeting and transfers and the \"No CPF/CNPJ\" notice stay literal. When to escalate, the gates and the order of questions did not change. To apply it, recreate Katia and Sales from the templates."
