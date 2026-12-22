@@ -696,6 +696,9 @@
     "NO_SERVICE": "Escolha o serviço do cliente na aba Cliente para registrar.",
     "TYPE": "Tipo de atendimento",
     "DESCRIPTION": "Resumo do atendimento: o que o cliente pediu e o que foi feito",
-    "ERROR": "Não foi possível registrar no HubSoft; a conversa continua aberta"
+    "ERROR": "Não foi possível registrar no HubSoft; a conversa continua aberta",
+    "SUMMARY": "Gerar resumo com IA",
+    "SUMMARY_HELP": "Escreve um resumo novo da conversa inteira (o que o cliente pediu, o que a IA e você fizeram e como terminou), no lugar do texto acima. Dá para editar antes de encerrar.",
+    "SUMMARY_ERROR": "Não foi possível gerar o resumo"
   }
 }

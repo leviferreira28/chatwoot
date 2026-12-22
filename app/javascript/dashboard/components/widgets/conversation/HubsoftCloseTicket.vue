@@ -3,6 +3,8 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import HubsoftAPI from 'dashboard/api/hubsoft';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
+import Button from 'dashboard/components-next/button/Button.vue';
+import { useAlert } from 'dashboard/composables';
 import { SELECTED_SERVICE_ATTRIBUTE } from 'dashboard/helper/hubsoft';
 
 // The "Registrar no HubSoft" part of closing a conversation: the atendimento opens already
@@ -20,6 +22,23 @@ const enabled = ref(true);
 const ticketTypeId = ref('');
 const description = ref('');
 const ticketTypes = ref([]);
+const isSummarizing = ref(false);
+
+// A new description by the AI, from the whole conversation: the AI agent's part and the
+// agent's, so the record covers everything
+const summarize = async () => {
+  isSummarizing.value = true;
+  try {
+    const { data } = await HubsoftAPI.ticketSummary(props.conversation.id);
+    description.value = data.summary;
+  } catch (error) {
+    useAlert(
+      error?.response?.data?.error || t('HUBSOFT_CLOSE_TICKET.SUMMARY_ERROR')
+    );
+  } finally {
+    isSummarizing.value = false;
+  }
+};
 
 const serviceId = computed(
   () => props.conversation?.custom_attributes?.[SELECTED_SERVICE_ATTRIBUTE]
@@ -94,9 +113,20 @@ defineExpose({ isComplete, register });
         </select>
         <textarea
           v-model="description"
-          rows="3"
+          rows="4"
           class="!mb-0"
           :placeholder="t('HUBSOFT_CLOSE_TICKET.DESCRIPTION')"
+        />
+        <Button
+          v-tooltip.top="$t('HUBSOFT_CLOSE_TICKET.SUMMARY_HELP')"
+          :label="$t('HUBSOFT_CLOSE_TICKET.SUMMARY')"
+          icon="i-lucide-sparkles"
+          slate
+          faded
+          xs
+          class="self-start"
+          :is-loading="isSummarizing"
+          @click="summarize"
         />
       </template>
     </template>

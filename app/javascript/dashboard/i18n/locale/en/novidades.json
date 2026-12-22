@@ -37,7 +37,7 @@
       },
       "HUBSOFT_TICKET_ON_CLOSE": {
         "TITLE": "HubSoft record on close",
-        "TEXT": "When closing a conversation, the agent sees \"Register in HubSoft\": the ticket opens already closed on the chosen service, with the type and a summary. When the AI handed the conversation over, it suggests the type and summary. Conversation workflow can make it required. If the service already has a pending ticket of the same type, no new one is opened. When an AI agent closes a conversation, it registers it in HubSoft itself, already closed and with the summary. When it hands over to the team, it opens no ticket: it leaves the note with the customer's report, what was done, what can be done and the contract."
+        "TEXT": "When closing a conversation, the agent sees \"Register in HubSoft\": the ticket opens already closed on the chosen service, with the type and a summary. When the AI handed the conversation over, it suggests the type and summary. Conversation workflow can make it required. If the service already has a pending ticket of the same type, no new one is opened. When an AI agent closes a conversation, it registers it in HubSoft itself, already closed and with the summary. When it hands over to the team, it opens no ticket: it leaves the note with the customer's report, what was done, what can be done and the contract. In the close record, the \"Write summary with AI\" button writes a new description of the whole conversation, joining what the AI and the agent did (it uses the Assistant's AI key)."
       },
       "GREETING_ON_TAKE": {
         "TITLE": "Greeting in the reply box on take",

@@ -696,6 +696,9 @@
     "NO_SERVICE": "Pick the customer's service in the Customer tab to register.",
     "TYPE": "Ticket type",
     "DESCRIPTION": "Summary: what the customer asked and what was done",
-    "ERROR": "Could not register in HubSoft; the conversation stays open"
+    "ERROR": "Could not register in HubSoft; the conversation stays open",
+    "SUMMARY": "Write summary with AI",
+    "SUMMARY_HELP": "Writes a new summary of the whole conversation (what the customer asked, what the AI and you did and how it ended), replacing the text above. You can edit it before closing.",
+    "SUMMARY_ERROR": "Could not write the summary"
   }
 }

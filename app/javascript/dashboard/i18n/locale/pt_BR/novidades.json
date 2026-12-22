@@ -37,7 +37,7 @@
       },
       "HUBSOFT_TICKET_ON_CLOSE": {
         "TITLE": "Registro no HubSoft ao encerrar",
-        "TEXT": "Ao encerrar uma conversa, o atendente vê \"Registrar no HubSoft\": o atendimento abre já fechado no serviço escolhido, com o tipo e um resumo. Quando a IA passou a conversa, o tipo e o resumo vêm sugeridos por ela. Em Fluxo de conversas dá para tornar o registro obrigatório. Se já houver um atendimento pendente do mesmo tipo no serviço, nenhum novo é aberto. Quando um agente de IA encerra o atendimento, ele mesmo registra no HubSoft, já fechado e com o resumo. Quando passa para o time, não abre atendimento: deixa a nota com o relato do cliente, o que já foi feito, o que pode ser feito e o contrato."
+        "TEXT": "Ao encerrar uma conversa, o atendente vê \"Registrar no HubSoft\": o atendimento abre já fechado no serviço escolhido, com o tipo e um resumo. Quando a IA passou a conversa, o tipo e o resumo vêm sugeridos por ela. Em Fluxo de conversas dá para tornar o registro obrigatório. Se já houver um atendimento pendente do mesmo tipo no serviço, nenhum novo é aberto. Quando um agente de IA encerra o atendimento, ele mesmo registra no HubSoft, já fechado e com o resumo. Quando passa para o time, não abre atendimento: deixa a nota com o relato do cliente, o que já foi feito, o que pode ser feito e o contrato. No registro ao encerrar, o botão \"Gerar resumo com IA\" escreve uma descrição nova da conversa inteira, juntando o que a IA e o atendente fizeram (usa a chave de IA do Assistente)."
       },
       "GREETING_ON_TAKE": {
         "TITLE": "Saudação na caixa de resposta ao assumir",
