@@ -957,20 +957,11 @@ export default {
         // To handle both cases, text and attachments are always sent as separate messages.
         const isOnInstagram = this.isAnInstagramChannel;
         const isOnTiktok = this.isATiktokChannel;
-        const outgoingMessage = this.withNameSignature(this.message);
-        if ((isOnWhatsApp || isOnInstagram || isOnTiktok) && !this.isPrivate) {
-          this.sendMessageAsMultipleMessages(
-            outgoingMessage,
-            copilotAcceptedMessage
-          );
-        } else {
-          const messagePayload = this.getMessagePayload(outgoingMessage);
-          this.sendMessage(
-            messagePayload,
-            this.message,
-            copilotAcceptedMessage
-          );
-        }
+        this.deliverText(
+          this.message,
+          (isOnWhatsApp || isOnInstagram || isOnTiktok) && !this.isPrivate,
+          copilotAcceptedMessage
+        );
 
         if (!this.isPrivate) {
           this.clearEmailField();
@@ -980,6 +971,21 @@ export default {
         this.clearMessage();
         this.hideEmojiPicker();
       }
+    },
+    deliverText(text, asSeparateMessages, copilotAcceptedMessage = null) {
+      const outgoingMessage = this.withNameSignature(text);
+      if (asSeparateMessages) {
+        this.sendMessageAsMultipleMessages(
+          outgoingMessage,
+          copilotAcceptedMessage
+        );
+        return;
+      }
+      this.sendMessage(
+        this.getMessagePayload(outgoingMessage),
+        text,
+        copilotAcceptedMessage
+      );
     },
     withNameSignature(message) {
       if (this.isPrivate || !this.sendWithSignature) return message;
@@ -1045,9 +1051,23 @@ export default {
           });
     },
     // The standard greeting goes out as a normal reply, or into the editor to be changed
+    // The greeting goes out on its own, not through the editor: right after "Iniciar
+    // atendimento" the editor may still be loading a draft or a Copilot suggestion, which
+    // replaced the greeting and nothing was sent. Without a public reply (WhatsApp window
+    // closed) it waits in the editor for the agent instead.
     sendGreeting(text) {
-      this.message = text;
-      this.$nextTick(() => this.onSendReply());
+      if (this.isEditorDisabled || !this.canSendPublicReply) {
+        this.message = text;
+        return;
+      }
+      if (this.isPrivate) this.setReplyMode(REPLY_EDITOR_MODES.REPLY);
+      this.$nextTick(() => {
+        const isOnWhatsApp =
+          this.isATwilioWhatsAppChannel ||
+          this.isAWhatsAppCloudChannel ||
+          this.is360DialogWhatsAppChannel;
+        this.deliverText(text, isOnWhatsApp);
+      });
     },
     editGreeting(text) {
       this.message = text;

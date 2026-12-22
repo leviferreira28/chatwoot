@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "GREETING_ON_START_FIX": {
+        "TITLE": "Saudação ao iniciar atendimento sai sempre",
+        "TEXT": "Ao clicar em Iniciar atendimento, a saudação de Mensagens padrão às vezes não saía: o editor ainda estava carregando um rascunho ou uma sugestão do Copiloto e a saudação era trocada antes do envio. Agora ela é enviada direto, com a assinatura, sem passar pelo editor. Se o canal não permitir responder (janela do WhatsApp fechada), ela fica no editor para você enviar."
+      },
       "SIDE_PANEL_READ_ONLY": {
         "TITLE": "Abas do contato e do cliente em modo leitura até assumir",
         "TEXT": "Enquanto o atendimento ainda não foi assumido ou iniciado (Espera, Automação ou aguardando \"Iniciar atendimento\"), as abas Contato, Cliente, Financeiro, Suporte, Rede e Lead ficam só para leitura: dá para ver tudo e abrir as seções, mas não editar nem executar ações (enviar fatura, abrir chamado, reiniciar equipamento, escolher serviço). Um aviso no topo do painel explica. Ao assumir ou iniciar, tudo volta a funcionar."

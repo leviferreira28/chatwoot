@@ -79,6 +79,10 @@ const FOLD_TRANSITION = {
 // Distance from the start or the end of the conversation that brings the jump buttons
 const JUMP_BUTTON_THRESHOLD = 400;
 
+// How long "Iniciar atendimento" waits for the reply box before sending the greeting
+const GREETING_RETRIES = 10;
+const GREETING_RETRY_MS = 200;
+
 export default {
   components: {
     MessageList,
@@ -436,9 +440,19 @@ export default {
 
   methods: {
     // "Iniciar atendimento" opens the reply box; the standard greeting goes out through it
-    sendGreetingAfterAccept(greeting) {
+    // The reply box takes the queue bar's place once the conversation updates; wait for it
+    sendGreetingAfterAccept(greeting, attempt = 0) {
       if (!greeting) return;
-      this.$nextTick(() => this.replyBoxRef?.sendGreeting(greeting));
+      this.$nextTick(() => {
+        if (this.replyBoxRef) {
+          this.replyBoxRef.sendGreeting(greeting);
+        } else if (attempt < GREETING_RETRIES) {
+          setTimeout(
+            () => this.sendGreetingAfterAccept(greeting, attempt + 1),
+            GREETING_RETRY_MS
+          );
+        }
+      });
     },
     fetchAllAttachmentsFromCurrentChat() {
       this.$store.dispatch('fetchAllAttachments', this.currentChat.id);
