@@ -6,6 +6,7 @@ import HubsoftAPI from 'dashboard/api/hubsoft';
 import { HUBSOFT_RESULT_ALERT } from 'dashboard/helper/hubsoft';
 import Button from 'dashboard/components-next/button/Button.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
+import HubsoftTicketEditor from './HubsoftTicketEditor.vue';
 import CustomerRecurrence from 'dashboard/components-next/Conversation/recurrence/CustomerRecurrence.vue';
 
 // Support for the service: its connection at a glance, a CPE restart, a form that opens
@@ -324,6 +325,13 @@ watch(activeTab, tab => {
           >
             {{ $t('HUBSOFT.SERVICE_ORDER', order) }}
           </span>
+          <HubsoftTicketEditor
+            v-if="activeTab === TABS.OPEN && conversationId"
+            :conversation-id="conversationId"
+            :ticket-id="ticket.id"
+            :description="ticket.description || ''"
+            @saved="loadTickets"
+          />
         </div>
       </template>
     </div>

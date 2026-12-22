@@ -5,6 +5,7 @@ import { useAlert } from 'dashboard/composables';
 import HubsoftAPI from 'dashboard/api/hubsoft';
 import Button from 'dashboard/components-next/button/Button.vue';
 import { SELECTED_SERVICE_ATTRIBUTE } from 'dashboard/helper/hubsoft';
+import HubsoftTicketEditor from 'dashboard/components-next/hubsoft/HubsoftTicketEditor.vue';
 
 // Registering the conversation in HubSoft before closing it, in the close dialog: the type,
 // the summary (blank; the AI writes it on a click, from the whole conversation) and the
@@ -113,12 +114,24 @@ const register = async () => {
       conversationId: props.conversation.id,
     });
     const type = ticketTypes.value.find(item => item.id === ticketTypeId.value);
-    justRegistered.value = { protocol: data.protocol, type: type?.name };
+    justRegistered.value = {
+      id: data.id,
+      protocol: data.protocol,
+      type: type?.name,
+      open: ticketStatus.value === 'open',
+    };
     useAlert(data.message);
   } catch (error) {
     useAlert(error?.response?.data?.error || t('HUBSOFT_CLOSE_TICKET.ERROR'));
   } finally {
     isRegistering.value = false;
+  }
+};
+
+// Closed in HubSoft from here: no longer offered for editing
+const onEdited = ({ closed }) => {
+  if (closed && justRegistered.value) {
+    justRegistered.value = { ...justRegistered.value, open: false };
   }
 };
 
@@ -154,6 +167,12 @@ defineExpose({ isComplete });
         class="i-lucide-circle-help size-3.5 text-n-slate-10"
       />
     </div>
+    <HubsoftTicketEditor
+      v-if="record?.open && record?.id"
+      :conversation-id="conversation.id"
+      :ticket-id="record.id"
+      @saved="onEdited"
+    />
     <template v-if="!record">
       <p v-if="!serviceId" class="mb-0 text-label-small text-n-ruby-11">
         {{ $t('HUBSOFT_CLOSE_TICKET.NO_SERVICE') }}

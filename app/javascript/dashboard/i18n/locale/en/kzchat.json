@@ -711,5 +711,14 @@
       "open": "Open (a colleague follows up)"
     },
     "OPEN_ORDER": "Also open a service order (technical visit)"
+  },
+  "HUBSOFT_TICKET_EDITOR": {
+    "EDIT": "Edit description in HubSoft",
+    "HINT": "Replaces the ticket's opening description, which is what the team reads later.",
+    "SUMMARY": "Use AI summary",
+    "CLOSE": "Close the ticket when saving",
+    "CANCEL": "Cancel",
+    "SAVE": "Save in HubSoft",
+    "ERROR": "Could not update the ticket in HubSoft"
   }
 }

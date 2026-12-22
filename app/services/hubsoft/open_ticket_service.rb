@@ -21,8 +21,8 @@ class Hubsoft::OpenTicketService
     ticket = response['atendimento'] || {}
     message = response['msg'].presence || I18n.t('hubsoft.ticket.done', protocol: ticket['protocolo'])
     record_activity(ticket)
-    remember(ticket)
-    { message: message, protocol: ticket['protocolo'] }
+    remember(ticket, open: !closed)
+    { message: message, protocol: ticket['protocolo'], id: ticket['id_atendimento'] }
   end
 
   private
@@ -85,14 +85,17 @@ class Hubsoft::OpenTicketService
       account_id: conversation.account_id, inbox_id: conversation.inbox_id, message_type: :activity,
       content: I18n.t('hubsoft.ticket.activity_skipped', agent: author, protocol: existing['protocolo'], type: existing['tipo_atendimento'])
     )
-    remember(existing)
-    { message: I18n.t('hubsoft.ticket.skipped', protocol: existing['protocolo']), protocol: existing['protocolo'], skipped: true }
+    remember(existing, open: existing['data_fechamento'].blank?)
+    protocol = existing['protocolo']
+    { message: I18n.t('hubsoft.ticket.skipped', protocol: protocol), protocol: protocol, id: existing['id_atendimento'], skipped: true }
   end
 
-  # The conversation's record in HubSoft (opened now or the pending one kept), which the close
-  # dialog shows and the "required" setting asks for
-  def remember(ticket)
-    record = { 'protocol' => ticket['protocolo'], 'type' => ticket['tipo_atendimento'] }.compact
+  # The conversation's record in HubSoft (opened now or the one kept), which the close dialog
+  # shows and the "required" setting asks for; an open one can still have its description
+  # rewritten there (Hubsoft::EditTicketService)
+  def remember(ticket, open:)
+    record = { 'id' => ticket['id_atendimento'], 'protocol' => ticket['protocolo'], 'type' => ticket['tipo_atendimento'], 'open' => open }
+    record = record.compact
     conversation.update!(additional_attributes: (conversation.additional_attributes || {}).merge('hubsoft_ticket' => record))
   end
 

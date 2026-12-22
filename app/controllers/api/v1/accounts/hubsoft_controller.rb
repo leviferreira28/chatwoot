@@ -6,7 +6,8 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
   TICKET_TYPES_CACHE_TTL = 10.minutes
 
   before_action :fetch_setting, except: [:status]
-  before_action :fetch_conversation, only: [:customers, :trust_unlock, :create_ticket, :ticket_summary, :reboot_cpe, :send_invoice_pdf]
+  before_action :fetch_conversation,
+                only: [:customers, :trust_unlock, :create_ticket, :update_ticket, :ticket_summary, :reboot_cpe, :send_invoice_pdf]
   before_action :validate_search, only: [:customers]
 
   def customers
@@ -78,6 +79,16 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
       client: client, user: Current.user, conversation: @conversation, service_id: params.require(:service_id).to_i,
       ticket_type_id: params[:ticket_type_id].presence&.to_i, description: params.require(:description),
       open_order: flag(:open_order), closed: flag(:closed), skip_pending: flag(:skip_pending)
+    ).perform
+    render json: result
+  end
+
+  # "Editar descrição" of an open atendimento: its description rewritten, and closed if asked
+  def update_ticket
+    params.require(:conversation_id)
+    result = Hubsoft::EditTicketService.new(
+      client: client, conversation: @conversation, user: Current.user, ticket_id: params.require(:ticket_id),
+      description: params.require(:description), close: flag(:close)
     ).perform
     render json: result
   end

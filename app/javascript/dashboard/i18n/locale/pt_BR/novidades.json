@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "HUBSOFT_EDIT_DESCRIPTION": {
+        "TITLE": "Editar a descrição de um atendimento aberto no HubSoft",
+        "TEXT": "Os atendimentos em aberto no HubSoft ganharam o botão \"Editar descrição no HubSoft\": na aba Suporte (lista de abertos) e na janela de encerrar, quando a conversa tem um atendimento em aberto registrado. Ele abre a descrição de abertura para revisar, com o botão \"Usar resumo da IA\" (o resumo por partes da conversa inteira), e a opção de finalizar o atendimento ao salvar. A descrição é o que a equipe lê depois ao abrir o atendimento, então tudo o que ocorreu fica ali. Cada edição fica registrada na conversa."
+      },
       "HUBSOFT_SUMMARY_SECTIONS": {
         "TITLE": "Resumo do HubSoft separado por partes",
         "TEXT": "O botão de gerar o resumo, na janela de encerrar e na aba Suporte, agora lê a conversa inteira, incluindo as mensagens do atendente e as notas internas, e escreve a descrição separada em partes: Relato do cliente, Atendimento da IA, Atendimento do atendente, Solução e, se houver, Pendências. Quem gera o resumo é a IA do Assistente (Inteligência artificial › Assistente e recursos), com a reserva dela."

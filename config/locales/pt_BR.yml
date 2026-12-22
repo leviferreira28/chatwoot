@@ -1162,6 +1162,9 @@ pt_BR:
       failed: '⚠️ %{agent} pediu o reinício da CPE do serviço %{service}, mas o HubSoft não confirmou: %{result}'
       activity: '🔄 %{agent} reiniciou a CPE do serviço %{service} do HubSoft: %{result}'
     ticket:
+      updated: 'Descrição do atendimento %{protocol} atualizada no HubSoft'
+      activity_updated: '📝 %{agent} atualizou a descrição do atendimento %{protocol} no HubSoft'
+      activity_updated_closed: '📝 %{agent} atualizou a descrição e finalizou o atendimento %{protocol} no HubSoft'
       done: 'Atendimento aberto, protocolo %{protocol}'
       activity: '🎫 %{agent} abriu o atendimento %{protocol} (%{type}) no HubSoft para o serviço %{service}'
       activity_with_order: '🎫 %{agent} abriu o atendimento %{protocol} (%{type}) com ordem de serviço no HubSoft para o serviço %{service}'

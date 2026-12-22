@@ -23,6 +23,10 @@ class Hubsoft::Client
     request(:post, path, { body: body.to_json, timeout: wait_seconds })
   end
 
+  def put(path, body = {})
+    request(:put, path, { body: body.to_json })
+  end
+
   # Unpaid invoices of one service, newest HubSoft order
   def open_invoices(service_id)
     Array(get('cliente/financeiro', busca: 'id_cliente_servico', termo_busca: service_id.to_i, apenas_pendente: 'sim',

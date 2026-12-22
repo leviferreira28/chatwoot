@@ -183,7 +183,8 @@ RSpec.describe 'HubSoft API', type: :request do
               .with(body: { id_cliente_servico: '11000', id_tipo_atendimento: 109, descricao: 'Sem internet desde ontem',
                             nome: 'Maria Silva', telefone: '75992511474', abrir_os: true }.to_json)
               .to_return(status: 200, body: { status: 'success', msg: 'Atendimento aberto. Protocolo: 2026120901',
-                                              atendimento: { protocolo: '2026120901', tipo_atendimento: 'SEM ACESSO A INTERNET' } }.to_json,
+                                              atendimento: { id_atendimento: 501, protocolo: '2026120901',
+                                                             tipo_atendimento: 'SEM ACESSO A INTERNET' } }.to_json,
                          headers: { 'Content-Type' => 'application/json' })
 
     post "#{url}/create_ticket", params: { service_id: 11_000, ticket_type_id: 109, description: 'Sem internet desde ontem', open_order: true,
@@ -191,9 +192,10 @@ RSpec.describe 'HubSoft API', type: :request do
                                  headers: agent.create_new_auth_token, as: :json
 
     expect(request).to have_been_requested
-    expect(response.parsed_body).to eq('message' => 'Atendimento aberto. Protocolo: 2026120901', 'protocol' => '2026120901')
+    expect(response.parsed_body).to eq('message' => 'Atendimento aberto. Protocolo: 2026120901', 'protocol' => '2026120901', 'id' => 501)
     expect(conversation.messages.activity.last.content).to include('2026120901')
-    expect(conversation.reload.additional_attributes['hubsoft_ticket']).to eq('protocol' => '2026120901', 'type' => 'SEM ACESSO A INTERNET')
+    record = { 'id' => 501, 'protocol' => '2026120901', 'type' => 'SEM ACESSO A INTERNET', 'open' => true }
+    expect(conversation.reload.additional_attributes['hubsoft_ticket']).to eq(record)
   end
 
   it 'does not open a second ticket while one of the same type is pending on the service' do
@@ -280,6 +282,25 @@ RSpec.describe 'HubSoft API', type: :request do
 
     expect(request).to have_been_requested
     expect(response.parsed_body['summary']).to eq(summary)
+  end
+
+  it "rewrites an open ticket's description and closes it, marking the conversation's record closed" do
+    conversation.update!(additional_attributes: { 'hubsoft_ticket' => { 'id' => 501, 'protocol' => '2026120901', 'open' => true } })
+    request = stub_request(:put, "#{base}/api/v1/integracao/atendimento/501")
+              .with(body: hash_including('descricao' => "Relato do cliente: sem internet.\nSolução: cabo trocado.", 'fechar_atendimento' => true))
+              .to_return(status: 200, body: { status: 'success', msg: 'Atendimento atualizado com sucesso',
+                                              atendimento: { id_atendimento: 501, protocolo: '2026120901' } }.to_json,
+                         headers: { 'Content-Type' => 'application/json' })
+
+    post "#{url}/update_ticket", params: { conversation_id: conversation.display_id, ticket_id: 501, close: true,
+                                           description: "Relato do cliente: sem internet.\nSolução: cabo trocado." },
+                                 headers: agent.create_new_auth_token, as: :json
+
+    expect(request).to have_been_requested
+    expect(response.parsed_body).to eq('message' => 'Atendimento atualizado com sucesso', 'protocol' => '2026120901')
+    expect(conversation.messages.activity.last.content).to eq(I18n.t('hubsoft.ticket.activity_updated_closed', agent: agent.available_name,
+                                                                                                             protocol: '2026120901'))
+    expect(conversation.reload.additional_attributes['hubsoft_ticket']['open']).to be(false)
   end
 
   it 'requires the conversation to open a ticket' do

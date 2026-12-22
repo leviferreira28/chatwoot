@@ -32,6 +32,16 @@ class HubsoftAPI extends ApiClient {
     return axios.get(`${this.url}/ticket_types`);
   }
 
+  // Rewrites an open atendimento's description, closing it when asked
+  updateTicket({ conversationId, ticketId, description, close }) {
+    return axios.post(`${this.url}/update_ticket`, {
+      conversation_id: conversationId,
+      ticket_id: ticketId,
+      description,
+      close,
+    });
+  }
+
   // The AI's description of the whole conversation, in sections, for the HubSoft record
   ticketSummary(conversationId) {
     return axios.post(`${this.url}/ticket_summary`, {

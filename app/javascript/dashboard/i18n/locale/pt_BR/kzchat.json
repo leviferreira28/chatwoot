@@ -711,5 +711,14 @@
       "open": "Em aberto (outro colaborador dá andamento)"
     },
     "OPEN_ORDER": "Abrir também ordem de serviço (visita técnica)"
+  },
+  "HUBSOFT_TICKET_EDITOR": {
+    "EDIT": "Editar descrição no HubSoft",
+    "HINT": "Substitui a descrição de abertura do atendimento, que é o que a equipe lê depois.",
+    "SUMMARY": "Usar resumo da IA",
+    "CLOSE": "Finalizar o atendimento ao salvar",
+    "CANCEL": "Cancelar",
+    "SAVE": "Salvar no HubSoft",
+    "ERROR": "Não foi possível atualizar o atendimento no HubSoft"
   }
 }

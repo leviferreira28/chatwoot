@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'HUBSOFT_EDIT_DESCRIPTION', area: 'HUBSOFT', date: '2026-12-22' },
   { key: 'HUBSOFT_SUMMARY_SECTIONS', area: 'HUBSOFT', date: '2026-12-22' },
   {
     key: 'GREETING_ON_START_SERVER',

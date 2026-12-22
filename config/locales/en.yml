@@ -1042,6 +1042,9 @@ en:
       failed: '⚠️ %{agent} asked to restart the CPE of service %{service}, but HubSoft did not confirm: %{result}'
       activity: '🔄 %{agent} restarted the CPE of HubSoft service %{service}: %{result}'
     ticket:
+      updated: 'Ticket %{protocol} description updated in HubSoft'
+      activity_updated: '📝 %{agent} updated the description of ticket %{protocol} in HubSoft'
+      activity_updated_closed: '📝 %{agent} updated the description and closed ticket %{protocol} in HubSoft'
       done: 'Ticket opened, protocol %{protocol}'
       activity: '🎫 %{agent} opened HubSoft ticket %{protocol} (%{type}) for service %{service}'
       activity_with_order: '🎫 %{agent} opened HubSoft ticket %{protocol} (%{type}) with a service order for service %{service}'
