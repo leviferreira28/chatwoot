@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "INACTIVE_EVOLUTION_PAUSE": {
+        "TITLE": "Inactive inbox also pauses Evolution API and Evolution Go",
+        "TEXT": "Inactivating a WhatsApp QR inbox on Evolution API or Evolution Go now pauses its connection, as Zapo already did. Those two can't pause without erasing the session, so the session stays linked on the phone and KzChat ignores everything it reports until the inbox is reactivated, with no new QR code. Inboxes inactivated before this update: reactivate and inactivate them again."
+      },
       "HYBRID_SERVER_ACK": {
         "TITLE": "No more duplicated messages on the linked WhatsApp",
         "TEXT": "In hybrid mode, a message sent through the linked WhatsApp now counts as sent when WhatsApp's own server confirms it (Evolution Go and Zapo confirm on send; Evolution API reports it right after). Before, the system waited for Meta's echo, which sometimes is late or never comes for linked devices, and resent through the official API something that had already arrived, duplicating the message on the customer's phone. The official API now resends only when the linked session really fails. On an inbox linked through Evolution API, save or reconnect the inbox once to turn the new report on."

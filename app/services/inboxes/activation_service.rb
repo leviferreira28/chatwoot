@@ -1,7 +1,7 @@
 # Inactivates or reactivates an inbox (Settings › Inboxes, administrators). Inactive: nobody
-# sends from it, not even bulk messages, and the history stays; a WhatsApp QR session (Zapo)
-# is paused keeping its keys, so reactivating reconnects without the QR code. Other channels
-# keep receiving what their provider sends.
+# sends from it, not even bulk messages, and the history stays; a WhatsApp QR session is
+# paused keeping its keys (WhatsappQr::Client#pause), so reactivating needs no QR code. Other
+# channels keep receiving what their provider sends.
 class Inboxes::ActivationService
   pattr_initialize [:inbox!, :active!]
 

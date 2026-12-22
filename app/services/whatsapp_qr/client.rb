@@ -49,10 +49,17 @@ class WhatsappQr::Client
     raise WhatsappQr::Error, I18n.t('whatsapp_qr.errors.pairing_unsupported')
   end
 
-  # Close the connection keeping the session keys (resume needs no QR code); only Zapo can
+  # An inactive inbox pauses its session without logging out, so reactivating needs no QR code.
+  # Zapo closes the connection keeping the keys; Evolution Go and Evolution API have no such
+  # route (their logout erases the session), so the session stays open and KzChat ignores its
+  # events while paused (WhatsappQr::WebhookEventJob).
   def can_pause?
-    false
+    true
   end
+
+  def pause; end
+
+  def resume; end
 
   # Whether the number has a WhatsApp account: true, false, or nil when the engine can't
   # tell (no such query, session down, no verdict), which never blocks the agent

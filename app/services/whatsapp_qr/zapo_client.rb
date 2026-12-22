@@ -29,10 +29,6 @@ class WhatsappQr::ZapoClient < WhatsappQr::Client
     request(:post, "#{instance_path}/logout", key: server_key)
   end
 
-  def can_pause?
-    true
-  end
-
   def pause
     request(:post, "#{instance_path}/pause", key: server_key)
   end

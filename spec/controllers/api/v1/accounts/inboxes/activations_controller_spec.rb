@@ -32,6 +32,18 @@ RSpec.describe 'Inbox activation API', type: :request do
     expect(connection.reload.status).to eq('connecting')
   end
 
+  it 'pauses an Evolution API session too, ignoring what it reports until reactivated' do
+    evolution = create(:whatsapp_qr_connection, provider: 'evolution_api', status: 'connected')
+    evolution_admin = create(:user, account: evolution.account, role: :administrator)
+    allow(WhatsappQr::Client).to receive(:for).and_call_original
+
+    patch "/api/v1/accounts/#{evolution.account.id}/inboxes/#{evolution.inbox_id}/activation",
+          params: { active: false }, headers: evolution_admin.create_new_auth_token, as: :json
+    WhatsappQr::WebhookEventJob.perform_now(evolution.id, { 'event' => 'connection.update', 'data' => { 'state' => 'open' } })
+
+    expect(evolution.reload.status).to eq('paused')
+  end
+
   it 'blocks replies from an inactive inbox but keeps private notes' do
     patch url, params: { active: false }, headers: admin.create_new_auth_token, as: :json
 

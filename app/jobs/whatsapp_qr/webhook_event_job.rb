@@ -3,7 +3,8 @@ class WhatsappQr::WebhookEventJob < ApplicationJob
 
   def perform(connection_id, payload)
     connection = WhatsappQrConnection.find_by(id: connection_id)
-    return if connection.nil?
+    # Paused with its inbox inactive: nothing it reports is taken, not even "connected"
+    return if connection.nil? || connection.status == 'paused'
 
     event = connection.client.parse_event(payload)
     case event.kind
