@@ -6,19 +6,29 @@ class WhatsappQr::WebhookEventJob < ApplicationJob
     # Paused with its inbox inactive: nothing it reports is taken, not even "connected"
     return if connection.nil? || connection.status == 'paused'
 
-    event = connection.client.parse_event(payload)
+    handle(connection, connection.client.parse_event(payload))
+  end
+
+  private
+
+  def handle(connection, event)
     case event.kind
     when :message then receive_message(connection, event.message)
-    when :revoked then connection.inbox.messages.find_by(source_id: event.message[:id])&.mark_deleted!
+    when :revoked then mark_revoked(connection, event.message[:id])
     when :receipt then Whatsapp::HybridTransportReceipt.new(connection: connection, transport_ids: event.message[:ids]).perform
-    when :connected
-      connection.update!(status: :connected, connected_at: connection.connected_at || Time.current,
-                         phone_number: event.phone_number || connection.phone_number)
+    when :connected then mark_connected(connection, event)
     when :disconnected then connection.update!(status: :disconnected, connected_at: nil)
     end
   end
 
-  private
+  def mark_revoked(connection, message_id)
+    connection.inbox.messages.find_by(source_id: message_id)&.mark_deleted!
+  end
+
+  def mark_connected(connection, event)
+    connection.update!(status: :connected, connected_at: connection.connected_at || Time.current,
+                       phone_number: event.phone_number || connection.phone_number)
+  end
 
   # As the transport of an official inbox (hybrid mode) the session receives the same
   # messages the official number does; the official inbox keeps them, so here they are dropped,
