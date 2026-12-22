@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_CHANNEL_LOCK": {
+        "TITLE": "Lock on AI agent channels",
+        "TEXT": "A channel answered by an AI agent cannot be turned on for another agent: the Channels step shows a lock with who answers it, and to change it the channel is turned off on that agent first. On the channel's AI agent screen, save \"None\" before choosing another agent. A channel used as the transport of a hybrid channel (like box 6's linked WhatsApp) is locked too: the AI goes on the hybrid channel. And a channel with the AI on cannot become a transport while the AI is there."
+      },
       "PRIORITY_FAIR_QUEUE": {
         "TITLE": "Queue by priority and arrival",
         "TEXT": "The conversation list's default order is now \"Priority: Highest first, Created: Oldest first\". Urgent and high stay on top, and within each priority whoever arrived first is on top, like a queue: a customer sending many messages doesn't jump ahead of whoever has been waiting longer. Conversations without priority come last. Anyone who picked another order in the sort menu keeps theirs."

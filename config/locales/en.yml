@@ -1214,6 +1214,10 @@ en:
       ai_failed: 'The AI did not answer: %{error}'
       ai_format: 'The AI answered in another format; try again'
   ai_agents:
+    channels:
+      taken: 'Channel %{channel} is already answered by agent %{agent}. Turn the channel off on that agent before turning it on in another.'
+      transport: 'Channel %{channel} is the transport of channel %{hybrid} (hybrid mode) and cannot have an AI agent. Turn the AI on in channel %{hybrid}.'
+      transport_with_agent: 'Channel %{channel} has an AI agent on. Turn the AI off there before using it as a transport.'
     ticket:
       author: '%{agent} (AI agent)'
       description: 'Handled by AI agent %{agent} in KzChat (conversation #%{conversation}). Reason: %{reason}. Summary: %{summary}'

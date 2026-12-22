@@ -156,6 +156,22 @@ const ownerOf = channel =>
   channel.ai_agent_id && channel.ai_agent_id !== props.agent.id
     ? props.agents.find(item => item.id === channel.ai_agent_id)?.name
     : '';
+// Why a channel cannot be turned on here: another agent answers it (turned off there first),
+// or it is the transport of a hybrid channel (the AI goes on the hybrid one). One already
+// on this agent can always be turned off.
+const lockOf = channel => {
+  if (hasChannel(channel.inbox_id)) return null;
+  if (channel.transport_for) {
+    return {
+      key: 'AI_AGENTS.CHANNELS.LOCK_TRANSPORT',
+      params: { hybrid: channel.transport_for },
+    };
+  }
+  const owner = ownerOf(channel);
+  return owner
+    ? { key: 'AI_AGENTS.CHANNELS.LOCK_TAKEN', params: { name: owner } }
+    : null;
+};
 
 const loadPreview = async () => {
   isPreviewing.value = true;
@@ -463,6 +479,7 @@ const hasAgentsVariable = computed(() =>
       >
         <Switch
           :model-value="hasChannel(channel.inbox_id)"
+          :disabled="Boolean(lockOf(channel))"
           @update:model-value="toggleChannel(channel.inbox_id)"
         />
         <span class="flex flex-col flex-1">
@@ -470,24 +487,18 @@ const hasAgentsVariable = computed(() =>
             {{ channel.name }}
           </span>
           <span
+            v-if="lockOf(channel)"
+            class="flex items-center gap-1 text-label-small text-n-slate-11"
+          >
+            <span class="i-lucide-lock size-3 flex-shrink-0" />
+            {{ $t(lockOf(channel).key, lockOf(channel).params) }}
+          </span>
+          <span
             v-if="channel.agent_bot && hasChannel(channel.inbox_id)"
             class="text-label-small text-n-ruby-11"
           >
             {{ $t('AI_AGENTS.CHANNELS.AGENT_BOT', { bot: channel.agent_bot }) }}
           </span>
-        </span>
-        <span
-          v-if="ownerOf(channel)"
-          class="text-label-small"
-          :class="
-            hasChannel(channel.inbox_id) ? 'text-n-amber-11' : 'text-n-slate-11'
-          "
-        >
-          {{
-            hasChannel(channel.inbox_id)
-              ? $t('AI_AGENTS.CHANNELS.TAKES_FROM', { name: ownerOf(channel) })
-              : $t('AI_AGENTS.CHANNELS.TODAY', { name: ownerOf(channel) })
-          }}
         </span>
       </label>
       <span v-if="!channels.length" class="text-label-small text-n-slate-11">

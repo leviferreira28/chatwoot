@@ -15,14 +15,14 @@
     "CARD_LINE": "{model} · {tools} tools",
     "CHANNELS": {
       "STEP_HINT": "Turn on the channels where this agent takes the customer's first message. An agent may have several channels; each channel has a single entry agent. Usually only the triage agent turns channels on: the others get conversations by transfer, from any channel.",
-      "TODAY": "Today: {name}",
-      "TAKES_FROM": "Moves from {name} to this agent",
       "NONE": "No channel in the account.",
       "CONFIRM_ON": "Turn the AI on in {names}? From then on it answers the customers of that channel.",
       "ANSWERS": "Takes the first message of: {names}",
       "BY_TRANSFER": "No channel: gets conversations by transfer",
       "AGENT_BOT": "The \"{bot}\" bot is also on in this channel: both will answer. Turn the bot off in the inbox settings.",
-      "AGENT_BOT_WARNING": "In the \"{channel}\" inbox, the AI agent and the \"{bot}\" bot are both on, and both answer the customer. Turn the bot off in Settings › Inboxes › {channel} › Bot."
+      "AGENT_BOT_WARNING": "In the \"{channel}\" inbox, the AI agent and the \"{bot}\" bot are both on, and both answer the customer. Turn the bot off in Settings › Inboxes › {channel} › Bot.",
+      "LOCK_TAKEN": "Answered by {name}. To change, turn the channel off on that agent first.",
+      "LOCK_TRANSPORT": "Transport of channel {hybrid} (hybrid mode): turn the AI on in channel {hybrid}."
     },
     "TABS": {
       "identity": "Identity",
@@ -178,7 +178,8 @@
       "HINT": "The agent that takes the first message of this channel's customers. The other agents come in by transfer. It can also be turned on in the agent's Channels step.",
       "BOT_WARNING": "This channel also has the bot {name} linked: both would answer. Unlink it in Bot Configuration.",
       "SAVE": "Save",
-      "SAVED": "Channel AI agent saved"
+      "SAVED": "Channel AI agent saved",
+      "LOCK_CHANGE": "Answered by {name}. To change agents, save \"None\" first."
     },
     "PHOTO": {
       "TITLE": "Photo on messages",

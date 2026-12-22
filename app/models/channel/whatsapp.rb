@@ -199,9 +199,16 @@ class Channel::Whatsapp < ApplicationRecord
     return if hybrid_transport_inbox.nil?
 
     errors.add(:hybrid_transport_inbox, 'requires a WhatsApp Cloud inbox') unless provider == 'whatsapp_cloud'
-    return if hybrid_transport_inbox.account_id == account_id && hybrid_transport_inbox.whatsapp_qr_connection.present?
+    return errors.add(:hybrid_transport_inbox, 'must be an unofficial WhatsApp inbox of the same account') unless unofficial_of_the_account?
 
-    errors.add(:hybrid_transport_inbox, 'must be an unofficial WhatsApp inbox of the same account')
+    # The transport only sends: an AI agent answering on it would answer the customers twice
+    return unless AiAgentInbox.exists?(inbox_id: hybrid_transport_inbox_id)
+
+    errors.add(:base, I18n.t('ai_agents.channels.transport_with_agent', channel: hybrid_transport_inbox.name))
+  end
+
+  def unofficial_of_the_account?
+    hybrid_transport_inbox.account_id == account_id && hybrid_transport_inbox.whatsapp_qr_connection.present?
   end
 
   def validate_provider_config

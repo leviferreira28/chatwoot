@@ -24,6 +24,13 @@ const isSaving = ref(false);
 
 const inboxId = computed(() => Number(props.inboxId));
 const activeAgents = computed(() => agents.value.filter(agent => agent.active));
+// Locked: a transport of a hybrid channel never gets an agent, and a channel with an agent
+// changes to another only after "Nenhum" is saved
+const transportFor = computed(() => current.value?.transport_for || '');
+const currentAgentId = computed(() => current.value?.ai_agent_id || null);
+const currentAgentName = computed(
+  () => agents.value.find(agent => agent.id === currentAgentId.value)?.name
+);
 
 const load = async () => {
   const { data } = await AiAgentsAPI.get();
@@ -78,13 +85,36 @@ defineExpose({ save });
   <div class="flex flex-col gap-2">
     <label class="flex flex-col gap-1 text-label text-n-slate-12">
       {{ $t('AI_AGENTS.INBOX.LABEL') }}
-      <select v-model="choice" class="!mb-0">
+      <select
+        v-model="choice"
+        class="!mb-0"
+        :disabled="Boolean(transportFor) && !currentAgentId"
+      >
         <option value="">{{ $t('AI_AGENTS.INBOX.NONE') }}</option>
-        <option v-for="agent in activeAgents" :key="agent.id" :value="agent.id">
+        <option
+          v-for="agent in activeAgents"
+          :key="agent.id"
+          :value="agent.id"
+          :disabled="Boolean(currentAgentId) && agent.id !== currentAgentId"
+        >
           {{ agent.name }} ({{ agent.role }})
         </option>
       </select>
     </label>
+    <span
+      v-if="transportFor"
+      class="flex items-center gap-1 text-label-small text-n-slate-11"
+    >
+      <span class="i-lucide-lock size-3 flex-shrink-0" />
+      {{ $t('AI_AGENTS.CHANNELS.LOCK_TRANSPORT', { hybrid: transportFor }) }}
+    </span>
+    <span
+      v-else-if="currentAgentId"
+      class="flex items-center gap-1 text-label-small text-n-slate-11"
+    >
+      <span class="i-lucide-lock size-3 flex-shrink-0" />
+      {{ $t('AI_AGENTS.INBOX.LOCK_CHANGE', { name: currentAgentName || '-' }) }}
+    </span>
     <span class="text-label-small text-n-slate-11">
       {{ $t('AI_AGENTS.INBOX.HINT') }}
     </span>

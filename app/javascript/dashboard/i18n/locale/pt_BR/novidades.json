@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_CHANNEL_LOCK": {
+        "TITLE": "Trava nos canais dos agentes de IA",
+        "TEXT": "Um canal atendido por um agente de IA não pode ser ligado em outro agente: no passo Canais aparece um cadeado com quem atende, e para trocar é preciso desligar o canal nesse agente primeiro. Na tela do canal (Agente de IA), para trocar de agente salve \"Nenhum\" antes. O canal usado como transporte de um canal híbrido (como o WhatsApp vinculado da caixa 6) também fica travado: a IA é ligada no canal híbrido. E um canal com IA ligada não pode virar transporte enquanto a IA estiver nele."
+      },
       "PRIORITY_FAIR_QUEUE": {
         "TITLE": "Fila por prioridade e por ordem de chegada",
         "TEXT": "A ordem padrão da lista de conversas agora é \"Prioridade: Maior primeiro, Criação: Mais antiga primeiro\". As Urgentes e Altas continuam no topo, e dentro de cada prioridade quem chegou primeiro fica em cima, como uma fila: um cliente que manda várias mensagens não passa na frente de quem espera há mais tempo. Conversas sem prioridade ficam por último. Quem já escolheu outra ordem no menu de ordenação continua com a sua."

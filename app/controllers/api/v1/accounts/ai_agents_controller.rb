@@ -85,11 +85,19 @@ class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
 
   def channels
     assigned = Current.account.ai_agent_inboxes.pluck(:inbox_id, :ai_agent_id).to_h
+    transports = hybrid_transports
     Current.account.inboxes.includes(:agent_bot).order(:name).map do |inbox|
-      # An Agent Bot on the channel answers too: the screen warns when both are on
+      # An Agent Bot on the channel answers too: the screen warns when both are on. A transport
+      # (transport_for: the hybrid channel it sends for) cannot get an agent.
       { inbox_id: inbox.id, name: inbox.name, channel_type: inbox.channel_type, ai_agent_id: assigned[inbox.id],
-        agent_bot: inbox.agent_bot&.name }
+        agent_bot: inbox.agent_bot&.name, transport_for: transports[inbox.id] }
     end
+  end
+
+  # { transport inbox id => name of the hybrid channel it sends for }
+  def hybrid_transports
+    Channel::Whatsapp.where(account_id: Current.account.id).where.not(hybrid_transport_inbox_id: nil).includes(:inbox)
+                     .to_h { |channel| [channel.hybrid_transport_inbox_id, channel.inbox.name] }
   end
 
   def present(agent)

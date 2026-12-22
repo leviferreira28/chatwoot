@@ -39,6 +39,17 @@ RSpec.describe 'Hybrid mode API', type: :request do
     expect(transport_data['hybrid_transport']).to be(true)
   end
 
+  it 'refuses a transport that has an AI agent answering on it' do
+    katia = account.ai_agents.create!(name: 'Katia', role: 'triagem')
+    AiAgentInbox.create!(account: account, inbox: transport.inbox, ai_agent: katia)
+
+    patch url, params: { transport_inbox_id: transport.inbox_id }, headers: admin.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response.parsed_body['message']).to eq(I18n.t('ai_agents.channels.transport_with_agent', channel: transport.inbox.name))
+    expect(official.reload.hybrid_transport_inbox_id).to be_nil
+  end
+
   it 'refuses an inbox that is not an unofficial WhatsApp' do
     api_inbox = create(:channel_api, account: account).inbox
 

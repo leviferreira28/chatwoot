@@ -15,14 +15,14 @@
     "CARD_LINE": "{model} · {tools} ferramentas",
     "CHANNELS": {
       "STEP_HINT": "Ligue os canais em que este agente recebe a primeira mensagem do cliente. Um agente pode ter vários canais; cada canal tem um só agente de entrada. Normalmente só o de triagem liga canais: os outros recebem as conversas por transferência, de qualquer canal.",
-      "TODAY": "Hoje: {name}",
-      "TAKES_FROM": "Passa de {name} para este agente",
       "NONE": "Nenhum canal na conta.",
       "CONFIRM_ON": "Ligar a IA em {names}? A partir daí ela responde os clientes desse canal.",
       "ANSWERS": "Atende a primeira mensagem de: {names}",
       "BY_TRANSFER": "Sem canal: recebe conversas por transferência",
       "AGENT_BOT": "O robô \"{bot}\" também está ligado neste canal: os dois vão responder. Desligue o robô nas configurações da caixa.",
-      "AGENT_BOT_WARNING": "Na caixa \"{channel}\", o agente de IA e o robô \"{bot}\" estão ligados juntos, e os dois respondem o cliente. Desligue o robô em Configurações › Caixas de entrada › {channel} › Robô."
+      "AGENT_BOT_WARNING": "Na caixa \"{channel}\", o agente de IA e o robô \"{bot}\" estão ligados juntos, e os dois respondem o cliente. Desligue o robô em Configurações › Caixas de entrada › {channel} › Robô.",
+      "LOCK_TAKEN": "Atendido por {name}. Para trocar, desligue o canal nesse agente primeiro.",
+      "LOCK_TRANSPORT": "Usado como transporte do canal {hybrid} (modo híbrido): ligue a IA no canal {hybrid}."
     },
     "TABS": {
       "identity": "Identidade",
@@ -178,7 +178,8 @@
       "HINT": "O agente que recebe a primeira mensagem dos clientes deste canal. Os outros agentes entram por transferência. Também dá para ligar no passo Canais do agente.",
       "BOT_WARNING": "Este canal também tem o robô {name} vinculado: os dois responderiam juntos. Desvincule-o em Configuração do Bot.",
       "SAVE": "Salvar",
-      "SAVED": "Agente de IA do canal salvo"
+      "SAVED": "Agente de IA do canal salvo",
+      "LOCK_CHANGE": "Atendido por {name}. Para trocar de agente, salve \"Nenhum\" antes."
     },
     "PHOTO": {
       "TITLE": "Foto nas mensagens",

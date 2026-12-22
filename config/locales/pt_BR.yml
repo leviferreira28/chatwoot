@@ -1312,6 +1312,10 @@ pt_BR:
       ai_failed: 'A IA não respondeu: %{error}'
       ai_format: 'A IA respondeu fora do formato; tente de novo'
   ai_agents:
+    channels:
+      taken: 'O canal %{channel} já é atendido pelo agente %{agent}. Desligue o canal nesse agente antes de ligar em outro.'
+      transport: 'O canal %{channel} é usado como transporte do canal %{hybrid} (modo híbrido) e não pode ter agente de IA. Ligue a IA no canal %{hybrid}.'
+      transport_with_agent: 'O canal %{channel} tem um agente de IA ligado. Desligue a IA nele antes de usá-lo como transporte.'
     ticket:
       author: '%{agent} (agente de IA)'
       description: 'Atendimento feito pelo agente de IA %{agent} no KzChat (conversa #%{conversation}). Motivo: %{reason}. Resumo: %{summary}'

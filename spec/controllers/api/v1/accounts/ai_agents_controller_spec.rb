@@ -88,6 +88,43 @@ RSpec.describe 'AI agents API', type: :request do
     expect(inbox.reload.ai_agent_inbox).to be_nil
   end
 
+  it 'keeps a channel with its agent until it is turned off there' do
+    katia = account.ai_agents.create!(name: 'Katia', role: 'triagem')
+    kaio = account.ai_agents.create!(name: 'Kaio', role: 'suporte')
+    AiAgentInbox.create!(account: account, inbox: inbox, ai_agent: katia)
+
+    patch "#{url}/channels", params: { channels: [{ inbox_id: inbox.id, ai_agent_id: kaio.id }] },
+                             headers: admin.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response.parsed_body['message']).to eq(I18n.t('ai_agents.channels.taken', channel: inbox.name, agent: 'Katia'))
+    expect(inbox.reload.ai_agent_inbox.ai_agent).to eq(katia)
+  end
+
+  context 'with a channel that is the transport of a hybrid one' do
+    include_context 'with WhatsApp QR encryption'
+
+    let(:transport) { create(:whatsapp_qr_connection, inbox: create(:channel_api, account: account, webhook_url: nil).inbox) }
+    let(:hybrid) do
+      create(:channel_whatsapp, provider: 'whatsapp_cloud', sync_templates: false, validate_provider_config: false, account: account)
+    end
+
+    before { hybrid.assign_hybrid_transport!(transport.inbox) }
+
+    it 'says so and never turns an agent on there' do
+      katia = account.ai_agents.create!(name: 'Katia', role: 'triagem')
+
+      patch "#{url}/channels", params: { channels: [{ inbox_id: transport.inbox_id, ai_agent_id: katia.id }] },
+                               headers: admin.create_new_auth_token, as: :json
+
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(transport.inbox.reload.ai_agent_inbox).to be_nil
+
+      get url, headers: admin.create_new_auth_token, as: :json
+      expect(response.parsed_body['channels']).to include(a_hash_including('inbox_id' => transport.inbox_id, 'transport_for' => hybrid.inbox.name))
+    end
+  end
+
   it 'says which channels also have an Agent Bot on' do
     bot = create(:agent_bot, account: account, name: 'Robô antigo')
     create(:agent_bot_inbox, agent_bot: bot, inbox: inbox, account: account)
