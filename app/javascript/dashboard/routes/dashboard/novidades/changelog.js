@@ -12,6 +12,12 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'CLOSE_HELP_IN_FRONT',
+    area: 'SERVICE',
+    date: '2026-12-22',
+    kind: 'fix',
+  },
   { key: 'HUBSOFT_TICKET_LIST_DETAILS', area: 'HUBSOFT', date: '2026-12-22' },
   {
     key: 'CUSTOMER_CHOICE_WORDING',

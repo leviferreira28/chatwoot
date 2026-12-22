@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import HubsoftAPI from 'dashboard/api/hubsoft';
 import Button from 'dashboard/components-next/button/Button.vue';
+import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import { SELECTED_SERVICE_ATTRIBUTE } from 'dashboard/helper/hubsoft';
 import HubsoftTicketEditor from 'dashboard/components-next/hubsoft/HubsoftTicketEditor.vue';
 
@@ -186,10 +187,10 @@ defineExpose({ isComplete });
             : $t('HUBSOFT_CLOSE_TICKET.TITLE')
         }}
       </span>
-      <span
+      <HelpTip
         v-if="!record"
-        v-tooltip.top="$t('HUBSOFT_CLOSE_TICKET.HELP')"
-        class="i-lucide-circle-help size-3.5 text-n-slate-10"
+        :title="$t('HUBSOFT_CLOSE_TICKET.TITLE')"
+        :text="$t('HUBSOFT_CLOSE_TICKET.HELP')"
       />
     </div>
     <HubsoftTicketEditor

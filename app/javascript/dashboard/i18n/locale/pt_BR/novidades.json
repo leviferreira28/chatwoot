@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "CLOSE_HELP_IN_FRONT": {
+        "TITLE": "Ajuda do HubSoft visível na janela de encerrar",
+        "TEXT": "O balão de ajuda do \"Registrar no HubSoft\", na janela de encerrar, aparecia atrás da janela. Agora abre por cima dela, ao clicar no \"?\"."
+      },
       "HUBSOFT_TICKET_LIST_DETAILS": {
         "TITLE": "Histórico de chamados mais enxuto, com a descrição completa",
         "TEXT": "Na aba Suporte, as listas de chamados Abertos e Histórico mostram os 5 mais recentes, com o botão \"Mostrar mais\" para ver os seguintes, até os 30 últimos. Em cada chamado, \"Ver descrição completa\" abre a descrição da abertura e a do fechamento inteiras, separadas."

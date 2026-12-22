@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "CLOSE_HELP_IN_FRONT": {
+        "TITLE": "HubSoft help visible in the close dialog",
+        "TEXT": "The \"Register in HubSoft\" help balloon in the close dialog showed behind the dialog. Now it opens over it when clicking \"?\"."
+      },
       "HUBSOFT_TICKET_LIST_DETAILS": {
         "TITLE": "Shorter ticket history, with the full description",
         "TEXT": "In the Support tab, the Open and History ticket lists show the 5 newest, with \"Show more\" for the next ones, up to the last 30. On each ticket, \"See full description\" opens the full opening and closing descriptions, separately."
