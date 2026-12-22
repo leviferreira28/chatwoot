@@ -32,7 +32,9 @@
       "ACTIVE": "On",
       "SAVE": "Save",
       "CANCEL": "Cancel",
-      "ORDER_TYPE": "HubSoft service order type"
+      "ORDER_TYPE": "HubSoft service order type",
+      "PRIORITY": "Priority",
+      "PRIORITY_HELP": "The conversation's priority when an AI agent escalates or transfers it with this reason. It goes up to Urgent by itself when the connection diagnosis was critical or the contract has an active HubSoft alert. It never lowers a priority someone already set."
     }
   }
 }

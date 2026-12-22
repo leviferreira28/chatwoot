@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "ESCALATION_PRIORITY": {
+        "TITLE": "Priority on conversations escalated by AI",
+        "TEXT": "Each service reason now has a Priority (None, Low, Medium, High or Urgent), and the conversation reaches the team with it when an AI agent escalates or transfers. The KzNet template reasons come filled in (e.g. no access, block and cancellation High; slowness, TV and sales Medium; invoices Low). The priority goes up to Urgent by itself when the connection diagnosis was critical or the contract has an active HubSoft alert, and it never lowers a priority someone set. The conversation list now shows Urgent and High on top; anyone who already picked another order in the sort menu keeps theirs."
+      },
       "GREETING_ON_START_FIX": {
         "TITLE": "Greeting on Start always goes out",
         "TEXT": "Clicking Start sometimes didn't send the standard greeting: the editor was still loading a draft or a Copilot suggestion and the greeting was replaced before sending. It now goes out directly, with the signature, without passing through the editor. When the channel can't reply (WhatsApp window closed), it waits in the editor for you to send."

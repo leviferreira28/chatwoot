@@ -10,13 +10,14 @@ RSpec.describe 'Service reasons API', type: :request do
     team = create(:team, account: account)
 
     post url, params: { service_reason: { name: 'segunda_via', description: 'Pedido de boleto', team_id: team.id,
-                                          hubsoft_ticket_type_id: 45, auto_close: true } },
+                                          hubsoft_ticket_type_id: 45, auto_close: true, priority: 'low' } },
               headers: admin.create_new_auth_token, as: :json
     expect(response).to have_http_status(:ok)
     id = response.parsed_body['id']
 
     get url, headers: admin.create_new_auth_token, as: :json
-    expect(response.parsed_body['payload'].first).to include('name' => 'segunda_via', 'team_name' => team.name, 'auto_close' => true)
+    expect(response.parsed_body['payload'].first).to include('name' => 'segunda_via', 'team_name' => team.name, 'auto_close' => true,
+                                                                   'priority' => 'low')
 
     patch "#{url}/#{id}", params: { service_reason: { active: false } }, headers: admin.create_new_auth_token, as: :json
     expect(account.service_reasons.find(id).active).to be(false)
@@ -35,6 +36,13 @@ RSpec.describe 'Service reasons API', type: :request do
     post "#{url}/import_template", headers: admin.create_new_auth_token, as: :json
 
     expect(response.parsed_body['created']).to eq(27)
+    expect(account.service_reasons.find_by(name: 'sem_acesso').priority).to eq('high')
+  end
+
+  it 'refuses an unknown priority' do
+    post url, params: { service_reason: { name: 'teste', priority: 'maxima' } }, headers: admin.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:unprocessable_entity)
   end
 
   describe 'HubSoft lists' do

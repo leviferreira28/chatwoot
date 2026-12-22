@@ -10,6 +10,7 @@
 #  instructions           :text             default(""), not null
 #  label_title            :string
 #  name                   :string           not null
+#  priority               :integer
 #  created_at             :datetime         not null
 #  updated_at             :datetime         not null
 #  account_id             :bigint           not null
@@ -25,13 +26,17 @@
 # A reason of service ("Motivos de atendimento"): the AI agent picks one by its name when it
 # transfers or closes a conversation, and KzChat applies the rest — the team, the label and,
 # in HubSoft, the atendimento type and the service order (OS) type. The label is created in
-# the account when it doesn't exist yet.
+# the account when it doesn't exist yet. Its priority (the conversation's, as in Chatwoot) is
+# set when an AI agent hands the conversation to the team.
 class ServiceReason < ApplicationRecord
   include KzAuditable
   include RegexHelper
   kz_audited screen: 'service_reasons', label: :name
 
   KZNET_TEMPLATE = Rails.root.join('config/agent_templates/kznet_service_reasons.yml')
+
+  # The same values as Conversation#priority; none when nil
+  enum :priority, { low: 0, medium: 1, high: 2, urgent: 3 }, prefix: true, validate: { allow_nil: true }
 
   belongs_to :account
   belongs_to :team, optional: true
@@ -67,7 +72,7 @@ class ServiceReason < ApplicationRecord
     {
       name: row['name'], description: row['description'], label_title: row['name'],
       team: teams[row['team'].to_s.downcase], hubsoft_ticket_type_id: row['ticket_type_id'], hubsoft_order_type_id: row['order_type_id'],
-      auto_close: row['auto_close'] || false
+      auto_close: row['auto_close'] || false, priority: row['priority']
     }
   end
   private_class_method :template_attributes

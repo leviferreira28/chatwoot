@@ -32,7 +32,9 @@
       "ACTIVE": "Ativo",
       "SAVE": "Salvar",
       "CANCEL": "Cancelar",
-      "ORDER_TYPE": "Tipo de OS no HubSoft"
+      "ORDER_TYPE": "Tipo de OS no HubSoft",
+      "PRIORITY": "Prioridade",
+      "PRIORITY_HELP": "Prioridade com que a conversa chega ao time quando um agente de IA escala ou transfere com este motivo. Ela sobe para Urgente sozinha quando o diagnóstico da conexão deu crítico ou o contrato tem alerta ativo no HubSoft. Nunca baixa uma prioridade que alguém já marcou."
     }
   }
 }

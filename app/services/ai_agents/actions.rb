@@ -92,7 +92,9 @@ class AiAgents::Actions
     outbox.note(I18n.t('ai_agents.engine.escalation_note', agent: agent.name, reason: service_reason&.name || '-',
                                                            details: details.presence || '-'))
     session.stop!
-    delivery.after_last('action' => 'hand_to_team', 'team_id' => service_reason&.team_id, 'label' => service_reason&.label_title)
+    priority = AiAgents::EscalationPriority.new(state: session.state, service_reason: service_reason).value
+    delivery.after_last('action' => 'hand_to_team', 'team_id' => service_reason&.team_id, 'label' => service_reason&.label_title,
+                        'priority' => priority)
     nil
   end
 

@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'ESCALATION_PRIORITY', area: 'AI', date: '2026-12-21' },
   { key: 'GREETING_ON_START_FIX', area: 'SERVICE', date: '2026-12-21', kind: 'fix' },
   { key: 'SIDE_PANEL_READ_ONLY', area: 'SERVICE', date: '2026-12-21' },
   { key: 'AI_PLAN_SPEEDS', area: 'AI', date: '2026-12-21', kind: 'fix' },

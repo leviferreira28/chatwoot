@@ -105,6 +105,20 @@ RSpec.describe AiAgents::Turn do
     expect(saved_session.active).to be(false)
   end
 
+  it "gives the conversation the reason's priority, urgent after a critical diagnosis, and never lowers it" do
+    account.service_reasons.create!(name: 'sem_conexao', description: 'Sem internet', priority: 'high')
+    stub_request(:post, openai).to_return(answer_with(acao: 'escalar', resposta: 'Já te passo para a equipe.',
+                                                      motivo: 'escalacao: sem sinal', motivo_atendimento: 'sem_conexao'))
+
+    run_turn
+    expect(conversation.reload.priority).to eq('high')
+
+    state = AgentConversationState.for_conversation(conversation)
+    state.store!('contrato_selecionado' => '12', 'diagnostico' => { 'contrato_id' => '12', 'severity' => 'critica' })
+    expect(AiAgents::EscalationPriority.new(state: state, service_reason: ServiceReason.last).value).to eq('urgent')
+    expect(AiAgents::DeliveryJob.raised_priority('urgent', 'low')).to eq('urgent')
+  end
+
   it 'hands over to the team when the escalar tool was called, even if the reply came with another action' do
     tool_call = { output: [{ type: 'function_call', call_id: 'c1', name: 'escalar', arguments: { resumo: 'planos sem dados' }.to_json }] }
     stub_request(:post, openai).to_return({ status: 200, headers: json, body: tool_call.to_json },

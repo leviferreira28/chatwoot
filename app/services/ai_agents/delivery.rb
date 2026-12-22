@@ -29,7 +29,7 @@ class AiAgents::Delivery
     @parts << { 'text' => INSTABILITY_REPLY, 'agent_id' => agent.id, 'agent_name' => agent.name }
   end
 
-  # { 'action' => 'hand_to_team', 'team_id' =>, 'label' => } or { 'action' => 'resolve' }
+  # { 'action' => 'hand_to_team', 'team_id' =>, 'label' =>, 'priority' => } or { 'action' => 'resolve' }
   def after_last(action)
     @after = action
   end

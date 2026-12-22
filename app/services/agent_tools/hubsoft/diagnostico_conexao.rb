@@ -12,6 +12,8 @@ class AgentTools::Hubsoft::DiagnosticoConexao < AgentTools::Base
     contract = selected_contract!
     diagnosis = AgentTools::Hubsoft::ConnectionDiagnosis.new(sessions: sessions(contract), readings: readings(contract),
                                                              alert: alert(contract), now: Time.current).perform
+    # Kept for the escalation: a critical diagnosis reaches the team as urgent
+    state.store!('diagnostico' => { 'contrato_id' => contract['contrato_id'], 'severity' => diagnosis['severity'] })
     success(summary(diagnosis, contract), diagnosis.merge('contrato_id' => contract['contrato_id']))
   end
 

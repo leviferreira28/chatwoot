@@ -18,6 +18,9 @@ const emit = defineEmits(['save', 'cancel']);
 
 const form = ref({});
 
+// The conversation's priority (as in Chatwoot) when an AI agent hands it to the team
+const PRIORITIES = ['urgent', 'high', 'medium', 'low'];
+
 watch(
   () => props.reason,
   reason => {
@@ -26,6 +29,7 @@ watch(
       description: reason.description || '',
       instructions: reason.instructions || '',
       team_id: reason.team_id || '',
+      priority: reason.priority || '',
       label_title: reason.label_title || '',
       hubsoft_ticket_type_id: reason.hubsoft_ticket_type_id || '',
       hubsoft_order_type_id: reason.hubsoft_order_type_id || '',
@@ -41,6 +45,7 @@ const submit = () => {
   emit('save', {
     ...form.value,
     team_id: form.value.team_id || null,
+    priority: form.value.priority || null,
     label_title: form.value.label_title || null,
     hubsoft_ticket_type_id: form.value.hubsoft_ticket_type_id || null,
     hubsoft_order_type_id: form.value.hubsoft_order_type_id || null,
@@ -53,7 +58,7 @@ const submit = () => {
     class="flex flex-col gap-4 p-4 rounded-xl outline outline-1 outline-n-weak bg-n-solid-1"
     @submit.prevent="submit"
   >
-    <div class="grid gap-3 sm:grid-cols-2">
+    <div class="grid gap-3 sm:grid-cols-3">
       <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
         {{ $t('SERVICE_REASONS.FORM.NAME') }}
         <input
@@ -69,6 +74,23 @@ const submit = () => {
           <option value="">{{ $t('SERVICE_REASONS.FORM.NO_TEAM') }}</option>
           <option v-for="team in teams" :key="team.id" :value="team.id">
             {{ team.name }}
+          </option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+        <span class="flex items-center gap-1">
+          {{ $t('SERVICE_REASONS.FORM.PRIORITY') }}
+          <span
+            v-tooltip.top="$t('SERVICE_REASONS.FORM.PRIORITY_HELP')"
+            class="i-lucide-circle-help size-3.5 text-n-slate-10"
+          />
+        </span>
+        <select v-model="form.priority" class="!mb-0">
+          <option value="">
+            {{ $t('CONVERSATION.PRIORITY.OPTIONS.NONE') }}
+          </option>
+          <option v-for="level in PRIORITIES" :key="level" :value="level">
+            {{ $t(`CONVERSATION.PRIORITY.OPTIONS.${level.toUpperCase()}`) }}
           </option>
         </select>
       </label>

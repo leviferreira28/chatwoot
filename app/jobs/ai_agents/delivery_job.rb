@@ -34,9 +34,17 @@ class AiAgents::DeliveryJob < ApplicationJob
   def self.hand_to_team(conversation, after)
     conversation.add_labels([after['label']]) if after['label'].present?
     team = conversation.account.teams.find_by(id: after['team_id']) || conversation.team
-    conversation.update!(team: team, status: :open)
+    conversation.update!(team: team, status: :open, priority: raised_priority(conversation.priority, after['priority']))
     # A closed team: the customer learns now when it opens (sent once, also on team change)
     Teams::OutOfOfficeMessageService.new(conversation: conversation).perform
+  end
+
+  # The handover never lowers a priority someone already set
+  def self.raised_priority(current, wanted)
+    return current if wanted.blank?
+    return wanted if current.blank?
+
+    Conversation.priorities.fetch(wanted) > Conversation.priorities.fetch(current) ? wanted : current
   end
 
   def perform(conversation_id, parts, index, after)

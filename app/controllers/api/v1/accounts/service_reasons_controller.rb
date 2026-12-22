@@ -45,11 +45,11 @@ class Api::V1::Accounts::ServiceReasonsController < Api::V1::Accounts::BaseContr
 
   def reason_params
     params.require(:service_reason).permit(:name, :description, :instructions, :team_id, :label_title, :hubsoft_ticket_type_id,
-                                           :hubsoft_order_type_id, :disables_order, :auto_close, :active)
+                                           :hubsoft_order_type_id, :disables_order, :auto_close, :active, :priority)
   end
 
   def present(reason)
     reason.slice(:id, :name, :description, :instructions, :team_id, :label_title, :hubsoft_ticket_type_id, :hubsoft_order_type_id,
-                 :disables_order, :auto_close, :active).merge(team_name: reason.team&.name)
+                 :disables_order, :auto_close, :active, :priority).merge(team_name: reason.team&.name)
   end
 end

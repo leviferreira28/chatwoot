@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "ESCALATION_PRIORITY": {
+        "TITLE": "Prioridade nas conversas escaladas pela IA",
+        "TEXT": "Cada motivo de atendimento ganhou o campo Prioridade (Nenhuma, Baixa, Média, Alta ou Urgente), e a conversa chega ao time com ela quando um agente de IA escala ou transfere. Os motivos do modelo KzNet já vêm preenchidos (ex.: sem acesso, bloqueio e cancelamento em Alta; lentidão, TV e comercial em Média; faturas em Baixa). A prioridade sobe sozinha para Urgente quando o diagnóstico da conexão deu crítico ou o contrato tem alerta ativo no HubSoft, e nunca baixa uma prioridade marcada por alguém. A lista de conversas passa a mostrar as Urgentes e Altas no topo; quem já escolheu outra ordem no menu de ordenação continua com a sua."
+      },
       "GREETING_ON_START_FIX": {
         "TITLE": "Saudação ao iniciar atendimento sai sempre",
         "TEXT": "Ao clicar em Iniciar atendimento, a saudação de Mensagens padrão às vezes não saía: o editor ainda estava carregando um rascunho ou uma sugestão do Copiloto e a saudação era trocada antes do envio. Agora ela é enviada direto, com a assinatura, sem passar pelo editor. Se o canal não permitir responder (janela do WhatsApp fechada), ela fica no editor para você enviar."

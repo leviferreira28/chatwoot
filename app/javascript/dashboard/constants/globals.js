@@ -17,6 +17,9 @@ export default {
     PARTICIPATING: 'participating',
     UNATTENDED: 'unattended',
   },
+  // KzNet: urgent and high priority conversations first, then the latest activity, as before;
+  // an agent's own choice in the list's sort menu wins
+  DEFAULT_SORT_BY: 'priority_desc',
   SORT_BY_TYPE: {
     LAST_ACTIVITY_AT_ASC: 'last_activity_at_asc',
     LAST_ACTIVITY_AT_DESC: 'last_activity_at_desc',

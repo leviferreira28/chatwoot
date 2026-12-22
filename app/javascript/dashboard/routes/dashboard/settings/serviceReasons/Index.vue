@@ -190,6 +190,21 @@ onMounted(async () => {
                   {{ reason.team_name || $t('SERVICE_REASONS.FORM.NO_TEAM') }}
                 </span>
                 <span
+                  v-if="reason.priority"
+                  class="px-1.5 py-0.5 rounded-md text-label-small"
+                  :class="
+                    ['urgent', 'high'].includes(reason.priority)
+                      ? 'bg-n-ruby-3 text-n-ruby-11'
+                      : 'bg-n-amber-3 text-n-amber-11'
+                  "
+                >
+                  {{
+                    $t(
+                      `CONVERSATION.PRIORITY.OPTIONS.${reason.priority.toUpperCase()}`
+                    )
+                  }}
+                </span>
+                <span
                   v-if="reason.auto_close"
                   class="px-1.5 py-0.5 rounded-md text-label-small bg-n-teal-3 text-n-teal-11"
                 >
