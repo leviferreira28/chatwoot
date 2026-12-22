@@ -17,6 +17,7 @@ class AiAgents::Turn
     return if input.pending.empty?
     return if filtered?(agent, input)
 
+    AiAgents::Typing.new(conversation: conversation).show
     answer(agent, input, 0)
     delivery.deliver!
   end

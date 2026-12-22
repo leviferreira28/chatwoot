@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_TYPING": {
+        "TITLE": "\"Typing...\" while the AI answers",
+        "TEXT": "The customer sees \"typing...\" on WhatsApp when the AI agent starts thinking (after the wait to gather messages) and before each balloon of its reply. It works on Evolution Go inboxes and on the hybrid inbox, through its linked WhatsApp. On Meta's official API without a link, \"typing...\" comes with the blue ticks on the customer's message, since that is how WhatsApp shows it. Balloons are 1 second further apart, so \"typing...\" shows after the balloon before."
+      },
       "AI_CHANNEL_LOCK": {
         "TITLE": "Lock on AI agent channels",
         "TEXT": "A channel answered by an AI agent cannot be turned on for another agent: the Channels step shows a lock with who answers it, and to change it the channel is turned off on that agent first. On the channel's AI agent screen, save \"None\" before choosing another agent. A channel used as the transport of a hybrid channel (like box 6's linked WhatsApp) is locked too: the AI goes on the hybrid channel. And a channel with the AI on cannot become a transport while the AI is there."

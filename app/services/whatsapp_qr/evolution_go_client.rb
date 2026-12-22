@@ -43,6 +43,11 @@ class WhatsappQr::EvolutionGoClient < WhatsappQr::Client
     request(:post, '/send/text', payload, key: token).dig('data', 'Info', 'ID')
   end
 
+  # "digitando..." on the customer's WhatsApp, until the next message
+  def send_typing(number:)
+    request(:post, '/message/presence', { number: number, state: 'composing', isAudio: false }, key: token)
+  end
+
   def send_contact(number:, full_name:, phone:)
     payload = { number: number, vcard: { fullName: full_name, phone: phone } }
     request(:post, '/send/contact', payload, key: token).dig('data', 'Info', 'ID')

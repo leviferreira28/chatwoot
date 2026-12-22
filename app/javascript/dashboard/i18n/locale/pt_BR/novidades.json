@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_TYPING": {
+        "TITLE": "\"Digitando...\" enquanto a IA responde",
+        "TEXT": "O cliente vê \"digitando...\" no WhatsApp quando o agente de IA começa a pensar (depois da espera para juntar as mensagens) e antes de cada balão da resposta. Funciona nas caixas do Evolution Go e na caixa híbrida, que mostra pelo WhatsApp vinculado. Na API oficial da Meta sem vínculo, o \"digitando...\" vem junto com os tiques azuis na mensagem do cliente, porque é assim que o WhatsApp mostra. Entre os balões há 1 segundo a mais, para o \"digitando...\" aparecer depois do balão anterior."
+      },
       "AI_CHANNEL_LOCK": {
         "TITLE": "Trava nos canais dos agentes de IA",
         "TEXT": "Um canal atendido por um agente de IA não pode ser ligado em outro agente: no passo Canais aparece um cadeado com quem atende, e para trocar é preciso desligar o canal nesse agente primeiro. Na tela do canal (Agente de IA), para trocar de agente salve \"Nenhum\" antes. O canal usado como transporte de um canal híbrido (como o WhatsApp vinculado da caixa 6) também fica travado: a IA é ligada no canal híbrido. E um canal com IA ligada não pode virar transporte enquanto a IA estiver nele."

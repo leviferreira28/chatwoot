@@ -14,6 +14,16 @@ RSpec.describe AiAgents::DeliveryJob do
     expect(conversation.messages.outgoing.last.content_attributes['ai_agent']).to eq('id' => 1, 'name' => 'Katia')
   end
 
+  it 'shows "digitando..." before the next balloon, then sends it after the pause' do
+    typing = instance_double(AiAgents::Typing, show: nil)
+    allow(AiAgents::Typing).to receive(:new).with(conversation: conversation).and_return(typing)
+
+    expect { described_class.perform_now(conversation.id, parts, 1, nil) }
+      .to have_enqueued_job(described_class).with(conversation.id, parts, 1, nil, true)
+    expect(typing).to have_received(:show)
+    expect(conversation.messages.outgoing.count).to eq(0)
+  end
+
   it "pauses about the account's interval between balloons, 1 s by default" do
     expect(described_class.pause_ms(account)).to eq(1000)
     expect(described_class.pause(1000)).to be_between(0.8, 1.2)
@@ -25,7 +35,7 @@ RSpec.describe AiAgents::DeliveryJob do
   it 'hands the conversation to the team after the last balloon' do
     team = create(:team, account: account)
 
-    described_class.perform_now(conversation.id, parts, 1, { 'action' => 'hand_to_team', 'team_id' => team.id, 'label' => 'segunda_via' })
+    described_class.perform_now(conversation.id, parts, 1, { 'action' => 'hand_to_team', 'team_id' => team.id, 'label' => 'segunda_via' }, true)
 
     expect(conversation.reload).to have_attributes(team: team, status: 'open')
     expect(conversation.label_list).to include('segunda_via')
