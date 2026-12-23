@@ -6,7 +6,7 @@ const { dispatch, getterValues } = vi.hoisted(() => ({
   dispatch: vi.fn(),
   getterValues: {
     'contacts/getContactById': { value: id => ({ id: Number(id) }) },
-    'inboxes/getInboxes': { value: [] },
+    'inboxes/getUsableInboxes': { value: [] },
   },
 }));
 

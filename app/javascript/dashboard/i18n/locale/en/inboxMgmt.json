@@ -23,8 +23,8 @@
         "BODY": "Authenticate your account and create an inbox."
       },
       "AGENT": {
-        "TITLE": "Add Agents",
-        "BODY": "Add agents to the created inbox."
+        "TITLE": "Channel teams",
+        "BODY": "Choose the teams that attend the channel."
       },
       "FINISH": {
         "TITLE": "Voilà!",

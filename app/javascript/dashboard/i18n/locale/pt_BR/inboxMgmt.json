@@ -23,8 +23,8 @@
         "BODY": "Autenticar sua conta e criar uma caixa de entrada."
       },
       "AGENT": {
-        "TITLE": "Adicionar Agentes",
-        "BODY": "Adicionar agentes à caixa de entrada criada."
+        "TITLE": "Times do canal",
+        "BODY": "Escolher os times que atendem o canal."
       },
       "FINISH": {
         "TITLE": "Então!",

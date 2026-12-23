@@ -12,3 +12,5 @@ json.out_of_office_message resource.out_of_office_message
 json.distribution_config resource.distribution_config
 json.open_now resource.open_at?
 json.is_member Current.user.is_a?(User) && Current.user.teams.include?(resource)
+# The channels the team serves ("Canais do time")
+json.inbox_ids resource.team_inboxes.map(&:inbox_id)

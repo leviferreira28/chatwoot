@@ -575,6 +575,7 @@ Rails.application.routes.draw do
             resource :hybrid_mode, only: [:show, :update], controller: 'inboxes/hybrid_modes'
             resource :activation, only: [:update], controller: 'inboxes/activations'
             resource :archive, only: [:update], controller: 'inboxes/archives'
+            resource :teams, only: [:update], controller: 'inboxes/teams'
             resource :conversation_migration, only: [:create], controller: 'inboxes/conversation_migrations'
 
             resource :csat_template, only: [:show, :create], controller: 'inbox_csat_templates' do

@@ -19,6 +19,7 @@ import NextButton from 'dashboard/components-next/button/Button.vue';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
 import SuggestButton from 'dashboard/components-next/captain/classifier/SuggestButton.vue';
 import SuggestionSkeleton from 'dashboard/components-next/captain/classifier/SuggestionSkeleton.vue';
+import { transferTeams } from 'dashboard/helper/teamChannels';
 
 defineProps({
   conversationId: {
@@ -34,7 +35,15 @@ const { t } = useI18n();
 
 const currentChat = useMapGetter('getSelectedChat');
 const currentUser = useMapGetter('getCurrentUser');
-const teams = useMapGetter('teams/getTeams');
+const allTeams = useMapGetter('teams/getTeams');
+// Only the teams that serve the conversation's channel ("Canais do time")
+const teams = computed(() =>
+  transferTeams(
+    allTeams.value,
+    currentChat.value?.inbox_id,
+    currentChat.value?.meta?.team?.id
+  )
+);
 
 const { agentsList } = useAgentsList(true, { includeAIAssignees: true });
 const { accountLabels, savedLabels, onUpdateLabels } = useConversationLabels();

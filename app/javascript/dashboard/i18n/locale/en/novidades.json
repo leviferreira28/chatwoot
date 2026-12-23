@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "TEAM_CHANNELS": {
+        "TITLE": "Who attends each channel is now set by teams",
+        "TEXT": "Each channel has its teams: when creating the channel (Channel teams step), in the channel's Agents tab or in the team form (Team channels field). Those teams' members see and receive the channel's conversations, and whoever joins or leaves a team gains or loses access on their own. Agents are no longer added to a channel directly; the Agents tab shows who attends. Transfers list only the channel's teams. If the AI, an automation or the default team sends a conversation to a team that doesn't serve the channel yet, the channel joins that team's list automatically, recorded in the audit. With the update, each team now serves the channels where one of its members already worked; in those channels, whoever is in no team left. Administrators still see every channel."
+      },
       "TIMEOUT_LOOP": {
         "TITLE": "Conversations no longer bounce back to the same agent",
         "TEXT": "When a conversation times out without being started and nobody else is free, it still goes back to the same agent, but only up to 2 times a day. After that it waits in the queue until another agent is free or that agent takes it from the queue. Before, with a single agent available, it could bounce back and forth all night."

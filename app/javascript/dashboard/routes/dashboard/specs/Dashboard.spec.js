@@ -130,6 +130,9 @@ describe('Dashboard', () => {
           Softphone: true,
           CustomerCallDialog: true,
           InternalChatWindow: true,
+          QuickReadDialog: true,
+          SupportAccessBanner: true,
+          TrialBanner: true,
         },
       },
     });

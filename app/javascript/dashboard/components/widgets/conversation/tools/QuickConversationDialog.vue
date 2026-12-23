@@ -22,6 +22,7 @@ import {
 import Button from 'dashboard/components-next/button/Button.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import { useAdmin } from 'dashboard/composables/useAdmin';
+import { teamsServingInbox } from 'dashboard/helper/teamChannels';
 
 // Starts a conversation by number, in the shape of ZPRO's "Nova conversa": channel kind,
 // session, queue, contact search or number, an optional first message and whether the
@@ -37,10 +38,6 @@ const store = useStore();
 const inboxes = useMapGetter('inboxes/getUsableInboxes');
 const allTeams = useMapGetter('teams/getTeams');
 const { isAdmin } = useAdmin();
-// Agents start conversations only in their own teams; administrators in any
-const teams = computed(() =>
-  allTeams.value.filter(team => isAdmin.value || team.is_member)
-);
 const cannedResponses = useMapGetter('getCannedResponses');
 const accountId = useMapGetter('getCurrentAccountId');
 const { currentAccount } = useAccount();
@@ -50,6 +47,13 @@ const dialogRef = ref(null);
 const channelKind = ref('all');
 const inboxId = ref(null);
 const teamId = ref('');
+// Agents start conversations only in their own teams; administrators in any. Either way,
+// only teams that serve the chosen channel ("Canais do time")
+const teams = computed(() =>
+  teamsServingInbox(allTeams.value, inboxId.value).filter(
+    team => isAdmin.value || team.is_member
+  )
+);
 const contactQuery = ref('');
 const contactResults = ref([]);
 const phoneNumber = ref('');
@@ -90,6 +94,11 @@ const isReady = computed(
     (!needsTeam.value || Boolean(teamId.value))
 );
 
+watch(teams, options => {
+  if (!options.some(team => team.id === teamId.value)) {
+    teamId.value = options.length === 1 ? options[0].id : '';
+  }
+});
 watch(phoneNumber, () => {
   taken.value = null;
   keepNumber.value = false;

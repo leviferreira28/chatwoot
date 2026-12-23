@@ -33,6 +33,7 @@ import {
   isAConversationRoute,
   isAInboxViewRoute,
 } from 'dashboard/helper/routeHelpers';
+import { transferTeams } from 'dashboard/helper/teamChannels';
 
 const SCOPES = ['conversation'];
 
@@ -134,7 +135,15 @@ export function useConversationCommands() {
   const currentAccountId = useMapGetter('getCurrentAccountId');
   const replyMode = useMapGetter('draftMessages/getReplyEditorMode');
   const contextMenuChatId = useMapGetter('getContextMenuChatId');
-  const teams = useMapGetter('teams/getTeams');
+  const allTeams = useMapGetter('teams/getTeams');
+  // Only the teams that serve the conversation's channel ("Canais do time")
+  const teams = computed(() =>
+    transferTeams(
+      allTeams.value,
+      currentChat.value?.inbox_id,
+      currentChat.value?.meta?.team?.id
+    )
+  );
   const getDraftMessage = useMapGetter('draftMessages/get');
 
   const conversationId = computed(() => currentChat.value?.id);

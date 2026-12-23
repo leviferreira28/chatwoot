@@ -7,7 +7,7 @@ import SettingsWrapper from '../SettingsWrapper.vue';
 import Settings from './Settings.vue';
 import InboxChannel from './InboxChannels.vue';
 import ChannelList from './ChannelList.vue';
-import AddAgents from './AddAgents.vue';
+import AddTeams from './AddTeams.vue';
 import FinishSetup from './FinishSetup.vue';
 
 export default {
@@ -86,13 +86,14 @@ export default {
               },
             },
             {
-              path: ':inbox_id/agents',
+              // KzChat: the step now picks the channel's teams; the name stays for the channel forms
+              path: ':inbox_id/teams',
               name: 'settings_inboxes_add_agents',
               meta: {
                 featureFlag: FEATURE_FLAGS.INBOX_MANAGEMENT,
                 permissions: ['administrator'],
               },
-              component: AddAgents,
+              component: AddTeams,
             },
           ],
         },

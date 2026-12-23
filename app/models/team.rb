@@ -29,6 +29,7 @@ class Team < ApplicationRecord
   include AccountCacheRevalidator
   include TeamBusinessHours
   include TeamDistributionSettings
+  include TeamChannels
 
   belongs_to :account
   has_many :team_members, dependent: :destroy_async

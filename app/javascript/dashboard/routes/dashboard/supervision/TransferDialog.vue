@@ -8,6 +8,7 @@ import InboxMigrationAPI from 'dashboard/api/inboxMigration';
 import { useAdmin } from 'dashboard/composables/useAdmin';
 import { migrationTargets } from 'dashboard/helper/inboxMigration';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
+import { teamsServingAllInboxes } from 'dashboard/helper/teamChannels';
 
 // Moves one or many conversations to an agent, to a team's queue or back to the queue
 // they came from. Any agent or team of the account can receive them; the agents the
@@ -32,7 +33,7 @@ const TARGETS = Object.freeze({
 
 const { t } = useI18n();
 const agents = useMapGetter('agents/getAgents');
-const teams = useMapGetter('teams/getTeams');
+const allTeams = useMapGetter('teams/getTeams');
 const inboxes = useMapGetter('inboxes/getInboxes');
 const { isAdmin } = useAdmin();
 
@@ -53,6 +54,10 @@ const targetLabels = computed(() => ({
   [TARGETS.CHANNEL]: t('SUPERVISION.TRANSFER.TO_CHANNEL'),
 }));
 
+// Only the teams that serve every channel of the chosen conversations ("Canais do time")
+const teams = computed(() =>
+  teamsServingAllInboxes(allTeams.value, inboxIds.value)
+);
 const channelOptions = computed(() =>
   isAdmin.value ? migrationTargets(inboxes.value, inboxIds.value) : []
 );

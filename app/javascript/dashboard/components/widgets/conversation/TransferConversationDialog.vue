@@ -9,6 +9,7 @@ import {
   availabilityOf,
   sortAgentsForTransfer,
 } from 'dashboard/helper/transferAgents';
+import { transferTeams } from 'dashboard/helper/teamChannels';
 
 // Transfers the conversation to a colleague or to a team. Used by the queue bar (which
 // also takes the conversation out of the bot) and by the header shortcut. Colleagues show
@@ -22,7 +23,15 @@ const props = defineProps({
 const { t } = useI18n();
 const store = useStore();
 const agents = useMapGetter('agents/getAgents');
-const teams = useMapGetter('teams/getTeams');
+const allTeams = useMapGetter('teams/getTeams');
+// Only the teams that serve the conversation's channel ("Canais do time")
+const teams = computed(() =>
+  transferTeams(
+    allTeams.value,
+    props.conversation.inbox_id,
+    props.conversation.meta?.team?.id
+  )
+);
 
 const TARGETS = { AGENT: 'agent', TEAM: 'team' };
 

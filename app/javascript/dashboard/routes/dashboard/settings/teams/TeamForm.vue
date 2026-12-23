@@ -8,6 +8,8 @@ import NextButton from 'dashboard/components-next/button/Button.vue';
 import Popover from 'dashboard/components-next/popover/Popover.vue';
 import EmojiIcon from 'dashboard/components-next/emoji-icon-picker/EmojiIcon.vue';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
+import TagInput from 'dashboard/components-next/taginput/TagInput.vue';
+import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 
 const EmojiIconPicker = defineAsyncComponent(
   () =>
@@ -22,6 +24,8 @@ export default {
     EmojiIcon,
     Icon,
     EmojiIconPicker,
+    TagInput,
+    HelpTip,
   },
   props: {
     onSubmit: {
@@ -49,6 +53,7 @@ export default {
       allow_auto_assign: allowAutoAssign = true,
       icon = '',
       icon_color: iconColor = '',
+      inbox_ids: inboxIds = [],
     } = formData;
 
     const state = reactive({
@@ -57,13 +62,36 @@ export default {
       allowAutoAssign,
       icon,
       iconColor,
+      // "Canais do time": its members see and receive these channels' conversations
+      inboxIds: [...inboxIds],
     });
 
     const rules = validations;
     const v$ = useVuelidate(rules, state);
     return { state, v$ };
   },
+  computed: {
+    channels() {
+      return this.$store.getters['inboxes/getUsableInboxes'];
+    },
+    selectedChannelNames() {
+      return this.state.inboxIds.map(
+        id => this.channels.find(inbox => inbox.id === id)?.name ?? ''
+      );
+    },
+    channelMenuItems() {
+      return this.channels
+        .filter(({ id }) => !this.state.inboxIds.includes(id))
+        .map(({ id, name }) => ({ label: name, value: id, action: 'select' }));
+    },
+  },
   methods: {
+    addChannel({ value }) {
+      if (!this.state.inboxIds.includes(value)) this.state.inboxIds.push(value);
+    },
+    removeChannel(index) {
+      this.state.inboxIds.splice(index, 1);
+    },
     onSelectIcon({ type, value, color }) {
       this.state.icon = value;
       this.state.iconColor = type === 'icon' ? color : '';
@@ -86,6 +114,7 @@ export default {
         allow_auto_assign: this.state.allowAutoAssign,
         icon: this.state.icon,
         icon_color: this.state.iconColor,
+        inbox_ids: this.state.inboxIds,
       });
     },
   },
@@ -159,6 +188,31 @@ export default {
         "
         @blur="v$.description.$touch"
       />
+      <div class="flex flex-col gap-1">
+        <span
+          class="flex items-center gap-1 text-sm font-medium text-n-slate-12"
+        >
+          {{ $t('TEAM_CHANNELS.TEAM_FIELD') }}
+          <HelpTip
+            :title="$t('TEAM_CHANNELS.TEAM_FIELD')"
+            :text="$t('TEAM_CHANNELS.TEAM_FIELD_HELP')"
+          />
+        </span>
+        <div
+          class="rounded-xl outline outline-1 -outline-offset-1 outline-n-weak hover:outline-n-strong px-2 py-2"
+        >
+          <TagInput
+            :model-value="selectedChannelNames"
+            :placeholder="$t('TEAM_CHANNELS.PICK_CHANNELS')"
+            :menu-items="channelMenuItems"
+            show-dropdown
+            skip-label-dedup
+            :auto-open-dropdown="false"
+            @add="addChannel"
+            @remove="removeChannel"
+          />
+        </div>
+      </div>
       <!-- The distribution switch lives on the team's Distribuição automática page -->
       <p class="w-full mb-0 text-label-small text-n-slate-11">
         {{ $t('TEAM_DISTRIBUTION.FORM_HINT') }}

@@ -400,6 +400,7 @@
       "agent": "Agents",
       "team": "Teams",
       "team_member": "Team agents",
+      "team_inbox": "Team channels",
       "inbox": "Inboxes",
       "inbox_member": "Inbox agents",
       "label": "Labels",
@@ -770,5 +771,24 @@
     "ARCHIVED": "Inbox archived",
     "RESTORED": "Inbox restored. It is back in Channels, still inactive.",
     "ERROR": "Could not archive the inbox"
+  },
+  "TEAM_CHANNELS": {
+    "STEP_TITLE": "Channel teams",
+    "STEP_DESC": "Choose the teams that attend this channel. Their members see and receive its conversations, and whoever joins or leaves a team gains or loses access on their own. Administrators see every channel.",
+    "TAB_LABEL": "Channel teams",
+    "TAB_HELP": "The members of these teams attend the channel: they see its conversations and take part in distribution. To change who attends, change the teams here or each team's members in Teams.",
+    "PICK_TEAMS": "Choose the teams",
+    "NO_TEAMS": "The account has no teams yet. Create them in Settings › Teams, then choose them in the channel's Agents tab.",
+    "FINISH": "Finish",
+    "SAVE": "Save teams",
+    "WHO": "Who attends this channel",
+    "WHO_HELP": "Members of the teams above. The list updates on its own when someone joins or leaves a team.",
+    "WHO_EMPTY": "Nobody yet. Choose a team that has members.",
+    "SAVED": "Channel teams updated",
+    "ERROR": "Could not update the channel teams",
+    "TEAM_FIELD": "Team channels",
+    "TEAM_FIELD_HELP": "This team's members see and receive the conversations of these channels. A conversation transferred to the team from another channel adds that channel here on its own.",
+    "PICK_CHANNELS": "Choose the channels",
+    "DEFAULT_TEAM_HINT": "Only this channel's teams are listed."
   }
 }

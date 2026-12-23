@@ -4,6 +4,7 @@ export const AUDIT_SCREENS = [
   'agent',
   'team',
   'team_member',
+  'team_inbox',
   'inbox',
   'inbox_member',
   'label',

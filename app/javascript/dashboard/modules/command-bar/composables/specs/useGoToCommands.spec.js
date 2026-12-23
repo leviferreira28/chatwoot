@@ -106,6 +106,9 @@ describe('useGoToCommands', () => {
         'inboxes/getInboxes': [
           { id: 7, name: 'Support', channel_type: 'Channel::WebWidget' },
         ],
+        'inboxes/getUsableInboxes': [
+          { id: 7, name: 'Support', channel_type: 'Channel::WebWidget' },
+        ],
         'teams/getTeams': [{ id: 3, name: 'Sales' }],
         'labels/getLabels': [{ id: 9, title: 'billing', color: '#ff0000' }],
         'labels/getLabelsOnSidebar': [{ id: 9, title: 'billing' }],

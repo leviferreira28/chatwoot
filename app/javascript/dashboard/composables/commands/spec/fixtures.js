@@ -162,6 +162,7 @@ export const mockTeamsList = [
     allow_auto_assign: true,
     account_id: 1,
     is_member: false,
+    inbox_ids: [1],
   },
 ];
 

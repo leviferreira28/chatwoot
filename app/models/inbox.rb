@@ -48,6 +48,7 @@ class Inbox < ApplicationRecord
   include InboxAgentAvailability
   include InboxAssignmentSettings
   include InboxKznet
+  include InboxTeams
   include InboxBrandedEmailLayoutable
   include InboxBotStatus
   include InboxCsat

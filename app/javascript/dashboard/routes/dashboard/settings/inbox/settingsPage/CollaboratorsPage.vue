@@ -14,6 +14,8 @@ import TagInput from 'dashboard/components-next/taginput/TagInput.vue';
 import Select from 'dashboard/components-next/select/Select.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import assignmentPoliciesAPI from 'dashboard/api/assignmentPolicies';
+import InboxTeamsAPI from 'dashboard/api/inboxTeams';
+import { teamsServingInbox } from 'dashboard/helper/teamChannels';
 import { useI18n } from 'vue-i18n';
 
 const props = defineProps({
@@ -28,8 +30,10 @@ const route = useRoute();
 const router = useRouter();
 const { t } = useI18n();
 
-const selectedAgentIds = ref([]);
-const isAgentListUpdating = ref(false);
+// "Times do canal": the channel's agents are the members of these teams
+const selectedTeamIds = ref([]);
+const isSavingTeams = ref(false);
+const attendants = ref([]);
 const enableAutoAssignment = ref(false);
 // Conversations that arrive with no team go to this team, and its rules distribute them
 const defaultTeamId = ref('');
@@ -42,33 +46,28 @@ const isLoadingPolicies = ref(false);
 const showPolicyDropdown = ref(false);
 const isLinkingPolicy = ref(false);
 
-const agentList = computed(() => store.getters['agents/getAgents']);
+const allTeams = computed(() => store.getters['teams/getTeams']);
 
-const selectedAgentNames = computed(() =>
-  selectedAgentIds.value.map(
-    id => agentList.value.find(a => a.id === id)?.name ?? ''
+const selectedTeamNames = computed(() =>
+  selectedTeamIds.value.map(
+    id => allTeams.value.find(team => team.id === id)?.name ?? ''
   )
 );
 
-const agentMenuItems = computed(() =>
-  agentList.value
-    .filter(({ id }) => !selectedAgentIds.value.includes(id))
-    .map(({ id, name, thumbnail, avatar_url }) => ({
-      label: name,
-      value: id,
-      action: 'select',
-      thumbnail: { name, src: thumbnail || avatar_url || '' },
-    }))
+const teamMenuItems = computed(() =>
+  allTeams.value
+    .filter(({ id }) => !selectedTeamIds.value.includes(id))
+    .map(({ id, name }) => ({ label: name, value: id, action: 'select' }))
 );
 
-const handleAgentAdd = ({ value }) => {
-  if (!selectedAgentIds.value.includes(value)) {
-    selectedAgentIds.value.push(value);
+const handleTeamAdd = ({ value }) => {
+  if (!selectedTeamIds.value.includes(value)) {
+    selectedTeamIds.value.push(value);
   }
 };
 
-const handleAgentRemove = index => {
-  selectedAgentIds.value.splice(index, 1);
+const handleTeamRemove = index => {
+  selectedTeamIds.value.splice(index, 1);
 };
 
 const isFeatureEnabled = feature => {
@@ -117,7 +116,7 @@ const assignmentMethodLabel = computed(() => {
 
 const teamOptions = computed(() => [
   { value: '', label: t('INBOX_MGMT.AUTO_ASSIGNMENT.NO_DEFAULT_TEAM') },
-  ...store.getters['teams/getTeams'].map(team => ({
+  ...teamsServingInbox(allTeams.value, props.inbox.id).map(team => ({
     value: team.id,
     label: team.name,
   })),
@@ -132,17 +131,14 @@ const assignmentDescription = computed(() =>
   t('INBOX_MGMT.AUTO_ASSIGNMENT.NO_TEAM_SWITCH_HELP')
 );
 
-const fetchAttachedAgents = async () => {
+const fetchAttendants = async () => {
   try {
     const response = await store.dispatch('inboxMembers/get', {
       inboxId: props.inbox.id,
     });
-    const {
-      data: { payload: inboxMembers },
-    } = response;
-    selectedAgentIds.value = inboxMembers.map(m => m.id);
+    attendants.value = response.data.payload;
   } catch (error) {
-    //  Handle error
+    attendants.value = [];
   }
 };
 
@@ -249,18 +245,25 @@ const handleToggleAutoAssignment = async val => {
   }
 };
 
-const updateAgents = async () => {
-  isAgentListUpdating.value = true;
+const saveTeams = async () => {
+  isSavingTeams.value = true;
   try {
-    await store.dispatch('inboxMembers/create', {
-      inboxId: props.inbox.id,
-      agentList: selectedAgentIds.value,
-    });
-    useAlert(t('AGENT_MGMT.EDIT.API.SUCCESS_MESSAGE'));
+    await InboxTeamsAPI.update(props.inbox.id, selectedTeamIds.value);
+    await Promise.all([
+      store.dispatch('teams/get'),
+      store.dispatch('inboxes/get'),
+    ]);
+    await fetchAttendants();
+    // A team taken off the channel stops being its default team (done by the server too)
+    if (!selectedTeamIds.value.includes(Number(defaultTeamId.value))) {
+      defaultTeamId.value = '';
+    }
+    useAlert(t('TEAM_CHANNELS.SAVED'));
   } catch (error) {
-    useAlert(t('AGENT_MGMT.EDIT.API.ERROR_MESSAGE'));
+    useAlert(error?.response?.data?.error || t('TEAM_CHANNELS.ERROR'));
+  } finally {
+    isSavingTeams.value = false;
   }
-  isAgentListUpdating.value = false;
 };
 
 const updateInbox = async () => {
@@ -327,7 +330,10 @@ const setDefaults = () => {
   enableAutoAssignment.value = props.inbox.enable_auto_assignment;
   const config = props.inbox.auto_assignment_config || {};
   defaultTeamId.value = config.default_team_id || '';
-  fetchAttachedAgents();
+  selectedTeamIds.value = teamsServingInbox(allTeams.value, props.inbox.id).map(
+    team => team.id
+  );
+  fetchAttendants();
   if (showAdvancedAssignmentUI.value) {
     fetchAssignmentPolicy();
     fetchAvailablePolicies();
@@ -337,8 +343,8 @@ const setDefaults = () => {
 // Watch only inbox.id to avoid unnecessary refetches when other properties change
 watch(() => props.inbox.id, setDefaults);
 
-onMounted(() => {
-  store.dispatch('teams/get');
+onMounted(async () => {
+  await store.dispatch('teams/get');
   setDefaults();
 });
 </script>
@@ -346,34 +352,64 @@ onMounted(() => {
 <template>
   <div>
     <SettingsFieldSection
-      :label="$t('INBOX_MGMT.SETTINGS_POPUP.INBOX_AGENTS')"
-      :help-text="$t('INBOX_MGMT.SETTINGS_POPUP.INBOX_AGENTS_SUB_TEXT')"
+      :label="$t('TEAM_CHANNELS.TAB_LABEL')"
+      :help-text="$t('TEAM_CHANNELS.TAB_HELP')"
       class="[&>div]:!items-start"
     >
       <div
+        v-if="allTeams.length"
         class="rounded-xl outline outline-1 -outline-offset-1 outline-n-weak hover:outline-n-strong px-2 py-2"
       >
         <TagInput
-          :model-value="selectedAgentNames"
-          :placeholder="$t('INBOX_MGMT.ADD.AGENTS.PICK_AGENTS')"
-          :menu-items="agentMenuItems"
+          :model-value="selectedTeamNames"
+          :placeholder="$t('TEAM_CHANNELS.PICK_TEAMS')"
+          :menu-items="teamMenuItems"
           show-dropdown
           skip-label-dedup
           :auto-open-dropdown="false"
-          @add="handleAgentAdd"
-          @remove="handleAgentRemove"
+          @add="handleTeamAdd"
+          @remove="handleTeamRemove"
         />
       </div>
+      <p v-else class="mb-0 text-body-main text-n-slate-11">
+        {{ $t('TEAM_CHANNELS.NO_TEAMS') }}
+      </p>
 
       <template #extra>
         <div class="grid grid-cols-1 lg:grid-cols-8">
           <div class="col-span-1 lg:col-span-2" />
-          <div class="col-span-1 lg:col-span-6 mt-4 justify-self-end">
-            <NextButton
-              :label="$t('INBOX_MGMT.SETTINGS_POPUP.UPDATE')"
-              :is-loading="isAgentListUpdating"
-              @click="updateAgents"
-            />
+          <div class="col-span-1 lg:col-span-6 mt-4 flex flex-col gap-4">
+            <div class="justify-self-end self-end">
+              <NextButton
+                type="button"
+                :label="$t('TEAM_CHANNELS.SAVE')"
+                :is-loading="isSavingTeams"
+                @click="saveTeams"
+              />
+            </div>
+            <div class="flex flex-col gap-2">
+              <span
+                class="flex items-center gap-1 text-sm font-medium text-n-slate-12"
+              >
+                {{ $t('TEAM_CHANNELS.WHO') }}
+                <HelpTip
+                  :title="$t('TEAM_CHANNELS.WHO')"
+                  :text="$t('TEAM_CHANNELS.WHO_HELP')"
+                />
+              </span>
+              <div v-if="attendants.length" class="flex flex-wrap gap-2">
+                <span
+                  v-for="attendant in attendants"
+                  :key="attendant.id"
+                  class="px-2 py-1 rounded-lg bg-n-alpha-2 text-label-small text-n-slate-12"
+                >
+                  {{ attendant.available_name || attendant.name }}
+                </span>
+              </div>
+              <p v-else class="mb-0 text-label-small text-n-slate-11">
+                {{ $t('TEAM_CHANNELS.WHO_EMPTY') }}
+              </p>
+            </div>
           </div>
         </div>
       </template>
@@ -577,6 +613,7 @@ onMounted(() => {
           </label>
           <Select v-model="defaultTeamId" :options="teamOptions" />
           <p class="mt-1.5 text-label-small text-n-slate-11">
+            {{ $t('TEAM_CHANNELS.DEFAULT_TEAM_HINT') }}
             {{ $t('INBOX_MGMT.AUTO_ASSIGNMENT.RULES_ON_TEAM') }}
           </p>
         </div>

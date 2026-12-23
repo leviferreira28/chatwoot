@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_23_004613) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_23_115948) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -2397,6 +2397,15 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_23_004613) do
     t.boolean "automatic", default: false, null: false
     t.index ["account_id", "date"], name: "index_team_holidays_on_account_id_and_date"
     t.index ["account_id", "ends_at"], name: "index_team_holidays_on_account_id_and_ends_at"
+  end
+
+  create_table "team_inboxes", force: :cascade do |t|
+    t.bigint "team_id", null: false
+    t.bigint "inbox_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["inbox_id"], name: "index_team_inboxes_on_inbox_id"
+    t.index ["team_id", "inbox_id"], name: "index_team_inboxes_on_team_id_and_inbox_id", unique: true
   end
 
   create_table "team_members", force: :cascade do |t|
