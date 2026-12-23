@@ -778,7 +778,7 @@
     "TAB_LABEL": "Channel teams",
     "TAB_HELP": "The members of these teams attend the channel: they see its conversations and take part in distribution. To change who attends, change the teams here or each team's members in Teams.",
     "PICK_TEAMS": "Choose the teams",
-    "NO_TEAMS": "The account has no teams yet. Create them in Settings › Teams, then choose them in the channel's Agents tab.",
+    "NO_TEAMS": "The account has no teams yet. Create them in Settings › Teams, then choose them in the channel's Teams & distribution tab.",
     "FINISH": "Finish",
     "SAVE": "Save teams",
     "WHO": "Who attends this channel",

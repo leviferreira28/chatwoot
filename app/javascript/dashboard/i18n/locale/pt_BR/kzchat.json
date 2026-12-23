@@ -778,7 +778,7 @@
     "TAB_LABEL": "Times do canal",
     "TAB_HELP": "Os membros destes times atendem o canal: veem as conversas e entram na distribuição. Para mudar quem atende, mude os times aqui ou os membros de cada time em Times.",
     "PICK_TEAMS": "Escolha os times",
-    "NO_TEAMS": "A conta ainda não tem times. Crie em Configurações › Times e depois escolha na aba Agentes do canal.",
+    "NO_TEAMS": "A conta ainda não tem times. Crie em Configurações › Times e depois escolha na aba Times e distribuição do canal.",
     "FINISH": "Concluir",
     "SAVE": "Salvar times",
     "WHO": "Quem atende este canal",
