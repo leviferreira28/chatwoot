@@ -793,7 +793,7 @@
   },
   "ZAPSIGN": {
     "TITLE": "Contratos",
-    "HELP": "Contratos enviados para assinatura pela ZapSign a este contato. Ao enviar, você escolhe o modelo, confere os dados já preenchidos (do cadastro feito pela IA, do HubSoft e do contato) e o link de assinatura vai para o cliente nesta conversa. Quando ele assinar, o PDF assinado chega aqui como nota privada.",
+    "HELP": "Contratos enviados para assinatura pela ZapSign a este contato. Ao enviar, você escolhe um modelo da ZapSign ou anexa um PDF já preenchido (como o gerado no HubSoft); no modelo, confere os dados já preenchidos (do cadastro feito pela IA, do HubSoft e do contato) e o link de assinatura vai para o cliente nesta conversa. Quando ele assinar, o PDF assinado chega aqui como nota privada.",
     "SEND": "Enviar contrato",
     "SEND_TITLE": "Enviar contrato para assinatura",
     "SEND_DESCRIPTION": "Escolha o modelo e confira os dados antes de enviar.",
@@ -814,6 +814,14 @@
       "signed": "Assinado",
       "refused": "Recusado",
       "deleted": "Excluído"
-    }
+    },
+    "MODES": {
+      "model": "Modelo da ZapSign",
+      "pdf": "PDF pronto"
+    },
+    "PDF_HINT": "Anexe o contrato já preenchido (por exemplo, o gerado no HubSoft). A ZapSign cria o documento a partir do PDF e o link vai para o cliente nesta conversa.",
+    "PDF_FILE": "Arquivo PDF (até 10 MB)",
+    "PDF_NAME": "Nome do contrato",
+    "PDF_INVALID": "Escolha um arquivo PDF de até 10 MB."
   }
 }

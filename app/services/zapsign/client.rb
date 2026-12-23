@@ -31,6 +31,11 @@ class Zapsign::Client
     request(:post, '/models/create-doc/', body: body.to_json)
   end
 
+  # A contract that is already a PDF (one generated in HubSoft, filled in), sent as base64
+  def upload_document(body)
+    request(:post, '/docs/', body: body.to_json)
+  end
+
   def document(token)
     request(:get, "/docs/#{token}/")
   end

@@ -35,6 +35,20 @@ RSpec.describe Zapsign::SendContractService do
     expect(conversation.messages.outgoing.last.content).to include('https://app.zapsign.com.br/verificar/sig-1', 'Termo de Adesão Fibra')
   end
 
+  it 'sends a contract that is already a filled-in PDF' do
+    uploaded = stub_request(:post, "#{api}/docs/")
+               .with(body: hash_including('name' => 'Contrato HubSoft', 'base64_pdf' => Base64.strict_encode64('%PDF-1.4'),
+                                          'signers' => [hash_including('name' => 'Maria Silva', 'phone_number' => '75999990000')]))
+               .to_return(status: 200, headers: json, body: { token: 'doc-2', signers: [{ token: 'sig-2' }] }.to_json)
+    stub_request(:post, "#{api}/user/company/webhook/").to_return(status: 200, headers: json, body: { id: 10 }.to_json)
+
+    document = described_class.new(conversation: conversation, template_token: 'pdf', template_name: 'Contrato HubSoft', pdf: '%PDF-1.4',
+                                   signer_name: 'Maria Silva', sent_by: 'Levi').perform
+
+    expect(uploaded).to have_been_made
+    expect(document).to have_attributes(template_token: 'pdf', sign_url: 'https://app.zapsign.com.br/verificar/sig-2')
+  end
+
   it 'says what ZapSign refused' do
     stub_request(:post, "#{api}/models/create-doc/").to_return(status: 400, headers: json, body: { detail: 'Modelo inválido' }.to_json)
 

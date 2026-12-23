@@ -1320,6 +1320,7 @@ pt_BR:
       ai_format: 'A IA respondeu fora do formato; tente de novo'
   zapsign:
     errors:
+      pdf: "Envie um arquivo PDF de até 10 MB."
       no_credential: "Cadastre a chave da ZapSign em Configurações › Credenciais (serviço ZapSign)."
       no_signer: "O contato precisa ter nome e WhatsApp para assinar."
       api: "A ZapSign não aceitou: %{error}"

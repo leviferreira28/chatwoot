@@ -31,19 +31,28 @@ const template = ref(null);
 const signerName = ref('');
 const isLoadingTemplate = ref(false);
 const isSending = ref(false);
+// "model": a ZapSign model filled here; "pdf": a contract already filled in (from HubSoft)
+const mode = ref('model');
+const pdfFile = ref(null);
+const pdfName = ref('');
+const contactSigner = ref('');
+const MAX_PDF_BYTES = 10 * 1024 * 1024;
 
-const missingRequired = computed(
-  () =>
+const missingRequired = computed(() => {
+  if (!signerName.value.trim()) return true;
+  if (mode.value === 'pdf') return !pdfFile.value || !pdfName.value.trim();
+  return (
     !template.value ||
-    !signerName.value.trim() ||
     template.value.fields.some(field => field.required && !field.value.trim())
-);
+  );
+});
 
 const loadDocuments = async () => {
   isLoading.value = true;
   try {
     const { data } = await ZapsignAPI.documents(props.conversationId);
     documents.value = data.payload;
+    contactSigner.value = data.signer_name || '';
   } catch (error) {
     documents.value = [];
   } finally {
@@ -54,6 +63,10 @@ const loadDocuments = async () => {
 const openSend = async () => {
   template.value = null;
   templateToken.value = '';
+  mode.value = 'model';
+  pdfFile.value = null;
+  pdfName.value = '';
+  signerName.value = contactSigner.value;
   dialogRef.value.open();
   try {
     const { data } = await ZapsignAPI.templates();
@@ -77,19 +90,42 @@ const loadTemplate = async token => {
   }
 };
 
+const pickPdf = event => {
+  const [file] = event.target.files;
+  if (!file) return;
+  if (file.type !== 'application/pdf' || file.size > MAX_PDF_BYTES) {
+    useAlert(t('ZAPSIGN.PDF_INVALID'));
+    pdfFile.value = null;
+    return;
+  }
+  pdfFile.value = file;
+  pdfName.value ||= file.name.replace(/\.pdf$/i, '');
+};
+
+const sendPdf = () =>
+  ZapsignAPI.sendPdf({
+    conversationId: props.conversationId,
+    file: pdfFile.value,
+    name: pdfName.value.trim(),
+    signerName: signerName.value.trim(),
+  });
+
+const sendModel = () =>
+  ZapsignAPI.send({
+    conversation_id: props.conversationId,
+    template_token: template.value.token,
+    template_name: template.value.name,
+    signer_name: signerName.value.trim(),
+    answers: template.value.fields.map(({ variable, value }) => ({
+      variable,
+      value,
+    })),
+  });
+
 const send = async () => {
   isSending.value = true;
   try {
-    await ZapsignAPI.send({
-      conversation_id: props.conversationId,
-      template_token: template.value.token,
-      template_name: template.value.name,
-      signer_name: signerName.value.trim(),
-      answers: template.value.fields.map(({ variable, value }) => ({
-        variable,
-        value,
-      })),
-    });
+    await (mode.value === 'pdf' ? sendPdf() : sendModel());
     dialogRef.value.close();
     useAlert(t('ZAPSIGN.SENT'));
     loadDocuments();
@@ -187,7 +223,47 @@ watch(() => props.conversationId, loadDocuments, { immediate: true });
       @confirm="send"
     >
       <div class="flex flex-col gap-3">
-        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+        <div class="flex gap-2">
+          <Button
+            v-for="option in ['model', 'pdf']"
+            :key="option"
+            type="button"
+            :label="$t(`ZAPSIGN.MODES.${option}`)"
+            :icon="option === 'pdf' ? 'i-lucide-file-up' : 'i-lucide-file-text'"
+            :slate="mode !== option"
+            :faded="mode !== option"
+            sm
+            @click="mode = option"
+          />
+        </div>
+
+        <template v-if="mode === 'pdf'">
+          <p class="mb-0 text-label-small text-n-slate-11">
+            {{ $t('ZAPSIGN.PDF_HINT') }}
+          </p>
+          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+            {{ $t('ZAPSIGN.PDF_FILE') }}
+            <input
+              type="file"
+              accept="application/pdf"
+              class="!mb-0"
+              @change="pickPdf"
+            />
+          </label>
+          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+            {{ $t('ZAPSIGN.PDF_NAME') }}
+            <input v-model="pdfName" type="text" class="!mb-0" />
+          </label>
+          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+            {{ $t('ZAPSIGN.SIGNER') }}
+            <input v-model="signerName" type="text" class="!mb-0" />
+          </label>
+        </template>
+
+        <label
+          v-if="mode === 'model'"
+          class="flex flex-col gap-1 text-label-small text-n-slate-11"
+        >
           {{ $t('ZAPSIGN.MODEL') }}
           <select v-model="templateToken" class="!mb-0">
             <option value="" disabled>{{ $t('ZAPSIGN.PICK_MODEL') }}</option>
@@ -201,12 +277,12 @@ watch(() => props.conversationId, loadDocuments, { immediate: true });
           </select>
         </label>
         <p
-          v-if="isLoadingTemplate"
+          v-if="mode === 'model' && isLoadingTemplate"
           class="mb-0 text-label-small text-n-slate-11"
         >
           {{ $t('ZAPSIGN.LOADING') }}
         </p>
-        <template v-else-if="template">
+        <template v-else-if="mode === 'model' && template">
           <p class="mb-0 text-label-small text-n-slate-11">
             {{ $t('ZAPSIGN.CHECK_HINT', { phone: template.phone || '—' }) }}
           </p>

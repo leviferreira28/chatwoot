@@ -17,7 +17,7 @@
     "ENTRIES": {
       "ZAPSIGN": {
         "TITLE": "ZapSign contracts in the conversation",
-        "TEXT": "New Contracts tab on the conversation side panel (shown when the ZapSign key is in Settings › Credentials). In Send contract you choose the ZapSign model, check the fields already filled with the AI registration, HubSoft and contact data, and the signing link goes to the customer in the conversation itself. The tab shows each contract of the contact (awaiting, signed, refused or deleted) and lets you copy the link. When the customer signs, the signed PDF arrives in the conversation as a private note."
+        "TEXT": "New Contracts tab on the conversation side panel (shown when the ZapSign key is in Settings › Credentials). In Send contract you choose a ZapSign model or attach a PDF already filled in (such as the contract generated in HubSoft); with a model, check the fields already filled with the AI registration, HubSoft and contact data, and the signing link goes to the customer in the conversation itself. The tab shows each contract of the contact (awaiting, signed, refused or deleted) and lets you copy the link. When the customer signs, the signed PDF arrives in the conversation as a private note."
       },
       "LOCATION_REQUEST": {
         "TITLE": "Location through Zapo and a clearer location request",

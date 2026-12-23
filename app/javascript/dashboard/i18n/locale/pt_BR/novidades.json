@@ -17,7 +17,7 @@
     "ENTRIES": {
       "ZAPSIGN": {
         "TITLE": "Contratos pela ZapSign na conversa",
-        "TEXT": "Nova aba Contratos na lateral da conversa (aparece quando a chave da ZapSign está em Configurações › Credenciais). Em Enviar contrato você escolhe o modelo da ZapSign, confere os campos já preenchidos com o cadastro feito pela IA, os dados do HubSoft e do contato, e o link de assinatura vai para o cliente na própria conversa. A aba mostra cada contrato do contato (aguardando, assinado, recusado ou excluído) e permite copiar o link. Quando o cliente assina, o PDF assinado chega na conversa como nota privada."
+        "TEXT": "Nova aba Contratos na lateral da conversa (aparece quando a chave da ZapSign está em Configurações › Credenciais). Em Enviar contrato você escolhe um modelo da ZapSign ou anexa um PDF já preenchido (como o contrato gerado no HubSoft); no modelo, confere os campos já preenchidos com o cadastro feito pela IA, os dados do HubSoft e do contato, e o link de assinatura vai para o cliente na própria conversa. A aba mostra cada contrato do contato (aguardando, assinado, recusado ou excluído) e permite copiar o link. Quando o cliente assina, o PDF assinado chega na conversa como nota privada."
       },
       "LOCATION_REQUEST": {
         "TITLE": "Localização pelo Zapo e pedido de localização mais claro",

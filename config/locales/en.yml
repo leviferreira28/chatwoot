@@ -1222,6 +1222,7 @@ en:
       ai_format: 'The AI answered in another format; try again'
   zapsign:
     errors:
+      pdf: "Send a PDF file of up to 10 MB."
       no_credential: "Add the ZapSign key in Settings › Credentials (ZapSign provider)."
       no_signer: "The contact needs a name and a WhatsApp number to sign."
       api: "ZapSign did not accept it: %{error}"

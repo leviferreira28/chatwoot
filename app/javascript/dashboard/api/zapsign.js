@@ -31,6 +31,16 @@ class ZapsignAPI extends ApiClient {
   send(payload) {
     return axios.post(this.url, payload);
   }
+
+  // A contract already filled in (PDF generated in HubSoft)
+  sendPdf({ conversationId, file, name, signerName }) {
+    const form = new FormData();
+    form.append('conversation_id', conversationId);
+    form.append('file', file);
+    form.append('template_name', name);
+    form.append('signer_name', signerName);
+    return axios.post(this.url, form);
+  }
 }
 
 export default new ZapsignAPI();

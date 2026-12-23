@@ -25,15 +25,15 @@ class Api::V1::Accounts::ZapsignController < Api::V1::Accounts::BaseController
   def documents
     scope = Current.account.zapsign_documents.latest_first.limit(20)
     scope = @conversation.contact_id ? scope.where(contact_id: @conversation.contact_id) : scope.where(conversation: @conversation)
-    render json: { payload: scope.map { |document| present(document) } }
+    render json: { payload: scope.map { |document| present(document) }, signer_name: Zapsign::Prefill.new(@conversation).values['nome'].to_s }
   end
 
+  # From a model (template_token, answers) or from a PDF already filled in (file, name)
   def create
-    document = Zapsign::SendContractService.new(
-      conversation: @conversation, template_token: params.require(:template_token), template_name: params.require(:template_name),
-      answers: answer_params, signer_name: params.require(:signer_name).to_s.strip, sent_by: Current.user.available_name,
-      message_sender: Current.user
-    ).perform
+    return render json: { error: I18n.t('zapsign.errors.pdf') }, status: :unprocessable_entity if params[:file] && !valid_pdf?
+
+    document = Zapsign::SendContractService.new(conversation: @conversation, signer_name: params.require(:signer_name).to_s.strip,
+                                                sent_by: Current.user.available_name, message_sender: Current.user, **source_params).perform
     render json: present(document)
   rescue Zapsign::SendContractService::Error => e
     render json: { error: e.message }, status: :unprocessable_entity
@@ -51,8 +51,18 @@ class Api::V1::Accounts::ZapsignController < Api::V1::Accounts::BaseController
     authorize(@conversation, :show?)
   end
 
-  def answer_params
-    params.require(:answers).map { |answer| answer.permit(:variable, :value).to_h }
+  def source_params
+    if params[:file]
+      { template_token: Zapsign::SendContractService::PDF_SOURCE, template_name: params.require(:template_name), pdf: params[:file].read }
+    else
+      { template_token: params.require(:template_token), template_name: params.require(:template_name),
+        answers: params.require(:answers).map { |answer| answer.permit(:variable, :value).to_h } }
+    end
+  end
+
+  # ZapSign takes PDFs of up to 10 MB
+  def valid_pdf?
+    params[:file].respond_to?(:read) && params[:file].content_type == 'application/pdf' && params[:file].size <= 10.megabytes
   end
 
   def present(document)
