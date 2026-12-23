@@ -20,5 +20,7 @@ Rails.application.config.filter_parameters += [filter_regex]
 Rails.application.config.filter_parameters += [/\Aapikey\z/i, /\A(text|caption|conversation|content|base64|message)\z/i]
 # ...and who the customer is: name and number, also as WhatsApp addresses (JIDs)
 Rails.application.config.filter_parameters += [
-  /\A(push_?name|phone|phone_number|remotejid|remotejidalt|senderpn|chat|senderalt|recipientalt|participant)\z/i
+  /\A(push_?name|phone|phone_number|remotejid|remotejidalt|senderpn|chat|senderalt|recipientalt|participant)\z/i,
+  # the official API (Meta): the customer's number and profile with their name
+  /\A(from|wa_id|recipient_id|profile)\z/i
 ]
