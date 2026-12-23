@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KATIA_CLOSING_INTENT": {
+        "TITLE": "Katia doesn't close on an \"ok\" right after \"How can I help?\"",
+        "TEXT": "A courtesy-only reply (ok, sure, thanks) to \"How can I help?\" no longer closes the conversation: Katia asks for the request again, in other words, once. It closes if the customer says they need nothing, that was all or it was a mistake, or replies with courtesy again. After \"Can I help with anything else?\", nothing changes. Applies to triage agents created or recreated after the update."
+      },
       "QR_SAME_NUMBER": {
         "TITLE": "A QR inbox on the official number no longer duplicates conversations",
         "TEXT": "A QR code WhatsApp inbox on the same number as an active official inbox no longer opens conversations of its own, even before it is set as transport: the official one already receives everything. If the official inbox is inactivated or archived, the QR inbox receives as usual. On reconnecting, messages over 24 hours old that WhatsApp delivers in a batch are ignored, and newer ones keep the time they were sent (never before the conversation began). Server logs no longer keep message text or instance keys."
