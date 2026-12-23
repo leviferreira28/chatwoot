@@ -257,6 +257,9 @@ Rails.application.routes.draw do
           end
           resource :copilot_setting, only: [:show, :update]
           resource :transcription_setting, only: [:show, :update]
+          resource :zapsign_setting, only: [:show, :update] do
+            post :test
+          end
           resources :quick_conversations, only: [:create]
           resources :conversation_migrations, only: [:create]
           # KzNet: the Super Admin leaves the account before the support hour ends

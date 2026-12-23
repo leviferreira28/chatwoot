@@ -6,6 +6,7 @@ import HubsoftIntegration from './HubsoftIntegration.vue';
 import CopilotIntegration from './CopilotIntegration.vue';
 import TranscriptionIntegration from './TranscriptionIntegration.vue';
 import WhatsappQrIntegration from './WhatsappQrIntegration.vue';
+import ZapsignIntegration from './ZapsignIntegration.vue';
 
 export default {
   routes: [
@@ -60,6 +61,14 @@ export default {
             permissions: ['administrator'],
           },
           component: WhatsappQrIntegration,
+        },
+        {
+          path: 'zapsign',
+          name: 'settings_integration_zapsign',
+          meta: {
+            permissions: ['administrator'],
+          },
+          component: ZapsignIntegration,
         },
       ],
     },

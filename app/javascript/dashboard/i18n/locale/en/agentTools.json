@@ -88,7 +88,7 @@
     "CONTRACTS": {
       "TITLE": "Contract models",
       "HELP": "Pick the ZapSign model of each kind of term. The agent with gerar_contrato uses the offer's kind of term in the plans base (modelo_termo) to pick the model. Fixed values apply to every contract of the model and also come filled in a manual send from the conversation's Contracts tab.",
-      "NO_TEMPLATES": "Add the ZapSign key in Settings › Credentials to pick the models.",
+      "NO_TEMPLATES": "No model found in ZapSign with this key. Check the environment and whether there are active models.",
       "GROUPS": {
         "scm": "Internet (TERMO_SCM_FIBRA)",
         "combo": "Combo internet + mobile (TERMO_COMBO_KZ_CONECTA)",
@@ -98,7 +98,9 @@
       "FIXED": "Fixed values of this model",
       "REMOVE": "Remove fixed value",
       "ADD_FIXED": "Add a field with a fixed value…",
-      "ADD": "Add"
+      "ADD": "Add",
+      "WHERE": "The model and fixed values of each kind of term are in Setup › Integration › ZapSign.",
+      "OPEN": "Open"
     }
   }
 }

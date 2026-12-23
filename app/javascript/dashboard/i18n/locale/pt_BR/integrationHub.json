@@ -174,6 +174,29 @@
       },
       "BASE_URL_PLACEHOLDER": "https://whisper.exemplo.com.br/v1",
       "MODEL_PLACEHOLDER": "whisper-large-v3"
+    },
+    "ZAPSIGN": {
+      "TITLE": "ZapSign",
+      "DESCRIPTION": "Contratos e termos de adesão para assinatura eletrônica, enviados pela conversa ou pela IA.",
+      "PAGE_DESCRIPTION": "A chave da ZapSign e o modelo de contrato de cada tipo de termo. A aba Contratos da conversa e a ferramenta gerar_contrato dos agentes de IA usam o que está aqui.",
+      "KEY_TITLE": "Chave da API",
+      "ENVIRONMENT": "Ambiente",
+      "ENVIRONMENTS": {
+        "production": "Produção (com validade jurídica)",
+        "sandbox": "Teste – sandbox (sem validade jurídica)"
+      },
+      "ENVIRONMENT_HINT": "Use o ambiente da conta onde a chave foi gerada. Chave de sandbox não funciona em produção, nem o contrário.",
+      "API_KEY": "Token da API",
+      "API_KEY_PLACEHOLDER": "Cole o token da ZapSign",
+      "API_KEY_HINT": "Na ZapSign: Configurações › Integrações › API ZapSign.",
+      "API_KEY_KEEP": "Salvo. Digite um novo token só para trocar.",
+      "SAVE": "Salvar",
+      "TEST": "Testar chave",
+      "SAVED": "ZapSign salva",
+      "MODELS_SAVED": "Modelos de contrato salvos",
+      "SAVE_ERROR": "Não foi possível salvar a ZapSign.",
+      "TEST_ERROR": "A ZapSign não respondeu com esta chave.",
+      "USAGE_HINT": "Para a IA gerar o termo, deixe a ferramenta gerar_contrato ligada em Inteligência artificial › Ferramentas › ZapSign e no agente."
     }
   }
 }

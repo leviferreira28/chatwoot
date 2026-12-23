@@ -88,7 +88,7 @@
     "CONTRACTS": {
       "TITLE": "Modelos de contrato",
       "HELP": "Escolha o modelo da ZapSign de cada tipo de termo. O agente de IA com gerar_contrato usa o tipo de termo da oferta na base de planos (modelo_termo) para escolher o modelo. Valores fixos valem em todos os contratos do modelo e também já vêm preenchidos no envio manual pela aba Contratos da conversa.",
-      "NO_TEMPLATES": "Cadastre a chave da ZapSign em Configurações › Credenciais para escolher os modelos.",
+      "NO_TEMPLATES": "Nenhum modelo encontrado na ZapSign com esta chave. Confira o ambiente e se há modelos ativos.",
       "GROUPS": {
         "scm": "Internet (TERMO_SCM_FIBRA)",
         "combo": "Combo internet + móvel (TERMO_COMBO_KZ_CONECTA)",
@@ -98,7 +98,9 @@
       "FIXED": "Valores fixos deste modelo",
       "REMOVE": "Remover valor fixo",
       "ADD_FIXED": "Adicionar campo com valor fixo…",
-      "ADD": "Adicionar"
+      "ADD": "Adicionar",
+      "WHERE": "O modelo e os valores fixos de cada tipo de termo ficam em Configuração › Integração › ZapSign.",
+      "OPEN": "Abrir"
     }
   }
 }

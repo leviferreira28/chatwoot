@@ -3,11 +3,11 @@ import { computed, ref } from 'vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
 import ToolRulesForm from './ToolRulesForm.vue';
-import ContractModelsForm from './ContractModelsForm.vue';
 
 // One section of an integration (Identificação, Financeiro...): a header that folds it and
 // counts the tools on, compact tool cards that open to show their rules and a "Testar"
-// button, and the rules that affect these tools (the contract models, for gerar_contrato).
+// button, and the rules that affect these tools (the contract models of gerar_contrato are
+// set in Integração › ZapSign, linked from here).
 const props = defineProps({
   section: { type: Object, required: true },
   config: { type: Object, required: true },
@@ -132,13 +132,18 @@ const toggleTool = name => {
         </div>
       </div>
 
-      <div v-if="hasContracts" class="pt-3 mt-1 border-t border-n-weak">
-        <ContractModelsForm
-          :config="config"
-          :is-saving="isSaving"
-          @save="values => emit('save', values)"
-        />
-      </div>
+      <p
+        v-if="hasContracts"
+        class="pt-3 mt-1 border-t border-n-weak text-label-small text-n-slate-11"
+      >
+        {{ $t('AGENT_TOOLS.CONTRACTS.WHERE') }}
+        <router-link
+          :to="{ name: 'settings_integration_zapsign' }"
+          class="text-n-brand underline"
+        >
+          {{ $t('AGENT_TOOLS.CONTRACTS.OPEN') }}
+        </router-link>
+      </p>
 
       <div v-if="hasRules" class="pt-3 mt-1 border-t border-n-weak">
         <ToolRulesForm

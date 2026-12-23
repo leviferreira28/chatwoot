@@ -49,7 +49,7 @@ class Api::V1::Accounts::AgentToolsController < Api::V1::Accounts::BaseControlle
   end
 
   def config_params
-    values = params.fetch(:config, {}).permit(*AgentToolSetting::NUMBERS.keys, :id_crm, vencimentos: {}, contratos: {}).to_h
+    values = params.fetch(:config, {}).permit(*AgentToolSetting::NUMBERS.keys, :id_crm, vencimentos: {}).to_h
     terms = params.dig(:config, :kzplay_termos)
     terms.nil? ? values : values.merge('kzplay_termos' => Array(terms).map(&:to_s))
   end

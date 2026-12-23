@@ -4,12 +4,12 @@ import ZapsignAPI from 'dashboard/api/zapsign';
 import Button from 'dashboard/components-next/button/Button.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 
-// The contract models of gerar_contrato: for each kind of term (internet SCM, Combo, Móvel),
-// the ZapSign model it fills and the values that are the same in every contract of it.
-// Picking a model brings its fields; the fixed values the n8n flow used come suggested when
-// the model has those fields. Saves only the models.
+// The contract models: for each kind of term (internet SCM, Combo, Móvel), the ZapSign model
+// the AI agents' gerar_contrato fills and the values that are the same in every contract of
+// it (also used in a manual send of that model). Picking a model brings its fields; the
+// fixed values the n8n flow used come suggested when the model has those fields.
 const props = defineProps({
-  config: { type: Object, required: true },
+  models: { type: Object, default: () => ({}) },
   isSaving: { type: Boolean, default: false },
 });
 
@@ -28,7 +28,7 @@ const SUGGESTED_FIXED = {
 
 const templates = ref([]);
 const loadError = ref('');
-const models = ref({});
+const forms = ref({});
 // The fields of each chosen model: { scm: [{ variable, label }] }
 const fieldsByGroup = ref({});
 const newFixed = ref({});
@@ -49,20 +49,20 @@ const loadFields = async (group, token) => {
 };
 
 watch(
-  () => props.config.contratos,
+  () => props.models,
   saved => {
     const result = {};
     GROUPS.forEach(group => {
       const model = (saved || {})[group] || {};
       result[group] = { ...emptyModel(), ...model, fixos: { ...model.fixos } };
     });
-    models.value = result;
+    forms.value = result;
   },
   { immediate: true }
 );
 
 const suggest = group => {
-  const model = models.value[group];
+  const model = forms.value[group];
   if (Object.keys(model.fixos).length) return;
   (fieldsByGroup.value[group] || []).forEach(({ variable }) => {
     if (SUGGESTED_FIXED[variable])
@@ -71,7 +71,7 @@ const suggest = group => {
 };
 
 const pickModel = async (group, token) => {
-  const model = models.value[group];
+  const model = forms.value[group];
   model.modelo = token;
   model.nome = templates.value.find(item => item.token === token)?.name || '';
   model.fixos = {};
@@ -85,18 +85,18 @@ const labelOf = (group, variable) =>
 
 const freeFields = group =>
   (fieldsByGroup.value[group] || []).filter(
-    field => !(field.variable in models.value[group].fixos)
+    field => !(field.variable in forms.value[group].fixos)
   );
 
 const addFixed = group => {
   const variable = newFixed.value[group];
   if (!variable) return;
-  models.value[group].fixos[variable] = '';
+  forms.value[group].fixos[variable] = '';
   newFixed.value[group] = undefined;
 };
 
 const removeFixed = (group, variable) => {
-  delete models.value[group].fixos[variable];
+  delete forms.value[group].fixos[variable];
 };
 
 const hasTemplates = computed(() => templates.value.length > 0);
@@ -104,10 +104,10 @@ const hasTemplates = computed(() => templates.value.length > 0);
 const save = () => {
   const contratos = {};
   GROUPS.forEach(group => {
-    const { modelo, nome, fixos } = models.value[group];
+    const { modelo, nome, fixos } = forms.value[group];
     if (modelo) contratos[group] = { modelo, nome, fixos };
   });
-  emit('save', { contratos });
+  emit('save', contratos);
 };
 
 onMounted(async () => {
@@ -117,7 +117,7 @@ onMounted(async () => {
   } catch (error) {
     loadError.value = error?.response?.data?.error || '';
   }
-  GROUPS.forEach(group => loadFields(group, models.value[group].modelo));
+  GROUPS.forEach(group => loadFields(group, forms.value[group].modelo));
 });
 </script>
 
@@ -144,7 +144,7 @@ onMounted(async () => {
           {{ $t(`AGENT_TOOLS.CONTRACTS.GROUPS.${group}`) }}
         </span>
         <select
-          :value="models[group].modelo"
+          :value="forms[group].modelo"
           class="!mb-0"
           :disabled="!hasTemplates"
           @change="pickModel(group, $event.target.value)"
@@ -152,12 +152,12 @@ onMounted(async () => {
           <option value="">{{ $t('AGENT_TOOLS.CONTRACTS.NO_MODEL') }}</option>
           <option
             v-if="
-              models[group].modelo &&
-              !templates.some(item => item.token === models[group].modelo)
+              forms[group].modelo &&
+              !templates.some(item => item.token === forms[group].modelo)
             "
-            :value="models[group].modelo"
+            :value="forms[group].modelo"
           >
-            {{ models[group].nome || models[group].modelo }}
+            {{ forms[group].nome || forms[group].modelo }}
           </option>
           <option
             v-for="item in templates"
@@ -169,12 +169,12 @@ onMounted(async () => {
         </select>
       </label>
 
-      <template v-if="models[group].modelo">
+      <template v-if="forms[group].modelo">
         <span class="text-label-small text-n-slate-11">
           {{ $t('AGENT_TOOLS.CONTRACTS.FIXED') }}
         </span>
         <div
-          v-for="(value, variable) in models[group].fixos"
+          v-for="(value, variable) in forms[group].fixos"
           :key="variable"
           class="flex items-center gap-2"
         >
@@ -185,7 +185,7 @@ onMounted(async () => {
             {{ labelOf(group, variable) }}
           </span>
           <input
-            v-model="models[group].fixos[variable]"
+            v-model="forms[group].fixos[variable]"
             type="text"
             class="flex-1 !mb-0"
           />

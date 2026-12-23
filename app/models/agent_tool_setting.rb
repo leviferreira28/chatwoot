@@ -67,7 +67,7 @@ class AgentToolSetting < ApplicationRecord
   # Everything the settings screen shows, defaults included
   def config_with_defaults
     NUMBERS.keys.index_with { |name| number(name) }.merge('kzplay_termos' => kzplay_terms, 'id_crm' => crm_id,
-                                                          'vencimentos' => due_day_ids, 'contratos' => contract_models)
+                                                          'vencimentos' => due_day_ids)
   end
 
   private

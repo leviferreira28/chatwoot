@@ -5,6 +5,7 @@ import VoipSettingAPI from 'dashboard/api/voipSetting';
 import HubsoftSettingAPI from 'dashboard/api/hubsoftSetting';
 import CopilotSettingAPI from 'dashboard/api/copilotSetting';
 import TranscriptionSettingAPI from 'dashboard/api/transcriptionSetting';
+import ZapsignSettingAPI from 'dashboard/api/zapsignSetting';
 import { useMapGetter } from 'dashboard/composables/store';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
@@ -16,6 +17,7 @@ const isPhoneConfigured = ref(false);
 const isHubsoftConfigured = ref(false);
 const isCopilotConfigured = ref(false);
 const isTranscriptionConfigured = ref(false);
+const isZapsignConfigured = ref(false);
 const currentUser = useMapGetter('getCurrentUser');
 // The WhatsApp QR servers are installation-wide, so only super admins manage them
 const isSuperAdmin = computed(() => currentUser.value?.type === 'SuperAdmin');
@@ -57,6 +59,17 @@ const cards = computed(() => [
     to: { name: 'settings_integration_hubsoft' },
   },
   {
+    key: 'zapsign',
+    icon: 'i-lucide-file-signature',
+    title: t('INTEGRATION_HUB.ZAPSIGN.TITLE'),
+    description: t('INTEGRATION_HUB.ZAPSIGN.DESCRIPTION'),
+    status: isZapsignConfigured.value
+      ? t('INTEGRATION_HUB.CONNECTED')
+      : t('INTEGRATION_HUB.NOT_CONFIGURED'),
+    isConnected: isZapsignConfigured.value,
+    to: { name: 'settings_integration_zapsign' },
+  },
+  {
     key: 'copilot',
     icon: 'i-ph-sparkle-fill',
     title: t('INTEGRATION_HUB.COPILOT.TITLE'),
@@ -90,12 +103,14 @@ const cards = computed(() => [
 ]);
 
 onMounted(async () => {
-  const [phone, hubsoft, copilot, transcription] = await Promise.allSettled([
-    VoipSettingAPI.show(),
-    HubsoftSettingAPI.show(),
-    CopilotSettingAPI.show(),
-    TranscriptionSettingAPI.show(),
-  ]);
+  const [phone, hubsoft, copilot, transcription, zapsign] =
+    await Promise.allSettled([
+      VoipSettingAPI.show(),
+      HubsoftSettingAPI.show(),
+      CopilotSettingAPI.show(),
+      TranscriptionSettingAPI.show(),
+      ZapsignSettingAPI.show(),
+    ]);
   isPhoneConfigured.value =
     phone.status === 'fulfilled' && phone.value.data.configured;
   isHubsoftConfigured.value =
@@ -104,6 +119,8 @@ onMounted(async () => {
     copilot.status === 'fulfilled' && copilot.value.data.configured;
   isTranscriptionConfigured.value =
     transcription.status === 'fulfilled' && transcription.value.data.configured;
+  isZapsignConfigured.value =
+    zapsign.status === 'fulfilled' && zapsign.value.data.configured;
 });
 </script>
 

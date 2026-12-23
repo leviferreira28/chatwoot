@@ -1,6 +1,6 @@
-# The ZapSign API (https://docs.zapsign.com.br) with the account's ZapSign credential
-# (Configurações › Credenciais): the dynamic models (Modelos), a document created from one,
-# its details and the webhook that follows it.
+# The ZapSign API (https://docs.zapsign.com.br) with the account's ZapSign key (Configuração ›
+# Integração › ZapSign; production, or the sandbox base URL): the dynamic models (Modelos), a
+# document created from one, its details and the webhook that follows it.
 class Zapsign::Client
   TIMEOUT_SECONDS = 20
   MAX_TEMPLATE_PAGES = 5
@@ -10,7 +10,7 @@ class Zapsign::Client
   pattr_initialize :credential
 
   def self.for(account)
-    credential = Credential.available_to(account).find_by(provider: 'zapsign')
+    credential = account.credentials.find_by(provider: 'zapsign') || Credential.available_to(account).find_by(provider: 'zapsign')
     credential && new(credential)
   end
 

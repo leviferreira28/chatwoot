@@ -1,12 +1,12 @@
 # "Credenciais" (administrators): the account's own API keys, and the global ones the Super
-# Admin shared with it (read only). A key is never sent back, only its masked form; leaving
-# it blank on edit keeps the saved one.
+# Admin shared with it (read only); the ZapSign key lives in Integração › ZapSign. A key is
+# never sent back, only its masked form; leaving it blank on edit keeps the saved one.
 class Api::V1::Accounts::CredentialsController < Api::V1::Accounts::BaseController
   before_action :check_admin_authorization?
   before_action :fetch_own_credential, only: [:update, :destroy]
 
   def index
-    credentials = Credential.available_to(Current.account).order(:name)
+    credentials = Credential.available_to(Current.account).where.not(provider: 'zapsign').order(:name)
     render json: { payload: credentials.map { |credential| present(credential) } }
   end
 
