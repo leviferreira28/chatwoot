@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_RESOLVED_BY": {
+        "TITLE": "A conversation closed by the AI shows who closed it",
+        "TEXT": "When an AI agent closes the conversation (normal close, follow-up without an answer or message filter), the history now shows \"Conversation was marked resolved by Katia (AI agent)\" instead of the auto-resolve notice \"due to 0 minutes of inactivity\"."
+      },
       "AI_FOLLOWUP": {
         "TITLE": "AI agents pick the conversation up when the customer stops answering",
         "TEXT": "New Follow-up step on each AI agent (Artificial intelligence › Agents). When on and the customer stops answering the agent, the AI picks the conversation up with a short message about the last pending point (1st at 30 min, 2nd 30 min later) and, without an answer, closes it 20 min later with the protocol, as the n8n follow-up did. The times and sending hours (8 to 19 by default) are configurable. Only for conversations with the AI, with no human agent and no escalation; if the customer answers, everything goes on as usual. On closing, it is registered in HubSoft only if there was already a demand. The screen warns when the inactivity auto-resolve would close the conversation first."

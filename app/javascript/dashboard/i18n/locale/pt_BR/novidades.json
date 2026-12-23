@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_RESOLVED_BY": {
+        "TITLE": "Conversa encerrada pela IA mostra quem encerrou",
+        "TEXT": "Quando um agente de IA encerra a conversa (encerramento normal, retomada sem resposta ou filtro de mensagem), o histórico passa a mostrar \"Conversa foi marcada como resolvida por Katia (agente de IA)\", no lugar do aviso de resolução automática \"por ter 0 minutos de inatividade\"."
+      },
       "AI_FOLLOWUP": {
         "TITLE": "Agentes de IA retomam a conversa quando o cliente para de responder",
         "TEXT": "Nova etapa Retomada no cadastro de cada agente de IA (Inteligência artificial › Agentes). Ligada, quando o cliente para de responder ao agente, a IA retoma a conversa com uma mensagem curta sobre a última pendência (1ª retomada aos 30 min, 2ª 30 min depois) e, sem resposta, encerra 20 min depois com o protocolo, como fazia o follow-up do n8n. Os tempos e o horário de envio (padrão 8h às 19h) são configuráveis. Só vale para conversas com a IA, sem atendente e sem escalação; se o cliente responder, tudo segue normal. No encerramento, o atendimento é registrado no HubSoft só se já havia uma demanda. A tela avisa se a resolução automática por inatividade fechar a conversa antes."

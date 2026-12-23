@@ -62,6 +62,8 @@ RSpec.describe AiAgents::Followup do
     expect(ai_replies.join("\n").squish).to include(footer.squish)
     expect(conversation.reload).to be_resolved
     expect(conversation.ai_logs.last.title).to eq(I18n.t('ai_agents.followup.closed'))
+    resolved_by = I18n.t('conversations.activity.status.resolved', user_name: I18n.t('ai_agents.activity_actor', agent: 'Katia'))
+    expect(Conversations::ActivityMessageJob).to have_been_enqueued.with(conversation, hash_including(content: resolved_by))
   end
 
   it 'starts over when the customer answers' do

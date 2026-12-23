@@ -97,6 +97,9 @@ module ActivityMessageHandler
     elsif Current.executed_by.instance_of?(Contact)
       Current.executed_by = nil
       I18n.t('conversations.activity.status.system_auto_open')
+    elsif Current.executed_by.instance_of?(AiAgent)
+      # KzChat: an AI agent closed the conversation, not the inactivity auto-resolve
+      I18n.t("conversations.activity.status.#{status}", user_name: I18n.t('ai_agents.activity_actor', agent: Current.executed_by.name))
     end
   end
 

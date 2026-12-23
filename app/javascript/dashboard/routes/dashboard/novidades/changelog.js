@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'AI_RESOLVED_BY', area: 'AI', date: '2026-12-23', kind: 'fix' },
   { key: 'AI_FOLLOWUP', area: 'AI', date: '2026-12-23' },
   { key: 'KATIA_CLOSING_INTENT', area: 'AI', date: '2026-12-23', kind: 'fix' },
   { key: 'QR_SAME_NUMBER', area: 'WHATSAPP', date: '2026-12-23', kind: 'fix' },

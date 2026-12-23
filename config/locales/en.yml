@@ -1221,6 +1221,7 @@ en:
       ai_failed: 'The AI did not answer: %{error}'
       ai_format: 'The AI answered in another format; try again'
   ai_agents:
+    activity_actor: '%{agent} (AI agent)'
     followup:
       failed: 'Follow-up: the AI did not write the message (every model failed)'
       step_1: 'Follow-up: 1st message to pick up the conversation'

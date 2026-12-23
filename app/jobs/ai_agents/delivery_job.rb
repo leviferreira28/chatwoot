@@ -32,13 +32,17 @@ class AiAgents::DeliveryJob < ApplicationJob
     Redis::Alfred.delete(format(AiAgents::Delivery::SENDING_KEY, id: conversation.id))
     case after&.dig('action')
     when 'hand_to_team' then hand_to_team(conversation, after)
-    when 'resolve' then resolve(conversation, after['ticket'])
+    when 'resolve' then resolve(conversation, after['ticket'], after['agent_id'])
     end
   end
 
-  def self.resolve(conversation, ticket)
+  # The conversation's history says which AI agent resolved it (ActivityMessageHandler)
+  def self.resolve(conversation, ticket, agent_id = nil)
+    Current.executed_by = conversation.account.ai_agents.find_by(id: agent_id)
     conversation.resolved!
     AiAgents::ClosingTicketJob.perform_later(conversation.id, ticket) if ticket
+  ensure
+    Current.executed_by = nil
   end
 
   def self.hand_to_team(conversation, after)

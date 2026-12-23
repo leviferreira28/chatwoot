@@ -6,7 +6,7 @@ class AiAgents::FilterAction
 
   def perform
     case filter.filter_action
-    when 'close' then conversation.resolved!
+    when 'close' then AiAgents::DeliveryJob.resolve(conversation, nil, agent.id)
     when 'reply' then outbox.post(filter.reply_text)
     when 'handoff' then hand_over
     when 'reset' then reset

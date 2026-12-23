@@ -84,7 +84,7 @@ class AiAgents::Followup
     text = I18n.t('ai_agents.followup.closing_text') if text.blank?
     ticket = closing_ticket
     deliver("#{text}\n\n#{I18n.t('ai_agents.followup.closing_footer', protocol: ConversationTools::Protocol.for(conversation))}",
-            { 'action' => 'resolve', 'ticket' => ticket }.compact)
+            { 'action' => 'resolve', 'agent_id' => agent.id, 'ticket' => ticket }.compact)
     log(CLOSE_STEP, I18n.t(ticket ? 'ai_agents.followup.closed_registered' : 'ai_agents.followup.closed'))
   end
 
