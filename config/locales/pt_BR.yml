@@ -1014,6 +1014,7 @@ pt_BR:
       crm_id: "id_crm deve ser um número"
       due_days: "Vencimentos devem ser pares dia → id numéricos"
       prospect_settings: A origem do cadastro (id_crm) não está configurada na tela Ferramentas. Encaminhe para a equipe especializada.
+      contract_models: "Modelos de contrato inválidos: cada tipo de termo (scm, combo, movel) tem modelo, nome e valores fixos em texto"
       no_contract: Nenhum contrato selecionado. Identifique o cliente e selecione o contrato antes.
       failed: "Falha ao executar a ferramenta (%{error}). Não informe o erro ao cliente."
     customer:
@@ -1112,6 +1113,21 @@ pt_BR:
         falha: "Resposta incerta do HubSoft (%{error}). Não repita o cadastro → escalar."
         atividade: "%{agent} fez o pré-cadastro de %{name} no HubSoft"
         cadastrado: Pré-cadastro realizado com sucesso. Agradeça ao cliente e siga para o próximo passo.
+      gerar_contrato:
+        description: Gera na ZapSign o termo de adesão da venda fechada, no modelo do tipo de termo da oferta (internet, Combo ou Móvel), e devolve o link de assinatura (sign_url). Use uma única vez, logo depois do pré-cadastro registrado, com os dados da oferta copiados da base de planos e os do cliente e da venda.
+        rules: Nunca repete. O modelo e os valores fixos de cada tipo de termo vêm da aba ZapSign desta tela. Os dados do pré-cadastro completam o que faltar. Resposta incerta da ZapSign trava novas tentativas e pede escalação. No registro de execuções ficam só os nomes dos campos.
+        ja_gerado: O termo deste atendimento já foi gerado. Não gere de novo; reenvie o mesmo link se ele estiver na conversa, ou escale.
+        incerto: Não foi possível confirmar se o termo anterior foi criado. Não tente de novo → escalar.
+        termo_desconhecido: Não foi possível saber o tipo de termo. Envie modelo_termo exatamente como na base de planos (TERMO_SCM_FIBRA, TERMO_COMBO_KZ_CONECTA ou TERMO_KZMOVEL).
+        sem_modelo: "O modelo de %{termo} não está configurado na tela Ferramentas › ZapSign. Encaminhe para a equipe especializada."
+        faltando: "Faltam dados para o termo: %{fields}. Copie da base de planos ou colete com o cliente antes."
+        simulado: "Simulação: estes seriam os campos do termo (%{modelo}) enviados à ZapSign."
+        gerado: Termo gerado. Envie ao cliente o link de assinatura (sign_url) nesta resposta e escale no mesmo turno.
+        falha: "Resposta incerta da ZapSign (%{error}). Não repita → escalar."
+        termos:
+          scm: Termo de internet (SCM)
+          combo: Termo Combo
+          movel: Termo Móvel
       enviar_login_kzplay:
         description: Envia ao cliente o login e a senha do KzPlay do contrato selecionado. Você não vê os dados; só recebe a confirmação de envio.
         rules: Só para contrato com pacote KzPlay. Os dados vão direto ao cliente, nunca ao agente de IA, e cada envio fica na auditoria.

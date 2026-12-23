@@ -894,6 +894,7 @@ en:
       crm_id: "id_crm must be a number"
       due_days: "Due days must be numeric day → id pairs"
       prospect_settings: The registration origin (id_crm) is not set on the Tools screen. Hand over to the specialised team.
+      contract_models: Invalid contract models — each kind of term (scm, combo, movel) has a model, a name and fixed values as text
       no_contract: No contract selected. Identify the customer and select the contract first.
       failed: "The tool failed (%{error}). Don't tell the customer about the error."
     customer:
@@ -992,6 +993,21 @@ en:
         falha: "Unclear answer from HubSoft (%{error}). Don't repeat the registration → escalate."
         atividade: "%{agent} registered %{name} as a HubSoft prospect"
         cadastrado: Registration done. Thank the customer and go on to the next step.
+      gerar_contrato:
+        description: Generates in ZapSign the term of adhesion of a closed sale, in the model of the offer's kind of term (internet, Combo or Mobile), and returns the signing link (sign_url). Use it once, right after the registration, with the offer data copied from the plans base and the customer's and sale's data.
+        rules: Never repeated. The model and fixed values of each kind of term come from the ZapSign tab of this screen. The registration data fills what is missing. An uncertain ZapSign answer blocks new attempts and asks for a hand-over. The call log keeps only the field names.
+        ja_gerado: The term of this conversation was already generated. Don't generate it again; resend the same link if it is in the conversation, or escalate.
+        incerto: It was not possible to confirm whether the previous term was created. Don't try again → escalate.
+        termo_desconhecido: The kind of term is unknown. Send modelo_termo exactly as in the plans base (TERMO_SCM_FIBRA, TERMO_COMBO_KZ_CONECTA or TERMO_KZMOVEL).
+        sem_modelo: "The %{termo} model is not set on the Tools › ZapSign screen. Hand over to the specialised team."
+        faltando: "Data missing for the term: %{fields}. Copy it from the plans base or collect it from the customer first."
+        simulado: "Simulation: these would be the fields of the term (%{modelo}) sent to ZapSign."
+        gerado: Term generated. Send the customer the signing link (sign_url) in this reply and escalate in the same turn.
+        falha: "Uncertain ZapSign answer (%{error}). Don't repeat → escalate."
+        termos:
+          scm: Internet term (SCM)
+          combo: Combo term
+          movel: Mobile term
       enviar_login_kzplay:
         description: Sends the customer the KzPlay login and password of the selected contract. You don't see them; you only get the confirmation.
         rules: Only for a contract with a KzPlay package. The data goes straight to the customer, never to the AI agent, and each sending is audited.

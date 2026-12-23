@@ -2,7 +2,8 @@
 # ZapSign creates it from the model with the values checked by whoever sends it, or from a PDF
 # already filled in (pdf: the file's bytes, template_token "pdf"), follows it
 # with a webhook to KzChat, and the signing link goes to the customer in the conversation
-# itself. A private note records who sent which contract.
+# itself (an AI agent sends it in its own reply: notify_customer false). A note records who
+# sent which contract.
 class Zapsign::SendContractService
   class Error < StandardError; end
 
@@ -10,7 +11,7 @@ class Zapsign::SendContractService
   PDF_SOURCE = 'pdf'.freeze
 
   pattr_initialize [:conversation!, :template_token!, :template_name!, :signer_name!, :sent_by!,
-                    { answers: [], pdf: nil, message_sender: nil }]
+                    { answers: [], pdf: nil, message_sender: nil, notify_customer: true }]
 
   def perform
     raise Error, I18n.t('zapsign.errors.no_credential') if client.nil?
@@ -64,6 +65,8 @@ class Zapsign::SendContractService
   end
 
   def send_link(record)
+    return note(I18n.t('zapsign.notes.sent', contract: record.name, by: sent_by)) unless notify_customer
+
     first_name = AiAgents::ContactName.first_name(signer_name).presence || signer_name
     conversation.messages.create!(account: conversation.account, inbox: conversation.inbox, message_type: :outgoing,
                                   sender: message_sender, content: I18n.t('zapsign.link_message', name: first_name,

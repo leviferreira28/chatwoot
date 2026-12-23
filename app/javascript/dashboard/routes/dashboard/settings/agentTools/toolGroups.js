@@ -53,6 +53,14 @@ export const SECTIONS_BY_INTEGRATION = {
       extras: ['id_crm', 'vencimentos', 'google_maps_key'],
     },
   ],
+  zapsign: [
+    {
+      key: 'contratos',
+      tools: ['gerar_contrato'],
+      numbers: [],
+      extras: ['contratos'],
+    },
+  ],
 };
 
 // The sections of one integration with its tools in them, empty sections left out

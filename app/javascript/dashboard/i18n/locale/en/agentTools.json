@@ -7,7 +7,8 @@
     "HELP": "Each tool has rules that always apply, whatever the prompt says: the remote restart keeps to its limit per conversation, and the KzPlay login goes straight to the customer, without the AI seeing the password. Turn off here what the account doesn't use. Tools are grouped by subject, each group with the rules that affect it. Click a tool to see its rules and the Test button.",
     "INTEGRATION": {
       "hubsoft": "HubSoft",
-      "kzchat": "KzChat"
+      "kzchat": "KzChat",
+      "zapsign": "ZapSign"
     },
     "CHANGES_DATA": "Takes action",
     "READ_ONLY": "Read only",
@@ -73,6 +74,7 @@
       "financeiro": "Billing",
       "suporte": "Technical support",
       "vendas": "Sales",
+      "contratos": "Contracts (term of adhesion)",
       "outras": "Tools"
     },
     "ENABLED_COUNT": "{on} of {total} on",
@@ -82,6 +84,21 @@
       "log": "Log"
     },
     "TEST_TOOL": "Test",
-    "SECTION_RULES": "Rules of this group"
+    "SECTION_RULES": "Rules of this group",
+    "CONTRACTS": {
+      "TITLE": "Contract models",
+      "HELP": "Pick the ZapSign model of each kind of term. The agent with gerar_contrato uses the offer's kind of term in the plans base (modelo_termo) to pick the model. Fixed values apply to every contract of the model and also come filled in a manual send from the conversation's Contracts tab.",
+      "NO_TEMPLATES": "Add the ZapSign key in Settings › Credentials to pick the models.",
+      "GROUPS": {
+        "scm": "Internet (TERMO_SCM_FIBRA)",
+        "combo": "Combo internet + mobile (TERMO_COMBO_KZ_CONECTA)",
+        "movel": "Mobile only (TERMO_KZMOVEL)"
+      },
+      "NO_MODEL": "No model (the AI hands over to the team)",
+      "FIXED": "Fixed values of this model",
+      "REMOVE": "Remove fixed value",
+      "ADD_FIXED": "Add a field with a fixed value…",
+      "ADD": "Add"
+    }
   }
 }

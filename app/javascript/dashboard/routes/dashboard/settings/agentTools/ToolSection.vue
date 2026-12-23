@@ -3,10 +3,11 @@ import { computed, ref } from 'vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
 import ToolRulesForm from './ToolRulesForm.vue';
+import ContractModelsForm from './ContractModelsForm.vue';
 
 // One section of an integration (Identificação, Financeiro...): a header that folds it and
 // counts the tools on, compact tool cards that open to show their rules and a "Testar"
-// button, and the rules that affect these tools.
+// button, and the rules that affect these tools (the contract models, for gerar_contrato).
 const props = defineProps({
   section: { type: Object, required: true },
   config: { type: Object, required: true },
@@ -23,8 +24,16 @@ const openTool = ref('');
 const enabledCount = computed(
   () => props.section.tools.filter(tool => tool.enabled).length
 );
+const CONTRACTS_EXTRA = 'contratos';
+
+const ruleExtras = computed(() =>
+  props.section.extras.filter(extra => extra !== CONTRACTS_EXTRA)
+);
 const hasRules = computed(
-  () => props.section.numbers.length > 0 || props.section.extras.length > 0
+  () => props.section.numbers.length > 0 || ruleExtras.value.length > 0
+);
+const hasContracts = computed(() =>
+  props.section.extras.includes(CONTRACTS_EXTRA)
 );
 
 const toggleTool = name => {
@@ -123,10 +132,18 @@ const toggleTool = name => {
         </div>
       </div>
 
+      <div v-if="hasContracts" class="pt-3 mt-1 border-t border-n-weak">
+        <ContractModelsForm
+          :config="config"
+          :is-saving="isSaving"
+          @save="values => emit('save', values)"
+        />
+      </div>
+
       <div v-if="hasRules" class="pt-3 mt-1 border-t border-n-weak">
         <ToolRulesForm
           :numbers="section.numbers"
-          :extras="section.extras"
+          :extras="ruleExtras"
           :title="$t('AGENT_TOOLS.SECTION_RULES')"
           :config="config"
           :limits="limits"

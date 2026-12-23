@@ -23,4 +23,21 @@ RSpec.describe Zapsign::Prefill do
     expect(values).to eq('{{NOME COMPLETO}}' => 'Maria da Silva', '{{CPF}}' => '12345678909', '{{NOME DA MAE}}' => 'Ana',
                          '{{ENDERECO}}' => 'Rua A, 10, Centro, Serrinha, BA, 48700000', '{{VALOR}}' => '99.90', '{{OUTRO}}' => '')
   end
+
+  it 'fills the KzNet variables by name and the model fixed values, leaving fields about something else empty' do
+    AgentConversationState.for_conversation(conversation).store!(
+      'prospecto' => { 'nome_cliente' => 'Maria da Silva', 'cpf_cnpj' => '12345678909', 'plano_valor' => '99.90', 'dia_vencimento' => 10 }
+    )
+    inputs = %w[nome_cliente cpf_cnpj_cliente dia_vencimento representante_legal_nome nome_contrato valor_reposicao_chip
+                telefone_secundario_cliente versao_contrato_scm].each_with_index.map do |name, index|
+      { 'variable' => "{{#{name}}}", 'label' => name, 'order' => index }
+    end
+
+    fields = described_class.new(conversation).fields(inputs, fixed: { '{{versao_contrato_scm}}' => 'SCM-2024.12' })
+    values = fields.to_h { |field| [field[:variable].delete('{}'), field[:value]] }
+
+    expect(values).to eq('nome_cliente' => 'Maria da Silva', 'cpf_cnpj_cliente' => '12345678909', 'dia_vencimento' => '10',
+                         'representante_legal_nome' => '', 'nome_contrato' => '', 'valor_reposicao_chip' => '',
+                         'telefone_secundario_cliente' => '', 'versao_contrato_scm' => 'SCM-2024.12')
+  end
 end

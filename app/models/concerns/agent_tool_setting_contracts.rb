@@ -1,0 +1,48 @@
+# The contract models of the AI agents' gerar_contrato tool (Ferramentas › ZapSign): for
+# each kind of term (internet SCM, Combo, Móvel), the ZapSign model it fills and the values
+# that are the same in every contract of that model ({{versao_contrato_scm}} => "SCM-2024.12").
+# The fixed values also start the fields of a manual send of the same model.
+module AgentToolSettingContracts
+  extend ActiveSupport::Concern
+
+  CONTRACT_GROUPS = %w[scm combo movel].freeze
+
+  included do
+    validate :contract_models_shape
+  end
+
+  # { 'scm' => { 'modelo' => token, 'nome' => name, 'fixos' => { '{{var}}' => 'value' } } }
+  def contract_models
+    models = config['contratos']
+    models.is_a?(Hash) ? models.slice(*CONTRACT_GROUPS) : {}
+  end
+
+  def contract_model(group)
+    model = contract_models[group].to_h
+    model['modelo'].present? ? model : nil
+  end
+
+  # The fixed values of the model with this token, from whichever kind of term uses it
+  def contract_fixed_values(template_token)
+    model = contract_models.values.find { |item| item.to_h['modelo'].present? && item['modelo'] == template_token }
+    model.to_h['fixos'].to_h
+  end
+
+  private
+
+  def contract_models_shape
+    models = config['contratos']
+    return if models.blank?
+    return if models.is_a?(Hash) && (models.keys - CONTRACT_GROUPS).empty? && models.values.all? { |model| contract_model_valid?(model) }
+
+    errors.add(:config, I18n.t('agent_tools.errors.contract_models'))
+  end
+
+  def contract_model_valid?(model)
+    return false unless model.is_a?(Hash)
+
+    fixed = model['fixos'] || {}
+    [model['modelo'], model['nome']].all? { |value| value.nil? || value.is_a?(String) } &&
+      fixed.is_a?(Hash) && fixed.all? { |variable, value| variable.to_s.present? && value.is_a?(String) }
+  end
+end

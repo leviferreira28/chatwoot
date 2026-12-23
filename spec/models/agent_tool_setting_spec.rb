@@ -40,4 +40,17 @@ RSpec.describe AgentToolSetting do
     expect(setting).not_to be_valid
     expect(setting.errors[:config].size).to eq(2)
   end
+
+  it 'finds the fixed values of a contract model by its ZapSign token and refuses a malformed model' do
+    setting = described_class.for(account)
+    setting.config = { 'contratos' => { 'combo' => { 'modelo' => 'tpl-combo', 'fixos' => { '{{sms_mensais_movel}}' => '100' } } } }
+
+    expect(setting).to be_valid
+    expect(setting.contract_model('combo')).to include('modelo' => 'tpl-combo')
+    expect(setting.contract_model('scm')).to be_nil
+    expect(setting.contract_fixed_values('tpl-combo')).to eq('{{sms_mensais_movel}}' => '100')
+
+    setting.config = { 'contratos' => { 'combo' => { 'modelo' => 'tpl-combo', 'fixos' => { '{{sms}}' => 100 } } } }
+    expect(setting).not_to be_valid
+  end
 end

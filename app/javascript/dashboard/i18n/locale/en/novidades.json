@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_CONTRACT": {
+        "TITLE": "The AI generates the term of adhesion in ZapSign",
+        "TEXT": "New gerar_contrato tool: after the registration, the sales agent generates the term of adhesion in ZapSign with the offer (plans base), customer and sale data, sends the signing link in the conversation and hands over to the team, as in the n8n flow. In Settings › Tools › ZapSign you pick the model of each kind of term (internet, Combo and Mobile) and its fixed values (contract version and start date, customer portal URL…). In a manual send from the Contracts tab, the fields of the KzNet terms now come filled by the variable's exact name, with the model's fixed values, and fields about something else (legal representative, start date, offer…) no longer get the customer's name or price by mistake. For the agent to use it, recreate it from the ready-made model."
+      },
       "ZAPSIGN": {
         "TITLE": "ZapSign contracts in the conversation",
         "TEXT": "New Contracts tab on the conversation side panel (shown when the ZapSign key is in Settings › Credentials). In Send contract you choose a ZapSign model or attach a PDF already filled in (such as the contract generated in HubSoft); with a model, check the fields already filled with the AI registration, HubSoft and contact data, and the signing link goes to the customer in the conversation itself. The tab shows each contract of the contact (awaiting, signed, refused or deleted) and lets you copy the link. When the customer signs, the signed PDF arrives in the conversation as a private note."

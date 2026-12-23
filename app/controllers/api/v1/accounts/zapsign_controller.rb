@@ -1,10 +1,11 @@
 # "Contratos" (conversation side tab): the ZapSign models, a model's fields filled from what
 # KzChat knows about the customer (Zapsign::Prefill), the contracts sent to the contact and
 # sending a new one. Any agent who can see the conversation may send; the ZapSign key is the
-# account's credential.
+# account's credential. Without a conversation a model's fields come empty (Ferramentas ›
+# ZapSign, where the fixed values of each model are set).
 class Api::V1::Accounts::ZapsignController < Api::V1::Accounts::BaseController
   before_action :fetch_client, except: [:status]
-  before_action :fetch_conversation, only: [:template, :documents, :create]
+  before_action :fetch_conversation, only: [:documents, :create]
 
   def status
     render json: { enabled: Zapsign::Client.for(Current.account).present? }
@@ -16,9 +17,10 @@ class Api::V1::Accounts::ZapsignController < Api::V1::Accounts::BaseController
 
   def template
     template = @client.template(params[:token])
-    prefill = Zapsign::Prefill.new(@conversation)
-    render json: { token: template['token'], name: template['name'], fields: prefill.fields(template['inputs']),
-                   signer_name: prefill.values['nome'].to_s, phone: @conversation.contact&.phone_number.to_s }
+    return render json: { token: template['token'], name: template['name'], fields: blank_fields(template) } if params[:conversation_id].blank?
+
+    fetch_conversation
+    render_prefilled(template)
   end
 
   # The contracts of the conversation's contact, from any conversation
@@ -49,6 +51,20 @@ class Api::V1::Accounts::ZapsignController < Api::V1::Accounts::BaseController
   def fetch_conversation
     @conversation = Current.account.conversations.find_by!(display_id: params.require(:conversation_id))
     authorize(@conversation, :show?)
+  end
+
+  # The model's fields filled for the conversation, the model's fixed values first
+  def render_prefilled(template)
+    prefill = Zapsign::Prefill.new(@conversation)
+    fixed = AgentToolSetting.for(Current.account).contract_fixed_values(template['token'])
+    render json: { token: template['token'], name: template['name'], fields: prefill.fields(template['inputs'], fixed: fixed),
+                   signer_name: prefill.values['nome'].to_s, phone: @conversation.contact&.phone_number.to_s }
+  end
+
+  def blank_fields(template)
+    Array(template['inputs']).sort_by { |input| input['order'].to_i }.map do |input|
+      { variable: input['variable'], label: input['label'].presence || input['variable'].to_s.delete('{}') }
+    end
   end
 
   def source_params

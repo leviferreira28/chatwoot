@@ -55,4 +55,16 @@ RSpec.describe Zapsign::SendContractService do
     expect { service.perform }.to raise_error(described_class::Error, /Modelo inválido/)
     expect(ZapsignDocument.count).to eq(0)
   end
+
+  it 'leaves the link to the AI agent reply when asked, keeping the note' do
+    stub_request(:post, "#{api}/models/create-doc/")
+      .to_return(status: 200, headers: json, body: { token: 'doc-3', signers: [{ token: 'sig-3' }] }.to_json)
+    stub_request(:post, "#{api}/user/company/webhook/").to_return(status: 200, headers: json, body: { id: 11 }.to_json)
+
+    described_class.new(conversation: conversation, template_token: 'tpl-1', template_name: 'Termo SCM', answers: answers,
+                        signer_name: 'Maria Silva', sent_by: 'Júlia', notify_customer: false).perform
+
+    expect(conversation.messages.outgoing).to be_empty
+    expect(conversation.messages.activity.last.content).to include('Termo SCM', 'Júlia')
+  end
 end

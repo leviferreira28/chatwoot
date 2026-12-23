@@ -39,6 +39,18 @@ RSpec.describe 'Agent tools API', type: :request do
     expect(response).to have_http_status(:unprocessable_entity)
   end
 
+  it 'saves the contract model of each kind of term with its fixed values, refusing an unknown kind' do
+    models = { scm: { modelo: 'tpl-scm', nome: 'Termo SCM', fixos: { '{{versao_contrato_scm}}' => 'SCM-2024.12' } } }
+    patch "#{url}/settings", params: { config: { contratos: models } }, headers: admin.create_new_auth_token, as: :json
+
+    expect(response.parsed_body.dig('config', 'contratos', 'scm')).to eq('modelo' => 'tpl-scm', 'nome' => 'Termo SCM',
+                                                                        'fixos' => { '{{versao_contrato_scm}}' => 'SCM-2024.12' })
+    expect(AgentToolSetting.for(account).contract_fixed_values('tpl-scm')).to eq('{{versao_contrato_scm}}' => 'SCM-2024.12')
+
+    patch "#{url}/settings", params: { config: { contratos: { outro: { modelo: 'x' } } } }, headers: admin.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:unprocessable_entity)
+  end
+
   it 'saves the Google Maps key without ever returning it, and keeps it when the field comes blank' do
     patch "#{url}/settings", params: { google_maps_api_key: 'maps-key' }, headers: admin.create_new_auth_token, as: :json
     patch "#{url}/settings", params: { google_maps_api_key: '' }, headers: admin.create_new_auth_token, as: :json

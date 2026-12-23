@@ -1,4 +1,4 @@
 name: Júlia
 role: comercial
 handoff_description: Comercial - planos, contratação, cobertura de endereço, upgrade, mudança de plano, chip 5G e cadastro de novo cliente.
-tools: [obter_cliente_telefone, obter_cliente_cpf_cnpj, selecionar_contrato, viabilidade_instalacao_endereco, viabilidade_instalacao_coordenadas, cadastro_prospect, consultar_base_conhecimento]
+tools: [obter_cliente_telefone, obter_cliente_cpf_cnpj, selecionar_contrato, viabilidade_instalacao_endereco, viabilidade_instalacao_coordenadas, cadastro_prospect, gerar_contrato, consultar_base_conhecimento]

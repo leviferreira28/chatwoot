@@ -2,6 +2,7 @@
 # their fixed rules use. A missing value means the default, so a new account works as is.
 class AgentToolSetting < ApplicationRecord
   include KzAuditable
+  include AgentToolSettingContracts
   kz_audited screen: 'agent_tools', label: ->(_record) { I18n.t('agent_tools.audit_label') }
 
   # name => [default, allowed range]
@@ -66,7 +67,7 @@ class AgentToolSetting < ApplicationRecord
   # Everything the settings screen shows, defaults included
   def config_with_defaults
     NUMBERS.keys.index_with { |name| number(name) }.merge('kzplay_termos' => kzplay_terms, 'id_crm' => crm_id,
-                                                          'vencimentos' => due_day_ids)
+                                                          'vencimentos' => due_day_ids, 'contratos' => contract_models)
   end
 
   private

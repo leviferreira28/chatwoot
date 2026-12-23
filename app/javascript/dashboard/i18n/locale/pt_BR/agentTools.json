@@ -7,7 +7,8 @@
     "HELP": "Cada ferramenta tem regras que valem sempre, independente do prompt: por exemplo, o reinício remoto respeita o limite por atendimento e o login do KzPlay vai direto ao cliente, sem a IA ver a senha. Desligue aqui o que a conta não usa. As ferramentas ficam agrupadas por assunto, cada grupo com as regras que o afetam. Clique numa ferramenta para ver as regras dela e o botão Testar.",
     "INTEGRATION": {
       "hubsoft": "HubSoft",
-      "kzchat": "KzChat"
+      "kzchat": "KzChat",
+      "zapsign": "ZapSign"
     },
     "CHANGES_DATA": "Executa ação",
     "READ_ONLY": "Só consulta",
@@ -73,6 +74,7 @@
       "financeiro": "Financeiro",
       "suporte": "Suporte técnico",
       "vendas": "Vendas",
+      "contratos": "Contratos (termo de adesão)",
       "outras": "Ferramentas"
     },
     "ENABLED_COUNT": "{on} de {total} ligadas",
@@ -82,6 +84,21 @@
       "log": "Registro"
     },
     "TEST_TOOL": "Testar",
-    "SECTION_RULES": "Regras deste grupo"
+    "SECTION_RULES": "Regras deste grupo",
+    "CONTRACTS": {
+      "TITLE": "Modelos de contrato",
+      "HELP": "Escolha o modelo da ZapSign de cada tipo de termo. O agente de IA com gerar_contrato usa o tipo de termo da oferta na base de planos (modelo_termo) para escolher o modelo. Valores fixos valem em todos os contratos do modelo e também já vêm preenchidos no envio manual pela aba Contratos da conversa.",
+      "NO_TEMPLATES": "Cadastre a chave da ZapSign em Configurações › Credenciais para escolher os modelos.",
+      "GROUPS": {
+        "scm": "Internet (TERMO_SCM_FIBRA)",
+        "combo": "Combo internet + móvel (TERMO_COMBO_KZ_CONECTA)",
+        "movel": "Móvel avulso (TERMO_KZMOVEL)"
+      },
+      "NO_MODEL": "Sem modelo (a IA passa para a equipe)",
+      "FIXED": "Valores fixos deste modelo",
+      "REMOVE": "Remover valor fixo",
+      "ADD_FIXED": "Adicionar campo com valor fixo…",
+      "ADD": "Adicionar"
+    }
   }
 }
