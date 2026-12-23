@@ -102,6 +102,7 @@ class WhatsappQr::ZapoClient < WhatsappQr::Client
     reaction = data['reaction']
     {
       id: data['id'], phone: data['phone'], from_me: data['from_me'] == true, push_name: data['push_name'], text: data['text'],
+      sent_at: sent_at(data['sent_at']),
       media: media && {
         file_type: media['file_type'].to_sym, base64: media['base64'], url: nil,
         mime_type: media['mime_type'], filename: media['filename']

@@ -112,7 +112,7 @@ class WhatsappQr::EvolutionGoClient < WhatsappQr::Client
 
     message = {
       id: info['ID'], phone: WhatsappQr::Jid.first_phone(info.values_at('Chat', 'SenderAlt', 'RecipientAlt')),
-      from_me: info['IsFromMe'] == true, push_name: info['PushName']
+      from_me: info['IsFromMe'] == true, push_name: info['PushName'], sent_at: sent_at(info['Timestamp'])
     }.merge(parse_message_content(data['Message'] || {}, id: info['ID']))
     WhatsappQr::Event.new(kind: :message, message: message)
   end

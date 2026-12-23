@@ -81,6 +81,16 @@ class WhatsappQrConnection < ApplicationRecord
     Channel::Whatsapp.exists?(hybrid_transport_inbox_id: inbox_id)
   end
 
+  # The same number is on an official inbox in use (not inactivated nor archived): that inbox
+  # receives every message, so this session must not open conversations of its own
+  def official_line_active?
+    line = inbox.whatsapp_line
+    return false if line.blank?
+
+    officials = inbox.account.inboxes.where(channel_type: 'Channel::Whatsapp', inactive_at: nil, archived_at: nil).includes(:channel)
+    officials.any? { |official| official.whatsapp_line == line }
+  end
+
   private
 
   def refresh_inbox_list

@@ -4,8 +4,14 @@
 class WhatsappQr::IncomingMessageService
   pattr_initialize [:inbox!, :message!]
 
+  # A reconnect delivers what piled up while the session was away: older than this it is
+  # history, not something to attend, and opens no conversation
+  STALE_AFTER = 24.hours
+  # Delivered this late, a message keeps the time it was sent
+  LATE_AFTER = 1.minute
+
   def perform
-    return if phone.blank? || source_id.blank? || inbox.messages.exists?(source_id: source_id)
+    return if phone.blank? || source_id.blank? || stale? || inbox.messages.exists?(source_id: source_id)
     return if nothing_to_show?
 
     ActiveRecord::Base.transaction do
@@ -34,6 +40,22 @@ class WhatsappQr::IncomingMessageService
     message[:from_me]
   end
 
+  def sent_at
+    message[:sent_at]
+  end
+
+  def stale?
+    sent_at.present? && sent_at < STALE_AFTER.ago
+  end
+
+  # The time the message was sent, when it arrives late (never before its conversation began,
+  # so reports don't get negative times); otherwise now
+  def created_at_in(conversation)
+    return unless sent_at.present? && sent_at < LATE_AFTER.ago
+
+    [sent_at, conversation.created_at].compact.max
+  end
+
   def contact_name
     from_me? || message[:push_name].blank? ? "+#{phone}" : message[:push_name]
   end
@@ -60,14 +82,18 @@ class WhatsappQr::IncomingMessageService
   end
 
   def create_message(conversation, contact)
-    record = conversation.messages.build(
-      account_id: inbox.account_id, inbox_id: inbox.id, content: reaction ? reaction[:emoji] : message[:text], source_id: source_id,
-      message_type: from_me? ? :outgoing : :incoming, status: from_me? ? :delivered : :sent,
-      sender: from_me? ? nil : contact, content_attributes: content_attributes
-    )
+    record = conversation.messages.build(message_attributes(conversation, contact))
     attach_media(record) if message[:media]
     attach_location(record) if message[:location]
     record.save!
+  end
+
+  def message_attributes(conversation, contact)
+    {
+      account_id: inbox.account_id, inbox_id: inbox.id, content: reaction ? reaction[:emoji] : message[:text], source_id: source_id,
+      message_type: from_me? ? :outgoing : :incoming, status: from_me? ? :delivered : :sent,
+      sender: from_me? ? nil : contact, content_attributes: content_attributes, created_at: created_at_in(conversation)
+    }
   end
 
   # The same location attachment as the official API, which the AI agents and the map read

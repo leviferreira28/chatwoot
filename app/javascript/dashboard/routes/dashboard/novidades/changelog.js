@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'QR_SAME_NUMBER', area: 'WHATSAPP', date: '2026-12-23', kind: 'fix' },
   { key: 'TEAM_CHANNELS', area: 'TEAM', date: '2026-12-23' },
   { key: 'TIMEOUT_LOOP', area: 'TEAM', date: '2026-12-23', kind: 'fix' },
   { key: 'INBOX_ARCHIVE', area: 'SERVICE', date: '2026-12-22' },

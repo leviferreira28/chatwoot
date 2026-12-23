@@ -51,4 +51,29 @@ RSpec.describe WhatsappQr::WebhookEventJob do
 
     expect(connection.inbox.messages.count).to eq(0)
   end
+
+  context 'when an official inbox has the same number' do
+    let(:official) do
+      create(:channel_whatsapp, provider: 'whatsapp_cloud', sync_templates: false, validate_provider_config: false,
+                                account: connection.account, phone_number: '+5575988887777')
+    end
+
+    before { connection.update!(phone_number: '5575988887777') }
+
+    it 'drops messages while the official inbox is in use, so no second conversation opens' do
+      official
+
+      described_class.perform_now(connection.id, message_payload)
+
+      expect(connection.inbox.messages.count).to eq(0)
+    end
+
+    it 'receives them as usual when the official inbox is inactivated' do
+      official.inbox.update!(inactive_at: Time.current)
+
+      described_class.perform_now(connection.id, message_payload)
+
+      expect(connection.inbox.messages.last.content).to eq('Olá')
+    end
+  end
 end

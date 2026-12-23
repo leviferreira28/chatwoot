@@ -28,6 +28,23 @@ describe WhatsappQr::IncomingMessageService do
     expect(inbox.messages.count).to eq(2)
   end
 
+  it 'skips what a reconnect delivers from more than a day ago' do
+    described_class.new(inbox: inbox, message: message(sent_at: 2.days.ago)).perform
+
+    expect(inbox.conversations.count).to eq(0)
+  end
+
+  it 'keeps the time a late message was sent, never before its conversation began' do
+    described_class.new(inbox: inbox, message: message(sent_at: 3.hours.ago)).perform
+    conversation = inbox.conversations.last
+    conversation.update!(created_at: 5.hours.ago)
+
+    described_class.new(inbox: inbox, message: message(id: 'ABC124', sent_at: 2.hours.ago)).perform
+
+    expect(inbox.messages.find_by(source_id: 'ABC123').created_at).to be_within(1.minute).of(Time.current)
+    expect(inbox.messages.find_by(source_id: 'ABC124').created_at).to be_within(1.second).of(2.hours.ago)
+  end
+
   it 'records messages sent from the phone as outgoing, without sending them again' do
     described_class.new(inbox: inbox, message: message(from_me: true, text: 'Já verifico')).perform
 

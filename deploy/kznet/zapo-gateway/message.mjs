@@ -74,6 +74,8 @@ export const describeIncoming = event => {
     phone,
     from_me: key.fromMe === true,
     push_name: event.pushName || null,
+    // When WhatsApp says it was sent (seconds): KzChat skips old ones a reconnect delivers
+    sent_at: event.timestampSeconds ?? null,
     text,
     media,
     ...(reaction && { reaction }),

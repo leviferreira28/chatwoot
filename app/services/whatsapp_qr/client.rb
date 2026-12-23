@@ -123,6 +123,17 @@ class WhatsappQr::Client
     WhatsappQr::Event.new(kind: :revoked, message: { id: protocol.dig('key', 'id') })
   end
 
+  # When WhatsApp says the message was sent: seconds (Evolution API, Zapo; Baileys may wrap
+  # them as { low: }) or a time string (Evolution Go). Nil when the engine doesn't say.
+  def sent_at(value)
+    value = value['low'] if value.is_a?(Hash)
+    return Time.zone.at(value.to_i) if value.to_s.match?(/\A\d+\z/)
+
+    Time.zone.parse(value.to_s) if value.present?
+  rescue ArgumentError
+    nil
+  end
+
   # Text and media of a WhatsApp message as both engines send it; the file itself comes
   # inline (base64) or as a link, depending on the engine's storage
   def parse_message_content(message, id:)

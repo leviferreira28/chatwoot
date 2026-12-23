@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "QR_SAME_NUMBER": {
+        "TITLE": "Caixa QR com o número da oficial não duplica conversas",
+        "TEXT": "Uma caixa de WhatsApp por QR code que usa o mesmo número de uma caixa oficial ativa não abre mais conversas próprias, mesmo antes de ser ligada como transporte: a oficial já recebe tudo. Se a oficial estiver inativada ou arquivada, a caixa QR recebe normalmente. Ao reconectar, mensagens com mais de 24 horas que o WhatsApp entrega acumuladas são ignoradas, e as mais recentes ficam com o horário em que foram enviadas (nunca antes do início da conversa). Os registros do servidor não guardam mais o texto das mensagens nem as chaves das instâncias."
+      },
       "TEAM_CHANNELS": {
         "TITLE": "Quem atende cada canal agora é definido pelos times",
         "TEXT": "Cada canal tem seus times: na criação do canal (etapa Times do canal), na aba Times e distribuição do canal ou no cadastro do time (campo Canais do time). Os membros desses times veem e recebem as conversas do canal, e quem entra ou sai de um time ganha ou perde o acesso sozinho. Não se adiciona mais atendente direto no canal; a aba Times e distribuição mostra quem atende. Na transferência aparecem só os times do canal. Se a IA, uma automação ou o time padrão mandar a conversa para um time que ainda não atende o canal, o canal entra na lista do time automaticamente, com registro na auditoria. Na atualização, cada time passou a atender os canais em que algum membro já trabalhava; nesses canais, quem não está em nenhum time saiu. Administradores continuam vendo todos os canais."

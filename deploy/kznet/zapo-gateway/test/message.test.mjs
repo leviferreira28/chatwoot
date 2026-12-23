@@ -13,9 +13,9 @@ const key = overrides => ({
 });
 
 test('reads a text message from a contact', () => {
-  const event = { key: key(), pushName: 'Maria', message: { conversation: 'Oi' } };
+  const event = { key: key(), pushName: 'Maria', timestampSeconds: 1766451410, message: { conversation: 'Oi' } };
   assert.deepEqual(describeIncoming(event), {
-    id: 'ABC', phone: '5575999990000', from_me: false, push_name: 'Maria', text: 'Oi', media: null,
+    id: 'ABC', phone: '5575999990000', from_me: false, push_name: 'Maria', sent_at: 1766451410, text: 'Oi', media: null,
   });
 });
 

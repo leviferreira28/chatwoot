@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "QR_SAME_NUMBER": {
+        "TITLE": "A QR inbox on the official number no longer duplicates conversations",
+        "TEXT": "A QR code WhatsApp inbox on the same number as an active official inbox no longer opens conversations of its own, even before it is set as transport: the official one already receives everything. If the official inbox is inactivated or archived, the QR inbox receives as usual. On reconnecting, messages over 24 hours old that WhatsApp delivers in a batch are ignored, and newer ones keep the time they were sent (never before the conversation began). Server logs no longer keep message text or instance keys."
+      },
       "TEAM_CHANNELS": {
         "TITLE": "Who attends each channel is now set by teams",
         "TEXT": "Each channel has its teams: when creating the channel (Channel teams step), in the channel's Teams & distribution tab or in the team form (Team channels field). Those teams' members see and receive the channel's conversations, and whoever joins or leaves a team gains or loses access on their own. Agents are no longer added to a channel directly; the Teams & distribution tab shows who attends. Transfers list only the channel's teams. If the AI, an automation or the default team sends a conversation to a team that doesn't serve the channel yet, the channel joins that team's list automatically, recorded in the audit. With the update, each team now serves the channels where one of its members already worked; in those channels, whoever is in no team left. Administrators still see every channel."

@@ -14,3 +14,7 @@ filter_regex = /\A(?!.*\bwebsite_token\b).*token/i
 
 # Apply the regex for filtering
 Rails.application.config.filter_parameters += [filter_regex]
+
+# KzChat: the keys of the WhatsApp engines (Evolution API "apikey") and the text of customer
+# messages in their webhooks and in our own API (exact key names, so nothing else is hidden)
+Rails.application.config.filter_parameters += [/\Aapikey\z/i, /\A(text|caption|conversation|content|base64|message)\z/i]
