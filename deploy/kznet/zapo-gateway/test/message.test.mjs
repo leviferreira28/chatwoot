@@ -88,3 +88,11 @@ test('documents keep their name and caption', () => {
   assert.equal(content.fileName, 'b.pdf');
   assert.equal(content.caption, 'Boleto');
 });
+
+test('a location, also one shared in real time, goes with its coordinates', () => {
+  const pin = { key: key(), message: { locationMessage: { degreesLatitude: -11.66, degreesLongitude: -39.01, name: 'Casa' } } };
+  assert.deepEqual(describeIncoming(pin).location, { latitude: -11.66, longitude: -39.01, name: 'Casa', address: null });
+
+  const live = { key: key(), message: { liveLocationMessage: { degreesLatitude: -11.7, degreesLongitude: -39.1 } } };
+  assert.equal(describeIncoming(live).location.latitude, -11.7);
+});

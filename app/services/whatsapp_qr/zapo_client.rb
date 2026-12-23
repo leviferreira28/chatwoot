@@ -107,7 +107,15 @@ class WhatsappQr::ZapoClient < WhatsappQr::Client
         file_type: media['file_type'].to_sym, base64: media['base64'], url: nil,
         mime_type: media['mime_type'], filename: media['filename']
       },
-      reaction: reaction && { emoji: reaction['emoji'].to_s, target_id: reaction['target_id'] }
+      reaction: reaction && { emoji: reaction['emoji'].to_s, target_id: reaction['target_id'] },
+      location: parsed_zapo_location(data['location'])
     }
+  end
+
+  # The current location or the first point of a real-time one (the gateway's locationOf)
+  def parsed_zapo_location(location)
+    return if location.blank? || location['latitude'].nil? || location['longitude'].nil?
+
+    { latitude: location['latitude'], longitude: location['longitude'], name: location['name'].presence, address: location['address'].presence }
   end
 end

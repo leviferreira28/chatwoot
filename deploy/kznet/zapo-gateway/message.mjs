@@ -57,6 +57,19 @@ export const reactionOf = rawMessage => {
   return { emoji: reaction.text || '', target_id: reaction.key.id };
 };
 
+// A location the customer sent: the current one or, shared in real time, its first point
+export const locationOf = rawMessage => {
+  const message = unwrap(rawMessage);
+  const location = message.locationMessage || message.liveLocationMessage;
+  if (location?.degreesLatitude == null || location?.degreesLongitude == null) return null;
+  return {
+    latitude: Number(location.degreesLatitude),
+    longitude: Number(location.degreesLongitude),
+    name: location.name || null,
+    address: location.address || null,
+  };
+};
+
 // null for what KzChat does not handle: groups, status, channels and protocol messages
 export const describeIncoming = event => {
   const { key } = event;
@@ -67,7 +80,8 @@ export const describeIncoming = event => {
   const text = textOf(event.message);
   const media = mediaOf(event.message);
   const reaction = reactionOf(event.message);
-  if (!text && !media && !reaction) return null;
+  const location = locationOf(event.message);
+  if (!text && !media && !reaction && !location) return null;
 
   return {
     id: key.id,
@@ -79,6 +93,7 @@ export const describeIncoming = event => {
     text,
     media,
     ...(reaction && { reaction }),
+    ...(location && { location }),
   };
 };
 

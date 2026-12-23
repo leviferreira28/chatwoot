@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "LOCATION_REQUEST": {
+        "TITLE": "Localização pelo Zapo e pedido de localização mais claro",
+        "TEXT": "A caixa de WhatsApp pelo Zapo passa a receber a localização que o cliente envia, inclusive a em tempo real (o primeiro ponto), como o Evolution já fazia: chega como mapa na conversa e a IA usa na viabilidade. A Júlia (comercial) explica como enviar: 📎 › Localização › Enviar sua localização atual, e aceita também a localização em tempo real. Vale para agentes comerciais criados ou recriados depois da atualização."
+      },
       "AI_RESOLVED_BY": {
         "TITLE": "Conversa encerrada pela IA mostra quem encerrou",
         "TEXT": "Quando um agente de IA encerra a conversa (encerramento normal, retomada sem resposta ou filtro de mensagem), o histórico passa a mostrar \"Conversa foi marcada como resolvida por Katia (agente de IA)\", no lugar do aviso de resolução automática \"por ter 0 minutos de inatividade\"."

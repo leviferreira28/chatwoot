@@ -62,6 +62,15 @@ describe WhatsappQr::ZapoClient do
     expect(client.parse_event('event' => 'disconnected').kind).to eq(:disconnected)
   end
 
+  it 'reads a location the customer sent' do
+    message = client.parse_event(
+      'event' => 'message',
+      'data' => { 'id' => 'LOC', 'phone' => '5575999990000', 'location' => { 'latitude' => -11.66, 'longitude' => -39.01, 'name' => 'Casa' } }
+    )
+
+    expect(message.message[:location]).to eq(latitude: -11.66, longitude: -39.01, name: 'Casa', address: nil)
+  end
+
   it 'asks the gateway whether a number has WhatsApp, and stays quiet without a verdict' do
     stub_request(:post, "#{base}/check-number").with(body: { number: '5575999990000' }.to_json)
                                                  .to_return(status: 200, body: { exists: false }.to_json, headers: json)

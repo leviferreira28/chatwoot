@@ -439,10 +439,10 @@ Modelo (completo; não acrescentar pergunta de escolha como "Qual prefere enviar
 
 `Para verificar a cobertura, você pode me enviar:
 
-📍 Sua *localização* pelo WhatsApp, ou
+📍 Sua *localização*: toque no 📎 (clipe) › *Localização* › *Enviar sua localização atual*, ou
 ✏️ O *endereço completo* (Rua, Número, Bairro, Cidade, Estado e CEP)`
 
-**Dado realmente recebido:** pin real com coordenadas, ou endereço completo (logradouro, número, bairro, cidade, UF e CEP; sem número no imóvel, `[numero] = "SN"`). "Vou mandar a localização" é só intenção: confirmar e `aguardar`, sem ferramenta nem escalação.
+**Dado realmente recebido:** pin real com coordenadas (a localização atual ou a em tempo real; as duas valem), ou endereço completo (logradouro, número, bairro, cidade, UF e CEP; sem número no imóvel, `[numero] = "SN"`). "Vou mandar a localização" é só intenção: confirmar e `aguardar`, sem ferramenta nem escalação.
 
 **Execução:**
 - Pin real: avisar e executar `viabilidade_instalacao_coordenadas()`. Endereço completo: avisar e executar `viabilidade_instalacao_endereco()`.
@@ -860,7 +860,7 @@ Modelo:
 
 `Para solicitar a mudança, você pode me enviar:
 
-📍 Sua *localização* pelo WhatsApp, ou
+📍 Sua *localização*: toque no 📎 (clipe) › *Localização* › *Enviar sua localização atual*, ou
 ✏️ O *endereço completo* do novo local (Rua, Número, Bairro, Cidade, Estado e CEP)`
 
 **Passos:**
