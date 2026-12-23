@@ -86,7 +86,7 @@ class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
   def channels
     assigned = Current.account.ai_agent_inboxes.pluck(:inbox_id, :ai_agent_id).to_h
     transports = hybrid_transports
-    Current.account.inboxes.includes(:agent_bot).order(:name).map do |inbox|
+    Current.account.inboxes.not_archived.includes(:agent_bot).order(:name).map do |inbox|
       # An Agent Bot on the channel answers too: the screen warns when both are on. A transport
       # (transport_for: the hybrid channel it sends for) cannot get an agent.
       { inbox_id: inbox.id, name: inbox.name, channel_type: inbox.channel_type, ai_agent_id: assigned[inbox.id],

@@ -18,7 +18,7 @@ const { t } = useI18n();
 const { isAdmin } = useAdmin();
 const agents = useMapGetter('agents/getAgents');
 const allTeams = useMapGetter('teams/getTeams');
-const inboxes = useMapGetter('inboxes/getInboxes');
+const inboxes = useMapGetter('inboxes/getUsableInboxes');
 const { folders, loadOnce: loadFolders } = useConversationFolders();
 
 const PREVIEW_DELAY_MS = 400;

@@ -15,9 +15,9 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
-      "INBOX_DELETE": {
-        "TITLE": "Delete inbox",
-        "TEXT": "Deleting inboxes, left out when the Channels page replaced Chatwoot's list, is back: in each inbox's settings, at the end of the settings tab, the Danger zone has the Delete inbox button (administrators only). The confirmation explains what happens (conversations and messages removed for good, WhatsApp session removed, leaving hybrid mode when the inbox is a transport) and unlocks only after typing the inbox name. To stop using it and keep the history, pause it in Channels."
+      "INBOX_ARCHIVE": {
+        "TITLE": "Archive inbox",
+        "TEXT": "In each inbox's settings, at the end of the settings tab, Archive inbox (administrators) takes the inbox out of use and out of the lists (Channels, menu, transfers and new conversations) and keeps its conversations, messages, attachments and reports, including in search and the contacts' history. The WhatsApp session is paused keeping its keys, the AI agent link goes and, if the inbox is a hybrid's transport, the official one sends on its own again. Channels › Archived restores it: the inbox comes back still inactive, then reactivate it. Deleting for good, which removes the history, is not on screen."
       },
       "QR_LOSS_GRACE": {
         "TITLE": "No false alarms on quick WhatsApp drops",

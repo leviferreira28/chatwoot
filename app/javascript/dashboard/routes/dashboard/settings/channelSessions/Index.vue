@@ -10,7 +10,9 @@ import {
 import { useI18n } from 'vue-i18n';
 import { useRouter } from 'vue-router';
 import { useAlert } from 'dashboard/composables';
+import { useStore } from 'vuex';
 import { useMapGetter } from 'dashboard/composables/store';
+import InboxArchiveAPI from 'dashboard/api/inboxArchive';
 import ChannelSessionsAPI from 'dashboard/api/channelSessions';
 import WhatsappQrAPI from 'dashboard/api/whatsappQr';
 import {
@@ -59,12 +61,24 @@ const statusGroupLabels = computed(() => ({
   paused: t('CHANNEL_SESSIONS.STATUS.PAUSED'),
 }));
 
+const store = useStore();
+// Archived inboxes leave the cards; "Arquivadas" lists them to restore
+const showArchived = ref(false);
+const restoringId = ref(null);
+const usableInboxes = computed(() =>
+  inboxes.value.filter(inbox => !inbox.archived_at)
+);
+const archivedInboxes = computed(() =>
+  inboxes.value.filter(inbox => inbox.archived_at)
+);
 const inboxById = computed(
   () => new Map(inboxes.value.map(inbox => [inbox.id, inbox]))
 );
 const channels = computed(() =>
-  mergeChannelSessions(inboxes.value, sessions.value)
+  mergeChannelSessions(usableInboxes.value, sessions.value)
 );
+const archivedOn = inbox =>
+  new Date(inbox.archived_at * 1000).toLocaleDateString();
 const groups = computed(() => arrangeChannels(channels.value, viewMode.value));
 const groupTitle = key =>
   viewMode.value === 'status' ? statusGroupLabels.value[key] : key;
@@ -77,6 +91,20 @@ const load = async () => {
     useAlert(t('CHANNEL_SESSIONS.LOAD_ERROR'));
   } finally {
     isLoading.value = false;
+  }
+};
+
+const restore = async inbox => {
+  restoringId.value = inbox.id;
+  try {
+    await InboxArchiveAPI.update(inbox.id, false);
+    await store.dispatch('inboxes/get');
+    await load();
+    useAlert(t('INBOX_ARCHIVE.RESTORED'));
+  } catch (error) {
+    useAlert(error?.response?.data?.error || t('INBOX_ARCHIVE.ERROR'));
+  } finally {
+    restoringId.value = null;
   }
 };
 
@@ -98,7 +126,7 @@ const openChannel = channel => {
 
 // "Transferir atendimentos" only between inboxes of the same WhatsApp number
 const canMigrate = channel =>
-  migrationTargets(inboxes.value, [channel.id]).length > 0;
+  migrationTargets(usableInboxes.value, [channel.id]).length > 0;
 const openMigration = channel =>
   migrationDialogRef.value.open({ inbox: inboxById.value.get(channel.id) });
 
@@ -175,44 +203,105 @@ onUnmounted(() => clearInterval(refreshTimer));
           >
             {{ viewLabels[mode] }}
           </button>
-        </div>
-
-        <p
-          v-if="groups.every(group => !group.items.length)"
-          class="text-body-main text-n-slate-11"
-        >
-          {{ $t('CHANNEL_SESSIONS.EMPTY') }}
-        </p>
-        <section
-          v-for="group in groups"
-          :key="group.key || 'all'"
-          class="flex flex-col gap-3"
-        >
-          <h2
-            v-if="group.key"
-            class="text-heading-3 text-n-slate-12 first-letter:uppercase"
+          <button
+            v-if="archivedInboxes.length"
+            type="button"
+            class="h-8 px-3 ms-auto rounded-lg border text-sm"
+            :class="
+              showArchived
+                ? 'border-n-brand bg-n-brand text-white'
+                : 'border-n-weak text-n-slate-12 hover:bg-n-alpha-2'
+            "
+            @click="showArchived = !showArchived"
           >
             {{
-              $t('CHANNEL_SESSIONS.GROUP', {
-                name: groupTitle(group.key),
-                count: group.items.length,
+              $t('CHANNEL_SESSIONS.ARCHIVED', {
+                count: archivedInboxes.length,
               })
             }}
-          </h2>
+          </button>
+        </div>
+
+        <section v-if="showArchived" class="flex flex-col gap-3">
+          <p class="mb-0 text-body-main text-n-slate-11">
+            {{ $t('CHANNEL_SESSIONS.ARCHIVED_HINT') }}
+          </p>
           <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            <ChannelSessionCard
-              v-for="channel in group.items"
-              :key="channel.id"
-              :channel="channel"
-              :inbox="inboxById.get(channel.id)"
-              :is-busy="busyInboxId === channel.id"
-              :can-migrate="canMigrate(channel)"
-              @disconnect="askDisconnect"
-              @migrate="openMigration"
-              @open="openChannel"
-            />
+            <div
+              v-for="inbox in archivedInboxes"
+              :key="inbox.id"
+              class="flex flex-col gap-2 p-4 rounded-xl outline outline-1 outline-n-weak"
+            >
+              <span class="text-heading-3 text-n-slate-12">
+                {{ inbox.name }}
+              </span>
+              <span class="text-label-small text-n-slate-11">
+                {{
+                  $t('CHANNEL_SESSIONS.ARCHIVED_ON', {
+                    date: archivedOn(inbox),
+                  })
+                }}
+              </span>
+              <div class="flex gap-2">
+                <Button
+                  type="button"
+                  :label="$t('INBOX_ARCHIVE.RESTORE')"
+                  icon="i-lucide-archive-restore"
+                  xs
+                  :is-loading="restoringId === inbox.id"
+                  @click="restore(inbox)"
+                />
+                <Button
+                  type="button"
+                  :label="$t('CHANNEL_SESSIONS.SETTINGS')"
+                  slate
+                  faded
+                  xs
+                  @click="openChannel(inbox)"
+                />
+              </div>
+            </div>
           </div>
         </section>
+
+        <template v-if="!showArchived">
+          <p
+            v-if="groups.every(group => !group.items.length)"
+            class="text-body-main text-n-slate-11"
+          >
+            {{ $t('CHANNEL_SESSIONS.EMPTY') }}
+          </p>
+          <section
+            v-for="group in groups"
+            :key="group.key || 'all'"
+            class="flex flex-col gap-3"
+          >
+            <h2
+              v-if="group.key"
+              class="text-heading-3 text-n-slate-12 first-letter:uppercase"
+            >
+              {{
+                $t('CHANNEL_SESSIONS.GROUP', {
+                  name: groupTitle(group.key),
+                  count: group.items.length,
+                })
+              }}
+            </h2>
+            <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <ChannelSessionCard
+                v-for="channel in group.items"
+                :key="channel.id"
+                :channel="channel"
+                :inbox="inboxById.get(channel.id)"
+                :is-busy="busyInboxId === channel.id"
+                :can-migrate="canMigrate(channel)"
+                @disconnect="askDisconnect"
+                @migrate="openMigration"
+                @open="openChannel"
+              />
+            </div>
+          </section>
+        </template>
       </div>
 
       <Dialog

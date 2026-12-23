@@ -9,7 +9,7 @@ import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 // Moves the conversation to another inbox (another number or channel) with its history
 const { t } = useI18n();
 const store = useStore();
-const inboxes = useMapGetter('inboxes/getInboxes');
+const inboxes = useMapGetter('inboxes/getUsableInboxes');
 
 const dialogRef = ref(null);
 const conversation = ref(null);

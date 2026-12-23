@@ -18,6 +18,9 @@ module InboxKznet
 
     # Inactivated by an administrator (Inboxes::ActivationService): no sending, history stays
     scope :inactive, -> { where.not(inactive_at: nil) }
+    # Archived: out of use and out of the lists, the history kept (Inboxes::ArchiveService)
+    scope :archived, -> { where.not(archived_at: nil) }
+    scope :not_archived, -> { where(archived_at: nil) }
     # Official WhatsApp inboxes that send through this one in hybrid mode; they fall back to
     # sending on their own when it is deleted
     has_many :hybrid_whatsapp_channels, class_name: 'Channel::Whatsapp', foreign_key: :hybrid_transport_inbox_id,

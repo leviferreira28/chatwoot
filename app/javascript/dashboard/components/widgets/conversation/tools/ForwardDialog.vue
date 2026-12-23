@@ -17,7 +17,7 @@ const MAX_CONTACTS = 10;
 const RECENT_MESSAGES = 30;
 
 const { t } = useI18n();
-const inboxes = useMapGetter('inboxes/getInboxes');
+const inboxes = useMapGetter('inboxes/getUsableInboxes');
 const agents = useMapGetter('agents/getAgents');
 const currentUser = useMapGetter('getCurrentUser');
 
@@ -43,7 +43,8 @@ const colleagues = computed(() =>
 );
 const isReady = computed(() => {
   if (!selectedMessageIds.value.length) return false;
-  if (destination.value === 'contacts') return selectedContacts.value.length > 0;
+  if (destination.value === 'contacts')
+    return selectedContacts.value.length > 0;
   return !!agentId.value;
 });
 
@@ -83,7 +84,9 @@ const addContact = contact => {
   results.value = [];
 };
 const removeContact = id => {
-  selectedContacts.value = selectedContacts.value.filter(item => item.id !== id);
+  selectedContacts.value = selectedContacts.value.filter(
+    item => item.id !== id
+  );
 };
 
 const forwardToContacts = () =>
@@ -172,7 +175,9 @@ defineExpose({ open });
           >
             <Checkbox
               :model-value="selectedMessageIds.includes(message.id)"
-              @update:model-value="checked => toggleMessage(message.id, checked)"
+              @update:model-value="
+                checked => toggleMessage(message.id, checked)
+              "
             />
             <span class="text-sm text-n-slate-12 line-clamp-2 break-words">
               {{
@@ -235,7 +240,10 @@ defineExpose({ open });
         </div>
       </template>
 
-      <label v-else class="flex flex-col gap-1 text-label-small text-n-slate-11">
+      <label
+        v-else
+        class="flex flex-col gap-1 text-label-small text-n-slate-11"
+      >
         {{ $t('CONVERSATION_TOOLS.FORWARD.COLLEAGUE') }}
         <select v-model="agentId" class="!mb-0">
           <option :value="null" disabled>

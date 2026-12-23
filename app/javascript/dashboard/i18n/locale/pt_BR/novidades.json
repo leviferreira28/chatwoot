@@ -15,9 +15,9 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
-      "INBOX_DELETE": {
-        "TITLE": "Excluir caixa",
-        "TEXT": "A exclusão de caixas, que tinha ficado de fora quando a página Canais substituiu a lista do Chatwoot, voltou: nas configurações de cada caixa, no fim da aba de configurações, a Zona de perigo tem o botão Excluir caixa (só administradores). A confirmação explica o que acontece (conversas e mensagens apagadas para sempre, sessão do WhatsApp removida, saída do modo híbrido quando a caixa é transporte) e só libera depois de digitar o nome da caixa. Para parar de usar sem perder o histórico, pause a caixa em Canais."
+      "INBOX_ARCHIVE": {
+        "TITLE": "Arquivar caixa",
+        "TEXT": "Nas configurações de cada caixa, no fim da aba de configurações, o botão Arquivar caixa (administradores) tira a caixa de uso e das listas (Canais, menu, transferências e início de conversas) e mantém as conversas, mensagens, anexos e relatórios, inclusive na busca e no histórico dos contatos. A sessão do WhatsApp é pausada guardando as chaves, o vínculo com agente de IA sai e, se a caixa for o transporte de uma híbrida, a oficial volta a enviar sozinha. Em Canais › Arquivadas dá para restaurar: a caixa volta ainda inativa e é só reativar. A exclusão definitiva, que apaga o histórico, não fica na tela."
       },
       "QR_LOSS_GRACE": {
         "TITLE": "Sem alarme falso nas quedas rápidas do WhatsApp",

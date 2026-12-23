@@ -34,7 +34,7 @@ const MIN_PHONE_DIGITS = 12;
 const { t } = useI18n();
 const router = useRouter();
 const store = useStore();
-const inboxes = useMapGetter('inboxes/getInboxes');
+const inboxes = useMapGetter('inboxes/getUsableInboxes');
 const allTeams = useMapGetter('teams/getTeams');
 const { isAdmin } = useAdmin();
 // Agents start conversations only in their own teams; administrators in any

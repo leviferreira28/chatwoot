@@ -101,7 +101,10 @@
     "LOAD_ERROR": "Could not load the channel status",
     "EMPTY": "No channel in this view",
     "SUBTITLE": "#{id} · {kind}",
-    "GROUP": "{name} ({count})"
+    "GROUP": "{name} ({count})",
+    "ARCHIVED": "Archived ({count})",
+    "ARCHIVED_HINT": "Inboxes out of use, their history kept. Restoring brings the inbox back to Channels still inactive; then reactivate it in its settings.",
+    "ARCHIVED_ON": "Archived on {date}"
   },
   "INTERACTIVE_BUBBLE": {
     "PAY_WITH": "Pay with",
@@ -750,18 +753,22 @@
     "ATTACHMENTS": "📎 {files}",
     "LINE": "{who} · {time}"
   },
-  "INBOX_DELETE_ZONE": {
-    "TITLE": "Danger zone",
-    "DESCRIPTION": "Deleting this inbox removes its conversations and messages for good. To stop using it and keep the history, pause it in Channels.",
-    "BUTTON": "Delete inbox",
-    "CONFIRM_TITLE": "Delete the inbox {name}?",
-    "CONFIRM": "Delete for good",
-    "WARN_HISTORY": "All conversations and messages of this inbox are removed and it cannot be undone (only a backup brings them back).",
-    "WARN_SESSION": "This inbox's WhatsApp session is disconnected and removed on the server.",
+  "INBOX_ARCHIVE": {
+    "TITLE": "Archive inbox",
+    "DESCRIPTION": "Takes the inbox out of use and out of the lists, keeping its conversations, history and reports. It can be restored later in Channels › Archived.",
+    "IS_ARCHIVED": "This inbox is archived: out of use and out of the lists, its history kept. Restored, it goes back to Channels still inactive; then reactivate it.",
+    "BUTTON": "Archive inbox",
+    "RESTORE": "Restore inbox",
+    "CONFIRM_TITLE": "Archive the inbox {name}?",
+    "CONFIRM": "Archive",
+    "WARN_USE": "The inbox stops being used and leaves Channels, the menu, transfers and new conversations.",
+    "WARN_KEEP": "Conversations, messages, attachments and reports stay, including in search and the contacts' history.",
+    "WARN_SESSION": "The WhatsApp session is paused keeping its keys: restored and reactivated, it needs no QR code.",
     "WARN_TRANSPORT": "This inbox is the transport of a hybrid inbox: the official inbox leaves hybrid mode and sends only through the official API again.",
-    "WARN_PAUSE": "The AI agent link is removed; the agent itself stays.",
-    "TYPE_NAME": "To confirm, type the inbox name: {name}",
-    "SUCCESS": "Inbox deleted. Removing its conversations finishes in a moment.",
-    "ERROR": "Could not delete the inbox"
+    "WARN_AI": "The AI agent link is removed; the agent itself stays.",
+    "WARN_PROVIDER": "On official channels, the provider (e.g. Meta) may keep delivering messages; to stop for good, disconnect the number there.",
+    "ARCHIVED": "Inbox archived",
+    "RESTORED": "Inbox restored. It is back in Channels, still inactive.",
+    "ERROR": "Could not archive the inbox"
   }
 }

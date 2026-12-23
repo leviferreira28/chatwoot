@@ -444,7 +444,7 @@ const TARGET_PAGES = [
     title: 'COMMAND_BAR.COMMANDS.GO_TO_INBOX',
     icon: 'i-lucide-inbox',
     routeName: 'inbox_dashboard',
-    getter: 'inboxes/getInboxes',
+    getter: 'inboxes/getUsableInboxes',
     target: inbox => ({
       id: `inbox-${inbox.id}`,
       title: inbox.name,

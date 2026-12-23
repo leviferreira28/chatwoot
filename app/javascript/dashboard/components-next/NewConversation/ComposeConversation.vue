@@ -71,7 +71,7 @@ const globalConfig = useMapGetter('globalConfig/get');
 const uiFlags = useMapGetter('contactConversations/getUIFlags');
 // KzNet signs replies with the agent name (ReplyBox), not with Chatwoot's signature
 const messageSignature = '';
-const inboxesList = useMapGetter('inboxes/getInboxes');
+const inboxesList = useMapGetter('inboxes/getUsableInboxes');
 
 const sendWithSignature = computed(() =>
   fetchSignatureFlagFromUISettings(targetInbox.value?.channelType)

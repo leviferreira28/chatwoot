@@ -30,6 +30,10 @@ export const getters = {
   getInboxes($state) {
     return $state.records;
   },
+  // KzNet: inboxes in use (archived ones stay in getInboxes for their conversations and reports)
+  getUsableInboxes($state) {
+    return $state.records.filter(inbox => !inbox.archived_at);
+  },
   getAllInboxes($state) {
     return camelcaseKeys($state.records, { deep: true });
   },

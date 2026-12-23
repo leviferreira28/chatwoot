@@ -101,7 +101,10 @@
     "LOAD_ERROR": "Não foi possível carregar o status dos canais",
     "EMPTY": "Nenhum canal nesta visualização",
     "SUBTITLE": "#{id} · {kind}",
-    "GROUP": "{name} ({count})"
+    "GROUP": "{name} ({count})",
+    "ARCHIVED": "Arquivadas ({count})",
+    "ARCHIVED_HINT": "Caixas fora de uso, com o histórico mantido. Restaurar traz a caixa de volta para Canais ainda inativa; depois é só reativar nas configurações dela.",
+    "ARCHIVED_ON": "Arquivada em {date}"
   },
   "INTERACTIVE_BUBBLE": {
     "PAY_WITH": "Pagar com",
@@ -750,18 +753,22 @@
     "ATTACHMENTS": "📎 {files}",
     "LINE": "{who} · {time}"
   },
-  "INBOX_DELETE_ZONE": {
-    "TITLE": "Zona de perigo",
-    "DESCRIPTION": "Excluir esta caixa apaga para sempre as conversas e mensagens dela. Para só parar de usar e manter o histórico, pause a caixa em Canais.",
-    "BUTTON": "Excluir caixa",
-    "CONFIRM_TITLE": "Excluir a caixa {name}?",
-    "CONFIRM": "Excluir para sempre",
-    "WARN_HISTORY": "Todas as conversas e mensagens desta caixa são apagadas e não dá para desfazer (só um backup recupera).",
-    "WARN_SESSION": "A sessão do WhatsApp desta caixa é desconectada e apagada no servidor.",
+  "INBOX_ARCHIVE": {
+    "TITLE": "Arquivar caixa",
+    "DESCRIPTION": "Tira a caixa de uso e das listas, mantendo as conversas, o histórico e os relatórios. Dá para restaurar depois em Canais › Arquivadas.",
+    "IS_ARCHIVED": "Esta caixa está arquivada: fora de uso e das listas, com o histórico mantido. Ao restaurar, ela volta para Canais ainda inativa; depois é só reativar.",
+    "BUTTON": "Arquivar caixa",
+    "RESTORE": "Restaurar caixa",
+    "CONFIRM_TITLE": "Arquivar a caixa {name}?",
+    "CONFIRM": "Arquivar",
+    "WARN_USE": "A caixa para de ser usada e sai de Canais, do menu, das transferências e do início de conversas.",
+    "WARN_KEEP": "As conversas, mensagens, anexos e relatórios continuam, inclusive na busca e no histórico dos contatos.",
+    "WARN_SESSION": "A sessão do WhatsApp é pausada guardando as chaves: ao restaurar e reativar, não precisa de QR code.",
     "WARN_TRANSPORT": "Esta caixa é o transporte de uma caixa híbrida: a caixa oficial sai do modo híbrido e volta a enviar só pela API oficial.",
-    "WARN_PAUSE": "O vínculo com agente de IA é removido; o agente continua existindo.",
-    "TYPE_NAME": "Para confirmar, digite o nome da caixa: {name}",
-    "SUCCESS": "Caixa excluída. A remoção das conversas termina em alguns instantes.",
-    "ERROR": "Não foi possível excluir a caixa"
+    "WARN_AI": "O vínculo com agente de IA é removido; o agente continua existindo.",
+    "WARN_PROVIDER": "Nos canais oficiais, o provedor (por exemplo, a Meta) pode continuar entregando mensagens; para parar de vez, desconecte o número lá.",
+    "ARCHIVED": "Caixa arquivada",
+    "RESTORED": "Caixa restaurada. Ela voltou para Canais, ainda inativa.",
+    "ERROR": "Não foi possível arquivar a caixa"
   }
 }
