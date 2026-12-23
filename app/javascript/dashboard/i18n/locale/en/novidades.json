@@ -15,6 +15,14 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "INBOX_DELETE": {
+        "TITLE": "Delete inbox",
+        "TEXT": "Deleting inboxes, left out when the Channels page replaced Chatwoot's list, is back: in each inbox's settings, at the end of the settings tab, the Danger zone has the Delete inbox button (administrators only). The confirmation explains what happens (conversations and messages removed for good, WhatsApp session removed, leaving hybrid mode when the inbox is a transport) and unlocks only after typing the inbox name. To stop using it and keep the history, pause it in Channels."
+      },
+      "QR_LOSS_GRACE": {
+        "TITLE": "No false alarms on quick WhatsApp drops",
+        "TEXT": "WhatsApp drops unofficial sessions now and then and Evolution Go reconnects in seconds. Now the lost-session alert (notification, e-mail and top banner) shows only if the drop lasts over 1 minute, and the back-online alert only follows an announced drop. Tip: on these drops, don't use Disconnect, which removes the session and asks for another QR code."
+      },
       "QUICK_READ": {
         "TITLE": "Quick read of conversations",
         "TEXT": "Hovering a conversation in the list or in the contact's previous conversations, the eye icon 👁 opens it in a read-only dialog: messages with who spoke, date and time, internal notes highlighted, \"Load earlier messages\", a short \"AI summary\" on a click and \"Open conversation\". It doesn't mark it as read, assign it or change anything. Everyone reads only what they can already see. To follow live, the Live monitor keeps its own view."

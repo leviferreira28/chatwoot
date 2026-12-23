@@ -3,7 +3,7 @@
 # get the "Reconectar" button (can_reconnect).
 class Api::V1::Accounts::WhatsappQrAlertsController < Api::V1::Accounts::BaseController
   def index
-    connections = WhatsappQrConnection.where(account_id: Current.account.id).lost.includes(:inbox)
+    connections = WhatsappQrConnection.where(account_id: Current.account.id).lost_for_good.includes(:inbox)
     connections = connections.where(inbox_id: Current.user.assigned_inboxes.select(:id)) unless administrator?
     render json: { payload: connections.map { |connection| present(connection) }, can_reconnect: administrator? }
   end

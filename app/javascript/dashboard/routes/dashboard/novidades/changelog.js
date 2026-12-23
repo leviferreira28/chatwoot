@@ -12,6 +12,8 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'INBOX_DELETE', area: 'SERVICE', date: '2026-12-22' },
+  { key: 'QR_LOSS_GRACE', area: 'WHATSAPP', date: '2026-12-22', kind: 'fix' },
   { key: 'QUICK_READ', area: 'LIST', date: '2026-12-22' },
   { key: 'MEDIA_OPENAI', area: 'AI', date: '2026-12-22' },
   { key: 'QR_LOCATION_RECEIVED', area: 'WHATSAPP', date: '2026-12-22' },

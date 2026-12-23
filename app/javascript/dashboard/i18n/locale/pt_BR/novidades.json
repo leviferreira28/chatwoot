@@ -15,6 +15,14 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "INBOX_DELETE": {
+        "TITLE": "Excluir caixa",
+        "TEXT": "A exclusão de caixas, que tinha ficado de fora quando a página Canais substituiu a lista do Chatwoot, voltou: nas configurações de cada caixa, no fim da aba de configurações, a Zona de perigo tem o botão Excluir caixa (só administradores). A confirmação explica o que acontece (conversas e mensagens apagadas para sempre, sessão do WhatsApp removida, saída do modo híbrido quando a caixa é transporte) e só libera depois de digitar o nome da caixa. Para parar de usar sem perder o histórico, pause a caixa em Canais."
+      },
+      "QR_LOSS_GRACE": {
+        "TITLE": "Sem alarme falso nas quedas rápidas do WhatsApp",
+        "TEXT": "O WhatsApp derruba a conexão das sessões não oficiais de tempos em tempos e o Evolution Go reconecta em segundos. Agora o aviso de sessão perdida (notificação, e-mail e faixa no topo) só aparece se a queda passar de 1 minuto, e o aviso de volta só vem depois de uma queda que foi avisada. Dica: nessas quedas, não use Desconectar, que apaga a sessão e pede outro QR Code."
+      },
       "QUICK_READ": {
         "TITLE": "Leitura rápida das conversas",
         "TEXT": "Passando o mouse sobre uma conversa na lista ou em Conversas anteriores do contato, o ícone de olho 👁 abre a conversa numa janela só de leitura: mensagens com quem falou, data e hora, notas internas destacadas, \"Carregar mensagens anteriores\", um \"Resumo da IA\" curto num clique e o botão \"Abrir conversa\". Não marca como lida, não atribui e não muda nada. Cada um só lê o que já pode ver. Para acompanhar ao vivo, o Monitor ao vivo continua com a sua própria visualização."

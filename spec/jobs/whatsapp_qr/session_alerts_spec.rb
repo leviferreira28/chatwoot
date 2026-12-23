@@ -11,16 +11,25 @@ RSpec.describe 'WhatsApp QR session alerts', type: :request do
 
   before { create(:inbox_member, inbox: connection.inbox, user: agent) }
 
-  it 'marks a session that drops by itself as lost and warns the inbox people and the administrators' do
-    expect { connection.update!(status: 'disconnected') }.to have_enqueued_job(WhatsappQr::StatusAlertJob).with(connection.id, 'lost')
+  it 'marks a session that drops by itself as lost and, a minute later, warns the inbox people and the administrators' do
+    expect { connection.update!(status: 'disconnected') }.to have_enqueued_job(WhatsappQr::StatusAlertJob)
+      .with(connection.id, 'lost', kind_of(Integer))
     expect(connection.reload.lost_at).to be_present
 
-    expect { WhatsappQr::StatusAlertJob.perform_now(connection.id, 'lost') }
+    expect { WhatsappQr::StatusAlertJob.perform_now(connection.id, 'lost', connection.lost_at.to_i) }
       .to have_enqueued_job(ActionCableBroadcastJob)
       .with(contain_exactly(admin.pubsub_token, agent.pubsub_token), 'whatsapp_qr.status_changed', hash_including(change: 'lost'))
 
     connection.update!(status: 'connected')
     expect(connection.reload.lost_at).to be_nil
+  end
+
+  it 'stays quiet about a drop that is back in seconds' do
+    connection.update!(status: 'disconnected')
+    lost_at = connection.reload.lost_at.to_i
+
+    expect { connection.update!(status: 'connected') }.not_to have_enqueued_job(WhatsappQr::StatusAlertJob)
+    expect { WhatsappQr::StatusAlertJob.perform_now(connection.id, 'lost', lost_at) }.not_to have_enqueued_job(ActionCableBroadcastJob)
   end
 
   it 'e-mails the administrators of the account when the session is lost' do
@@ -55,9 +64,13 @@ RSpec.describe 'WhatsApp QR session alerts', type: :request do
     expect(connection.reload).to have_attributes(status: 'disconnected', lost_at: be_present)
   end
 
-  it 'lists the lost sessions to the banner, by inbox for agents' do
+  it 'lists the sessions lost for over a minute to the banner, by inbox for agents' do
     connection.update!(status: 'disconnected')
     url = "/api/v1/accounts/#{account.id}/whatsapp_qr_alerts"
+    get url, headers: admin.create_new_auth_token, as: :json
+    expect(response.parsed_body['payload']).to eq([])
+
+    connection.update!(lost_at: 2.minutes.ago)
 
     get url, headers: agent.create_new_auth_token, as: :json
     expect(response.parsed_body['payload'].pluck('inbox_id')).to eq([connection.inbox_id])

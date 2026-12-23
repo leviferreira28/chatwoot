@@ -1,4 +1,5 @@
-# Warns when a WhatsApp QR session drops by itself ("lost") or connects again ("back"):
+# Warns when a WhatsApp QR session drops by itself for more than a minute ("lost") or connects
+# again after such a drop ("back"):
 # a notice in the dashboard of the administrators and of who works the inbox, and, when it is
 # lost, an e-mail to the administrators. The banner on top of the dashboard stays while lost.
 class WhatsappQr::StatusAlertJob < ApplicationJob
@@ -6,9 +7,11 @@ class WhatsappQr::StatusAlertJob < ApplicationJob
 
   EVENT = 'whatsapp_qr.status_changed'.freeze
 
-  def perform(connection_id, change)
+  # lost_at: the drop this "lost" alert is for; it is skipped when the session came back meanwhile
+  def perform(connection_id, change, lost_at = nil)
     connection = WhatsappQrConnection.find_by(id: connection_id)
     return if connection.nil?
+    return if lost_at && connection.lost_at&.to_i != lost_at
 
     inbox = connection.inbox
     ActionCableBroadcastJob.perform_later(tokens(connection), EVENT, payload(connection, inbox, change))

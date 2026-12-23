@@ -749,5 +749,19 @@
     },
     "ATTACHMENTS": "📎 {files}",
     "LINE": "{who} · {time}"
+  },
+  "INBOX_DELETE_ZONE": {
+    "TITLE": "Zona de perigo",
+    "DESCRIPTION": "Excluir esta caixa apaga para sempre as conversas e mensagens dela. Para só parar de usar e manter o histórico, pause a caixa em Canais.",
+    "BUTTON": "Excluir caixa",
+    "CONFIRM_TITLE": "Excluir a caixa {name}?",
+    "CONFIRM": "Excluir para sempre",
+    "WARN_HISTORY": "Todas as conversas e mensagens desta caixa são apagadas e não dá para desfazer (só um backup recupera).",
+    "WARN_SESSION": "A sessão do WhatsApp desta caixa é desconectada e apagada no servidor.",
+    "WARN_TRANSPORT": "Esta caixa é o transporte de uma caixa híbrida: a caixa oficial sai do modo híbrido e volta a enviar só pela API oficial.",
+    "WARN_PAUSE": "O vínculo com agente de IA é removido; o agente continua existindo.",
+    "TYPE_NAME": "Para confirmar, digite o nome da caixa: {name}",
+    "SUCCESS": "Caixa excluída. A remoção das conversas termina em alguns instantes.",
+    "ERROR": "Não foi possível excluir a caixa"
   }
 }

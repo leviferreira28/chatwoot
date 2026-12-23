@@ -749,5 +749,19 @@
     },
     "ATTACHMENTS": "📎 {files}",
     "LINE": "{who} · {time}"
+  },
+  "INBOX_DELETE_ZONE": {
+    "TITLE": "Danger zone",
+    "DESCRIPTION": "Deleting this inbox removes its conversations and messages for good. To stop using it and keep the history, pause it in Channels.",
+    "BUTTON": "Delete inbox",
+    "CONFIRM_TITLE": "Delete the inbox {name}?",
+    "CONFIRM": "Delete for good",
+    "WARN_HISTORY": "All conversations and messages of this inbox are removed and it cannot be undone (only a backup brings them back).",
+    "WARN_SESSION": "This inbox's WhatsApp session is disconnected and removed on the server.",
+    "WARN_TRANSPORT": "This inbox is the transport of a hybrid inbox: the official inbox leaves hybrid mode and sends only through the official API again.",
+    "WARN_PAUSE": "The AI agent link is removed; the agent itself stays.",
+    "TYPE_NAME": "To confirm, type the inbox name: {name}",
+    "SUCCESS": "Inbox deleted. Removing its conversations finishes in a moment.",
+    "ERROR": "Could not delete the inbox"
   }
 }

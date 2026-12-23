@@ -58,9 +58,11 @@ import Widget from 'dashboard/modules/widget-preview/components/Widget.vue';
 import AccessToken from 'dashboard/routes/dashboard/settings/profile/AccessToken.vue';
 import { copyTextToClipboard } from 'shared/helpers/clipboard';
 import { META_RESTRICTION_STATUS_URL } from 'dashboard/constants/globals';
+import InboxDeleteZone from './components/InboxDeleteZone.vue';
 
 export default {
   components: {
+    InboxDeleteZone,
     Banner,
     InboxActivationButton,
     BotConfiguration,
@@ -1499,6 +1501,7 @@ export default {
                 @click="updateInbox"
               />
             </div>
+            <InboxDeleteZone :inbox="inbox" />
           </div>
 
           <div
