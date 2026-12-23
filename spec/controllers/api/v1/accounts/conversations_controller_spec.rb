@@ -212,8 +212,11 @@ RSpec.describe 'Conversations API', type: :request do
         end
 
         it 'returns unread team conversation counts scoped to the signed-in user' do
+          # A conversation handed to a team makes its channel one of the team's ("Canais do time"),
+          # so the hidden inbox's conversation goes to a team the agent is not in
+          other_team = create(:team, account: account)
           create_unread_conversation(account: account, inbox: visible_inbox, team: team)
-          create_unread_conversation(account: account, inbox: hidden_inbox, team: team)
+          create_unread_conversation(account: account, inbox: hidden_inbox, team: other_team)
 
           get "/api/v1/accounts/#{account.id}/conversations/unread_counts",
               headers: agent.create_new_auth_token,
