@@ -1,5 +1,7 @@
 class Voip::WebhookEventJob < ApplicationJob
   queue_as :default
+  # The arguments carry customer data (name, number, message text): kept out of the logs
+  self.log_arguments = false
 
   def perform(account, payload)
     payload = payload.with_indifferent_access

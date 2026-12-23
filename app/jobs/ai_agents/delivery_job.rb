@@ -6,6 +6,8 @@
 # that waited for it runs: the conversation goes to the team or is resolved.
 class AiAgents::DeliveryJob < ApplicationJob
   queue_as :default
+  # The arguments carry customer data (name, number, message text): kept out of the logs
+  self.log_arguments = false
 
   # Room for the queue and the WhatsApp send on top of the pauses
   SENDING_MARGIN = 15
