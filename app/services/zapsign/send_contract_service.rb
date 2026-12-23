@@ -17,9 +17,8 @@ class Zapsign::SendContractService
     raise Error, I18n.t('zapsign.errors.no_credential') if client.nil?
     raise Error, I18n.t('zapsign.errors.no_signer') if signer_name.blank? || phone.blank?
 
-    document = pdf ? client.upload_document(upload_body) : client.create_document(document_body)
-    record = save(document)
-    client.follow_document(record.doc_token, url: Zapsign::Webhook.url(conversation.account), secret: Zapsign::Webhook.secret(conversation.account))
+    record = save(pdf ? client.upload_document(upload_body) : client.create_document(document_body))
+    follow(record)
     send_link(record)
     record
   rescue Zapsign::Client::Error => e
@@ -27,6 +26,12 @@ class Zapsign::SendContractService
   end
 
   private
+
+  # ZapSign tells KzChat when the contract is signed, refused or deleted
+  def follow(record)
+    account = conversation.account
+    client.follow_document(record.doc_token, url: Zapsign::Webhook.url(account), secret: Zapsign::Webhook.secret(account))
+  end
 
   def client
     @client ||= Zapsign::Client.for(conversation.account)

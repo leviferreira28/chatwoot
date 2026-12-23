@@ -18,7 +18,7 @@ class Zapsign::Client
   def templates
     (1..MAX_TEMPLATE_PAGES).each_with_object([]) do |page, all|
       body = request(:get, '/templates/', query: { page: page })
-      all.concat(Array(body['results']).select { |template| template['active'] != false })
+      all.concat(Array(body['results']).reject { |template| template['active'] == false })
       break all if body['next'].blank?
     end
   end

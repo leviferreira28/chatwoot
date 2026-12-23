@@ -39,10 +39,17 @@ module AgentToolSettingContracts
   end
 
   def contract_model_valid?(model)
-    return false unless model.is_a?(Hash)
+    model.is_a?(Hash) && [model['modelo'], model['nome']].all? { |value| optional_text?(value) } && fixed_values_valid?(model['fixos'])
+  end
 
-    fixed = model['fixos'] || {}
-    [model['modelo'], model['nome']].all? { |value| value.nil? || value.is_a?(String) } &&
-      fixed.is_a?(Hash) && fixed.all? { |variable, value| variable.to_s.present? && value.is_a?(String) }
+  def optional_text?(value)
+    value.nil? || value.is_a?(String)
+  end
+
+  # { '{{variable}}' => 'text' }
+  def fixed_values_valid?(fixed)
+    return true if fixed.nil?
+
+    fixed.is_a?(Hash) && fixed.all? { |variable, value| variable.to_s.present? && value.is_a?(String) }
   end
 end

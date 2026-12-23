@@ -118,9 +118,9 @@ RSpec.describe 'Credentials API', type: :request do
       expect(response.parsed_body['payload']).to include(hash_including(linked))
     end
 
-    it 'analyses media only through Gemini, with the kinds chosen' do
-      openai = create(:credential, account: account, provider: 'openai')
-      put "#{features}/media_analysis", params: { ai_feature_setting: { credential_id: openai.id } }, headers: admin.create_new_auth_token, as: :json
+    it 'analyses media only through providers that read files, with the kinds chosen' do
+      groq = create(:credential, account: account, provider: 'groq')
+      put "#{features}/media_analysis", params: { ai_feature_setting: { credential_id: groq.id } }, headers: admin.create_new_auth_token, as: :json
       expect(response).to have_http_status(:unprocessable_entity)
 
       gemini = create(:credential, account: account, provider: 'gemini')
@@ -129,13 +129,13 @@ RSpec.describe 'Credentials API', type: :request do
       expect(response.parsed_body['media_types']).to eq(%w[image pdf])
     end
 
-    it 'keeps a reserve credential, refuses a reserve outside Gemini for media and removes it when emptied' do
+    it 'keeps a reserve credential, refuses a reserve that can't read media and removes it when emptied' do
       gemini = create(:credential, account: account, provider: 'gemini')
       reserve = create(:credential, account: account, provider: 'gemini')
-      openai = create(:credential, account: account, provider: 'openai')
+      groq = create(:credential, account: account, provider: 'groq')
       url = "#{features}/media_analysis"
 
-      put url, params: { ai_feature_setting: { credential_id: gemini.id, fallback_credential_id: openai.id } },
+      put url, params: { ai_feature_setting: { credential_id: gemini.id, fallback_credential_id: groq.id } },
                headers: admin.create_new_auth_token, as: :json
       expect(response).to have_http_status(:unprocessable_entity)
 

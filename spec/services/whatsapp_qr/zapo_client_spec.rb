@@ -72,8 +72,8 @@ describe WhatsappQr::ZapoClient do
   end
 
   it 'asks the gateway whether a number has WhatsApp, and stays quiet without a verdict' do
-    stub_request(:post, "#{base}/check-number").with(body: { number: '5575999990000' }.to_json)
-                                                 .to_return(status: 200, body: { exists: false }.to_json, headers: json)
+    check = stub_request(:post, "#{base}/check-number").with(body: { number: '5575999990000' }.to_json)
+    check.to_return(status: 200, body: { exists: false }.to_json, headers: json)
     expect(client.on_whatsapp?(number: '5575999990000')).to be(false)
 
     stub_request(:post, "#{base}/check-number").to_return(status: 500, body: { error: 'down' }.to_json, headers: json)

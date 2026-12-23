@@ -28,10 +28,9 @@ module AccountKznet
     # Carteirização: for how many days a customer kept by an agent goes back to them, and
     # whether agents (not only administrators) may keep customers
     store_accessor :settings, :loyalty_days, :agents_mark_loyalty
-    # Whether the home page shows the message of the day (on unless false)
-    store_accessor :settings, :daily_message_enabled
-    # Minutes a colleague has to accept an invitation into a conversation (blank: 30)
-    store_accessor :settings, :colleague_invite_minutes
+    # Whether the home page shows the message of the day (on unless false), and the minutes a
+    # colleague has to accept an invitation into a conversation (blank: 30)
+    store_accessor :settings, :daily_message_enabled, :colleague_invite_minutes
 
     has_many :team_holidays, dependent: :destroy_async
     has_many :call_logs, dependent: :destroy_async

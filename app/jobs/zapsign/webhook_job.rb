@@ -22,7 +22,7 @@ class Zapsign::WebhookJob < ApplicationJob
   private
 
   def signed(record, payload)
-    record.touch
+    record.update!(updated_at: Time.current)
     return unless payload['status'] == 'signed' && record.status == 'pending'
 
     record.update!(status: 'signed', signed_at: Time.current)
@@ -41,9 +41,13 @@ class Zapsign::WebhookJob < ApplicationJob
     note = record.conversation.messages.new(account: record.account, inbox: record.conversation.inbox, message_type: :outgoing,
                                             private: true, content: I18n.t('zapsign.notes.signed', contract: record.name))
     file = url.present? && download(url)
-    note.attachments.new(account_id: record.account_id, file_type: :file,
-                         file: { io: file, filename: "#{record.name.parameterize}-assinado.pdf", content_type: 'application/pdf' }) if file
+    attach(note, record, file) if file
     note.save!
+  end
+
+  def attach(note, record, file)
+    note.attachments.new(account_id: record.account_id, file_type: :file,
+                         file: { io: file, filename: "#{record.name.parameterize}-assinado.pdf", content_type: 'application/pdf' })
   end
 
   def download(url)

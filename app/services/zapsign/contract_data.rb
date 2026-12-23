@@ -36,7 +36,8 @@ class Zapsign::ContractData
     'descricao_oferta' => 'descricao', 'beneficios_inclusos' => 'beneficios', 'plano_movel' => 'movel_nome_plano',
     'franquia_total_movel' => 'movel_franquia_total', 'franquia_base_movel' => 'movel_franquia_base',
     'franquia_bonus_movel' => 'movel_franquia_bonus', 'franquia_portabilidade_movel' => 'movel_franquia_portabilidade',
-    'sms_mensais_movel' => 'movel_sms_mensais', 'valor_reposicao_chip' => 'movel_reposicao_chip_valor'
+    'sms_mensais_movel' => 'movel_sms_mensais', 'valor_reposicao_chip' => 'movel_reposicao_chip_valor',
+    'apps_ilimitados_movel' => 'movel_apps_ilimitados'
   }.freeze
   MONEY = { 'valor_mensal_contratado' => 'valor_mensal', 'valor_mensal_apos_promocao' => 'valor_mensal_apos_promocao',
             'valor_recarga_mensal' => 'valor_mensal' }.freeze
@@ -62,11 +63,12 @@ class Zapsign::ContractData
   private
 
   def value(variable)
+    raw = arguments[SOURCES[variable] || variable]
     return money(arguments[MONEY[variable]]) if MONEY.key?(variable)
-    return yes_no(arguments[variable]) if YES_NO.include?(variable)
-    return list(arguments[SOURCES[variable] || variable], LISTS[variable]) if LISTS.key?(variable)
+    return yes_no(raw) if YES_NO.include?(variable)
+    return list(raw, LISTS[variable]) if LISTS.key?(variable)
 
-    mobile_value(variable) || text(arguments[SOURCES[variable] || variable])
+    mobile_value(variable) || text(raw)
   end
 
   # The mobile fields with a default, as in n8n

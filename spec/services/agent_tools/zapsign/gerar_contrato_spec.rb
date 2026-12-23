@@ -47,6 +47,12 @@ RSpec.describe AgentTools::Zapsign::GerarContrato do
     expect(answer(sent[:answers], 'autoriza_mensagens_publicitarias')).to eq('Sim')
     expect(answer(sent[:answers], 'endereco_instalacao_cliente')).to eq('Rua A, 10, Centro')
     expect(answer(sent[:answers], 'valor_mensal_contratado')).to eq('119,90')
+  end
+
+  it 'never generates twice and logs only the field names' do
+    allow(Zapsign::SendContractService).to receive(:new).and_return(instance_double(Zapsign::SendContractService, perform: document))
+
+    run
     expect(run['message']).to eq(I18n.t('agent_tools.tools.gerar_contrato.ja_gerado'))
     expect(AgentToolRun.last.input).to eq('campos' => sale.keys.join(', '))
   end
