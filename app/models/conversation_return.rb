@@ -28,6 +28,9 @@ class ConversationReturn < ApplicationRecord
   REASON_MAX_LENGTH = 200
   # Distribution doesn't give a returned conversation back to the same agent for this long
   NO_RETURN_TO_SAME_AGENT = 1.day
+  # After this many timeouts with the same agent the same day, distribution stops giving the
+  # conversation back to them, even when nobody else is free (it waits in the queue)
+  TIMEOUTS_BEFORE_GIVING_UP = 2
 
   belongs_to :account
   belongs_to :conversation
@@ -43,6 +46,11 @@ class ConversationReturn < ApplicationRecord
 
   def self.returned_by_ids(conversation)
     where(conversation_id: conversation.id, kind: 'manual', created_at: NO_RETURN_TO_SAME_AGENT.ago..).distinct.pluck(:user_id)
+  end
+
+  def self.timed_out_too_often_ids(conversation)
+    timeouts_by_agent = where(conversation_id: conversation.id, kind: 'timeout', created_at: NO_RETURN_TO_SAME_AGENT.ago..).group(:user_id).count
+    timeouts_by_agent.select { |_user_id, timeouts| timeouts >= TIMEOUTS_BEFORE_GIVING_UP }.keys
   end
 
   def activity_text

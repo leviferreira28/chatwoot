@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "TIMEOUT_LOOP": {
+        "TITLE": "Conversations no longer bounce back to the same agent",
+        "TEXT": "When a conversation times out without being started and nobody else is free, it still goes back to the same agent, but only up to 2 times a day. After that it waits in the queue until another agent is free or that agent takes it from the queue. Before, with a single agent available, it could bounce back and forth all night."
+      },
       "INBOX_ARCHIVE": {
         "TITLE": "Archive inbox",
         "TEXT": "In each inbox's settings, at the end of the settings tab, Archive inbox (administrators) takes the inbox out of use and out of the lists (Channels, menu, transfers and new conversations) and keeps its conversations, messages, attachments and reports, including in search and the contacts' history. The WhatsApp session is paused keeping its keys, the AI agent link goes and, if the inbox is a hybrid's transport, the official one sends on its own again. Channels › Archived restores it: the inbox comes back still inactive, then reactivate it. Deleting for good, which removes the history, is not on screen."

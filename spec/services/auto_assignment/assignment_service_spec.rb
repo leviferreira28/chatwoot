@@ -661,6 +661,28 @@ RSpec.describe AutoAssignment::AssignmentService do
         Redis::Alfred.delete(streak_key)
       end
 
+      it 'stops giving a conversation back to an agent who let it time out repeatedly' do
+        allow(OnlineStatusTracker).to receive(:get_available_users).and_return({ agent.id.to_s => 'online' })
+        waiting = create(:conversation, account: account, inbox: inbox, assignee: nil, status: :open)
+        ConversationReturn::TIMEOUTS_BEFORE_GIVING_UP.times do
+          ConversationReturn.record!(conversation: waiting, user_id: agent.id, kind: 'timeout')
+        end
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(waiting.reload.assignee).to be_nil
+      end
+
+      it 'still gives a conversation back to the only agent online after a single timeout' do
+        allow(OnlineStatusTracker).to receive(:get_available_users).and_return({ agent.id.to_s => 'online' })
+        waiting = create(:conversation, account: account, inbox: inbox, assignee: nil, status: :open)
+        ConversationReturn.record!(conversation: waiting, user_id: agent.id, kind: 'timeout')
+
+        service.perform_bulk_assignment(limit: 1)
+
+        expect(waiting.reload.assignee).to eq(agent)
+      end
+
       it 'prefers another agent after a response timeout' do
         waiting = create(:conversation, inbox: inbox, assignee: nil, status: :open)
         skipped_key = format(Redis::Alfred::AUTO_ASSIGNMENT_SKIPPED_AGENT_KEY, conversation_id: waiting.id)

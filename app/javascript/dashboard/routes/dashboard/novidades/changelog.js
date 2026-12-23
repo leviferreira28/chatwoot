@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'TIMEOUT_LOOP', area: 'TEAM', date: '2026-12-23', kind: 'fix' },
   { key: 'INBOX_ARCHIVE', area: 'SERVICE', date: '2026-12-22' },
   { key: 'QR_LOSS_GRACE', area: 'WHATSAPP', date: '2026-12-22', kind: 'fix' },
   { key: 'QUICK_READ', area: 'LIST', date: '2026-12-22' },

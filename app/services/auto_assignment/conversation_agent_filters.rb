@@ -1,5 +1,6 @@
 # Which of the available agents may take a given conversation: the simultaneous limit, the
-# agent who let it time out (avoided while someone else is free), the agents who returned it
+# agent who let it time out (avoided while someone else is free; left out after repeated
+# timeouts), the agents who returned it
 # (never the same day), and the customer's own agent (carteirização).
 module AutoAssignment::ConversationAgentFilters
   private
@@ -16,10 +17,14 @@ module AutoAssignment::ConversationAgentFilters
     agents.reject { |agent_member| at_inbox_limit.include?(agent_member.user_id) }
   end
 
-  # Prefer someone else after a response timeout, but fall back to the same agent when nobody else is free
+  # Prefer someone else after a response timeout, but fall back to the same agent when nobody
+  # else is free; an agent who let it time out repeatedly today doesn't get it back at all, so
+  # it can't bounce between the queue and the only agent online
   def skip_agent_who_timed_out(agents, conversation)
     return agents if conversation.nil?
 
+    gave_up_on = ConversationReturn.timed_out_too_often_ids(conversation)
+    agents = agents.reject { |agent_member| gave_up_on.include?(agent_member.user_id) }
     skipped_agent_id = AutoAssignment::ResponseTimeout.new(conversation: conversation).skipped_agent_id
     return agents if skipped_agent_id.blank?
 
