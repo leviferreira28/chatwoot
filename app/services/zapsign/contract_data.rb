@@ -77,10 +77,16 @@ class Zapsign::ContractData
     when 'modalidade_movel'
       text(arguments['movel_modalidade']).presence || mobile_mode
     when 'validade_ciclo_movel'
-      text(arguments[group == 'movel' ? 'movel_primeira_recarga_validade_dias' : 'movel_validade_ciclo_dias']).presence || '30'
+      mobile_validity
     when 'valor_primeira_recarga'
       money(arguments['movel_primeira_recarga_valor'].presence || arguments['valor_mensal'])
     end
+  end
+
+  # Days of the mobile cycle: the first top-up's for Móvel avulso, the plan's for Combo
+  def mobile_validity
+    field = group == 'movel' ? 'movel_primeira_recarga_validade_dias' : 'movel_validade_ciclo_dias'
+    text(arguments[field]).presence || '30'
   end
 
   # Móvel avulso falls back to the offer's modalidade, as in n8n
