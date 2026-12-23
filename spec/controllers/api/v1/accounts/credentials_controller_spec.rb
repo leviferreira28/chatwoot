@@ -129,7 +129,7 @@ RSpec.describe 'Credentials API', type: :request do
       expect(response.parsed_body['media_types']).to eq(%w[image pdf])
     end
 
-    it 'keeps a reserve credential, refuses a reserve that can't read media and removes it when emptied' do
+    it 'keeps a reserve credential, refuses a reserve that cannot read media and removes it when emptied' do
       gemini = create(:credential, account: account, provider: 'gemini')
       reserve = create(:credential, account: account, provider: 'gemini')
       groq = create(:credential, account: account, provider: 'groq')
