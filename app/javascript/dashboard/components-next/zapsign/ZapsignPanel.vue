@@ -2,6 +2,7 @@
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
+import { useMapGetter } from 'dashboard/composables/store';
 import ZapsignAPI from 'dashboard/api/zapsign';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
@@ -114,7 +115,9 @@ const sendModel = () =>
   ZapsignAPI.send({
     conversation_id: props.conversationId,
     template_token: template.value.token,
-    template_name: template.value.name,
+    template_name:
+      templates.value.find(item => item.token === templateToken.value)?.name ||
+      template.value.name,
     signer_name: signerName.value.trim(),
     answers: template.value.fields.map(({ variable, value }) => ({
       variable,
@@ -144,6 +147,21 @@ const copyLink = async document => {
 const sentOn = document => new Date(document.created_at).toLocaleString();
 
 watch(templateToken, loadTemplate);
+
+// ZapSign's answers (signed, refused, deleted) arrive as notes in the conversation: a new
+// one refreshes the list, so the status changes without reopening the conversation
+const currentChat = useMapGetter('getSelectedChat');
+const lastZapsignNote = computed(() => {
+  if (currentChat.value?.id !== props.conversationId) return null;
+  const messages = currentChat.value.messages || [];
+  const note = messages.findLast(message =>
+    message.content?.includes('ZapSign')
+  );
+  return note?.id || null;
+});
+watch(lastZapsignNote, (id, previous) => {
+  if (id && id !== previous) loadDocuments();
+});
 watch(() => props.conversationId, loadDocuments, { immediate: true });
 </script>
 

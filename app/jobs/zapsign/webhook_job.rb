@@ -12,14 +12,19 @@ class Zapsign::WebhookJob < ApplicationJob
     record = ZapsignDocument.find_by(account_id: account_id, doc_token: payload['token'])
     return if record.nil?
 
+    I18n.with_locale(record.account.locale) { handle(record, payload) }
+  end
+
+  private
+
+  # The notes go in the account's language
+  def handle(record, payload)
     case payload['event_type']
     when 'doc_signed' then signed(record, payload)
     when 'doc_refused' then finish(record, 'refused')
     when 'doc_deleted' then finish(record, 'deleted')
     end
   end
-
-  private
 
   def signed(record, payload)
     record.update!(updated_at: Time.current)

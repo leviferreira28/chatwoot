@@ -31,4 +31,12 @@ RSpec.describe Zapsign::WebhookJob do
     expect(document.reload.status).to eq('refused')
     expect(conversation.messages.activity.last.content).to include('Termo Fibra')
   end
+
+  it 'writes the notes in the account language' do
+    account.update!(locale: 'pt_BR')
+
+    described_class.perform_now(account.id, 'event_type' => 'doc_deleted', 'token' => 'doc-1')
+
+    expect(conversation.messages.activity.last.content).to eq('Contrato "Termo Fibra" foi excluído na ZapSign')
+  end
 end

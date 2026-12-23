@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "ZAPSIGN_LIVE_STATUS": {
+        "TITLE": "Contract status updates by itself",
+        "TEXT": "In the conversation Contracts tab, the status (signed, refused, deleted) now changes as soon as ZapSign reports it, without reloading the page or clicking the conversation. ZapSign notes in the conversation now come in the account language, and a contract sent from the tab carries the model name as shown in the list."
+      },
       "AI_CONTRACT": {
         "TITLE": "The AI generates the term of adhesion in ZapSign",
         "TEXT": "New gerar_contrato tool: after the registration, the sales agent generates the term of adhesion in ZapSign with the offer (plans base), customer and sale data, sends the signing link in the conversation and hands over to the team, as in the n8n flow. ZapSign now has its own page in Setup › Integration › ZapSign: the key (production or test/sandbox), the Test button and the model of each kind of term (internet, Combo and Mobile) with its fixed values (contract version and start date, customer portal URL…). The tool is turned on in Artificial intelligence › Tools › ZapSign. In a manual send from the Contracts tab, the fields of the KzNet terms now come filled by the variable's exact name, with the model's fixed values, and fields about something else (legal representative, start date, offer…) no longer get the customer's name or price by mistake. For the agent to use it, recreate it from the ready-made model."
