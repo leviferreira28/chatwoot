@@ -21,7 +21,7 @@
       },
       "QR_SAME_NUMBER": {
         "TITLE": "Caixa QR com o número da oficial não duplica conversas",
-        "TEXT": "Uma caixa de WhatsApp por QR code que usa o mesmo número de uma caixa oficial ativa não abre mais conversas próprias, mesmo antes de ser ligada como transporte: a oficial já recebe tudo. Se a oficial estiver inativada ou arquivada, a caixa QR recebe normalmente. Ao reconectar, mensagens com mais de 24 horas que o WhatsApp entrega acumuladas são ignoradas, e as mais recentes ficam com o horário em que foram enviadas (nunca antes do início da conversa). Os registros do servidor não guardam mais o texto das mensagens nem as chaves das instâncias."
+        "TEXT": "Uma caixa de WhatsApp por QR code que usa o mesmo número de uma caixa oficial ativa não abre mais conversas próprias, mesmo antes de ser ligada como transporte: a oficial já recebe tudo. Se a oficial estiver inativada ou arquivada, a caixa QR recebe normalmente. Ao reconectar, mensagens com mais de 24 horas que o WhatsApp entrega acumuladas são ignoradas, e as mais recentes ficam com o horário em que foram enviadas (nunca antes do início da conversa). Os registros do servidor não guardam mais o texto das mensagens, o nome e o número dos clientes nem as chaves das instâncias, e cada atualização apaga os registros das versões anteriores."
       },
       "TEAM_CHANNELS": {
         "TITLE": "Quem atende cada canal agora é definido pelos times",

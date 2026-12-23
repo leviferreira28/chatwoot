@@ -46,4 +46,19 @@ fi
 "$DIR/migrate.sh" "$IMAGE"
 
 APP_REPLICAS=1 docker stack deploy --detach=false -c "$DIR/stack.yml" "$STACK"
+
+# Os containers parados das versões anteriores de rails, sidekiq e zapo-gateway guardam os
+# logs delas, com dados de clientes: saem quando a versão nova está no ar. As imagens ficam,
+# então voltar de versão continua possível; um container parado desta versão (uma falha a
+# investigar) e os dos outros serviços (Evolution, postgres, redis) não são tocados.
+for service in rails sidekiq zapo-gateway; do
+  docker ps -a --filter "label=com.docker.swarm.service.name=${STACK}_${service}" --filter status=exited \
+    --format '{{.ID}} {{.Image}}' | while read -r id image; do
+    case "$image" in
+      "$IMAGE" | "$IMAGE"@* | "$ZAPO_IMAGE" | "$ZAPO_IMAGE"@*) ;;
+      *) docker rm "$id" >/dev/null && echo "Container parado removido: $service $id ($image)" || echo "Não removi $id ($image)" ;;
+    esac
+  done
+done
+
 echo "Stack $STACK em $IMAGE: https://$CHATWOOT_DOMAIN"

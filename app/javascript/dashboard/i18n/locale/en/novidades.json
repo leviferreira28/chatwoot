@@ -21,7 +21,7 @@
       },
       "QR_SAME_NUMBER": {
         "TITLE": "A QR inbox on the official number no longer duplicates conversations",
-        "TEXT": "A QR code WhatsApp inbox on the same number as an active official inbox no longer opens conversations of its own, even before it is set as transport: the official one already receives everything. If the official inbox is inactivated or archived, the QR inbox receives as usual. On reconnecting, messages over 24 hours old that WhatsApp delivers in a batch are ignored, and newer ones keep the time they were sent (never before the conversation began). Server logs no longer keep message text or instance keys."
+        "TEXT": "A QR code WhatsApp inbox on the same number as an active official inbox no longer opens conversations of its own, even before it is set as transport: the official one already receives everything. If the official inbox is inactivated or archived, the QR inbox receives as usual. On reconnecting, messages over 24 hours old that WhatsApp delivers in a batch are ignored, and newer ones keep the time they were sent (never before the conversation began). Server logs no longer keep message text, customers' names and numbers or instance keys, and each update deletes the logs of earlier versions."
       },
       "TEAM_CHANNELS": {
         "TITLE": "Who attends each channel is now set by teams",
