@@ -18,3 +18,7 @@ Rails.application.config.filter_parameters += [filter_regex]
 # KzChat: the keys of the WhatsApp engines (Evolution API "apikey") and the text of customer
 # messages in their webhooks and in our own API (exact key names, so nothing else is hidden)
 Rails.application.config.filter_parameters += [/\Aapikey\z/i, /\A(text|caption|conversation|content|base64|message)\z/i]
+# ...and who the customer is: name and number, also as WhatsApp addresses (JIDs)
+Rails.application.config.filter_parameters += [
+  /\A(push_?name|phone|phone_number|remotejid|remotejidalt|senderpn|chat|senderalt|recipientalt|participant)\z/i
+]
