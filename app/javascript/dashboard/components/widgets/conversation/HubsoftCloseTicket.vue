@@ -14,6 +14,7 @@ import HubsoftTicketEditor from 'dashboard/components-next/hubsoft/HubsoftTicket
 // service order if needed), then "Registrar no HubSoft", which shows the protocol. Resolving is a separate step; the account may require the record first. A
 // conversation already registered (in the Suporte tab, or a ticket of the same type pending
 // or opened today, which the server keeps instead of a second one) needs nothing more.
+// When the record is optional, "Não registrar" (the first choice of the type) hides the form.
 const props = defineProps({
   conversation: { type: Object, required: true },
   required: { type: Boolean, default: false },
@@ -204,15 +205,28 @@ defineExpose({ isComplete });
         {{ $t('HUBSOFT_CLOSE_TICKET.NO_SERVICE') }}
       </p>
       <template v-else>
-        <select v-model="ticketTypeId" class="!mb-0">
-          <option value="" disabled>
-            {{ $t('HUBSOFT_CLOSE_TICKET.TYPE') }}
-          </option>
-          <option v-for="type in ticketTypes" :key="type.id" :value="type.id">
-            {{ type.name }}
-          </option>
-        </select>
-        <div class="flex flex-col gap-1">
+        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+          {{ $t('HUBSOFT_CLOSE_TICKET.TYPE') }}
+          <select v-model="ticketTypeId" class="!mb-0">
+            <option value="" :disabled="required">
+              {{
+                required
+                  ? $t('HUBSOFT_CLOSE_TICKET.PICK_TYPE')
+                  : $t('HUBSOFT_CLOSE_TICKET.NONE')
+              }}
+            </option>
+            <option v-for="type in ticketTypes" :key="type.id" :value="type.id">
+              {{ type.name }}
+            </option>
+          </select>
+        </label>
+        <p
+          v-if="!ticketTypeId && !required"
+          class="mb-0 text-label-small text-n-slate-11"
+        >
+          {{ $t('HUBSOFT_CLOSE_TICKET.NONE_HINT') }}
+        </p>
+        <div v-if="ticketTypeId" class="flex flex-col gap-1">
           <span class="text-label-small text-n-slate-11">
             {{ $t('HUBSOFT_CLOSE_TICKET.STATUS') }}
           </span>
@@ -240,65 +254,67 @@ defineExpose({ isComplete });
             {{ $t('HUBSOFT_CLOSE_TICKET.OPEN_ORDER') }}
           </label>
         </div>
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-label-small text-n-slate-11">
-            {{ $t('HUBSOFT_CLOSE_TICKET.DESCRIPTION') }}
-          </span>
-          <Button
-            type="button"
-            :label="$t('HUBSOFT_CLOSE_TICKET.SUMMARY')"
-            icon="i-lucide-sparkles"
-            link
-            xs
-            :is-loading="isSummarizing"
-            @click="summarize"
-          />
-        </div>
-        <textarea
-          v-model="description"
-          :rows="ticketStatus === 'closed' ? 2 : 4"
-          class="!mb-0"
-          :placeholder="t('HUBSOFT_CLOSE_TICKET.DESCRIPTION_PLACEHOLDER')"
-        />
-        <label
-          v-if="ticketStatus === 'closed'"
-          class="flex flex-col gap-1 text-label-small text-n-slate-11"
-        >
-          {{ $t('HUBSOFT_CLOSE_TICKET.CLOSING') }}
+        <template v-if="ticketTypeId">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-label-small text-n-slate-11">
+              {{ $t('HUBSOFT_CLOSE_TICKET.DESCRIPTION') }}
+            </span>
+            <Button
+              type="button"
+              :label="$t('HUBSOFT_CLOSE_TICKET.SUMMARY')"
+              icon="i-lucide-sparkles"
+              link
+              xs
+              :is-loading="isSummarizing"
+              @click="summarize"
+            />
+          </div>
           <textarea
-            v-model="closingText"
-            rows="4"
+            v-model="description"
+            :rows="ticketStatus === 'closed' ? 2 : 4"
             class="!mb-0"
-            :placeholder="t('HUBSOFT_CLOSE_TICKET.CLOSING_PLACEHOLDER')"
+            :placeholder="t('HUBSOFT_CLOSE_TICKET.DESCRIPTION_PLACEHOLDER')"
           />
-        </label>
-        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
-          {{ $t('HUBSOFT_CLOSE_TICKET.OBSERVATIONS') }}
-          <textarea
-            v-model="observations"
-            rows="2"
-            class="!mb-0"
-            :placeholder="t('HUBSOFT_CLOSE_TICKET.OBSERVATIONS_PLACEHOLDER')"
-          />
-        </label>
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-label-small text-n-slate-11">
-            {{
-              required
-                ? $t('HUBSOFT_CLOSE_TICKET.REQUIRED')
-                : $t('HUBSOFT_CLOSE_TICKET.OPTIONAL')
-            }}
-          </span>
-          <Button
-            type="button"
-            :label="$t('HUBSOFT_CLOSE_TICKET.REGISTER')"
-            icon="i-lucide-file-check"
-            sm
-            :disabled="!canRegister"
-            :is-loading="isRegistering"
-            @click="register"
-          />
-        </div>
+          <label
+            v-if="ticketStatus === 'closed'"
+            class="flex flex-col gap-1 text-label-small text-n-slate-11"
+          >
+            {{ $t('HUBSOFT_CLOSE_TICKET.CLOSING') }}
+            <textarea
+              v-model="closingText"
+              rows="4"
+              class="!mb-0"
+              :placeholder="t('HUBSOFT_CLOSE_TICKET.CLOSING_PLACEHOLDER')"
+            />
+          </label>
+          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+            {{ $t('HUBSOFT_CLOSE_TICKET.OBSERVATIONS') }}
+            <textarea
+              v-model="observations"
+              rows="2"
+              class="!mb-0"
+              :placeholder="t('HUBSOFT_CLOSE_TICKET.OBSERVATIONS_PLACEHOLDER')"
+            />
+          </label>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-label-small text-n-slate-11">
+              {{
+                required
+                  ? $t('HUBSOFT_CLOSE_TICKET.REQUIRED')
+                  : $t('HUBSOFT_CLOSE_TICKET.OPTIONAL')
+              }}
+            </span>
+            <Button
+              type="button"
+              :label="$t('HUBSOFT_CLOSE_TICKET.REGISTER')"
+              icon="i-lucide-file-check"
+              sm
+              :disabled="!canRegister"
+              :is-loading="isRegistering"
+              @click="register"
+            />
+          </div>
+        </template>
       </template>
     </template>
   </div>

@@ -716,7 +716,10 @@
     },
     "OPEN_ORDER": "Also open a service order (technical visit)",
     "CLOSING": "Closing description",
-    "CLOSING_PLACEHOLDER": "What was done (AI and agent), the solution and what is pending"
+    "CLOSING_PLACEHOLDER": "What was done (AI and agent), the solution and what is pending",
+    "NONE": "Do not register in HubSoft",
+    "PICK_TYPE": "Pick the reason",
+    "NONE_HINT": "The conversation will be closed without a HubSoft record. To register, pick a reason."
   },
   "HUBSOFT_TICKET_EDITOR": {
     "EDIT": "Edit description in HubSoft",

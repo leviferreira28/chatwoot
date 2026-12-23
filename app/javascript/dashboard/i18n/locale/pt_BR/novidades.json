@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "HUBSOFT_NO_RECORD": {
+        "TITLE": "Opção \"Não registrar no HubSoft\" ao encerrar",
+        "TEXT": "Na janela de encerrar, o motivo do registro no HubSoft agora tem a opção \"Não registrar no HubSoft\". Com ela, o formulário some e a conversa é encerrada sem registro, mesmo quando a IA já tinha sugerido um motivo. Quando o registro é obrigatório na conta, essa opção não aparece."
+      },
       "ZAPSIGN_LIVE_STATUS": {
         "TITLE": "Status do contrato atualiza sozinho",
         "TEXT": "Na aba Contratos da conversa, o status (assinado, recusado, excluído) agora muda assim que a ZapSign avisa, sem atualizar a página nem clicar na conversa. As notas da ZapSign na conversa passaram a sair em português, e o contrato enviado pela aba leva o nome do modelo como aparece na lista."

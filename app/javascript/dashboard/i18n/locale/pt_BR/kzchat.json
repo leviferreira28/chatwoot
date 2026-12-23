@@ -716,7 +716,10 @@
     },
     "OPEN_ORDER": "Abrir também ordem de serviço (visita técnica)",
     "CLOSING": "Descrição do fechamento",
-    "CLOSING_PLACEHOLDER": "O que foi feito (IA e atendente), a solução e o que ficou pendente"
+    "CLOSING_PLACEHOLDER": "O que foi feito (IA e atendente), a solução e o que ficou pendente",
+    "NONE": "Não registrar no HubSoft",
+    "PICK_TYPE": "Escolha o motivo",
+    "NONE_HINT": "A conversa será encerrada sem registro no HubSoft. Para registrar, escolha um motivo."
   },
   "HUBSOFT_TICKET_EDITOR": {
     "EDIT": "Editar descrição no HubSoft",

@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "HUBSOFT_NO_RECORD": {
+        "TITLE": "\"Do not register in HubSoft\" when closing",
+        "TEXT": "In the close dialog, the HubSoft record reason now has the option \"Do not register in HubSoft\". With it the form hides and the conversation closes without a record, even when the AI had suggested a reason. When the account requires the record, the option is not offered."
+      },
       "ZAPSIGN_LIVE_STATUS": {
         "TITLE": "Contract status updates by itself",
         "TEXT": "In the conversation Contracts tab, the status (signed, refused, deleted) now changes as soon as ZapSign reports it, without reloading the page or clicking the conversation. ZapSign notes in the conversation now come in the account language, and a contract sent from the tab carries the model name as shown in the list."

@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'HUBSOFT_NO_RECORD', area: 'HUBSOFT', date: '2026-12-23' },
   {
     key: 'ZAPSIGN_LIVE_STATUS',
     area: 'SERVICE',
