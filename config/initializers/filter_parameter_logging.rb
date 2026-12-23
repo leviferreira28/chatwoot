@@ -22,5 +22,7 @@ Rails.application.config.filter_parameters += [/\Aapikey\z/i, /\A(text|caption|c
 Rails.application.config.filter_parameters += [
   /\A(push_?name|phone|phone_number|remotejid|remotejidalt|senderpn|chat|senderalt|recipientalt|participant)\z/i,
   # the official API (Meta): the customer's number and profile with their name
-  /\A(from|wa_id|recipient_id|profile)\z/i
+  /\A(from|to|wa_id|recipient_id|profile)\z/i,
+  # a contact's WhatsApp number edited on the dashboard
+  /\Awhatsapp\z/i
 ]
