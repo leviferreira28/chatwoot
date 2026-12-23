@@ -3,10 +3,12 @@ import { useI18n } from 'vue-i18n';
 import { useUISettings } from 'dashboard/composables/useUISettings';
 import HubsoftAPI from 'dashboard/api/hubsoft';
 import ZapsignAPI from 'dashboard/api/zapsign';
+import KzSignaturesAPI from 'dashboard/api/kzSignatures';
 import { HUBSOFT_SECTIONS } from 'dashboard/helper/hubsoft';
 
 export const CONTACT_TAB = 'contact';
-// The contracts sent for signature (ZapSign), when the account has the ZapSign key
+// The contracts sent for signature, when the account has the ZapSign key or the Assinatura
+// KzChat with its certificate
 export const CONTRACTS_TAB = 'contracts';
 
 // Whether the account has HubSoft, asked once per page load and shared by the side
@@ -21,6 +23,9 @@ let hubsoftStatusRequest = null;
 export const isZapsignEnabled = ref(false);
 let zapsignStatusRequest = null;
 
+export const isKzSignatureEnabled = ref(false);
+let kzSignatureStatusRequest = null;
+
 export const loadZapsignStatus = () => {
   zapsignStatusRequest ??= ZapsignAPI.status()
     .then(response => {
@@ -30,6 +35,18 @@ export const loadZapsignStatus = () => {
       zapsignStatusRequest = null;
     });
   return zapsignStatusRequest;
+};
+
+// Off (404) when the account's plan doesn't include the Assinatura KzChat
+export const loadKzSignatureStatus = () => {
+  kzSignatureStatusRequest ??= KzSignaturesAPI.status()
+    .then(response => {
+      isKzSignatureEnabled.value = Boolean(response.data.enabled);
+    })
+    .catch(() => {
+      isKzSignatureEnabled.value = false;
+    });
+  return kzSignatureStatusRequest;
 };
 
 export const loadHubsoftStatus = () => {
@@ -55,6 +72,7 @@ export function useConversationSideTabs() {
 
   loadHubsoftStatus();
   loadZapsignStatus();
+  loadKzSignatureStatus();
 
   const tabs = computed(() => [
     {
@@ -91,7 +109,7 @@ export function useConversationSideTabs() {
           },
         ]
       : []),
-    ...(isZapsignEnabled.value
+    ...(isZapsignEnabled.value || isKzSignatureEnabled.value
       ? [
           {
             key: CONTRACTS_TAB,

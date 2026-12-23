@@ -333,3 +333,7 @@
   display_name: Sort conversations by last message
   enabled: true
   column: feature_flags_ext_1
+- name: kz_signature
+  display_name: Assinatura KzChat
+  enabled: false
+  column: feature_flags_ext_1

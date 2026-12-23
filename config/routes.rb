@@ -43,6 +43,8 @@ Rails.application.routes.draw do
   end
 
   get '/health', to: 'health#show'
+  # Assinatura KzChat: the page of a signing link
+  get '/assinar/:token', to: 'kz_signature_pages#show', as: :kz_signature_page
   get '/robots.txt', to: 'robots#show', format: false
   get '/api', to: 'api#index'
   namespace :api, defaults: { format: 'json' } do
@@ -259,6 +261,15 @@ Rails.application.routes.draw do
           resource :transcription_setting, only: [:show, :update]
           resource :zapsign_setting, only: [:show, :update] do
             post :test
+          end
+          resource :kz_signature_setting, only: [:show, :update]
+          resources :kz_signature_templates, only: [:index, :create, :update, :destroy]
+          resources :kz_signatures, only: [:index, :create] do
+            collection do
+              get :status
+              get :templates
+              get 'templates/:id', action: :template, as: :template
+            end
           end
           resources :quick_conversations, only: [:create]
           resources :conversation_migrations, only: [:create]
@@ -938,6 +949,15 @@ Rails.application.routes.draw do
         end
 
         resources :csat_survey, only: [:show, :update]
+        resources :kz_signatures, only: [:show] do
+          member do
+            get :document
+            post :otp
+            post :verify
+            post :sign
+            post :refuse
+          end
+        end
       end
     end
   end

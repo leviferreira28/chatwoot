@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZ_SIGNATURE": {
+        "TITLE": "Assinatura KzChat: assinatura eletrônica própria",
+        "TEXT": "Novo módulo de assinatura eletrônica do próprio KzChat, liberado por conta no plano (Super Admin). Em Configuração › Integração › Assinatura KzChat você envia o certificado A1 da empresa, define a validade do link e cadastra os modelos .docx com as variáveis e os valores fixos. Pela aba Contratos da conversa, o atendente escolhe Assinatura KzChat (ou ZapSign) e envia um modelo ou um PDF pronto. O cliente abre o link no celular, lê o contrato, confirma um código enviado no WhatsApp (o código fica oculto para a equipe), assina desenhando ou digitando o nome e aceita os termos. O PDF final recebe uma página de auditoria (data, hora, IP e dispositivo de cada etapa), é lacrado com o certificado A1 e carimbo do tempo, e chega na conversa e no WhatsApp do cliente. Selfie, documento e verificação pela IA vêm na próxima etapa."
+      },
       "HUBSOFT_NO_RECORD": {
         "TITLE": "Opção \"Não registrar no HubSoft\" ao encerrar",
         "TEXT": "Na janela de encerrar, o motivo do registro no HubSoft agora tem a opção \"Não registrar no HubSoft\". Com ela, o formulário some e a conversa é encerrada sem registro, mesmo quando a IA já tinha sugerido um motivo. Quando o registro é obrigatório na conta, essa opção não aparece."

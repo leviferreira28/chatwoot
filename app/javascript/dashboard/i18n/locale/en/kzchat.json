@@ -423,7 +423,8 @@
       "agent_tools": "AI agents tools",
       "service_reasons": "Service reasons",
       "ai_agents": "Agents",
-      "ai_agent_filters": "Message filters"
+      "ai_agent_filters": "Message filters",
+      "kz_signature": "KzChat Signature"
     },
     "ACCESS": {
       "EMAIL": "Email",
@@ -816,7 +817,10 @@
       "pending": "Awaiting signature",
       "signed": "Signed",
       "refused": "Refused",
-      "deleted": "Deleted"
+      "deleted": "Deleted",
+      "signing": "Finishing",
+      "failed": "Sealing failed",
+      "expired": "Link expired"
     },
     "MODES": {
       "model": "ZapSign model",
@@ -825,6 +829,51 @@
     "PDF_HINT": "Attach the contract already filled in (for example, the one generated in HubSoft). ZapSign creates the document from the PDF and the link goes to the customer in this conversation.",
     "PDF_FILE": "PDF file (up to 10 MB)",
     "PDF_NAME": "Contract name",
-    "PDF_INVALID": "Choose a PDF file of up to 10 MB."
+    "PDF_INVALID": "Choose a PDF file of up to 10 MB.",
+    "PROVIDER": "Sign with",
+    "PROVIDERS": {
+      "kzchat": "KzChat Signature",
+      "zapsign": "ZapSign"
+    },
+    "DOWNLOAD_SIGNED": "Download signed PDF"
+  },
+  "KZ_SIGNATURE": {
+    "TITLE": "KzChat Signature",
+    "DESCRIPTION": "Own electronic signature: the customer signs from a WhatsApp link and the PDF is sealed with the company certificate.",
+    "PAGE_DESCRIPTION": "The A1 certificate that seals the signed contracts, the timestamp, the link validity and the contract models.",
+    "HELP": "The customer gets a link in the conversation to read and sign the contract. They confirm a code sent on WhatsApp (when the model asks for it), sign by drawing or typing their name and accept the terms. Each step is recorded with date, time, IP and device, and the final PDF gets an audit page and is sealed with the company A1 certificate, with a timestamp. Contracts are sent from the conversation Contracts tab.",
+    "CERTIFICATE": "A1 certificate (e-CNPJ)",
+    "CERTIFICATE_INFO": "Issued by {issuer} · valid until {date}",
+    "CERTIFICATE_MISSING": "Send the .pfx or .p12 file of the A1 certificate and its password. It is kept encrypted, and the file and password never come back to the screen.",
+    "CERTIFICATE_EXPIRED": "Certificate expired: contracts cannot be signed until a new one is sent.",
+    "CERTIFICATE_EXPIRING": "The certificate expires in less than 30 days. Renew it and send the new one here.",
+    "CERTIFICATE_PASSWORD": "Certificate password",
+    "SAVE_CERTIFICATE": "Save certificate",
+    "REPLACE_CERTIFICATE": "Replace certificate",
+    "TSA_URL": "Timestamp server",
+    "TSA_HINT": "Blank uses the default free server (RFC 3161). To use a hired ICP-Brasil authority, paste its address here.",
+    "LINK_DAYS": "Signing link validity (days)",
+    "SAVE": "Save",
+    "SAVED": "KzChat Signature saved",
+    "SAVE_ERROR": "Could not save.",
+    "TEMPLATES": {
+      "TITLE": "Contract models",
+      "SUMMARY": "{file} · {count} variables",
+      "OTP": "Ask for a confirmation code on the customer WhatsApp",
+      "FIXED": "Fixed values (the same in every contract of this model)",
+      "ADD_FIXED": "Add a variable with a fixed value…",
+      "ADD": "Add",
+      "REMOVE_FIXED": "Remove fixed value",
+      "SAVE": "Save model",
+      "REPLACE_FILE": "Replace .docx file",
+      "DELETE": "Delete",
+      "NEW": "New model",
+      "NAME": "Model name (e.g. SCM Fiber Term of Adhesion)",
+      "FILE_HINT": "A .docx file with variables written as {'{{'}nome_cliente{'}}'}. The variables are read automatically.",
+      "CREATE": "Add model",
+      "CREATED": "Model added",
+      "SAVED": "Model saved",
+      "ERROR": "Could not save the model."
+    }
   }
 }

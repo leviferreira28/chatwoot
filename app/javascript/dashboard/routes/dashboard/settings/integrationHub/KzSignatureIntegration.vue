@@ -1,0 +1,200 @@
+<script setup>
+import { computed, onMounted, ref } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useAlert } from 'dashboard/composables';
+import KzSignatureSettingAPI from 'dashboard/api/kzSignatureSetting';
+import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
+import SettingsLayout from '../SettingsLayout.vue';
+import Button from 'dashboard/components-next/button/Button.vue';
+import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
+import KzSignatureTemplates from './KzSignatureTemplates.vue';
+
+// Integração › Assinatura KzChat: the company's A1 certificate (checked before it is kept;
+// only who it belongs to and until when are shown), the timestamp server and the link's
+// validity, then the contract models.
+const { t, locale } = useI18n();
+
+const isLoading = ref(true);
+const isSaving = ref(false);
+const setting = ref({});
+const certificateFile = ref(null);
+const certificateInput = ref(null);
+const password = ref('');
+const tsaUrl = ref('');
+const linkDays = ref(7);
+
+const expiresAt = computed(() =>
+  setting.value.certificate_expires_at
+    ? new Date(setting.value.certificate_expires_at).toLocaleDateString(
+        locale.value
+      )
+    : ''
+);
+
+const apply = data => {
+  setting.value = data;
+  tsaUrl.value = data.tsa_url || '';
+  linkDays.value = data.link_days;
+};
+
+const errorOf = error =>
+  error?.response?.data?.error || t('KZ_SIGNATURE.SAVE_ERROR');
+
+const save = async values => {
+  isSaving.value = true;
+  try {
+    const { data } = await KzSignatureSettingAPI.save(values);
+    apply(data);
+    useAlert(t('KZ_SIGNATURE.SAVED'));
+    return true;
+  } catch (error) {
+    useAlert(errorOf(error));
+    return false;
+  } finally {
+    isSaving.value = false;
+  }
+};
+
+const saveCertificate = async () => {
+  const saved = await save({
+    certificate: certificateFile.value,
+    password: password.value,
+  });
+  if (!saved) return;
+  certificateFile.value = null;
+  password.value = '';
+  certificateInput.value.value = '';
+};
+
+const saveOptions = () =>
+  save({ tsaUrl: tsaUrl.value.trim(), linkDays: linkDays.value });
+
+onMounted(async () => {
+  try {
+    const { data } = await KzSignatureSettingAPI.show();
+    apply(data);
+  } finally {
+    isLoading.value = false;
+  }
+});
+</script>
+
+<template>
+  <SettingsLayout :is-loading="isLoading">
+    <template #header>
+      <BaseSettingsHeader
+        :title="$t('KZ_SIGNATURE.TITLE')"
+        :description="$t('KZ_SIGNATURE.PAGE_DESCRIPTION')"
+        :back-button-label="$t('INTEGRATION_HUB.BACK')"
+        feature-name="integrations"
+      >
+        <template #actions>
+          <HelpTip
+            :title="$t('KZ_SIGNATURE.TITLE')"
+            :text="$t('KZ_SIGNATURE.HELP')"
+          />
+        </template>
+      </BaseSettingsHeader>
+    </template>
+    <template #body>
+      <div class="flex flex-col gap-6 max-w-2xl">
+        <section class="flex flex-col gap-3">
+          <span class="text-heading-3 text-n-slate-12">
+            {{ $t('KZ_SIGNATURE.CERTIFICATE') }}
+          </span>
+          <div
+            v-if="setting.configured"
+            class="flex flex-col gap-1 p-3 rounded-lg bg-n-alpha-1 text-label-small"
+          >
+            <span class="text-n-slate-12">{{
+              setting.certificate_subject
+            }}</span>
+            <span class="text-n-slate-11">
+              {{
+                $t('KZ_SIGNATURE.CERTIFICATE_INFO', {
+                  issuer: setting.certificate_issuer,
+                  date: expiresAt,
+                })
+              }}
+            </span>
+            <span v-if="!setting.ready" class="text-n-ruby-11">
+              {{ $t('KZ_SIGNATURE.CERTIFICATE_EXPIRED') }}
+            </span>
+            <span v-else-if="setting.expiring_soon" class="text-n-amber-11">
+              {{ $t('KZ_SIGNATURE.CERTIFICATE_EXPIRING') }}
+            </span>
+          </div>
+          <p v-else class="text-label-small text-n-slate-11">
+            {{ $t('KZ_SIGNATURE.CERTIFICATE_MISSING') }}
+          </p>
+          <input
+            ref="certificateInput"
+            type="file"
+            accept=".pfx,.p12"
+            class="!mb-0 text-label-small"
+            @change="certificateFile = $event.target.files[0] || null"
+          />
+          <input
+            v-model="password"
+            type="password"
+            autocomplete="off"
+            class="!mb-0"
+            :placeholder="$t('KZ_SIGNATURE.CERTIFICATE_PASSWORD')"
+          />
+          <div>
+            <Button
+              :label="
+                setting.configured
+                  ? $t('KZ_SIGNATURE.REPLACE_CERTIFICATE')
+                  : $t('KZ_SIGNATURE.SAVE_CERTIFICATE')
+              "
+              icon="i-lucide-shield-check"
+              sm
+              :is-loading="isSaving"
+              :disabled="!certificateFile || !password"
+              @click="saveCertificate"
+            />
+          </div>
+        </section>
+
+        <section class="flex flex-col gap-3 pt-6 border-t border-n-weak">
+          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+            {{ $t('KZ_SIGNATURE.TSA_URL') }}
+            <input
+              v-model="tsaUrl"
+              type="url"
+              class="!mb-0 font-mono"
+              :placeholder="setting.default_tsa_url"
+            />
+            <span>{{ $t('KZ_SIGNATURE.TSA_HINT') }}</span>
+          </label>
+          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+            {{ $t('KZ_SIGNATURE.LINK_DAYS') }}
+            <input
+              v-model.number="linkDays"
+              type="number"
+              min="1"
+              max="30"
+              class="!mb-0"
+            />
+          </label>
+          <div>
+            <Button
+              :label="$t('KZ_SIGNATURE.SAVE')"
+              sm
+              :is-loading="isSaving"
+              @click="saveOptions"
+            />
+          </div>
+        </section>
+
+        <section class="flex flex-col gap-3 pt-6 border-t border-n-weak">
+          <span class="text-heading-3 text-n-slate-12">
+            {{ $t('KZ_SIGNATURE.TEMPLATES.TITLE') }}
+          </span>
+          <KzSignatureTemplates />
+        </section>
+      </div>
+    </template>
+  </SettingsLayout>
+</template>

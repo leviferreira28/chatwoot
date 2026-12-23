@@ -1,0 +1,47 @@
+# Assinatura KzChat of an account (Configuração › Integração › Assinatura KzChat): the
+# company's A1 certificate that seals the signed contracts (kept encrypted, with its
+# password; only who it belongs to and its validity are shown), the RFC 3161 timestamp
+# server and for how many days a signing link stays valid.
+class KzSignatureSetting < ApplicationRecord
+  include KzAuditable
+  kz_audited screen: 'kz_signature', label: ->(_record) { I18n.t('kz_signature.audit_label') },
+             fields: { only: %w[certificate_subject certificate_expires_at tsa_url link_days] }
+
+  # Free public RFC 3161 server, until an ICP-Brasil one is hired
+  DEFAULT_TSA_URL = 'http://timestamp.digicert.com'.freeze
+  LINK_DAYS = 1..30
+  EXPIRY_WARNING_DAYS = 30
+
+  encrypts :certificate, :certificate_password if Chatwoot.encryption_configured?
+
+  belongs_to :account
+
+  validates :account_id, uniqueness: true
+  validates :link_days, inclusion: { in: LINK_DAYS }
+  validates :tsa_url, format: { with: %r{\Ahttps?://\S+\z} }, allow_blank: true
+
+  def self.for(account)
+    find_or_initialize_by(account: account)
+  end
+
+  def certificate?
+    certificate.present? && certificate_password.present?
+  end
+
+  # Signing needs a certificate still valid
+  def ready?
+    certificate? && certificate_expires_at.present? && certificate_expires_at.future?
+  end
+
+  def certificate_bytes
+    Base64.strict_decode64(certificate)
+  end
+
+  def timestamp_url
+    tsa_url.presence || DEFAULT_TSA_URL
+  end
+
+  def expiring_soon?
+    certificate_expires_at.present? && certificate_expires_at < EXPIRY_WARNING_DAYS.days.from_now
+  end
+end

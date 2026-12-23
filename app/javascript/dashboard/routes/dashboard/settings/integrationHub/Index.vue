@@ -6,6 +6,8 @@ import HubsoftSettingAPI from 'dashboard/api/hubsoftSetting';
 import CopilotSettingAPI from 'dashboard/api/copilotSetting';
 import TranscriptionSettingAPI from 'dashboard/api/transcriptionSetting';
 import ZapsignSettingAPI from 'dashboard/api/zapsignSetting';
+import KzSignatureSettingAPI from 'dashboard/api/kzSignatureSetting';
+import { useAccount } from 'dashboard/composables/useAccount';
 import { useMapGetter } from 'dashboard/composables/store';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
@@ -18,6 +20,10 @@ const isHubsoftConfigured = ref(false);
 const isCopilotConfigured = ref(false);
 const isTranscriptionConfigured = ref(false);
 const isZapsignConfigured = ref(false);
+const isKzSignatureReady = ref(false);
+// The Assinatura KzChat only for accounts whose plan includes it
+const { isCloudFeatureEnabled } = useAccount();
+const hasKzSignature = computed(() => isCloudFeatureEnabled('kz_signature'));
 const currentUser = useMapGetter('getCurrentUser');
 // The WhatsApp QR servers are installation-wide, so only super admins manage them
 const isSuperAdmin = computed(() => currentUser.value?.type === 'SuperAdmin');
@@ -69,6 +75,21 @@ const cards = computed(() => [
     isConnected: isZapsignConfigured.value,
     to: { name: 'settings_integration_zapsign' },
   },
+  ...(hasKzSignature.value
+    ? [
+        {
+          key: 'kz_signature',
+          icon: 'i-lucide-pen-line',
+          title: t('KZ_SIGNATURE.TITLE'),
+          description: t('KZ_SIGNATURE.DESCRIPTION'),
+          status: isKzSignatureReady.value
+            ? t('INTEGRATION_HUB.CONNECTED')
+            : t('INTEGRATION_HUB.NOT_CONFIGURED'),
+          isConnected: isKzSignatureReady.value,
+          to: { name: 'settings_integration_kz_signature' },
+        },
+      ]
+    : []),
   {
     key: 'copilot',
     icon: 'i-ph-sparkle-fill',
@@ -121,6 +142,14 @@ onMounted(async () => {
     transcription.status === 'fulfilled' && transcription.value.data.configured;
   isZapsignConfigured.value =
     zapsign.status === 'fulfilled' && zapsign.value.data.configured;
+  if (hasKzSignature.value) {
+    try {
+      const { data } = await KzSignatureSettingAPI.show();
+      isKzSignatureReady.value = data.ready;
+    } catch (error) {
+      isKzSignatureReady.value = false;
+    }
+  }
 });
 </script>
 

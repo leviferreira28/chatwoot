@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_23_192644) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_23_213932) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1922,6 +1922,64 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_23_192644) do
     t.integer "position", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "kz_signature_requests", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "conversation_id", null: false
+    t.bigint "contact_id"
+    t.bigint "kz_signature_template_id"
+    t.string "token", null: false
+    t.string "name", null: false
+    t.string "status", default: "pending", null: false
+    t.string "signer_name", null: false
+    t.string "signer_phone"
+    t.string "sent_by"
+    t.jsonb "answers", default: [], null: false
+    t.jsonb "options", default: {}, null: false
+    t.jsonb "events", default: [], null: false
+    t.string "otp_digest"
+    t.datetime "otp_sent_at"
+    t.integer "otp_sends", default: 0, null: false
+    t.integer "otp_attempts", default: 0, null: false
+    t.datetime "otp_verified_at"
+    t.string "original_sha256"
+    t.string "signed_sha256"
+    t.datetime "expires_at", null: false
+    t.datetime "signed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "status"], name: "index_kz_signature_requests_on_account_id_and_status"
+    t.index ["contact_id"], name: "index_kz_signature_requests_on_contact_id"
+    t.index ["conversation_id"], name: "index_kz_signature_requests_on_conversation_id"
+    t.index ["kz_signature_template_id"], name: "index_kz_signature_requests_on_kz_signature_template_id"
+    t.index ["token"], name: "index_kz_signature_requests_on_token", unique: true
+  end
+
+  create_table "kz_signature_settings", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.text "certificate"
+    t.text "certificate_password"
+    t.string "certificate_subject"
+    t.string "certificate_issuer"
+    t.datetime "certificate_expires_at"
+    t.string "tsa_url"
+    t.integer "link_days", default: 7, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_kz_signature_settings_on_account_id", unique: true
+  end
+
+  create_table "kz_signature_templates", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "name", null: false
+    t.jsonb "variables", default: [], null: false
+    t.jsonb "fixed_values", default: {}, null: false
+    t.jsonb "options", default: {}, null: false
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_kz_signature_templates_on_account_id"
   end
 
   create_table "labels", force: :cascade do |t|

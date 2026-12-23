@@ -1,0 +1,62 @@
+# kzsign, the stack's internal document service (deploy/kznet/kzsign): reads a .docx's
+# variables, fills it into a PDF, reads an A1 certificate and seals a signed contract with
+# it. Files travel in base64; KZSIGN_URL and KZSIGN_API_KEY come from the stack.
+class KzSignature::Client
+  TIMEOUT_SECONDS = 150
+
+  class Error < StandardError; end
+
+  def variables(docx)
+    request('/variables', docx: encode(docx))['variables']
+  end
+
+  def render(docx, values)
+    decode(request('/render', docx: encode(docx), values: values)['pdf'])
+  end
+
+  # { 'subject', 'issuer', 'serial', 'not_before', 'not_after' }
+  def certificate(pkcs12, password)
+    request('/certificate', pkcs12: encode(pkcs12), password: password)
+  end
+
+  # The contract with the audit page after it, sealed with the certificate: [pdf, sha256]
+  def finalize(pdf:, audit_html:, setting:, reason:, timestamp: true)
+    body = { pdf: encode(pdf), audit_html: audit_html, pkcs12: setting.certificate, password: setting.certificate_password,
+             tsa_url: timestamp ? setting.timestamp_url : '', reason: reason }
+    result = request('/finalize', body)
+    [decode(result['pdf']), result['sha256']]
+  end
+
+  private
+
+  def request(path, body)
+    response = HTTParty.post("#{base_url}#{path}", body: body.to_json, timeout: TIMEOUT_SECONDS,
+                                                   headers: { 'Authorization' => "Bearer #{api_key}", 'Content-Type' => 'application/json' })
+    raise Error, error_of(response) unless response.success?
+
+    response.parsed_response
+  rescue HTTParty::Error, SocketError, SystemCallError, Timeout::Error => e
+    raise Error, "kzsign: #{e.class.name}"
+  end
+
+  def error_of(response)
+    body = response.parsed_response
+    (body.is_a?(Hash) && body['error'].presence) || "kzsign #{response.code}"
+  end
+
+  def base_url
+    ENV.fetch('KZSIGN_URL', 'http://kzsign:8080')
+  end
+
+  def api_key
+    ENV.fetch('KZSIGN_API_KEY', '')
+  end
+
+  def encode(data)
+    Base64.strict_encode64(data)
+  end
+
+  def decode(data)
+    Base64.strict_decode64(data.to_s)
+  end
+end

@@ -20,6 +20,7 @@ export const FEATURE_FLAGS = {
   INTEGRATIONS: 'integrations',
   LABELS: 'labels',
   LAST_MESSAGE_SORT: 'last_message_sort',
+  KZ_SIGNATURE: 'kz_signature',
   MACROS: 'macros',
   HELP_CENTER: 'help_center',
   REPORTS: 'reports',

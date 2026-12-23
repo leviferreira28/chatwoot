@@ -1,0 +1,50 @@
+require 'rails_helper'
+
+RSpec.describe 'KzChat signatures API', type: :request do
+  let(:account) { create(:account) }
+  let(:agent) { create(:user, account: account, role: :agent) }
+  let(:contact) { create(:contact, account: account, name: 'Maria Silva', phone_number: '+5575999990000') }
+  let(:conversation) { create(:conversation, account: account, contact: contact) }
+  let(:url) { "/api/v1/accounts/#{account.id}/kz_signatures" }
+  let(:template) do
+    template = account.kz_signature_templates.new(name: 'Termo SCM', variables: %w[nome_cliente versao_contrato_scm],
+                                                  fixed_values: { '{{versao_contrato_scm}}' => 'SCM-2024.12' })
+    template.file.attach(io: StringIO.new('docx'), filename: 'termo.docx', content_type: KzSignatureTemplate::DOCX_TYPE)
+    template.tap(&:save!)
+  end
+
+  before { create(:inbox_member, user: agent, inbox: conversation.inbox) }
+
+  it 'answers only in accounts whose plan includes the Assinatura KzChat' do
+    get "#{url}/status", headers: agent.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:not_found)
+  end
+
+  it 'fills a model for the conversation, fixed values first, and lists the contact contracts' do
+    ready_kz_signature(account)
+    kz_signature_request(conversation)
+
+    get "#{url}/templates/#{template.id}", params: { conversation_id: conversation.display_id }, headers: agent.create_new_auth_token, as: :json
+
+    fields = response.parsed_body['fields'].to_h { |field| [field['variable'], field.slice('value', 'required')] }
+    expect(fields).to eq('{{nome_cliente}}' => { 'value' => 'Maria Silva', 'required' => true },
+                         '{{versao_contrato_scm}}' => { 'value' => 'SCM-2024.12', 'required' => false })
+
+    get url, params: { conversation_id: conversation.display_id }, headers: agent.create_new_auth_token, as: :json
+    expect(response.parsed_body['payload'].first).to include('name' => 'Termo SCM', 'status' => 'pending')
+  end
+
+  it 'sends a contract from a model' do
+    ready_kz_signature(account)
+    client = instance_double(KzSignature::Client, render: '%PDF-1.4 termo')
+    allow(KzSignature::Client).to receive(:new).and_return(client)
+
+    post url, params: { conversation_id: conversation.display_id, template_id: template.id, signer_name: 'Maria Silva',
+                        answers: [{ variable: '{{nome_cliente}}', value: 'Maria Silva' }] },
+              headers: agent.create_new_auth_token, as: :json
+
+    expect(response.parsed_body).to include('name' => 'Termo SCM', 'status' => 'pending')
+    expect(account.kz_signature_requests.last.sent_by).to eq(agent.available_name)
+  end
+end

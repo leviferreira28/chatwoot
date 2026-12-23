@@ -12,6 +12,7 @@ Passo a passo reproduzível para subir este fork (edição Community, sem `enter
 | `migrate.sh` | Roda `rails db:chatwoot_prepare` num container avulso. |
 | `deploy.sh` | Sobe/atualiza a stack: banco → migrations → aplicação. |
 | `specs.sh` | Roda RSpec/RuboCop na edição CE num ambiente de teste isolado (veja "Testes"). |
+| `kzsign/` | Serviço interno da Assinatura KzChat (preenche os termos `.docx` e lacra os PDFs com o A1). `build.sh` gera `kznet/kzsign:<sha>`; testes: `docker run --rm kznet/kzsign:<sha> python -m unittest discover -s test`. |
 
 ## Pré-requisitos
 

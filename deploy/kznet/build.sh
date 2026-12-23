@@ -4,7 +4,7 @@
 # e spec/enterprise/ e marca CW_EDITION="ce". O repositório local não é alterado.
 #
 # Uso: ./build.sh [ref]   (padrão: HEAD)
-# Gera: kznet/chatwoot:<sha curto> e kznet/zapo-gateway:<sha curto>
+# Gera: kznet/chatwoot:<sha curto>, kznet/zapo-gateway:<sha curto> e kznet/kzsign:<sha curto>
 set -eu
 
 REF="${1:-HEAD}"
@@ -28,3 +28,8 @@ echo "Imagem pronta: $IMAGE"
 ZAPO_IMAGE="kznet/zapo-gateway:$SHA"
 docker build -t "$ZAPO_IMAGE" "$BUILD_DIR/deploy/kznet/zapo-gateway"
 echo "Imagem pronta: $ZAPO_IMAGE"
+
+# Assinatura KzChat: preenche os termos .docx e lacra os PDFs com o A1 (pyHanko + LibreOffice)
+KZSIGN_IMAGE="kznet/kzsign:$SHA"
+docker build -t "$KZSIGN_IMAGE" "$BUILD_DIR/deploy/kznet/kzsign"
+echo "Imagem pronta: $KZSIGN_IMAGE"

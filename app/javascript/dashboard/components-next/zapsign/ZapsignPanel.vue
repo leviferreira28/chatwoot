@@ -3,13 +3,18 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import { useMapGetter } from 'dashboard/composables/store';
-import ZapsignAPI from 'dashboard/api/zapsign';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
+import {
+  isKzSignatureEnabled,
+  isZapsignEnabled,
+} from 'dashboard/composables/useConversationSideTabs';
+import { CONTRACT_PROVIDERS, KZCHAT, ZAPSIGN } from './contractProviders';
 
-// "Contratos" of the conversation's contact (ZapSign): where each one stands and sending a
-// new one from a model, with its fields filled from what KzChat knows, to check before sending
+// "Contratos" of the conversation's contact: where each one stands and sending a new one,
+// with the Assinatura KzChat or ZapSign (whichever the account has; both, a choice), from a
+// model with its fields filled from what KzChat knows, or from a PDF already filled in.
 const props = defineProps({
   conversationId: { type: Number, required: true },
 });
@@ -18,26 +23,44 @@ const { t } = useI18n();
 
 const STATUS_STYLES = {
   pending: 'bg-n-amber-3 text-n-amber-11',
+  signing: 'bg-n-blue-3 text-n-blue-11',
   signed: 'bg-n-teal-3 text-n-teal-11',
   refused: 'bg-n-ruby-3 text-n-ruby-11',
+  failed: 'bg-n-ruby-3 text-n-ruby-11',
+  expired: 'bg-n-alpha-2 text-n-slate-11',
   deleted: 'bg-n-alpha-2 text-n-slate-11',
 };
+const MAX_PDF_BYTES = 10 * 1024 * 1024;
 
 const documents = ref([]);
 const isLoading = ref(false);
 const dialogRef = ref(null);
+const provider = ref(KZCHAT);
 const templates = ref([]);
-const templateToken = ref('');
+const templateKey = ref('');
 const template = ref(null);
 const signerName = ref('');
 const isLoadingTemplate = ref(false);
 const isSending = ref(false);
-// "model": a ZapSign model filled here; "pdf": a contract already filled in (from HubSoft)
+// "model": a model filled here; "pdf": a contract already filled in (from HubSoft)
 const mode = ref('model');
 const pdfFile = ref(null);
 const pdfName = ref('');
-const contactSigner = ref('');
-const MAX_PDF_BYTES = 10 * 1024 * 1024;
+
+const currentChat = useMapGetter('getSelectedChat');
+const contactSigner = computed(() =>
+  currentChat.value?.id === props.conversationId
+    ? currentChat.value.meta?.sender?.name || ''
+    : ''
+);
+
+const providers = computed(() =>
+  [
+    isKzSignatureEnabled.value && KZCHAT,
+    isZapsignEnabled.value && ZAPSIGN,
+  ].filter(Boolean)
+);
+const api = computed(() => CONTRACT_PROVIDERS[provider.value]);
 
 const missingRequired = computed(() => {
   if (!signerName.value.trim()) return true;
@@ -48,42 +71,60 @@ const missingRequired = computed(() => {
   );
 });
 
+// Both kinds of contract of the contact, the newest first
 const loadDocuments = async () => {
   isLoading.value = true;
-  try {
-    const { data } = await ZapsignAPI.documents(props.conversationId);
-    documents.value = data.payload;
-    contactSigner.value = data.signer_name || '';
-  } catch (error) {
-    documents.value = [];
-  } finally {
-    isLoading.value = false;
-  }
+  const lists = await Promise.all(
+    providers.value.map(key =>
+      CONTRACT_PROVIDERS[key]
+        .documents(props.conversationId)
+        .then(items => items.map(item => ({ ...item, provider: key })))
+        .catch(() => [])
+    )
+  );
+  documents.value = lists
+    .flat()
+    .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+  isLoading.value = false;
 };
 
-const openSend = async () => {
-  template.value = null;
-  templateToken.value = '';
-  mode.value = 'model';
-  pdfFile.value = null;
-  pdfName.value = '';
-  signerName.value = contactSigner.value;
-  dialogRef.value.open();
+const loadTemplates = async () => {
+  templates.value = [];
   try {
-    const { data } = await ZapsignAPI.templates();
-    templates.value = data.payload;
+    templates.value = await api.value.templates();
   } catch (error) {
     useAlert(error?.response?.data?.error || t('ZAPSIGN.ERROR'));
   }
 };
 
-const loadTemplate = async token => {
-  if (!token) return;
+const resetForm = () => {
+  template.value = null;
+  templateKey.value = '';
+  mode.value = 'model';
+  pdfFile.value = null;
+  pdfName.value = '';
+  signerName.value = contactSigner.value;
+};
+
+const openSend = () => {
+  [provider.value] = providers.value;
+  resetForm();
+  dialogRef.value.open();
+  loadTemplates();
+};
+
+const pickProvider = key => {
+  provider.value = key;
+  resetForm();
+  loadTemplates();
+};
+
+const loadTemplate = async key => {
+  if (!key) return;
   isLoadingTemplate.value = true;
   try {
-    const { data } = await ZapsignAPI.template(token, props.conversationId);
-    template.value = data;
-    signerName.value = data.signer_name;
+    template.value = await api.value.template(key, props.conversationId);
+    signerName.value = template.value.signer_name || contactSigner.value;
   } catch (error) {
     useAlert(error?.response?.data?.error || t('ZAPSIGN.ERROR'));
   } finally {
@@ -104,7 +145,7 @@ const pickPdf = event => {
 };
 
 const sendPdf = () =>
-  ZapsignAPI.sendPdf({
+  api.value.sendPdf({
     conversationId: props.conversationId,
     file: pdfFile.value,
     name: pdfName.value.trim(),
@@ -112,13 +153,13 @@ const sendPdf = () =>
   });
 
 const sendModel = () =>
-  ZapsignAPI.send({
-    conversation_id: props.conversationId,
-    template_token: template.value.token,
-    template_name:
-      templates.value.find(item => item.token === templateToken.value)?.name ||
+  api.value.sendModel({
+    conversationId: props.conversationId,
+    key: templateKey.value,
+    name:
+      templates.value.find(item => item.key === templateKey.value)?.name ||
       template.value.name,
-    signer_name: signerName.value.trim(),
+    signerName: signerName.value.trim(),
     answers: template.value.fields.map(({ variable, value }) => ({
       variable,
       value,
@@ -146,23 +187,28 @@ const copyLink = async document => {
 
 const sentOn = document => new Date(document.created_at).toLocaleString();
 
-watch(templateToken, loadTemplate);
+watch(templateKey, loadTemplate);
 
-// ZapSign's answers (signed, refused, deleted) arrive as notes in the conversation: a new
-// one refreshes the list, so the status changes without reopening the conversation
-const currentChat = useMapGetter('getSelectedChat');
-const lastZapsignNote = computed(() => {
+// The answers of ZapSign and of the Assinatura KzChat (signed, refused...) arrive as notes
+// in the conversation: a new one refreshes the list, so the status changes by itself
+const lastContractNote = computed(() => {
   if (currentChat.value?.id !== props.conversationId) return null;
   const messages = currentChat.value.messages || [];
-  const note = messages.findLast(message =>
-    message.content?.includes('ZapSign')
+  const note = messages.findLast(
+    message =>
+      message.content?.includes('ZapSign') ||
+      message.content?.includes('Assinatura KzChat')
   );
   return note?.id || null;
 });
-watch(lastZapsignNote, (id, previous) => {
+watch(lastContractNote, (id, previous) => {
   if (id && id !== previous) loadDocuments();
 });
-watch(() => props.conversationId, loadDocuments, { immediate: true });
+watch(
+  [() => props.conversationId, () => providers.value.join()],
+  loadDocuments,
+  { immediate: true }
+);
 </script>
 
 <template>
@@ -201,6 +247,12 @@ watch(() => props.conversationId, loadDocuments, { immediate: true });
           {{ document.name }}
         </span>
         <span
+          v-if="providers.length > 1"
+          class="text-label-small text-n-slate-10"
+        >
+          {{ $t(`ZAPSIGN.PROVIDERS.${document.provider}`) }}
+        </span>
+        <span
           class="px-2 py-0.5 rounded-md text-label-small"
           :class="STATUS_STYLES[document.status]"
         >
@@ -227,6 +279,15 @@ watch(() => props.conversationId, loadDocuments, { immediate: true });
           @click="copyLink(document)"
         />
       </div>
+      <a
+        v-if="document.signed_pdf_url"
+        :href="document.signed_pdf_url"
+        target="_blank"
+        rel="noopener"
+        class="text-label-small text-n-blue-11 underline"
+      >
+        {{ $t('ZAPSIGN.DOWNLOAD_SIGNED') }}
+      </a>
     </div>
 
     <Dialog
@@ -241,6 +302,23 @@ watch(() => props.conversationId, loadDocuments, { immediate: true });
       @confirm="send"
     >
       <div class="flex flex-col gap-3">
+        <div v-if="providers.length > 1" class="flex flex-col gap-1">
+          <span class="text-label-small text-n-slate-11">
+            {{ $t('ZAPSIGN.PROVIDER') }}
+          </span>
+          <div class="flex gap-2">
+            <Button
+              v-for="option in providers"
+              :key="option"
+              type="button"
+              :label="$t(`ZAPSIGN.PROVIDERS.${option}`)"
+              :slate="provider !== option"
+              :faded="provider !== option"
+              sm
+              @click="pickProvider(option)"
+            />
+          </div>
+        </div>
         <div class="flex gap-2">
           <Button
             v-for="option in ['model', 'pdf']"
@@ -283,13 +361,9 @@ watch(() => props.conversationId, loadDocuments, { immediate: true });
           class="flex flex-col gap-1 text-label-small text-n-slate-11"
         >
           {{ $t('ZAPSIGN.MODEL') }}
-          <select v-model="templateToken" class="!mb-0">
+          <select v-model="templateKey" class="!mb-0">
             <option value="" disabled>{{ $t('ZAPSIGN.PICK_MODEL') }}</option>
-            <option
-              v-for="item in templates"
-              :key="item.token"
-              :value="item.token"
-            >
+            <option v-for="item in templates" :key="item.key" :value="item.key">
               {{ item.name }}
             </option>
           </select>
@@ -302,7 +376,14 @@ watch(() => props.conversationId, loadDocuments, { immediate: true });
         </p>
         <template v-else-if="mode === 'model' && template">
           <p class="mb-0 text-label-small text-n-slate-11">
-            {{ $t('ZAPSIGN.CHECK_HINT', { phone: template.phone || '—' }) }}
+            {{
+              $t('ZAPSIGN.CHECK_HINT', {
+                phone:
+                  template.phone ||
+                  currentChat?.meta?.sender?.phone_number ||
+                  '—',
+              })
+            }}
           </p>
           <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
             {{ $t('ZAPSIGN.SIGNER') }}

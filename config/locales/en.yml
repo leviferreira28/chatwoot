@@ -1236,6 +1236,67 @@ en:
       ai_not_linked: 'Link a credential in Settings › AI › Message templates'
       ai_failed: 'The AI did not answer: %{error}'
       ai_format: 'The AI answered in another format; try again'
+  kz_signature:
+    audit_label: KzChat Signature
+    link_message: "%{name}, here is the contract *%{contract}* for your signature:\n%{link}\n\nOpen the link, read the contract and sign on the screen. The link is valid for %{days} days. 😊"
+    otp_message: "Your code to sign the contract *%{contract}* is: *%{code}*\n\nIt is valid for 10 minutes. Don't share this code with anyone, not even our team."
+    otp_hidden: "Signature verification code sent (hidden from the team)."
+    signed_message: "Done! Here is your signed contract *%{contract}*. Keep this file. 😊"
+    seal_reason: "Electronic signature by %{name} (KzChat Signature)"
+    notes:
+      sent: "Contract \"%{contract}\" sent for signature by %{by} (KzChat Signature)"
+      signed: "Contract \"%{contract}\" signed by the customer (KzChat Signature). PDF sealed with the company certificate; document code: %{hash}"
+      refused: "Contract \"%{contract}\" refused by the customer (KzChat Signature). Reason: %{reason}"
+      failed: "Contract \"%{contract}\" was signed, but the PDF could not be sealed (KzChat Signature). Check the kzsign service and the certificate."
+    errors:
+      not_ready: "Set the A1 certificate in Setup › Integration › KzChat Signature."
+      no_signer: "The contact needs a name and a WhatsApp number to sign."
+      service: "The document service did not answer: %{error}"
+      certificate: "Certificate not accepted: %{error}. Check the .pfx file and the password."
+      docx: "Could not read the model: %{error}"
+      file: "Send a .docx file of up to 10 MB."
+      closed: "This link is no longer available for signing."
+      otp_first: "Confirm the code sent to your WhatsApp before signing."
+      consent: "Tick that you read and agree with the contract."
+      signature: "Draw your signature on the screen or type your full name."
+    otp_errors:
+      limit: "Code limit reached for this contract. Talk to our team on WhatsApp."
+      wait: "Wait a minute to ask for a new code."
+      window: "To receive the code, send any message (a \"hi\") to our WhatsApp and tap Resend code."
+      expired: "This code expired. Ask for a new one."
+      attempts: "Too many attempts. Ask for a new code."
+      wrong: "Wrong code. Check it and try again."
+    audit:
+      title: "Audit page – Electronic signature"
+      document: Document
+      protocol: Protocol
+      original_hash: "SHA-256 of the document before signing"
+      signer: Signer
+      document_number: CPF/CNPJ
+      whatsapp: WhatsApp that received the code
+      sent_by: Sent by
+      signed_at: Signed at
+      steps: Event log
+      when: Date and time
+      what: Event
+      device: Device
+      signature: Signature
+      typed: "Signed by typing the name: %{name}"
+      seal: Digital seal
+      seal_text: "This document was digitally sealed with the certificate %{subject}, issued by %{issuer}, with a timestamp. Any later change breaks the seal, which can be checked in PDF readers such as Adobe Acrobat."
+      seal_text_no_timestamp: "This document was digitally sealed with the certificate %{subject}, issued by %{issuer}. Any later change breaks the seal, which can be checked in PDF readers such as Adobe Acrobat."
+      legal: "Electronic signature made on the KzChat platform, with the signer identified by a code sent to their WhatsApp and the date, time, IP and device of each step recorded, under art. 10, § 2, of MP nº 2.200-2/2001."
+      events:
+        created: Contract sent for signature
+        opened: Link opened by the signer
+        otp_sent: Code sent to WhatsApp
+        otp_verified: Code confirmed
+        otp_failed: Wrong code entered
+        consent: Signer declared to have read and agreed
+        signed: Contract signed
+        refused: Contract refused
+        sealed: Document sealed
+        failed: Sealing failed
   zapsign:
     errors:
       pdf: "Send a PDF file of up to 10 MB."

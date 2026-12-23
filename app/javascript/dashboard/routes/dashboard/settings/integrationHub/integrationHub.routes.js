@@ -7,6 +7,8 @@ import CopilotIntegration from './CopilotIntegration.vue';
 import TranscriptionIntegration from './TranscriptionIntegration.vue';
 import WhatsappQrIntegration from './WhatsappQrIntegration.vue';
 import ZapsignIntegration from './ZapsignIntegration.vue';
+import KzSignatureIntegration from './KzSignatureIntegration.vue';
+import { FEATURE_FLAGS } from '../../../../featureFlags';
 
 export default {
   routes: [
@@ -69,6 +71,15 @@ export default {
             permissions: ['administrator'],
           },
           component: ZapsignIntegration,
+        },
+        {
+          path: 'kz-signature',
+          name: 'settings_integration_kz_signature',
+          meta: {
+            permissions: ['administrator'],
+            featureFlag: FEATURE_FLAGS.KZ_SIGNATURE,
+          },
+          component: KzSignatureIntegration,
         },
       ],
     },

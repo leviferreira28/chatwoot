@@ -7,8 +7,8 @@ module AccountKznet
     include KzAuditable
     # The tenant's plan: agents and channels it allows and the features it includes
     include AccountKzPlan
-    # Contracts sent for signature (ZapSign)
-    has_many :zapsign_documents, dependent: :destroy_async
+    # Contracts sent for signature (ZapSign and the Assinatura KzChat)
+    include AccountKzSignature
     include AccountAgentTools
     kz_audited screen: 'account', label: :name, account: :id, on: %i[create update],
                fields: { only: %w[name locale domain support_email auto_resolve_duration settings] }

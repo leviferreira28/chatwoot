@@ -423,7 +423,8 @@
       "agent_tools": "Ferramentas dos agentes de IA",
       "service_reasons": "Motivos de atendimento",
       "ai_agents": "Agentes",
-      "ai_agent_filters": "Filtros de mensagens"
+      "ai_agent_filters": "Filtros de mensagens",
+      "kz_signature": "Assinatura KzChat"
     },
     "ACCESS": {
       "EMAIL": "E-mail",
@@ -816,7 +817,10 @@
       "pending": "Aguardando assinatura",
       "signed": "Assinado",
       "refused": "Recusado",
-      "deleted": "Excluído"
+      "deleted": "Excluído",
+      "signing": "Finalizando",
+      "failed": "Falha ao lacrar",
+      "expired": "Link vencido"
     },
     "MODES": {
       "model": "Modelo da ZapSign",
@@ -825,6 +829,51 @@
     "PDF_HINT": "Anexe o contrato já preenchido (por exemplo, o gerado no HubSoft). A ZapSign cria o documento a partir do PDF e o link vai para o cliente nesta conversa.",
     "PDF_FILE": "Arquivo PDF (até 10 MB)",
     "PDF_NAME": "Nome do contrato",
-    "PDF_INVALID": "Escolha um arquivo PDF de até 10 MB."
+    "PDF_INVALID": "Escolha um arquivo PDF de até 10 MB.",
+    "PROVIDER": "Assinar por",
+    "PROVIDERS": {
+      "kzchat": "Assinatura KzChat",
+      "zapsign": "ZapSign"
+    },
+    "DOWNLOAD_SIGNED": "Baixar PDF assinado"
+  },
+  "KZ_SIGNATURE": {
+    "TITLE": "Assinatura KzChat",
+    "DESCRIPTION": "Assinatura eletrônica própria: o cliente assina pelo link no WhatsApp e o PDF é lacrado com o certificado da empresa.",
+    "PAGE_DESCRIPTION": "O certificado A1 que lacra os contratos assinados, o carimbo do tempo, a validade do link e os modelos de contrato.",
+    "HELP": "O cliente recebe na conversa um link para ler e assinar o contrato. Ele confirma um código enviado no WhatsApp (se o modelo pedir), assina desenhando ou digitando o nome e aceita os termos. Cada etapa fica registrada com data, hora, IP e dispositivo, e o PDF final recebe uma página de auditoria e é lacrado com o certificado A1 da empresa, com carimbo do tempo. Os contratos são enviados pela aba Contratos da conversa.",
+    "CERTIFICATE": "Certificado A1 (e-CNPJ)",
+    "CERTIFICATE_INFO": "Emitido por {issuer} · válido até {date}",
+    "CERTIFICATE_MISSING": "Envie o arquivo .pfx ou .p12 do certificado A1 e a senha dele. Ele fica guardado criptografado, e o arquivo e a senha nunca voltam para a tela.",
+    "CERTIFICATE_EXPIRED": "Certificado vencido: os contratos não podem ser assinados até enviar um novo.",
+    "CERTIFICATE_EXPIRING": "O certificado vence em menos de 30 dias. Renove e envie o novo aqui.",
+    "CERTIFICATE_PASSWORD": "Senha do certificado",
+    "SAVE_CERTIFICATE": "Salvar certificado",
+    "REPLACE_CERTIFICATE": "Trocar certificado",
+    "TSA_URL": "Servidor de carimbo do tempo",
+    "TSA_HINT": "Em branco usa o servidor gratuito padrão (RFC 3161). Para usar uma autoridade ICP-Brasil contratada, cole o endereço dela aqui.",
+    "LINK_DAYS": "Validade do link de assinatura (dias)",
+    "SAVE": "Salvar",
+    "SAVED": "Assinatura KzChat salva",
+    "SAVE_ERROR": "Não foi possível salvar.",
+    "TEMPLATES": {
+      "TITLE": "Modelos de contrato",
+      "SUMMARY": "{file} · {count} variáveis",
+      "OTP": "Pedir código de confirmação no WhatsApp do cliente",
+      "FIXED": "Valores fixos (iguais em todo contrato deste modelo)",
+      "ADD_FIXED": "Adicionar variável com valor fixo…",
+      "ADD": "Adicionar",
+      "REMOVE_FIXED": "Remover valor fixo",
+      "SAVE": "Salvar modelo",
+      "REPLACE_FILE": "Trocar arquivo .docx",
+      "DELETE": "Excluir",
+      "NEW": "Novo modelo",
+      "NAME": "Nome do modelo (ex.: Termo de Adesão SCM Fibra)",
+      "FILE_HINT": "Arquivo .docx com as variáveis no formato {'{{'}nome_cliente{'}}'}. As variáveis são lidas automaticamente.",
+      "CREATE": "Adicionar modelo",
+      "CREATED": "Modelo adicionado",
+      "SAVED": "Modelo salvo",
+      "ERROR": "Não foi possível salvar o modelo."
+    }
   }
 }

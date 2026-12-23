@@ -1,0 +1,4 @@
+pyHanko==0.38.2
+pyhanko-certvalidator==0.33.1
+pypdf==7.4.2
+requests==2.34.2

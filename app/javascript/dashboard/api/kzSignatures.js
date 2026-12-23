@@ -1,0 +1,43 @@
+/* global axios */
+import ApiClient from './ApiClient';
+
+// "Contratos" with the Assinatura KzChat: models, a model's fields filled for the
+// conversation, the contact's contracts and sending a new one
+class KzSignaturesAPI extends ApiClient {
+  constructor() {
+    super('kz_signatures', { accountScoped: true });
+  }
+
+  status() {
+    return axios.get(`${this.url}/status`);
+  }
+
+  templates() {
+    return axios.get(`${this.url}/templates`);
+  }
+
+  template(id, conversationId) {
+    return axios.get(`${this.url}/templates/${id}`, {
+      params: { conversation_id: conversationId },
+    });
+  }
+
+  documents(conversationId) {
+    return axios.get(this.url, { params: { conversation_id: conversationId } });
+  }
+
+  send(payload) {
+    return axios.post(this.url, payload);
+  }
+
+  sendPdf({ conversationId, file, name, signerName }) {
+    const form = new FormData();
+    form.append('conversation_id', conversationId);
+    form.append('file', file);
+    form.append('template_name', name);
+    form.append('signer_name', signerName);
+    return axios.post(this.url, form);
+  }
+}
+
+export default new KzSignaturesAPI();
