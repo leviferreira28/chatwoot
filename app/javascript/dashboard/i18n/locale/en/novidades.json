@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "CONTRACT_LOG_PRIVACY": {
+        "TITLE": "Signer data kept out of the logs",
+        "TEXT": "ZapSign notices no longer write to the server logs the signer name, e-mail, IP and location, nor the contract and signature links. The same goes for the signature, code and location sent from the KzChat Signature page."
+      },
       "KZ_SIGNATURE": {
         "TITLE": "KzChat Signature: own electronic signature",
         "TEXT": "New electronic signature module of KzChat itself, enabled per account in the plan (Super Admin). In Setup › Integration › KzChat Signature you send the company A1 certificate, set the link validity and add the .docx models with their variables and fixed values. From the conversation Contracts tab, the agent picks KzChat Signature (or ZapSign) and sends a model or a ready PDF. The customer opens the link on the phone, reads the contract, confirms a code sent on WhatsApp (the code stays hidden from the team), signs by drawing or typing their name and accepts the terms. The final PDF gets an audit page (date, time, IP and device of each step), is sealed with the A1 certificate and a timestamp, and arrives in the conversation and on the customer WhatsApp. Selfie, document and the AI check come in the next stage."
