@@ -63,6 +63,26 @@ class AiAgents::Session
     save!('ativa' => false)
   end
 
+  # "Retomar conversa parada": the step reached ('etapa' 1, 2 or 3 = closed) and when, for the
+  # customer's last message ('cliente_id'); a newer customer message starts over at 0
+  def followup_for(customer_message_id)
+    current = data['retomada'] || {}
+    current['cliente_id'] == customer_message_id ? current : {}
+  end
+
+  # Moves to the step, unless another run already did (true when this one moved it)
+  def followup_step!(customer_message_id, step)
+    moved = false
+    state.with_lock do
+      next if followup_for(customer_message_id)['etapa'].to_i >= step
+
+      followup = { 'cliente_id' => customer_message_id, 'etapa' => step, 'em' => Time.current.iso8601 }
+      state.update!(data: state.data.merge(KEY => data.merge('retomada' => followup)))
+      moved = true
+    end
+    moved
+  end
+
   # What another process saved meanwhile (a person took over, a tool stored the customer)
   def reload!
     state.reload

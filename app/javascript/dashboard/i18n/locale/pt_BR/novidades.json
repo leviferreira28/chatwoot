@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_FOLLOWUP": {
+        "TITLE": "Agentes de IA retomam a conversa quando o cliente para de responder",
+        "TEXT": "Nova etapa Retomada no cadastro de cada agente de IA (Inteligência artificial › Agentes). Ligada, quando o cliente para de responder ao agente, a IA retoma a conversa com uma mensagem curta sobre a última pendência (1ª retomada aos 30 min, 2ª 30 min depois) e, sem resposta, encerra 20 min depois com o protocolo, como fazia o follow-up do n8n. Os tempos e o horário de envio (padrão 8h às 19h) são configuráveis. Só vale para conversas com a IA, sem atendente e sem escalação; se o cliente responder, tudo segue normal. No encerramento, o atendimento é registrado no HubSoft só se já havia uma demanda. A tela avisa se a resolução automática por inatividade fechar a conversa antes."
+      },
       "KATIA_CLOSING_INTENT": {
         "TITLE": "Katia não encerra com um \"ok\" logo depois de \"Como posso ajudar?\"",
         "TEXT": "Uma resposta só de cortesia (ok, beleza, obrigado) à pergunta \"Como posso ajudar?\" não encerra mais o atendimento: a Katia pede a demanda de novo, de outro jeito, uma vez. Encerra se o cliente disser que não precisa de nada, que era só isso ou que foi engano, ou se responder de novo só com cortesia. Depois da pergunta \"Posso ajudar com mais alguma coisa?\", nada muda. Vale para agentes de triagem criados ou recriados depois da atualização."

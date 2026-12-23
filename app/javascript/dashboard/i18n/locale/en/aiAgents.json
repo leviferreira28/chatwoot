@@ -30,6 +30,7 @@
       "tools": "Tools",
       "model": "Model",
       "channels": "Channels",
+      "followup": "Follow-up",
       "preview": "Preview"
     },
     "FORM": {
@@ -187,6 +188,22 @@
       "REMOVE": "Remove",
       "AFTER_SAVE": "Save the agent to choose its photo. Without one, the initial of its name shows.",
       "ERROR": "Could not save the photo (use PNG, JPG, WEBP or GIF)"
+    },
+    "FOLLOWUP": {
+      "TITLE": "Pick up stopped conversations",
+      "DESCRIPTION": "When the customer stops answering, the agent picks the conversation up twice and, without an answer, closes it with the protocol.",
+      "HELP": "Only for conversations with this agent, with no human agent and no escalation, when the last message is the AI's. The AI reads the history and sends a short message picking up the last pending point, without inventing or repeating. If the customer answers, everything goes on as usual. On closing, the conversation is registered in HubSoft only if there was already a demand (reason identified or contract chosen). A conversation stopped more than 13 hours ago is not picked up.",
+      "STEPS": {
+        "primeira_min": "1st follow-up: minutes without an answer",
+        "segunda_min": "2nd follow-up: minutes after the 1st",
+        "encerrar_min": "Close: minutes after the 2nd"
+      },
+      "FROM": "Pick up from",
+      "TO": "until",
+      "HOUR": "{hour}:00",
+      "SUMMARY": "With these times: 1st follow-up at {first} min, 2nd at {second} min and closing at {total} min after the AI's last message, always within the chosen hours.",
+      "BAD_HOURS": "The start hour must be before the end.",
+      "AUTO_RESOLVE_WARNING": "The inactivity auto-resolve (Automation › Conversation Workflow) closes the conversation at {minutes} min, before the follow-up ends ({total} min). Raise that time or lower the times here."
     }
   }
 }

@@ -1319,6 +1319,15 @@ pt_BR:
       ai_failed: 'A IA não respondeu: %{error}'
       ai_format: 'A IA respondeu fora do formato; tente de novo'
   ai_agents:
+    followup:
+      failed: 'Retomada: a IA não escreveu a mensagem (todos os modelos falharam)'
+      step_1: 'Retomada: 1ª mensagem para retomar a conversa'
+      step_2: 'Retomada: 2ª mensagem para retomar a conversa'
+      closed: 'Retomada: encerrada por falta de resposta'
+      closed_registered: 'Retomada: encerrada por falta de resposta e registrada no HubSoft'
+      closing_text: 'Como não tivemos retorno, vou encerrar o atendimento por aqui. Quando precisar, é só chamar! 😊'
+      closing_footer: 'Seu protocolo é *%{protocol}*. Atendimento encerrado.'
+      ticket_summary: 'O cliente parou de responder e o atendimento foi encerrado após duas retomadas.'
     channels:
       taken: 'O canal %{channel} já é atendido pelo agente %{agent}. Desligue o canal nesse agente antes de ligar em outro.'
       transport: 'O canal %{channel} é usado como transporte do canal %{hybrid} (modo híbrido) e não pode ter agente de IA. Ligue a IA no canal %{hybrid}.'

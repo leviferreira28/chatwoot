@@ -5,6 +5,7 @@
 #  id                  :bigint           not null, primary key
 #  active              :boolean          default(TRUE), not null
 #  fallbacks           :jsonb            not null
+#  followup            :jsonb            not null
 #  handoff_description :text             default(""), not null
 #  internal_base       :text             default(""), not null
 #  model               :string
@@ -36,6 +37,8 @@ class AiAgent < ApplicationRecord
   include KzAuditable
   # The photo on its messages in the conversation; without one, the initial of its name
   include Avatarable
+  # "Retomar conversa parada": the AI picks up a conversation the customer stopped answering
+  include AiAgentFollowup
   kz_audited screen: 'ai_agents', label: :name
 
   MAX_PROMPT = 100_000

@@ -4,7 +4,7 @@
 class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
   FIELDS = [:name, :role, :handoff_description, :prompt, :internal_base, :credential_id, :model, :reasoning_effort,
             :default_reason_id, :active,
-            { tools: [], fallbacks: [:credential_id, :model] }].freeze
+            { tools: [], fallbacks: [:credential_id, :model], followup: AiAgentFollowup::FOLLOWUP_DEFAULTS.keys }].freeze
   TEST_PROMPT = 'Responda apenas: ok'.freeze
 
   before_action -> { check_authorization(AiAgent) }
@@ -103,6 +103,7 @@ class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
   def present(agent)
     agent.slice(:id, :name, :role, :handoff_description, :prompt, :internal_base, :tools, :credential_id, :model, :reasoning_effort, :fallbacks,
                 :default_reason_id, :active, :updated_at)
-         .merge(credential_name: agent.credential&.name, channel_count: agent.ai_agent_inboxes.size, avatar_url: agent.avatar_url)
+         .merge(credential_name: agent.credential&.name, channel_count: agent.ai_agent_inboxes.size, avatar_url: agent.avatar_url,
+                followup: agent.followup_settings)
   end
 end

@@ -38,6 +38,11 @@ class AiAgents::TurnInput
     ].join("\n\n")
   end
 
+  # The conversation so far, without the customer messages not answered yet
+  def transcript
+    history
+  end
+
   def contact_name
     AiAgents::ContactName.first_name(conversation.contact&.name).presence || 'cliente'
   end

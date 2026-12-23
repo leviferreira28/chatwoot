@@ -30,6 +30,7 @@
       "tools": "Ferramentas",
       "model": "Modelo",
       "channels": "Canais",
+      "followup": "Retomada",
       "preview": "Prévia"
     },
     "FORM": {
@@ -187,6 +188,22 @@
       "REMOVE": "Remover",
       "AFTER_SAVE": "Salve o agente para escolher a foto. Sem foto, aparece a inicial do nome.",
       "ERROR": "Não foi possível salvar a foto (use PNG, JPG, WEBP ou GIF)"
+    },
+    "FOLLOWUP": {
+      "TITLE": "Retomar conversa parada",
+      "DESCRIPTION": "Quando o cliente para de responder, o agente retoma a conversa duas vezes e, sem resposta, encerra com o protocolo.",
+      "HELP": "Vale só para conversas com este agente, sem atendente humano e sem escalação, quando a última mensagem é da IA. A IA lê o histórico e manda uma mensagem curta retomando a última pendência, sem inventar nem repetir. Se o cliente responder, tudo volta ao normal. No encerramento, o atendimento é registrado no HubSoft só se já havia uma demanda (motivo identificado ou contrato escolhido). Conversa parada há mais de 13 horas não é retomada.",
+      "STEPS": {
+        "primeira_min": "1ª retomada: minutos sem resposta",
+        "segunda_min": "2ª retomada: minutos depois da 1ª",
+        "encerrar_min": "Encerrar: minutos depois da 2ª"
+      },
+      "FROM": "Retomar das",
+      "TO": "até as",
+      "HOUR": "{hour}h",
+      "SUMMARY": "Com esses tempos: 1ª retomada aos {first} min, 2ª aos {second} min e encerramento aos {total} min depois da última mensagem da IA, sempre dentro do horário escolhido.",
+      "BAD_HOURS": "O horário de início precisa ser antes do fim.",
+      "AUTO_RESOLVE_WARNING": "A resolução automática por inatividade (Automação › Fluxo de Conversa) fecha a conversa com {minutes} min, antes do fim da retomada ({total} min). Aumente esse tempo ou reduza os tempos daqui."
     }
   }
 }

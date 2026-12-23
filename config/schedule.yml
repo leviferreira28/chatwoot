@@ -159,3 +159,9 @@ kz_plans_trial_expiry_job:
   cron: '15 * * * *'
   class: 'KzPlans::TrialExpiryJob'
   queue: scheduled_jobs
+
+# KzNet: AI agents pick up the conversations the customer stopped answering (Retomar conversa parada)
+ai_agents_followup_scan_job:
+  cron: '*/5 * * * *'
+  class: 'AiAgents::FollowupScanJob'
+  queue: scheduled_jobs

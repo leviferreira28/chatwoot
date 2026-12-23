@@ -6,6 +6,8 @@ import Switch from 'dashboard/components-next/switch/Switch.vue';
 import { sectionsFor } from '../agentTools/toolGroups';
 import ModelWizard from './ModelWizard.vue';
 import AgentPhoto from './AgentPhoto.vue';
+import FollowupSettings from './FollowupSettings.vue';
+import { followupOf } from './followupChoice';
 import { DEFAULT_REASONING_EFFORT, usesReasoning } from './modelChoice';
 import { channelIdsOf } from './channelChoice';
 
@@ -16,7 +18,7 @@ const omit = (object, key) => {
 };
 
 // One agent, in its own window, as a step-by-step (Identidade → Prompt → Ferramentas →
-// Modelo → Prévia, saved only at the end): who it is, its prompt and internal base, the tools
+// Modelo → Canais → Retomada → Prévia, saved only at the end): who it is, its prompt and internal base, the tools
 // it may call, the AI model it answers with, and the preview of the prompt it would receive
 // (the system block every agent shares + its own texts + the knowledge items of its role).
 const props = defineProps({
@@ -32,7 +34,15 @@ const props = defineProps({
 
 const emit = defineEmits(['save', 'cancel']);
 
-const TABS = ['identity', 'prompt', 'tools', 'model', 'channels', 'preview'];
+const TABS = [
+  'identity',
+  'prompt',
+  'tools',
+  'model',
+  'channels',
+  'followup',
+  'preview',
+];
 // The context variables the prompt and the internal base may use (AiAgents::PromptBuilder)
 const VARIABLES = [
   'agentes_disponiveis',
@@ -79,6 +89,7 @@ watch(
       default_reason_id: agent.default_reason_id || '',
       active: agent.active !== false,
       channel_ids: channelIdsOf(props.channels, agent.id),
+      followup: followupOf(agent),
     };
     preview.value = null;
   },
@@ -505,6 +516,8 @@ const hasAgentsVariable = computed(() =>
         {{ $t('AI_AGENTS.CHANNELS.NONE') }}
       </span>
     </div>
+
+    <FollowupSettings v-else-if="tab === 'followup'" v-model="form.followup" />
 
     <div v-else class="flex flex-col gap-3">
       <div class="flex flex-wrap items-center gap-3">

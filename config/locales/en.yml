@@ -1221,6 +1221,15 @@ en:
       ai_failed: 'The AI did not answer: %{error}'
       ai_format: 'The AI answered in another format; try again'
   ai_agents:
+    followup:
+      failed: 'Follow-up: the AI did not write the message (every model failed)'
+      step_1: 'Follow-up: 1st message to pick up the conversation'
+      step_2: 'Follow-up: 2nd message to pick up the conversation'
+      closed: 'Follow-up: closed for lack of reply'
+      closed_registered: 'Follow-up: closed for lack of reply and registered in HubSoft'
+      closing_text: 'As we have not heard back from you, I am closing this conversation for now. Whenever you need, just send a message! 😊'
+      closing_footer: 'Your protocol is *%{protocol}*. Conversation closed.'
+      ticket_summary: 'The customer stopped replying and the conversation was closed after two follow-ups.'
     channels:
       taken: 'Channel %{channel} is already answered by agent %{agent}. Turn the channel off on that agent before turning it on in another.'
       transport: 'Channel %{channel} is the transport of channel %{hybrid} (hybrid mode) and cannot have an AI agent. Turn the AI on in channel %{hybrid}.'
