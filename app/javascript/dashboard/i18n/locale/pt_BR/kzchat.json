@@ -790,5 +790,30 @@
     "TEAM_FIELD_HELP": "Os membros deste time veem e recebem as conversas destes canais. Conversa transferida para o time de outro canal inclui esse canal aqui sozinha.",
     "PICK_CHANNELS": "Escolha os canais",
     "DEFAULT_TEAM_HINT": "Só aparecem os times deste canal."
+  },
+  "ZAPSIGN": {
+    "TITLE": "Contratos",
+    "HELP": "Contratos enviados para assinatura pela ZapSign a este contato. Ao enviar, você escolhe o modelo, confere os dados já preenchidos (do cadastro feito pela IA, do HubSoft e do contato) e o link de assinatura vai para o cliente nesta conversa. Quando ele assinar, o PDF assinado chega aqui como nota privada.",
+    "SEND": "Enviar contrato",
+    "SEND_TITLE": "Enviar contrato para assinatura",
+    "SEND_DESCRIPTION": "Escolha o modelo e confira os dados antes de enviar.",
+    "SEND_CONFIRM": "Enviar para assinatura",
+    "MODEL": "Modelo",
+    "PICK_MODEL": "Escolha o modelo",
+    "SIGNER": "Nome de quem assina",
+    "CHECK_HINT": "O link vai para o WhatsApp desta conversa ({phone}). Confira e complete os campos; os marcados com * são obrigatórios.",
+    "LOADING": "Carregando…",
+    "EMPTY": "Nenhum contrato enviado a este contato.",
+    "SENT": "Contrato enviado para assinatura",
+    "ERROR": "Não foi possível falar com a ZapSign",
+    "COPY_LINK": "Copiar link de assinatura",
+    "LINK_COPIED": "Link copiado",
+    "SENT_LINE": "Enviado por {by} em {date} · conversa #{conversation}",
+    "STATUS": {
+      "pending": "Aguardando assinatura",
+      "signed": "Assinado",
+      "refused": "Recusado",
+      "deleted": "Excluído"
+    }
   }
 }

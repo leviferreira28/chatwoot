@@ -208,6 +208,14 @@ Rails.application.routes.draw do
               post :send_invoice_pdf
             end
           end
+          resources :zapsign, only: [:create], controller: 'zapsign' do
+            collection do
+              get :status
+              get :templates
+              get 'templates/:token', action: :template, as: :template
+              get :documents
+            end
+          end
           resources :hubsoft_network, only: [] do
             collection do
               post :run
@@ -959,6 +967,7 @@ Rails.application.routes.draw do
   post 'webhooks/twitter', to: 'api/v1/webhooks#twitter_events'
   post 'webhooks/line/:line_channel_id', to: 'webhooks/line#process_payload'
   post 'webhooks/telegram/:bot_token', to: 'webhooks/telegram#process_payload'
+  post 'webhooks/zapsign/:account_id', to: 'webhooks/zapsign#process_payload'
   post 'webhooks/sms/:phone_number', to: 'webhooks/sms#process_payload'
   post 'webhooks/voip', to: 'webhooks/voip#process_payload'
   post 'webhooks/whatsapp_qr', to: 'webhooks/whatsapp_qr#process_payload'

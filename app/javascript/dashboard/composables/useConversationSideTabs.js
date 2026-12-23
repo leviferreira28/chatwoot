@@ -2,9 +2,12 @@ import { computed, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useUISettings } from 'dashboard/composables/useUISettings';
 import HubsoftAPI from 'dashboard/api/hubsoft';
+import ZapsignAPI from 'dashboard/api/zapsign';
 import { HUBSOFT_SECTIONS } from 'dashboard/helper/hubsoft';
 
 export const CONTACT_TAB = 'contact';
+// The contracts sent for signature (ZapSign), when the account has the ZapSign key
+export const CONTRACTS_TAB = 'contracts';
 
 // Whether the account has HubSoft, asked once per page load and shared by the side
 // rail and the side panel
@@ -14,6 +17,20 @@ export const hubsoftMaxPromiseDays = ref(1);
 // Whether agents may see the PPPoE password in the "Rede" tab
 export const hubsoftShowPppoePassword = ref(false);
 let hubsoftStatusRequest = null;
+
+export const isZapsignEnabled = ref(false);
+let zapsignStatusRequest = null;
+
+export const loadZapsignStatus = () => {
+  zapsignStatusRequest ??= ZapsignAPI.status()
+    .then(response => {
+      isZapsignEnabled.value = Boolean(response.data.enabled);
+    })
+    .catch(() => {
+      zapsignStatusRequest = null;
+    });
+  return zapsignStatusRequest;
+};
 
 export const loadHubsoftStatus = () => {
   hubsoftStatusRequest ??= HubsoftAPI.status()
@@ -37,6 +54,7 @@ export function useConversationSideTabs() {
   const { uiSettings, updateUISettings } = useUISettings();
 
   loadHubsoftStatus();
+  loadZapsignStatus();
 
   const tabs = computed(() => [
     {
@@ -70,6 +88,15 @@ export function useConversationSideTabs() {
             key: HUBSOFT_SECTIONS.LEAD,
             icon: 'i-lucide-radar',
             label: t('CONVERSATION_SIDE_TABS.LEAD'),
+          },
+        ]
+      : []),
+    ...(isZapsignEnabled.value
+      ? [
+          {
+            key: CONTRACTS_TAB,
+            icon: 'i-lucide-file-signature',
+            label: t('CONVERSATION_SIDE_TABS.CONTRACTS'),
           },
         ]
       : []),

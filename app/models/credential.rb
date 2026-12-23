@@ -24,7 +24,8 @@
 class Credential < ApplicationRecord
   AI_PROVIDERS = %w[openai groq anthropic gemini deepseek openai_compatible].freeze
   # token: any other key, sent as given (MCP servers such as n8n's, other APIs)
-  PROVIDERS = (AI_PROVIDERS + %w[elevenlabs token]).freeze
+  # zapsign: contracts for signature (ZapSign API token)
+  PROVIDERS = (AI_PROVIDERS + %w[elevenlabs token zapsign]).freeze
   # Where each provider's OpenAI-style API lives; openai_compatible gives its own base_url
   BASE_URLS = {
     'openai' => 'https://api.openai.com/v1',
@@ -33,7 +34,8 @@ class Credential < ApplicationRecord
     # Gemini through Google's OpenAI-compatible API, with the key as a Bearer token
     'gemini' => 'https://generativelanguage.googleapis.com/v1beta/openai',
     'deepseek' => 'https://api.deepseek.com/v1',
-    'elevenlabs' => 'https://api.elevenlabs.io/v1'
+    'elevenlabs' => 'https://api.elevenlabs.io/v1',
+    'zapsign' => 'https://api.zapsign.com.br/api/v1'
   }.freeze
 
   encrypts :api_key if Chatwoot.encryption_configured?

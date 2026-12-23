@@ -1318,6 +1318,18 @@ pt_BR:
       ai_not_linked: 'Vincule uma credencial em Configurações › IA › Criar modelos de mensagem'
       ai_failed: 'A IA não respondeu: %{error}'
       ai_format: 'A IA respondeu fora do formato; tente de novo'
+  zapsign:
+    errors:
+      no_credential: "Cadastre a chave da ZapSign em Configurações › Credenciais (serviço ZapSign)."
+      no_signer: "O contato precisa ter nome e WhatsApp para assinar."
+      api: "A ZapSign não aceitou: %{error}"
+    link_message: "%{name}, segue o contrato *%{contract}* para sua assinatura:\n%{link}\n\nAbra o link, confira os dados e assine na própria tela. 😊"
+    notes:
+      sent: "Contrato \"%{contract}\" enviado para assinatura por %{by} (ZapSign)"
+      signed: "Contrato \"%{contract}\" assinado (ZapSign). O arquivo assinado está anexado."
+      refused: "Contrato \"%{contract}\" foi recusado pelo cliente (ZapSign)"
+      deleted: "Contrato \"%{contract}\" foi excluído na ZapSign"
+
   ai_agents:
     activity_actor: '%{agent} (agente de IA)'
     followup:

@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "ZAPSIGN": {
+        "TITLE": "ZapSign contracts in the conversation",
+        "TEXT": "New Contracts tab on the conversation side panel (shown when the ZapSign key is in Settings › Credentials). In Send contract you choose the ZapSign model, check the fields already filled with the AI registration, HubSoft and contact data, and the signing link goes to the customer in the conversation itself. The tab shows each contract of the contact (awaiting, signed, refused or deleted) and lets you copy the link. When the customer signs, the signed PDF arrives in the conversation as a private note."
+      },
       "LOCATION_REQUEST": {
         "TITLE": "Location through Zapo and a clearer location request",
         "TEXT": "The Zapo WhatsApp inbox now receives the location the customer sends, also a real-time one (its first point), as Evolution already did: it shows as a map in the conversation and the AI uses it for coverage. Júlia (sales) explains how to send it: 📎 › Location › Send your current location, and also accepts a real-time location. Applies to sales agents created or recreated after the update."

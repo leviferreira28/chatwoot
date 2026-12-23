@@ -149,6 +149,7 @@ class Conversation < ApplicationRecord
   has_many :messages, dependent: :destroy_async, autosave: true
   has_many :scheduled_messages, dependent: :destroy_async
   has_many :ai_logs, class_name: 'ConversationAiLog', dependent: :destroy_async
+  has_many :zapsign_documents, dependent: :destroy_async
   has_one :agent_conversation_state, dependent: :destroy_async
   has_many :agent_tool_runs, dependent: :destroy_async
   has_one :csat_survey_response, dependent: :destroy_async

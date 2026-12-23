@@ -1220,6 +1220,18 @@ en:
       ai_not_linked: 'Link a credential in Settings › AI › Message templates'
       ai_failed: 'The AI did not answer: %{error}'
       ai_format: 'The AI answered in another format; try again'
+  zapsign:
+    errors:
+      no_credential: "Add the ZapSign key in Settings › Credentials (ZapSign provider)."
+      no_signer: "The contact needs a name and a WhatsApp number to sign."
+      api: "ZapSign did not accept it: %{error}"
+    link_message: "%{name}, here is the contract *%{contract}* for your signature:\n%{link}\n\nOpen the link, check the details and sign on the screen itself. 😊"
+    notes:
+      sent: "Contract \"%{contract}\" sent for signature by %{by} (ZapSign)"
+      signed: "Contract \"%{contract}\" signed (ZapSign). The signed file is attached."
+      refused: "Contract \"%{contract}\" was refused by the customer (ZapSign)"
+      deleted: "Contract \"%{contract}\" was deleted in ZapSign"
+
   ai_agents:
     activity_actor: '%{agent} (AI agent)'
     followup:

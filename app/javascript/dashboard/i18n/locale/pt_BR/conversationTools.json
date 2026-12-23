@@ -6,7 +6,8 @@
     "SUPPORT": "Suporte",
     "NETWORK": "Rede",
     "LEAD": "Lead",
-    "READ_ONLY": "Somente leitura: assuma ou inicie o atendimento para editar ou executar ações."
+    "READ_ONLY": "Somente leitura: assuma ou inicie o atendimento para editar ou executar ações.",
+    "CONTRACTS": "Contratos"
   },
   "CONVERSATION_TIMER": {
     "ELAPSED": "Tempo decorrido",

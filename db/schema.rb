@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_23_175708) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_23_192644) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -2577,6 +2577,25 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_23_175708) do
     t.boolean "open_all_day", default: false
     t.index ["account_id"], name: "index_working_hours_on_account_id"
     t.index ["inbox_id"], name: "index_working_hours_on_inbox_id"
+  end
+
+  create_table "zapsign_documents", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "conversation_id", null: false
+    t.bigint "contact_id"
+    t.string "doc_token", null: false
+    t.string "template_token", null: false
+    t.string "name", null: false
+    t.string "status", default: "pending", null: false
+    t.string "sign_url"
+    t.string "sent_by"
+    t.jsonb "answers", default: [], null: false
+    t.datetime "signed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "doc_token"], name: "index_zapsign_documents_on_account_id_and_doc_token", unique: true
+    t.index ["contact_id"], name: "index_zapsign_documents_on_contact_id"
+    t.index ["conversation_id"], name: "index_zapsign_documents_on_conversation_id"
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"

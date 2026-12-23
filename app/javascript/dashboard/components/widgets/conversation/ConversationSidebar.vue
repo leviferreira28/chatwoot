@@ -3,10 +3,12 @@ import { computed, onBeforeUnmount, watch } from 'vue';
 import ContactPanel from 'dashboard/routes/dashboard/conversation/ContactPanel.vue';
 import HubsoftPanel from 'dashboard/components-next/hubsoft/HubsoftPanel.vue';
 import HubsoftLead from 'dashboard/components-next/hubsoft/HubsoftLead.vue';
+import ZapsignPanel from 'dashboard/components-next/zapsign/ZapsignPanel.vue';
 import { HUBSOFT_SECTIONS } from 'dashboard/helper/hubsoft';
 import { queueState } from 'dashboard/helper/conversationQueue';
 import {
   CONTACT_TAB,
+  CONTRACTS_TAB,
   useConversationSideTabs,
 } from 'dashboard/composables/useConversationSideTabs';
 import { useUISettings } from 'dashboard/composables/useUISettings';
@@ -142,6 +144,11 @@ onBeforeUnmount(closeContactPanel);
       />
       <HubsoftLead
         v-else-if="activeSideTab === HUBSOFT_SECTIONS.LEAD"
+        class="w-full"
+        :conversation-id="currentChat.id"
+      />
+      <ZapsignPanel
+        v-else-if="activeSideTab === CONTRACTS_TAB"
         class="w-full"
         :conversation-id="currentChat.id"
       />

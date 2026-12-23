@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'ZAPSIGN', area: 'SERVICE', date: '2026-12-23' },
   { key: 'LOCATION_REQUEST', area: 'WHATSAPP', date: '2026-12-23' },
   { key: 'AI_RESOLVED_BY', area: 'AI', date: '2026-12-23', kind: 'fix' },
   { key: 'AI_FOLLOWUP', area: 'AI', date: '2026-12-23' },

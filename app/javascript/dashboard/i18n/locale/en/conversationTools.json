@@ -6,7 +6,8 @@
     "SUPPORT": "Support",
     "NETWORK": "Network",
     "LEAD": "Lead",
-    "READ_ONLY": "Read only: take or start the conversation to edit or run actions."
+    "READ_ONLY": "Read only: take or start the conversation to edit or run actions.",
+    "CONTRACTS": "Contracts"
   },
   "CONVERSATION_TIMER": {
     "ELAPSED": "Elapsed time",

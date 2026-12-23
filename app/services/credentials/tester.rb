@@ -33,7 +33,11 @@ class Credentials::Tester
   def test_url
     return credential.base_url.presence if credential.provider == 'token'
 
-    credential.provider == 'elevenlabs' ? "#{credential.endpoint}/user" : "#{credential.endpoint}/models"
+    case credential.provider
+    when 'elevenlabs' then "#{credential.endpoint}/user"
+    when 'zapsign' then "#{credential.endpoint}/templates/"
+    else "#{credential.endpoint}/models"
+    end
   end
 
   def reason(response)

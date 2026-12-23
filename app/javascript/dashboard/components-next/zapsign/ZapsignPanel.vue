@@ -1,0 +1,229 @@
+<script setup>
+import { computed, ref, watch } from 'vue';
+import { useI18n } from 'vue-i18n';
+import { useAlert } from 'dashboard/composables';
+import ZapsignAPI from 'dashboard/api/zapsign';
+import Button from 'dashboard/components-next/button/Button.vue';
+import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
+import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
+
+// "Contratos" of the conversation's contact (ZapSign): where each one stands and sending a
+// new one from a model, with its fields filled from what KzChat knows, to check before sending
+const props = defineProps({
+  conversationId: { type: Number, required: true },
+});
+
+const { t } = useI18n();
+
+const STATUS_STYLES = {
+  pending: 'bg-n-amber-3 text-n-amber-11',
+  signed: 'bg-n-teal-3 text-n-teal-11',
+  refused: 'bg-n-ruby-3 text-n-ruby-11',
+  deleted: 'bg-n-alpha-2 text-n-slate-11',
+};
+
+const documents = ref([]);
+const isLoading = ref(false);
+const dialogRef = ref(null);
+const templates = ref([]);
+const templateToken = ref('');
+const template = ref(null);
+const signerName = ref('');
+const isLoadingTemplate = ref(false);
+const isSending = ref(false);
+
+const missingRequired = computed(
+  () =>
+    !template.value ||
+    !signerName.value.trim() ||
+    template.value.fields.some(field => field.required && !field.value.trim())
+);
+
+const loadDocuments = async () => {
+  isLoading.value = true;
+  try {
+    const { data } = await ZapsignAPI.documents(props.conversationId);
+    documents.value = data.payload;
+  } catch (error) {
+    documents.value = [];
+  } finally {
+    isLoading.value = false;
+  }
+};
+
+const openSend = async () => {
+  template.value = null;
+  templateToken.value = '';
+  dialogRef.value.open();
+  try {
+    const { data } = await ZapsignAPI.templates();
+    templates.value = data.payload;
+  } catch (error) {
+    useAlert(error?.response?.data?.error || t('ZAPSIGN.ERROR'));
+  }
+};
+
+const loadTemplate = async token => {
+  if (!token) return;
+  isLoadingTemplate.value = true;
+  try {
+    const { data } = await ZapsignAPI.template(token, props.conversationId);
+    template.value = data;
+    signerName.value = data.signer_name;
+  } catch (error) {
+    useAlert(error?.response?.data?.error || t('ZAPSIGN.ERROR'));
+  } finally {
+    isLoadingTemplate.value = false;
+  }
+};
+
+const send = async () => {
+  isSending.value = true;
+  try {
+    await ZapsignAPI.send({
+      conversation_id: props.conversationId,
+      template_token: template.value.token,
+      template_name: template.value.name,
+      signer_name: signerName.value.trim(),
+      answers: template.value.fields.map(({ variable, value }) => ({
+        variable,
+        value,
+      })),
+    });
+    dialogRef.value.close();
+    useAlert(t('ZAPSIGN.SENT'));
+    loadDocuments();
+  } catch (error) {
+    useAlert(error?.response?.data?.error || t('ZAPSIGN.ERROR'));
+  } finally {
+    isSending.value = false;
+  }
+};
+
+const copyLink = async document => {
+  await navigator.clipboard.writeText(document.sign_url);
+  useAlert(t('ZAPSIGN.LINK_COPIED'));
+};
+
+const sentOn = document => new Date(document.created_at).toLocaleString();
+
+watch(templateToken, loadTemplate);
+watch(() => props.conversationId, loadDocuments, { immediate: true });
+</script>
+
+<template>
+  <div class="flex flex-col gap-3 p-4">
+    <div class="flex items-center gap-2">
+      <span class="text-heading-3 text-n-slate-12">
+        {{ $t('ZAPSIGN.TITLE') }}
+      </span>
+      <HelpTip :title="$t('ZAPSIGN.TITLE')" :text="$t('ZAPSIGN.HELP')" />
+      <Button
+        type="button"
+        class="ms-auto"
+        icon="i-lucide-file-signature"
+        :label="$t('ZAPSIGN.SEND')"
+        xs
+        @click="openSend"
+      />
+    </div>
+
+    <p v-if="isLoading" class="mb-0 text-label-small text-n-slate-11">
+      {{ $t('ZAPSIGN.LOADING') }}
+    </p>
+    <p
+      v-else-if="!documents.length"
+      class="mb-0 text-label-small text-n-slate-11"
+    >
+      {{ $t('ZAPSIGN.EMPTY') }}
+    </p>
+    <div
+      v-for="document in documents"
+      :key="document.id"
+      class="flex flex-col gap-1 p-3 rounded-xl outline outline-1 outline-n-weak"
+    >
+      <div class="flex items-center gap-2">
+        <span class="flex-1 text-body-main text-n-slate-12">
+          {{ document.name }}
+        </span>
+        <span
+          class="px-2 py-0.5 rounded-md text-label-small"
+          :class="STATUS_STYLES[document.status]"
+        >
+          {{ $t(`ZAPSIGN.STATUS.${document.status}`) }}
+        </span>
+      </div>
+      <span class="text-label-small text-n-slate-11">
+        {{
+          $t('ZAPSIGN.SENT_LINE', {
+            by: document.sent_by || '—',
+            date: sentOn(document),
+            conversation: document.conversation_id,
+          })
+        }}
+      </span>
+      <div v-if="document.status === 'pending'">
+        <Button
+          type="button"
+          icon="i-lucide-copy"
+          :label="$t('ZAPSIGN.COPY_LINK')"
+          slate
+          faded
+          xs
+          @click="copyLink(document)"
+        />
+      </div>
+    </div>
+
+    <Dialog
+      ref="dialogRef"
+      :title="$t('ZAPSIGN.SEND_TITLE')"
+      :description="$t('ZAPSIGN.SEND_DESCRIPTION')"
+      :confirm-button-label="$t('ZAPSIGN.SEND_CONFIRM')"
+      :disable-confirm-button="missingRequired"
+      :is-loading="isSending"
+      width="xl"
+      overflow-y-auto
+      @confirm="send"
+    >
+      <div class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+          {{ $t('ZAPSIGN.MODEL') }}
+          <select v-model="templateToken" class="!mb-0">
+            <option value="" disabled>{{ $t('ZAPSIGN.PICK_MODEL') }}</option>
+            <option
+              v-for="item in templates"
+              :key="item.token"
+              :value="item.token"
+            >
+              {{ item.name }}
+            </option>
+          </select>
+        </label>
+        <p
+          v-if="isLoadingTemplate"
+          class="mb-0 text-label-small text-n-slate-11"
+        >
+          {{ $t('ZAPSIGN.LOADING') }}
+        </p>
+        <template v-else-if="template">
+          <p class="mb-0 text-label-small text-n-slate-11">
+            {{ $t('ZAPSIGN.CHECK_HINT', { phone: template.phone || '—' }) }}
+          </p>
+          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+            {{ $t('ZAPSIGN.SIGNER') }}
+            <input v-model="signerName" type="text" class="!mb-0" />
+          </label>
+          <label
+            v-for="field in template.fields"
+            :key="field.variable"
+            class="flex flex-col gap-1 text-label-small text-n-slate-11"
+          >
+            {{ field.required ? `${field.label} *` : field.label }}
+            <input v-model="field.value" type="text" class="!mb-0" />
+          </label>
+        </template>
+      </div>
+    </Dialog>
+  </div>
+</template>

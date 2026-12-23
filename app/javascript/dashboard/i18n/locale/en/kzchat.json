@@ -790,5 +790,30 @@
     "TEAM_FIELD_HELP": "This team's members see and receive the conversations of these channels. A conversation transferred to the team from another channel adds that channel here on its own.",
     "PICK_CHANNELS": "Choose the channels",
     "DEFAULT_TEAM_HINT": "Only this channel's teams are listed."
+  },
+  "ZAPSIGN": {
+    "TITLE": "Contracts",
+    "HELP": "Contracts sent for signature through ZapSign to this contact. When sending, you choose the model, check the details already filled in (from the AI registration, HubSoft and the contact) and the signing link goes to the customer in this conversation. Once signed, the signed PDF arrives here as a private note.",
+    "SEND": "Send contract",
+    "SEND_TITLE": "Send contract for signature",
+    "SEND_DESCRIPTION": "Choose the model and check the details before sending.",
+    "SEND_CONFIRM": "Send for signature",
+    "MODEL": "Model",
+    "PICK_MODEL": "Choose the model",
+    "SIGNER": "Signer name",
+    "CHECK_HINT": "The link goes to this conversation's WhatsApp ({phone}). Check and complete the fields; those marked with * are required.",
+    "LOADING": "Loading…",
+    "EMPTY": "No contract sent to this contact.",
+    "SENT": "Contract sent for signature",
+    "ERROR": "Could not reach ZapSign",
+    "COPY_LINK": "Copy signing link",
+    "LINK_COPIED": "Link copied",
+    "SENT_LINE": "Sent by {by} on {date} · conversation #{conversation}",
+    "STATUS": {
+      "pending": "Awaiting signature",
+      "signed": "Signed",
+      "refused": "Refused",
+      "deleted": "Deleted"
+    }
   }
 }

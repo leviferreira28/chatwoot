@@ -18,8 +18,11 @@ const PROVIDERS = [
   'gemini',
   'deepseek',
   'openai_compatible',
+  'zapsign',
 ];
 const COMPATIBLE = 'openai_compatible';
+// Keys that are not AI services: no model to choose
+const NO_MODEL_PROVIDERS = ['zapsign'];
 
 const { t } = useI18n();
 
@@ -36,6 +39,9 @@ const providerLabel = provider => t(`CREDENTIALS.PROVIDERS.${provider}`);
 const kindLabel = model =>
   `${model.id} · ${t(`CREDENTIALS.MODEL_KINDS.${model.kind}`)}`;
 const isCompatible = computed(() => form.value.provider === COMPATIBLE);
+const usesModels = computed(
+  () => !NO_MODEL_PROVIDERS.includes(form.value.provider)
+);
 const canSave = computed(
   () =>
     form.value.name?.trim() &&
@@ -51,7 +57,7 @@ const modelsError = ref('');
 const isLoadingModels = ref(false);
 const loadModels = async () => {
   const hasKey = form.value.api_key?.trim() || editing.value;
-  if (!form.value.provider || !hasKey) return;
+  if (!form.value.provider || !hasKey || !usesModels.value) return;
   if (isCompatible.value && !form.value.base_url?.trim()) return;
   isLoadingModels.value = true;
   modelsError.value = '';
@@ -306,7 +312,7 @@ onMounted(load);
               @change="loadModels"
             />
           </label>
-          <label class="flex flex-col gap-1">
+          <label v-if="usesModels" class="flex flex-col gap-1">
             <span class="inline-flex items-center gap-1">
               {{ $t('CREDENTIALS.FIELDS.DEFAULT_MODEL') }}
               <HelpTip :text="$t('CREDENTIALS.HELP.DEFAULT_MODEL')" />

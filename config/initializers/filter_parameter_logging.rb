@@ -25,6 +25,8 @@ Rails.application.config.filter_parameters += [
   /\A(from|to|wa_id|recipient_id|profile)\z/i,
   # a contact's WhatsApp number edited on the dashboard
   /\Awhatsapp\z/i,
+  # the contracts (ZapSign): documents and the answers of the contract's fields
+  /\A(cpf|cnpj|answers)\z/i,
   # the phone system (VoIP) events: caller and connected line, number and name
   /\A(caller_?id_?(num|name)|connected_?line_?(num|name))\z/i
 ]
