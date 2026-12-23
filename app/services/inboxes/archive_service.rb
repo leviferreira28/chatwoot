@@ -16,7 +16,7 @@ class Inboxes::ArchiveService
   def archive
     Inboxes::ActivationService.new(inbox: inbox, active: false).perform
     inbox.ai_agent_inbox&.destroy!
-    inbox.hybrid_whatsapp_channels.each { |channel| channel.update!(hybrid_transport_inbox_id: nil) }
+    inbox.hybrid_whatsapp_channels.each { |channel| channel.assign_hybrid_transport!(nil) }
     inbox.update!(archived_at: inbox.archived_at || Time.current)
   end
 
