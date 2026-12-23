@@ -24,5 +24,7 @@ Rails.application.config.filter_parameters += [
   # the official API (Meta): the customer's number and profile with their name
   /\A(from|to|wa_id|recipient_id|profile)\z/i,
   # a contact's WhatsApp number edited on the dashboard
-  /\Awhatsapp\z/i
+  /\Awhatsapp\z/i,
+  # the phone system (VoIP) events: caller and connected line, number and name
+  /\A(caller_?id_?(num|name)|connected_?line_?(num|name))\z/i
 ]
