@@ -1,7 +1,8 @@
 require 'rails_helper'
 
-RSpec.describe ActiveSupport::ParameterFilter, 'with the KzChat log filters' do
-  let(:filter) { ActiveSupport::ParameterFilter.new(Rails.application.config.filter_parameters) }
+# The KzChat log filters (config/initializers/filter_parameter_logging.rb)
+RSpec.describe ActiveSupport::ParameterFilter do
+  let(:filter) { described_class.new(Rails.application.config.filter_parameters) }
 
   it 'hides who signed and the contract links of a ZapSign webhook, keeping the event and document' do
     payload = { 'event_type' => 'doc_signed', 'name' => 'Termo SCM', 'signed_file' => 'https://s3/x.pdf',
