@@ -24,6 +24,8 @@
 
 html,
 body {
+  // Always light, even on a phone in dark mode (browsers that darken pages respect this)
+  color-scheme: light only;
   font-family:
     'Inter',
     -apple-system,

@@ -75,7 +75,7 @@ defineExpose({ capture });
         class="flex items-center justify-center gap-2 py-3 -mb-px text-body-main border-b-2"
         :class="
           kind === option
-            ? 'border-kzsign text-kzsign dark:border-kzsign-dark dark:text-kzsign-dark font-medium'
+            ? 'border-kzsign text-kzsign font-medium'
             : 'border-transparent text-n-slate-11'
         "
         @click="kind = option"

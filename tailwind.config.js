@@ -62,10 +62,9 @@ const tailwindConfig = {
           busy: colors.n.amber[10],
           offline: colors.n.slate[10],
         },
-        // KzSign, the signing page (/assinar): the green of its logo, a lighter one for dark mode
+        // KzSign, the signing page (/assinar, always light): the green of its logo
         kzsign: {
           DEFAULT: '#025F01',
-          dark: '#3FA03E',
           soft: 'rgb(2 95 1 / 0.08)',
         },
       },

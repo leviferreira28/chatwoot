@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KZSIGN_LIGHT": {
+        "TITLE": "Signing page always light",
+        "TEXT": "The KzSign signing page now always stays light, even with the phone in dark mode, so the contract and the signature are easy to read."
+      },
       "KZSIGN_LOCALE_FIX": {
         "TITLE": "KzSign code in the account language",
         "TEXT": "The confirmation code message and the signing page warnings came out in English. They now follow the account language."

@@ -69,7 +69,7 @@ onMounted(async () => {
         class="size-6 shrink-0"
         :class="
           state === 'on'
-            ? 'i-lucide-map-pin-check text-kzsign dark:text-kzsign-dark'
+            ? 'i-lucide-map-pin-check text-kzsign'
             : 'i-lucide-map-pin text-n-slate-11'
         "
       />

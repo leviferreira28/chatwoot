@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZSIGN_LIGHT": {
+        "TITLE": "Página de assinatura sempre clara",
+        "TEXT": "A página de assinatura da KzSign agora fica sempre no modo claro, mesmo com o celular no modo escuro, para o contrato e a assinatura ficarem fáceis de ler."
+      },
       "KZSIGN_LOCALE_FIX": {
         "TITLE": "Código da KzSign em português",
         "TEXT": "A mensagem com o código de confirmação e os avisos da página de assinatura saíam em inglês. Agora seguem o idioma da conta."

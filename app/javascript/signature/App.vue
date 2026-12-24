@@ -4,14 +4,13 @@ import { useI18n } from 'vue-i18n';
 import api from './api';
 import { POLL_MS, STEPS } from './constants';
 import logo from './assets/kzsign-logo.png';
-import logoWhite from './assets/kzsign-logo-white.png';
 import DocumentViewer from './components/DocumentViewer.vue';
 import LocationBlock from './components/LocationBlock.vue';
 import SignatureInput from './components/SignatureInput.vue';
 import CodeStep from './components/CodeStep.vue';
 
-// The customer's KzSign page, made for the phone, one step per screen with the button at the
-// bottom: read the contract → confirm the details (and turn on the location when the contract
+// The customer's KzSign page, made for the phone and always light (even in dark mode), one
+// step per screen with the button at the bottom: read the contract → confirm the details (and turn on the location when the contract
 // requires it) → sign, drawn or typed → the confirmation codes the contract asks for (WhatsApp
 // and/or e-mail), which also confirm the act of signing → signed, with the sealed PDF.
 // The contract can be refused from the first step.
@@ -48,7 +47,7 @@ const identityDone = computed(
 );
 const STATUS_ICONS = {
   signing: 'i-lucide-loader-circle animate-spin text-n-blue-11',
-  signed: 'i-lucide-circle-check-big text-kzsign dark:text-kzsign-dark',
+  signed: 'i-lucide-circle-check-big text-kzsign',
   refused: 'i-lucide-circle-x text-n-ruby-11',
   expired: 'i-lucide-clock-alert text-n-amber-11',
   canceled: 'i-lucide-ban text-n-slate-11',
@@ -189,8 +188,7 @@ onBeforeUnmount(stopPolling);
     <header
       class="sticky top-0 z-10 flex items-center gap-3 px-4 py-3 border-b bg-n-solid-1 border-n-weak"
     >
-      <img :src="logo" alt="KzSign" class="h-7 w-auto dark:hidden" />
-      <img :src="logoWhite" alt="KzSign" class="hidden h-7 w-auto dark:block" />
+      <img :src="logo" alt="KzSign" class="h-7 w-auto" />
       <template v-if="contract">
         <span
           class="ms-auto text-label-small text-n-slate-11 whitespace-nowrap"

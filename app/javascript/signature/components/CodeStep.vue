@@ -102,7 +102,7 @@ onBeforeUnmount(() => clearInterval(timer));
       :class="
         code.channel === 'email'
           ? 'i-lucide-mail text-n-slate-11'
-          : 'i-lucide-message-circle text-kzsign dark:text-kzsign-dark'
+          : 'i-lucide-message-circle text-kzsign'
       "
     />
     <p class="mb-0 text-lg font-medium text-n-slate-12">{{ title }}</p>
@@ -145,7 +145,7 @@ onBeforeUnmount(() => clearInterval(timer));
 
     <button
       type="button"
-      class="text-body-main font-medium text-kzsign dark:text-kzsign-dark disabled:text-n-slate-10"
+      class="text-body-main font-medium text-kzsign disabled:text-n-slate-10"
       :disabled="isBusy || resendIn > 0"
       @click="send"
     >
