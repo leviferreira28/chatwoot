@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KZSIGN_PHOTOS": {
+        "TITLE": "KzSign: document photo and selfie, steps set only in the integration",
+        "TEXT": "Each KzSign model (and attached PDF contracts) can ask for a photo of the ID, front and back, and a selfie. The camera opens full screen with a frame to fit the document or the face, with tips and a check before using the photo. The document can also come from the gallery, if the administrator allows. The photos show in the Signatures Report. Location is now on by default, and the steps are chosen only by the administrator in Setup › Integration › KzSign: when sending, the agent changes nothing."
+      },
       "KZSIGN_LIGHT": {
         "TITLE": "Signing page always light",
         "TEXT": "The KzSign signing page now always stays light, even with the phone in dark mode, so the contract and the signature are easy to read."

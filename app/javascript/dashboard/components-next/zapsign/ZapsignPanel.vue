@@ -6,7 +6,6 @@ import { useMapGetter } from 'dashboard/composables/store';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
-import KzSignatureOptions from './KzSignatureOptions.vue';
 import {
   isKzSignatureEnabled,
   isZapsignEnabled,
@@ -15,8 +14,8 @@ import { CONTRACT_PROVIDERS, KZCHAT, ZAPSIGN } from './contractProviders';
 
 // "Contratos" of the conversation's contact: where each one stands, sending a new one with
 // KzSign or ZapSign (whichever the account has; both, a choice), from a model with its fields
-// filled from what KzChat knows or from a PDF already filled in (with KzSign, what the customer
-// goes through may be changed for that send), and canceling one still waiting (who sent it and
+// filled from what KzChat knows or from a PDF already filled in (what the customer goes
+// through is set by the administrator in Integração), and canceling one still waiting (who sent it and
 // administrators: the server says which ones).
 const props = defineProps({
   conversationId: { type: Number, required: true },
@@ -50,9 +49,6 @@ const isSending = ref(false);
 const mode = ref('model');
 const pdfFile = ref(null);
 const pdfName = ref('');
-// KzSign: what the customer goes through for this send (the model's or the defaults)
-const defaultOptions = ref(null);
-const sendOptions = ref(null);
 const cancelDialogRef = ref(null);
 const canceling = ref(null);
 const cancelReason = ref('');
@@ -103,10 +99,7 @@ const loadDocuments = async () => {
 const loadTemplates = async () => {
   templates.value = [];
   try {
-    const { items, defaultOptions: defaults } = await api.value.templates();
-    templates.value = items;
-    defaultOptions.value = defaults;
-    sendOptions.value = defaults && { ...defaults };
+    templates.value = await api.value.templates();
   } catch (error) {
     useAlert(error?.response?.data?.error || t('ZAPSIGN.ERROR'));
   }
@@ -119,21 +112,7 @@ const resetForm = () => {
   pdfFile.value = null;
   pdfName.value = '';
   signerName.value = contactSigner.value;
-  sendOptions.value = defaultOptions.value && { ...defaultOptions.value };
 };
-
-const pickMode = option => {
-  mode.value = option;
-  const source = option === 'model' ? template.value?.options : null;
-  sendOptions.value = defaultOptions.value && {
-    ...(source || defaultOptions.value),
-  };
-};
-
-// The options show once there is something to send: a PDF, or a model loaded
-const showsOptions = computed(
-  () => sendOptions.value && (mode.value === 'pdf' || template.value)
-);
 
 const openSend = () => {
   [provider.value] = providers.value;
@@ -154,8 +133,6 @@ const loadTemplate = async key => {
   try {
     template.value = await api.value.template(key, props.conversationId);
     signerName.value = template.value.signer_name || contactSigner.value;
-    if (template.value.options)
-      sendOptions.value = { ...template.value.options };
   } catch (error) {
     useAlert(error?.response?.data?.error || t('ZAPSIGN.ERROR'));
   } finally {
@@ -181,7 +158,6 @@ const sendPdf = () =>
     file: pdfFile.value,
     name: pdfName.value.trim(),
     signerName: signerName.value.trim(),
-    options: sendOptions.value,
   });
 
 const sendModel = () =>
@@ -196,7 +172,6 @@ const sendModel = () =>
       variable,
       value,
     })),
-    options: sendOptions.value,
   });
 
 const send = async () => {
@@ -401,7 +376,7 @@ watch(
             :slate="mode !== option"
             :faded="mode !== option"
             sm
-            @click="pickMode(option)"
+            @click="mode = option"
           />
         </div>
 
@@ -470,19 +445,6 @@ watch(
             <input v-model="field.value" type="text" class="!mb-0" />
           </label>
         </template>
-
-        <details
-          v-if="showsOptions"
-          class="flex flex-col gap-2 p-3 rounded-lg bg-n-alpha-1"
-        >
-          <summary class="cursor-pointer text-label text-n-slate-12">
-            {{ $t('KZ_SIGNATURE.OPTIONS.SEND_TITLE') }}
-          </summary>
-          <p class="mt-2 mb-3 text-label-small text-n-slate-11">
-            {{ $t('KZ_SIGNATURE.OPTIONS.SEND_HINT') }}
-          </p>
-          <KzSignatureOptions v-model="sendOptions" />
-        </details>
       </div>
     </Dialog>
 

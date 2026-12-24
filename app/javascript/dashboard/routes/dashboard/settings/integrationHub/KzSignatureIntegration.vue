@@ -9,6 +9,7 @@ import Button from 'dashboard/components-next/button/Button.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
 import IntegrationRemoval from 'dashboard/components-next/integration/IntegrationRemoval.vue';
+import KzSignatureOptions from 'dashboard/components-next/zapsign/KzSignatureOptions.vue';
 import KzSignatureTemplates from './KzSignatureTemplates.vue';
 
 // Integração › KzSign: the company's A1 certificate (checked before it is kept;
@@ -230,6 +231,25 @@ onMounted(async () => {
             {{ $t('KZ_SIGNATURE.TEMPLATES.TITLE') }}
           </span>
           <KzSignatureTemplates />
+        </section>
+
+        <section
+          v-if="setting.configured && setting.pdf_options"
+          class="flex flex-col gap-3"
+        >
+          <span class="text-heading-3 text-n-slate-12">
+            {{ $t('KZ_SIGNATURE.PDF_OPTIONS.TITLE') }}
+          </span>
+          <p class="mb-0 text-body-main text-n-slate-11">
+            {{ $t('KZ_SIGNATURE.PDF_OPTIONS.HINT') }}
+          </p>
+          <div class="p-3 rounded-lg bg-n-alpha-2">
+            <KzSignatureOptions
+              :model-value="setting.pdf_options"
+              :disabled="isSaving"
+              @update:model-value="save({ pdfOptions: $event })"
+            />
+          </div>
         </section>
 
         <IntegrationRemoval

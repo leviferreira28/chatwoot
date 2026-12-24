@@ -887,8 +887,6 @@
     },
     "OPTIONS": {
       "TITLE": "What the customer does to sign",
-      "SEND_TITLE": "Customer steps for this send",
-      "SEND_HINT": "They come from the model. What you change here applies only to this contract.",
       "CODES": "Identity confirmation",
       "CODES_HELP": "The customer gets a 6-digit code and types it on the page before finishing. With both on, they confirm both. At least one stays on: it identifies who signed. The e-mail is the contact's, which must be filled in.",
       "CHECKS": "Checks",
@@ -899,9 +897,18 @@
       "EMAIL_CODE": "Code by e-mail",
       "LOCATION": "Required location",
       "DRAW": "Draw the signature",
-      "TYPE": "Type the name"
+      "TYPE": "Type the name",
+      "PHOTOS": "Photos",
+      "PHOTOS_HELP": "Document photo: the customer photographs the front and back of an ID with a photo, with a frame on the camera. With \"Accept a photo from the gallery\", they can also send a photo already on the phone. Selfie: front camera only, with a face frame. The photos go to the Signatures Report.",
+      "DOCUMENT_PHOTO": "Document photo (front and back)",
+      "DOCUMENT_UPLOAD": "Accept a photo from the phone gallery",
+      "SELFIE": "Selfie"
     },
     "ENABLED": "KzSign on (turn off to pause new sends; contracts already sent go on)",
-    "REMOVE_BLOCKED": "There are {count} contract(s) waiting for the signature or being sealed. Removal is allowed once they are signed or canceled (the conversation Contracts tab)."
+    "REMOVE_BLOCKED": "There are {count} contract(s) waiting for the signature or being sealed. Removal is allowed once they are signed or canceled (the conversation Contracts tab).",
+    "PDF_OPTIONS": {
+      "TITLE": "Steps for an attached PDF contract",
+      "HINT": "They apply when the agent sends a PDF already filled in (like HubSoft's) instead of a model. Each model has its own steps, just above. When sending, the agent changes nothing: what is set here applies."
+    }
   }
 }

@@ -40,7 +40,7 @@ RSpec.describe 'Public KzChat signature API', type: :request do
   end
 
   it 'takes a typed name with its picture when the model allows typing' do
-    contract.update!(otp_verified_at: Time.current, options: { 'whatsapp_code' => true, 'draw' => false, 'type' => true })
+    contract.update!(otp_verified_at: Time.current, options: { 'whatsapp_code' => true, 'location' => false, 'draw' => false, 'type' => true })
 
     post "#{url}/sign", params: { accepted: true, signature: png }, headers: headers, as: :json
     expect(response).to have_http_status(:unprocessable_entity)
@@ -91,5 +91,33 @@ RSpec.describe 'Public KzChat signature API', type: :request do
     post "#{url}/otp", headers: headers, as: :json
 
     expect(conversation.messages.outgoing.last.content).to start_with('Seu código')
+  end
+
+  it 'takes the document and selfie photos the contract asks for and signs only with all of them' do
+    contract.update!(otp_verified_at: Time.current, options: { 'whatsapp_code' => true, 'location' => false, 'document_photo' => true })
+    jpeg = Rack::Test::UploadedFile.new(StringIO.new("\xFF\xD8\xFF\xE0 foto".b), 'image/jpeg', original_filename: 'f.jpg')
+
+    post "#{url}/photo", params: { kind: 'selfie', image: jpeg }, headers: headers
+    expect(response).to have_http_status(:unprocessable_entity)
+
+    post "#{url}/photo", params: { kind: 'document_front', image: jpeg }, headers: headers
+    expect(response.parsed_body['photos']).to include('required' => %w[document_front document_back], 'taken' => %w[document_front])
+
+    post "#{url}/sign", params: { accepted: true, signature: png }, headers: headers, as: :json
+    expect(response.parsed_body['error']).to eq(I18n.t('kz_signature.errors.photos'))
+
+    post "#{url}/photo", params: { kind: 'document_back', image: jpeg }, headers: headers
+    post "#{url}/sign", params: { accepted: true, signature: png }, headers: headers, as: :json
+    expect(response.parsed_body['status']).to eq('signing')
+    expect(contract.reload.events.pluck('event')).to include('photo_document_front', 'photo_document_back')
+  end
+
+  it 'refuses a photo that is not a JPEG or PNG' do
+    contract.update!(options: { 'whatsapp_code' => true, 'selfie' => true })
+    text = Rack::Test::UploadedFile.new(StringIO.new('nao e foto'), 'image/jpeg', original_filename: 'f.jpg')
+
+    post "#{url}/photo", params: { kind: 'selfie', image: text }, headers: headers
+
+    expect(response.parsed_body['error']).to eq(I18n.t('kz_signature.errors.photo_file'))
   end
 end

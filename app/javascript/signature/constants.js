@@ -2,6 +2,7 @@
 export const STEPS = {
   READ: 'read',
   IDENTITY: 'identity',
+  PHOTOS: 'photos',
   SIGN: 'sign',
   CODE: 'code',
   DONE: 'done',

@@ -1,14 +1,14 @@
 # Sends a contract for signature with the KzSign from a conversation: the PDF
 # comes from a model filled with the values checked by the sender (kzsign renders the
 # .docx) or is an uploaded PDF already filled in. The signing link goes to the customer in
-# the conversation and a note records who sent it. What the customer goes through comes from
-# the model (or the defaults, for a PDF) and may be changed for this send.
+# the conversation and a note records who sent it. What the customer goes through is what the
+# administrator chose in Integração › KzSign: the model's options, or the PDF options.
 class KzSignature::SendService
   class Error < StandardError; end
 
-  # answers: [{ 'variable' => '{{nome_cliente}}', 'value' => 'Maria' }]; options: { 'email_code' => true }
+  # answers: [{ 'variable' => '{{nome_cliente}}', 'value' => 'Maria' }]
   pattr_initialize [:conversation!, :signer_name!, :sent_by!,
-                    { template: nil, answers: [], pdf: nil, name: nil, message_sender: nil, notify_customer: true, options: {} }]
+                    { template: nil, answers: [], pdf: nil, name: nil, message_sender: nil, notify_customer: true }]
 
   def perform
     raise Error, I18n.t('kz_signature.errors.disabled') unless setting.enabled?
@@ -40,7 +40,7 @@ class KzSignature::SendService
   end
 
   def settings
-    @settings ||= KzSignatureTemplate.normalize_options((template ? template.settings : KzSignatureTemplate::OPTIONS).merge(options.to_h))
+    @settings ||= template ? template.settings : setting.pdf_settings
   end
 
   def check_settings!

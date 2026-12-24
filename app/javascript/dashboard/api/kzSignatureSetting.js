@@ -11,8 +11,8 @@ class KzSignatureSettingAPI extends ApiClient {
     return axios.get(this.url);
   }
 
-  // { certificate (File), password, tsa_url, link_days, enabled }
-  save({ certificate, password, tsaUrl, linkDays, enabled }) {
+  // { certificate (File), password, tsa_url, link_days, enabled, pdf_options }
+  save({ certificate, password, tsaUrl, linkDays, enabled, pdfOptions }) {
     const form = new FormData();
     if (certificate) {
       form.append('certificate', certificate);
@@ -21,6 +21,7 @@ class KzSignatureSettingAPI extends ApiClient {
     if (tsaUrl !== undefined) form.append('tsa_url', tsaUrl);
     if (linkDays !== undefined) form.append('link_days', linkDays);
     if (enabled !== undefined) form.append('enabled', enabled);
+    if (pdfOptions) form.append('pdf_options', JSON.stringify(pdfOptions));
     return axios.patch(this.url, form);
   }
 

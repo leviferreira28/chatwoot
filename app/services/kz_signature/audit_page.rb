@@ -1,7 +1,8 @@
 # The signatures report joined after a signed contract, one page in the layout of the
 # reports people know from other signing platforms: the document (status, protocol, the SHA-256
 # before signing) with the QR Code of the ITI validator and its access code, a card for the
-# signer (signature picture, when, the codes confirmed, location, IP, device), the history of
+# signer (signature picture, when, the codes confirmed, location, IP, device, the document and
+# selfie photos when asked), the history of
 # steps and the ICP-Brasil seal. Written as HTML for kzsign to turn into PDF with LibreOffice,
 # which reads table layout and type from attributes and tags (<b>, <font>), not reliably from
 # CSS classes, and takes no nested tables; kzsign puts in the pictures
@@ -76,7 +77,22 @@ class KzSignature::AuditPage
       "<p class=\"s\">#{h(t('signed_at', at: local(request.signed_at)))}<br>#{h(signature_kind)}</p></td>" \
       "<td width=\"25%\" align=\"center\" valign=\"top\"><p class=\"s\">#{h(t('signature'))}</p>#{signature_picture}" \
       "<p class=\"s\">#{h(request.signer_name)}</p></td></tr>" \
-      "<tr><td colspan=\"2\" valign=\"top\"><p><b>#{h(t('authentication'))}</b></p><p class=\"s\">#{authentication}</p></td></tr></table>"
+      "<tr><td colspan=\"2\" valign=\"top\"><p><b>#{h(t('authentication'))}</b></p><p class=\"s\">#{authentication}</p></td></tr>" \
+      "#{photos_row}</table>"
+  end
+
+  # The document and selfie photos the contract asked for, small, with what each one is
+  def photos_row
+    kinds = KzSignature::Photos::KINDS.select { |kind| request.public_send(kind).attached? }
+    return '' if kinds.empty?
+
+    pictures = kinds.map do |kind|
+      "<img src=\"data:#{request.public_send(kind).content_type};base64," \
+        "#{Base64.strict_encode64(request.public_send(kind).blob.open(&:read))}\" height=\"90\">"
+    end
+    labels = kinds.map { |kind| h(t("photo_#{kind}")) }.join(' &nbsp;·&nbsp; ')
+    "<tr><td colspan=\"2\" valign=\"top\"><p><b>#{h(t('photos'))}</b></p><p>#{pictures.join('&nbsp;&nbsp;')}</p>" \
+      "<p class=\"s\">#{labels}</p></td></tr>"
   end
 
   def authentication

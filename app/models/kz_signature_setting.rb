@@ -20,6 +20,7 @@ class KzSignatureSetting < ApplicationRecord
 
   validates :account_id, uniqueness: true
   validates :link_days, inclusion: { in: LINK_DAYS }
+  validate :pdf_options_valid
   validates :certificate, length: { maximum: MAX_CERTIFICATE_LENGTH }
   validates :tsa_url, format: { with: %r{\Ahttps?://\S+\z} }, allow_blank: true
 
@@ -33,6 +34,11 @@ class KzSignatureSetting < ApplicationRecord
 
   # Sending needs it turned on and a certificate still valid (a contract already sent is still
   # sealed while it is off)
+  # What the customer goes through for a contract sent as a ready PDF (a model has its own)
+  def pdf_settings
+    KzSignatureTemplate.normalize_options(pdf_options)
+  end
+
   def ready?
     enabled? && certificate? && certificate_expires_at.present? && certificate_expires_at.future?
   end
@@ -53,5 +59,12 @@ class KzSignatureSetting < ApplicationRecord
 
   def expiring_soon?
     certificate_expires_at.present? && certificate_expires_at < EXPIRY_WARNING_DAYS.days.from_now
+  end
+
+  private
+
+  def pdf_options_valid
+    problem = KzSignatureTemplate.options_problem(pdf_options)
+    errors.add(:base, problem) if problem
   end
 end

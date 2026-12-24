@@ -21,6 +21,10 @@ class KzSignatureRequest < ApplicationRecord
   has_one_attached :original_pdf
   has_one_attached :signed_pdf
   has_one_attached :signature_image
+  # The photos the model may ask for (KzSignature::Photos)
+  has_one_attached :document_front
+  has_one_attached :document_back
+  has_one_attached :selfie
 
   has_secure_token :token, length: TOKEN_LENGTH
   # The key of the QR Code in the signed PDF (the ITI validator fetches the PDF with it)

@@ -44,6 +44,15 @@ RSpec.describe 'KzChat signature settings API', type: :request do
 
     before { ready_kz_signature(account) }
 
+    it 'keeps the steps for PDF contracts, refusing a choice without any code' do
+      options = KzSignatureTemplate::OPTIONS.merge('selfie' => true, 'location' => false)
+      patch url, params: { pdf_options: options.to_json }, headers: admin.create_new_auth_token
+      expect(response.parsed_body['pdf_options']).to eq(options)
+
+      patch url, params: { pdf_options: options.merge('whatsapp_code' => false).to_json }, headers: admin.create_new_auth_token
+      expect(response).to have_http_status(:unprocessable_entity)
+    end
+
     it 'stops new sends while off' do
       patch url, params: { enabled: false }, headers: admin.create_new_auth_token
 

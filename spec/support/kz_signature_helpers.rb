@@ -12,7 +12,8 @@ module KzSignatureHelpers
   def kz_signature_request(conversation, attributes = {})
     request = KzSignatureRequest.new({ account: conversation.account, conversation: conversation, contact: conversation.contact,
                                        name: 'Termo SCM', signer_name: 'Maria Silva', signer_phone: '+5575999990000',
-                                       options: { 'whatsapp_code' => true }, original_sha256: 'abc', expires_at: 7.days.from_now }.merge(attributes))
+                                       options: { 'whatsapp_code' => true, 'location' => false }, original_sha256: 'abc',
+                                       expires_at: 7.days.from_now }.merge(attributes))
     request.original_pdf.attach(io: StringIO.new('%PDF-1.4 original'), filename: 'termo.pdf', content_type: 'application/pdf')
     request.save!
     request

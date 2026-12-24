@@ -58,6 +58,25 @@
     "CANCELED": "This contract was canceled. Talk to our team on WhatsApp.",
     "FAILED": "Your signature was recorded, but there was a problem finishing the document. Our team will contact you.",
     "ERROR": "Something went wrong. Try again in a moment.",
-    "SECURITY": "We record the date, time, IP and device of each step, and the final PDF is sealed with the company's digital certificate (ICP-Brasil)."
+    "SECURITY": "We record the date, time, IP and device of each step, and the final PDF is sealed with the company's digital certificate (ICP-Brasil).",
+    "PHOTO": {
+      "TITLE": "Photos to confirm your identity",
+      "WHY": "For security, we need a photo of your ID with a photo and/or a selfie. They are kept only with the contract.",
+      "DOCUMENT_FRONT": "ID with photo: front",
+      "DOCUMENT_BACK": "ID with photo: back",
+      "SELFIE": "Selfie",
+      "TAKE": "Take photo",
+      "RETAKE": "Take another",
+      "GALLERY": "Pick from gallery",
+      "SENDING": "Sending the photo…",
+      "USE": "Use this photo",
+      "SHOOT": "Take the photo",
+      "DOCUMENT_TIPS": "Fit the whole document in the frame.\nWell-lit place, no glare on the photo.\nAll details must be readable.",
+      "SELFIE_TIPS": "Fit your face in the frame, looking at the camera.\nWell-lit place.\nNo sunglasses, cap or mask.",
+      "CHECK_DOCUMENT": "Check that all details are readable and without glare.",
+      "CHECK_SELFIE": "Check that the face is whole, sharp and well lit.",
+      "NO_CAMERA": "The camera could not be opened here. Use the phone camera to take the photo.",
+      "OPEN_CAMERA": "Open the phone camera"
+    }
   }
 }

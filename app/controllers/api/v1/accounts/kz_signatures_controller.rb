@@ -1,7 +1,7 @@
 # "Contratos" (conversation side tab) with the KzSign: the active models, a
 # model's fields filled from what KzChat knows about the customer (Zapsign::Prefill, the
 # model's fixed values first), the contact's contracts and sending a new one, from a model or
-# a PDF already filled in (what the customer goes through may be changed for that send). Any
+# a PDF already filled in (what the customer goes through is set in Integração › KzSign). Any
 # agent who can see the conversation may send; who sent it and administrators may cancel.
 class Api::V1::Accounts::KzSignaturesController < Api::V1::Accounts::BaseController
   include KzSignatureFeature
@@ -17,14 +17,14 @@ class Api::V1::Accounts::KzSignaturesController < Api::V1::Accounts::BaseControl
 
   def templates
     render json: { payload: Current.account.kz_signature_templates.active.by_name.map { |template| template.slice(:id, :name) },
-                   default_options: KzSignatureTemplate::OPTIONS }
+                   pdf_options: KzSignatureSetting.for(Current.account).pdf_settings }
   end
 
   def template
     template = Current.account.kz_signature_templates.active.find(params[:id])
     prefill = Zapsign::Prefill.new(@conversation)
     render json: { id: template.id, name: template.name, fields: prefill.fields(inputs(template), fixed: template.fixed_values),
-                   signer_name: prefill.values['nome'].to_s, options: template.settings, email: @conversation.contact&.email.to_s }
+                   signer_name: prefill.values['nome'].to_s }
   end
 
   # The contracts of the conversation's contact, from any conversation
@@ -39,7 +39,7 @@ class Api::V1::Accounts::KzSignaturesController < Api::V1::Accounts::BaseControl
 
     request = KzSignature::SendService.new(conversation: @conversation, signer_name: params.require(:signer_name).to_s.strip,
                                            sent_by: Current.user.available_name, message_sender: Current.user,
-                                           options: send_options, **source_params).perform
+                                           **source_params).perform
     render json: present(request)
   rescue KzSignature::SendService::Error => e
     render json: { error: e.message }, status: :unprocessable_entity
@@ -74,16 +74,6 @@ class Api::V1::Accounts::KzSignaturesController < Api::V1::Accounts::BaseControl
 
     { template: Current.account.kz_signature_templates.active.find(params.require(:template_id)),
       answers: params.require(:answers).map { |answer| answer.permit(:variable, :value).to_h } }
-  end
-
-  # The options changed for this send (multipart: JSON text); only the known ones, true or false
-  def send_options
-    raw = params[:options]
-    raw = JSON.parse(raw) if raw.is_a?(String)
-    raw = raw.to_unsafe_h if raw.respond_to?(:to_unsafe_h)
-    raw.to_h.slice(*KzSignatureTemplate::OPTIONS.keys).transform_values { |value| ActiveModel::Type::Boolean.new.cast(value) == true }
-  rescue JSON::ParserError
-    {}
   end
 
   def valid_pdf?

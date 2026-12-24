@@ -8,12 +8,14 @@ import DocumentViewer from './components/DocumentViewer.vue';
 import LocationBlock from './components/LocationBlock.vue';
 import SignatureInput from './components/SignatureInput.vue';
 import CodeStep from './components/CodeStep.vue';
+import PhotoStep from './components/PhotoStep.vue';
 
 // The customer's KzSign page, made for the phone and always light (even in dark mode), one
-// step per screen with the button at the bottom: read the contract → confirm the details (and turn on the location when the contract
-// requires it) → sign, drawn or typed → the confirmation codes the contract asks for (WhatsApp
-// and/or e-mail), which also confirm the act of signing → signed, with the sealed PDF.
-// The contract can be refused from the first step.
+// step per screen with the button at the bottom: read the contract → confirm the details (and
+// turn on the location when the contract requires it) → the document and selfie photos it asks
+// for → sign, drawn or typed → the confirmation codes (WhatsApp and/or e-mail), which also
+// confirm the act of signing → signed, with the sealed PDF. The contract can be refused from
+// the first step.
 const { t, locale } = useI18n();
 
 const contract = ref(null);
@@ -41,6 +43,12 @@ const expiresAt = computed(() =>
         { dateStyle: 'short', timeStyle: 'short' }
       )
     : ''
+);
+const needsPhotos = computed(() => contract.value?.photos.required.length > 0);
+const photosDone = computed(
+  () =>
+    contract.value?.photos.taken.length ===
+    contract.value?.photos.required.length
 );
 const identityDone = computed(
   () => accepted.value && (!contract.value?.location_required || location.value)
@@ -122,14 +130,17 @@ const codeVerified = data => {
 
 const next = () => {
   if (step.value === STEPS.READ) goTo(STEPS.IDENTITY);
-  else if (step.value === STEPS.IDENTITY) goTo(STEPS.SIGN);
+  else if (step.value === STEPS.IDENTITY)
+    goTo(needsPhotos.value ? STEPS.PHOTOS : STEPS.SIGN);
+  else if (step.value === STEPS.PHOTOS) goTo(STEPS.SIGN);
   else if (step.value === STEPS.SIGN) finishSignature();
 };
 
 const back = () => {
   const previous = {
     [STEPS.IDENTITY]: STEPS.READ,
-    [STEPS.SIGN]: STEPS.IDENTITY,
+    [STEPS.PHOTOS]: STEPS.IDENTITY,
+    [STEPS.SIGN]: needsPhotos.value ? STEPS.PHOTOS : STEPS.IDENTITY,
     [STEPS.CODE]: STEPS.SIGN,
   };
   goTo(previous[step.value]);
@@ -139,6 +150,7 @@ const nextDisabled = computed(
   () =>
     isBusy.value ||
     (step.value === STEPS.IDENTITY && !identityDone.value) ||
+    (step.value === STEPS.PHOTOS && !photosDone.value) ||
     (step.value === STEPS.SIGN && !signatureReady.value)
 );
 const nextLabel = computed(() =>
@@ -345,6 +357,12 @@ onBeforeUnmount(stopPolling);
           <span class="text-body-main">{{ $t('SIGNATURE.ACCEPT') }}</span>
         </label>
       </section>
+
+      <PhotoStep
+        v-else-if="step === STEPS.PHOTOS"
+        :photos="contract.photos"
+        @updated="contract = $event"
+      />
 
       <section v-else-if="step === STEPS.SIGN" class="flex flex-col gap-4">
         <h1 class="mb-0 text-xl font-semibold">

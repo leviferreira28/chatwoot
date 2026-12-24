@@ -38,18 +38,14 @@ RSpec.describe KzSignature::SendService do
     expect(request).to have_attributes(name: 'Contrato HubSoft', kz_signature_template: nil, options: KzSignatureTemplate::OPTIONS)
   end
 
-  it 'takes the options changed for this send and checks them' do
-    request = described_class.new(conversation: conversation, pdf: '%PDF', name: 'X', signer_name: 'Maria', sent_by: 'Levi',
-                                  options: { 'location' => true }).perform
-    expect(request.location_required?).to be(true)
+  it 'uses the PDF steps the administrator chose and asks for an e-mail when the code goes by e-mail' do
+    KzSignatureSetting.for(account).update!(pdf_options: { 'location' => false, 'selfie' => true })
+    request = described_class.new(conversation: conversation, pdf: '%PDF', name: 'X', signer_name: 'Maria', sent_by: 'Levi').perform
+    expect(request.settings).to include('location' => false, 'selfie' => true, 'whatsapp_code' => true)
 
+    KzSignatureSetting.for(account).update!(pdf_options: { 'email_code' => true })
     expect do
-      described_class.new(conversation: conversation, pdf: '%PDF', name: 'X', signer_name: 'Maria', sent_by: 'Levi',
-                          options: { 'whatsapp_code' => false }).perform
-    end.to raise_error(described_class::Error, I18n.t('kz_signature.errors.options.code'))
-    expect do
-      described_class.new(conversation: conversation, pdf: '%PDF', name: 'X', signer_name: 'Maria', sent_by: 'Levi',
-                          options: { 'email_code' => true }).perform
+      described_class.new(conversation: conversation, pdf: '%PDF', name: 'X', signer_name: 'Maria', sent_by: 'Levi').perform
     end.to raise_error(described_class::Error, I18n.t('kz_signature.errors.no_email'))
   end
 

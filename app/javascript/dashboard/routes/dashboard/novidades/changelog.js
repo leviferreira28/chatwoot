@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'KZSIGN_PHOTOS', area: 'SERVICE', date: '2026-12-24' },
   { key: 'KZSIGN_LIGHT', area: 'SERVICE', date: '2026-12-24' },
   {
     key: 'KZSIGN_LOCALE_FIX',

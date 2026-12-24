@@ -961,6 +961,7 @@ Rails.application.routes.draw do
           get :document
           post :otp
           post :verify
+          post :photo
           post :sign
           post :refuse
         end

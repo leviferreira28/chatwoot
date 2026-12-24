@@ -16,10 +16,13 @@ class Api::V1::Accounts::KzSignatureSettingsController < Api::V1::Accounts::Base
   def update
     store_certificate if params[:certificate].present?
     @setting.assign_attributes(params.permit(:enabled, :tsa_url, :link_days).to_h)
+    @setting.pdf_options = JSON.parse(params[:pdf_options]) if params[:pdf_options].present?
     @setting.save!
     render json: present
   rescue KzSignature::Client::Error => e
     render json: { error: I18n.t('kz_signature.errors.certificate', error: e.message) }, status: :unprocessable_entity
+  rescue JSON::ParserError
+    render json: { error: I18n.t('kz_signature.errors.options.invalid') }, status: :unprocessable_entity
   end
 
   def destroy
@@ -52,7 +55,8 @@ class Api::V1::Accounts::KzSignatureSettingsController < Api::V1::Accounts::Base
       configured: @setting.certificate?, ready: @setting.ready?, certificate_subject: @setting.certificate_subject,
       certificate_issuer: @setting.certificate_issuer, certificate_expires_at: @setting.certificate_expires_at,
       expiring_soon: @setting.expiring_soon?, tsa_url: @setting.tsa_url, default_tsa_url: KzSignatureSetting::DEFAULT_TSA_URL,
-      link_days: @setting.link_days, enabled: @setting.enabled, contracts_in_progress: @setting.contracts_in_progress.count
+      link_days: @setting.link_days, enabled: @setting.enabled, contracts_in_progress: @setting.contracts_in_progress.count,
+      pdf_options: @setting.pdf_settings
     }
   end
 end

@@ -887,8 +887,6 @@
     },
     "OPTIONS": {
       "TITLE": "O que o cliente faz para assinar",
-      "SEND_TITLE": "Etapas do cliente neste envio",
-      "SEND_HINT": "Já vêm do modelo. O que mudar aqui vale só para este contrato.",
       "CODES": "Confirmação de identidade",
       "CODES_HELP": "O cliente recebe um código de 6 dígitos e digita na página antes de concluir. Com os dois ligados, ele confirma os dois. Pelo menos um fica ligado: é o que identifica quem assinou. O e-mail usa o do contato, que precisa estar cadastrado.",
       "CHECKS": "Verificações",
@@ -899,9 +897,18 @@
       "EMAIL_CODE": "Código pelo e-mail",
       "LOCATION": "Localização obrigatória",
       "DRAW": "Desenhar a assinatura",
-      "TYPE": "Digitar o nome"
+      "TYPE": "Digitar o nome",
+      "PHOTOS": "Fotos",
+      "PHOTOS_HELP": "Foto do documento: o cliente fotografa a frente e o verso de um documento com foto (RG, CNH), com uma moldura na câmera para enquadrar. Com \"Aceitar foto da galeria\", ele também pode enviar uma foto que já tem no celular. Selfie: só pela câmera frontal, com moldura do rosto. As fotos vão para o Relatório de Assinaturas.",
+      "DOCUMENT_PHOTO": "Foto do documento (frente e verso)",
+      "DOCUMENT_UPLOAD": "Aceitar foto da galeria do celular",
+      "SELFIE": "Selfie"
     },
     "ENABLED": "KzSign ativa (desligue para pausar novos envios; contratos já enviados continuam)",
-    "REMOVE_BLOCKED": "Há {count} contrato(s) aguardando assinatura ou sendo lacrado(s). A remoção fica liberada depois que eles forem assinados ou cancelados (aba Contratos da conversa)."
+    "REMOVE_BLOCKED": "Há {count} contrato(s) aguardando assinatura ou sendo lacrado(s). A remoção fica liberada depois que eles forem assinados ou cancelados (aba Contratos da conversa).",
+    "PDF_OPTIONS": {
+      "TITLE": "Etapas para contrato em PDF anexado",
+      "HINT": "Valem quando o atendente envia um PDF já preenchido (como o do HubSoft) em vez de um modelo. Cada modelo tem as suas próprias etapas, logo acima. Na hora do envio o atendente não muda nada: o que vale é o que está configurado aqui."
+    }
   }
 }

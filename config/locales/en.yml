@@ -1252,6 +1252,9 @@ en:
       failed: "Contract \"%{contract}\" was signed, but the PDF could not be sealed (KzSign). Check the kzsign service and the certificate."
       canceled: "Contract \"%{contract}\" canceled by %{by} (%{provider}). Reason: %{reason}"
     errors:
+      photos: "Send the requested photos before signing."
+      photo_kind: "This contract does not ask for this photo."
+      photo_file: "The photo must be a JPG or PNG up to 8 MB. Take another one or pick another file."
       disabled: "KzSign is turned off in Setup › Integration › KzSign."
       remove_waiting: "There are %{count} contract(s) waiting for the signature or being sealed. KzSign can only be removed once they are signed or canceled (the conversation Contracts tab)."
       not_ready: "Set the A1 certificate in Setup › Integration › KzSign."
@@ -1269,6 +1272,7 @@ en:
       cancel_denied: "Only who sent the contract or an administrator can cancel it, and only while it waits for the signature."
       cancel_reason: "Tell the reason for the cancellation."
       options:
+        invalid: "Invalid options."
         code: "Turn on at least one confirmation code (WhatsApp or e-mail)."
         signature_kind: "Turn on at least one way to sign (draw or type)."
     otp_errors:
@@ -1316,7 +1320,14 @@ en:
       seal_text: "Document digitally sealed with the certificate %{subject}, issued by %{issuer}, with a timestamp. Any later change breaks the seal. To check it, read the QR Code at validar.iti.gov.br and enter the access code, or open the PDF in Adobe Acrobat."
       seal_text_no_timestamp: "Document digitally sealed with the certificate %{subject}, issued by %{issuer}. Any later change breaks the seal. To check it, read the QR Code at validar.iti.gov.br and enter the access code, or open the PDF in Adobe Acrobat."
       legal: "Electronic signature made on KzSign, with the signer identified by a confirmation code and the date, time, IP, device and, when required, location of each step recorded, under art. 10, § 2, of MP nº 2.200-2/2001."
+      photos: Verification photos
+      photo_document_front: Document (front)
+      photo_document_back: Document (back)
+      photo_selfie: Selfie
       events:
+        photo_document_front: Document front photo sent
+        photo_document_back: Document back photo sent
+        photo_selfie: Selfie sent
         created: Contract sent for signature
         opened: Link opened by the signer
         otp_sent: Code sent to WhatsApp

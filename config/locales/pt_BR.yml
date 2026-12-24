@@ -1350,6 +1350,9 @@ pt_BR:
       failed: "Contrato \"%{contract}\" foi assinado, mas não foi possível lacrar o PDF (KzSign). Confira o serviço kzsign e o certificado."
       canceled: "Contrato \"%{contract}\" cancelado por %{by} (%{provider}). Motivo: %{reason}"
     errors:
+      photos: "Envie as fotos pedidas antes de assinar."
+      photo_kind: "Este contrato não pede essa foto."
+      photo_file: "A foto precisa ser JPG ou PNG de até 8 MB. Tire outra ou escolha outro arquivo."
       disabled: "A KzSign está desativada em Configuração › Integração › KzSign."
       remove_waiting: "Há %{count} contrato(s) aguardando assinatura ou sendo lacrado(s). A KzSign só pode ser removida depois que eles forem assinados ou cancelados (aba Contratos da conversa)."
       not_ready: "Configure o certificado A1 em Configuração › Integração › KzSign."
@@ -1367,6 +1370,7 @@ pt_BR:
       cancel_denied: "Só quem enviou o contrato ou um administrador pode cancelar, e só enquanto ele aguarda assinatura."
       cancel_reason: "Informe o motivo do cancelamento."
       options:
+        invalid: "Opções inválidas."
         code: "Ligue pelo menos um código de confirmação (WhatsApp ou e-mail)."
         signature_kind: "Ligue pelo menos uma forma de assinar (desenhar ou digitar)."
     otp_errors:
@@ -1414,7 +1418,14 @@ pt_BR:
       seal_text: "Documento lacrado digitalmente com o certificado %{subject}, emitido por %{issuer}, com carimbo do tempo. Qualquer alteração posterior invalida o lacre. Para conferir, leia o QR Code em validar.iti.gov.br e informe o código de acesso, ou abra o PDF no Adobe Acrobat."
       seal_text_no_timestamp: "Documento lacrado digitalmente com o certificado %{subject}, emitido por %{issuer}. Qualquer alteração posterior invalida o lacre. Para conferir, leia o QR Code em validar.iti.gov.br e informe o código de acesso, ou abra o PDF no Adobe Acrobat."
       legal: "Assinatura eletrônica realizada no KzSign, com identificação do signatário por código de confirmação e registro de data, hora, IP, dispositivo e, quando exigida, localização de cada etapa, nos termos do art. 10, § 2º, da MP nº 2.200-2/2001."
+      photos: Fotos de verificação
+      photo_document_front: Documento (frente)
+      photo_document_back: Documento (verso)
+      photo_selfie: Selfie
       events:
+        photo_document_front: Foto da frente do documento enviada
+        photo_document_back: Foto do verso do documento enviada
+        photo_selfie: Selfie enviada
         created: Contrato enviado para assinatura
         opened: Link aberto pelo signatário
         otp_sent: Código enviado ao WhatsApp

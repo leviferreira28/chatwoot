@@ -30,4 +30,12 @@ RSpec.describe KzSignature::AuditPage do
     expect(described_class.new(request, setting).html).to include(ERB::Util.h(seal_with_timestamp))
     expect(described_class.new(request, setting, timestamp: false).html).not_to include(ERB::Util.h(seal_with_timestamp))
   end
+
+  it 'shows the verification photos the signer sent' do
+    request.selfie.attach(io: StringIO.new("\xFF\xD8\xFF\xE0 selfie".b), filename: 'selfie.jpeg', content_type: 'image/jpeg')
+
+    html = described_class.new(request, setting).html
+
+    expect(html).to include('data:image/jpeg;base64,', I18n.t('kz_signature.audit.photo_selfie'))
+  end
 end

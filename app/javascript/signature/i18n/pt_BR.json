@@ -58,6 +58,25 @@
     "CANCELED": "Este contrato foi cancelado. Fale com a nossa equipe pelo WhatsApp.",
     "FAILED": "Sua assinatura foi registrada, mas houve um problema ao finalizar o documento. Nossa equipe vai entrar em contato.",
     "ERROR": "Algo deu errado. Tente de novo em instantes.",
-    "SECURITY": "Registramos data, hora, IP e dispositivo de cada etapa, e o PDF final é lacrado com o certificado digital da empresa (ICP-Brasil)."
+    "SECURITY": "Registramos data, hora, IP e dispositivo de cada etapa, e o PDF final é lacrado com o certificado digital da empresa (ICP-Brasil).",
+    "PHOTO": {
+      "TITLE": "Fotos para confirmar sua identidade",
+      "WHY": "Por segurança, precisamos de uma foto do seu documento com foto e/ou uma selfie. Elas ficam guardadas só com o contrato.",
+      "DOCUMENT_FRONT": "Documento com foto: frente",
+      "DOCUMENT_BACK": "Documento com foto: verso",
+      "SELFIE": "Selfie",
+      "TAKE": "Tirar foto",
+      "RETAKE": "Tirar outra",
+      "GALLERY": "Escolher da galeria",
+      "SENDING": "Enviando a foto…",
+      "USE": "Usar esta foto",
+      "SHOOT": "Tirar a foto",
+      "DOCUMENT_TIPS": "Encaixe o documento inteiro na moldura.\nLugar bem iluminado, sem reflexo na foto.\nTodos os dados precisam ficar legíveis.",
+      "SELFIE_TIPS": "Encaixe o rosto na moldura, olhando para a câmera.\nLugar bem iluminado.\nSem óculos escuros, boné ou máscara.",
+      "CHECK_DOCUMENT": "Confira se todos os dados estão legíveis e sem reflexo.",
+      "CHECK_SELFIE": "Confira se o rosto está inteiro, nítido e bem iluminado.",
+      "NO_CAMERA": "Não foi possível abrir a câmera aqui. Use a câmera do celular para tirar a foto.",
+      "OPEN_CAMERA": "Abrir a câmera do celular"
+    }
   }
 }

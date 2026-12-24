@@ -14,6 +14,13 @@ export default {
   documentHeaders: { 'X-Signature-Token': token },
   documentUrl: '/public/api/v1/kz_signature/document',
   show: () => client.get(''),
+  // kind: document_front, document_back or selfie; image: a Blob (JPEG)
+  sendPhoto: (kind, image) => {
+    const form = new FormData();
+    form.append('kind', kind);
+    form.append('image', image, `${kind}.jpg`);
+    return client.post('/photo', form);
+  },
   // channel: whatsapp or email
   sendCode: channel => client.post('/otp', { channel }),
   verifyCode: (channel, code) => client.post('/verify', { channel, code }),

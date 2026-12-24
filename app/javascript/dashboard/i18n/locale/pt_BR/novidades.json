@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZSIGN_PHOTOS": {
+        "TITLE": "KzSign: foto do documento e selfie, etapas só na integração",
+        "TEXT": "Cada modelo da KzSign (e os contratos em PDF anexado) pode pedir a foto do documento com foto, frente e verso, e uma selfie. A câmera abre em tela cheia com moldura para enquadrar o documento ou o rosto, com as dicas e a conferência antes de usar a foto. O documento também pode vir da galeria, se o administrador permitir. As fotos aparecem no Relatório de Assinaturas. A localização agora vem ligada por padrão, e as etapas só são escolhidas pelo administrador em Configuração › Integração › KzSign: na hora de enviar, o atendente não muda nada."
+      },
       "KZSIGN_LIGHT": {
         "TITLE": "Página de assinatura sempre clara",
         "TEXT": "A página de assinatura da KzSign agora fica sempre no modo claro, mesmo com o celular no modo escuro, para o contrato e a assinatura ficarem fáceis de ler."

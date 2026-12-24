@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_24_132711) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_24_164756) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1977,6 +1977,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_24_132711) do
     t.integer "link_days", default: 7, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.jsonb "pdf_options", default: {}, null: false
     t.boolean "enabled", default: true, null: false
     t.index ["account_id"], name: "index_kz_signature_settings_on_account_id", unique: true
   end

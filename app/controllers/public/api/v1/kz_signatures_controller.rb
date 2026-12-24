@@ -1,5 +1,6 @@
 # The customer's side of the KzSign (the page /assinar#<token>): the contract, the
-# codes sent to their WhatsApp and/or e-mail, the signature and the refusal. The token is the only key and
+# codes sent to their WhatsApp and/or e-mail, the photos (document, selfie), the signature and
+# the refusal. The token is the only key and
 # comes in the X-Signature-Token header, so it never shows in a URL or a log; each step goes
 # to the contract's audit trail with its time, IP and device.
 class Public::Api::V1::KzSignaturesController < PublicController
@@ -8,7 +9,7 @@ class Public::Api::V1::KzSignaturesController < PublicController
 
   before_action :fetch_request
   around_action :use_account_locale
-  before_action :ensure_open, only: [:otp, :verify, :sign, :refuse]
+  before_action :ensure_open, only: [:otp, :verify, :photo, :sign, :refuse]
 
   def show
     @signature_request.record_event!('opened', request) if first_visit_from_here?
@@ -33,6 +34,13 @@ class Public::Api::V1::KzSignaturesController < PublicController
     render json: present
   rescue KzSignature::Otp::Error => e
     render json: { error: e.message, code: e.code }, status: :unprocessable_entity
+  end
+
+  def photo
+    photos.store!(params[:kind].to_s, params[:image], request)
+    render json: present
+  rescue KzSignature::Photos::Error => e
+    render json: { error: e.message }, status: :unprocessable_entity
   end
 
   def sign
@@ -65,6 +73,10 @@ class Public::Api::V1::KzSignaturesController < PublicController
     I18n.with_locale(@signature_request.account.locale, &)
   end
 
+  def photos
+    @photos ||= KzSignature::Photos.new(@signature_request)
+  end
+
   # The channel asked for, one of those the contract requires
   def otp_service
     channel = params[:channel].presence || 'whatsapp'
@@ -83,6 +95,7 @@ class Public::Api::V1::KzSignaturesController < PublicController
 
   def sign_error
     return I18n.t('kz_signature.errors.otp_first') unless @signature_request.codes_done?
+    return I18n.t('kz_signature.errors.photos') unless photos.complete?
     return I18n.t('kz_signature.errors.consent') unless ActiveModel::Type::Boolean.new.cast(params[:accepted])
     return I18n.t('kz_signature.errors.signature') if signature_kind.nil?
     return I18n.t('kz_signature.errors.location') if @signature_request.location_required? && location.nil?
@@ -139,7 +152,8 @@ class Public::Api::V1::KzSignaturesController < PublicController
     {
       name: contract.name, company: contract.account.name, signer_name: contract.signer_name, status: contract.status,
       expires_at: contract.expires_at, signed_sha256: contract.signed_sha256, codes: contract.code_channels.map { |channel| code_state(channel) },
-      location_required: contract.location_required?, draw: contract.settings['draw'], type: contract.settings['type']
+      location_required: contract.location_required?, draw: contract.settings['draw'], type: contract.settings['type'],
+      photos: { required: photos.required, taken: photos.taken, upload: contract.settings['document_upload'] }
     }
   end
 

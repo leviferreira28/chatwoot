@@ -3,7 +3,7 @@ import Switch from 'dashboard/components-next/switch/Switch.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 
 // What the customer goes through to sign with KzSign, grouped: the confirmation codes, the
-// location and the ways to sign. Used on a contract model (Integração › KzSign) and when
+// location, the photos (document and selfie) and the ways to sign. Used on a contract model (Integração › KzSign) and when
 // sending a contract (changes only that send). At least one code and one way to sign stay
 // on: the last one of a group can't be turned off.
 const props = defineProps({
@@ -15,8 +15,16 @@ const emit = defineEmits(['update:modelValue']);
 const GROUPS = [
   { key: 'CODES', options: ['whatsapp_code', 'email_code'], atLeastOne: true },
   { key: 'CHECKS', options: ['location'], atLeastOne: false },
+  {
+    key: 'PHOTOS',
+    options: ['document_photo', 'document_upload', 'selfie'],
+    atLeastOne: false,
+  },
   { key: 'SIGNATURE', options: ['draw', 'type'], atLeastOne: true },
 ];
+
+// An option that only means something with another one on
+const DEPENDS_ON = { document_upload: 'document_photo' };
 
 const isLastOn = (group, option) =>
   group.atLeastOne &&
@@ -42,10 +50,15 @@ const toggle = (option, value) => {
         v-for="option in group.options"
         :key="option"
         class="flex items-center gap-2 text-label-small text-n-slate-12"
+        :class="{ 'ps-6': DEPENDS_ON[option] }"
       >
         <Switch
           :model-value="modelValue[option]"
-          :disabled="disabled || isLastOn(group, option)"
+          :disabled="
+            disabled ||
+            isLastOn(group, option) ||
+            (DEPENDS_ON[option] && !modelValue[DEPENDS_ON[option]])
+          "
           @update:model-value="toggle(option, $event)"
         />
         {{ $t(`KZ_SIGNATURE.OPTIONS.${option.toUpperCase()}`) }}
