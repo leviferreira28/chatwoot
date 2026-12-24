@@ -15,7 +15,9 @@ RSpec.describe 'KzChat signatures API', type: :request do
 
   before { create(:inbox_member, user: agent, inbox: conversation.inbox) }
 
-  it 'answers only in accounts whose plan includes the Assinatura KzChat' do
+  it 'answers only while the account has the Assinatura KzChat (off when its plan leaves it out)' do
+    account.disable_features!(:kz_signature)
+
     get "#{url}/status", headers: agent.create_new_auth_token, as: :json
 
     expect(response).to have_http_status(:not_found)
