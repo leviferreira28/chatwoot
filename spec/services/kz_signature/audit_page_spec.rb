@@ -32,7 +32,7 @@ RSpec.describe KzSignature::AuditPage do
   end
 
   it 'shows the marked verification photos under Anexos and ends with the integrity lines' do
-    photos = { 'selfie' => { image: 'marked-selfie', at: Time.zone.parse('2026-12-24 13:40:14 -03:00') } }
+    photos = { 'selfie' => { image: 'marked-selfie', at: ActiveSupport::TimeZone['America/Bahia'].parse('2026-12-24 13:40:14') } }
 
     html = described_class.new(request, setting, photos: photos).html
 
