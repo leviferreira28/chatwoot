@@ -3,6 +3,11 @@
 @import 'tailwindcss/utilities';
 @import 'dashboard/assets/scss/next-colors';
 
+// Opts out of Chrome's "dark themes for sites" on Android, which ignored only the meta tag
+:root {
+  color-scheme: only light;
+}
+
 // The handwriting fonts of the typed signature (fonts/README.md)
 @font-face {
   font-family: 'KzSign Dancing';

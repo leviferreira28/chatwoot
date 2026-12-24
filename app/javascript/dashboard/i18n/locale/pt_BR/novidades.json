@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZSIGN_LIGHT_FORCED_DARK": {
+        "TITLE": "Página de assinatura clara também no Chrome com sites escuros",
+        "TEXT": "A página de assinatura da KzSign agora continua clara mesmo quando o Chrome do celular está com a opção de deixar os sites escuros ligada."
+      },
       "KZSIGN_QR_ITI_FIX": {
         "TITLE": "QR Code da KzSign no validador do ITI",
         "TEXT": "O QR Code dos contratos assinados pela KzSign agora é aceito pelo validar.iti.gov.br: antes o validador mostrava \"Utilize um QR Code compatível\". Os contratos já assinados passam a funcionar sem precisar refazer."
