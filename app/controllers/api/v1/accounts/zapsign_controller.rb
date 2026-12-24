@@ -4,7 +4,7 @@
 # account's credential. Without a conversation a model's fields come empty (Ferramentas ›
 # ZapSign, where the fixed values of each model are set).
 class Api::V1::Accounts::ZapsignController < Api::V1::Accounts::BaseController
-  before_action :fetch_client, except: [:status]
+  before_action :fetch_client, except: [:status, :cancel]
   before_action :fetch_conversation, only: [:documents, :create]
 
   def status
@@ -38,6 +38,17 @@ class Api::V1::Accounts::ZapsignController < Api::V1::Accounts::BaseController
                                                 sent_by: Current.user.available_name, message_sender: Current.user, **source_params).perform
     render json: present(document)
   rescue Zapsign::SendContractService::Error => e
+    render json: { error: e.message }, status: :unprocessable_entity
+  end
+
+  # Who sent it and administrators; ZapSign deletes the document so its link stops working
+  def cancel
+    document = Current.account.zapsign_documents.find(params[:id])
+    authorize(document.conversation, :show?)
+    KzSignature::CancelService.new(contract: document, user: Current.user, reason: params[:reason].to_s,
+                                   notify_customer: ActiveModel::Type::Boolean.new.cast(params[:notify_customer])).perform
+    render json: present(document)
+  rescue KzSignature::CancelService::Error => e
     render json: { error: e.message }, status: :unprocessable_entity
   end
 
@@ -82,7 +93,8 @@ class Api::V1::Accounts::ZapsignController < Api::V1::Accounts::BaseController
   end
 
   def present(document)
-    document.slice(:id, :name, :status, :sign_url, :sent_by, :signed_at, :created_at).merge(conversation_id: document.conversation.display_id)
+    document.slice(:id, :name, :status, :sign_url, :sent_by, :signed_at, :created_at)
+            .merge(conversation_id: document.conversation.display_id, cancelable: document.cancelable_by?(Current.user))
   end
 
   rescue_from Zapsign::Client::Error do |error|

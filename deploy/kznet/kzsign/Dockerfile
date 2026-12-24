@@ -10,6 +10,7 @@ WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY docx_fill.py documents.py server.py ./
+COPY assets ./assets
 COPY test ./test
 USER nobody
 EXPOSE 8080

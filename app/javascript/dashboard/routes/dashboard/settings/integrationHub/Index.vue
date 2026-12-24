@@ -21,7 +21,7 @@ const isCopilotConfigured = ref(false);
 const isTranscriptionConfigured = ref(false);
 const isZapsignConfigured = ref(false);
 const isKzSignatureReady = ref(false);
-// The Assinatura KzChat only for accounts whose plan includes it
+// The KzSign only for accounts whose plan includes it
 const { isCloudFeatureEnabled } = useAccount();
 const hasKzSignature = computed(() => isCloudFeatureEnabled('kz_signature'));
 const currentUser = useMapGetter('getCurrentUser');

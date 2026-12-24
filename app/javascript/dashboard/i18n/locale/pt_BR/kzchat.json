@@ -424,7 +424,7 @@
       "service_reasons": "Motivos de atendimento",
       "ai_agents": "Agentes",
       "ai_agent_filters": "Filtros de mensagens",
-      "kz_signature": "Assinatura KzChat"
+      "kz_signature": "KzSign"
     },
     "ACCESS": {
       "EMAIL": "E-mail",
@@ -797,7 +797,7 @@
   },
   "ZAPSIGN": {
     "TITLE": "Contratos",
-    "HELP": "Contratos enviados para assinatura a este contato. Ao enviar, você escolhe por onde assinar e um modelo de contrato, ou anexa um PDF já preenchido (como o gerado no HubSoft); no modelo, confere os dados já preenchidos (do cadastro feito pela IA, do HubSoft e do contato) e o link de assinatura vai para o cliente nesta conversa. Quando ele assinar, o PDF assinado chega aqui como nota privada.",
+    "HELP": "Contratos enviados para assinatura a este contato. Ao enviar, você escolhe por onde assinar e um modelo de contrato, ou anexa um PDF já preenchido (como o gerado no HubSoft); no modelo, confere os dados já preenchidos (do cadastro feito pela IA, do HubSoft e do contato) e o link de assinatura vai para o cliente nesta conversa. Quando ele assinar, o PDF assinado chega aqui como nota privada. Quem enviou e os administradores podem cancelar um contrato que ainda aguarda assinatura.",
     "SEND": "Enviar contrato",
     "SEND_TITLE": "Enviar contrato para assinatura",
     "SEND_DESCRIPTION": "Escolha o modelo e confira os dados antes de enviar.",
@@ -820,7 +820,8 @@
       "deleted": "Excluído",
       "signing": "Finalizando",
       "failed": "Falha ao lacrar",
-      "expired": "Link vencido"
+      "expired": "Link vencido",
+      "canceled": "Cancelado"
     },
     "MODES": {
       "model": "Modelo de contrato",
@@ -832,16 +833,26 @@
     "PDF_INVALID": "Escolha um arquivo PDF de até 10 MB.",
     "PROVIDER": "Assinar por",
     "PROVIDERS": {
-      "kzchat": "Assinatura KzChat",
+      "kzchat": "KzSign",
       "zapsign": "ZapSign"
     },
-    "DOWNLOAD_SIGNED": "Baixar PDF assinado"
+    "DOWNLOAD_SIGNED": "Baixar PDF assinado",
+    "CANCEL": {
+      "BUTTON": "Cancelar",
+      "TITLE": "Cancelar contrato",
+      "DESCRIPTION": "O link de assinatura de \"{contract}\" deixa de funcionar na hora. O contrato continua na lista como Cancelado, com o motivo.",
+      "REASON": "Motivo do cancelamento",
+      "REASON_PLACEHOLDER": "Ex.: dados errados, cliente desistiu",
+      "NOTIFY": "Avisar o cliente no WhatsApp",
+      "CONFIRM": "Cancelar contrato",
+      "DONE": "Contrato cancelado"
+    }
   },
   "KZ_SIGNATURE": {
-    "TITLE": "Assinatura KzChat",
+    "TITLE": "KzSign",
     "DESCRIPTION": "Assinatura eletrônica própria: o cliente assina pelo link no WhatsApp e o PDF é lacrado com o certificado da empresa.",
     "PAGE_DESCRIPTION": "O certificado A1 que lacra os contratos assinados, o carimbo do tempo, a validade do link e os modelos de contrato.",
-    "HELP": "O cliente recebe na conversa um link para ler e assinar o contrato. Ele confirma um código enviado no WhatsApp (se o modelo pedir), assina desenhando ou digitando o nome e aceita os termos. Cada etapa fica registrada com data, hora, IP e dispositivo, e o PDF final recebe uma página de auditoria e é lacrado com o certificado A1 da empresa, com carimbo do tempo. Os contratos são enviados pela aba Contratos da conversa.",
+    "HELP": "O cliente recebe na conversa um link para ler e assinar o contrato pelo KzSign. Ele confirma os códigos que o modelo pedir (WhatsApp e/ou e-mail), ativa a localização se for obrigatória, assina desenhando ou digitando o nome e aceita os termos. Cada etapa fica registrada com data, hora, IP e dispositivo. O PDF final recebe o Relatório de Assinaturas, com QR Code para conferir no validador do governo (validar.iti.gov.br), e é lacrado com o certificado A1 da empresa, com carimbo do tempo. Os contratos são enviados pela aba Contratos da conversa.",
     "CERTIFICATE": "Certificado A1 (e-CNPJ)",
     "CERTIFICATE_INFO": "Emitido por {issuer} · válido até {date}",
     "CERTIFICATE_MISSING": "Envie o arquivo .pfx ou .p12 do certificado A1 e a senha dele. Ele fica guardado criptografado, e o arquivo e a senha nunca voltam para a tela.",
@@ -854,12 +865,11 @@
     "TSA_HINT": "Em branco usa o servidor gratuito padrão (RFC 3161). Para usar uma autoridade ICP-Brasil contratada, cole o endereço dela aqui.",
     "LINK_DAYS": "Validade do link de assinatura (dias)",
     "SAVE": "Salvar",
-    "SAVED": "Assinatura KzChat salva",
+    "SAVED": "KzSign salvo",
     "SAVE_ERROR": "Não foi possível salvar.",
     "TEMPLATES": {
       "TITLE": "Modelos de contrato",
       "SUMMARY": "{file} · {count} variáveis",
-      "OTP": "Pedir código de confirmação no WhatsApp do cliente",
       "FIXED": "Valores fixos (iguais em todo contrato deste modelo)",
       "ADD_FIXED": "Adicionar variável com valor fixo…",
       "ADD": "Adicionar",
@@ -874,6 +884,22 @@
       "CREATED": "Modelo adicionado",
       "SAVED": "Modelo salvo",
       "ERROR": "Não foi possível salvar o modelo."
+    },
+    "OPTIONS": {
+      "TITLE": "O que o cliente faz para assinar",
+      "SEND_TITLE": "Etapas do cliente neste envio",
+      "SEND_HINT": "Já vêm do modelo. O que mudar aqui vale só para este contrato.",
+      "CODES": "Confirmação de identidade",
+      "CODES_HELP": "O cliente recebe um código de 6 dígitos e digita na página antes de concluir. Com os dois ligados, ele confirma os dois. Pelo menos um fica ligado: é o que identifica quem assinou. O e-mail usa o do contato, que precisa estar cadastrado.",
+      "CHECKS": "Verificações",
+      "CHECKS_HELP": "Localização obrigatória: o cliente só consegue assinar com a localização do celular ativada. A página mostra um botão para ativar e explica o motivo. A localização vai para o Relatório de Assinaturas.",
+      "SIGNATURE": "Formas de assinar",
+      "SIGNATURE_HELP": "Desenhar: o cliente assina com o dedo na tela. Digitar: ele escreve o nome e escolhe uma letra manuscrita. Pelo menos uma fica ligada.",
+      "WHATSAPP_CODE": "Código pelo WhatsApp",
+      "EMAIL_CODE": "Código pelo e-mail",
+      "LOCATION": "Localização obrigatória",
+      "DRAW": "Desenhar a assinatura",
+      "TYPE": "Digitar o nome"
     }
   }
 }

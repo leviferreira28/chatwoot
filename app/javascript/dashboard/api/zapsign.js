@@ -2,7 +2,7 @@
 import ApiClient from './ApiClient';
 
 // "Contratos" (ZapSign): models, a model's fields filled for the conversation, the contact's
-// contracts and sending a new one
+// contracts, sending a new one and canceling one
 class ZapsignAPI extends ApiClient {
   constructor() {
     super('zapsign', { accountScoped: true });
@@ -40,6 +40,13 @@ class ZapsignAPI extends ApiClient {
     form.append('template_name', name);
     form.append('signer_name', signerName);
     return axios.post(this.url, form);
+  }
+
+  cancel(id, { reason, notifyCustomer }) {
+    return axios.post(`${this.url}/${id}/cancel`, {
+      reason,
+      notify_customer: notifyCustomer,
+    });
   }
 }
 

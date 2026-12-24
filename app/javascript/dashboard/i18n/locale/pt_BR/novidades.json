@@ -15,6 +15,22 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZSIGN_MOBILE_FIX": {
+        "TITLE": "Assinatura pelo celular funcionando",
+        "TEXT": "Na página de assinatura, o quadro de desenhar não respondia ao dedo no celular: parte do visual da página não era gerada, e a tela rolava em vez de desenhar. Corrigido junto com a página nova."
+      },
+      "KZSIGN_CANCEL": {
+        "TITLE": "Cancelar contrato enviado",
+        "TEXT": "Na aba Contratos da conversa, quem enviou o contrato e os administradores podem cancelar um contrato que ainda aguarda assinatura, com o motivo. O link deixa de valer na hora (na ZapSign o documento é excluído), fica uma nota na conversa e, se quiser, o cliente é avisado no WhatsApp."
+      },
+      "KZSIGN_REPORT": {
+        "TITLE": "Relatório de Assinaturas com QR Code",
+        "TEXT": "O PDF assinado agora termina com um Relatório de Assinaturas de uma página, com o logo da KzSign: dados do documento, cartão do assinante com a assinatura, pontos de autenticação, histórico e o lacre ICP-Brasil. O QR Code abre o validador do governo (validar.iti.gov.br), que confere o PDF com o código de acesso impresso ao lado. Quando há espaço, o fim do contrato recebe uma nota da assinatura. A página em branco que aparecia antes do relatório foi removida."
+      },
+      "KZSIGN_PAGE": {
+        "TITLE": "KzSign: página de assinatura nova e etapas configuráveis",
+        "TEXT": "A Assinatura KzChat agora se chama KzSign. A página do cliente foi refeita para o celular, com o logo e o verde da KzSign e modo escuro: ler o contrato, confirmar os dados, assinar (desenhando ou digitando o nome em letra manuscrita) e confirmar o código no final. Em Configuração › Integração › KzSign, cada modelo escolhe as etapas: código pelo WhatsApp e/ou pelo e-mail, localização obrigatória (com botão para ativar e o passo a passo do celular) e as formas de assinar. Ao enviar, dá para ajustar só naquele contrato."
+      },
       "REAL_VISITOR_IP": {
         "TITLE": "IP real do cliente nos registros",
         "TEXT": "O KzChat registrava o endereço da Cloudflare, que fica na frente do sistema, no lugar do IP de quem acessou. Agora o IP real aparece no relatório da Assinatura KzChat e nos registros de acesso, e os limites contra abuso passam a contar cada pessoa separadamente."

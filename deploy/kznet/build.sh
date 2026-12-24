@@ -29,7 +29,7 @@ ZAPO_IMAGE="kznet/zapo-gateway:$SHA"
 docker build -t "$ZAPO_IMAGE" "$BUILD_DIR/deploy/kznet/zapo-gateway"
 echo "Imagem pronta: $ZAPO_IMAGE"
 
-# Assinatura KzChat: preenche os termos .docx e lacra os PDFs com o A1 (pyHanko + LibreOffice)
+# KzSign: preenche os termos .docx e lacra os PDFs com o A1 (pyHanko + LibreOffice)
 KZSIGN_IMAGE="kznet/kzsign:$SHA"
 docker build -t "$KZSIGN_IMAGE" "$BUILD_DIR/deploy/kznet/kzsign"
 echo "Imagem pronta: $KZSIGN_IMAGE"

@@ -1,4 +1,4 @@
-# Assinatura KzChat of an account (Configuração › Integração › Assinatura KzChat): the
+# KzSign of an account (Configuração › Integração › KzSign): the
 # company's A1 certificate that seals the signed contracts (kept encrypted, with its
 # password; only who it belongs to and its validity are shown), the RFC 3161 timestamp
 # server and for how many days a signing link stays valid.

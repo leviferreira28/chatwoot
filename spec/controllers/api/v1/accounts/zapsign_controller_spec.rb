@@ -34,4 +34,19 @@ RSpec.describe 'ZapSign API', type: :request do
     values = response.parsed_body['fields'].to_h { |field| [field['variable'], field['value']] }
     expect(values).to eq('{{nome_cliente}}' => 'Maria Silva', '{{versao_contrato_scm}}' => 'SCM-2024.12')
   end
+
+  it 'cancels a document still waiting: ZapSign deletes it and the link stops' do
+    conversation = create(:conversation, account: account)
+    create(:inbox_member, user: agent, inbox: conversation.inbox)
+    document = ZapsignDocument.create!(account: account, conversation: conversation, doc_token: 'doc-1', template_token: 'tpl-scm',
+                                       name: 'Termo SCM', sent_by: agent.available_name, sent_by_user_id: agent.id)
+    allow(client).to receive(:delete_document)
+
+    post "/api/v1/accounts/#{account.id}/zapsign/#{document.id}/cancel", params: { reason: 'Dados errados' },
+                                                                          headers: agent.create_new_auth_token, as: :json
+
+    expect(client).to have_received(:delete_document).with('doc-1')
+    expect(response.parsed_body).to include('status' => 'canceled')
+    expect(conversation.messages.activity.last.content).to include('Termo SCM', 'Dados errados', 'ZapSign')
+  end
 end

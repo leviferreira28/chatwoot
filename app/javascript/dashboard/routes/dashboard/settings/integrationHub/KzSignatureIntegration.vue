@@ -9,7 +9,7 @@ import Button from 'dashboard/components-next/button/Button.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import KzSignatureTemplates from './KzSignatureTemplates.vue';
 
-// Integração › Assinatura KzChat: the company's A1 certificate (checked before it is kept;
+// Integração › KzSign: the company's A1 certificate (checked before it is kept;
 // only who it belongs to and until when are shown), the timestamp server and the link's
 // validity, then the contract models.
 const { t, locale } = useI18n();

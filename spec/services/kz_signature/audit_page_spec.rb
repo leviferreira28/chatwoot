@@ -4,18 +4,29 @@ RSpec.describe KzSignature::AuditPage do
   let(:account) { create(:account) }
   let(:conversation) { create(:conversation, account: account) }
   let(:setting) { ready_kz_signature(account) }
+  let(:request) do
+    kz_signature_request(conversation, signer_name: 'Maria <b>Silva</b>', signed_at: Time.zone.parse('2026-12-23 21:00:00 UTC'),
+                                       otp_verified_at: Time.current,
+                                       answers: [{ 'variable' => '{{cpf_cnpj_cliente}}', 'value' => '52998224725' }],
+                                       events: [{ 'event' => 'created', 'at' => '2026-12-23T20:58:00Z', 'by' => 'Levi' },
+                                                { 'event' => 'otp_verified', 'at' => '2026-12-23T20:59:00Z', 'ip' => '177.1.2.3' },
+                                                { 'event' => 'signed', 'at' => '2026-12-23T21:00:00Z', 'ip' => '177.1.2.3', 'typed_name' => 'Maria',
+                                                  'location' => { 'latitude' => -11.66479, 'longitude' => -38.99491, 'accuracy' => 20 } }])
+  end
 
-  it 'lists who signed and each step, escaping what the customer typed' do
-    request = kz_signature_request(conversation, signer_name: 'Maria <b>Silva</b>', signed_at: Time.zone.parse('2026-12-23 21:00:00 UTC'),
-                                                 answers: [{ 'variable' => '{{cpf_cnpj_cliente}}', 'value' => '52998224725' }],
-                                                 events: [{ 'event' => 'otp_verified', 'at' => '2026-12-23T20:59:00Z', 'ip' => '177.1.2.3' },
-                                                          { 'event' => 'signed', 'at' => '2026-12-23T21:00:00Z', 'typed_name' => 'Maria' }])
-
+  it 'shows the document, the QR Code with its access code, the signer card and the history, escaping what was typed' do
     html = described_class.new(request, setting).html
 
-    expect(html).to include('Maria &lt;b&gt;Silva&lt;/b&gt;', '52998224725', '177.1.2.3', '23/12/2026 18:00:00 (UTC-03:00)', 'KZNET:123')
+    expect(html).to include('Maria &lt;b&gt;Silva&lt;/b&gt;', 'MARIA &lt;B&gt;SILVA&lt;/B&gt;', '52998224725', 'KZNET:123', 'KZS-')
+    expect(html).to include('src="kzsign:qr"', 'src="kzsign:logo"', request.access_code)
+    expect(html).to include('177.1.2.3', '-11.66479, -38.99491', '23/12/2026 18:00:00', 'por Levi', '+5575999990000')
     expect(html).not_to include('<b>Silva</b>')
+  end
+
+  it 'leaves the timestamp out of the seal text when sealed without it' do
     seal_with_timestamp = I18n.t('kz_signature.audit.seal_text', subject: 'KZNET:123', issuer: 'AC TESTE')
-    expect(described_class.new(request, setting, timestamp: false).html).not_to include(seal_with_timestamp)
+
+    expect(described_class.new(request, setting).html).to include(ERB::Util.h(seal_with_timestamp))
+    expect(described_class.new(request, setting, timestamp: false).html).not_to include(ERB::Util.h(seal_with_timestamp))
   end
 end

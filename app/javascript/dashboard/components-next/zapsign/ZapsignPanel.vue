@@ -6,15 +6,18 @@ import { useMapGetter } from 'dashboard/composables/store';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
+import KzSignatureOptions from './KzSignatureOptions.vue';
 import {
   isKzSignatureEnabled,
   isZapsignEnabled,
 } from 'dashboard/composables/useConversationSideTabs';
 import { CONTRACT_PROVIDERS, KZCHAT, ZAPSIGN } from './contractProviders';
 
-// "Contratos" of the conversation's contact: where each one stands and sending a new one,
-// with the Assinatura KzChat or ZapSign (whichever the account has; both, a choice), from a
-// model with its fields filled from what KzChat knows, or from a PDF already filled in.
+// "Contratos" of the conversation's contact: where each one stands, sending a new one with
+// KzSign or ZapSign (whichever the account has; both, a choice), from a model with its fields
+// filled from what KzChat knows or from a PDF already filled in (with KzSign, what the customer
+// goes through may be changed for that send), and canceling one still waiting (who sent it and
+// administrators: the server says which ones).
 const props = defineProps({
   conversationId: { type: Number, required: true },
 });
@@ -29,6 +32,7 @@ const STATUS_STYLES = {
   failed: 'bg-n-ruby-3 text-n-ruby-11',
   expired: 'bg-n-alpha-2 text-n-slate-11',
   deleted: 'bg-n-alpha-2 text-n-slate-11',
+  canceled: 'bg-n-alpha-2 text-n-slate-11',
 };
 const MAX_PDF_BYTES = 10 * 1024 * 1024;
 
@@ -46,6 +50,14 @@ const isSending = ref(false);
 const mode = ref('model');
 const pdfFile = ref(null);
 const pdfName = ref('');
+// KzSign: what the customer goes through for this send (the model's or the defaults)
+const defaultOptions = ref(null);
+const sendOptions = ref(null);
+const cancelDialogRef = ref(null);
+const canceling = ref(null);
+const cancelReason = ref('');
+const notifyCustomer = ref(false);
+const isCanceling = ref(false);
 
 const currentChat = useMapGetter('getSelectedChat');
 const contactSigner = computed(() =>
@@ -91,7 +103,10 @@ const loadDocuments = async () => {
 const loadTemplates = async () => {
   templates.value = [];
   try {
-    templates.value = await api.value.templates();
+    const { items, defaultOptions: defaults } = await api.value.templates();
+    templates.value = items;
+    defaultOptions.value = defaults;
+    sendOptions.value = defaults && { ...defaults };
   } catch (error) {
     useAlert(error?.response?.data?.error || t('ZAPSIGN.ERROR'));
   }
@@ -104,7 +119,21 @@ const resetForm = () => {
   pdfFile.value = null;
   pdfName.value = '';
   signerName.value = contactSigner.value;
+  sendOptions.value = defaultOptions.value && { ...defaultOptions.value };
 };
+
+const pickMode = option => {
+  mode.value = option;
+  const source = option === 'model' ? template.value?.options : null;
+  sendOptions.value = defaultOptions.value && {
+    ...(source || defaultOptions.value),
+  };
+};
+
+// The options show once there is something to send: a PDF, or a model loaded
+const showsOptions = computed(
+  () => sendOptions.value && (mode.value === 'pdf' || template.value)
+);
 
 const openSend = () => {
   [provider.value] = providers.value;
@@ -125,6 +154,8 @@ const loadTemplate = async key => {
   try {
     template.value = await api.value.template(key, props.conversationId);
     signerName.value = template.value.signer_name || contactSigner.value;
+    if (template.value.options)
+      sendOptions.value = { ...template.value.options };
   } catch (error) {
     useAlert(error?.response?.data?.error || t('ZAPSIGN.ERROR'));
   } finally {
@@ -150,6 +181,7 @@ const sendPdf = () =>
     file: pdfFile.value,
     name: pdfName.value.trim(),
     signerName: signerName.value.trim(),
+    options: sendOptions.value,
   });
 
 const sendModel = () =>
@@ -164,6 +196,7 @@ const sendModel = () =>
       variable,
       value,
     })),
+    options: sendOptions.value,
   });
 
 const send = async () => {
@@ -187,16 +220,45 @@ const copyLink = async document => {
 
 const sentOn = document => new Date(document.created_at).toLocaleString();
 
+const openCancel = document => {
+  canceling.value = document;
+  cancelReason.value = '';
+  notifyCustomer.value = false;
+  cancelDialogRef.value.open();
+};
+
+const cancelContract = async () => {
+  isCanceling.value = true;
+  try {
+    await CONTRACT_PROVIDERS[canceling.value.provider].cancel(
+      canceling.value.id,
+      {
+        reason: cancelReason.value.trim(),
+        notifyCustomer: notifyCustomer.value,
+      }
+    );
+    cancelDialogRef.value.close();
+    useAlert(t('ZAPSIGN.CANCEL.DONE'));
+    loadDocuments();
+  } catch (error) {
+    useAlert(error?.response?.data?.error || t('ZAPSIGN.ERROR'));
+  } finally {
+    isCanceling.value = false;
+  }
+};
+
 watch(templateKey, loadTemplate);
 
-// The answers of ZapSign and of the Assinatura KzChat (signed, refused...) arrive as notes
-// in the conversation: a new one refreshes the list, so the status changes by itself
+// The answers of ZapSign and of the KzSign (signed, refused...) arrive as notes
+// in the conversation (older notes still say Assinatura KzChat): a new one refreshes the list,
+// so the status changes by itself
 const lastContractNote = computed(() => {
   if (currentChat.value?.id !== props.conversationId) return null;
   const messages = currentChat.value.messages || [];
   const note = messages.findLast(
     message =>
       message.content?.includes('ZapSign') ||
+      message.content?.includes('KzSign') ||
       message.content?.includes('Assinatura KzChat')
   );
   return note?.id || null;
@@ -268,7 +330,7 @@ watch(
           })
         }}
       </span>
-      <div v-if="document.status === 'pending'">
+      <div v-if="document.status === 'pending'" class="flex flex-wrap gap-2">
         <Button
           type="button"
           icon="i-lucide-copy"
@@ -278,12 +340,22 @@ watch(
           xs
           @click="copyLink(document)"
         />
+        <Button
+          v-if="document.cancelable"
+          type="button"
+          icon="i-lucide-ban"
+          :label="$t('ZAPSIGN.CANCEL.BUTTON')"
+          ruby
+          ghost
+          xs
+          @click="openCancel(document)"
+        />
       </div>
       <a
         v-if="document.signed_pdf_url"
         :href="document.signed_pdf_url"
         target="_blank"
-        rel="noopener"
+        rel="noopener noreferrer"
         class="text-label-small text-n-blue-11 underline"
       >
         {{ $t('ZAPSIGN.DOWNLOAD_SIGNED') }}
@@ -329,7 +401,7 @@ watch(
             :slate="mode !== option"
             :faded="mode !== option"
             sm
-            @click="mode = option"
+            @click="pickMode(option)"
           />
         </div>
 
@@ -398,6 +470,49 @@ watch(
             <input v-model="field.value" type="text" class="!mb-0" />
           </label>
         </template>
+
+        <details
+          v-if="showsOptions"
+          class="flex flex-col gap-2 p-3 rounded-lg bg-n-alpha-1"
+        >
+          <summary class="cursor-pointer text-label text-n-slate-12">
+            {{ $t('KZ_SIGNATURE.OPTIONS.SEND_TITLE') }}
+          </summary>
+          <p class="mt-2 mb-3 text-label-small text-n-slate-11">
+            {{ $t('KZ_SIGNATURE.OPTIONS.SEND_HINT') }}
+          </p>
+          <KzSignatureOptions v-model="sendOptions" />
+        </details>
+      </div>
+    </Dialog>
+
+    <Dialog
+      ref="cancelDialogRef"
+      type="alert"
+      :title="$t('ZAPSIGN.CANCEL.TITLE')"
+      :description="
+        $t('ZAPSIGN.CANCEL.DESCRIPTION', { contract: canceling?.name || '' })
+      "
+      :confirm-button-label="$t('ZAPSIGN.CANCEL.CONFIRM')"
+      :disable-confirm-button="!cancelReason.trim()"
+      :is-loading="isCanceling"
+      @confirm="cancelContract"
+    >
+      <div class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+          {{ $t('ZAPSIGN.CANCEL.REASON') }}
+          <input
+            v-model="cancelReason"
+            type="text"
+            maxlength="500"
+            class="!mb-0"
+            :placeholder="$t('ZAPSIGN.CANCEL.REASON_PLACEHOLDER')"
+          />
+        </label>
+        <label class="flex items-center gap-2 text-label-small text-n-slate-12">
+          <input v-model="notifyCustomer" type="checkbox" class="!mb-0" />
+          {{ $t('ZAPSIGN.CANCEL.NOTIFY') }}
+        </label>
       </div>
     </Dialog>
   </div>

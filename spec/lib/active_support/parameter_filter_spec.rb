@@ -15,10 +15,11 @@ RSpec.describe ActiveSupport::ParameterFilter do
     expect(filtered.values_at('signed_file', 'signers', 'signer_who_signed')).to all(eq('[FILTERED]'))
   end
 
-  it 'hides the signature, code and location sent from a signing page' do
+  it 'hides the signature, code and location sent from a signing page, and the access code of the QR Code' do
     filtered = filter.filter('signature' => 'data:image/png;base64,AAA', 'code' => '123456', 'accepted' => true,
-                             'location' => { 'latitude' => -12.1 })
+                             'location' => { 'latitude' => -12.1 }, '_secretCode' => 'K7QX-82MD', 'channel' => 'email')
 
-    expect(filtered).to eq('signature' => '[FILTERED]', 'code' => '[FILTERED]', 'accepted' => true, 'location' => '[FILTERED]')
+    expect(filtered).to eq('signature' => '[FILTERED]', 'code' => '[FILTERED]', 'accepted' => true, 'location' => '[FILTERED]',
+                           '_secretCode' => '[FILTERED]', 'channel' => 'email')
   end
 end

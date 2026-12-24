@@ -38,7 +38,7 @@ ZAPO_API_KEY="$(read_env ZAPO_API_KEY)"
 KZSIGN_API_KEY="$(read_env KZSIGN_API_KEY)"
 # build.sh gera o gateway do Zapo com o mesmo sha da imagem do Chatwoot
 ZAPO_IMAGE="${ZAPO_IMAGE:-$(printf '%s' "$IMAGE" | sed 's#/chatwoot:#/zapo-gateway:#')}"
-# e o serviço de documentos da Assinatura KzChat também
+# e o serviço de documentos da KzSign também
 KZSIGN_IMAGE="${KZSIGN_IMAGE:-$(printf '%s' "$IMAGE" | sed 's#/chatwoot:#/kzsign:#')}"
 export IMAGE ENV_FILE CHATWOOT_DOMAIN POSTGRES_PASSWORD REDIS_PASSWORD EVOLUTION_GO_API_KEY EVOLUTION_API_KEY ZAPO_API_KEY ZAPO_IMAGE \
   KZSIGN_API_KEY KZSIGN_IMAGE

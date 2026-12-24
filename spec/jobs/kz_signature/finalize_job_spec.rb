@@ -17,8 +17,11 @@ RSpec.describe KzSignature::FinalizeJob do
 
     described_class.perform_now(request.id)
 
-    expect(client).to have_received(:finalize).with(hash_including(timestamp: true, audit_html: a_string_including('Maria Silva')))
+    expect(client).to have_received(:finalize).with(hash_including(timestamp: true, audit_html: a_string_including('Maria Silva'),
+                                                                   qr_url: a_string_including('/public/api/v1/kz_signature_checks/'),
+                                                                   note: a_string_including('MARIA SILVA')))
     expect(request.reload).to have_attributes(status: 'signed', signed_sha256: 'f00d')
+    expect(request.verify_token).to be_present
     expect(request.signed_pdf.download).to eq('%PDF-1.4 sealed')
     note = conversation.messages.where(private: true).last
     expect(note.content).to include('Termo SCM', 'f00d')

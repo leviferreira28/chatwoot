@@ -1,4 +1,4 @@
-# Integração › Assinatura KzChat (administrators): the company's A1 certificate, checked by
+# Integração › KzSign (administrators): the company's A1 certificate, checked by
 # kzsign before it is kept (who it belongs to and until when; the file and password are never
 # sent back), the timestamp server and how long a signing link lasts.
 class Api::V1::Accounts::KzSignatureSettingsController < Api::V1::Accounts::BaseController

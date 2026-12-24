@@ -172,7 +172,7 @@ services:
         limits:
           memory: 512M
 
-  # Assinatura KzChat: fills the .docx terms and seals the PDFs with the company's A1
+  # KzSign: fills the .docx terms and seals the PDFs with the company's A1
   # (deploy/kznet/kzsign). Internal only; nothing stored.
   kzsign:
     image: ${KZSIGN_IMAGE:?defina KZSIGN_IMAGE}

@@ -15,7 +15,7 @@ RSpec.describe 'KzChat signatures API', type: :request do
 
   before { create(:inbox_member, user: agent, inbox: conversation.inbox) }
 
-  it 'answers only while the account has the Assinatura KzChat (off when its plan leaves it out)' do
+  it 'answers only while the account has the KzSign (off when its plan leaves it out)' do
     account.disable_features!(:kz_signature)
 
     get "#{url}/status", headers: agent.create_new_auth_token, as: :json
@@ -48,5 +48,41 @@ RSpec.describe 'KzChat signatures API', type: :request do
 
     expect(response.parsed_body).to include('name' => 'Termo SCM', 'status' => 'pending')
     expect(account.kz_signature_requests.last.sent_by).to eq(agent.available_name)
+  end
+
+  describe 'canceling a contract' do
+    let(:admin) { create(:user, account: account, role: :administrator) }
+    let(:other_agent) { create(:user, account: account, role: :agent) }
+    let(:contract) { kz_signature_request(conversation, sent_by_user_id: agent.id) }
+
+    before do
+      ready_kz_signature(account)
+      create(:inbox_member, user: other_agent, inbox: conversation.inbox)
+    end
+
+    it 'lets who sent it cancel with a reason, closing the link and noting it' do
+      post "#{url}/#{contract.id}/cancel", params: { reason: '' }, headers: agent.create_new_auth_token, as: :json
+      expect(response).to have_http_status(:unprocessable_entity)
+
+      post "#{url}/#{contract.id}/cancel", params: { reason: 'Dados errados' }, headers: agent.create_new_auth_token, as: :json
+
+      expect(response.parsed_body).to include('status' => 'canceled', 'cancelable' => false)
+      expect(contract.reload.open?).to be(false)
+      expect(contract.events.last).to include('event' => 'canceled', 'reason' => 'Dados errados', 'by' => agent.available_name)
+      expect(conversation.messages.activity.last.content).to include('Termo SCM', 'Dados errados', 'KzSign')
+      expect(conversation.messages.outgoing).to be_empty
+    end
+
+    it 'refuses other agents and lets administrators cancel, telling the customer when asked' do
+      post "#{url}/#{contract.id}/cancel", params: { reason: 'X' }, headers: other_agent.create_new_auth_token, as: :json
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(contract.reload.status).to eq('pending')
+
+      post "#{url}/#{contract.id}/cancel", params: { reason: 'Cliente desistiu', notify_customer: true },
+                                           headers: admin.create_new_auth_token, as: :json
+
+      expect(contract.reload.status).to eq('canceled')
+      expect(conversation.messages.outgoing.last.content).to include('Termo SCM')
+    end
   end
 end

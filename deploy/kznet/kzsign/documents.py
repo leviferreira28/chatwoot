@@ -1,6 +1,9 @@
 """PDF work of the signatures: a .docx or an HTML page turned into PDF by LibreOffice, the
-audit page joined after the contract, and the result sealed with the company's A1
-certificate (PAdES B-T: CMS signature plus an RFC 3161 timestamp, which Adobe validates)."""
+signatures report joined after the contract (with the KzSign logo and the QR Code of the ITI
+validator), a small note of the signature at the end of the contract when there is room, and
+the result sealed with the company's A1 certificate (PAdES B-T: CMS signature plus an
+RFC 3161 timestamp, which Adobe validates)."""
+import base64
 import hashlib
 import io
 import os
@@ -9,9 +12,16 @@ import tempfile
 import uuid
 from datetime import timezone
 
+import qrcode
+
 from cryptography.hazmat.primitives.serialization import pkcs12
 from cryptography.x509.oid import NameOID
+from pyhanko import stamp
+from pyhanko.pdf_utils import text
+from pyhanko.pdf_utils.font.basic import SimpleFontEngineFactory
 from pyhanko.pdf_utils.incremental_writer import IncrementalPdfFileWriter
+from pyhanko.pdf_utils.writer import copy_into_new_writer
+from pyhanko.pdf_utils.reader import PdfFileReader
 from pyhanko.sign import fields, signers
 from pyhanko.sign.timestamps.requests_client import HTTPTimeStamper
 from pypdf import PdfReader, PdfWriter
@@ -19,6 +29,13 @@ from pypdf import PdfReader, PdfWriter
 CONVERT_TIMEOUT_SECONDS = 120
 TIMESTAMP_TIMEOUT_SECONDS = 20
 SIGNATURE_FIELD = 'KzChat'
+LOGO_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'assets', 'kzsign-logo.png')
+# The report's HTML names these pictures; kzsign puts them in
+LOGO_SOURCE = 'kzsign:logo'
+QR_SOURCE = 'kzsign:qr'
+# The note at the end of the contract: a box this tall above the bottom margin
+NOTE_MARGIN = 36
+NOTE_HEIGHT = 30
 
 
 class DocumentError(Exception):
@@ -45,6 +62,60 @@ def to_pdf(content: bytes, extension: str) -> bytes:
             raise DocumentError('conversion produced no PDF')
         with open(result, 'rb') as file:
             return file.read()
+
+
+def report_pdf(html: str, qr_url: str = '') -> bytes:
+    """The signatures report: its HTML with the logo and the QR Code put in, without the empty
+    pages LibreOffice may leave."""
+    html = html.replace(LOGO_SOURCE, _data_url(_read(LOGO_PATH)))
+    if qr_url:
+        html = html.replace(QR_SOURCE, _data_url(qr_png(qr_url)))
+    return drop_blank_pages(to_pdf(html.encode(), 'html'))
+
+
+def qr_png(url: str) -> bytes:
+    code = qrcode.QRCode(border=1, box_size=8, error_correction=qrcode.constants.ERROR_CORRECT_M)
+    code.add_data(url)
+    output = io.BytesIO()
+    code.make_image().save(output)
+    return output.getvalue()
+
+
+def drop_blank_pages(pdf: bytes) -> bytes:
+    reader = PdfReader(io.BytesIO(pdf))
+    pages = [page for page in reader.pages if page.extract_text().strip() or _has_images(page)]
+    if len(pages) == len(reader.pages) or not pages:
+        return pdf
+    writer = PdfWriter()
+    for page in pages:
+        writer.add_page(page)
+    output = io.BytesIO()
+    writer.write(output)
+    return output.getvalue()
+
+
+def add_note(pdf: bytes, note: str) -> bytes:
+    """A small box with the signature note at the bottom of the last page, only when no text
+    sits there; otherwise the contract stays as it is (the report comes right after it)."""
+    reader = PdfReader(io.BytesIO(pdf))
+    page = reader.pages[-1]
+    box = page.mediabox
+    left, bottom, right = float(box.left), float(box.bottom), float(box.right)
+    top_of_note = bottom + NOTE_MARGIN + NOTE_HEIGHT
+    lowest = _lowest_text(page)
+    if not note or lowest is None or lowest < top_of_note + 12:
+        return pdf
+    writer = copy_into_new_writer(PdfFileReader(io.BytesIO(pdf)))
+    style = stamp.TextStampStyle(
+        stamp_text=note, border_width=1,
+        text_box_style=text.TextBoxStyle(font=SimpleFontEngineFactory('Helvetica', 0.5), font_size=7, leading=9),
+    )
+    width = right - left - 2 * NOTE_MARGIN
+    note_stamp = stamp.TextStamp(writer, style=style, box=_box(width, NOTE_HEIGHT))
+    note_stamp.apply(len(reader.pages) - 1, left + NOTE_MARGIN, bottom + NOTE_MARGIN)
+    output = io.BytesIO()
+    writer.write(output)
+    return output.getvalue()
 
 
 def join(first: bytes, second: bytes) -> bytes:
@@ -102,6 +173,37 @@ def seal(pdf: bytes, pkcs12_data: bytes, password: str, tsa_url: str = '', reaso
     except Exception as error:  # pyHanko raises several kinds (timestamp server, PDF structure)
         raise DocumentError(f'sealing failed: {type(error).__name__}: {str(error)[:200]}') from error
     return output.getvalue()
+
+
+def _lowest_text(page):
+    """The height of the lowest text on the page, in PDF units (None on a page without text)."""
+    heights = []
+
+    def visit(content, cm, tm, _font, _size):
+        if content.strip():
+            heights.append(tm[4] * cm[1] + tm[5] * cm[3] + cm[5])
+
+    page.extract_text(visitor_text=visit)
+    return min(heights) if heights else None
+
+
+def _has_images(page) -> bool:
+    resources = page.get('/Resources') or {}
+    return bool(resources.get('/XObject'))
+
+
+def _box(width, height):
+    from pyhanko.pdf_utils.layout import BoxConstraints
+    return BoxConstraints(width=width, height=height)
+
+
+def _read(path):
+    with open(path, 'rb') as file:
+        return file.read()
+
+
+def _data_url(png: bytes) -> str:
+    return 'data:image/png;base64,' + base64.b64encode(png).decode()
 
 
 def _common_name(name) -> str:

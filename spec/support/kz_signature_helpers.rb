@@ -1,4 +1,4 @@
-# Setup shared by the Assinatura KzChat specs: an account with the module, a certificate
+# Setup shared by the KzSign specs: an account with the module, a certificate
 # that kzsign accepted, a conversation with a WhatsApp contact and a contract to sign.
 module KzSignatureHelpers
   def ready_kz_signature(account)
@@ -12,7 +12,7 @@ module KzSignatureHelpers
   def kz_signature_request(conversation, attributes = {})
     request = KzSignatureRequest.new({ account: conversation.account, conversation: conversation, contact: conversation.contact,
                                        name: 'Termo SCM', signer_name: 'Maria Silva', signer_phone: '+5575999990000',
-                                       options: { 'otp' => true }, original_sha256: 'abc', expires_at: 7.days.from_now }.merge(attributes))
+                                       options: { 'whatsapp_code' => true }, original_sha256: 'abc', expires_at: 7.days.from_now }.merge(attributes))
     request.original_pdf.attach(io: StringIO.new('%PDF-1.4 original'), filename: 'termo.pdf', content_type: 'application/pdf')
     request.save!
     request

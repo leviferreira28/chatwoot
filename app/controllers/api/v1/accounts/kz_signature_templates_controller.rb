@@ -1,4 +1,4 @@
-# The contract models of the Assinatura KzChat (administrators): a .docx with {{variables}},
+# The contract models of the KzSign (administrators): a .docx with {{variables}},
 # read by kzsign when uploaded, its fixed values and what the customer goes through to sign.
 class Api::V1::Accounts::KzSignatureTemplatesController < Api::V1::Accounts::BaseController
   include KzSignatureFeature

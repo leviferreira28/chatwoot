@@ -65,6 +65,7 @@ class Zapsign::SendContractService
     ZapsignDocument.create!(
       account: conversation.account, conversation: conversation, contact: conversation.contact, doc_token: document['token'],
       template_token: pdf ? PDF_SOURCE : template_token, name: template_name, answers: answers, sent_by: sent_by,
+      sent_by_user_id: (message_sender.id if message_sender.is_a?(User)),
       sign_url: signer['sign_url'].presence || "https://app.zapsign.com.br/verificar/#{signer['token']}"
     )
   end

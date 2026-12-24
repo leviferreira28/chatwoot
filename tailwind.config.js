@@ -32,6 +32,8 @@ const tailwindConfig = {
     './app/javascript/portal/**/*.vue',
     './app/javascript/shared/**/*.vue',
     './app/javascript/survey/**/*.vue',
+    './app/javascript/signature/**/*.vue',
+    './app/javascript/signature/**/*.js',
     './app/javascript/dashboard/components-next/**/*.vue',
     './app/javascript/dashboard/helper/**/*.js',
     './app/javascript/dashboard/composables/**/*.js',
@@ -60,11 +62,21 @@ const tailwindConfig = {
           busy: colors.n.amber[10],
           offline: colors.n.slate[10],
         },
+        // KzSign, the signing page (/assinar): the green of its logo, a lighter one for dark mode
+        kzsign: {
+          DEFAULT: '#025F01',
+          dark: '#3FA03E',
+          soft: 'rgb(2 95 1 / 0.08)',
+        },
       },
       fontFamily: {
         sans: defaultSansFonts,
         inter: ['Inter', ...defaultSansFonts],
         interDisplay: ['InterDisplay', ...defaultSansFonts],
+        // The typed signature on the KzSign page (app/javascript/signature/fonts)
+        'kzsign-dancing': ['KzSign Dancing', 'cursive'],
+        'kzsign-vibes': ['KzSign Vibes', 'cursive'],
+        'kzsign-caveat': ['KzSign Caveat', 'cursive'],
       },
       fontWeight: {
         420: '420',

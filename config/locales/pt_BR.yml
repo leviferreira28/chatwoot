@@ -1335,19 +1335,22 @@ pt_BR:
       ai_failed: 'A IA não respondeu: %{error}'
       ai_format: 'A IA respondeu fora do formato; tente de novo'
   kz_signature:
-    audit_label: Assinatura KzChat
-    link_message: "%{name}, segue o contrato *%{contract}* para sua assinatura:\n%{link}\n\nAbra o link, leia o contrato e assine na própria tela. O link vale por %{days} dias. 😊"
+    audit_label: KzSign
+    link_message: "%{name}, segue o contrato *%{contract}* para sua assinatura:\n%{link}\n\nAbra o link, leia o contrato e assine na própria tela pelo KzSign. O link vale por %{days} dias. 😊"
     otp_message: "Seu código para assinar o contrato *%{contract}* é: *%{code}*\n\nEle vale por 10 minutos. Não compartilhe este código com ninguém, nem com nossa equipe."
     otp_hidden: "Código de verificação da assinatura enviado (oculto para a equipe)."
     signed_message: "Pronto! Segue o seu contrato *%{contract}* assinado. Guarde este arquivo. 😊"
-    seal_reason: "Assinatura eletrônica de %{name} (Assinatura KzChat)"
+    canceled_message: "O contrato *%{contract}* que enviamos para assinatura foi cancelado e o link não vale mais. Se for o caso, enviaremos um novo. 😊"
+    contract_note: "Assinado eletronicamente por %{name} em %{at} (UTC-03:00) pelo KzSign. Confira o Relatório de Assinaturas na página seguinte."
+    seal_reason: "Assinatura eletrônica de %{name} (KzSign)"
     notes:
-      sent: "Contrato \"%{contract}\" enviado para assinatura por %{by} (Assinatura KzChat)"
-      signed: "Contrato \"%{contract}\" assinado pelo cliente (Assinatura KzChat). PDF lacrado com o certificado da empresa; código do documento: %{hash}"
-      refused: "Contrato \"%{contract}\" recusado pelo cliente (Assinatura KzChat). Motivo: %{reason}"
-      failed: "Contrato \"%{contract}\" foi assinado, mas não foi possível lacrar o PDF (Assinatura KzChat). Confira o serviço kzsign e o certificado."
+      sent: "Contrato \"%{contract}\" enviado para assinatura por %{by} (KzSign)"
+      signed: "Contrato \"%{contract}\" assinado pelo cliente (KzSign). PDF lacrado com o certificado da empresa; código do documento: %{hash}"
+      refused: "Contrato \"%{contract}\" recusado pelo cliente (KzSign). Motivo: %{reason}"
+      failed: "Contrato \"%{contract}\" foi assinado, mas não foi possível lacrar o PDF (KzSign). Confira o serviço kzsign e o certificado."
+      canceled: "Contrato \"%{contract}\" cancelado por %{by} (%{provider}). Motivo: %{reason}"
     errors:
-      not_ready: "Configure o certificado A1 em Configuração › Integração › Assinatura KzChat."
+      not_ready: "Configure o certificado A1 em Configuração › Integração › KzSign."
       no_signer: "O contato precisa ter nome e WhatsApp para assinar."
       service: "O serviço de documentos não respondeu: %{error}"
       certificate: "Certificado não aceito: %{error}. Confira o arquivo .pfx e a senha."
@@ -1357,6 +1360,13 @@ pt_BR:
       otp_first: "Confirme o código enviado no seu WhatsApp antes de assinar."
       consent: "Marque que leu e concorda com o contrato."
       signature: "Faça sua assinatura na tela ou digite seu nome completo."
+      location: "Ative a localização para assinar."
+      no_email: "O contato não tem e-mail cadastrado. Cadastre o e-mail ou desligue o código por e-mail neste envio."
+      cancel_denied: "Só quem enviou o contrato ou um administrador pode cancelar, e só enquanto ele aguarda assinatura."
+      cancel_reason: "Informe o motivo do cancelamento."
+      options:
+        code: "Ligue pelo menos um código de confirmação (WhatsApp ou e-mail)."
+        signature_kind: "Ligue pelo menos uma forma de assinar (desenhar ou digitar)."
     otp_errors:
       limit: "Limite de códigos atingido para este contrato. Fale com nossa equipe pelo WhatsApp."
       wait: "Aguarde um minuto para pedir um novo código."
@@ -1364,26 +1374,44 @@ pt_BR:
       expired: "Este código expirou. Peça um novo."
       attempts: "Muitas tentativas. Peça um novo código."
       wrong: "Código incorreto. Confira e tente de novo."
+      no_email: "Não há e-mail para enviar o código. Fale com nossa equipe pelo WhatsApp."
+      email_unavailable: "O envio por e-mail não está disponível agora. Fale com nossa equipe pelo WhatsApp."
+    email:
+      subject: "%{code} é seu código para assinar com a %{company}"
+      intro: "Use o código abaixo para confirmar a assinatura do contrato \"%{contract}\" da %{company} pelo KzSign."
+      expires: "O código vale por %{minutes} minutos."
+      warning: "Não compartilhe este código com ninguém, nem com nossa equipe. Se você não pediu este código, ignore este e-mail."
     audit:
-      title: "Página de auditoria – Assinatura eletrônica"
+      title: Relatório de Assinaturas
+      time_zone: "Datas e horários em UTC-03:00 (America/Bahia)"
+      generated_at: "Gerado em %{at}"
+      signatures: Assinaturas
+      count: "%{count} de %{count} assinatura"
+      status: Status
+      signed_status: Assinado
       document: Documento
       protocol: Protocolo
-      original_hash: "SHA-256 do documento antes da assinatura"
-      signer: Signatário
+      created_at: Data da criação
       document_number: CPF/CNPJ
-      whatsapp: WhatsApp que recebeu o código
-      sent_by: Enviado por
-      signed_at: Assinado em
-      steps: Registro de eventos
-      when: Data e hora
-      what: Evento
-      device: Dispositivo
+      original_hash: "Hash do documento original (SHA-256)"
+      access_code: Código de acesso
+      signed_badge: Assinado
+      via: via KzSign
+      signed_at: "Data e hora da assinatura: %{at}"
       signature: Assinatura
-      typed: "Assinado digitando o nome: %{name}"
-      seal: Lacre digital
-      seal_text: "Este documento foi lacrado digitalmente com o certificado %{subject}, emitido por %{issuer}, com carimbo do tempo. Qualquer alteração posterior invalida o lacre, o que pode ser conferido em leitores de PDF como o Adobe Acrobat."
-      seal_text_no_timestamp: "Este documento foi lacrado digitalmente com o certificado %{subject}, emitido por %{issuer}. Qualquer alteração posterior invalida o lacre, o que pode ser conferido em leitores de PDF como o Adobe Acrobat."
-      legal: "Assinatura eletrônica realizada na plataforma KzChat, com identificação do signatário por código enviado ao seu WhatsApp e registro de data, hora, IP e dispositivo de cada etapa, nos termos do art. 10, § 2º, da MP nº 2.200-2/2001."
+      typed: "Assinatura digitada: %{name}"
+      drawn: Assinatura desenhada na tela
+      authentication: Pontos de autenticação
+      whatsapp_confirmed: "WhatsApp confirmado por código: %{phone}"
+      email_confirmed: "E-mail confirmado por código: %{email}"
+      location: "Localização aproximada: %{latitude}, %{longitude} (precisão de %{accuracy} m)"
+      device: "Dispositivo: %{device}"
+      history: Histórico
+      by: "por %{name}"
+      seal: LACRE DIGITAL ICP-BRASIL
+      seal_text: "Documento lacrado digitalmente com o certificado %{subject}, emitido por %{issuer}, com carimbo do tempo. Qualquer alteração posterior invalida o lacre. Para conferir, leia o QR Code em validar.iti.gov.br e informe o código de acesso, ou abra o PDF no Adobe Acrobat."
+      seal_text_no_timestamp: "Documento lacrado digitalmente com o certificado %{subject}, emitido por %{issuer}. Qualquer alteração posterior invalida o lacre. Para conferir, leia o QR Code em validar.iti.gov.br e informe o código de acesso, ou abra o PDF no Adobe Acrobat."
+      legal: "Assinatura eletrônica realizada no KzSign, com identificação do signatário por código de confirmação e registro de data, hora, IP, dispositivo e, quando exigida, localização de cada etapa, nos termos do art. 10, § 2º, da MP nº 2.200-2/2001."
       events:
         created: Contrato enviado para assinatura
         opened: Link aberto pelo signatário
@@ -1395,6 +1423,10 @@ pt_BR:
         refused: Contrato recusado
         sealed: Documento lacrado
         failed: Falha ao lacrar
+        email_otp_sent: Código enviado ao e-mail
+        email_otp_verified: Código do e-mail confirmado
+        email_otp_failed: Código do e-mail incorreto
+        canceled: Contrato cancelado
   zapsign:
     errors:
       pdf: "Envie um arquivo PDF de até 10 MB."

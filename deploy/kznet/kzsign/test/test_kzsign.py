@@ -90,6 +90,36 @@ def blank_pdf():
     return output.getvalue()
 
 
+def pdf_with_pages(count):
+    writer = PdfWriter()
+    for _ in range(count):
+        writer.add_blank_page(width=595, height=842)
+    output = io.BytesIO()
+    writer.write(output)
+    return output.getvalue()
+
+
+def text_pdf(words, height=700):
+    """One page with the words written at that height (Helvetica, no other resources)."""
+    from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+    writer = PdfWriter()
+    page = writer.add_blank_page(width=595, height=842)
+    font = DictionaryObject({NameObject('/Type'): NameObject('/Font'), NameObject('/Subtype'): NameObject('/Type1'),
+                             NameObject('/BaseFont'): NameObject('/Helvetica')})
+    page[NameObject('/Resources')] = DictionaryObject(
+        {NameObject('/Font'): DictionaryObject({NameObject('/F1'): writer._add_object(font)})})
+    stream = DecodedStreamObject()
+    stream.set_data(f'BT /F1 12 Tf 72 {height} Td ({words}) Tj ET'.encode('latin-1'))
+    page[NameObject('/Contents')] = writer._add_object(stream)
+    output = io.BytesIO()
+    writer.write(output)
+    return output.getvalue()
+
+
+def join_pdfs(*parts):
+    return documents.join(parts[0], parts[1]) if len(parts) == 2 else parts[0]
+
+
 class DocxTest(unittest.TestCase):
     def test_fills_variables_split_over_runs_and_lists_them(self):
         docx = make_docx([['Cliente: {{nome_', 'cliente}} CPF {', '{cpf_cnpj_cliente}}'], ['Sem variável'], ['{{ dia_vencimento }}']])
@@ -128,6 +158,25 @@ class SealTest(unittest.TestCase):
             documents.seal(blank_pdf(), make_certificate(), 'errada')
 
 
+class ReportPartsTest(unittest.TestCase):
+    def test_drops_empty_pages_and_keeps_the_others(self):
+        two_blank = pdf_with_pages(2)
+
+        self.assertEqual(documents.page_count(documents.drop_blank_pages(two_blank)), 2)
+        self.assertEqual(documents.page_count(documents.drop_blank_pages(join_pdfs(text_pdf('Relatório'), two_blank))), 1)
+
+    def test_makes_a_qr_code_picture(self):
+        self.assertTrue(documents.qr_png('https://kzchat.example/verify/abc').startswith(b'\x89PNG'))
+
+    def test_adds_the_note_only_where_the_last_page_has_room(self):
+        roomy = text_pdf('Fim do contrato', height=700)
+        full = text_pdf('Rodapé', height=40)
+
+        noted = documents.add_note(roomy, 'Assinado eletronicamente por MARIA via KzSign')
+        self.assertIn('MARIA', PdfReader(io.BytesIO(noted)).pages[-1].extract_text())
+        self.assertEqual(documents.add_note(full, 'Assinado eletronicamente por MARIA'), full)
+
+
 @unittest.skipUnless(shutil.which('soffice'), 'LibreOffice not installed')
 class ConversionTest(unittest.TestCase):
     def test_renders_a_filled_docx_and_finalizes_with_the_audit_page(self):
@@ -138,6 +187,14 @@ class ConversionTest(unittest.TestCase):
         self.assertEqual(documents.page_count(rendered), 1)
         self.assertEqual(documents.page_count(joined), 2)
         self.assertIn('Maria', PdfReader(io.BytesIO(rendered)).pages[0].extract_text())
+
+    def test_puts_the_logo_and_the_qr_code_in_the_report(self):
+        html = '<html><body><p>Relatório</p><img src="kzsign:logo" width="100"><img src="kzsign:qr" width="80"></body></html>'
+        report = documents.report_pdf(html, 'https://kzchat.example/verify/abc')
+        page = PdfReader(io.BytesIO(report)).pages[0]
+
+        self.assertEqual(documents.page_count(report), 1)
+        self.assertEqual(len(page.images), 2)
 
 
 class HttpTest(unittest.TestCase):

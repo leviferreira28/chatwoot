@@ -19,10 +19,11 @@ class KzSignature::Client
     request('/certificate', pkcs12: encode(pkcs12), password: password)
   end
 
-  # The contract with the audit page after it, sealed with the certificate: [pdf, sha256]
-  def finalize(pdf:, audit_html:, setting:, reason:, timestamp: true)
-    body = { pdf: encode(pdf), audit_html: audit_html, pkcs12: setting.certificate, password: setting.certificate_password,
-             tsa_url: timestamp ? setting.timestamp_url : '', reason: reason }
+  # The contract (with the signature note at its end, when there is room) and the signatures
+  # report after it, with the QR Code of qr_url, sealed with the certificate: [pdf, sha256]
+  def finalize(pdf:, audit_html:, setting:, reason:, timestamp: true, qr_url: '', note: '')
+    body = { pdf: encode(pdf), audit_html: audit_html, qr_url: qr_url, note: note, pkcs12: setting.certificate,
+             password: setting.certificate_password, tsa_url: timestamp ? setting.timestamp_url : '', reason: reason }
     result = request('/finalize', body)
     [decode(result['pdf']), result['sha256']]
   end

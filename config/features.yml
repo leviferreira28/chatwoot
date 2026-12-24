@@ -334,7 +334,7 @@
   enabled: true
   column: feature_flags_ext_1
 - name: kz_signature
-  display_name: Assinatura KzChat
+  display_name: KzSign
   # On by default like an account without a plan; a plan that doesn't include it turns it off
   enabled: true
   column: feature_flags_ext_1

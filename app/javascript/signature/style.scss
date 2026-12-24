@@ -3,6 +3,25 @@
 @import 'tailwindcss/utilities';
 @import 'dashboard/assets/scss/next-colors';
 
+// The handwriting fonts of the typed signature (fonts/README.md)
+@font-face {
+  font-family: 'KzSign Dancing';
+  src: url('./fonts/dancing-script-latin-500-normal.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KzSign Vibes';
+  src: url('./fonts/great-vibes-latin-400-normal.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'KzSign Caveat';
+  src: url('./fonts/caveat-latin-500-normal.woff2') format('woff2');
+  font-display: swap;
+}
+
 html,
 body {
   font-family:

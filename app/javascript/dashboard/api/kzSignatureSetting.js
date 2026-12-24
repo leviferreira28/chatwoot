@@ -1,7 +1,7 @@
 /* global axios */
 import ApiClient from './ApiClient';
 
-// Integração › Assinatura KzChat: the A1 certificate, timestamp server and link validity
+// Integração › KzSign: the A1 certificate, timestamp server and link validity
 class KzSignatureSettingAPI extends ApiClient {
   constructor() {
     super('kz_signature_setting', { accountScoped: true });

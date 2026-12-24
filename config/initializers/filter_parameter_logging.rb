@@ -30,9 +30,10 @@ Rails.application.config.filter_parameters += [
   # ...the ZapSign webhook: who signed (name, e-mail, IP, location) and the links that open
   # the contract and the signature
   /\A(signers|signer_who_signed|signed_file|original_file|sign_url|email|ip|geo_latitude|geo_longitude)\z/i,
-  # ...and the Assinatura KzChat page: the drawn or typed signature, the code, where the
-  # customer was and why they refused
-  /\A(signature|typed_name|code|location|reason)\z/i,
+  # ...and the KzSign page: the drawn or typed signature, the code, where the
+  # customer was and why they refused (or a contract was canceled), and the access code of the
+  # signed PDF's QR Code
+  /\A(signature|typed_name|code|location|reason|_secretCode)\z/i,
   # the phone system (VoIP) events: caller and connected line, number and name
   /\A(caller_?id_?(num|name)|connected_?line_?(num|name))\z/i
 ]

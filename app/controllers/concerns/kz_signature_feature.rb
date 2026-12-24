@@ -1,4 +1,4 @@
-# The Assinatura KzChat screens and endpoints answer only in accounts whose plan includes it
+# The KzSign screens and endpoints answer only in accounts whose plan includes it
 # (Super Admin › Contas › Plano)
 module KzSignatureFeature
   extend ActiveSupport::Concern

@@ -5,10 +5,11 @@ import { useAlert } from 'dashboard/composables';
 import KzSignatureTemplatesAPI from 'dashboard/api/kzSignatureTemplates';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
+import KzSignatureOptions from 'dashboard/components-next/zapsign/KzSignatureOptions.vue';
 
-// The contract models of the Assinatura KzChat: add one (name + .docx), and for each its
-// fixed values (picked from the variables the .docx has), whether the customer confirms a
-// code on WhatsApp, whether it is in use, replacing the file or removing it.
+// The contract models of the KzSign: add one (name + .docx), and for each its
+// fixed values (picked from the variables the .docx has), what the customer goes through to
+// sign (codes, location, ways to sign), whether it is in use, replacing the file or removing it.
 const { t } = useI18n();
 
 const templates = ref([]);
@@ -20,7 +21,9 @@ const fileInput = ref(null);
 const pickedVariable = ref({});
 
 const errorOf = error =>
-  error?.response?.data?.error || t('KZ_SIGNATURE.TEMPLATES.ERROR');
+  error?.response?.data?.error ||
+  error?.response?.data?.message ||
+  t('KZ_SIGNATURE.TEMPLATES.ERROR');
 
 const load = async () => {
   const { data } = await KzSignatureTemplatesAPI.get();
@@ -136,16 +139,16 @@ onMounted(load);
       </div>
 
       <template v-if="openId === template.id">
-        <label class="flex items-center gap-2 text-label-small text-n-slate-12">
-          <Switch
-            :model-value="template.options.otp"
+        <div class="flex flex-col gap-2 p-3 rounded-lg bg-n-alpha-2">
+          <span class="text-label text-n-slate-12">
+            {{ $t('KZ_SIGNATURE.OPTIONS.TITLE') }}
+          </span>
+          <KzSignatureOptions
+            :model-value="template.options"
             :disabled="isSaving"
-            @update:model-value="
-              save(template, { options: { ...template.options, otp: $event } })
-            "
+            @update:model-value="save(template, { options: $event })"
           />
-          {{ $t('KZ_SIGNATURE.TEMPLATES.OTP') }}
-        </label>
+        </div>
 
         <span class="text-label-small text-n-slate-11">
           {{ $t('KZ_SIGNATURE.TEMPLATES.FIXED') }}

@@ -15,6 +15,22 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KZSIGN_MOBILE_FIX": {
+        "TITLE": "Signing from the phone works",
+        "TEXT": "On the signing page, the drawing box did not respond to the finger on phones: part of the page styling was not generated, so the screen scrolled instead of drawing. Fixed together with the new page."
+      },
+      "KZSIGN_CANCEL": {
+        "TITLE": "Cancel a sent contract",
+        "TEXT": "In the conversation Contracts tab, who sent the contract and administrators can cancel a contract still waiting for the signature, with the reason. The link stops working at once (at ZapSign the document is deleted), a note stays in the conversation and, if you want, the customer is told on WhatsApp."
+      },
+      "KZSIGN_REPORT": {
+        "TITLE": "Signatures Report with QR Code",
+        "TEXT": "The signed PDF now ends with a one-page Signatures Report with the KzSign logo: document details, the signer card with the signature, authentication points, history and the ICP-Brasil seal. The QR Code opens the government validator (validar.iti.gov.br), which checks the PDF with the access code printed beside it. When there is room, the end of the contract gets a signature note. The blank page that appeared before the report was removed."
+      },
+      "KZSIGN_PAGE": {
+        "TITLE": "KzSign: new signing page and configurable steps",
+        "TEXT": "KzChat Signature is now called KzSign. The customer page was rebuilt for the phone, with the KzSign logo and green and dark mode: read the contract, confirm the details, sign (drawing or typing the name in handwriting) and confirm the code at the end. In Setup › Integration › KzSign, each model picks the steps: code by WhatsApp and/or e-mail, required location (with a button to turn it on and the phone steps) and the ways to sign. When sending, you can adjust them for that contract only."
+      },
       "REAL_VISITOR_IP": {
         "TITLE": "Real visitor IP in the records",
         "TEXT": "KzChat recorded the address of Cloudflare, which sits in front of the system, instead of the visitor IP. The real IP now shows in the KzChat Signature report and in access logs, and abuse limits now count each person separately."

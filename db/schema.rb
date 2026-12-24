@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_24_003451) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_24_123550) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1949,11 +1949,20 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_24_003451) do
     t.datetime "signed_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "signer_email"
+    t.string "email_otp_digest"
+    t.datetime "email_otp_sent_at"
+    t.integer "email_otp_sends", default: 0, null: false
+    t.integer "email_otp_attempts", default: 0, null: false
+    t.datetime "email_otp_verified_at"
+    t.bigint "sent_by_user_id"
+    t.string "verify_token"
     t.index ["account_id", "status"], name: "index_kz_signature_requests_on_account_id_and_status"
     t.index ["contact_id"], name: "index_kz_signature_requests_on_contact_id"
     t.index ["conversation_id"], name: "index_kz_signature_requests_on_conversation_id"
     t.index ["kz_signature_template_id"], name: "index_kz_signature_requests_on_kz_signature_template_id"
     t.index ["token"], name: "index_kz_signature_requests_on_token", unique: true
+    t.index ["verify_token"], name: "index_kz_signature_requests_on_verify_token", unique: true
   end
 
   create_table "kz_signature_settings", force: :cascade do |t|
@@ -2651,6 +2660,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_24_003451) do
     t.datetime "signed_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "sent_by_user_id"
     t.index ["account_id", "doc_token"], name: "index_zapsign_documents_on_account_id_and_doc_token", unique: true
     t.index ["contact_id"], name: "index_zapsign_documents_on_contact_id"
     t.index ["conversation_id"], name: "index_zapsign_documents_on_conversation_id"

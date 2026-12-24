@@ -12,7 +12,8 @@ RSpec.describe 'Public KzChat signature API', type: :request do
   it 'shows the contract and its PDF to whoever has the link token, noting the first visit' do
     get url, headers: headers, as: :json
 
-    expect(response.parsed_body).to include('name' => 'Termo SCM', 'status' => 'pending', 'otp_required' => true, 'phone_end' => '0000')
+    expect(response.parsed_body).to include('name' => 'Termo SCM', 'status' => 'pending', 'location_required' => false,
+                                            'codes' => [include('channel' => 'whatsapp', 'to' => '0000', 'done' => false)])
     expect(contract.reload.events.pluck('event')).to eq(['opened'])
 
     get "#{url}/document", headers: headers
@@ -38,13 +39,33 @@ RSpec.describe 'Public KzChat signature API', type: :request do
     expect(contract.events.pluck('event')).to eq(%w[consent signed])
   end
 
-  it 'takes a typed name instead of a drawing when the model has no code' do
-    contract.update!(options: { 'otp' => false })
+  it 'takes a typed name with its picture when the model allows typing' do
+    contract.update!(otp_verified_at: Time.current, options: { 'whatsapp_code' => true, 'draw' => false, 'type' => true })
 
-    post "#{url}/sign", params: { accepted: true, typed_name: 'Maria Silva' }, headers: headers, as: :json
+    post "#{url}/sign", params: { accepted: true, signature: png }, headers: headers, as: :json
+    expect(response).to have_http_status(:unprocessable_entity)
 
+    post "#{url}/sign", params: { accepted: true, typed_name: 'Maria Silva', signature: png }, headers: headers, as: :json
     expect(response.parsed_body['status']).to eq('signing')
     expect(contract.reload.events.last).to include('event' => 'signed', 'typed_name' => 'Maria Silva')
+    expect(contract.signature_image).to be_attached
+  end
+
+  it 'requires the location when the model asks for it' do
+    contract.update!(otp_verified_at: Time.current, options: { 'whatsapp_code' => true, 'location' => true })
+
+    post "#{url}/sign", params: { accepted: true, signature: png }, headers: headers, as: :json
+    expect(response.parsed_body['error']).to eq(I18n.t('kz_signature.errors.location'))
+
+    location = { latitude: -11.664791, longitude: -38.994915, accuracy: 18.4 }
+    post "#{url}/sign", params: { accepted: true, signature: png, location: location }, headers: headers, as: :json
+    expect(contract.reload.events.last['location']).to eq('latitude' => -11.66479, 'longitude' => -38.99492, 'accuracy' => 18)
+  end
+
+  it 'sends and checks only the code channels the contract asks for' do
+    post "#{url}/otp", params: { channel: 'email' }, headers: headers, as: :json
+
+    expect(response).to have_http_status(:bad_request)
   end
 
   it 'lets the customer refuse, telling the team, and closes the link' do

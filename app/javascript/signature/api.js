@@ -14,8 +14,9 @@ export default {
   documentHeaders: { 'X-Signature-Token': token },
   documentUrl: '/public/api/v1/kz_signature/document',
   show: () => client.get(''),
-  sendCode: () => client.post('/otp'),
-  verifyCode: code => client.post('/verify', { code }),
+  // channel: whatsapp or email
+  sendCode: channel => client.post('/otp', { channel }),
+  verifyCode: (channel, code) => client.post('/verify', { channel, code }),
   sign: payload => client.post('/sign', payload),
   refuse: reason => client.post('/refuse', { reason }),
   // The PDF as a file the browser can open (a link can't carry the header)

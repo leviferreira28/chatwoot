@@ -1,7 +1,7 @@
 /* global axios */
 import ApiClient from './ApiClient';
 
-// The contract models of the Assinatura KzChat (.docx with {{variables}})
+// The contract models of the KzSign (.docx with {{variables}})
 class KzSignatureTemplatesAPI extends ApiClient {
   constructor() {
     super('kz_signature_templates', { accountScoped: true });

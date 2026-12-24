@@ -1,5 +1,5 @@
-# The customer's side of the Assinatura KzChat (the page /assinar#<token>): the contract, the
-# code sent to their WhatsApp, the signature and the refusal. The token is the only key and
+# The customer's side of the KzSign (the page /assinar#<token>): the contract, the
+# codes sent to their WhatsApp and/or e-mail, the signature and the refusal. The token is the only key and
 # comes in the X-Signature-Token header, so it never shows in a URL or a log; each step goes
 # to the contract's audit trail with its time, IP and device.
 class Public::Api::V1::KzSignaturesController < PublicController
@@ -21,14 +21,14 @@ class Public::Api::V1::KzSignaturesController < PublicController
   end
 
   def otp
-    KzSignature::Otp.new(@signature_request).deliver!(request)
+    otp_service.deliver!(request)
     render json: present
   rescue KzSignature::Otp::Error => e
     render json: { error: e.message, code: e.code }, status: :unprocessable_entity
   end
 
   def verify
-    KzSignature::Otp.new(@signature_request).verify!(params[:code], request)
+    otp_service.verify!(params[:code], request)
     render json: present
   rescue KzSignature::Otp::Error => e
     render json: { error: e.message, code: e.code }, status: :unprocessable_entity
@@ -58,6 +58,14 @@ class Public::Api::V1::KzSignaturesController < PublicController
     @signature_request.update!(status: 'expired') if @signature_request.status == 'pending' && @signature_request.expires_at.past?
   end
 
+  # The channel asked for, one of those the contract requires
+  def otp_service
+    channel = params[:channel].presence || 'whatsapp'
+    raise ActionController::BadRequest, 'channel' unless @signature_request.code_channels.include?(channel)
+
+    KzSignature::Otp.new(@signature_request, channel)
+  end
+
   def ensure_open
     render json: { error: I18n.t('kz_signature.errors.closed') }, status: :unprocessable_entity unless @signature_request.open?
   end
@@ -67,9 +75,20 @@ class Public::Api::V1::KzSignaturesController < PublicController
   end
 
   def sign_error
-    return I18n.t('kz_signature.errors.otp_first') unless @signature_request.otp_done?
+    return I18n.t('kz_signature.errors.otp_first') unless @signature_request.codes_done?
     return I18n.t('kz_signature.errors.consent') unless ActiveModel::Type::Boolean.new.cast(params[:accepted])
-    return I18n.t('kz_signature.errors.signature') if typed_name.blank? && signature_png.nil?
+    return I18n.t('kz_signature.errors.signature') if signature_kind.nil?
+    return I18n.t('kz_signature.errors.location') if @signature_request.location_required? && location.nil?
+
+    nil
+  end
+
+  # The drawing or the typed name, whichever the contract allows (a typed name comes with its
+  # picture in the chosen handwriting font)
+  def signature_kind
+    settings = @signature_request.settings
+    return 'type' if settings['type'] && typed_name.present?
+    return 'draw' if settings['draw'] && signature_png
 
     nil
   end
@@ -87,19 +106,20 @@ class Public::Api::V1::KzSignaturesController < PublicController
   end
 
   def store_signature
+    typed = signature_kind == 'type'
     @signature_request.signature_image.attach(io: StringIO.new(signature_png), filename: 'assinatura.png', content_type: 'image/png') if signature_png
     @signature_request.record_event!('consent', request)
     @signature_request.update!(status: 'signing', signed_at: Time.current)
-    @signature_request.record_event!('signed', request, { 'typed_name' => typed_name.presence, 'location' => location }.compact)
+    @signature_request.record_event!('signed', request, { 'typed_name' => (typed_name if typed), 'location' => location }.compact)
   end
 
-  # Where the customer was, only if they allowed the browser to tell
+  # Where the customer was, when the browser told it (required when the contract asks for it)
   def location
-    lat = params.dig(:location, :latitude)
-    lng = params.dig(:location, :longitude)
-    return if lat.blank? || lng.blank?
+    lat = Float(params.dig(:location, :latitude), exception: false)
+    lng = Float(params.dig(:location, :longitude), exception: false)
+    return if lat.nil? || lng.nil? || lat.abs > 90 || lng.abs > 180
 
-    { 'latitude' => lat.to_f.round(5), 'longitude' => lng.to_f.round(5), 'accuracy' => params.dig(:location, :accuracy).to_f.round }
+    { 'latitude' => lat.round(5), 'longitude' => lng.round(5), 'accuracy' => params.dig(:location, :accuracy).to_f.round }
   end
 
   def note(content)
@@ -111,8 +131,21 @@ class Public::Api::V1::KzSignaturesController < PublicController
     contract = @signature_request
     {
       name: contract.name, company: contract.account.name, signer_name: contract.signer_name, status: contract.status,
-      expires_at: contract.expires_at, otp_required: contract.otp_required?, otp_done: contract.otp_done?,
-      otp_sent_at: contract.otp_sent_at, phone_end: contract.signer_phone.to_s.gsub(/\D/, '').last(4), signed_sha256: contract.signed_sha256
+      expires_at: contract.expires_at, signed_sha256: contract.signed_sha256, codes: contract.code_channels.map { |channel| code_state(channel) },
+      location_required: contract.location_required?, draw: contract.settings['draw'], type: contract.settings['type']
     }
+  end
+
+  # Where each code goes, shown only in part
+  def code_state(channel)
+    contract = @signature_request
+    to = channel == 'email' ? masked_email(contract.signer_email) : contract.signer_phone.to_s.gsub(/\D/, '').last(4)
+    { channel: channel, to: to, done: contract.code_done?(channel),
+      sent_at: contract.public_send(KzSignature::Otp.column(channel, :sent_at)) }
+  end
+
+  def masked_email(email)
+    user, domain = email.to_s.split('@', 2)
+    "#{user.to_s.first(2)}***@#{domain}"
   end
 end

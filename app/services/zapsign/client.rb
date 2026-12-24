@@ -1,6 +1,6 @@
 # The ZapSign API (https://docs.zapsign.com.br) with the account's ZapSign key (Configuração ›
 # Integração › ZapSign; production, or the sandbox base URL): the dynamic models (Modelos), a
-# document created from one, its details and the webhook that follows it.
+# document created from one, its details, its deletion and the webhook that follows it.
 class Zapsign::Client
   TIMEOUT_SECONDS = 20
   MAX_TEMPLATE_PAGES = 5
@@ -38,6 +38,11 @@ class Zapsign::Client
 
   def document(token)
     request(:get, "/docs/#{token}/")
+  end
+
+  # Soft delete at ZapSign: the document leaves the account's list and its link stops working
+  def delete_document(token)
+    request(:delete, "/docs/#{token}/")
   end
 
   # Sends this document's events (signed, refused, deleted) to KzChat, with the header that proves them

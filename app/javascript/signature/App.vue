@@ -1,65 +1,69 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
-import Button from 'dashboard/components-next/button/Button.vue';
 import api from './api';
+import { POLL_MS, STEPS } from './constants';
+import logo from './assets/kzsign-logo.png';
+import logoWhite from './assets/kzsign-logo-white.png';
 import DocumentViewer from './components/DocumentViewer.vue';
-import SignaturePad from './components/SignaturePad.vue';
+import LocationBlock from './components/LocationBlock.vue';
+import SignatureInput from './components/SignatureInput.vue';
+import CodeStep from './components/CodeStep.vue';
 
-// The customer's signing page: read the contract, confirm the code sent to their WhatsApp
-// (when the contract asks for it), sign by drawing or typing the name and accept, or refuse.
-// After signing it waits for the sealed PDF.
+// The customer's KzSign page, made for the phone, one step per screen with the button at the
+// bottom: read the contract → confirm the details (and turn on the location when the contract
+// requires it) → sign, drawn or typed → the confirmation codes the contract asks for (WhatsApp
+// and/or e-mail), which also confirm the act of signing → signed, with the sealed PDF.
+// The contract can be refused from the first step.
 const { t, locale } = useI18n();
-
-const RESEND_SECONDS = 60;
-const POLL_MS = 3000;
-const CODE_LENGTH = 6;
 
 const contract = ref(null);
 const notFound = ref(false);
+const step = ref(STEPS.READ);
+const accepted = ref(false);
+const location = ref(null);
+const signatureReady = ref(false);
+const signatureInput = ref(null);
+const signature = ref(null);
 const isBusy = ref(false);
 const errorMessage = ref('');
-const code = ref('');
-const resendIn = ref(0);
-const mode = ref('draw');
-const drawing = ref('');
-const typedName = ref('');
-const accepted = ref(false);
-const shareLocation = ref(false);
 const isRefusing = ref(false);
 const refuseReason = ref('');
-let timer = null;
 let poller = null;
 
 const status = computed(() => contract.value?.status);
-const needsCode = computed(
-  () => contract.value?.otp_required && !contract.value?.otp_done
-);
-const signStep = computed(() => (contract.value?.otp_required ? 2 : 1));
-const canSign = computed(
-  () =>
-    !needsCode.value &&
-    accepted.value &&
-    (mode.value === 'draw' ? drawing.value : typedName.value.trim())
+const pendingCode = computed(() =>
+  contract.value?.codes.find(code => !code.done)
 );
 const expiresAt = computed(() =>
   contract.value
     ? new Date(contract.value.expires_at).toLocaleString(
-        locale.value.replace('_', '-')
+        locale.value.replace('_', '-'),
+        { dateStyle: 'short', timeStyle: 'short' }
       )
     : ''
 );
+const identityDone = computed(
+  () => accepted.value && (!contract.value?.location_required || location.value)
+);
+const STATUS_ICONS = {
+  signing: 'i-lucide-loader-circle animate-spin text-n-blue-11',
+  signed: 'i-lucide-circle-check-big text-kzsign dark:text-kzsign-dark',
+  refused: 'i-lucide-circle-x text-n-ruby-11',
+  expired: 'i-lucide-clock-alert text-n-amber-11',
+  canceled: 'i-lucide-ban text-n-slate-11',
+  failed: 'i-lucide-circle-alert text-n-ruby-11',
+};
+const STATUS_TEXTS = {
+  signing: 'SIGNATURE.SIGNING',
+  signed: 'SIGNATURE.SIGNED',
+  refused: 'SIGNATURE.REFUSED',
+  expired: 'SIGNATURE.EXPIRED',
+  canceled: 'SIGNATURE.CANCELED',
+  failed: 'SIGNATURE.FAILED',
+};
 
 const errorOf = error => error?.response?.data?.error || t('SIGNATURE.ERROR');
-
-const startResendTimer = () => {
-  resendIn.value = RESEND_SECONDS;
-  clearInterval(timer);
-  timer = setInterval(() => {
-    resendIn.value -= 1;
-    if (resendIn.value <= 0) clearInterval(timer);
-  }, 1000);
-};
 
 const stopPolling = () => {
   clearInterval(poller);
@@ -70,6 +74,7 @@ const load = async () => {
   try {
     const { data } = await api.show();
     contract.value = data;
+    if (data.status !== 'pending') step.value = STEPS.DONE;
     if (data.status !== 'signing') stopPolling();
   } catch (error) {
     notFound.value = true;
@@ -77,55 +82,81 @@ const load = async () => {
   }
 };
 
-const run = async action => {
+const goTo = next => {
+  errorMessage.value = '';
+  step.value = next;
+  window.scrollTo({ top: 0 });
+};
+
+const submit = async () => {
   isBusy.value = true;
   errorMessage.value = '';
   try {
-    const { data } = await action();
+    const { data } = await api.sign({
+      accepted: true,
+      ...signature.value,
+      location: location.value || undefined,
+    });
     contract.value = data;
-    return true;
+    goTo(STEPS.DONE);
+    poller = setInterval(load, POLL_MS);
   } catch (error) {
     errorMessage.value = errorOf(error);
-    return false;
   } finally {
     isBusy.value = false;
   }
 };
 
-const sendCode = async () => {
-  if (await run(api.sendCode)) startResendTimer();
+const finishSignature = async () => {
+  signature.value = await signatureInput.value.capture();
+  if (pendingCode.value) {
+    goTo(STEPS.CODE);
+  } else {
+    submit();
+  }
 };
 
-const verifyCode = () => run(() => api.verifyCode(code.value));
+const codeVerified = data => {
+  contract.value = data;
+  if (!pendingCode.value) submit();
+};
 
-const currentLocation = () =>
-  new Promise(resolve => {
-    if (!shareLocation.value || !navigator.geolocation) {
-      resolve(null);
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(
-      ({ coords }) =>
-        resolve({
-          latitude: coords.latitude,
-          longitude: coords.longitude,
-          accuracy: coords.accuracy,
-        }),
-      () => resolve(null),
-      { timeout: 10000 }
-    );
-  });
+const next = () => {
+  if (step.value === STEPS.READ) goTo(STEPS.IDENTITY);
+  else if (step.value === STEPS.IDENTITY) goTo(STEPS.SIGN);
+  else if (step.value === STEPS.SIGN) finishSignature();
+};
 
-const sign = async () => {
-  const location = await currentLocation();
-  const payload = {
-    accepted: true,
-    signature: mode.value === 'draw' ? drawing.value : undefined,
-    typed_name: mode.value === 'type' ? typedName.value.trim() : undefined,
-    location: location || undefined,
+const back = () => {
+  const previous = {
+    [STEPS.IDENTITY]: STEPS.READ,
+    [STEPS.SIGN]: STEPS.IDENTITY,
+    [STEPS.CODE]: STEPS.SIGN,
   };
-  if (await run(() => api.sign(payload))) {
-    poller = setInterval(load, POLL_MS);
+  goTo(previous[step.value]);
+};
+
+const nextDisabled = computed(
+  () =>
+    isBusy.value ||
+    (step.value === STEPS.IDENTITY && !identityDone.value) ||
+    (step.value === STEPS.SIGN && !signatureReady.value)
+);
+const nextLabel = computed(() =>
+  step.value === STEPS.SIGN ? t('SIGNATURE.FINISH') : t('SIGNATURE.CONTINUE')
+);
+
+const refuse = async () => {
+  isBusy.value = true;
+  try {
+    const { data } = await api.refuse(refuseReason.value.trim());
+    contract.value = data;
+    isRefusing.value = false;
+    goTo(STEPS.DONE);
+  } catch (error) {
+    errorMessage.value = errorOf(error);
+  } finally {
+    isBusy.value = false;
   }
 };
 
@@ -141,12 +172,6 @@ const download = async () => {
   }
 };
 
-const refuse = async () => {
-  if (await run(() => api.refuse(refuseReason.value.trim()))) {
-    isRefusing.value = false;
-  }
-};
-
 onMounted(async () => {
   if (!api.hasToken) {
     notFound.value = true;
@@ -156,15 +181,37 @@ onMounted(async () => {
   if (status.value === 'signing') poller = setInterval(load, POLL_MS);
 });
 
-onBeforeUnmount(() => {
-  clearInterval(timer);
-  stopPolling();
-});
+onBeforeUnmount(stopPolling);
 </script>
 
 <template>
-  <main class="min-h-screen px-4 py-6 bg-n-background text-n-slate-12">
-    <div class="flex flex-col max-w-2xl gap-5 mx-auto">
+  <div class="flex flex-col min-h-dvh bg-n-background text-n-slate-12">
+    <header
+      class="sticky top-0 z-10 flex items-center gap-3 px-4 py-3 border-b bg-n-solid-1 border-n-weak"
+    >
+      <img :src="logo" alt="KzSign" class="h-7 w-auto dark:hidden" />
+      <img :src="logoWhite" alt="KzSign" class="hidden h-7 w-auto dark:block" />
+      <template v-if="contract">
+        <span
+          class="ms-auto text-label-small text-n-slate-11 whitespace-nowrap"
+        >
+          {{
+            $t('SIGNATURE.SIGNATURES', { done: status === 'signed' ? 1 : 0 })
+          }}
+        </span>
+        <button
+          type="button"
+          class="grid place-content-center size-10 rounded-full text-n-slate-12 hover:bg-n-alpha-2"
+          :aria-label="$t('SIGNATURE.DOWNLOAD')"
+          :title="$t('SIGNATURE.DOWNLOAD')"
+          @click="download"
+        >
+          <span class="i-lucide-download size-5" />
+        </button>
+      </template>
+    </header>
+
+    <main class="flex-1 w-full max-w-2xl px-4 pt-5 pb-32 mx-auto">
       <p v-if="notFound" class="py-16 text-center text-body-main">
         {{ $t('SIGNATURE.NOT_FOUND') }}
       </p>
@@ -175,214 +222,199 @@ onBeforeUnmount(() => {
         {{ $t('SIGNATURE.LOADING') }}
       </p>
 
-      <template v-else>
-        <header class="flex flex-col gap-1">
+      <section
+        v-else-if="step === STEPS.DONE"
+        class="flex flex-col items-center gap-4 py-10 text-center"
+      >
+        <span class="size-16" :class="STATUS_ICONS[status]" />
+        <!-- eslint-disable-next-line @intlify/vue-i18n/no-dynamic-keys -->
+        <p class="mb-0 text-xl font-semibold">{{ $t(STATUS_TEXTS[status]) }}</p>
+        <p class="mb-0 text-body-main text-n-slate-11 break-words">
+          {{ contract.name }}
+        </p>
+        <template v-if="status === 'signed'">
+          <p class="mb-0 text-label-small text-n-slate-11">
+            {{ $t('SIGNATURE.SIGNED_HINT') }}
+          </p>
+          <button
+            type="button"
+            class="flex items-center gap-2 px-6 py-3 rounded-xl text-body-main font-medium text-white bg-kzsign"
+            @click="download"
+          >
+            <span class="i-lucide-download size-5" />
+            {{ $t('SIGNATURE.DOWNLOAD') }}
+          </button>
+        </template>
+      </section>
+
+      <section v-else-if="step === STEPS.READ" class="flex flex-col gap-4">
+        <div class="flex flex-col gap-1 min-w-0">
           <span class="text-label-small text-n-slate-11">
             {{ contract.company }}
           </span>
-          <h1 class="text-heading-1">{{ contract.name }}</h1>
-          <span class="text-body-main text-n-slate-11">
-            {{ $t('SIGNATURE.FOR', { name: contract.signer_name }) }}
+          <h1 class="mb-0 text-xl font-semibold break-words">
+            {{ contract.name }}
+          </h1>
+          <span class="text-label-small text-n-slate-11">
+            {{
+              $t('SIGNATURE.READ_FOR', {
+                name: contract.signer_name,
+                date: expiresAt,
+              })
+            }}
           </span>
-        </header>
+        </div>
+        <DocumentViewer :url="api.documentUrl" :headers="api.documentHeaders" />
+        <button
+          v-if="!isRefusing"
+          type="button"
+          class="self-center py-2 text-label-small text-n-slate-11 underline"
+          @click="isRefusing = true"
+        >
+          {{ $t('SIGNATURE.REFUSE') }}
+        </button>
+        <div
+          v-else
+          class="flex flex-col gap-3 p-4 rounded-2xl bg-n-solid-2 outline outline-1 outline-n-weak"
+        >
+          <span class="text-body-main font-medium">
+            {{ $t('SIGNATURE.REFUSE_TITLE') }}
+          </span>
+          <textarea
+            v-model="refuseReason"
+            rows="3"
+            maxlength="500"
+            class="w-full px-3 py-2 rounded-xl bg-n-alpha-1 outline outline-1 outline-n-weak"
+            :placeholder="$t('SIGNATURE.REFUSE_REASON')"
+          />
+          <div class="flex gap-2">
+            <button
+              type="button"
+              class="flex-1 py-3 rounded-xl text-body-main bg-n-alpha-2"
+              @click="isRefusing = false"
+            >
+              {{ $t('SIGNATURE.BACK') }}
+            </button>
+            <button
+              type="button"
+              class="flex-1 py-3 rounded-xl text-body-main font-medium text-white bg-n-ruby-9 disabled:opacity-60"
+              :disabled="isBusy"
+              @click="refuse"
+            >
+              {{ $t('SIGNATURE.REFUSE_CONFIRM') }}
+            </button>
+          </div>
+        </div>
+      </section>
 
-        <section
-          v-if="status !== 'pending'"
-          class="flex flex-col items-center gap-3 p-6 text-center rounded-xl bg-n-solid-2"
+      <section v-else-if="step === STEPS.IDENTITY" class="flex flex-col gap-4">
+        <h1 class="mb-1 text-xl font-semibold">
+          {{ $t('SIGNATURE.IDENTITY_TITLE') }}
+        </h1>
+        <dl
+          class="flex flex-col gap-3 p-4 mb-0 rounded-2xl bg-n-solid-2 outline outline-1 outline-n-weak"
+        >
+          <div class="flex flex-col">
+            <dt class="text-label-small text-n-slate-11">
+              {{ $t('SIGNATURE.NAME') }}
+            </dt>
+            <dd class="mb-0 text-body-main break-words">
+              {{ contract.signer_name }}
+            </dd>
+          </div>
+          <div v-for="code in contract.codes" :key="code.channel">
+            <dt class="text-label-small text-n-slate-11">
+              {{
+                code.channel === 'email'
+                  ? $t('SIGNATURE.EMAIL')
+                  : $t('SIGNATURE.WHATSAPP')
+              }}
+            </dt>
+            <dd class="mb-0 text-body-main break-all">
+              {{ code.channel === 'email' ? code.to : `•••• ${code.to}` }}
+            </dd>
+          </div>
+        </dl>
+        <LocationBlock v-if="contract.location_required" v-model="location" />
+        <label
+          class="flex items-start gap-3 p-4 rounded-2xl cursor-pointer bg-n-solid-2 outline outline-1 outline-n-weak"
+        >
+          <input
+            v-model="accepted"
+            type="checkbox"
+            class="mt-0.5 size-5 shrink-0 accent-kzsign"
+          />
+          <span class="text-body-main">{{ $t('SIGNATURE.ACCEPT') }}</span>
+        </label>
+      </section>
+
+      <section v-else-if="step === STEPS.SIGN" class="flex flex-col gap-4">
+        <h1 class="mb-0 text-xl font-semibold">
+          {{ $t('SIGNATURE.SIGN_TITLE') }}
+        </h1>
+        <SignatureInput
+          ref="signatureInput"
+          :allow-draw="contract.draw"
+          :allow-type="contract.type"
+          :signer-name="contract.signer_name"
+          @ready="signatureReady = $event"
+        />
+      </section>
+
+      <section v-else-if="step === STEPS.CODE && pendingCode" class="py-4">
+        <CodeStep
+          :key="pendingCode.channel"
+          :code="pendingCode"
+          @verified="codeVerified"
+        />
+      </section>
+
+      <p
+        v-if="errorMessage"
+        class="mt-4 mb-0 text-center text-body-main text-n-ruby-11"
+      >
+        {{ errorMessage }}
+      </p>
+
+      <p
+        v-if="contract && step !== STEPS.DONE"
+        class="flex items-start gap-2 mt-6 mb-0 text-label-small text-n-slate-10"
+      >
+        <span class="i-lucide-shield-check size-4 shrink-0 mt-0.5" />
+        {{ $t('SIGNATURE.SECURITY') }}
+      </p>
+    </main>
+
+    <footer
+      v-if="contract && step !== STEPS.DONE"
+      class="fixed inset-x-0 bottom-0 z-10 border-t bg-n-solid-1 border-n-weak pb-[env(safe-area-inset-bottom)]"
+    >
+      <div class="flex items-center w-full max-w-2xl gap-3 px-4 py-3 mx-auto">
+        <button
+          v-if="step !== STEPS.READ"
+          type="button"
+          class="grid place-content-center size-12 shrink-0 rounded-xl bg-n-alpha-2"
+          :aria-label="$t('SIGNATURE.BACK')"
+          @click="back"
+        >
+          <span class="i-lucide-arrow-left size-5 rtl:rotate-180" />
+        </button>
+        <button
+          v-if="step !== STEPS.CODE"
+          type="button"
+          class="flex items-center justify-center flex-1 h-12 gap-2 rounded-xl text-body-main font-medium text-white bg-kzsign disabled:bg-n-slate-8 disabled:text-n-slate-11"
+          :disabled="nextDisabled"
+          @click="next"
         >
           <span
-            class="size-10"
-            :class="{
-              'i-lucide-loader-circle animate-spin text-n-blue-11':
-                status === 'signing',
-              'i-lucide-circle-check text-n-teal-11': status === 'signed',
-              'i-lucide-circle-x text-n-ruby-11': [
-                'refused',
-                'expired',
-                'failed',
-              ].includes(status),
-            }"
+            v-if="isBusy"
+            class="i-lucide-loader-circle size-5 animate-spin"
           />
-          <p class="text-body-main">
-            {{ $t(`SIGNATURE.${status.toUpperCase()}`) }}
-          </p>
-          <template v-if="status === 'signed'">
-            <p class="text-label-small text-n-slate-11">
-              {{ $t('SIGNATURE.SIGNED_HINT') }}
-            </p>
-            <button
-              type="button"
-              class="text-body-main text-n-blue-11 underline"
-              @click="download"
-            >
-              {{ $t('SIGNATURE.DOWNLOAD') }}
-            </button>
-          </template>
-        </section>
-
-        <template v-else>
-          <section class="flex flex-col gap-2">
-            <div class="flex items-center justify-between">
-              <h2 class="text-heading-3">{{ $t('SIGNATURE.READ') }}</h2>
-              <button
-                type="button"
-                class="text-label-small text-n-blue-11 underline"
-                @click="download"
-              >
-                {{ $t('SIGNATURE.DOWNLOAD') }}
-              </button>
-            </div>
-            <DocumentViewer
-              :url="api.documentUrl"
-              :headers="api.documentHeaders"
-            />
-            <span class="text-label-small text-n-slate-11">
-              {{ $t('SIGNATURE.EXPIRES', { date: expiresAt }) }}
-            </span>
-          </section>
-
-          <section
-            v-if="contract.otp_required"
-            class="flex flex-col gap-3 p-4 rounded-xl bg-n-solid-2"
-          >
-            <h2 class="text-heading-3">{{ $t('SIGNATURE.STEP_CODE') }}</h2>
-            <p
-              v-if="contract.otp_done"
-              class="flex items-center gap-2 text-body-main text-n-teal-11"
-            >
-              <span class="i-lucide-shield-check size-5" />
-              {{ $t('SIGNATURE.CODE_OK') }}
-            </p>
-            <template v-else>
-              <p class="text-body-main text-n-slate-11">
-                {{ $t('SIGNATURE.CODE_HINT', { end: contract.phone_end }) }}
-              </p>
-              <Button
-                :label="
-                  resendIn > 0
-                    ? $t('SIGNATURE.RESEND_IN', { seconds: resendIn })
-                    : contract.otp_sent_at
-                      ? $t('SIGNATURE.RESEND_CODE')
-                      : $t('SIGNATURE.SEND_CODE')
-                "
-                icon="i-lucide-message-circle"
-                :disabled="isBusy || resendIn > 0"
-                :variant="contract.otp_sent_at ? 'faded' : 'solid'"
-                @click="sendCode"
-              />
-              <div v-if="contract.otp_sent_at" class="flex gap-2">
-                <input
-                  v-model="code"
-                  inputmode="numeric"
-                  autocomplete="one-time-code"
-                  :maxlength="CODE_LENGTH"
-                  :placeholder="$t('SIGNATURE.CODE_LABEL')"
-                  class="flex-1 px-3 py-2 tracking-widest text-center border rounded-lg bg-n-solid-1 border-n-weak text-heading-2"
-                />
-                <Button
-                  :label="$t('SIGNATURE.CONFIRM_CODE')"
-                  :disabled="isBusy || code.length !== CODE_LENGTH"
-                  @click="verifyCode"
-                />
-              </div>
-            </template>
-          </section>
-
-          <section
-            class="flex flex-col gap-3 p-4 rounded-xl bg-n-solid-2"
-            :class="{ 'opacity-50 pointer-events-none': needsCode }"
-          >
-            <h2 class="text-heading-3">
-              {{ $t('SIGNATURE.STEP_SIGN', { number: signStep }) }}
-            </h2>
-            <div class="flex gap-2">
-              <Button
-                v-for="item in ['draw', 'type']"
-                :key="item"
-                :label="$t(`SIGNATURE.${item.toUpperCase()}`)"
-                :variant="mode === item ? 'solid' : 'faded'"
-                :color="mode === item ? 'blue' : 'slate'"
-                sm
-                @click="mode = item"
-              />
-            </div>
-            <SignaturePad
-              v-if="mode === 'draw'"
-              @change="value => (drawing = value)"
-            />
-            <input
-              v-else
-              v-model="typedName"
-              :placeholder="$t('SIGNATURE.TYPED_LABEL')"
-              class="px-3 py-2 border rounded-lg bg-n-solid-1 border-n-weak text-body-main"
-            />
-            <label class="flex items-start gap-2 text-body-main">
-              <input v-model="accepted" type="checkbox" class="mt-1" />
-              {{ $t('SIGNATURE.ACCEPT') }}
-            </label>
-            <label
-              class="flex items-center gap-2 text-label-small text-n-slate-11"
-            >
-              <input v-model="shareLocation" type="checkbox" />
-              {{ $t('SIGNATURE.LOCATION') }}
-            </label>
-            <Button
-              :label="$t('SIGNATURE.SIGN')"
-              icon="i-lucide-pen-line"
-              :disabled="!canSign || isBusy"
-              :is-loading="isBusy"
-              @click="sign"
-            />
-          </section>
-
-          <p v-if="errorMessage" class="text-body-main text-n-ruby-11">
-            {{ errorMessage }}
-          </p>
-
-          <section class="flex flex-col gap-2">
-            <button
-              v-if="!isRefusing"
-              type="button"
-              class="self-center text-label-small text-n-slate-11 underline"
-              @click="isRefusing = true"
-            >
-              {{ $t('SIGNATURE.REFUSE') }}
-            </button>
-            <div v-else class="flex flex-col gap-2 p-4 rounded-xl bg-n-solid-2">
-              <h2 class="text-heading-3">{{ $t('SIGNATURE.REFUSE_TITLE') }}</h2>
-              <textarea
-                v-model="refuseReason"
-                rows="3"
-                :placeholder="$t('SIGNATURE.REFUSE_REASON')"
-                class="px-3 py-2 border rounded-lg bg-n-solid-1 border-n-weak text-body-main"
-              />
-              <div class="flex gap-2">
-                <Button
-                  :label="$t('SIGNATURE.REFUSE_CONFIRM')"
-                  color="ruby"
-                  sm
-                  :disabled="isBusy"
-                  @click="refuse"
-                />
-                <Button
-                  :label="$t('SIGNATURE.CANCEL')"
-                  variant="faded"
-                  color="slate"
-                  sm
-                  @click="isRefusing = false"
-                />
-              </div>
-            </div>
-          </section>
-        </template>
-
-        <p class="text-center text-label-small text-n-slate-10">
-          <span class="i-lucide-lock size-3" />
-          {{ $t('SIGNATURE.SECURITY') }}
-        </p>
-      </template>
-    </div>
-  </main>
+          {{ nextLabel }}
+        </button>
+      </div>
+    </footer>
+  </div>
 </template>
 
 <style lang="scss">

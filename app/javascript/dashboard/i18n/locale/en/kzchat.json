@@ -424,7 +424,7 @@
       "service_reasons": "Service reasons",
       "ai_agents": "Agents",
       "ai_agent_filters": "Message filters",
-      "kz_signature": "KzChat Signature"
+      "kz_signature": "KzSign"
     },
     "ACCESS": {
       "EMAIL": "Email",
@@ -797,7 +797,7 @@
   },
   "ZAPSIGN": {
     "TITLE": "Contracts",
-    "HELP": "Contracts sent for signature to this contact. When sending, you choose how to sign and a contract model, or attach a PDF already filled in (such as the one generated in HubSoft); with a model, check the details already filled in (from the AI registration, HubSoft and the contact) and the signing link goes to the customer in this conversation. Once signed, the signed PDF arrives here as a private note.",
+    "HELP": "Contracts sent for signature to this contact. When sending, you choose how to sign and a contract model, or attach a PDF already filled in (such as the one generated in HubSoft); with a model, check the details already filled in (from the AI registration, HubSoft and the contact) and the signing link goes to the customer in this conversation. Once signed, the signed PDF arrives here as a private note. Who sent it and administrators can cancel a contract still waiting for the signature.",
     "SEND": "Send contract",
     "SEND_TITLE": "Send contract for signature",
     "SEND_DESCRIPTION": "Choose the model and check the details before sending.",
@@ -820,7 +820,8 @@
       "deleted": "Deleted",
       "signing": "Finishing",
       "failed": "Sealing failed",
-      "expired": "Link expired"
+      "expired": "Link expired",
+      "canceled": "Canceled"
     },
     "MODES": {
       "model": "Contract model",
@@ -832,16 +833,26 @@
     "PDF_INVALID": "Choose a PDF file of up to 10 MB.",
     "PROVIDER": "Sign with",
     "PROVIDERS": {
-      "kzchat": "KzChat Signature",
+      "kzchat": "KzSign",
       "zapsign": "ZapSign"
     },
-    "DOWNLOAD_SIGNED": "Download signed PDF"
+    "DOWNLOAD_SIGNED": "Download signed PDF",
+    "CANCEL": {
+      "BUTTON": "Cancel",
+      "TITLE": "Cancel contract",
+      "DESCRIPTION": "The signing link of \"{contract}\" stops working at once. The contract stays in the list as Canceled, with the reason.",
+      "REASON": "Reason for the cancellation",
+      "REASON_PLACEHOLDER": "E.g.: wrong details, customer gave up",
+      "NOTIFY": "Tell the customer on WhatsApp",
+      "CONFIRM": "Cancel contract",
+      "DONE": "Contract canceled"
+    }
   },
   "KZ_SIGNATURE": {
-    "TITLE": "KzChat Signature",
+    "TITLE": "KzSign",
     "DESCRIPTION": "Own electronic signature: the customer signs from a WhatsApp link and the PDF is sealed with the company certificate.",
     "PAGE_DESCRIPTION": "The A1 certificate that seals the signed contracts, the timestamp, the link validity and the contract models.",
-    "HELP": "The customer gets a link in the conversation to read and sign the contract. They confirm a code sent on WhatsApp (when the model asks for it), sign by drawing or typing their name and accept the terms. Each step is recorded with date, time, IP and device, and the final PDF gets an audit page and is sealed with the company A1 certificate, with a timestamp. Contracts are sent from the conversation Contracts tab.",
+    "HELP": "The customer gets a link in the conversation to read and sign the contract with KzSign. They confirm the codes the model asks for (WhatsApp and/or e-mail), turn on the location if required, sign by drawing or typing their name and accept the terms. Each step is recorded with date, time, IP and device. The final PDF gets the Signatures Report, with a QR Code to check it on the government validator (validar.iti.gov.br), and is sealed with the company A1 certificate, with a timestamp. Contracts are sent from the conversation's Contracts tab.",
     "CERTIFICATE": "A1 certificate (e-CNPJ)",
     "CERTIFICATE_INFO": "Issued by {issuer} · valid until {date}",
     "CERTIFICATE_MISSING": "Send the .pfx or .p12 file of the A1 certificate and its password. It is kept encrypted, and the file and password never come back to the screen.",
@@ -854,12 +865,11 @@
     "TSA_HINT": "Blank uses the default free server (RFC 3161). To use a hired ICP-Brasil authority, paste its address here.",
     "LINK_DAYS": "Signing link validity (days)",
     "SAVE": "Save",
-    "SAVED": "KzChat Signature saved",
+    "SAVED": "KzSign saved",
     "SAVE_ERROR": "Could not save.",
     "TEMPLATES": {
       "TITLE": "Contract models",
       "SUMMARY": "{file} · {count} variables",
-      "OTP": "Ask for a confirmation code on the customer WhatsApp",
       "FIXED": "Fixed values (the same in every contract of this model)",
       "ADD_FIXED": "Add a variable with a fixed value…",
       "ADD": "Add",
@@ -874,6 +884,22 @@
       "CREATED": "Model added",
       "SAVED": "Model saved",
       "ERROR": "Could not save the model."
+    },
+    "OPTIONS": {
+      "TITLE": "What the customer does to sign",
+      "SEND_TITLE": "Customer steps for this send",
+      "SEND_HINT": "They come from the model. What you change here applies only to this contract.",
+      "CODES": "Identity confirmation",
+      "CODES_HELP": "The customer gets a 6-digit code and types it on the page before finishing. With both on, they confirm both. At least one stays on: it identifies who signed. The e-mail is the contact's, which must be filled in.",
+      "CHECKS": "Checks",
+      "CHECKS_HELP": "Required location: the customer can only sign with the phone's location on. The page shows a button to turn it on and explains why. The location goes to the Signatures Report.",
+      "SIGNATURE": "Ways to sign",
+      "SIGNATURE_HELP": "Draw: the customer signs with a finger on the screen. Type: they write their name and pick a handwriting font. At least one stays on.",
+      "WHATSAPP_CODE": "Code by WhatsApp",
+      "EMAIL_CODE": "Code by e-mail",
+      "LOCATION": "Required location",
+      "DRAW": "Draw the signature",
+      "TYPE": "Type the name"
     }
   }
 }

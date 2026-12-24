@@ -28,7 +28,9 @@
 # the model it came from, the values filled in, the signing link and where it stands, kept up
 # to date by ZapSign's webhook (Zapsign::WebhookJob).
 class ZapsignDocument < ApplicationRecord
-  STATUSES = %w[pending signed refused deleted].freeze
+  include KzContractCancel
+
+  STATUSES = %w[pending signed refused deleted canceled].freeze
 
   belongs_to :account
   belongs_to :conversation

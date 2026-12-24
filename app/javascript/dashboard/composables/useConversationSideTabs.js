@@ -37,7 +37,7 @@ export const loadZapsignStatus = () => {
   return zapsignStatusRequest;
 };
 
-// Off (404) when the account's plan doesn't include the Assinatura KzChat
+// Off (404) when the account's plan doesn't include the KzSign
 export const loadKzSignatureStatus = () => {
   kzSignatureStatusRequest ??= KzSignaturesAPI.status()
     .then(response => {

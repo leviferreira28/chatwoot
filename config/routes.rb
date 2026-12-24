@@ -43,7 +43,7 @@ Rails.application.routes.draw do
   end
 
   get '/health', to: 'health#show'
-  # Assinatura KzChat: the page of a signing link (/assinar#<token>; the part after # never
+  # KzSign: the page of a signing link (/assinar#<token>; the part after # never
   # reaches the server, so the token stays out of the logs)
   get '/assinar', to: 'kz_signature_pages#show', as: :kz_signature_page
   get '/robots.txt', to: 'robots#show', format: false
@@ -218,6 +218,9 @@ Rails.application.routes.draw do
               get 'templates/:token', action: :template, as: :template
               get :documents
             end
+            member do
+              post :cancel
+            end
           end
           resources :hubsoft_network, only: [] do
             collection do
@@ -270,6 +273,9 @@ Rails.application.routes.draw do
               get :status
               get :templates
               get 'templates/:id', action: :template, as: :template
+            end
+            member do
+              post :cancel
             end
           end
           resources :quick_conversations, only: [:create]
@@ -957,6 +963,10 @@ Rails.application.routes.draw do
           post :verify
           post :sign
           post :refuse
+        end
+        # The QR Code of a signed contract, for the ITI validator (asks for the access code)
+        resources :kz_signature_checks, only: [:show] do
+          get :document, on: :member
         end
       end
     end

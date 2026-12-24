@@ -1,17 +1,20 @@
-# Sends a contract for signature with the Assinatura KzChat from a conversation: the PDF
+# Sends a contract for signature with the KzSign from a conversation: the PDF
 # comes from a model filled with the values checked by the sender (kzsign renders the
 # .docx) or is an uploaded PDF already filled in. The signing link goes to the customer in
-# the conversation and a note records who sent it.
+# the conversation and a note records who sent it. What the customer goes through comes from
+# the model (or the defaults, for a PDF) and may be changed for this send.
 class KzSignature::SendService
   class Error < StandardError; end
 
-  # answers: [{ 'variable' => '{{nome_cliente}}', 'value' => 'Maria' }]
+  # answers: [{ 'variable' => '{{nome_cliente}}', 'value' => 'Maria' }]; options: { 'email_code' => true }
   pattr_initialize [:conversation!, :signer_name!, :sent_by!,
-                    { template: nil, answers: [], pdf: nil, name: nil, message_sender: nil, notify_customer: true }]
+                    { template: nil, answers: [], pdf: nil, name: nil, message_sender: nil, notify_customer: true, options: {} }]
 
   def perform
     raise Error, I18n.t('kz_signature.errors.not_ready') unless setting.ready?
     raise Error, I18n.t('kz_signature.errors.no_signer') if signer_name.blank? || phone.blank?
+
+    check_settings!
 
     request = create(pdf || rendered)
     request.record_event!('created', nil, 'by' => sent_by)
@@ -31,6 +34,20 @@ class KzSignature::SendService
     @phone ||= conversation.contact&.phone_number.presence
   end
 
+  def email
+    conversation.contact&.email.presence
+  end
+
+  def settings
+    @settings ||= KzSignatureTemplate.normalize_options((template ? template.settings : KzSignatureTemplate::OPTIONS).merge(options.to_h))
+  end
+
+  def check_settings!
+    error = KzSignatureTemplate.options_error(settings)
+    raise Error, I18n.t("kz_signature.errors.options.#{error}") if error
+    raise Error, I18n.t('kz_signature.errors.no_email') if settings['email_code'] && email.blank?
+  end
+
   def rendered
     values = answers.to_h { |answer| [answer['variable'].to_s.delete('{} '), answer['value'].to_s] }
     docx = template.file.blob.open(&:read)
@@ -48,8 +65,8 @@ class KzSignature::SendService
   def request_attributes(document)
     {
       account: conversation.account, conversation: conversation, contact: conversation.contact, kz_signature_template: template,
-      name: (name.presence || template&.name).to_s, signer_name: signer_name, signer_phone: phone, sent_by: sent_by,
-      answers: answers, options: template ? template.settings : KzSignatureTemplate::OPTIONS,
+      name: (name.presence || template&.name).to_s, signer_name: signer_name, signer_phone: phone, signer_email: email,
+      sent_by: sent_by, sent_by_user_id: (message_sender.id if message_sender.is_a?(User)), answers: answers, options: settings,
       original_sha256: Digest::SHA256.hexdigest(document), expires_at: setting.link_days.days.from_now
     }
   end

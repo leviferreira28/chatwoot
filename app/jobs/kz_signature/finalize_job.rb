@@ -1,4 +1,5 @@
-# Seals a contract the customer just signed: kzsign joins the audit page and signs the PDF
+# Seals a contract the customer just signed: kzsign adds the signature note at the end of the
+# contract (when there is room), joins the signatures report and signs the PDF
 # with the company's A1, timestamped. If the timestamp server or kzsign fails it tries again
 # a few minutes later; after TIMESTAMP_TRIES it seals without the timestamp, and if that
 # fails too the contract is marked failed for the team. The signed PDF goes to the
@@ -17,15 +18,25 @@ class KzSignature::FinalizeJob < ApplicationJob
   private
 
   def finalize(request, attempt)
-    setting = KzSignatureSetting.for(request.account)
     timestamp = attempt <= TIMESTAMP_TRIES
-    pdf, sha256 = KzSignature::Client.new.finalize(pdf: request.original_pdf.download, setting: setting, timestamp: timestamp,
-                                                   audit_html: KzSignature::AuditPage.new(request, setting, timestamp: timestamp).html,
-                                                   reason: I18n.t('kz_signature.seal_reason', name: request.signer_name))
+    request.regenerate_verify_token if request.verify_token.blank?
+    pdf, sha256 = KzSignature::Client.new.finalize(**finalize_arguments(request, timestamp))
     store(request, pdf, sha256, timestamp)
     KzSignature::Delivery.new(request, pdf).perform
   rescue KzSignature::Client::Error => e
     retry_or_fail(request, attempt, e)
+  end
+
+  def finalize_arguments(request, timestamp)
+    setting = KzSignatureSetting.for(request.account)
+    { pdf: request.original_pdf.blob.open(&:read), setting: setting, timestamp: timestamp, qr_url: request.verify_url, note: note(request),
+      audit_html: KzSignature::AuditPage.new(request, setting, timestamp: timestamp).html,
+      reason: I18n.t('kz_signature.seal_reason', name: request.signer_name) }
+  end
+
+  def note(request)
+    I18n.t('kz_signature.contract_note', name: request.signer_name.to_s.upcase,
+                                         at: request.signed_at.in_time_zone(KzSignature::AuditPage::TIME_ZONE).strftime('%d/%m/%Y %H:%M:%S'))
   end
 
   def store(request, pdf, sha256, timestamp)

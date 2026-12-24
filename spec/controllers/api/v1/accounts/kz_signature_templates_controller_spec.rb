@@ -16,11 +16,15 @@ RSpec.describe 'KzChat signature templates API', type: :request do
     post url, params: { name: 'Termo SCM', file: docx }, headers: admin.create_new_auth_token
 
     created = response.parsed_body
-    expect(created).to include('name' => 'Termo SCM', 'variables' => %w[nome_cliente cpf_cnpj_cliente], 'options' => { 'otp' => true })
+    expect(created).to include('name' => 'Termo SCM', 'variables' => %w[nome_cliente cpf_cnpj_cliente], 'options' => KzSignatureTemplate::OPTIONS)
 
-    patch "#{url}/#{created['id']}", params: { fixed_values: { '{{cpf_cnpj_cliente}}' => '1' }.to_json, options: { otp: false }.to_json },
+    options = KzSignatureTemplate::OPTIONS.merge('email_code' => true, 'whatsapp_code' => false, 'location' => true)
+    patch "#{url}/#{created['id']}", params: { fixed_values: { '{{cpf_cnpj_cliente}}' => '1' }.to_json, options: options.to_json },
                                      headers: admin.create_new_auth_token
-    expect(response.parsed_body).to include('fixed_values' => { '{{cpf_cnpj_cliente}}' => '1' }, 'options' => { 'otp' => false })
+    expect(response.parsed_body).to include('fixed_values' => { '{{cpf_cnpj_cliente}}' => '1' }, 'options' => options)
+
+    patch "#{url}/#{created['id']}", params: { options: options.merge('email_code' => false).to_json }, headers: admin.create_new_auth_token
+    expect(response).to have_http_status(:unprocessable_entity)
   end
 
   it 'refuses a file that is not a .docx' do

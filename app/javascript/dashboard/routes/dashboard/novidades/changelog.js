@@ -12,6 +12,15 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'KZSIGN_MOBILE_FIX',
+    area: 'SERVICE',
+    date: '2026-12-24',
+    kind: 'fix',
+  },
+  { key: 'KZSIGN_CANCEL', area: 'SERVICE', date: '2026-12-24' },
+  { key: 'KZSIGN_REPORT', area: 'SERVICE', date: '2026-12-24' },
+  { key: 'KZSIGN_PAGE', area: 'SERVICE', date: '2026-12-24' },
   { key: 'REAL_VISITOR_IP', area: 'SERVICE', date: '2026-12-24', kind: 'fix' },
   {
     key: 'CONTRACT_MODEL_LABEL',
