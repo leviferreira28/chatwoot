@@ -30,15 +30,27 @@ RSpec.describe KzSignature::RefusedPhotosPurge do
     expect(request.reload.identity_check).to include('result' => 'mismatch', 'refused_notes' => [recent.id])
   end
 
-  it 'removes them all once the contract is canceled, leaving the daily run' do
+  it 'keeps the refused photos on a contract the team approved and the customer signed' do
+    request.selfie.attach(io: StringIO.new("\xFF\xD8\xFF".b), filename: 's.jpeg', content_type: 'image/jpeg')
+    request.update!(status: 'signed', identity_check: { 'retake' => false, 'refused' => { 'selfie' => request.selfie.blob.id } })
+
+    described_class.new(request).perform
+
+    expect(request.reload.selfie).to be_attached
+    expect(KzSignatureRequest.with_refused_photos).to be_empty
+  end
+
+  it 'removes them all once the contract is canceled, from the notes and from the contract, leaving the daily run' do
     note = refused_note(1.hour.ago)
-    request.update!(identity_check: { 'refused_notes' => [note.id] })
+    request.selfie.attach(io: StringIO.new("\xFF\xD8\xFF".b), filename: 's.jpeg', content_type: 'image/jpeg')
+    request.update!(identity_check: { 'refused_notes' => [note.id], 'retake' => true, 'refused' => { 'selfie' => request.selfie.blob.id } })
 
     expect { request.update!(status: 'canceled') }.to have_enqueued_job(KzSignature::RefusedPhotosPurgeJob).with(request.id)
     KzSignature::RefusedPhotosPurgeJob.perform_now
 
     expect(note.reload.attachments).to be_empty
-    expect(request.reload.identity_check).not_to have_key('refused_notes')
+    expect(request.reload.selfie).not_to be_attached
+    expect(request.identity_check.keys).not_to include('refused_notes', 'refused')
     expect(KzSignatureRequest.with_refused_photos).to be_empty
   end
 end

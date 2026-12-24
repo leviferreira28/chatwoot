@@ -36,9 +36,7 @@ class KzSignature::IdentityCheck
 
     I18n.with_locale(request.account.locale) do
       result = check
-      notes = request.identity_check['refused_notes']
-      request.update!(identity_check: result.merge('photos' => fingerprint, 'at' => Time.current.iso8601, 'failures' => failures(result),
-                                                   'refused_notes' => notes).compact)
+      keep_result(result)
       refused = result['result'] == 'mismatch' && gate.required?
       note = KzSignature::IdentityCheckNote.new(request, result.merge('locked' => gate.locked?), photos: refused ? refused_photos : {}).perform
       retake_photos(note) if refused
@@ -50,6 +48,12 @@ class KzSignature::IdentityCheck
   def due?
     request.settings['ai_check'] && setting&.ai_credential && photos.complete? && request.document_front.attached? &&
       request.identity_check['photos'] != fingerprint && !gate.locked?
+  end
+
+  # The result on the contract, with the notes whose refused photos are still to be removed
+  def keep_result(result)
+    notes = request.identity_check.slice('refused_notes')
+    request.update!(identity_check: result.merge('photos' => fingerprint, 'at' => Time.current.iso8601, 'failures' => failures(result), **notes))
   end
 
   # A mismatch that holds the signature asks for all the photos again, so each attempt is one

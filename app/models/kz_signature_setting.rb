@@ -7,7 +7,7 @@ class KzSignatureSetting < ApplicationRecord
   include KzAuditable
   kz_audited screen: 'kz_signature', label: ->(_record) { I18n.t('kz_signature.audit_label') },
              fields: { only: %w[enabled certificate_subject certificate_expires_at tsa_url link_days ai_credential_id ai_model
-                                     refused_photos_days] }
+                                refused_photos_days] }
 
   # Free public RFC 3161 server, until an ICP-Brasil one is hired
   DEFAULT_TSA_URL = 'http://timestamp.digicert.com'.freeze
