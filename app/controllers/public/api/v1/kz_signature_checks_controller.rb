@@ -10,7 +10,7 @@ class Public::Api::V1::KzSignatureChecksController < PublicController
   before_action :fetch_contract
 
   def show
-    return redirect_to(VALIDATOR_URL, allow_other_host: true) unless params[:_format] == ITI_FORMAT
+    return redirect_to(VALIDATOR_URL, allow_other_host: true) unless iti_request?
     return head :unauthorized unless @contract.access_code?(params[:_secretCode])
 
     render json: { version: '1.0.0', prescription: { signatureFiles: [{ url: document_url }] } }
@@ -24,6 +24,11 @@ class Public::Api::V1::KzSignatureChecksController < PublicController
   end
 
   private
+
+  # The validator sends the "+" of the format unencoded, which arrives as a space
+  def iti_request?
+    params[:_format].to_s.tr(' ', '+') == ITI_FORMAT
+  end
 
   def fetch_contract
     @contract = KzSignatureRequest.find_by!(verify_token: params[:id].to_s.presence || '-', status: 'signed')

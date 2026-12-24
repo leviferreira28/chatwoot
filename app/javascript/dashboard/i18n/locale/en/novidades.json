@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KZSIGN_QR_ITI_FIX": {
+        "TITLE": "KzSign QR Code in the ITI validator",
+        "TEXT": "The QR Code of contracts signed with KzSign is now accepted by validar.iti.gov.br: before, the validator showed \"Use a compatible QR Code\". Contracts already signed work too, with no need to sign again."
+      },
       "KZSIGN_FOOTER": {
         "TITLE": "KzSign footer on every page",
         "TEXT": "The PDF signed with KzSign now has, at the foot of every page (contract and report), a discreet line with the protocol, the access code to check it at validar.iti.gov.br and the legal basis of the electronic signature, like ZapSign."

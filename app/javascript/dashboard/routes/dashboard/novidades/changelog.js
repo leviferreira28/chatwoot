@@ -12,6 +12,12 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'KZSIGN_QR_ITI_FIX',
+    area: 'SERVICE',
+    date: '2026-12-24',
+    kind: 'fix',
+  },
   { key: 'KZSIGN_FOOTER', area: 'SERVICE', date: '2026-12-24' },
   { key: 'KZSIGN_ATTACHMENTS', area: 'SERVICE', date: '2026-12-24' },
   {

@@ -26,6 +26,12 @@ RSpec.describe 'Public KzSign QR Code check', type: :request do
     expect(response.body).to eq('%PDF-1.4 sealed')
   end
 
+  it 'accepts the format with the "+" unencoded, as the ITI validator sends it' do
+    get "#{url}?_secretCode=#{contract.access_code}&_format=application/validador-iti+json"
+
+    expect(response.parsed_body.dig('prescription', 'signatureFiles', 0, 'url')).to include("#{contract.verify_token}/document")
+  end
+
   it 'sends a plain QR Code scan to the validator and hides contracts not signed' do
     get url
     expect(response).to redirect_to('https://validar.iti.gov.br/')
