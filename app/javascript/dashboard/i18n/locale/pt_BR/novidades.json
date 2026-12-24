@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZSIGN_AI_CPF": {
+        "TITLE": "Verificação por IA: CPF do contato e sem alerta por falta de CPF",
+        "TEXT": "A verificação de identidade por IA da KzSign agora usa o CPF salvo no contato ou na conversa (o mesmo que a consulta do HubSoft usa) quando o contrato não tem a variável de CPF, como nos PDFs vindos do HubSoft. E a falta do CPF não gera mais \"Atenção\" sozinha."
+      },
       "KZSIGN_FASTER_PAGE": {
         "TITLE": "Página de assinatura abre mais rápido",
         "TEXT": "A página de assinatura da KzSign ficou bem mais leve na primeira abertura (o estilo dela caiu de cerca de 1 MB para 40 KB) e mostra \"Carregando o contrato…\" na hora, em vez de ficar em branco."

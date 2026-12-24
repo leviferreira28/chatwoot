@@ -18,6 +18,7 @@ class KzSignature::IdentityCheck
     Regras:
     - rosto: a pessoa da selfie é a mesma da foto do documento.
     - nome e cpf: comparados com os dados do contrato; diferenças só de acento, maiúsculas ou abreviação não contam.
+    - Sem CPF informado, use "sem_cpf": a falta do CPF não é motivo de "atencao" nem aparece no motivo.
     - documento suspeito: foto de tela, montagem, recorte, documento de outra pessoa ou imagem que não é documento.
     - resultado "confere" só quando tudo o que deu para conferir bate e o documento parece original;
       "nao_confere" quando o rosto, o nome ou o CPF claramente não batem; nos outros casos, "atencao".
@@ -69,9 +70,22 @@ class KzSignature::IdentityCheck
     lines.join("\n")
   end
 
-  # The CPF filled in the contract's variables, when there is one
+  # The CPF of the contract's variables, or else the one saved on the conversation or the contact
+  # (as HubSoft's lookup reads it), when there is one
   def cpf
-    @cpf ||= Array(request.answers).find { |answer| answer['variable'].to_s.downcase.include?('cpf') }&.dig('value').to_s
+    @cpf ||= contract_cpf.presence || saved_cpf.to_s
+  end
+
+  def contract_cpf
+    Array(request.answers).find { |answer| answer['variable'].to_s.downcase.include?('cpf') }&.dig('value').to_s
+  end
+
+  def saved_cpf
+    [request.conversation&.custom_attributes, request.contact&.custom_attributes].compact.each do |attributes|
+      value = Hubsoft::CustomerLookupService::DOCUMENT_ATTRIBUTES.lazy.map { |key| attributes[key] }.find(&:present?)
+      return value if value.present?
+    end
+    nil
   end
 
   # { label:, mime_type:, data: } of each photo; a PDF document by its first page

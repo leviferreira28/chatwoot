@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KZSIGN_AI_CPF": {
+        "TITLE": "AI check: contact's CPF and no warning for a missing CPF",
+        "TEXT": "The KzSign AI identity check now uses the CPF saved on the contact or the conversation (the same the HubSoft lookup uses) when the contract has no CPF variable, as with PDFs from HubSoft. And a missing CPF alone no longer gives \"Attention\"."
+      },
       "KZSIGN_FASTER_PAGE": {
         "TITLE": "Signing page opens faster",
         "TEXT": "The KzSign signing page is much lighter on the first visit (its stylesheet went from about 1 MB to 40 KB) and shows \"Loading the contract…\" right away instead of a blank screen."

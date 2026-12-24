@@ -58,4 +58,15 @@ RSpec.describe KzSignature::IdentityCheck do
 
     expect(conversation.messages.where(private: true)).to be_empty
   end
+
+  it 'uses the CPF saved on the contact when the contract has none, as with a PDF from HubSoft' do
+    request.update!(answers: [])
+    request.contact.update!(custom_attributes: { 'cpf_cnpj' => '987.654.321-00' })
+    stub_request(:post, completions).to_return(answer('{"resultado": "confere", "motivo": "Tudo confere."}'))
+
+    described_class.new(request).perform
+
+    expect(a_request(:post, completions).with { |http| http.body.include?('987.654.321-00') }).to have_been_made.once
+    expect(request.reload.identity_check['result']).to eq('match')
+  end
 end
