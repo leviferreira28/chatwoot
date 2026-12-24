@@ -5,7 +5,7 @@
 class KzSignatureSetting < ApplicationRecord
   include KzAuditable
   kz_audited screen: 'kz_signature', label: ->(_record) { I18n.t('kz_signature.audit_label') },
-             fields: { only: %w[certificate_subject certificate_expires_at tsa_url link_days] }
+             fields: { only: %w[enabled certificate_subject certificate_expires_at tsa_url link_days] }
 
   # Free public RFC 3161 server, until an ICP-Brasil one is hired
   DEFAULT_TSA_URL = 'http://timestamp.digicert.com'.freeze
@@ -31,9 +31,16 @@ class KzSignatureSetting < ApplicationRecord
     certificate.present? && certificate_password.present?
   end
 
-  # Signing needs a certificate still valid
+  # Sending needs it turned on and a certificate still valid (a contract already sent is still
+  # sealed while it is off)
   def ready?
-    certificate? && certificate_expires_at.present? && certificate_expires_at.future?
+    enabled? && certificate? && certificate_expires_at.present? && certificate_expires_at.future?
+  end
+
+  # Contracts the certificate is still needed for: waiting for the customer or being sealed
+  def contracts_in_progress
+    account.kz_signature_requests.where(status: 'signing')
+           .or(account.kz_signature_requests.where(status: 'pending', expires_at: Time.current..))
   end
 
   def certificate_bytes

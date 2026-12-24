@@ -900,6 +900,8 @@
       "LOCATION": "Localização obrigatória",
       "DRAW": "Desenhar a assinatura",
       "TYPE": "Digitar o nome"
-    }
+    },
+    "ENABLED": "KzSign ativa (desligue para pausar novos envios; contratos já enviados continuam)",
+    "REMOVE_BLOCKED": "Há {count} contrato(s) aguardando assinatura ou sendo lacrado(s). A remoção fica liberada depois que eles forem assinados ou cancelados (aba Contratos da conversa)."
   }
 }

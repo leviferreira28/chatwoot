@@ -25,7 +25,7 @@ class KzSignature::CancelService
   end
 
   def cancel_zapsign
-    client = Zapsign::Client.for(contract.account)
+    client = Zapsign::Client.for(contract.account, even_off: true)
     raise Error, I18n.t('zapsign.errors.no_credential') if client.nil?
 
     client.delete_document(contract.doc_token)

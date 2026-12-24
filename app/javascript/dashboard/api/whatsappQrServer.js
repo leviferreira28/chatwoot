@@ -13,6 +13,11 @@ class WhatsappQrServerAPI extends ApiClient {
     });
   }
 
+  // Back to the stack's own service
+  remove(provider) {
+    return axios.delete(`${this.url}/${provider}`);
+  }
+
   test(provider) {
     return axios.post(`${this.url}/${provider}/test`);
   }

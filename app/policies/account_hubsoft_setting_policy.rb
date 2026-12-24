@@ -10,4 +10,8 @@ class AccountHubsoftSettingPolicy < ApplicationPolicy
   def test?
     @account_user.administrator?
   end
+
+  def destroy?
+    @account_user.administrator?
+  end
 end

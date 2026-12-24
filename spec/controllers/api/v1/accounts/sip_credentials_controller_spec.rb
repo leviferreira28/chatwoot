@@ -49,4 +49,12 @@ RSpec.describe 'SIP Credentials API', type: :request do
     expect(credential.sip_username).to eq('new_wss')
     expect(credential.sip_password).to eq('secret')
   end
+
+  it 'gives the softphone nothing to register to while the account has the phone system off' do
+    account.create_voip_setting!(websocket_url: 'wss://pabx.example.com/ws', sip_domain: 'pabx.example.com', enabled: false)
+
+    get url, headers: agent.create_new_auth_token, as: :json
+
+    expect(response.parsed_body).to include('phone_off' => true, 'websocket_url' => nil, 'sip_domain' => nil)
+  end
 end

@@ -14,6 +14,12 @@ class Api::V1::Accounts::HubsoftSettingsController < Api::V1::Accounts::BaseCont
     render :show
   end
 
+  # Erases the connection (address, user, keys, PIX); turning it off keeps them (enabled)
+  def destroy
+    @setting.destroy! if @setting.persisted?
+    head :ok
+  end
+
   def test
     return render_could_not_create_error(I18n.t('hubsoft.errors.not_configured')) unless @setting.persisted?
 

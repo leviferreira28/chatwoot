@@ -1252,6 +1252,8 @@ en:
       failed: "Contract \"%{contract}\" was signed, but the PDF could not be sealed (KzSign). Check the kzsign service and the certificate."
       canceled: "Contract \"%{contract}\" canceled by %{by} (%{provider}). Reason: %{reason}"
     errors:
+      disabled: "KzSign is turned off in Setup › Integration › KzSign."
+      remove_waiting: "There are %{count} contract(s) waiting for the signature or being sealed. KzSign can only be removed once they are signed or canceled (the conversation Contracts tab)."
       not_ready: "Set the A1 certificate in Setup › Integration › KzSign."
       no_signer: "The contact needs a name and a WhatsApp number to sign."
       service: "The document service did not answer: %{error}"
@@ -1331,6 +1333,7 @@ en:
         canceled: Contract canceled
   zapsign:
     errors:
+      disabled: "ZapSign is turned off in Setup › Integration › ZapSign."
       pdf: "Send a PDF file of up to 10 MB."
       no_credential: "Set up ZapSign in Setup › Integrations › ZapSign."
       no_signer: "The contact needs a name and a WhatsApp number to sign."

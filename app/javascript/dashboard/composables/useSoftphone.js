@@ -232,7 +232,10 @@ export function useSoftphone() {
   const isRegistered = computed(
     () => connectionState.value === CONNECTION_STATES.REGISTERED
   );
-  const isConfigured = computed(() => !!settings.value?.configured);
+  // A phone system turned off in Integração › Telefonia hides the softphone
+  const isConfigured = computed(
+    () => !!settings.value?.configured && !settings.value?.phone_off
+  );
 
   const loadSettings = async () => {
     const response = await SipCredentialAPI.show();

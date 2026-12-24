@@ -15,12 +15,19 @@ import SettingsLayout from '../SettingsLayout.vue';
 // Every integration of the account in one place: our own and Chatwoot's apps
 const { t } = useI18n();
 
-const isPhoneConfigured = ref(false);
-const isHubsoftConfigured = ref(false);
-const isCopilotConfigured = ref(false);
-const isTranscriptionConfigured = ref(false);
-const isZapsignConfigured = ref(false);
-const isKzSignatureReady = ref(false);
+// Each integration: 'connected', 'disabled' (saved but turned off) or 'none'
+const states = ref({});
+const STATE_LABELS = {
+  connected: 'INTEGRATION_HUB.CONNECTED',
+  disabled: 'INTEGRATION_HUB.DISABLED',
+  none: 'INTEGRATION_HUB.NOT_CONFIGURED',
+};
+const stateOf = (saved, enabled) => {
+  if (!saved) return 'none';
+  return enabled ? 'connected' : 'disabled';
+};
+const statusOf = key => t(STATE_LABELS[states.value[key] || 'none']);
+const isConnected = key => states.value[key] === 'connected';
 // The KzSign only for accounts whose plan includes it
 const { isCloudFeatureEnabled } = useAccount();
 const hasKzSignature = computed(() => isCloudFeatureEnabled('kz_signature'));
@@ -34,10 +41,8 @@ const cards = computed(() => [
     icon: 'i-lucide-phone',
     title: t('INTEGRATION_HUB.PHONE.TITLE'),
     description: t('INTEGRATION_HUB.PHONE.DESCRIPTION'),
-    status: isPhoneConfigured.value
-      ? t('INTEGRATION_HUB.CONNECTED')
-      : t('INTEGRATION_HUB.NOT_CONFIGURED'),
-    isConnected: isPhoneConfigured.value,
+    status: statusOf('phone'),
+    isConnected: isConnected('phone'),
     to: { name: 'settings_integration_phone' },
   },
   ...(isSuperAdmin.value
@@ -58,10 +63,8 @@ const cards = computed(() => [
     icon: 'i-lucide-router',
     title: t('INTEGRATION_HUB.HUBSOFT.TITLE'),
     description: t('INTEGRATION_HUB.HUBSOFT.DESCRIPTION'),
-    status: isHubsoftConfigured.value
-      ? t('INTEGRATION_HUB.CONNECTED')
-      : t('INTEGRATION_HUB.NOT_CONFIGURED'),
-    isConnected: isHubsoftConfigured.value,
+    status: statusOf('hubsoft'),
+    isConnected: isConnected('hubsoft'),
     to: { name: 'settings_integration_hubsoft' },
   },
   {
@@ -69,10 +72,8 @@ const cards = computed(() => [
     icon: 'i-lucide-file-signature',
     title: t('INTEGRATION_HUB.ZAPSIGN.TITLE'),
     description: t('INTEGRATION_HUB.ZAPSIGN.DESCRIPTION'),
-    status: isZapsignConfigured.value
-      ? t('INTEGRATION_HUB.CONNECTED')
-      : t('INTEGRATION_HUB.NOT_CONFIGURED'),
-    isConnected: isZapsignConfigured.value,
+    status: statusOf('zapsign'),
+    isConnected: isConnected('zapsign'),
     to: { name: 'settings_integration_zapsign' },
   },
   ...(hasKzSignature.value
@@ -82,10 +83,8 @@ const cards = computed(() => [
           icon: 'i-lucide-pen-line',
           title: t('KZ_SIGNATURE.TITLE'),
           description: t('KZ_SIGNATURE.DESCRIPTION'),
-          status: isKzSignatureReady.value
-            ? t('INTEGRATION_HUB.CONNECTED')
-            : t('INTEGRATION_HUB.NOT_CONFIGURED'),
-          isConnected: isKzSignatureReady.value,
+          status: statusOf('kz_signature'),
+          isConnected: isConnected('kz_signature'),
           to: { name: 'settings_integration_kz_signature' },
         },
       ]
@@ -95,10 +94,8 @@ const cards = computed(() => [
     icon: 'i-ph-sparkle-fill',
     title: t('INTEGRATION_HUB.COPILOT.TITLE'),
     description: t('INTEGRATION_HUB.COPILOT.DESCRIPTION'),
-    status: isCopilotConfigured.value
-      ? t('INTEGRATION_HUB.CONNECTED')
-      : t('INTEGRATION_HUB.NOT_CONFIGURED'),
-    isConnected: isCopilotConfigured.value,
+    status: statusOf('copilot'),
+    isConnected: isConnected('copilot'),
     to: { name: 'settings_integration_copilot' },
   },
   {
@@ -106,10 +103,8 @@ const cards = computed(() => [
     icon: 'i-lucide-audio-lines',
     title: t('INTEGRATION_HUB.TRANSCRIPTION.TITLE'),
     description: t('INTEGRATION_HUB.TRANSCRIPTION.DESCRIPTION'),
-    status: isTranscriptionConfigured.value
-      ? t('INTEGRATION_HUB.CONNECTED')
-      : t('INTEGRATION_HUB.NOT_CONFIGURED'),
-    isConnected: isTranscriptionConfigured.value,
+    status: statusOf('transcription'),
+    isConnected: isConnected('transcription'),
     to: { name: 'settings_integration_transcription' },
   },
   {
@@ -123,32 +118,35 @@ const cards = computed(() => [
   },
 ]);
 
+const dataOf = result =>
+  result.status === 'fulfilled' ? result.value.data : {};
+
 onMounted(async () => {
-  const [phone, hubsoft, copilot, transcription, zapsign] =
+  const [phone, hubsoft, copilot, transcription, zapsign] = (
     await Promise.allSettled([
       VoipSettingAPI.show(),
       HubsoftSettingAPI.show(),
       CopilotSettingAPI.show(),
       TranscriptionSettingAPI.show(),
       ZapsignSettingAPI.show(),
-    ]);
-  isPhoneConfigured.value =
-    phone.status === 'fulfilled' && phone.value.data.configured;
-  isHubsoftConfigured.value =
-    hubsoft.status === 'fulfilled' && hubsoft.value.data.configured;
-  isCopilotConfigured.value =
-    copilot.status === 'fulfilled' && copilot.value.data.configured;
-  isTranscriptionConfigured.value =
-    transcription.status === 'fulfilled' && transcription.value.data.configured;
-  isZapsignConfigured.value =
-    zapsign.status === 'fulfilled' && zapsign.value.data.configured;
-  if (hasKzSignature.value) {
-    try {
-      const { data } = await KzSignatureSettingAPI.show();
-      isKzSignatureReady.value = data.ready;
-    } catch (error) {
-      isKzSignatureReady.value = false;
-    }
+    ])
+  ).map(dataOf);
+  states.value = {
+    phone: stateOf(phone.configured, phone.enabled),
+    hubsoft: stateOf(hubsoft.configured, hubsoft.enabled),
+    copilot: stateOf(copilot.has_api_key, copilot.enabled),
+    transcription: stateOf(transcription.has_api_key, transcription.enabled),
+    zapsign: stateOf(zapsign.configured, zapsign.enabled),
+  };
+  if (!hasKzSignature.value) return;
+  try {
+    const { data } = await KzSignatureSettingAPI.show();
+    states.value = {
+      ...states.value,
+      kz_signature: stateOf(data.configured, data.enabled),
+    };
+  } catch (error) {
+    // Without the module the card shows "not configured"
   }
 });
 </script>
@@ -184,7 +182,9 @@ onMounted(async () => {
               :class="
                 card.isConnected
                   ? 'bg-n-teal-9/10 text-n-teal-11'
-                  : 'bg-n-alpha-2 text-n-slate-11'
+                  : states[card.key] === 'disabled'
+                    ? 'bg-n-amber-9/10 text-n-amber-11'
+                    : 'bg-n-alpha-2 text-n-slate-11'
               "
             >
               {{ card.status }}

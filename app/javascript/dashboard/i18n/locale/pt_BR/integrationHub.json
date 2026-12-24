@@ -31,7 +31,8 @@
       "WEBSOCKET_URL_PLACEHOLDER": "wss://pabx.suaempresa.com.br:8089/ws",
       "SIP_DOMAIN_PLACEHOLDER": "pabx.suaempresa.com.br",
       "WHATSAPP_ROUTE": "O PABX tem rota para ligar no WhatsApp do cliente",
-      "WHATSAPP_ROUTE_HINT": "Ao ligar para um cliente, o atendente escolhe entre o telefone e o WhatsApp. O identificador da rota de cada número fica nas configurações do canal. Desligado, a ligação sai direto pelo telefone."
+      "WHATSAPP_ROUTE_HINT": "Ao ligar para um cliente, o atendente escolhe entre o telefone e o WhatsApp. O identificador da rota de cada número fica nas configurações do canal. Desligado, a ligação sai direto pelo telefone.",
+      "ENABLED": "Telefonia ativa (desligue para pausar as chamadas sem apagar a configuração)"
     },
     "HUBSOFT": {
       "TITLE": "Hubsoft",
@@ -196,7 +197,28 @@
       "MODELS_SAVED": "Modelos de contrato salvos",
       "SAVE_ERROR": "Não foi possível salvar a ZapSign.",
       "TEST_ERROR": "A ZapSign não respondeu com esta chave.",
-      "USAGE_HINT": "Para a IA gerar o termo, deixe a ferramenta gerar_contrato ligada em Inteligência artificial › Ferramentas › ZapSign e no agente."
+      "USAGE_HINT": "Para a IA gerar o termo, deixe a ferramenta gerar_contrato ligada em Inteligência artificial › Ferramentas › ZapSign e no agente.",
+      "ENABLED": "ZapSign ativa (desligue para pausar os envios sem apagar a chave e os modelos)"
+    },
+    "DISABLED": "Desativado"
+  },
+  "INTEGRATION_REMOVAL": {
+    "TITLE": "Remover integração",
+    "HINT": "Apaga o que foi salvo aqui (chaves, certificado e configurações). Para só pausar, use o botão Ativa no topo da página.",
+    "BUTTON": "Remover integração",
+    "CONFIRM_TITLE": "Remover esta integração?",
+    "CONFIRM": "Remover",
+    "KEEPS": "O histórico não é apagado: contratos, notas e transcrições já feitos continuam onde estão. Para voltar a usar, é só configurar de novo.",
+    "DONE": "Integração removida",
+    "ERROR": "Não foi possível remover a integração.",
+    "IMPACT": {
+      "PHONE": "As chamadas pelo KzChat e os eventos da central (webhook) param. Se o servidor tiver uma central padrão configurada, ela volta a ser usada.",
+      "HUBSOFT": "As ferramentas da IA com o HubSoft (consulta de cliente, faturas, PIX, chamados), o registro de chamado ao resolver a conversa e as ferramentas de rede param.",
+      "ZAPSIGN": "A chave e os modelos de contrato são apagados. O envio pela aba Contratos e a ferramenta gerar_contrato da IA param; a IA passa a encaminhar para a equipe.",
+      "KZ_SIGNATURE": "O certificado A1, o carimbo do tempo e a validade do link são apagados. Novos contratos não podem ser enviados pela KzSign. Os modelos de contrato continuam salvos.",
+      "COPILOT": "A chave e o provedor de IA do copiloto são apagados. Sugestões de resposta, reescrita e resumos param.",
+      "TRANSCRIPTION": "O serviço e a chave são apagados. Novos áudios deixam de ser transcritos.",
+      "WHATSAPP_QR": "O servidor salvo é apagado e as caixas de WhatsApp (QR Code) voltam a usar o serviço padrão do servidor."
     }
   }
 }

@@ -900,6 +900,8 @@
       "LOCATION": "Required location",
       "DRAW": "Draw the signature",
       "TYPE": "Type the name"
-    }
+    },
+    "ENABLED": "KzSign on (turn off to pause new sends; contracts already sent go on)",
+    "REMOVE_BLOCKED": "There are {count} contract(s) waiting for the signature or being sealed. Removal is allowed once they are signed or canceled (the conversation Contracts tab)."
   }
 }

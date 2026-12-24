@@ -17,6 +17,11 @@ class VoipSettingAPI extends ApiClient {
   regenerateWebhookToken() {
     return axios.post(`${this.url}/regenerate_webhook_token`);
   }
+
+  // Integração › remove: erases what was saved
+  remove() {
+    return axios.delete(this.url);
+  }
 }
 
 export default new VoipSettingAPI();

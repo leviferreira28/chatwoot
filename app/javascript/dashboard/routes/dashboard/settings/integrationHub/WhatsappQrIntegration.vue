@@ -8,6 +8,7 @@ import WhatsappQrServerAPI from 'dashboard/api/whatsappQrServer';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
+import IntegrationRemoval from 'dashboard/components-next/integration/IntegrationRemoval.vue';
 
 // Servers of the unofficial WhatsApp engines (Evolution Go, Evolution API), used by every
 // WhatsApp (QR code) inbox of the installation. Super admins only. Until a server is
@@ -121,6 +122,12 @@ const save = async provider => {
   }
 };
 
+// Back to the stack's own service: the form shows it again
+const removeServer = async provider => {
+  const response = await WhatsappQrServerAPI.remove(provider);
+  applyServer(response.data);
+};
+
 const test = async provider => {
   busyAction.value = `test-${provider}`;
   try {
@@ -157,97 +164,106 @@ onMounted(async () => {
     </template>
     <template #body>
       <div class="flex flex-col gap-6 max-w-2xl">
-        <form
+        <div
           v-for="server in servers"
           :key="server.provider"
-          class="flex flex-col gap-4 p-4 rounded-xl border border-n-weak bg-n-alpha-1"
-          @submit.prevent="save(server.provider)"
+          class="flex flex-col gap-3"
         >
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-heading-3 text-n-slate-12">
-              {{ providerLabels[server.provider] }}
-            </h3>
-            <span
-              v-if="licenses[server.provider]"
-              class="px-2 py-0.5 rounded-md text-label-small"
-              :class="licenseState(server.provider).classes"
-            >
-              {{ licenseLabel(server.provider) }}
-            </span>
-          </div>
-          <div
-            v-if="licenses[server.provider]?.status === 'inactive'"
-            class="flex flex-col gap-2 p-3 rounded-lg bg-n-amber-9/10"
+          <form
+            class="flex flex-col gap-4 p-4 rounded-xl border border-n-weak bg-n-alpha-1"
+            @submit.prevent="save(server.provider)"
           >
-            <p class="mb-0 text-body-main text-n-amber-11">
-              {{ $t('INTEGRATION_HUB.WHATSAPP_QR.LICENSE.EXPLAIN') }}
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-heading-3 text-n-slate-12">
+                {{ providerLabels[server.provider] }}
+              </h3>
+              <span
+                v-if="licenses[server.provider]"
+                class="px-2 py-0.5 rounded-md text-label-small"
+                :class="licenseState(server.provider).classes"
+              >
+                {{ licenseLabel(server.provider) }}
+              </span>
+            </div>
+            <div
+              v-if="licenses[server.provider]?.status === 'inactive'"
+              class="flex flex-col gap-2 p-3 rounded-lg bg-n-amber-9/10"
+            >
+              <p class="mb-0 text-body-main text-n-amber-11">
+                {{ $t('INTEGRATION_HUB.WHATSAPP_QR.LICENSE.EXPLAIN') }}
+              </p>
+              <div>
+                <Button
+                  type="button"
+                  :label="$t('INTEGRATION_HUB.WHATSAPP_QR.LICENSE.ACTIVATE')"
+                  :is-loading="busyAction === `license-${server.provider}`"
+                  amber
+                  sm
+                  @click="activateLicense(server.provider)"
+                />
+              </div>
+            </div>
+            <p
+              v-if="server.environment_url"
+              class="mb-0 px-3 py-2 rounded-lg bg-n-teal-9/10 text-n-teal-11 text-body-main"
+            >
+              {{
+                $t('INTEGRATION_HUB.WHATSAPP_QR.USING_STACK', {
+                  url: server.environment_url,
+                })
+              }}
             </p>
-            <div>
+
+            <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+              {{ $t('INTEGRATION_HUB.WHATSAPP_QR.URL') }}
+              <input
+                v-model.trim="forms[server.provider].base_url"
+                type="url"
+                class="!mb-0 font-mono"
+                :placeholder="$t('INTEGRATION_HUB.WHATSAPP_QR.URL_PLACEHOLDER')"
+              />
+            </label>
+
+            <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+              {{ $t('INTEGRATION_HUB.WHATSAPP_QR.API_KEY') }}
+              <input
+                v-model.trim="forms[server.provider].api_key"
+                type="password"
+                autocomplete="new-password"
+                class="!mb-0 font-mono"
+                :placeholder="
+                  server.api_key_saved
+                    ? $t('INTEGRATION_HUB.WHATSAPP_QR.API_KEY_KEEP')
+                    : ''
+                "
+              />
+              <span>{{ $t('INTEGRATION_HUB.WHATSAPP_QR.API_KEY_HINT') }}</span>
+            </label>
+
+            <div class="flex flex-wrap gap-2">
+              <Button
+                type="submit"
+                :label="$t('INTEGRATION_HUB.WHATSAPP_QR.SAVE')"
+                :is-loading="busyAction === `save-${server.provider}`"
+                sm
+              />
               <Button
                 type="button"
-                :label="$t('INTEGRATION_HUB.WHATSAPP_QR.LICENSE.ACTIVATE')"
-                :is-loading="busyAction === `license-${server.provider}`"
-                amber
+                :label="$t('INTEGRATION_HUB.WHATSAPP_QR.TEST')"
+                :is-loading="busyAction === `test-${server.provider}`"
+                slate
+                faded
                 sm
-                @click="activateLicense(server.provider)"
+                @click="test(server.provider)"
               />
             </div>
-          </div>
-          <p
-            v-if="server.environment_url"
-            class="mb-0 px-3 py-2 rounded-lg bg-n-teal-9/10 text-n-teal-11 text-body-main"
-          >
-            {{
-              $t('INTEGRATION_HUB.WHATSAPP_QR.USING_STACK', {
-                url: server.environment_url,
-              })
-            }}
-          </p>
-
-          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
-            {{ $t('INTEGRATION_HUB.WHATSAPP_QR.URL') }}
-            <input
-              v-model.trim="forms[server.provider].base_url"
-              type="url"
-              class="!mb-0 font-mono"
-              :placeholder="$t('INTEGRATION_HUB.WHATSAPP_QR.URL_PLACEHOLDER')"
-            />
-          </label>
-
-          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
-            {{ $t('INTEGRATION_HUB.WHATSAPP_QR.API_KEY') }}
-            <input
-              v-model.trim="forms[server.provider].api_key"
-              type="password"
-              autocomplete="new-password"
-              class="!mb-0 font-mono"
-              :placeholder="
-                server.api_key_saved
-                  ? $t('INTEGRATION_HUB.WHATSAPP_QR.API_KEY_KEEP')
-                  : ''
-              "
-            />
-            <span>{{ $t('INTEGRATION_HUB.WHATSAPP_QR.API_KEY_HINT') }}</span>
-          </label>
-
-          <div class="flex flex-wrap gap-2">
-            <Button
-              type="submit"
-              :label="$t('INTEGRATION_HUB.WHATSAPP_QR.SAVE')"
-              :is-loading="busyAction === `save-${server.provider}`"
-              sm
-            />
-            <Button
-              type="button"
-              :label="$t('INTEGRATION_HUB.WHATSAPP_QR.TEST')"
-              :is-loading="busyAction === `test-${server.provider}`"
-              slate
-              faded
-              sm
-              @click="test(server.provider)"
-            />
-          </div>
-        </form>
+          </form>
+          <IntegrationRemoval
+            v-if="server.configured"
+            :impact="$t('INTEGRATION_REMOVAL.IMPACT.WHATSAPP_QR')"
+            :remove="() => removeServer(server.provider)"
+          />
+        </div>
         <p class="mb-0 text-label-small text-n-slate-11">
           {{ $t('INTEGRATION_HUB.WHATSAPP_QR.POWERED_BY') }}
         </p>

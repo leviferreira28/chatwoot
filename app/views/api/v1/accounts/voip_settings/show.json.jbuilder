@@ -1,4 +1,5 @@
 json.configured @voip_setting.persisted?
+json.enabled @voip_setting.enabled
 json.provider_name @voip_setting.provider_name
 json.websocket_url @voip_setting.websocket_url
 json.sip_domain @voip_setting.sip_domain

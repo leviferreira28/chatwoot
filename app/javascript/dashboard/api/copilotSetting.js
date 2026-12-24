@@ -13,6 +13,11 @@ class CopilotSettingAPI extends ApiClient {
   save(copilotSetting) {
     return axios.patch(this.url, { copilot_setting: copilotSetting });
   }
+
+  // Integração › remove: erases what was saved
+  remove() {
+    return axios.delete(this.url);
+  }
 }
 
 export default new CopilotSettingAPI();

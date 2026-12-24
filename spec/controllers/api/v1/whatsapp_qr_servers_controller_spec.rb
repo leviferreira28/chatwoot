@@ -50,4 +50,13 @@ RSpec.describe 'WhatsApp QR servers API', type: :request do
 
     expect(response).to have_http_status(:unauthorized)
   end
+
+  it 'removes a saved server, going back to the variables' do
+    WhatsappQrServer.create!(provider: 'evolution_go', base_url: 'https://go.example.com', api_key: 'saved-key')
+
+    delete "#{url}/evolution_go", headers: super_admin.create_new_auth_token, as: :json
+
+    expect(response.parsed_body).to include('provider' => 'evolution_go', 'configured' => false)
+    expect(WhatsappQrServer.exists?(provider: 'evolution_go')).to be(false)
+  end
 end

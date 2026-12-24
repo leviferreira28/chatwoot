@@ -7,6 +7,8 @@ import VoipSettingAPI from 'dashboard/api/voipSetting';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
+import Switch from 'dashboard/components-next/switch/Switch.vue';
+import IntegrationRemoval from 'dashboard/components-next/integration/IntegrationRemoval.vue';
 
 const DEFAULT_DIAL_STRIP_PREFIX = '55';
 
@@ -17,7 +19,9 @@ const isLoading = ref(true);
 const isSaving = ref(false);
 const isRegenerating = ref(false);
 const webhookUrl = ref('');
+const isConfigured = ref(false);
 const form = ref({
+  enabled: true,
   provider_name: '',
   websocket_url: '',
   sip_domain: '',
@@ -26,7 +30,9 @@ const form = ref({
 });
 
 const fillForm = data => {
+  isConfigured.value = data.configured;
   form.value = {
+    enabled: data.configured ? data.enabled : true,
     provider_name: data.provider_name || '',
     websocket_url: data.websocket_url || '',
     sip_domain: data.sip_domain || '',
@@ -71,10 +77,16 @@ const regenerateWebhookUrl = async () => {
   }
 };
 
+const load = async () => {
+  const response = await VoipSettingAPI.show();
+  fillForm(response.data);
+};
+
+const removeSetting = () => VoipSettingAPI.remove();
+
 onMounted(async () => {
   try {
-    const response = await VoipSettingAPI.show();
-    fillForm(response.data);
+    await load();
   } finally {
     isLoading.value = false;
   }
@@ -94,6 +106,13 @@ onMounted(async () => {
     <template #body>
       <div class="flex flex-col gap-8 max-w-2xl">
         <section class="flex flex-col gap-4">
+          <label
+            v-if="isConfigured"
+            class="flex items-center gap-3 text-body-main text-n-slate-12"
+          >
+            <Switch v-model="form.enabled" />
+            {{ $t('INTEGRATION_HUB.PHONE.ENABLED') }}
+          </label>
           <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
             {{ $t('INTEGRATION_HUB.PHONE.PROVIDER_NAME') }}
             <input
@@ -200,6 +219,13 @@ onMounted(async () => {
             @click="regenerateWebhookUrl"
           />
         </section>
+
+        <IntegrationRemoval
+          v-if="isConfigured"
+          :impact="$t('INTEGRATION_REMOVAL.IMPACT.PHONE')"
+          :remove="removeSetting"
+          @removed="load"
+        />
       </div>
     </template>
   </SettingsLayout>

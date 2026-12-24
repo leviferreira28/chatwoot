@@ -21,4 +21,13 @@ RSpec.describe 'VoIP webhooks', type: :request do
 
     expect(response).to have_http_status(:not_found)
   end
+
+  it 'takes and drops events while the account has the phone system off' do
+    voip_setting.update!(enabled: false)
+
+    expect do
+      post "/webhooks/voip?token=#{voip_setting.webhook_token}", params: { event: 'call.recording' }, as: :json
+    end.not_to have_enqueued_job(Voip::WebhookEventJob)
+    expect(response).to have_http_status(:ok)
+  end
 end

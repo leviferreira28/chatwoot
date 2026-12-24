@@ -31,7 +31,8 @@
       "WEBSOCKET_URL_PLACEHOLDER": "wss://pbx.yourcompany.com:8089/ws",
       "SIP_DOMAIN_PLACEHOLDER": "pbx.yourcompany.com",
       "WHATSAPP_ROUTE": "The PBX has a route to call the customers' WhatsApp",
-      "WHATSAPP_ROUTE_HINT": "When calling a customer, the agent picks the phone line or WhatsApp. Set each WhatsApp inbox's route identifier in the inbox settings. Off, calls go straight to the phone line."
+      "WHATSAPP_ROUTE_HINT": "When calling a customer, the agent picks the phone line or WhatsApp. Set each WhatsApp inbox's route identifier in the inbox settings. Off, calls go straight to the phone line.",
+      "ENABLED": "Phone system on (turn off to pause calls without erasing the setup)"
     },
     "HUBSOFT": {
       "TITLE": "Hubsoft",
@@ -196,7 +197,28 @@
       "MODELS_SAVED": "Contract models saved",
       "SAVE_ERROR": "Could not save ZapSign.",
       "TEST_ERROR": "ZapSign did not answer with this key.",
-      "USAGE_HINT": "For the AI to generate the term, keep the gerar_contrato tool on in Artificial intelligence › Tools › ZapSign and in the agent."
+      "USAGE_HINT": "For the AI to generate the term, keep the gerar_contrato tool on in Artificial intelligence › Tools › ZapSign and in the agent.",
+      "ENABLED": "ZapSign on (turn off to pause sending without erasing the key and models)"
+    },
+    "DISABLED": "Turned off"
+  },
+  "INTEGRATION_REMOVAL": {
+    "TITLE": "Remove integration",
+    "HINT": "Erases what was saved here (keys, certificate and settings). To just pause it, use the On switch at the top of the page.",
+    "BUTTON": "Remove integration",
+    "CONFIRM_TITLE": "Remove this integration?",
+    "CONFIRM": "Remove",
+    "KEEPS": "History is not erased: contracts, notes and transcriptions already made stay where they are. To use it again, just set it up again.",
+    "DONE": "Integration removed",
+    "ERROR": "Could not remove the integration.",
+    "IMPACT": {
+      "PHONE": "Calls through KzChat and the PBX events (webhook) stop. If the server has a default PBX set up, it is used again.",
+      "HUBSOFT": "The AI tools with HubSoft (customer lookup, invoices, PIX, tickets), the ticket record when resolving the conversation and the network tools stop.",
+      "ZAPSIGN": "The key and contract models are erased. Sending from the Contracts tab and the AI gerar_contrato tool stop; the AI hands over to the team.",
+      "KZ_SIGNATURE": "The A1 certificate, the timestamp server and the link validity are erased. New contracts can't be sent with KzSign. The contract models stay saved.",
+      "COPILOT": "The copilot's AI key and provider are erased. Reply suggestions, rewrite and summaries stop.",
+      "TRANSCRIPTION": "The service and the key are erased. New audios are no longer transcribed.",
+      "WHATSAPP_QR": "The saved server is erased and the WhatsApp (QR Code) inboxes go back to the server's default service."
     }
   }
 }

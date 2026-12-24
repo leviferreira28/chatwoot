@@ -8,6 +8,7 @@ import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
+import IntegrationRemoval from 'dashboard/components-next/integration/IntegrationRemoval.vue';
 import {
   COPILOT_PROVIDERS,
   DEFAULT_COPILOT_PROVIDER,
@@ -82,6 +83,14 @@ const save = async () => {
     isSaving.value = false;
   }
 };
+
+const load = async () => {
+  const response = await CopilotSettingAPI.show();
+  fillForm(response.data);
+  loadCopilotSetting({ force: true });
+};
+
+const removeSetting = () => CopilotSettingAPI.remove();
 
 onMounted(async () => {
   try {
@@ -212,6 +221,12 @@ onMounted(async () => {
           {{ $t('INTEGRATION_HUB.COPILOT.USAGE_HINT') }}
         </p>
       </form>
+      <IntegrationRemoval
+        v-if="hasApiKey"
+        :impact="$t('INTEGRATION_REMOVAL.IMPACT.COPILOT')"
+        :remove="removeSetting"
+        @removed="load"
+      />
     </template>
   </SettingsLayout>
 </template>

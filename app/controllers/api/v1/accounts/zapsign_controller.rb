@@ -54,8 +54,10 @@ class Api::V1::Accounts::ZapsignController < Api::V1::Accounts::BaseController
 
   private
 
+  # Models and contracts can still be read while ZapSign is off; sending is what stops (the
+  # Contratos tab hides it by the status, and Zapsign::SendContractService refuses)
   def fetch_client
-    @client = Zapsign::Client.for(Current.account)
+    @client = Zapsign::Client.for(Current.account, even_off: true)
     render json: { error: I18n.t('zapsign.errors.no_credential') }, status: :unprocessable_entity if @client.nil?
   end
 

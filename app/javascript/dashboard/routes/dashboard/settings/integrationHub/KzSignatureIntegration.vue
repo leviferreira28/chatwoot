@@ -7,11 +7,14 @@ import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
+import Switch from 'dashboard/components-next/switch/Switch.vue';
+import IntegrationRemoval from 'dashboard/components-next/integration/IntegrationRemoval.vue';
 import KzSignatureTemplates from './KzSignatureTemplates.vue';
 
 // Integração › KzSign: the company's A1 certificate (checked before it is kept;
 // only who it belongs to and until when are shown), the timestamp server and the link's
-// validity, then the contract models.
+// validity, then the contract models. Turning it off stops new sends; removing it erases the
+// certificate and settings, only once no contract is waiting or being sealed.
 const { t, locale } = useI18n();
 
 const isLoading = ref(true);
@@ -30,6 +33,12 @@ const expiresAt = computed(() =>
         locale.value.replace('_', '-')
       )
     : ''
+);
+
+const isExpired = computed(
+  () =>
+    !!setting.value.certificate_expires_at &&
+    new Date(setting.value.certificate_expires_at) < new Date()
 );
 
 const apply = data => {
@@ -70,10 +79,26 @@ const saveCertificate = async () => {
 const saveOptions = () =>
   save({ tsaUrl: tsaUrl.value.trim(), linkDays: linkDays.value });
 
+const toggle = enabled => save({ enabled });
+
+const removalBlocked = computed(() =>
+  setting.value.contracts_in_progress
+    ? t('KZ_SIGNATURE.REMOVE_BLOCKED', {
+        count: setting.value.contracts_in_progress,
+      })
+    : ''
+);
+
+const load = async () => {
+  const { data } = await KzSignatureSettingAPI.show();
+  apply(data);
+};
+
+const removeSetting = () => KzSignatureSettingAPI.remove();
+
 onMounted(async () => {
   try {
-    const { data } = await KzSignatureSettingAPI.show();
-    apply(data);
+    await load();
   } finally {
     isLoading.value = false;
   }
@@ -99,6 +124,17 @@ onMounted(async () => {
     </template>
     <template #body>
       <div class="flex flex-col gap-6 max-w-2xl">
+        <label
+          v-if="setting.configured"
+          class="flex items-center gap-3 text-body-main text-n-slate-12"
+        >
+          <Switch
+            :model-value="setting.enabled"
+            :disabled="isSaving"
+            @update:model-value="toggle"
+          />
+          {{ $t('KZ_SIGNATURE.ENABLED') }}
+        </label>
         <section class="flex flex-col gap-3">
           <span class="text-heading-3 text-n-slate-12">
             {{ $t('KZ_SIGNATURE.CERTIFICATE') }}
@@ -118,7 +154,7 @@ onMounted(async () => {
                 })
               }}
             </span>
-            <span v-if="!setting.ready" class="text-n-ruby-11">
+            <span v-if="isExpired" class="text-n-ruby-11">
               {{ $t('KZ_SIGNATURE.CERTIFICATE_EXPIRED') }}
             </span>
             <span v-else-if="setting.expiring_soon" class="text-n-amber-11">
@@ -195,6 +231,14 @@ onMounted(async () => {
           </span>
           <KzSignatureTemplates />
         </section>
+
+        <IntegrationRemoval
+          v-if="setting.configured"
+          :impact="$t('INTEGRATION_REMOVAL.IMPACT.KZ_SIGNATURE')"
+          :blocked-reason="removalBlocked"
+          :remove="removeSetting"
+          @removed="load"
+        />
       </div>
     </template>
   </SettingsLayout>

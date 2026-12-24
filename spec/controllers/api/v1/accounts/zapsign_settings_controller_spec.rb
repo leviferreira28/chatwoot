@@ -50,4 +50,17 @@ RSpec.describe 'ZapSign settings API', type: :request do
 
     expect(response.parsed_body['message']).to include('1')
   end
+
+  it 'turns ZapSign off keeping the key, and removes key and models' do
+    patch url, params: { api_key: 'zs-token-123456', models: models }, headers: admin.create_new_auth_token, as: :json
+    patch url, params: { enabled: false }, headers: admin.create_new_auth_token, as: :json
+
+    expect(response.parsed_body).to include('configured' => true, 'enabled' => false)
+    expect(Zapsign::Client.for(account)).to be_nil
+    expect(Zapsign::Client.for(account, even_off: true)).to be_present
+
+    delete url, headers: admin.create_new_auth_token, as: :json
+    expect(account.credentials.where(provider: 'zapsign')).to be_empty
+    expect(AgentToolSetting.for(account).contract_models).to be_blank
+  end
 end

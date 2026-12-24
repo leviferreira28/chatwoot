@@ -5,7 +5,7 @@
 class Api::V1::Accounts::CopilotSettingsController < Api::V1::Accounts::BaseController
   ENGINE_KEYS = %w[provider api_base].freeze
 
-  before_action :check_admin_authorization?, only: [:update]
+  before_action :check_admin_authorization?, only: [:update, :destroy]
   before_action :fetch_hook
 
   def show
@@ -20,6 +20,12 @@ class Api::V1::Accounts::CopilotSettingsController < Api::V1::Accounts::BaseCont
     @hook.assign_attributes(status: enabled? ? :enabled : :disabled, settings: settings)
     @hook.save!
     render json: present_setting
+  end
+
+  # Erases the provider and key (the account's OpenAI integration, shared by its Captain tasks)
+  def destroy
+    @hook&.destroy!
+    head :ok
   end
 
   private

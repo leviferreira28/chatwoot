@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "INTEGRATION_REMOVE": {
+        "TITLE": "Turn off or remove integrations",
+        "TEXT": "In Setup › Integration, each integration got a Remove integration option at the end of its page, which erases what was saved (keys, certificate, settings) after a confirmation that explains what stops working. History is not erased. To just pause, Phone, ZapSign and KzSign got the On switch at the top (HubSoft, Copilot and Transcription already had it), and the cards show Turned off. KzSign can only be removed when no contract is waiting for the signature."
+      },
       "KZSIGN_MOBILE_FIX": {
         "TITLE": "Signing from the phone works",
         "TEXT": "On the signing page, the drawing box did not respond to the finger on phones: part of the page styling was not generated, so the screen scrolled instead of drawing. Fixed together with the new page."

@@ -47,4 +47,14 @@ RSpec.describe 'HubSoft settings API', type: :request do
 
     expect(response).to have_http_status(:unauthorized)
   end
+
+  it 'removes the connection for administrators only' do
+    patch url, params: setting_params, headers: admin.create_new_auth_token, as: :json
+
+    delete url, headers: agent.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:unauthorized)
+
+    delete url, headers: admin.create_new_auth_token, as: :json
+    expect(account.reload.hubsoft_setting).to be_nil
+  end
 end

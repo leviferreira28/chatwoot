@@ -61,4 +61,16 @@ RSpec.describe 'Account VoIP settings API', type: :request do
 
     expect(response).to have_http_status(:unauthorized)
   end
+
+  it 'turns the phone system off without erasing it and lets only administrators remove it' do
+    patch url, params: pbx_params, headers: admin.create_new_auth_token, as: :json
+    patch url, params: { voip_setting: { enabled: false } }, headers: admin.create_new_auth_token, as: :json
+    expect(response.parsed_body).to include('enabled' => false, 'sip_domain' => 'pabx.example.com')
+
+    delete url, headers: agent.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:unauthorized)
+
+    delete url, headers: admin.create_new_auth_token, as: :json
+    expect(account.reload.voip_setting).to be_nil
+  end
 end

@@ -193,7 +193,7 @@ Rails.application.routes.draw do
             end
           end
           resource :appearance, only: [:show, :update]
-          resource :hubsoft_setting, only: [:show, :update] do
+          resource :hubsoft_setting, only: [:show, :update, :destroy] do
             post :test
           end
           resources :hubsoft, only: [] do
@@ -261,12 +261,12 @@ Rails.application.routes.draw do
               get :runs
             end
           end
-          resource :copilot_setting, only: [:show, :update]
-          resource :transcription_setting, only: [:show, :update]
-          resource :zapsign_setting, only: [:show, :update] do
+          resource :copilot_setting, only: [:show, :update, :destroy]
+          resource :transcription_setting, only: [:show, :update, :destroy]
+          resource :zapsign_setting, only: [:show, :update, :destroy] do
             post :test
           end
-          resource :kz_signature_setting, only: [:show, :update]
+          resource :kz_signature_setting, only: [:show, :update, :destroy]
           resources :kz_signature_templates, only: [:index, :create, :update, :destroy]
           resources :kz_signatures, only: [:index, :create] do
             collection do
@@ -308,7 +308,7 @@ Rails.application.routes.draw do
           end
           resources :whatsapp_qr_inboxes, only: [:create]
           resources :whatsapp_qr_alerts, only: [:index]
-          resource :voip_setting, only: [:show, :update] do
+          resource :voip_setting, only: [:show, :update, :destroy] do
             post :regenerate_webhook_token
           end
           namespace :internal_chat do
@@ -774,7 +774,7 @@ Rails.application.routes.draw do
       # Frontend API endpoint to trigger SAML authentication flow
       post 'auth/saml_login', to: 'auth#saml_login'
 
-      resources :whatsapp_qr_servers, only: [:index, :update] do
+      resources :whatsapp_qr_servers, only: [:index, :update, :destroy] do
         member do
           post :test
           get :license

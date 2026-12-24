@@ -10,4 +10,8 @@ class AccountVoipSettingPolicy < ApplicationPolicy
   def regenerate_webhook_token?
     @account_user.administrator?
   end
+
+  def destroy?
+    @account_user.administrator?
+  end
 end

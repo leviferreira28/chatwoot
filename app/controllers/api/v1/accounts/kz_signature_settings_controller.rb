@@ -1,6 +1,8 @@
 # Integração › KzSign (administrators): the company's A1 certificate, checked by
 # kzsign before it is kept (who it belongs to and until when; the file and password are never
-# sent back), the timestamp server and how long a signing link lasts.
+# sent back), the timestamp server and how long a signing link lasts. Turning it off stops new
+# sends; removing it erases the certificate and settings (the contract models stay), and only
+# when no contract is waiting for the customer or being sealed, since sealing needs it.
 class Api::V1::Accounts::KzSignatureSettingsController < Api::V1::Accounts::BaseController
   include KzSignatureFeature
 
@@ -13,11 +15,21 @@ class Api::V1::Accounts::KzSignatureSettingsController < Api::V1::Accounts::Base
 
   def update
     store_certificate if params[:certificate].present?
-    @setting.assign_attributes(params.permit(:tsa_url, :link_days).to_h)
+    @setting.assign_attributes(params.permit(:enabled, :tsa_url, :link_days).to_h)
     @setting.save!
     render json: present
   rescue KzSignature::Client::Error => e
     render json: { error: I18n.t('kz_signature.errors.certificate', error: e.message) }, status: :unprocessable_entity
+  end
+
+  def destroy
+    waiting = @setting.contracts_in_progress.count
+    if waiting.positive?
+      return render json: { error: I18n.t('kz_signature.errors.remove_waiting', count: waiting) }, status: :unprocessable_entity
+    end
+
+    @setting.destroy! if @setting.persisted?
+    head :ok
   end
 
   private
@@ -40,7 +52,7 @@ class Api::V1::Accounts::KzSignatureSettingsController < Api::V1::Accounts::Base
       configured: @setting.certificate?, ready: @setting.ready?, certificate_subject: @setting.certificate_subject,
       certificate_issuer: @setting.certificate_issuer, certificate_expires_at: @setting.certificate_expires_at,
       expiring_soon: @setting.expiring_soon?, tsa_url: @setting.tsa_url, default_tsa_url: KzSignatureSetting::DEFAULT_TSA_URL,
-      link_days: @setting.link_days
+      link_days: @setting.link_days, enabled: @setting.enabled, contracts_in_progress: @setting.contracts_in_progress.count
     }
   end
 end

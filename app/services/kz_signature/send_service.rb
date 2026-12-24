@@ -11,6 +11,7 @@ class KzSignature::SendService
                     { template: nil, answers: [], pdf: nil, name: nil, message_sender: nil, notify_customer: true, options: {} }]
 
   def perform
+    raise Error, I18n.t('kz_signature.errors.disabled') unless setting.enabled?
     raise Error, I18n.t('kz_signature.errors.not_ready') unless setting.ready?
     raise Error, I18n.t('kz_signature.errors.no_signer') if signer_name.blank? || phone.blank?
 

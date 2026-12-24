@@ -9,9 +9,18 @@ class Zapsign::Client
 
   pattr_initialize :credential
 
-  def self.for(account)
-    credential = account.credentials.find_by(provider: 'zapsign') || Credential.available_to(account).find_by(provider: 'zapsign')
+  # nil while the account has ZapSign turned off (its key stays saved), except for canceling a
+  # contract already sent (even_off)
+  def self.for(account, even_off: false)
+    own = account.credentials.find_by(provider: 'zapsign')
+    return if own && off?(own) && !even_off
+
+    credential = own || Credential.available_to(account).find_by(provider: 'zapsign')
     credential && new(credential)
+  end
+
+  def self.off?(credential)
+    credential.settings.to_h['disabled'] == true
   end
 
   # The active models, up to MAX_TEMPLATE_PAGES pages of 20

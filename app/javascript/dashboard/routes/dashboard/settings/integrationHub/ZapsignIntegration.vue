@@ -6,11 +6,14 @@ import ZapsignSettingAPI from 'dashboard/api/zapsignSetting';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
+import Switch from 'dashboard/components-next/switch/Switch.vue';
+import IntegrationRemoval from 'dashboard/components-next/integration/IntegrationRemoval.vue';
 import ContractModelsForm from './ContractModelsForm.vue';
 
 // Integração › ZapSign: the key (production or test environment) and, once it works, the
 // contract model of each kind of term. Everything about ZapSign in one place: the
-// conversation's Contratos tab and the AI agents' gerar_contrato read from here.
+// conversation's Contratos tab and the AI agents' gerar_contrato read from here. It can be
+// turned off (key and models kept) or removed (both erased).
 const ENVIRONMENTS = ['production', 'sandbox'];
 const { t } = useI18n();
 
@@ -73,10 +76,30 @@ const saveModels = async models => {
   }
 };
 
+// Turned on or off at once, keeping the key and the models
+const toggle = async enabled => {
+  isSaving.value = true;
+  try {
+    const { data } = await ZapsignSettingAPI.save({ enabled });
+    apply(data);
+    useAlert(t('INTEGRATION_HUB.ZAPSIGN.SAVED'));
+  } catch (error) {
+    useAlert(errorOf(error, t('INTEGRATION_HUB.ZAPSIGN.SAVE_ERROR')));
+  } finally {
+    isSaving.value = false;
+  }
+};
+
+const load = async () => {
+  const { data } = await ZapsignSettingAPI.show();
+  apply(data);
+};
+
+const removeSetting = () => ZapsignSettingAPI.remove();
+
 onMounted(async () => {
   try {
-    const { data } = await ZapsignSettingAPI.show();
-    apply(data);
+    await load();
   } finally {
     isLoading.value = false;
   }
@@ -95,6 +118,17 @@ onMounted(async () => {
     </template>
     <template #body>
       <div class="flex flex-col gap-6 max-w-2xl">
+        <label
+          v-if="setting.configured"
+          class="flex items-center gap-3 text-body-main text-n-slate-12"
+        >
+          <Switch
+            :model-value="setting.enabled"
+            :disabled="isSaving"
+            @update:model-value="toggle"
+          />
+          {{ $t('INTEGRATION_HUB.ZAPSIGN.ENABLED') }}
+        </label>
         <section class="flex flex-col gap-4">
           <span class="text-heading-3 text-n-slate-12">
             {{ $t('INTEGRATION_HUB.ZAPSIGN.KEY_TITLE') }}
@@ -163,6 +197,12 @@ onMounted(async () => {
         <p class="text-label-small text-n-slate-11">
           {{ $t('INTEGRATION_HUB.ZAPSIGN.USAGE_HINT') }}
         </p>
+        <IntegrationRemoval
+          v-if="setting.configured"
+          :impact="$t('INTEGRATION_REMOVAL.IMPACT.ZAPSIGN')"
+          :remove="removeSetting"
+          @removed="load"
+        />
       </div>
     </template>
   </SettingsLayout>

@@ -1350,6 +1350,8 @@ pt_BR:
       failed: "Contrato \"%{contract}\" foi assinado, mas não foi possível lacrar o PDF (KzSign). Confira o serviço kzsign e o certificado."
       canceled: "Contrato \"%{contract}\" cancelado por %{by} (%{provider}). Motivo: %{reason}"
     errors:
+      disabled: "A KzSign está desativada em Configuração › Integração › KzSign."
+      remove_waiting: "Há %{count} contrato(s) aguardando assinatura ou sendo lacrado(s). A KzSign só pode ser removida depois que eles forem assinados ou cancelados (aba Contratos da conversa)."
       not_ready: "Configure o certificado A1 em Configuração › Integração › KzSign."
       no_signer: "O contato precisa ter nome e WhatsApp para assinar."
       service: "O serviço de documentos não respondeu: %{error}"
@@ -1429,6 +1431,7 @@ pt_BR:
         canceled: Contrato cancelado
   zapsign:
     errors:
+      disabled: "A ZapSign está desativada em Configuração › Integração › ZapSign."
       pdf: "Envie um arquivo PDF de até 10 MB."
       no_credential: "Configure a ZapSign em Configuração › Integração › ZapSign."
       no_signer: "O contato precisa ter nome e WhatsApp para assinar."

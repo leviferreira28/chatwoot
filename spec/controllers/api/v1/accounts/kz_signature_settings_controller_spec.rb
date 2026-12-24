@@ -38,4 +38,29 @@ RSpec.describe 'KzChat signature settings API', type: :request do
     expect(response).to have_http_status(:unprocessable_entity)
     expect(KzSignatureSetting.for(account)).not_to be_persisted
   end
+
+  describe 'turning off and removing' do
+    let(:conversation) { create(:conversation, account: account) }
+
+    before { ready_kz_signature(account) }
+
+    it 'stops new sends while off' do
+      patch url, params: { enabled: false }, headers: admin.create_new_auth_token
+
+      expect(response.parsed_body).to include('enabled' => false, 'configured' => true, 'ready' => false)
+    end
+
+    it 'removes the certificate only once no contract is waiting or being sealed' do
+      contract = kz_signature_request(conversation)
+
+      delete url, headers: admin.create_new_auth_token, as: :json
+      expect(response).to have_http_status(:unprocessable_entity)
+      expect(response.parsed_body['error']).to include('1')
+
+      contract.update!(status: 'canceled')
+      delete url, headers: admin.create_new_auth_token, as: :json
+      expect(response).to have_http_status(:ok)
+      expect(KzSignatureSetting.for(account).certificate?).to be(false)
+    end
+  end
 end

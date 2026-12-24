@@ -17,6 +17,11 @@ class HubsoftSettingAPI extends ApiClient {
   test() {
     return axios.post(`${this.url}/test`);
   }
+
+  // Integração › remove: erases what was saved
+  remove() {
+    return axios.delete(this.url);
+  }
 }
 
 export default new HubsoftSettingAPI();

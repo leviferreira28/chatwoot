@@ -62,4 +62,13 @@ RSpec.describe 'Transcription settings API', type: :request do
 
     expect(response).to have_http_status(:unauthorized)
   end
+
+  it 'removes the service and its key' do
+    put url, params: { transcription_setting: { enabled: true, api_key: 'gsk_kznet', model: 'whisper-large-v3-turbo', language: 'pt' } },
+             headers: admin.create_new_auth_token, as: :json
+
+    delete url, headers: admin.create_new_auth_token, as: :json
+
+    expect(account.reload.transcription_setting).to be_nil
+  end
 end

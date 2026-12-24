@@ -15,6 +15,11 @@ class TranscriptionSettingAPI extends ApiClient {
       transcription_setting: transcriptionSetting,
     });
   }
+
+  // Integração › remove: erases what was saved
+  remove() {
+    return axios.delete(this.url);
+  }
 }
 
 export default new TranscriptionSettingAPI();

@@ -1,8 +1,8 @@
 # The servers of the unofficial WhatsApp engines, managed from the dashboard by super
-# admins only. One per engine; without one, the engine's variables apply.
+# admins only. One per engine; without one (or once removed), the engine's variables apply.
 class Api::V1::WhatsappQrServersController < Api::BaseController
   before_action :ensure_super_admin
-  before_action :fetch_server, only: [:update, :test, :license, :license_register]
+  before_action :fetch_server, only: [:update, :destroy, :test, :license, :license_register]
 
   def index
     @servers = WhatsappQrServer::PROVIDERS.map { |provider| WhatsappQrServer.find_or_initialize_by(provider: provider) }
@@ -14,6 +14,13 @@ class Api::V1::WhatsappQrServersController < Api::BaseController
     attributes = attributes.except(:api_key) if attributes[:api_key].blank? && @server.persisted?
     @server.update!(attributes)
     render partial: 'api/v1/whatsapp_qr_servers/server', formats: [:json], locals: { server: @server }
+  end
+
+  # Back to the stack's own service (the engine's variables)
+  def destroy
+    @server.destroy! if @server.persisted?
+    render partial: 'api/v1/whatsapp_qr_servers/server', formats: [:json],
+           locals: { server: WhatsappQrServer.new(provider: @server.provider) }
   end
 
   # Lists the instances with the server key, which proves both the address and the key

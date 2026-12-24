@@ -7,6 +7,7 @@ import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
+import IntegrationRemoval from 'dashboard/components-next/integration/IntegrationRemoval.vue';
 
 const { t } = useI18n();
 
@@ -76,10 +77,16 @@ const testConnection = async () => {
   }
 };
 
+const load = async () => {
+  const response = await HubsoftSettingAPI.show();
+  fillForm(response.data);
+};
+
+const removeSetting = () => HubsoftSettingAPI.remove();
+
 onMounted(async () => {
   try {
-    const response = await HubsoftSettingAPI.show();
-    fillForm(response.data);
+    await load();
   } finally {
     isLoading.value = false;
   }
@@ -242,6 +249,12 @@ onMounted(async () => {
         <p class="text-body-main text-n-slate-11">
           {{ $t('INTEGRATION_HUB.HUBSOFT.USAGE_HINT') }}
         </p>
+        <IntegrationRemoval
+          v-if="isConfigured"
+          :impact="$t('INTEGRATION_REMOVAL.IMPACT.HUBSOFT')"
+          :remove="removeSetting"
+          @removed="load"
+        />
       </div>
     </template>
   </SettingsLayout>

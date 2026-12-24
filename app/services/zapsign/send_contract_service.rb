@@ -14,7 +14,7 @@ class Zapsign::SendContractService
                     { answers: [], pdf: nil, message_sender: nil, notify_customer: true }]
 
   def perform
-    raise Error, I18n.t('zapsign.errors.no_credential') if client.nil?
+    raise Error, I18n.t(saved_but_off? ? 'zapsign.errors.disabled' : 'zapsign.errors.no_credential') if client.nil?
     raise Error, I18n.t('zapsign.errors.no_signer') if signer_name.blank? || phone.blank?
 
     record = save(pdf ? client.upload_document(upload_body) : client.create_document(document_body))
@@ -35,6 +35,10 @@ class Zapsign::SendContractService
 
   def client
     @client ||= Zapsign::Client.for(conversation.account)
+  end
+
+  def saved_but_off?
+    Zapsign::Client.for(conversation.account, even_off: true).present?
   end
 
   # The customer's WhatsApp, without the country code

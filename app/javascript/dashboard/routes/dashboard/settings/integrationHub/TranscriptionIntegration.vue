@@ -7,6 +7,7 @@ import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
+import IntegrationRemoval from 'dashboard/components-next/integration/IntegrationRemoval.vue';
 
 // Audio transcription with the service the account picks (GroqCloud, OpenAI, ElevenLabs
 // or a server compatible with OpenAI): the text shows under each audio of the customer,
@@ -84,10 +85,16 @@ const save = async () => {
   }
 };
 
+const load = async () => {
+  const response = await TranscriptionSettingAPI.show();
+  fillForm(response.data);
+};
+
+const removeSetting = () => TranscriptionSettingAPI.remove();
+
 onMounted(async () => {
   try {
-    const response = await TranscriptionSettingAPI.show();
-    fillForm(response.data);
+    await load();
   } finally {
     isLoading.value = false;
   }
@@ -221,6 +228,12 @@ onMounted(async () => {
           />
         </div>
       </form>
+      <IntegrationRemoval
+        v-if="hasApiKey"
+        :impact="$t('INTEGRATION_REMOVAL.IMPACT.TRANSCRIPTION')"
+        :remove="removeSetting"
+        @removed="load"
+      />
     </template>
   </SettingsLayout>
 </template>

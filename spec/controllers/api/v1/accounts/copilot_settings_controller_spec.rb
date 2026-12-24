@@ -78,4 +78,14 @@ RSpec.describe 'Copilot settings API', type: :request do
     expect(response).to have_http_status(:unprocessable_entity)
     expect(account.hooks.find_by(app_id: 'openai').settings['api_key']).to eq('sk-old')
   end
+
+  it 'removes the key and provider for administrators only' do
+    put url, params: { copilot_setting: { api_key: 'sk-kznet' } }, headers: admin.create_new_auth_token, as: :json
+
+    delete url, headers: agent.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:unauthorized)
+
+    delete url, headers: admin.create_new_auth_token, as: :json
+    expect(account.hooks.where(app_id: 'openai')).to be_empty
+  end
 end

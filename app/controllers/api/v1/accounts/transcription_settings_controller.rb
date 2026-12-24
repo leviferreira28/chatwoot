@@ -15,6 +15,12 @@ class Api::V1::Accounts::TranscriptionSettingsController < Api::V1::Accounts::Ba
     render json: present_setting
   end
 
+  # Erases the service and its key; transcriptions already made stay under their audios
+  def destroy
+    @setting.destroy! if @setting.persisted?
+    head :ok
+  end
+
   private
 
   def fetch_setting
