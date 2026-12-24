@@ -17,15 +17,14 @@ class KzSignature::IdentityGate
       request.account.kz_signature_setting&.ai_credential.present?) || false
   end
 
-  # none, checking, ok, mismatch or locked
+  # none, checking, ok, mismatch or locked (mismatch also while the new photos are taken)
   def state
-    return 'none' unless required? && photos.complete?
+    return 'none' unless required?
     return 'locked' if locked?
+    return 'mismatch' if retaking?
+    return 'none' unless photos.complete?
 
-    check = request.identity_check
-    return waited_too_long? ? 'ok' : 'checking' if check['photos'] != photos.fingerprint
-
-    check['result'] == 'mismatch' ? 'mismatch' : 'ok'
+    checked_state
   end
 
   def holding?
@@ -37,6 +36,18 @@ class KzSignature::IdentityGate
   end
 
   private
+
+  # After a mismatch the photos are taken again, all of them
+  def retaking?
+    request.identity_check['retake'] && !photos.complete?
+  end
+
+  def checked_state
+    check = request.identity_check
+    return waited_too_long? ? 'ok' : 'checking' if check['photos'] != photos.fingerprint
+
+    check['result'] == 'mismatch' ? 'mismatch' : 'ok'
+  end
 
   def waited_too_long?
     last = request.events.reverse.find { |event| event['event'].to_s.start_with?('photo_') }

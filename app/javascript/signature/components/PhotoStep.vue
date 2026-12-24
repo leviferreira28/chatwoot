@@ -32,6 +32,10 @@ const camera = ref('');
 const sending = ref('');
 const errorMessage = ref('');
 const previews = ref({});
+
+const revoke = url => {
+  if (url !== PDF_TYPE) URL.revokeObjectURL(url);
+};
 const galleryInput = ref(null);
 let galleryKind = '';
 
@@ -89,6 +93,11 @@ watch(
   value => {
     if (value === 'checking') startChecking();
     else stopChecking();
+    // a mismatch asks for all the photos again: the old ones leave the cards
+    if (value === 'mismatch') {
+      Object.values(previews.value).forEach(revoke);
+      previews.value = {};
+    }
     if (value !== 'none') showIdentity();
   },
   { immediate: true }
@@ -118,10 +127,6 @@ const chooseDocument = async type => {
   } finally {
     sending.value = '';
   }
-};
-
-const revoke = url => {
-  if (url !== PDF_TYPE) URL.revokeObjectURL(url);
 };
 
 const send = async (kind, blob) => {

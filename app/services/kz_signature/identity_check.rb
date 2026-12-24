@@ -37,6 +37,7 @@ class KzSignature::IdentityCheck
     I18n.with_locale(request.account.locale) do
       result = check
       request.update!(identity_check: result.merge('photos' => fingerprint, 'at' => Time.current.iso8601, 'failures' => failures(result)))
+      retake_photos if result['result'] == 'mismatch' && gate.required?
       KzSignature::IdentityCheckNote.new(request, result.merge('locked' => gate.locked?)).perform
     end
   end
@@ -46,6 +47,13 @@ class KzSignature::IdentityCheck
   def due?
     request.settings['ai_check'] && setting&.ai_credential && photos.complete? && request.document_front.attached? &&
       request.identity_check['photos'] != fingerprint && !gate.locked?
+  end
+
+  # A mismatch that holds the signature asks for all the photos again, so each attempt is one
+  # new set (a document retaken is never compared with the old selfie) and counts once
+  def retake_photos
+    photos.taken.each { |kind| request.public_send(kind).purge }
+    request.update!(identity_check: request.identity_check.merge('retake' => true))
   end
 
   # The mismatches so far, when the check holds the signature (3 lock the contract)
@@ -91,6 +99,11 @@ class KzSignature::IdentityCheck
   # contact (as HubSoft's lookup reads it), when there is one
   def cpf
     @cpf ||= contract_cpf.presence || written_cpf.presence || saved_cpf.to_s
+  end
+
+  # The CPF filled in the contract's variables
+  def contract_cpf
+    Array(request.answers).find { |answer| answer['variable'].to_s.downcase.include?('cpf') }&.dig('value').to_s
   end
 
   def written_cpf

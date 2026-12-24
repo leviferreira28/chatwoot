@@ -95,7 +95,19 @@ RSpec.describe KzSignature::IdentityCheck do
     described_class.new(request).perform
 
     expect(request.reload.identity_check['failures']).to eq(3)
+    expect(request.selfie).not_to be_attached
     expect(KzSignature::IdentityGate.new(request).state).to eq('locked')
     expect(conversation.messages.last.content).to include(I18n.t('kz_signature.identity_check.locked', count: 3))
+  end
+
+  it 'asks for all the photos again after a mismatch that holds the signature, counting the attempt once' do
+    request.update!(options: request.options.merge('ai_block' => true))
+    stub_request(:post, completions).to_return(answer('{"rosto": "nao_confere", "resultado": "nao_confere", "motivo": "Outra pessoa."}'))
+
+    described_class.new(request).perform
+
+    expect(request.reload.identity_check).to include('failures' => 1, 'retake' => true)
+    expect([request.document_front, request.selfie]).to all(satisfy { |photo| !photo.attached? })
+    expect(KzSignature::IdentityGate.new(request).state).to eq('mismatch')
   end
 end
