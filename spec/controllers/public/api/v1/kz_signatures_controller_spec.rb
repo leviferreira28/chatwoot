@@ -84,4 +84,12 @@ RSpec.describe 'Public KzChat signature API', type: :request do
 
     expect(response.parsed_body['status']).to eq('expired')
   end
+
+  it "writes the code message in the account's language" do
+    account.update!(locale: 'pt_BR')
+
+    post "#{url}/otp", headers: headers, as: :json
+
+    expect(conversation.messages.outgoing.last.content).to start_with('Seu código')
+  end
 end

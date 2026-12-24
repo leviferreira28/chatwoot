@@ -7,6 +7,7 @@ class Public::Api::V1::KzSignaturesController < PublicController
   PNG_DATA_URL = %r{\Adata:image/png;base64,([A-Za-z0-9+/=]+)\z}
 
   before_action :fetch_request
+  around_action :use_account_locale
   before_action :ensure_open, only: [:otp, :verify, :sign, :refuse]
 
   def show
@@ -56,6 +57,12 @@ class Public::Api::V1::KzSignaturesController < PublicController
     token = request.headers['X-Signature-Token'].to_s
     @signature_request = KzSignatureRequest.find_by!(token: token.presence || '-')
     @signature_request.update!(status: 'expired') if @signature_request.status == 'pending' && @signature_request.expires_at.past?
+  end
+
+  # The customer's messages (code, errors) and the team's notes in the account's language, not
+  # the installation default
+  def use_account_locale(&)
+    I18n.with_locale(@signature_request.account.locale, &)
   end
 
   # The channel asked for, one of those the contract requires

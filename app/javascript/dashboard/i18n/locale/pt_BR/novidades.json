@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZSIGN_LOCALE_FIX": {
+        "TITLE": "Código da KzSign em português",
+        "TEXT": "A mensagem com o código de confirmação e os avisos da página de assinatura saíam em inglês. Agora seguem o idioma da conta."
+      },
       "INTEGRATION_REMOVE": {
         "TITLE": "Desativar ou remover integrações",
         "TEXT": "Em Configuração › Integração, cada integração ganhou no fim da página a opção Remover integração, que apaga o que foi salvo (chaves, certificado, configurações) depois de uma confirmação que explica o que para de funcionar. O histórico não é apagado. Para só pausar, Telefonia, ZapSign e KzSign ganharam o botão Ativa no topo (HubSoft, Copiloto e Transcrição já tinham), e os cartões mostram Desativado. A KzSign só pode ser removida quando nenhum contrato estiver aguardando assinatura."

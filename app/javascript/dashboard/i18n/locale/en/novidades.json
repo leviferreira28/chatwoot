@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KZSIGN_LOCALE_FIX": {
+        "TITLE": "KzSign code in the account language",
+        "TEXT": "The confirmation code message and the signing page warnings came out in English. They now follow the account language."
+      },
       "INTEGRATION_REMOVE": {
         "TITLE": "Turn off or remove integrations",
         "TEXT": "In Setup › Integration, each integration got a Remove integration option at the end of its page, which erases what was saved (keys, certificate, settings) after a confirmation that explains what stops working. History is not erased. To just pause, Phone, ZapSign and KzSign got the On switch at the top (HubSoft, Copilot and Transcription already had it), and the cards show Turned off. KzSign can only be removed when no contract is waiting for the signature."
