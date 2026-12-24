@@ -72,6 +72,7 @@ class Api::V1::Accounts::KzSignatureTemplatesController < Api::V1::Accounts::Bas
   end
 
   def present(template)
-    template.slice(:id, :name, :variables, :fixed_values, :active, :ai_group).merge(options: template.settings, file_name: template.file.filename.to_s)
+    template.slice(:id, :name, :variables, :fixed_values, :active, :ai_group)
+            .merge(options: template.settings, file_name: template.file.filename.to_s)
   end
 end

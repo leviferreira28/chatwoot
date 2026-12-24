@@ -55,7 +55,7 @@ class KzSignature::IdentityCheck
   # refused photos stay with the contract (and go to the team's note) until replaced, so the team
   # can approve the identity with them.
   def retake_photos
-    refused = photos.taken.to_h { |kind| [kind, request.public_send(kind).blob.id] }
+    refused = photos.taken.index_with { |kind| request.public_send(kind).blob.id }
     request.update!(identity_check: request.identity_check.merge('retake' => true, 'refused' => refused))
   end
 

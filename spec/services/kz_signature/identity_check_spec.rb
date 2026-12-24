@@ -118,7 +118,8 @@ RSpec.describe KzSignature::IdentityCheck do
     request.update!(options: request.options.merge('ai_block' => true))
     stub_request(:post, completions).to_return(answer('{"rosto": "nao_confere", "resultado": "nao_confere", "motivo": "Foto escura."}'))
     described_class.new(request).perform
-    sender = create(:user, account: account, role: :administrator)
+    sender = create(:user, account: account, role: :agent)
+    request.update!(sent_by_user_id: sender.id)
 
     KzSignature::IdentityApproval.new(contract: request.reload, user: sender).perform
 
