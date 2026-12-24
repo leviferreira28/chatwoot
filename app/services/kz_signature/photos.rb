@@ -67,6 +67,7 @@ class KzSignature::Photos
   # file: the uploaded photo, or the document's PDF (checked by kzsign, which must be able to open it)
   def store!(kind, file, http_request)
     raise Error, I18n.t('kz_signature.errors.photo_kind') unless asks_for?(kind)
+    raise Error, I18n.t('kz_signature.errors.identity_locked') if KzSignature::IdentityGate.new(request).locked?
 
     data = file.respond_to?(:read) ? file.read : ''
     type = file_type(kind, data)
@@ -77,6 +78,21 @@ class KzSignature::Photos
     check_identity_later
   end
 
+  # Why the customer can't sign yet because of the photos, or nil
+  def sign_error
+    return I18n.t('kz_signature.errors.photos') unless complete?
+
+    gate = KzSignature::IdentityGate.new(request)
+    return unless gate.holding?
+
+    I18n.t(gate.locked? ? 'kz_signature.errors.identity_locked' : 'kz_signature.errors.identity')
+  end
+
+  # The photos sent, as one value that changes when any of them is taken again
+  def fingerprint
+    taken.map { |kind| request.public_send(kind).blob.checksum }.join(',')
+  end
+
   private
 
   # The AI identity check, once all the photos are in (a photo taken again checks again); it
@@ -84,7 +100,9 @@ class KzSignature::Photos
   def check_identity_later
     return unless complete? && request.settings['ai_check'] && request.document_front.attached?
 
-    KzSignature::IdentityCheckJob.set(wait: KzSignature::IdentityCheck::WAIT).perform_later(request.id)
+    # The page waits for the result when the check can hold the signature
+    wait = KzSignature::IdentityGate.new(request).required? ? 0 : KzSignature::IdentityCheck::WAIT
+    KzSignature::IdentityCheckJob.set(wait: wait).perform_later(request.id)
   end
 
   def asks_for?(kind)

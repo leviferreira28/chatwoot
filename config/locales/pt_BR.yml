@@ -1359,6 +1359,7 @@ pt_BR:
         sem_cpf: sem CPF para comparar
         parece_original: parece original
         suspeito: suspeito
+      locked: "🔒 Assinatura bloqueada depois de %{count} tentativas sem confirmar a identidade. Confira com o cliente e, se for o caso, envie um contrato novo."
       unreadable: "A IA não devolveu uma resposta que deu para ler."
       results:
         match: Confere
@@ -1377,6 +1378,8 @@ pt_BR:
       photos: "Envie as fotos pedidas antes de assinar."
       photo_kind: "Este contrato não pede essa foto."
       photo_file: "O arquivo precisa ser foto (JPG ou PNG) ou, no documento, PDF sem senha, de até 8 MB. Tire outra foto ou escolha outro arquivo."
+      identity: "Não conseguimos confirmar sua identidade com as fotos enviadas. Confira se o documento é seu e tire as fotos de novo."
+      identity_locked: "Não foi possível confirmar sua identidade. Entre em contato com a empresa para continuar."
       document_type: "Escolha um dos documentos da lista."
       disabled: "A KzSign está desativada em Configuração › Integração › KzSign."
       remove_waiting: "Há %{count} contrato(s) aguardando assinatura ou sendo lacrado(s). A KzSign só pode ser removida depois que eles forem assinados ou cancelados (aba Contratos da conversa)."

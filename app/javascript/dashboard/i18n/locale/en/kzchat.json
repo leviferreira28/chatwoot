@@ -900,11 +900,12 @@
       "DRAW": "Draw the signature",
       "TYPE": "Type the name",
       "PHOTOS": "Photos",
-      "PHOTOS_HELP": "Document photo: the customer picks the document they have and only its sides are asked for (CNH and new ID: the front; old ID: front and back), with a frame on the camera. With \"Accept a file from the phone\", they can also send a gallery photo or the PDF, and the digital CNH option shows up. Selfie: front camera, with a face frame; the photo takes itself once the face fits. Everything goes to the Signatures Report. Check identity with AI: after the photos, the AI checks whether the selfie's face is the document's, whether the name and CPF match the contract and whether the document looks genuine; the result goes to the team as a private note in the conversation, without stopping the signature. It needs the AI credential chosen in \"Identity check by AI\", on this page.",
+      "PHOTOS_HELP": "Document photo: the customer picks the document they have and only its sides are asked for (CNH and new ID: the front; old ID: front and back), with a frame on the camera. With \"Accept a file from the phone\", they can also send a gallery photo or the PDF, and the digital CNH option shows up. Selfie: front camera, with a face frame; the photo takes itself once the face fits. Everything goes to the Signatures Report. Check identity with AI: after the photos, the AI checks whether the selfie's face is the document's, whether the name and CPF match the contract and whether the document looks genuine; the result goes to the team as a private note in the conversation, without stopping the signature. It needs the AI credential chosen in \"Identity check by AI\", on this page. Block the signature if the AI does not confirm: after the photos, the customer waits for the check; if the AI says it does not match, they see a generic message and take the photos again. After 3 attempts the signature is blocked and the team is told. \"Attention\" or an AI failure do not block.",
       "DOCUMENT_PHOTO": "Document photo",
       "DOCUMENT_UPLOAD": "Accept a file from the phone (photo or PDF)",
       "SELFIE": "Selfie",
-      "AI_CHECK": "Check identity with AI"
+      "AI_CHECK": "Check identity with AI",
+      "AI_BLOCK": "Block the signature if the AI does not confirm"
     },
     "ENABLED": "KzSign on (turn off to pause new sends; contracts already sent go on)",
     "REMOVE_BLOCKED": "There are {count} contract(s) waiting for the signature or being sealed. Removal is allowed once they are signed or canceled (the conversation Contracts tab).",

@@ -17,7 +17,13 @@ const GROUPS = [
   { key: 'CHECKS', options: ['location'], atLeastOne: false },
   {
     key: 'PHOTOS',
-    options: ['document_photo', 'document_upload', 'selfie', 'ai_check'],
+    options: [
+      'document_photo',
+      'document_upload',
+      'selfie',
+      'ai_check',
+      'ai_block',
+    ],
     atLeastOne: false,
   },
   { key: 'SIGNATURE', options: ['draw', 'type'], atLeastOne: true },
@@ -27,6 +33,7 @@ const GROUPS = [
 const DEPENDS_ON = {
   document_upload: 'document_photo',
   ai_check: 'document_photo',
+  ai_block: 'ai_check',
 };
 
 const isLastOn = (group, option) =>

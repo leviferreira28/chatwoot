@@ -87,4 +87,15 @@ RSpec.describe KzSignature::IdentityCheck do
     expect(a_request(:post, completions).with { |http| http.body.include?('987.654.321-00') }).to have_been_made.once
     expect(request.reload.identity_check['result']).to eq('match')
   end
+
+  it 'counts the mismatches when the model blocks the signature and locks it at the third, telling the team' do
+    request.update!(options: request.options.merge('ai_block' => true), identity_check: { 'failures' => 2 })
+    stub_request(:post, completions).to_return(answer('{"rosto": "nao_confere", "resultado": "nao_confere", "motivo": "Outra pessoa."}'))
+
+    described_class.new(request).perform
+
+    expect(request.reload.identity_check['failures']).to eq(3)
+    expect(KzSignature::IdentityGate.new(request).state).to eq('locked')
+    expect(conversation.messages.last.content).to include(I18n.t('kz_signature.identity_check.locked', count: 3))
+  end
 end

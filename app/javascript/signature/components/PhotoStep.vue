@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, ref } from 'vue';
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import api from '../api';
 import { fileToJpeg } from '../helpers/photo';
@@ -21,6 +21,10 @@ const DOCUMENT_ICONS = {
   digital: 'i-lucide-file-text',
 };
 const PDF_TYPE = 'application/pdf';
+// While the AI checks the photos: the contract is asked again every POLL_MS and the message
+// under the spinner changes every STEP_MS, so the customer sees it working
+const IDENTITY_POLL_MS = 2500;
+const IDENTITY_STEP_MS = 1800;
 const MAX_FILE_BYTES = 8 * 1024 * 1024;
 const { t } = useI18n();
 
@@ -37,6 +41,58 @@ const askDocument = computed(
 );
 const isDigital = computed(() => props.photos.document_type === 'digital');
 const cards = computed(() => (askDocument.value ? [] : props.photos.required));
+
+const identity = computed(() => props.photos.identity || 'none');
+const isLocked = computed(() => identity.value === 'locked');
+const checkingSteps = computed(() =>
+  t('SIGNATURE.PHOTO.IDENTITY.CHECKING_STEPS').split('\n')
+);
+const checkingStep = ref(0);
+const identityPanel = ref(null);
+let identityPoll = null;
+let stepTimer = null;
+
+const stopChecking = () => {
+  clearInterval(identityPoll);
+  clearInterval(stepTimer);
+  identityPoll = null;
+  stepTimer = null;
+};
+
+const startChecking = () => {
+  if (identityPoll) return;
+  checkingStep.value = 0;
+  stepTimer = setInterval(() => {
+    checkingStep.value = Math.min(
+      checkingStep.value + 1,
+      checkingSteps.value.length - 1
+    );
+  }, IDENTITY_STEP_MS);
+  identityPoll = setInterval(async () => {
+    try {
+      const { data } = await api.show();
+      emit('updated', data);
+    } catch (error) {
+      // the next try asks again
+    }
+  }, IDENTITY_POLL_MS);
+};
+
+// The check and its answer come into view, below the photo cards
+const showIdentity = async () => {
+  await nextTick();
+  identityPanel.value?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+};
+
+watch(
+  identity,
+  value => {
+    if (value === 'checking') startChecking();
+    else stopChecking();
+    if (value !== 'none') showIdentity();
+  },
+  { immediate: true }
+);
 
 const isTaken = kind => props.photos.taken.includes(kind);
 const allowsGallery = kind => props.photos.upload && kind !== 'selfie';
@@ -105,7 +161,10 @@ const fromGallery = async event => {
   else send(galleryKind, file);
 };
 
-onBeforeUnmount(() => Object.values(previews.value).forEach(revoke));
+onBeforeUnmount(() => {
+  stopChecking();
+  Object.values(previews.value).forEach(revoke);
+});
 </script>
 
 <template>
@@ -232,7 +291,7 @@ onBeforeUnmount(() => Object.values(previews.value).forEach(revoke));
           <span class="i-lucide-loader-circle size-4 animate-spin" />
           {{ $t('SIGNATURE.PHOTO.SENDING') }}
         </span>
-        <div v-else class="flex flex-wrap gap-2">
+        <div v-else-if="!isLocked" class="flex flex-wrap gap-2">
           <button
             v-if="allowsCamera(kind)"
             type="button"
@@ -270,6 +329,67 @@ onBeforeUnmount(() => Object.values(previews.value).forEach(revoke));
         </div>
       </div>
     </section>
+
+    <div ref="identityPanel">
+      <section
+        v-if="identity === 'checking'"
+        class="flex flex-col items-center gap-3 p-5 text-center rounded-2xl bg-kzsign-soft outline outline-1 outline-kzsign/30"
+        aria-live="polite"
+      >
+        <span class="relative grid place-content-center size-14">
+          <span
+            class="absolute inset-0 rounded-full border-4 border-kzsign/20 border-t-kzsign animate-spin"
+          />
+          <span class="i-lucide-scan-face size-6 text-kzsign" />
+        </span>
+        <span class="text-body-main font-semibold">
+          {{ $t('SIGNATURE.PHOTO.IDENTITY.CHECKING_TITLE') }}
+        </span>
+        <Transition
+          mode="out-in"
+          enter-active-class="transition duration-300"
+          enter-from-class="opacity-0 translate-y-1"
+          leave-active-class="transition duration-200"
+          leave-to-class="opacity-0 -translate-y-1"
+        >
+          <span :key="checkingStep" class="text-label-small text-n-slate-11">
+            {{ checkingSteps[checkingStep] }}
+          </span>
+        </Transition>
+        <span class="flex gap-1.5">
+          <span
+            v-for="(item, index) in checkingSteps"
+            :key="item"
+            class="h-1.5 rounded-full transition-all duration-300"
+            :class="
+              index <= checkingStep ? 'w-6 bg-kzsign' : 'w-1.5 bg-kzsign/25'
+            "
+          />
+        </span>
+        <span class="text-label-small text-n-slate-10">
+          {{ $t('SIGNATURE.PHOTO.IDENTITY.CHECKING_HINT') }}
+        </span>
+      </section>
+      <p
+        v-else-if="identity === 'ok' && photos.ai_check"
+        class="flex items-center gap-2 mb-0 text-body-main text-kzsign"
+      >
+        <span class="i-lucide-shield-check size-5" />
+        {{ $t('SIGNATURE.PHOTO.IDENTITY.OK') }}
+      </p>
+      <p
+        v-else-if="identity === 'mismatch' || isLocked"
+        class="flex gap-2 mb-0 p-4 rounded-2xl text-body-main text-n-ruby-11 bg-n-ruby-3"
+        role="alert"
+      >
+        <span class="i-lucide-shield-alert size-5 shrink-0 mt-0.5" />
+        {{
+          isLocked
+            ? $t('SIGNATURE.PHOTO.IDENTITY.LOCKED')
+            : $t('SIGNATURE.PHOTO.IDENTITY.MISMATCH')
+        }}
+      </p>
+    </div>
 
     <p v-if="errorMessage" class="mb-0 text-body-main text-n-ruby-11">
       {{ errorMessage }}

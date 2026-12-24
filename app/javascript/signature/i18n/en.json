@@ -110,7 +110,15 @@
         }
       },
       "TOO_BIG": "The file is larger than 8 MB. Choose a smaller file.",
-      "AI_NOTICE": "The pictures and the contract details (name and CPF) may be analysed by artificial intelligence to confirm your identity. The result is used only by the company, to check the signature."
+      "AI_NOTICE": "The pictures and the contract details (name and CPF) may be analysed by artificial intelligence to confirm your identity. The result is used only by the company, to check the signature.",
+      "IDENTITY": {
+        "CHECKING_TITLE": "Checking your documents",
+        "CHECKING_STEPS": "Reading the document…\nComparing your face with the document photo…\nChecking your details…\nAlmost done…",
+        "CHECKING_HINT": "It takes just a few seconds. Do not close this page.",
+        "MISMATCH": "We could not confirm your identity with the photos sent. Check that the document is yours and take the photos again.",
+        "LOCKED": "Your identity could not be confirmed. Please contact the company to go on.",
+        "OK": "Documents checked."
+      }
     }
   }
 }

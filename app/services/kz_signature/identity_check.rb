@@ -36,8 +36,8 @@ class KzSignature::IdentityCheck
 
     I18n.with_locale(request.account.locale) do
       result = check
-      request.update!(identity_check: result.merge('photos' => fingerprint, 'at' => Time.current.iso8601))
-      KzSignature::IdentityCheckNote.new(request, result).perform
+      request.update!(identity_check: result.merge('photos' => fingerprint, 'at' => Time.current.iso8601, 'failures' => failures(result)))
+      KzSignature::IdentityCheckNote.new(request, result.merge('locked' => gate.locked?)).perform
     end
   end
 
@@ -45,7 +45,13 @@ class KzSignature::IdentityCheck
 
   def due?
     request.settings['ai_check'] && setting&.ai_credential && photos.complete? && request.document_front.attached? &&
-      request.identity_check['photos'] != fingerprint
+      request.identity_check['photos'] != fingerprint && !gate.locked?
+  end
+
+  # The mismatches so far, when the check holds the signature (3 lock the contract)
+  def failures(result)
+    count = request.identity_check['failures'].to_i
+    result['result'] == 'mismatch' && gate.required? ? count + 1 : count
   end
 
   def check
@@ -122,7 +128,11 @@ class KzSignature::IdentityCheck
   end
 
   def fingerprint
-    @fingerprint ||= photos.taken.map { |kind| request.public_send(kind).blob.checksum }.join(',')
+    @fingerprint ||= photos.fingerprint
+  end
+
+  def gate
+    @gate ||= KzSignature::IdentityGate.new(request)
   end
 
   def photos

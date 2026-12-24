@@ -1261,6 +1261,7 @@ en:
         sem_cpf: no CPF to compare
         parece_original: looks genuine
         suspeito: suspicious
+      locked: "🔒 Signature blocked after %{count} attempts without confirming the identity. Check with the customer and, if needed, send a new contract."
       unreadable: "The AI did not send back an answer that could be read."
       results:
         match: Match
@@ -1279,6 +1280,8 @@ en:
       photos: "Send the requested photos before signing."
       photo_kind: "This contract does not ask for this photo."
       photo_file: "The file must be a photo (JPG or PNG) or, for the document, a PDF without a password, up to 8 MB. Take another photo or pick another file."
+      identity: "We could not confirm your identity with the photos sent. Check that the document is yours and take the photos again."
+      identity_locked: "Your identity could not be confirmed. Please contact the company to go on."
       document_type: "Choose one of the documents in the list."
       disabled: "KzSign is turned off in Setup › Integration › KzSign."
       remove_waiting: "There are %{count} contract(s) waiting for the signature or being sealed. KzSign can only be removed once they are signed or canceled (the conversation Contracts tab)."

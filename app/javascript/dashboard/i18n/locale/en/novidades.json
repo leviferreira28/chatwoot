@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KZSIGN_AI_BLOCK": {
+        "TITLE": "KzSign: block the signature when the AI does not confirm the identity",
+        "TEXT": "New option on contract models: \"Block the signature if the AI does not confirm\". After the document and the selfie, the customer sees a \"Checking your documents\" animation for a few seconds. If the AI says it does not match, they get a generic message and take the photos again; after 3 attempts the signature is blocked and the team is told in the private note. \"Attention\" or an AI failure do not block."
+      },
       "KZSIGN_SIGNER_FROM_PDF": {
         "TITLE": "Signer name read from the PDF",
         "TEXT": "When sending a PDF contract from the Contracts tab, the \"Signer name\" field is now filled with the name written in the PDF itself (like the \"Nome / Razão social\" of HubSoft's terms) instead of the WhatsApp contact name. The agent just checks it; when the PDF has no name, the contact's stays, as before."

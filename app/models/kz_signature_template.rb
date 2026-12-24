@@ -8,7 +8,8 @@ class KzSignatureTemplate < ApplicationRecord
   kz_audited screen: 'kz_signature', label: :name, fields: { only: %w[name fixed_values options active] }
 
   OPTIONS = { 'whatsapp_code' => true, 'email_code' => false, 'location' => true, 'document_photo' => false,
-              'document_upload' => true, 'selfie' => false, 'ai_check' => false, 'draw' => true, 'type' => true }.freeze
+              'document_upload' => true, 'selfie' => false, 'ai_check' => false,
+              'ai_block' => false, 'draw' => true, 'type' => true }.freeze
   # Models and contracts saved before the e-mail code called the WhatsApp code "otp"
   LEGACY_OPTIONS = { 'otp' => 'whatsapp_code' }.freeze
   DOCX_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'.freeze

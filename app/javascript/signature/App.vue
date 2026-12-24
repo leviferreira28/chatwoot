@@ -44,6 +44,8 @@ const expiresAt = computed(() =>
       )
     : ''
 );
+// The AI check of the photos holds the next step while it runs or says they don't match
+const IDENTITY_HOLDING = ['checking', 'mismatch', 'locked'];
 const needsPhotos = computed(() => contract.value?.photos.required.length > 0);
 const photosDone = computed(
   () =>
@@ -150,7 +152,9 @@ const nextDisabled = computed(
   () =>
     isBusy.value ||
     (step.value === STEPS.IDENTITY && !identityDone.value) ||
-    (step.value === STEPS.PHOTOS && !photosDone.value) ||
+    (step.value === STEPS.PHOTOS &&
+      (!photosDone.value ||
+        IDENTITY_HOLDING.includes(contract.value?.photos.identity))) ||
     (step.value === STEPS.SIGN && !signatureReady.value)
 );
 const nextLabel = computed(() =>

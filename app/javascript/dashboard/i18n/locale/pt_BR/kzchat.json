@@ -900,11 +900,12 @@
       "DRAW": "Desenhar a assinatura",
       "TYPE": "Digitar o nome",
       "PHOTOS": "Fotos",
-      "PHOTOS_HELP": "Foto do documento: o cliente escolhe o documento que tem e só os lados dele são pedidos (CNH e RG novo: a frente; RG antigo: frente e verso), com moldura na câmera para enquadrar. Com \"Aceitar arquivo do celular\", ele também pode enviar uma foto da galeria ou o PDF, e aparece a opção CNH digital. Selfie: pela câmera frontal, com moldura do rosto; a foto é tirada sozinha quando o rosto se encaixa. Tudo vai para o Relatório de Assinaturas. Verificar identidade com IA: depois das fotos, a IA confere se o rosto da selfie é o do documento, se o nome e o CPF batem com o contrato e se o documento parece original; o resultado vai para a equipe numa nota privada da conversa, sem impedir a assinatura. Precisa da credencial de IA escolhida em \"Verificação de identidade por IA\", nesta tela.",
+      "PHOTOS_HELP": "Foto do documento: o cliente escolhe o documento que tem e só os lados dele são pedidos (CNH e RG novo: a frente; RG antigo: frente e verso), com moldura na câmera para enquadrar. Com \"Aceitar arquivo do celular\", ele também pode enviar uma foto da galeria ou o PDF, e aparece a opção CNH digital. Selfie: pela câmera frontal, com moldura do rosto; a foto é tirada sozinha quando o rosto se encaixa. Tudo vai para o Relatório de Assinaturas. Verificar identidade com IA: depois das fotos, a IA confere se o rosto da selfie é o do documento, se o nome e o CPF batem com o contrato e se o documento parece original; o resultado vai para a equipe numa nota privada da conversa, sem impedir a assinatura. Precisa da credencial de IA escolhida em \"Verificação de identidade por IA\", nesta tela. Bloquear a assinatura se a IA não confirmar: depois das fotos, o cliente espera a conferência; se a IA disser que não confere, ele vê uma mensagem genérica e tira as fotos de novo. Depois de 3 tentativas, a assinatura fica bloqueada e a equipe é avisada. \"Atenção\" ou falha da IA não bloqueiam.",
       "DOCUMENT_PHOTO": "Foto do documento",
       "DOCUMENT_UPLOAD": "Aceitar arquivo do celular (foto ou PDF)",
       "SELFIE": "Selfie",
-      "AI_CHECK": "Verificar identidade com IA"
+      "AI_CHECK": "Verificar identidade com IA",
+      "AI_BLOCK": "Bloquear a assinatura se a IA não confirmar"
     },
     "ENABLED": "KzSign ativa (desligue para pausar novos envios; contratos já enviados continuam)",
     "REMOVE_BLOCKED": "Há {count} contrato(s) aguardando assinatura ou sendo lacrado(s). A remoção fica liberada depois que eles forem assinados ou cancelados (aba Contratos da conversa).",

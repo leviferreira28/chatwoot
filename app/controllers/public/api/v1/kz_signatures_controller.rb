@@ -102,7 +102,7 @@ class Public::Api::V1::KzSignaturesController < PublicController
 
   def sign_error
     return I18n.t('kz_signature.errors.otp_first') unless @signature_request.codes_done?
-    return I18n.t('kz_signature.errors.photos') unless photos.complete?
+    return photos.sign_error if photos.sign_error
     return I18n.t('kz_signature.errors.consent') unless ActiveModel::Type::Boolean.new.cast(params[:accepted])
     return I18n.t('kz_signature.errors.signature') if signature_kind.nil?
     return I18n.t('kz_signature.errors.location') if @signature_request.location_required? && location.nil?
@@ -168,7 +168,12 @@ class Public::Api::V1::KzSignaturesController < PublicController
     settings = @signature_request.settings
     { required: photos.required, taken: photos.taken, upload: settings['document_upload'], document: settings['document_photo'],
       document_type: photos.document_type, document_types: photos.document_types,
-      ai_check: ai_check? }
+      ai_check: ai_check?, identity: identity_state }
+  end
+
+  # Whether the AI check holds the signature now: none, checking, ok, mismatch or locked
+  def identity_state
+    KzSignature::IdentityGate.new(@signature_request).state
   end
 
   # The photos go to the AI identity check (the page tells the customer so)

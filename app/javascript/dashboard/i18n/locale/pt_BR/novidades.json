@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZSIGN_AI_BLOCK": {
+        "TITLE": "KzSign: bloquear a assinatura quando a IA não confirmar a identidade",
+        "TEXT": "Nova opção nos modelos de contrato: \"Bloquear a assinatura se a IA não confirmar\". Depois do documento e da selfie, o cliente vê uma animação de \"Conferindo seus documentos\" por alguns segundos. Se a IA disser que não confere, ele recebe uma mensagem genérica e tira as fotos de novo; depois de 3 tentativas, a assinatura fica bloqueada e a equipe é avisada na nota privada. \"Atenção\" ou falha da IA não bloqueiam."
+      },
       "KZSIGN_SIGNER_FROM_PDF": {
         "TITLE": "Nome do signatário lido do PDF",
         "TEXT": "Ao enviar um contrato em PDF pela aba Contratos, o campo \"Nome do signatário\" agora é preenchido com o nome escrito no próprio PDF (como o \"Nome / Razão social\" dos termos do HubSoft), no lugar do nome do contato do WhatsApp. O atendente só confere; se o PDF não tiver o nome, fica o do contato, como antes."

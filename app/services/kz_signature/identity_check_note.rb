@@ -13,9 +13,10 @@ class KzSignature::IdentityCheckNote
   private
 
   def content
-    I18n.t('kz_signature.identity_check.note',
-           contract: request.name, signer: request.signer_name, checks: check_lines,
-           result: I18n.t("kz_signature.identity_check.results.#{result['result']}"), reason: result['reason'].presence || '-')
+    text = I18n.t('kz_signature.identity_check.note',
+                  contract: request.name, signer: request.signer_name, checks: check_lines,
+                  result: I18n.t("kz_signature.identity_check.results.#{result['result']}"), reason: result['reason'].presence || '-')
+    result['locked'] ? "#{text}\n\n#{I18n.t('kz_signature.identity_check.locked', count: KzSignature::IdentityGate::MAX_FAILURES)}" : text
   end
 
   # One line per check the AI answered: "Rosto (selfie x documento): confere"
