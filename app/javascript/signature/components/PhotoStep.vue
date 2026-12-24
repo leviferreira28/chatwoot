@@ -57,14 +57,17 @@ let identityPoll = null;
 let stepTimer = null;
 
 const stopChecking = () => {
-  clearInterval(identityPoll);
   clearInterval(stepTimer);
-  identityPoll = null;
   stepTimer = null;
 };
 
+const stopPolling = () => {
+  clearInterval(identityPoll);
+  identityPoll = null;
+};
+
 const startChecking = () => {
-  if (identityPoll) return;
+  if (stepTimer) return;
   checkingStep.value = 0;
   stepTimer = setInterval(() => {
     checkingStep.value = Math.min(
@@ -72,6 +75,12 @@ const startChecking = () => {
       checkingSteps.value.length - 1
     );
   }, IDENTITY_STEP_MS);
+};
+
+// While the check runs, and while it holds the signature (the team may approve it), the
+// contract is asked again, so the page moves on by itself
+const startPolling = () => {
+  if (identityPoll) return;
   identityPoll = setInterval(async () => {
     try {
       const { data } = await api.show();
@@ -93,6 +102,8 @@ watch(
   value => {
     if (value === 'checking') startChecking();
     else stopChecking();
+    if (['checking', 'mismatch', 'locked'].includes(value)) startPolling();
+    else stopPolling();
     // a mismatch asks for all the photos again: the old ones leave the cards
     if (value === 'mismatch') {
       Object.values(previews.value).forEach(revoke);
@@ -168,6 +179,7 @@ const fromGallery = async event => {
 
 onBeforeUnmount(() => {
   stopChecking();
+  stopPolling();
   Object.values(previews.value).forEach(revoke);
 });
 </script>

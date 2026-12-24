@@ -65,6 +65,16 @@ class Api::V1::Accounts::KzSignaturesController < Api::V1::Accounts::BaseControl
     render json: { error: e.message }, status: :unprocessable_entity
   end
 
+  # The team approves the identity the AI did not confirm: the customer signs with the photos sent
+  def approve_identity
+    contract = Current.account.kz_signature_requests.find(params[:id])
+    authorize(contract.conversation, :show?)
+    KzSignature::IdentityApproval.new(contract: contract, user: Current.user).perform
+    render json: present(contract)
+  rescue KzSignature::IdentityApproval::Error => e
+    render json: { error: e.message }, status: :unprocessable_entity
+  end
+
   private
 
   def fetch_conversation
@@ -95,7 +105,14 @@ class Api::V1::Accounts::KzSignaturesController < Api::V1::Accounts::BaseControl
     status = request.status == 'pending' && !request.open? ? 'expired' : request.status
     request.slice(:id, :name, :sent_by, :signed_at, :created_at, :expires_at, :signed_sha256)
            .merge(status: status, sign_url: request.link_url, conversation_id: request.conversation.display_id,
-                  signed_pdf_url: signed_pdf_url(request), cancelable: request.cancelable_by?(Current.user))
+                  signed_pdf_url: signed_pdf_url(request), cancelable: request.cancelable_by?(Current.user),
+                  identity: identity_of(request))
+  end
+
+  # The AI check holding the signature (mismatch or locked) and whether this user may approve it
+  def identity_of(request)
+    approval = KzSignature::IdentityApproval.new(contract: request, user: Current.user)
+    { state: KzSignature::IdentityGate.new(request).state, approvable: approval.approvable? && request.cancelable_by?(Current.user) }
   end
 
   def signed_pdf_url(request)

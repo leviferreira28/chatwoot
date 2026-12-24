@@ -37,8 +37,9 @@ class KzSignature::IdentityCheck
     I18n.with_locale(request.account.locale) do
       result = check
       request.update!(identity_check: result.merge('photos' => fingerprint, 'at' => Time.current.iso8601, 'failures' => failures(result)))
-      retake_photos if result['result'] == 'mismatch' && gate.required?
-      KzSignature::IdentityCheckNote.new(request, result.merge('locked' => gate.locked?)).perform
+      refused = result['result'] == 'mismatch' && gate.required?
+      KzSignature::IdentityCheckNote.new(request, result.merge('locked' => gate.locked?), photos: refused ? refused_photos : {}).perform
+      retake_photos if refused
     end
   end
 
@@ -50,10 +51,19 @@ class KzSignature::IdentityCheck
   end
 
   # A mismatch that holds the signature asks for all the photos again, so each attempt is one
-  # new set (a document retaken is never compared with the old selfie) and counts once
+  # new set (a document retaken is never compared with the old selfie) and counts once. The
+  # refused photos stay with the contract (and go to the team's note) until replaced, so the team
+  # can approve the identity with them.
   def retake_photos
-    photos.taken.each { |kind| request.public_send(kind).purge }
-    request.update!(identity_check: request.identity_check.merge('retake' => true))
+    refused = photos.taken.to_h { |kind| [kind, request.public_send(kind).blob.id] }
+    request.update!(identity_check: request.identity_check.merge('retake' => true, 'refused' => refused))
+  end
+
+  # The refused photos marked CONFIDENCIAL for the team's note; none when kzsign can't mark them
+  def refused_photos
+    photos.marked
+  rescue KzSignature::Client::Error
+    {}
   end
 
   # The mismatches so far, when the check holds the signature (3 lock the contract)

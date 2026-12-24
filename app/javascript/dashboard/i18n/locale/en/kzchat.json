@@ -840,7 +840,16 @@
       "CONFIRM": "Cancel contract",
       "DONE": "Contract canceled"
     },
-    "SIGNER_FROM_PDF": "Name read from the PDF. Check it before sending."
+    "SIGNER_FROM_PDF": "Name read from the PDF. Check it before sending.",
+    "APPROVE": {
+      "BUTTON": "Approve signature",
+      "MISMATCH": "The AI did not confirm the identity. Check the photos in the conversation's private note.",
+      "LOCKED": "Signature locked after 3 attempts without confirming the identity. Check the photos in the private note.",
+      "TITLE": "Approve the signature?",
+      "DESCRIPTION": "The customer will sign the contract \"{contract}\" with the photos already sent, with no new AI check. Approve only after checking the document and selfie in the private note.",
+      "CONFIRM": "Approve",
+      "DONE": "Signature approved. The customer's page unlocks in a few seconds."
+    }
   },
   "KZ_SIGNATURE": {
     "TITLE": "KzSign",

@@ -277,6 +277,7 @@ Rails.application.routes.draw do
             end
             member do
               post :cancel
+              post :approve_identity
             end
           end
           resources :quick_conversations, only: [:create]

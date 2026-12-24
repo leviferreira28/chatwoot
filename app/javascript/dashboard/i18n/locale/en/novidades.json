@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KZSIGN_AI_APPROVE": {
+        "TITLE": "KzSign: approve the signature when the AI gets it wrong",
+        "TEXT": "When the AI does not confirm the identity and holds the signature, the refused photos now come in the private note (marked CONFIDENCIAL) and stay with the contract. In the Contracts tab, the contract shows the warning and an \"Approve signature\" button for who sent it and administrators: after checking the photos, the agent approves, and the customer's page moves on to the signature by itself with the photos already sent, also after the 3 attempts."
+      },
       "KZSIGN_AI_CONTRACTS": {
         "TITLE": "KzSign in the AI and contracts sent only as a file",
         "TEXT": "The AI agents' gerar_contrato tool now also generates the term with KzSign, with the same body and variables as ZapSign. In AI › Tools › Contracts, choose the signer (with only one integration working, it is used by itself). In KzSign, mark \"Use in AI for\" (Internet, Combo or Mobile) on each model: the AI fills the variables with the plan and customer data, and the fixed values are the model's. In the conversation's Contracts tab, the agent now only attaches the finished contract, as PDF or Word (.docx), with KzSign and ZapSign alike; Word is turned into PDF."

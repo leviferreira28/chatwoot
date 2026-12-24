@@ -32,6 +32,11 @@ class KzSignaturesAPI extends ApiClient {
     return axios.post(`${this.url}/pdf_signer`, form);
   }
 
+  // The team approves the identity the AI did not confirm
+  approveIdentity(id) {
+    return axios.post(`${this.url}/${id}/approve_identity`);
+  }
+
   cancel(id, { reason, notifyCustomer }) {
     return axios.post(`${this.url}/${id}/cancel`, {
       reason,

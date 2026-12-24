@@ -1263,6 +1263,8 @@ en:
         parece_original: looks genuine
         suspeito: suspicious
       locked: "🔒 Signature blocked after %{count} attempts without confirming the identity. Check with the customer and, if needed, send a new contract."
+      approved: "✅ Signature approved by %{name} after the team checked it (contract %{contract}). The customer goes on with the photos already sent."
+      approve_hint: "The refused photos are in this note. If the AI got it wrong, use \"Approve signature\" on the contract, in the Contracts tab."
       unreadable: "The AI did not send back an answer that could be read."
       results:
         match: Match
@@ -1281,6 +1283,8 @@ en:
       photos: "Send the requested photos before signing."
       photo_kind: "This contract does not ask for this photo."
       photo_file: "The file must be a photo (JPG or PNG) or, for the document, a PDF without a password, up to 8 MB. Take another photo or pick another file."
+      approve_forbidden: "Only who sent the contract or an administrator can approve the signature."
+      approve_nothing: "This contract is not waiting for an identity check."
       identity: "We could not confirm your identity with the photos sent. Check that the document is yours and take the photos again."
       identity_locked: "Your identity could not be confirmed. Please contact the company to go on."
       document_type: "Choose one of the documents in the list."

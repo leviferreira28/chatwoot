@@ -840,7 +840,16 @@
       "CONFIRM": "Cancelar contrato",
       "DONE": "Contrato cancelado"
     },
-    "SIGNER_FROM_PDF": "Nome lido do PDF. Confira antes de enviar."
+    "SIGNER_FROM_PDF": "Nome lido do PDF. Confira antes de enviar.",
+    "APPROVE": {
+      "BUTTON": "Liberar assinatura",
+      "MISMATCH": "A IA não confirmou a identidade. Confira as fotos na nota privada da conversa.",
+      "LOCKED": "Assinatura travada depois de 3 tentativas sem confirmar a identidade. Confira as fotos na nota privada.",
+      "TITLE": "Liberar a assinatura?",
+      "DESCRIPTION": "O cliente vai assinar o contrato \"{contract}\" com as fotos que já enviou, sem nova conferência da IA. Libere só depois de conferir o documento e a selfie na nota privada.",
+      "CONFIRM": "Liberar",
+      "DONE": "Assinatura liberada. A página do cliente libera em alguns segundos."
+    }
   },
   "KZ_SIGNATURE": {
     "TITLE": "KzSign",

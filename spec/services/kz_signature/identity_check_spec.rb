@@ -20,6 +20,8 @@ RSpec.describe KzSignature::IdentityCheck do
     request.document_front.attach(io: StringIO.new("\xFF\xD8\xFF cnh".b), filename: 'f.jpeg', content_type: 'image/jpeg')
     request.selfie.attach(io: StringIO.new("\xFF\xD8\xFF selfie".b), filename: 's.jpeg', content_type: 'image/jpeg')
     stub_request(:post, %r{/text\z}).to_return(status: 200, headers: json_headers, body: { text: '' }.to_json)
+    marked = { image: Base64.strict_encode64("\xFF\xD8\xFF marcada".b) }.to_json
+    stub_request(:post, %r{/watermark\z}).to_return(status: 200, headers: json_headers, body: marked)
   end
 
   it 'sends the document, the selfie and the contract data, keeps the result and warns the team in a private note' do
@@ -95,19 +97,33 @@ RSpec.describe KzSignature::IdentityCheck do
     described_class.new(request).perform
 
     expect(request.reload.identity_check['failures']).to eq(3)
-    expect(request.selfie).not_to be_attached
+    expect(KzSignature::Photos.new(request).taken).to be_empty
     expect(KzSignature::IdentityGate.new(request).state).to eq('locked')
     expect(conversation.messages.last.content).to include(I18n.t('kz_signature.identity_check.locked', count: 3))
   end
 
-  it 'asks for all the photos again after a mismatch that holds the signature, counting the attempt once' do
+  it 'asks for all the photos again after a mismatch that holds the signature, keeping the refused ones for the team' do
     request.update!(options: request.options.merge('ai_block' => true))
     stub_request(:post, completions).to_return(answer('{"rosto": "nao_confere", "resultado": "nao_confere", "motivo": "Outra pessoa."}'))
 
     described_class.new(request).perform
 
     expect(request.reload.identity_check).to include('failures' => 1, 'retake' => true)
-    expect([request.document_front, request.selfie]).to all(satisfy { |photo| !photo.attached? })
+    expect(KzSignature::Photos.new(request).taken).to be_empty
     expect(KzSignature::IdentityGate.new(request).state).to eq('mismatch')
+    expect(conversation.messages.last.attachments.count).to eq(2)
+  end
+
+  it 'lets the team approve the identity the AI refused, the customer signing with the photos sent' do
+    request.update!(options: request.options.merge('ai_block' => true))
+    stub_request(:post, completions).to_return(answer('{"rosto": "nao_confere", "resultado": "nao_confere", "motivo": "Foto escura."}'))
+    described_class.new(request).perform
+    sender = create(:user, account: account, role: :administrator)
+
+    KzSignature::IdentityApproval.new(contract: request.reload, user: sender).perform
+
+    expect(KzSignature::IdentityGate.new(request.reload).state).to eq('ok')
+    expect(KzSignature::Photos.new(request).sign_error).to be_nil
+    expect(conversation.messages.last.content).to include(sender.available_name)
   end
 end

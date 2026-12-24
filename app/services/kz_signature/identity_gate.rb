@@ -17,9 +17,11 @@ class KzSignature::IdentityGate
       request.account.kz_signature_setting&.ai_credential.present?) || false
   end
 
-  # none, checking, ok, mismatch or locked (mismatch also while the new photos are taken)
+  # none, checking, ok, mismatch or locked (mismatch also while the new photos are taken); the
+  # team's approval of the photos refused lets the customer sign with them
   def state
     return 'none' unless required?
+    return 'ok' if approved?
     return 'locked' if locked?
     return 'mismatch' if retaking?
     return 'none' unless photos.complete?
@@ -33,6 +35,10 @@ class KzSignature::IdentityGate
 
   def locked?
     request.identity_check['failures'].to_i >= MAX_FAILURES
+  end
+
+  def approved?
+    request.identity_check['approved_at'].present?
   end
 
   private

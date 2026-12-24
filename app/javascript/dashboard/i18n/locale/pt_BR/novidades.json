@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZSIGN_AI_APPROVE": {
+        "TITLE": "KzSign: liberar a assinatura quando a IA errar",
+        "TEXT": "Quando a IA não confirma a identidade e bloqueia a assinatura, as fotos recusadas agora vêm na nota privada (com a marca CONFIDENCIAL) e ficam no contrato. Na aba Contratos, o contrato mostra o aviso e o botão \"Liberar assinatura\" para quem enviou e para os administradores: depois de conferir as fotos, o atendente libera, e a página do cliente segue sozinha para a assinatura com as fotos já enviadas, também depois das 3 tentativas."
+      },
       "KZSIGN_AI_CONTRACTS": {
         "TITLE": "KzSign na IA e envio de contrato só por arquivo",
         "TEXT": "A ferramenta gerar_contrato dos agentes de IA agora gera o termo também pela KzSign, com o mesmo corpo e as mesmas variáveis da ZapSign. Em Inteligência artificial › Ferramentas › Contratos, escolha o assinador (com só uma integração ativa, ela é usada sozinha). Na KzSign, marque em cada modelo \"Usar na IA para\" (Internet, Combo ou Móvel): a IA preenche as variáveis com os dados do plano e do cliente, e os valores fixos são os do modelo. Na aba Contratos da conversa, o atendente agora só anexa o contrato pronto, em PDF ou Word (.docx), tanto na KzSign quanto na ZapSign; o Word é convertido em PDF."

@@ -37,8 +37,10 @@ class KzSignature::Photos
     documents + (settings['selfie'] ? %w[selfie] : [])
   end
 
+  # After a mismatch that holds the signature, a photo the AI refused counts again only once
+  # it is taken anew (or the team approves the identity)
   def taken
-    required.select { |kind| request.public_send(kind).attached? }
+    required.select { |kind| request.public_send(kind).attached? && !refused?(kind) }
   end
 
   def complete?
@@ -103,6 +105,11 @@ class KzSignature::Photos
     # The page waits for the result when the check can hold the signature
     wait = KzSignature::IdentityGate.new(request).required? ? 0 : KzSignature::IdentityCheck::WAIT
     KzSignature::IdentityCheckJob.set(wait: wait).perform_later(request.id)
+  end
+
+  def refused?(kind)
+    check = request.identity_check
+    check['retake'] && check['refused'].to_h[kind] == request.public_send(kind).blob.id
   end
 
   def asks_for?(kind)

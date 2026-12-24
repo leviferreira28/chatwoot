@@ -1361,6 +1361,8 @@ pt_BR:
         parece_original: parece original
         suspeito: suspeito
       locked: "🔒 Assinatura bloqueada depois de %{count} tentativas sem confirmar a identidade. Confira com o cliente e, se for o caso, envie um contrato novo."
+      approved: "✅ Assinatura liberada por %{name} depois da conferência da equipe (contrato %{contract}). O cliente segue com as fotos já enviadas."
+      approve_hint: "As fotos recusadas estão nesta nota. Se a IA errou, use \"Liberar assinatura\" no contrato, na aba Contratos."
       unreadable: "A IA não devolveu uma resposta que deu para ler."
       results:
         match: Confere
@@ -1379,6 +1381,8 @@ pt_BR:
       photos: "Envie as fotos pedidas antes de assinar."
       photo_kind: "Este contrato não pede essa foto."
       photo_file: "O arquivo precisa ser foto (JPG ou PNG) ou, no documento, PDF sem senha, de até 8 MB. Tire outra foto ou escolha outro arquivo."
+      approve_forbidden: "Só quem enviou o contrato ou um administrador pode liberar a assinatura."
+      approve_nothing: "Este contrato não está aguardando conferência da identidade."
       identity: "Não conseguimos confirmar sua identidade com as fotos enviadas. Confira se o documento é seu e tire as fotos de novo."
       identity_locked: "Não foi possível confirmar sua identidade. Entre em contato com a empresa para continuar."
       document_type: "Escolha um dos documentos da lista."

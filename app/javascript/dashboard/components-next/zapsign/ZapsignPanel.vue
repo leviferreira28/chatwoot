@@ -51,6 +51,13 @@ const canceling = ref(null);
 const cancelReason = ref('');
 const notifyCustomer = ref(false);
 const isCanceling = ref(false);
+const approveDialogRef = ref(null);
+const approving = ref(null);
+const isApproving = ref(false);
+// The AI check holding a KzSign contract: the team looks at the refused photos (in the note)
+const IDENTITY_HELD = ['mismatch', 'locked'];
+const identityHeld = document =>
+  IDENTITY_HELD.includes(document.identity?.state);
 
 const currentChat = useMapGetter('getSelectedChat');
 const contactSigner = computed(() =>
@@ -173,6 +180,25 @@ const openCancel = document => {
   cancelDialogRef.value.open();
 };
 
+const openApprove = document => {
+  approving.value = document;
+  approveDialogRef.value.open();
+};
+
+const approveIdentity = async () => {
+  isApproving.value = true;
+  try {
+    await KzSignaturesAPI.approveIdentity(approving.value.id);
+    approveDialogRef.value.close();
+    useAlert(t('ZAPSIGN.APPROVE.DONE'));
+    loadDocuments();
+  } catch (error) {
+    useAlert(error?.response?.data?.error || t('ZAPSIGN.ERROR'));
+  } finally {
+    isApproving.value = false;
+  }
+};
+
 const cancelContract = async () => {
   isCanceling.value = true;
   try {
@@ -274,7 +300,27 @@ watch(
           })
         }}
       </span>
+      <p
+        v-if="identityHeld(document)"
+        class="flex items-start gap-1.5 mb-0 text-label-small text-n-ruby-11"
+      >
+        <span class="i-lucide-shield-alert size-4 shrink-0" />
+        {{
+          document.identity.state === 'locked'
+            ? $t('ZAPSIGN.APPROVE.LOCKED')
+            : $t('ZAPSIGN.APPROVE.MISMATCH')
+        }}
+      </p>
       <div v-if="document.status === 'pending'" class="flex flex-wrap gap-2">
+        <Button
+          v-if="identityHeld(document) && document.identity.approvable"
+          type="button"
+          icon="i-lucide-shield-check"
+          :label="$t('ZAPSIGN.APPROVE.BUTTON')"
+          teal
+          xs
+          @click="openApprove(document)"
+        />
         <Button
           type="button"
           icon="i-lucide-copy"
@@ -369,6 +415,18 @@ watch(
         </label>
       </div>
     </Dialog>
+
+    <Dialog
+      ref="approveDialogRef"
+      type="alert"
+      :title="$t('ZAPSIGN.APPROVE.TITLE')"
+      :description="
+        $t('ZAPSIGN.APPROVE.DESCRIPTION', { contract: approving?.name || '' })
+      "
+      :confirm-button-label="$t('ZAPSIGN.APPROVE.CONFIRM')"
+      :is-loading="isApproving"
+      @confirm="approveIdentity"
+    />
 
     <Dialog
       ref="cancelDialogRef"

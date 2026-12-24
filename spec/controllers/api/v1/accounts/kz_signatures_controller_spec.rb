@@ -61,6 +61,20 @@ RSpec.describe 'KzChat signatures API', type: :request do
     expect(response.parsed_body).to eq('name' => 'MARIA SILVA SANTOS')
   end
 
+  it 'lets only who sent the contract or an administrator approve an identity the AI refused' do
+    ready_kz_signature(account)
+    contract = kz_signature_request(conversation, options: { 'whatsapp_code' => true, 'document_photo' => true, 'ai_check' => true,
+                                                             'ai_block' => true }, identity_check: { 'failures' => 3 })
+    account.kz_signature_setting.update!(ai_credential_id: create(:credential, account: account).id)
+
+    post "#{url}/#{contract.id}/approve_identity", headers: agent.create_new_auth_token, as: :json
+    expect(response.parsed_body['error']).to eq(I18n.t('kz_signature.errors.approve_forbidden'))
+
+    admin = create(:user, account: account, role: :administrator)
+    post "#{url}/#{contract.id}/approve_identity", headers: admin.create_new_auth_token, as: :json
+    expect(response.parsed_body['identity']).to include('state' => 'ok')
+  end
+
   describe 'canceling a contract' do
     let(:admin) { create(:user, account: account, role: :administrator) }
     let(:other_agent) { create(:user, account: account, role: :agent) }
