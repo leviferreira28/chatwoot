@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'DATE_LOCALE_FIX', area: 'SERVICE', date: '2026-12-24', kind: 'fix' },
   {
     key: 'KZ_SIGNATURE_PAGE_FIX',
     area: 'SERVICE',

@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "DATE_LOCALE_FIX": {
+        "TITLE": "Dates in Portuguese on two more screens",
+        "TEXT": "Editing a scheduled WhatsApp campaign and the Captain resolution trend chart could break when showing dates in Portuguese, for the same reason as the KzChat Signature screen. Fixed."
+      },
       "KZ_SIGNATURE_PAGE_FIX": {
         "TITLE": "Blank KzChat Signature screen",
         "TEXT": "The Setup › Integration › KzChat Signature screen went blank after saving the certificate, when showing its validity. The customer signing page had the same problem with the link expiry date. Both were fixed."

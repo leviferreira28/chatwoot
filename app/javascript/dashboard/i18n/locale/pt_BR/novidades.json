@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "DATE_LOCALE_FIX": {
+        "TITLE": "Datas em português em mais duas telas",
+        "TEXT": "A edição de uma campanha agendada de WhatsApp e o gráfico de tendência de resolução do Captain podiam travar ao mostrar datas em português, pelo mesmo motivo da tela da Assinatura KzChat. Corrigido."
+      },
       "KZ_SIGNATURE_PAGE_FIX": {
         "TITLE": "Tela da Assinatura KzChat em branco",
         "TEXT": "A tela Configuração › Integração › Assinatura KzChat ficava em branco depois de salvar o certificado, ao mostrar a validade dele. A página de assinatura do cliente tinha o mesmo problema na data de validade do link. As duas foram corrigidas."

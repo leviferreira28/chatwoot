@@ -20,18 +20,18 @@ const [showDropdown, toggleDropdown] = useToggle();
 const selectedMeasure = ref('conversation_count');
 
 const formatDate = value =>
-  new Intl.DateTimeFormat(locale.value, {
+  new Intl.DateTimeFormat(locale.value.replace('_', '-'), {
     month: 'short',
     day: '2-digit',
   }).format(new Date(`${value}T00:00:00`));
 
 const formatDay = value =>
-  new Intl.DateTimeFormat(locale.value, {
+  new Intl.DateTimeFormat(locale.value.replace('_', '-'), {
     day: '2-digit',
   }).format(new Date(`${value}T00:00:00`));
 
 const comparisonDateLabel = (start, end) => {
-  const formatter = new Intl.DateTimeFormat(locale.value, {
+  const formatter = new Intl.DateTimeFormat(locale.value.replace('_', '-'), {
     weekday: 'short',
     month: 'short',
     day: 'numeric',

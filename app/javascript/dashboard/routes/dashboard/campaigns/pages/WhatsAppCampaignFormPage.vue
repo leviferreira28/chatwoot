@@ -270,7 +270,7 @@ const scheduleButtonLabel = computed(() => {
   if (!isEditMode.value || !state.scheduledAt)
     return t('CAMPAIGN.WHATSAPP.FORM.SCHEDULE');
 
-  const date = new Intl.DateTimeFormat(locale.value, {
+  const date = new Intl.DateTimeFormat(locale.value.replace('_', '-'), {
     day: '2-digit',
     month: '2-digit',
     year: '2-digit',
