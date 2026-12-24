@@ -1351,6 +1351,7 @@ pt_BR:
         attention: Atenção
         mismatch: Não confere
         unchecked: Não verificado
+    page_loading: "Carregando o contrato…"
     seal_reason: "Assinatura eletrônica de %{name} (KzSign)"
     notes:
       sent: "Contrato \"%{contract}\" enviado para assinatura por %{by} (KzSign)"

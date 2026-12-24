@@ -12,6 +12,6 @@ app.use(
   createI18n({ legacy: false, locale, fallbackLocale: 'pt_BR', messages })
 );
 
-window.onload = () => {
-  app.mount('#app');
-};
+// The script runs once the page is read (module), so it mounts right away instead of
+// waiting for every picture of the page to load
+app.mount('#app');

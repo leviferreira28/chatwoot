@@ -1,3 +1,6 @@
+// Only the classes of this page (tailwind.signature.config.js), not the whole app's
+@config '../../../tailwind.signature.config.js';
+
 @import 'tailwindcss/base';
 @import 'tailwindcss/components';
 @import 'tailwindcss/utilities';

@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZSIGN_FASTER_PAGE": {
+        "TITLE": "Página de assinatura abre mais rápido",
+        "TEXT": "A página de assinatura da KzSign ficou bem mais leve na primeira abertura (o estilo dela caiu de cerca de 1 MB para 40 KB) e mostra \"Carregando o contrato…\" na hora, em vez de ficar em branco."
+      },
       "KZSIGN_AI_NOTICE": {
         "TITLE": "KzSign: aviso da verificação por IA ao cliente",
         "TEXT": "Quando o contrato tem \"Verificar identidade com IA\" ligado, a etapa das fotos da assinatura avisa o cliente que as imagens e os dados do contrato (nome e CPF) podem ser analisados por inteligência artificial para confirmar a identidade."

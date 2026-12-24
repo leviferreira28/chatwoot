@@ -1253,6 +1253,7 @@ en:
         attention: Attention
         mismatch: Mismatch
         unchecked: Not checked
+    page_loading: "Loading the contract…"
     seal_reason: "Electronic signature by %{name} (KzSign)"
     notes:
       sent: "Contract \"%{contract}\" sent for signature by %{by} (KzSign)"

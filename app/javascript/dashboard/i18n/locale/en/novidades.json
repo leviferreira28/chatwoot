@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KZSIGN_FASTER_PAGE": {
+        "TITLE": "Signing page opens faster",
+        "TEXT": "The KzSign signing page is much lighter on the first visit (its stylesheet went from about 1 MB to 40 KB) and shows \"Loading the contract…\" right away instead of a blank screen."
+      },
       "KZSIGN_AI_NOTICE": {
         "TITLE": "KzSign: AI check notice to the customer",
         "TEXT": "When the contract has \"Check identity with AI\" on, the photos step of the signing page tells the customer that the pictures and the contract details (name and CPF) may be analysed by artificial intelligence to confirm the identity."

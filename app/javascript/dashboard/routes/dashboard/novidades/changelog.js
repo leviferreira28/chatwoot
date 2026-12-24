@@ -12,6 +12,12 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'KZSIGN_FASTER_PAGE',
+    area: 'SERVICE',
+    date: '2026-12-24',
+    kind: 'fix',
+  },
   { key: 'KZSIGN_AI_NOTICE', area: 'SERVICE', date: '2026-12-24' },
   { key: 'KZSIGN_AI_IDENTITY_CHECK', area: 'SERVICE', date: '2026-12-24' },
   {

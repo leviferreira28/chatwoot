@@ -14,6 +14,12 @@
     <%= vite_javascript_tag 'signature' %>
   </head>
   <body>
-    <div id="app"></div>
+    <%# Shown while the page's script loads (the first visit downloads it); the page replaces it %>
+    <div id="app">
+      <div class="flex flex-col items-center justify-center gap-3 min-h-screen text-n-slate-11">
+        <span class="i-lucide-loader-circle size-8 animate-spin text-kzsign"></span>
+        <span class="text-body-main"><%= I18n.t('kz_signature.page_loading', locale: :pt_BR) %></span>
+      </div>
+    </div>
   </body>
 </html>
