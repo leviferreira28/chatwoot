@@ -3,7 +3,8 @@
 # before signing) with the QR Code of the ITI validator and its access code, a card for the
 # signer (signature picture, when, the codes confirmed, location, IP, device), the history of
 # steps and the ICP-Brasil seal. Written as HTML for kzsign to turn into PDF with LibreOffice,
-# which reads table layout from attributes (no nested tables); kzsign puts in the pictures
+# which reads table layout and type from attributes and tags (<b>, <font>), not reliably from
+# CSS classes, and takes no nested tables; kzsign puts in the pictures
 # named kzsign:logo and kzsign:qr. Every value is escaped.
 class KzSignature::AuditPage
   include ERB::Util
@@ -20,9 +21,9 @@ class KzSignature::AuditPage
       <html><head><meta charset="utf-8"><style>#{style}</style></head><body>
       #{header}<hr>
       #{document_block}<hr>
-      #{ROW}<tr><td><p class="h">#{t('signatures')}</p></td><td align="right"><p class="m">#{t('count', count: 1)}</p></td></tr></table>
+      #{ROW}<tr><td>#{heading(t('signatures'))}</td><td align="right"><p class="m">#{t('count', count: 1)}</p></td></tr></table>
       #{signer_card}
-      <p class="h">#{t('history')}</p>
+      #{heading(t('history'))}
       <p class="s">#{history}</p>
       #{seal}
       </body></html>
@@ -42,8 +43,16 @@ class KzSignature::AuditPage
       '.s{font-size:7pt;color:#555}.h{font-size:10pt;font-weight:bold}'
   end
 
+  def heading(text)
+    "<p class=\"h\"><font size=\"3\"><b>#{h(text)}</b></font></p>"
+  end
+
+  def green(text)
+    "<font color=\"#{GREEN}\"><b>#{h(text)}</b></font>"
+  end
+
   def header
-    "#{ROW}<tr><td width=\"60%\"><p class=\"t\">#{h(t('title'))}</p>" \
+    "#{ROW}<tr><td width=\"60%\"><p class=\"t\"><font size=\"5\"><b>#{h(t('title'))}</b></font></p>" \
       "<p class=\"m\">#{h(t('time_zone'))}<br>#{h(t('generated_at', at: local(Time.current)))}</p></td>" \
       '<td width="40%" align="right"><img src="kzsign:logo" width="170"></td></tr></table>'
   end
@@ -57,17 +66,17 @@ class KzSignature::AuditPage
   def document_lines
     rows = { t('status') => t('signed_status'), t('document') => request.name, t('protocol') => "KZS-#{request.id}",
              t('created_at') => local(request.created_at), t('document_number') => document_number }.compact_blank
-    rows.map { |label, value| "<span class=\"k\">#{h(label)}:</span> #{h(value)}" } +
-      ["<span class=\"k\">#{h(t('original_hash'))}:</span><br>#{h(request.original_sha256)}"]
+    rows.map { |label, value| "<b>#{h(label)}:</b> #{h(value)}" } +
+      ["<b>#{h(t('original_hash'))}:</b><br>#{h(request.original_sha256)}"]
   end
 
   def signer_card
-    "#{CARD}<tr><td width=\"75%\" valign=\"top\"><p><span class=\"b\">&#10004; #{h(t('signed_badge'))}</span>&nbsp;&nbsp;" \
-      "<span class=\"b\">#{h(t('via'))}</span></p><p class=\"n\">#{h(request.signer_name.to_s.upcase)}</p>" \
+    "#{CARD}<tr><td width=\"75%\" valign=\"top\"><p>#{green("\u2714 #{t('signed_badge')}")}&nbsp;&nbsp;#{green(t('via'))}</p>" \
+      "<p class=\"n\"><font size=\"3\"><b>#{h(request.signer_name.to_s.upcase)}</b></font></p>" \
       "<p class=\"s\">#{h(t('signed_at', at: local(request.signed_at)))}<br>#{h(signature_kind)}</p></td>" \
       "<td width=\"25%\" align=\"center\" valign=\"top\"><p class=\"s\">#{h(t('signature'))}</p>#{signature_picture}" \
       "<p class=\"s\">#{h(request.signer_name)}</p></td></tr>" \
-      "<tr><td colspan=\"2\" valign=\"top\"><p class=\"k\">#{h(t('authentication'))}</p><p class=\"s\">#{authentication}</p></td></tr></table>"
+      "<tr><td colspan=\"2\" valign=\"top\"><p><b>#{h(t('authentication'))}</b></p><p class=\"s\">#{authentication}</p></td></tr></table>"
   end
 
   def authentication
@@ -100,7 +109,7 @@ class KzSignature::AuditPage
   def seal
     text = t(timestamp ? 'seal_text' : 'seal_text_no_timestamp', subject: setting.certificate_subject.to_s, issuer: setting.certificate_issuer.to_s)
     "<table width=\"100%\" border=\"1\" cellpadding=\"6\" cellspacing=\"0\" bordercolor=\"#{GREEN}\"><tr><td>" \
-      "<p class=\"b\">#{h(t('seal'))}</p><p class=\"s\">#{h(text)}</p><p class=\"s\">#{h(t('legal'))}</p></td></tr></table>"
+      "<p>#{green(t('seal'))}</p><p class=\"s\">#{h(text)}</p><p class=\"s\">#{h(t('legal'))}</p></td></tr></table>"
   end
 
   def signed_event

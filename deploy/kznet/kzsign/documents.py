@@ -188,8 +188,10 @@ def _lowest_text(page):
 
 
 def _has_images(page) -> bool:
-    resources = page.get('/Resources') or {}
-    return bool(resources.get('/XObject'))
+    """Whether the page draws a picture: LibreOffice lists every picture of the document in the
+    resources of every page, blank ones too, so only a drawing operation (Do) counts."""
+    contents = page.get_contents()
+    return contents is not None and any(operator == b'Do' for _operands, operator in contents.operations)
 
 
 def _box(width, height):
