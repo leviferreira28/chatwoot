@@ -33,7 +33,8 @@ class KzSignature::SendService
 
   def rendered
     values = answers.to_h { |answer| [answer['variable'].to_s.delete('{} '), answer['value'].to_s] }
-    KzSignature::Client.new.render(template.file.download, values)
+    docx = template.file.blob.open(&:read)
+    KzSignature::Client.new.render(docx, values)
   end
 
   def create(document)

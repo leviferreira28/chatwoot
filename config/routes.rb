@@ -43,8 +43,9 @@ Rails.application.routes.draw do
   end
 
   get '/health', to: 'health#show'
-  # Assinatura KzChat: the page of a signing link
-  get '/assinar/:token', to: 'kz_signature_pages#show', as: :kz_signature_page
+  # Assinatura KzChat: the page of a signing link (/assinar#<token>; the part after # never
+  # reaches the server, so the token stays out of the logs)
+  get '/assinar', to: 'kz_signature_pages#show', as: :kz_signature_page
   get '/robots.txt', to: 'robots#show', format: false
   get '/api', to: 'api#index'
   namespace :api, defaults: { format: 'json' } do
@@ -949,14 +950,13 @@ Rails.application.routes.draw do
         end
 
         resources :csat_survey, only: [:show, :update]
-        resources :kz_signatures, only: [:show] do
-          member do
-            get :document
-            post :otp
-            post :verify
-            post :sign
-            post :refuse
-          end
+        # The signing link's token goes in the X-Signature-Token header, never in a URL
+        resource :kz_signature, only: [:show] do
+          get :document
+          post :otp
+          post :verify
+          post :sign
+          post :refuse
         end
       end
     end

@@ -189,7 +189,7 @@ class Rack::Attack
 
   # Assinatura KzChat: the customer's steps on a signing link (code, signature) per IP
   throttle('kz_signatures/ip', limit: 30, period: 10.minutes) do |req|
-    req.remote_ip if req.post? && req.path.start_with?('/public/api/v1/kz_signatures/')
+    req.remote_ip if req.post? && req.path.start_with?('/public/api/v1/kz_signature/')
   end
 
   # ### Prevent Brute-Force Login Attacks ###

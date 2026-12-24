@@ -1,6 +1,7 @@
-# The customer's side of the Assinatura KzChat (the page /assinar/:token): the contract, the
-# code sent to their WhatsApp, the signature and the refusal. The token is the only key; each
-# step goes to the contract's audit trail with its time, IP and device.
+# The customer's side of the Assinatura KzChat (the page /assinar#<token>): the contract, the
+# code sent to their WhatsApp, the signature and the refusal. The token is the only key and
+# comes in the X-Signature-Token header, so it never shows in a URL or a log; each step goes
+# to the contract's audit trail with its time, IP and device.
 class Public::Api::V1::KzSignaturesController < PublicController
   MAX_SIGNATURE_BYTES = 500.kilobytes
   PNG_DATA_URL = %r{\Adata:image/png;base64,([A-Za-z0-9+/=]+)\z}
@@ -52,7 +53,8 @@ class Public::Api::V1::KzSignaturesController < PublicController
   private
 
   def fetch_request
-    @signature_request = KzSignatureRequest.find_by!(token: params[:id].to_s)
+    token = request.headers['X-Signature-Token'].to_s
+    @signature_request = KzSignatureRequest.find_by!(token: token.presence || '-')
     @signature_request.update!(status: 'expired') if @signature_request.status == 'pending' && @signature_request.expires_at.past?
   end
 

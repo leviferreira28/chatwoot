@@ -127,6 +127,18 @@ const sign = async () => {
   }
 };
 
+// Saved as a file: opening a new window after the request would be blocked on phones
+const download = async () => {
+  try {
+    const link = document.createElement('a');
+    link.href = await api.documentBlobUrl();
+    link.download = `${contract.value.name}.pdf`;
+    link.click();
+  } catch (error) {
+    errorMessage.value = errorOf(error);
+  }
+};
+
 const refuse = async () => {
   if (await run(() => api.refuse(refuseReason.value.trim()))) {
     isRefusing.value = false;
@@ -134,6 +146,10 @@ const refuse = async () => {
 };
 
 onMounted(async () => {
+  if (!api.hasToken) {
+    notFound.value = true;
+    return;
+  }
   await load();
   if (status.value === 'signing') poller = setInterval(load, POLL_MS);
 });
@@ -192,14 +208,13 @@ onBeforeUnmount(() => {
             <p class="text-label-small text-n-slate-11">
               {{ $t('SIGNATURE.SIGNED_HINT') }}
             </p>
-            <a
-              :href="api.documentUrl"
-              target="_blank"
-              rel="noopener"
+            <button
+              type="button"
               class="text-body-main text-n-blue-11 underline"
+              @click="download"
             >
               {{ $t('SIGNATURE.DOWNLOAD') }}
-            </a>
+            </button>
           </template>
         </section>
 
@@ -207,16 +222,18 @@ onBeforeUnmount(() => {
           <section class="flex flex-col gap-2">
             <div class="flex items-center justify-between">
               <h2 class="text-heading-3">{{ $t('SIGNATURE.READ') }}</h2>
-              <a
-                :href="api.documentUrl"
-                target="_blank"
-                rel="noopener"
+              <button
+                type="button"
                 class="text-label-small text-n-blue-11 underline"
+                @click="download"
               >
                 {{ $t('SIGNATURE.DOWNLOAD') }}
-              </a>
+              </button>
             </div>
-            <DocumentViewer :url="api.documentUrl" />
+            <DocumentViewer
+              :url="api.documentUrl"
+              :headers="api.documentHeaders"
+            />
             <span class="text-label-small text-n-slate-11">
               {{ $t('SIGNATURE.EXPIRES', { date: expiresAt }) }}
             </span>

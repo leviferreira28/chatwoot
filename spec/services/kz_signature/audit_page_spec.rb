@@ -15,7 +15,7 @@ RSpec.describe KzSignature::AuditPage do
 
     expect(html).to include('Maria &lt;b&gt;Silva&lt;/b&gt;', '52998224725', '177.1.2.3', '23/12/2026 18:00:00 (UTC-03:00)', 'KZNET:123')
     expect(html).not_to include('<b>Silva</b>')
-    expect(described_class.new(request, setting, timestamp: false).html).not_to include(I18n.t('kz_signature.audit.seal_text',
-                                                                                              subject: 'KZNET:123', issuer: 'AC TESTE'))
+    seal_with_timestamp = I18n.t('kz_signature.audit.seal_text', subject: 'KZNET:123', issuer: 'AC TESTE')
+    expect(described_class.new(request, setting, timestamp: false).html).not_to include(seal_with_timestamp)
   end
 end

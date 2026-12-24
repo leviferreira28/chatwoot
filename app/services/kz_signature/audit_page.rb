@@ -40,12 +40,17 @@ class KzSignature::AuditPage
   end
 
   def summary
-    rows = {
-      t('document') => request.name, t('protocol') => "KZS-#{request.id}", t('original_hash') => request.original_sha256,
-      t('signer') => request.signer_name, t('document_number') => document_number, t('whatsapp') => request.signer_phone,
-      t('sent_by') => request.sent_by, t('signed_at') => local(request.signed_at)
-    }.compact_blank
+    rows = document_rows.merge(signer_rows).compact_blank
     "#{TABLE}#{rows.map { |label, value| "<tr><th width=\"30%\">#{h(label)}</th><td>#{h(value)}</td></tr>" }.join}</table>"
+  end
+
+  def document_rows
+    { t('document') => request.name, t('protocol') => "KZS-#{request.id}", t('original_hash') => request.original_sha256 }
+  end
+
+  def signer_rows
+    { t('signer') => request.signer_name, t('document_number') => document_number, t('whatsapp') => request.signer_phone,
+      t('sent_by') => request.sent_by, t('signed_at') => local(request.signed_at) }
   end
 
   def steps

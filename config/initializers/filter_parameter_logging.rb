@@ -26,7 +26,7 @@ Rails.application.config.filter_parameters += [
   # a contact's WhatsApp number edited on the dashboard
   /\Awhatsapp\z/i,
   # the contracts (ZapSign): documents and the answers of the contract's fields
-  /\A(cpf|cnpj|answers)\z/i,
+  /\A(cpf|cnpj|answers|signer_name)\z/i,
   # ...the ZapSign webhook: who signed (name, e-mail, IP, location) and the links that open
   # the contract and the signature
   /\A(signers|signer_who_signed|signed_file|original_file|sign_url|email|ip|geo_latitude|geo_longitude)\z/i,

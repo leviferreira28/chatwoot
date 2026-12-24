@@ -41,11 +41,14 @@ class KzSignatureRequest < ApplicationRecord
   # A step of the audit trail: what, when, from where
   def record_event!(event, request = nil, details = {})
     entry = { 'event' => event, 'at' => Time.current.iso8601 }
-    entry.merge!('ip' => request.remote_ip, 'user_agent' => request.user_agent.to_s.first(300)) if request
+    if request
+      entry['ip'] = request.remote_ip
+      entry['user_agent'] = request.user_agent.to_s.first(300)
+    end
     update!(events: events + [entry.merge(details.stringify_keys)])
   end
 
   def link_url
-    "#{ENV.fetch('FRONTEND_URL', '')}/assinar/#{token}"
+    "#{ENV.fetch('FRONTEND_URL', '')}/assinar##{token}"
   end
 end

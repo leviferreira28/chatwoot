@@ -1,14 +1,26 @@
 import axios from 'axios';
 
-// The customer's side of a signing link: the token in the address is the only key
-const token = window.location.pathname.split('/').filter(Boolean)[1] || '';
-const base = `/public/api/v1/kz_signatures/${encodeURIComponent(token)}`;
+// The customer's side of a signing link (/assinar#<token>). The token is the only key: it
+// stays after the # (never sent in the address) and goes to the server in a header, so it
+// never shows in a URL or a server log.
+const token = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+const client = axios.create({
+  baseURL: '/public/api/v1/kz_signature',
+  headers: { 'X-Signature-Token': token },
+});
 
 export default {
-  documentUrl: `${base}/document`,
-  show: () => axios.get(base),
-  sendCode: () => axios.post(`${base}/otp`),
-  verifyCode: code => axios.post(`${base}/verify`, { code }),
-  sign: payload => axios.post(`${base}/sign`, payload),
-  refuse: reason => axios.post(`${base}/refuse`, { reason }),
+  hasToken: Boolean(token),
+  documentHeaders: { 'X-Signature-Token': token },
+  documentUrl: '/public/api/v1/kz_signature/document',
+  show: () => client.get(''),
+  sendCode: () => client.post('/otp'),
+  verifyCode: code => client.post('/verify', { code }),
+  sign: payload => client.post('/sign', payload),
+  refuse: reason => client.post('/refuse', { reason }),
+  // The PDF as a file the browser can open (a link can't carry the header)
+  documentBlobUrl: async () => {
+    const { data } = await client.get('/document', { responseType: 'blob' });
+    return URL.createObjectURL(data);
+  },
 };

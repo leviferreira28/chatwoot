@@ -18,19 +18,16 @@ class KzSignature::Otp
   def deliver!(http_request = nil)
     check_can_send!
     code = format('%06d', SecureRandom.random_number(1_000_000))
-    message = conversation.messages.create!(account: request.account, inbox: conversation.inbox, message_type: :outgoing,
-                                            content: I18n.t('kz_signature.otp_message', code: code, contract: request.name))
+    message = send_code(code)
     request.update!(otp_digest: digest(code), otp_sent_at: Time.current, otp_sends: request.otp_sends + 1, otp_attempts: 0)
     request.record_event!('otp_sent', http_request, 'phone' => request.signer_phone)
     KzSignature::OtpRedactJob.set(wait: KzSignature::OtpRedactJob::FIRST_CHECK).perform_later(message.id)
   end
 
   def verify!(code, http_request = nil)
-    raise Error, :expired if request.otp_digest.blank? || request.otp_sent_at < KzSignatureRequest::OTP_VALID_MINUTES.minutes.ago
-    raise Error, :attempts if request.otp_attempts >= KzSignatureRequest::MAX_OTP_ATTEMPTS
-
+    check_can_verify!
     request.update!(otp_attempts: request.otp_attempts + 1)
-    unless ActiveSupport::SecurityUtils.secure_compare(digest(code.to_s.gsub(/\D/, '')), request.otp_digest)
+    unless matches?(code)
       request.record_event!('otp_failed', http_request)
       raise Error, :wrong
     end
@@ -43,6 +40,20 @@ class KzSignature::Otp
 
   def conversation
     request.conversation
+  end
+
+  def send_code(code)
+    conversation.messages.create!(account: request.account, inbox: conversation.inbox, message_type: :outgoing,
+                                  content: I18n.t('kz_signature.otp_message', code: code, contract: request.name))
+  end
+
+  def check_can_verify!
+    raise Error, :expired if request.otp_digest.blank? || request.otp_sent_at < KzSignatureRequest::OTP_VALID_MINUTES.minutes.ago
+    raise Error, :attempts if request.otp_attempts >= KzSignatureRequest::MAX_OTP_ATTEMPTS
+  end
+
+  def matches?(code)
+    ActiveSupport::SecurityUtils.secure_compare(digest(code.to_s.gsub(/\D/, '')), request.otp_digest)
   end
 
   def check_can_send!

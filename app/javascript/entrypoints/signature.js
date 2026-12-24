@@ -1,4 +1,4 @@
-// Page of a signing link of the Assinatura KzChat (/assinar/:token)
+// Page of a signing link of the Assinatura KzChat (/assinar#<token>)
 import { createApp } from 'vue';
 import { createI18n } from 'vue-i18n';
 import App from '../signature/App.vue';

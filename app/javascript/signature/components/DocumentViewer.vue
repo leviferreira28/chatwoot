@@ -5,6 +5,7 @@ import { nextTick, onMounted, ref } from 'vue';
 // don't show PDFs inline). Loaded only here.
 const props = defineProps({
   url: { type: String, required: true },
+  headers: { type: Object, default: () => ({}) },
 });
 
 const container = ref(null);
@@ -35,7 +36,10 @@ onMounted(async () => {
     const pdfjs = await import('pdfjs-dist');
     const worker = await import('pdfjs-dist/build/pdf.worker.min.mjs?url');
     pdfjs.GlobalWorkerOptions.workerSrc = worker.default;
-    const pdf = await pdfjs.getDocument({ url: props.url }).promise;
+    const pdf = await pdfjs.getDocument({
+      url: props.url,
+      httpHeaders: props.headers,
+    }).promise;
     isLoading.value = false;
     await nextTick();
     await renderPages(pdf);

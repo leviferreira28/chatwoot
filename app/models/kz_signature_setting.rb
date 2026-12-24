@@ -10,6 +10,8 @@ class KzSignatureSetting < ApplicationRecord
   # Free public RFC 3161 server, until an ICP-Brasil one is hired
   DEFAULT_TSA_URL = 'http://timestamp.digicert.com'.freeze
   LINK_DAYS = 1..30
+  # An A1 .pfx in base64 is well over the general 20,000-character limit of text columns
+  MAX_CERTIFICATE_LENGTH = 100_000
   EXPIRY_WARNING_DAYS = 30
 
   encrypts :certificate, :certificate_password if Chatwoot.encryption_configured?
@@ -18,6 +20,7 @@ class KzSignatureSetting < ApplicationRecord
 
   validates :account_id, uniqueness: true
   validates :link_days, inclusion: { in: LINK_DAYS }
+  validates :certificate, length: { maximum: MAX_CERTIFICATE_LENGTH }
   validates :tsa_url, format: { with: %r{\Ahttps?://\S+\z} }, allow_blank: true
 
   def self.for(account)
