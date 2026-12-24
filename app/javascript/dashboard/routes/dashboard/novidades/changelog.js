@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'REAL_VISITOR_IP', area: 'SERVICE', date: '2026-12-24', kind: 'fix' },
   {
     key: 'CONTRACT_MODEL_LABEL',
     area: 'SERVICE',

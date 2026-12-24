@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "REAL_VISITOR_IP": {
+        "TITLE": "Real visitor IP in the records",
+        "TEXT": "KzChat recorded the address of Cloudflare, which sits in front of the system, instead of the visitor IP. The real IP now shows in the KzChat Signature report and in access logs, and abuse limits now count each person separately."
+      },
       "CONTRACT_MODEL_LABEL": {
         "TITLE": "Contracts without the ZapSign name where it applies to both",
         "TEXT": "In the send contract dialog, the \"ZapSign model\" option is now called \"Contract model\", since the model works for both KzChat Signature and ZapSign. The Contracts tab help and error message no longer mention only ZapSign."

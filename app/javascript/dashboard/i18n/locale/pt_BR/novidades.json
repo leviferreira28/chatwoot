@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "REAL_VISITOR_IP": {
+        "TITLE": "IP real do cliente nos registros",
+        "TEXT": "O KzChat registrava o endereço da Cloudflare, que fica na frente do sistema, no lugar do IP de quem acessou. Agora o IP real aparece no relatório da Assinatura KzChat e nos registros de acesso, e os limites contra abuso passam a contar cada pessoa separadamente."
+      },
       "CONTRACT_MODEL_LABEL": {
         "TITLE": "Contratos sem o nome ZapSign onde vale para os dois",
         "TEXT": "Na janela de enviar contrato, a opção \"Modelo da ZapSign\" passou a se chamar \"Modelo de contrato\", porque o modelo serve tanto para a Assinatura KzChat quanto para a ZapSign. A ajuda e o aviso de erro da aba Contratos também deixaram de citar só a ZapSign."
