@@ -1,4 +1,5 @@
 <script setup>
+import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import { onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
@@ -10,6 +11,8 @@ import KzSignatureOptions from 'dashboard/components-next/zapsign/KzSignatureOpt
 // The contract models of the KzSign: add one (name + .docx), and for each its
 // fixed values (picked from the variables the .docx has), what the customer goes through to
 // sign (codes, location, ways to sign), whether it is in use, replacing the file or removing it.
+// The kinds of term the AI agents' gerar_contrato generates (one model each)
+const AI_GROUPS = ['scm', 'combo', 'movel'];
 const { t } = useI18n();
 
 const templates = ref([]);
@@ -63,6 +66,12 @@ const save = async (template, values) => {
       template.id,
       values
     );
+    // A kind of term the AI uses goes to one model only: the one that had it loses it
+    if (data.ai_group)
+      templates.value.forEach(item => {
+        if (item.id !== data.id && item.ai_group === data.ai_group)
+          item.ai_group = null;
+      });
     replaceTemplate(data);
     useAlert(t('KZ_SIGNATURE.TEMPLATES.SAVED'));
   } catch (error) {
@@ -130,6 +139,14 @@ onMounted(load);
               })
             }}
           </span>
+          <span
+            v-if="template.ai_group"
+            class="flex items-center gap-1 mt-1 text-label-small text-n-iris-11"
+          >
+            <span class="i-lucide-sparkles size-3.5" />
+            <!-- eslint-disable-next-line @intlify/vue-i18n/no-dynamic-keys -->
+            {{ $t(`KZ_SIGNATURE.TEMPLATES.AI_GROUPS.${template.ai_group}`) }}
+          </span>
         </button>
         <Switch
           :model-value="template.active"
@@ -139,6 +156,27 @@ onMounted(load);
       </div>
 
       <template v-if="openId === template.id">
+        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+          <span class="flex items-center gap-1">
+            {{ $t('KZ_SIGNATURE.TEMPLATES.AI_GROUP') }}
+            <HelpTip
+              :title="$t('KZ_SIGNATURE.TEMPLATES.AI_GROUP')"
+              :text="$t('KZ_SIGNATURE.TEMPLATES.AI_GROUP_HELP')"
+            />
+          </span>
+          <select
+            :value="template.ai_group || ''"
+            class="!mb-0"
+            :disabled="isSaving"
+            @change="save(template, { aiGroup: $event.target.value })"
+          >
+            <option value="">{{ $t('KZ_SIGNATURE.TEMPLATES.AI_NONE') }}</option>
+            <option v-for="group in AI_GROUPS" :key="group" :value="group">
+              <!-- eslint-disable-next-line @intlify/vue-i18n/no-dynamic-keys -->
+              {{ $t(`KZ_SIGNATURE.TEMPLATES.AI_GROUPS.${group}`) }}
+            </option>
+          </select>
+        </label>
         <div class="flex flex-col gap-2 p-3 rounded-lg bg-n-alpha-2">
           <span class="text-label text-n-slate-12">
             {{ $t('KZ_SIGNATURE.OPTIONS.TITLE') }}

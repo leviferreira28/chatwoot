@@ -24,6 +24,8 @@ const tools = ref([]);
 const config = ref({});
 const limits = ref({});
 const googleMapsKeySaved = ref(false);
+// The signers working on the account (ZapSign, KzSign), for gerar_contrato
+const contractSigners = ref([]);
 const isLoading = ref(false);
 const isSaving = ref(false);
 const view = ref('tools');
@@ -85,6 +87,7 @@ const apply = data => {
   config.value = data.config;
   limits.value = data.limits;
   googleMapsKeySaved.value = data.google_maps_key_saved;
+  contractSigners.value = data.contract_signers || [];
 };
 
 const load = async () => {
@@ -187,6 +190,7 @@ onMounted(load);
               :limits="limits"
               :is-saving="isSaving"
               :google-maps-key-saved="googleMapsKeySaved"
+              :contract-signers="contractSigners"
               @toggle="toggle"
               @save="save"
               @test="openTest"

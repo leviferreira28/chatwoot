@@ -8,7 +8,7 @@
     "INTEGRATION": {
       "hubsoft": "HubSoft",
       "kzchat": "KzChat",
-      "zapsign": "ZapSign"
+      "contratos": "Contracts"
     },
     "CHANGES_DATA": "Takes action",
     "READ_ONLY": "Read only",
@@ -87,7 +87,7 @@
     "SECTION_RULES": "Rules of this group",
     "CONTRACTS": {
       "TITLE": "Contract models",
-      "HELP": "Pick the ZapSign model of each kind of term. The agent with gerar_contrato uses the offer's kind of term in the plans base (modelo_termo) to pick the model. Fixed values apply to every contract of the model and also come filled in a manual send from the conversation's Contracts tab.",
+      "HELP": "Pick the ZapSign model of each kind of term. The agent with gerar_contrato uses the offer's kind of term in the plans base (modelo_termo) to pick the model. Fixed values apply to every contract of the model.",
       "NO_TEMPLATES": "No model found in ZapSign with this key. Check the environment and whether there are active models.",
       "GROUPS": {
         "scm": "Internet (TERMO_SCM_FIBRA)",
@@ -99,8 +99,16 @@
       "REMOVE": "Remove fixed value",
       "ADD_FIXED": "Add a field with a fixed value…",
       "ADD": "Add",
-      "WHERE": "The model and fixed values of each kind of term are in Setup › Integration › ZapSign.",
-      "OPEN": "Open"
+      "OPEN": "Open",
+      "NO_SIGNER": "No signer working. Set up ZapSign or KzSign in Settings › Integrations for the AI to generate contracts.",
+      "SIGNER": "Signer of the contracts the AI generates",
+      "SIGNER_HELP": "With ZapSign and KzSign both working, choose which one the AI generates the term with. With only one working, it is used automatically. The contract body is the same: the AI fills the model's variables with the plan and customer data.",
+      "SIGNERS": {
+        "zapsign": "ZapSign",
+        "kzsign": "KzSign"
+      },
+      "WHERE_ZAPSIGN": "The model and fixed values of each kind of term are in Settings › Integrations › ZapSign.",
+      "WHERE_KZSIGN": "In Settings › Integrations › KzSign, mark \"Use in AI for\" (Internet, Combo or Mobile) on each model; the fixed values are the model's own."
     }
   }
 }

@@ -802,10 +802,7 @@
     "SEND_TITLE": "Enviar contrato para assinatura",
     "SEND_DESCRIPTION": "Escolha o modelo e confira os dados antes de enviar.",
     "SEND_CONFIRM": "Enviar para assinatura",
-    "MODEL": "Modelo",
-    "PICK_MODEL": "Escolha o modelo",
     "SIGNER": "Nome de quem assina",
-    "CHECK_HINT": "O link vai para o WhatsApp desta conversa ({phone}). Confira e complete os campos; os marcados com * são obrigatórios.",
     "LOADING": "Carregando…",
     "EMPTY": "Nenhum contrato enviado a este contato.",
     "SENT": "Contrato enviado para assinatura",
@@ -823,14 +820,10 @@
       "expired": "Link vencido",
       "canceled": "Cancelado"
     },
-    "MODES": {
-      "model": "Modelo de contrato",
-      "pdf": "PDF pronto"
-    },
-    "PDF_HINT": "Anexe o contrato já preenchido (por exemplo, o gerado no HubSoft). O documento é criado a partir do PDF e o link vai para o cliente nesta conversa.",
-    "PDF_FILE": "Arquivo PDF (até 10 MB)",
+    "PDF_HINT": "Anexe o contrato já preenchido, em PDF ou Word (.docx), por exemplo o gerado no HubSoft. O Word é convertido em PDF, e o link vai para o cliente nesta conversa.",
+    "PDF_FILE": "Contrato em PDF ou Word (até 10 MB)",
     "PDF_NAME": "Nome do contrato",
-    "PDF_INVALID": "Escolha um arquivo PDF de até 10 MB.",
+    "PDF_INVALID": "Escolha um arquivo PDF ou Word (.docx) de até 10 MB.",
     "PROVIDER": "Assinar por",
     "PROVIDERS": {
       "kzchat": "KzSign",
@@ -884,7 +877,15 @@
       "CREATE": "Adicionar modelo",
       "CREATED": "Modelo adicionado",
       "SAVED": "Modelo salvo",
-      "ERROR": "Não foi possível salvar o modelo."
+      "ERROR": "Não foi possível salvar o modelo.",
+      "AI_GROUP": "Usar na IA para",
+      "AI_GROUP_HELP": "Quando a IA gera o termo pela KzSign (Ferramentas › Contratos), ela usa o modelo marcado para o tipo de termo da oferta e preenche as variáveis com os dados do plano e do cliente; os valores fixos são os deste modelo. Cada tipo de termo fica em um só modelo: marcar aqui tira a marca do modelo que a tinha.",
+      "AI_NONE": "Não usar na IA",
+      "AI_GROUPS": {
+        "scm": "IA: Internet (TERMO_SCM_FIBRA)",
+        "combo": "IA: Combo internet + móvel (TERMO_COMBO_KZ_CONECTA)",
+        "movel": "IA: Móvel avulso (TERMO_KZMOVEL)"
+      }
     },
     "OPTIONS": {
       "TITLE": "O que o cliente faz para assinar",

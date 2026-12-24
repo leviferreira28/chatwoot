@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_24_192014) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_24_213012) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1995,6 +1995,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_24_192014) do
     t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "ai_group"
     t.index ["account_id"], name: "index_kz_signature_templates_on_account_id"
   end
 

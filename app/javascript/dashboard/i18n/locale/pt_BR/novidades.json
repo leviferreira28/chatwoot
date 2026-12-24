@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZSIGN_AI_CONTRACTS": {
+        "TITLE": "KzSign na IA e envio de contrato só por arquivo",
+        "TEXT": "A ferramenta gerar_contrato dos agentes de IA agora gera o termo também pela KzSign, com o mesmo corpo e as mesmas variáveis da ZapSign. Em Inteligência artificial › Ferramentas › Contratos, escolha o assinador (com só uma integração ativa, ela é usada sozinha). Na KzSign, marque em cada modelo \"Usar na IA para\" (Internet, Combo ou Móvel): a IA preenche as variáveis com os dados do plano e do cliente, e os valores fixos são os do modelo. Na aba Contratos da conversa, o atendente agora só anexa o contrato pronto, em PDF ou Word (.docx), tanto na KzSign quanto na ZapSign; o Word é convertido em PDF."
+      },
       "KZSIGN_AI_BLOCK": {
         "TITLE": "KzSign: bloquear a assinatura quando a IA não confirmar a identidade",
         "TEXT": "Nova opção nos modelos de contrato: \"Bloquear a assinatura se a IA não confirmar\". Depois do documento e da selfie, o cliente vê uma animação de \"Conferindo seus documentos\" por alguns segundos. Se a IA disser que não confere, ele recebe uma mensagem genérica e tira as fotos de novo; depois de 3 tentativas, a assinatura fica bloqueada e a equipe é avisada na nota privada. \"Atenção\" ou falha da IA não bloqueiam."

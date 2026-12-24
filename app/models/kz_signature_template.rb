@@ -20,6 +20,9 @@ class KzSignatureTemplate < ApplicationRecord
   has_one_attached :file
 
   validates :name, presence: true, length: { maximum: 120 }
+  # The kind of term the AI agents' gerar_contrato fills with this model (one model per kind)
+  validates :ai_group, inclusion: { in: AgentToolSettingContracts::CONTRACT_GROUPS }, allow_blank: true
+  before_save :release_ai_group
   validate :fixed_values_are_text
   validate :options_known
 
@@ -55,6 +58,14 @@ class KzSignatureTemplate < ApplicationRecord
   end
 
   private
+
+  # Marking a model for a kind of term takes it from the account's model that had it
+  def release_ai_group
+    self.ai_group = ai_group.presence
+    return unless ai_group && will_save_change_to_ai_group?
+
+    account.kz_signature_templates.where(ai_group: ai_group).where.not(id: id).find_each { |other| other.update!(ai_group: nil) }
+  end
 
   def fixed_values_are_text
     return if fixed_values.is_a?(Hash) && fixed_values.all? { |variable, value| variable.present? && value.is_a?(String) }

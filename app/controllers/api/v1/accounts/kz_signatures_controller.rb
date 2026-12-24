@@ -35,22 +35,24 @@ class Api::V1::Accounts::KzSignaturesController < Api::V1::Accounts::BaseControl
   end
 
   def create
-    return render json: { error: I18n.t('zapsign.errors.pdf') }, status: :unprocessable_entity if params[:file] && !valid_pdf?
+    return render json: { error: I18n.t('zapsign.errors.pdf') }, status: :unprocessable_entity if params[:file] && !document.valid?
 
     request = KzSignature::SendService.new(conversation: @conversation, signer_name: params.require(:signer_name).to_s.strip,
                                            sent_by: Current.user.available_name, message_sender: Current.user,
                                            **source_params).perform
     render json: present(request)
-  rescue KzSignature::SendService::Error => e
+  rescue KzSignature::SendService::Error, KzSignature::Client::Error => e
     render json: { error: e.message }, status: :unprocessable_entity
   end
 
   # The client's name written in a PDF the agent is about to send, to fill the signer's name
   # (empty when the PDF has none)
   def pdf_signer
-    return render json: { error: I18n.t('zapsign.errors.pdf') }, status: :unprocessable_entity unless valid_pdf?
+    return render json: { error: I18n.t('zapsign.errors.pdf') }, status: :unprocessable_entity unless document.valid?
 
-    render json: { name: KzSignature::ContractText.new(params[:file].read).name }
+    render json: { name: KzSignature::ContractText.new(document.pdf).name }
+  rescue KzSignature::Client::Error
+    render json: { name: '' }
   end
 
   def cancel
@@ -78,14 +80,15 @@ class Api::V1::Accounts::KzSignaturesController < Api::V1::Accounts::BaseControl
   end
 
   def source_params
-    return { pdf: params[:file].read, name: params.require(:template_name).to_s } if params[:file]
+    return { pdf: document.pdf, name: params.require(:template_name).to_s } if params[:file]
 
     { template: Current.account.kz_signature_templates.active.find(params.require(:template_id)),
       answers: params.require(:answers).map { |answer| answer.permit(:variable, :value).to_h } }
   end
 
-  def valid_pdf?
-    params[:file].respond_to?(:read) && params[:file].content_type == 'application/pdf' && params[:file].size <= 10.megabytes
+  # The contract attached already filled in: a PDF, or a Word file kzsign turns into PDF
+  def document
+    @document ||= KzSignature::AttachedDocument.new(params[:file])
   end
 
   def present(request)

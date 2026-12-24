@@ -7,13 +7,14 @@ class KzSignatureTemplatesAPI extends ApiClient {
     super('kz_signature_templates', { accountScoped: true });
   }
 
-  static form({ name, file, fixedValues, options, active }) {
+  static form({ name, file, fixedValues, options, active, aiGroup }) {
     const form = new FormData();
     if (name !== undefined) form.append('name', name);
     if (file) form.append('file', file);
     if (fixedValues) form.append('fixed_values', JSON.stringify(fixedValues));
     if (options) form.append('options', JSON.stringify(options));
     if (active !== undefined) form.append('active', active);
+    if (aiGroup !== undefined) form.append('ai_group', aiGroup);
     return form;
   }
 

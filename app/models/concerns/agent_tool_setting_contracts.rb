@@ -6,9 +6,25 @@ module AgentToolSettingContracts
   extend ActiveSupport::Concern
 
   CONTRACT_GROUPS = %w[scm combo movel].freeze
+  # Who signs the contracts the AI generates (Ferramentas › Contratos)
+  CONTRACT_SIGNERS = %w[zapsign kzsign].freeze
 
   included do
     validate :contract_models_shape
+    validate :contract_signer_known
+  end
+
+  # The signers this account has working, in CONTRACT_SIGNERS order
+  def contract_signers
+    CONTRACT_SIGNERS.select do |signer|
+      signer == 'zapsign' ? ::Zapsign::Client.for(account).present? : KzSignatureSetting.for(account).ready?
+    end
+  end
+
+  # The one chosen, or the only one working (ZapSign first, as before the KzSign)
+  def contract_signer
+    chosen = config['assinador']
+    contract_signers.include?(chosen) ? chosen : contract_signers.first
   end
 
   # { 'scm' => { 'modelo' => token, 'nome' => name, 'fixos' => { '{{var}}' => 'value' } } }
@@ -40,6 +56,11 @@ module AgentToolSettingContracts
 
   def contract_model_valid?(model)
     model.is_a?(Hash) && [model['modelo'], model['nome']].all? { |value| optional_text?(value) } && fixed_values_valid?(model['fixos'])
+  end
+
+  def contract_signer_known
+    signer = config['assinador']
+    errors.add(:config, I18n.t('agent_tools.errors.contract_signer')) if signer.present? && CONTRACT_SIGNERS.exclude?(signer)
   end
 
   def optional_text?(value)

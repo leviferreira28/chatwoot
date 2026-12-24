@@ -895,6 +895,7 @@ en:
       due_days: "Due days must be numeric day → id pairs"
       prospect_settings: The registration origin (id_crm) is not set on the Tools screen. Hand over to the specialised team.
       contract_models: Invalid contract models — each kind of term (scm, combo, movel) has a model, a name and fixed values as text
+      contract_signer: Invalid signer — choose ZapSign or KzSign
       no_contract: No contract selected. Identify the customer and select the contract first.
       failed: "The tool failed (%{error}). Don't tell the customer about the error."
     customer:
@@ -994,16 +995,16 @@ en:
         atividade: "%{agent} registered %{name} as a HubSoft prospect"
         cadastrado: Registration done. Thank the customer and go on to the next step.
       gerar_contrato:
-        description: Generates in ZapSign the term of adhesion of a closed sale, in the model of the offer's kind of term (internet, Combo or Mobile), and returns the signing link (sign_url). Use it once, right after the registration, with the offer data copied from the plans base and the customer's and sale's data.
-        rules: Never repeated. The model and fixed values of each kind of term come from Setup › Integrations › ZapSign. The registration data fills what is missing. An uncertain ZapSign answer blocks new attempts and asks for a hand-over. The call log keeps only the field names.
+        description: Generates the term of adhesion of a closed sale with the chosen signer (ZapSign or KzSign), in the model of the offer's kind of term (internet, Combo or Mobile), and returns the signing link (sign_url). Use it once, right after the registration, with the offer data copied from the plans base and the customer's and sale's data.
+        rules: Never repeated. The signer is chosen in Tools › Contracts; the model and fixed values of each kind of term come from its integration (ZapSign, or the model marked "Use in AI for" in KzSign). The registration data fills what is missing. An uncertain signer answer blocks new attempts and asks for a hand-over. The call log keeps only the field names.
         ja_gerado: The term of this conversation was already generated. Don't generate it again; resend the same link if it is in the conversation, or escalate.
         incerto: It was not possible to confirm whether the previous term was created. Don't try again → escalate.
         termo_desconhecido: The kind of term is unknown. Send modelo_termo exactly as in the plans base (TERMO_SCM_FIBRA, TERMO_COMBO_KZ_CONECTA or TERMO_KZMOVEL).
-        sem_modelo: "The %{termo} model is not set in Setup › Integrations › ZapSign. Hand over to the specialised team."
+        sem_modelo: "The %{termo} model is not set in Setup › Integrations › %{signer}. Hand over to the specialised team."
         faltando: "Data missing for the term: %{fields}. Copy it from the plans base or collect it from the customer first."
-        simulado: "Simulation: these would be the fields of the term (%{modelo}) sent to ZapSign."
+        simulado: "Simulation: these would be the fields of the term (%{modelo}) sent to %{signer}."
         gerado: Term generated. Send the customer the signing link (sign_url) in this reply and escalate in the same turn.
-        falha: "Uncertain ZapSign answer (%{error}). Don't repeat → escalate."
+        falha: "Uncertain %{signer} answer (%{error}). Don't repeat → escalate."
         termos:
           scm: Internet term (SCM)
           combo: Combo term
@@ -1387,7 +1388,7 @@ en:
   zapsign:
     errors:
       disabled: "ZapSign is turned off in Setup › Integration › ZapSign."
-      pdf: "Send a PDF file of up to 10 MB."
+      pdf: "Send the contract as a PDF or Word (.docx) file, up to 10 MB."
       no_credential: "Set up ZapSign in Setup › Integrations › ZapSign."
       no_signer: "The contact needs a name and a WhatsApp number to sign."
       api: "ZapSign did not accept it: %{error}"

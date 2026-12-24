@@ -14,10 +14,10 @@ import KzSignaturesAPI from 'dashboard/api/kzSignatures';
 import { CONTRACT_PROVIDERS, KZCHAT, ZAPSIGN } from './contractProviders';
 
 // "Contratos" of the conversation's contact: where each one stands, sending a new one with
-// KzSign or ZapSign (whichever the account has; both, a choice), from a model with its fields
-// filled from what KzChat knows or from a PDF already filled in (what the customer goes
-// through is set by the administrator in Integração), and canceling one still waiting (who sent it and
-// administrators: the server says which ones).
+// KzSign or ZapSign (whichever the account has; both, a choice) by attaching the contract
+// already filled in, as a PDF or a Word file (the contract models are for the AI agents; what the
+// customer goes through is set by the administrator in Integração), and canceling one still
+// waiting (who sent it and administrators: the server says which ones).
 const props = defineProps({
   conversationId: { type: Number, required: true },
 });
@@ -40,14 +40,8 @@ const documents = ref([]);
 const isLoading = ref(false);
 const dialogRef = ref(null);
 const provider = ref(KZCHAT);
-const templates = ref([]);
-const templateKey = ref('');
-const template = ref(null);
 const signerName = ref('');
-const isLoadingTemplate = ref(false);
 const isSending = ref(false);
-// "model": a model filled here; "pdf": a contract already filled in (from HubSoft)
-const mode = ref('model');
 const pdfFile = ref(null);
 const pdfName = ref('');
 // The signer's name read from the PDF (the agent only checks it); typing replaces it
@@ -73,14 +67,9 @@ const providers = computed(() =>
 );
 const api = computed(() => CONTRACT_PROVIDERS[provider.value]);
 
-const missingRequired = computed(() => {
-  if (!signerName.value.trim()) return true;
-  if (mode.value === 'pdf') return !pdfFile.value || !pdfName.value.trim();
-  return (
-    !template.value ||
-    template.value.fields.some(field => field.required && !field.value.trim())
-  );
-});
+const missingRequired = computed(
+  () => !signerName.value.trim() || !pdfFile.value || !pdfName.value.trim()
+);
 
 // Both kinds of contract of the contact, the newest first
 const loadDocuments = async () => {
@@ -99,19 +88,7 @@ const loadDocuments = async () => {
   isLoading.value = false;
 };
 
-const loadTemplates = async () => {
-  templates.value = [];
-  try {
-    templates.value = await api.value.templates();
-  } catch (error) {
-    useAlert(error?.response?.data?.error || t('ZAPSIGN.ERROR'));
-  }
-};
-
 const resetForm = () => {
-  template.value = null;
-  templateKey.value = '';
-  mode.value = 'model';
   pdfFile.value = null;
   pdfName.value = '';
   signerName.value = contactSigner.value;
@@ -122,26 +99,11 @@ const openSend = () => {
   [provider.value] = providers.value;
   resetForm();
   dialogRef.value.open();
-  loadTemplates();
 };
 
 const pickProvider = key => {
   provider.value = key;
   resetForm();
-  loadTemplates();
-};
-
-const loadTemplate = async key => {
-  if (!key) return;
-  isLoadingTemplate.value = true;
-  try {
-    template.value = await api.value.template(key, props.conversationId);
-    signerName.value = template.value.signer_name || contactSigner.value;
-  } catch (error) {
-    useAlert(error?.response?.data?.error || t('ZAPSIGN.ERROR'));
-  } finally {
-    isLoadingTemplate.value = false;
-  }
 };
 
 // The client's name written in the PDF (HubSoft's terms), in place of the contact's name;
@@ -158,16 +120,20 @@ const fillSignerFromPdf = async file => {
   }
 };
 
+// A filled contract: a PDF or a Word file (.docx, turned into PDF by the server)
+const isContractFile = file =>
+  file.type === 'application/pdf' || /\.docx$/i.test(file.name);
+
 const pickPdf = event => {
   const [file] = event.target.files;
   if (!file) return;
-  if (file.type !== 'application/pdf' || file.size > MAX_PDF_BYTES) {
+  if (!isContractFile(file) || file.size > MAX_PDF_BYTES) {
     useAlert(t('ZAPSIGN.PDF_INVALID'));
     pdfFile.value = null;
     return;
   }
   pdfFile.value = file;
-  pdfName.value ||= file.name.replace(/\.pdf$/i, '');
+  pdfName.value ||= file.name.replace(/\.(pdf|docx)$/i, '');
   fillSignerFromPdf(file);
 };
 
@@ -179,24 +145,10 @@ const sendPdf = () =>
     signerName: signerName.value.trim(),
   });
 
-const sendModel = () =>
-  api.value.sendModel({
-    conversationId: props.conversationId,
-    key: templateKey.value,
-    name:
-      templates.value.find(item => item.key === templateKey.value)?.name ||
-      template.value.name,
-    signerName: signerName.value.trim(),
-    answers: template.value.fields.map(({ variable, value }) => ({
-      variable,
-      value,
-    })),
-  });
-
 const send = async () => {
   isSending.value = true;
   try {
-    await (mode.value === 'pdf' ? sendPdf() : sendModel());
+    await sendPdf();
     dialogRef.value.close();
     useAlert(t('ZAPSIGN.SENT'));
     loadDocuments();
@@ -240,8 +192,6 @@ const cancelContract = async () => {
     isCanceling.value = false;
   }
 };
-
-watch(templateKey, loadTemplate);
 
 // The answers of ZapSign and of the KzSign (signed, refused...) arrive as notes
 // in the conversation (older notes still say Assinatura KzChat): a new one refreshes the list,
@@ -385,97 +335,38 @@ watch(
             />
           </div>
         </div>
-        <div class="flex gap-2">
-          <Button
-            v-for="option in ['model', 'pdf']"
-            :key="option"
-            type="button"
-            :label="$t(`ZAPSIGN.MODES.${option}`)"
-            :icon="option === 'pdf' ? 'i-lucide-file-up' : 'i-lucide-file-text'"
-            :slate="mode !== option"
-            :faded="mode !== option"
-            sm
-            @click="mode = option"
-          />
-        </div>
-
-        <template v-if="mode === 'pdf'">
-          <p class="mb-0 text-label-small text-n-slate-11">
-            {{ $t('ZAPSIGN.PDF_HINT') }}
-          </p>
-          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
-            {{ $t('ZAPSIGN.PDF_FILE') }}
-            <input
-              type="file"
-              accept="application/pdf"
-              class="!mb-0"
-              @change="pickPdf"
-            />
-          </label>
-          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
-            {{ $t('ZAPSIGN.PDF_NAME') }}
-            <input v-model="pdfName" type="text" class="!mb-0" />
-          </label>
-          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
-            {{ $t('ZAPSIGN.SIGNER') }}
-            <input
-              v-model="signerName"
-              type="text"
-              class="!mb-0"
-              @input="signerFromPdf = false"
-            />
-            <span
-              v-if="signerFromPdf"
-              class="flex items-center gap-1 text-n-teal-11"
-            >
-              <span class="i-lucide-file-check size-3.5" />
-              {{ $t('ZAPSIGN.SIGNER_FROM_PDF') }}
-            </span>
-          </label>
-        </template>
-
-        <label
-          v-if="mode === 'model'"
-          class="flex flex-col gap-1 text-label-small text-n-slate-11"
-        >
-          {{ $t('ZAPSIGN.MODEL') }}
-          <select v-model="templateKey" class="!mb-0">
-            <option value="" disabled>{{ $t('ZAPSIGN.PICK_MODEL') }}</option>
-            <option v-for="item in templates" :key="item.key" :value="item.key">
-              {{ item.name }}
-            </option>
-          </select>
-        </label>
-        <p
-          v-if="mode === 'model' && isLoadingTemplate"
-          class="mb-0 text-label-small text-n-slate-11"
-        >
-          {{ $t('ZAPSIGN.LOADING') }}
+        <p class="mb-0 text-label-small text-n-slate-11">
+          {{ $t('ZAPSIGN.PDF_HINT') }}
         </p>
-        <template v-else-if="mode === 'model' && template">
-          <p class="mb-0 text-label-small text-n-slate-11">
-            {{
-              $t('ZAPSIGN.CHECK_HINT', {
-                phone:
-                  template.phone ||
-                  currentChat?.meta?.sender?.phone_number ||
-                  '—',
-              })
-            }}
-          </p>
-          <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
-            {{ $t('ZAPSIGN.SIGNER') }}
-            <input v-model="signerName" type="text" class="!mb-0" />
-          </label>
-          <label
-            v-for="field in template.fields"
-            :key="field.variable"
-            class="flex flex-col gap-1 text-label-small text-n-slate-11"
+        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+          {{ $t('ZAPSIGN.PDF_FILE') }}
+          <input
+            type="file"
+            accept="application/pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            class="!mb-0"
+            @change="pickPdf"
+          />
+        </label>
+        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+          {{ $t('ZAPSIGN.PDF_NAME') }}
+          <input v-model="pdfName" type="text" class="!mb-0" />
+        </label>
+        <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+          {{ $t('ZAPSIGN.SIGNER') }}
+          <input
+            v-model="signerName"
+            type="text"
+            class="!mb-0"
+            @input="signerFromPdf = false"
+          />
+          <span
+            v-if="signerFromPdf"
+            class="flex items-center gap-1 text-n-teal-11"
           >
-            {{ field.required ? `${field.label} *` : field.label }}
-            <input v-model="field.value" type="text" class="!mb-0" />
-          </label>
-        </template>
+            <span class="i-lucide-file-check size-3.5" />
+            {{ $t('ZAPSIGN.SIGNER_FROM_PDF') }}
+          </span>
+        </label>
       </div>
     </Dialog>
 

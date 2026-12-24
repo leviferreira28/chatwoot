@@ -1,8 +1,8 @@
 /* global axios */
 import ApiClient from './ApiClient';
 
-// "Contratos" (ZapSign): models, a model's fields filled for the conversation, the contact's
-// contracts, sending a new one and canceling one
+// "Contratos" (ZapSign): the models (for the AI agents' contract models), the contact's
+// contracts, sending a new one (the contract attached, PDF or Word) and canceling one
 class ZapsignAPI extends ApiClient {
   constructor() {
     super('zapsign', { accountScoped: true });
@@ -28,11 +28,7 @@ class ZapsignAPI extends ApiClient {
     });
   }
 
-  send(payload) {
-    return axios.post(this.url, payload);
-  }
-
-  // A contract already filled in (PDF generated in HubSoft)
+  // A contract already filled in (PDF or Word, as generated in HubSoft)
   sendPdf({ conversationId, file, name, signerName }) {
     const form = new FormData();
     form.append('conversation_id', conversationId);

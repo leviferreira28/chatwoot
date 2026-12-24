@@ -68,7 +68,8 @@ RSpec.describe AgentTools::Zapsign::GerarContrato do
 
   it 'refuses a kind of term without a model, or an unknown one' do
     mobile = I18n.t('agent_tools.tools.gerar_contrato.termos.movel')
-    expect(run(sale.merge('modelo_termo' => 'TERMO_KZMOVEL'))['message']).to eq(I18n.t('agent_tools.tools.gerar_contrato.sem_modelo', termo: mobile))
+    expect(run(sale.merge('modelo_termo' => 'TERMO_KZMOVEL'))['message'])
+      .to eq(I18n.t('agent_tools.tools.gerar_contrato.sem_modelo', termo: mobile, signer: 'ZapSign'))
     expect(run(sale.merge('modelo_termo' => 'X'))['message']).to eq(I18n.t('agent_tools.tools.gerar_contrato.termo_desconhecido'))
   end
 
@@ -89,5 +90,37 @@ RSpec.describe AgentTools::Zapsign::GerarContrato do
   it 'is available only with the ZapSign key' do
     expect(described_class.available?(account)).to be(true)
     expect(described_class.available?(create(:account))).to be(false)
+  end
+
+  describe 'with the KzSign as signer' do
+    let(:request) { instance_double(KzSignatureRequest, link_url: 'https://kzchat.example/assinar#tok', name: 'Termo KzSign') }
+    let!(:template) do
+      ready_kz_signature(account)
+      template = account.kz_signature_templates.new(name: 'Termo KzSign', variables: %w[nome_cliente], ai_group: 'scm',
+                                                    fixed_values: { '{{versao_contrato_scm}}' => 'SCM-2025.01' })
+      template.file.attach(io: StringIO.new('docx'), filename: 'termo.docx', content_type: KzSignatureTemplate::DOCX_TYPE)
+      template.tap(&:save!)
+    end
+
+    before { AgentToolSetting.for(account).update!(config: AgentToolSetting.for(account).config.merge('assinador' => 'kzsign')) }
+
+    it "fills the KzSign model marked for the kind of term, with its fixed values, and returns the signing page's link" do
+      sent = nil
+      allow(KzSignature::SendService).to receive(:new) do |**args|
+        sent = args
+        instance_double(KzSignature::SendService, perform: request)
+      end
+
+      expect(run).to include('success' => true, 'data' => { 'sign_url' => request.link_url, 'contrato' => 'Termo KzSign' })
+      expect(sent).to include(template: template, signer_name: 'Maria Souza', sent_by: 'Júlia', notify_customer: false)
+      expect(answer(sent[:answers], 'versao_contrato_scm')).to eq('SCM-2025.01')
+    end
+
+    it 'hands over when no KzSign model is marked for the kind of term' do
+      template.update!(ai_group: nil)
+
+      scm = I18n.t('agent_tools.tools.gerar_contrato.termos.scm')
+      expect(run['message']).to eq(I18n.t('agent_tools.tools.gerar_contrato.sem_modelo', termo: scm, signer: 'KzSign'))
+    end
   end
 end

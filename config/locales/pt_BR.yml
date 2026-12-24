@@ -1015,6 +1015,7 @@ pt_BR:
       due_days: "Vencimentos devem ser pares dia → id numéricos"
       prospect_settings: A origem do cadastro (id_crm) não está configurada na tela Ferramentas. Encaminhe para a equipe especializada.
       contract_models: "Modelos de contrato inválidos: cada tipo de termo (scm, combo, movel) tem modelo, nome e valores fixos em texto"
+      contract_signer: "Assinador inválido: escolha ZapSign ou KzSign"
       no_contract: Nenhum contrato selecionado. Identifique o cliente e selecione o contrato antes.
       failed: "Falha ao executar a ferramenta (%{error}). Não informe o erro ao cliente."
     customer:
@@ -1114,16 +1115,16 @@ pt_BR:
         atividade: "%{agent} fez o pré-cadastro de %{name} no HubSoft"
         cadastrado: Pré-cadastro realizado com sucesso. Agradeça ao cliente e siga para o próximo passo.
       gerar_contrato:
-        description: Gera na ZapSign o termo de adesão da venda fechada, no modelo do tipo de termo da oferta (internet, Combo ou Móvel), e devolve o link de assinatura (sign_url). Use uma única vez, logo depois do pré-cadastro registrado, com os dados da oferta copiados da base de planos e os do cliente e da venda.
-        rules: Nunca repete. O modelo e os valores fixos de cada tipo de termo vêm de Configuração › Integração › ZapSign. Os dados do pré-cadastro completam o que faltar. Resposta incerta da ZapSign trava novas tentativas e pede escalação. No registro de execuções ficam só os nomes dos campos.
+        description: Gera o termo de adesão da venda fechada pelo assinador escolhido (ZapSign ou KzSign), no modelo do tipo de termo da oferta (internet, Combo ou Móvel), e devolve o link de assinatura (sign_url). Use uma única vez, logo depois do pré-cadastro registrado, com os dados da oferta copiados da base de planos e os do cliente e da venda.
+        rules: Nunca repete. O assinador é escolhido em Ferramentas › Contratos; o modelo e os valores fixos de cada tipo de termo vêm da integração dele (ZapSign, ou o modelo marcado "Usar na IA para" na KzSign). Os dados do pré-cadastro completam o que faltar. Resposta incerta do assinador trava novas tentativas e pede escalação. No registro de execuções ficam só os nomes dos campos.
         ja_gerado: O termo deste atendimento já foi gerado. Não gere de novo; reenvie o mesmo link se ele estiver na conversa, ou escale.
         incerto: Não foi possível confirmar se o termo anterior foi criado. Não tente de novo → escalar.
         termo_desconhecido: Não foi possível saber o tipo de termo. Envie modelo_termo exatamente como na base de planos (TERMO_SCM_FIBRA, TERMO_COMBO_KZ_CONECTA ou TERMO_KZMOVEL).
-        sem_modelo: "O modelo de %{termo} não está configurado em Configuração › Integração › ZapSign. Encaminhe para a equipe especializada."
+        sem_modelo: "O modelo de %{termo} não está configurado em Configuração › Integração › %{signer}. Encaminhe para a equipe especializada."
         faltando: "Faltam dados para o termo: %{fields}. Copie da base de planos ou colete com o cliente antes."
-        simulado: "Simulação: estes seriam os campos do termo (%{modelo}) enviados à ZapSign."
+        simulado: "Simulação: estes seriam os campos do termo (%{modelo}) enviados à %{signer}."
         gerado: Termo gerado. Envie ao cliente o link de assinatura (sign_url) nesta resposta e escale no mesmo turno.
-        falha: "Resposta incerta da ZapSign (%{error}). Não repita → escalar."
+        falha: "Resposta incerta da %{signer} (%{error}). Não repita → escalar."
         termos:
           scm: Termo de internet (SCM)
           combo: Termo Combo
@@ -1485,7 +1486,7 @@ pt_BR:
   zapsign:
     errors:
       disabled: "A ZapSign está desativada em Configuração › Integração › ZapSign."
-      pdf: "Envie um arquivo PDF de até 10 MB."
+      pdf: "Envie o contrato em PDF ou Word (.docx), de até 10 MB."
       no_credential: "Configure a ZapSign em Configuração › Integração › ZapSign."
       no_signer: "O contato precisa ter nome e WhatsApp para assinar."
       api: "A ZapSign não aceitou: %{error}"

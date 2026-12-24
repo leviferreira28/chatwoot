@@ -43,7 +43,7 @@ class Api::V1::Accounts::KzSignatureTemplatesController < Api::V1::Accounts::Bas
 
   # Multipart: fixed_values and options come as JSON text
   def template_params
-    values = params.permit(:name, :active).to_h
+    values = params.permit(:name, :active, :ai_group).to_h
     values[:fixed_values] = json_param(:fixed_values) if params.key?(:fixed_values)
     values[:options] = json_param(:options) if params.key?(:options)
     values
@@ -72,6 +72,6 @@ class Api::V1::Accounts::KzSignatureTemplatesController < Api::V1::Accounts::Bas
   end
 
   def present(template)
-    template.slice(:id, :name, :variables, :fixed_values, :active).merge(options: template.settings, file_name: template.file.filename.to_s)
+    template.slice(:id, :name, :variables, :fixed_values, :active, :ai_group).merge(options: template.settings, file_name: template.file.filename.to_s)
   end
 end

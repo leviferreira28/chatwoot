@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KZSIGN_AI_CONTRACTS": {
+        "TITLE": "KzSign in the AI and contracts sent only as a file",
+        "TEXT": "The AI agents' gerar_contrato tool now also generates the term with KzSign, with the same body and variables as ZapSign. In AI › Tools › Contracts, choose the signer (with only one integration working, it is used by itself). In KzSign, mark \"Use in AI for\" (Internet, Combo or Mobile) on each model: the AI fills the variables with the plan and customer data, and the fixed values are the model's. In the conversation's Contracts tab, the agent now only attaches the finished contract, as PDF or Word (.docx), with KzSign and ZapSign alike; Word is turned into PDF."
+      },
       "KZSIGN_AI_BLOCK": {
         "TITLE": "KzSign: block the signature when the AI does not confirm the identity",
         "TEXT": "New option on contract models: \"Block the signature if the AI does not confirm\". After the document and the selfie, the customer sees a \"Checking your documents\" animation for a few seconds. If the AI says it does not match, they get a generic message and take the photos again; after 3 attempts the signature is blocked and the team is told in the private note. \"Attention\" or an AI failure do not block."

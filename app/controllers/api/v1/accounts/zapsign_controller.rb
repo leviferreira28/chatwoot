@@ -32,12 +32,12 @@ class Api::V1::Accounts::ZapsignController < Api::V1::Accounts::BaseController
 
   # From a model (template_token, answers) or from a PDF already filled in (file, name)
   def create
-    return render json: { error: I18n.t('zapsign.errors.pdf') }, status: :unprocessable_entity if params[:file] && !valid_pdf?
+    return render json: { error: I18n.t('zapsign.errors.pdf') }, status: :unprocessable_entity if params[:file] && !document.valid?
 
     document = Zapsign::SendContractService.new(conversation: @conversation, signer_name: params.require(:signer_name).to_s.strip,
                                                 sent_by: Current.user.available_name, message_sender: Current.user, **source_params).perform
     render json: present(document)
-  rescue Zapsign::SendContractService::Error => e
+  rescue Zapsign::SendContractService::Error, KzSignature::Client::Error => e
     render json: { error: e.message }, status: :unprocessable_entity
   end
 
@@ -82,16 +82,17 @@ class Api::V1::Accounts::ZapsignController < Api::V1::Accounts::BaseController
 
   def source_params
     if params[:file]
-      { template_token: Zapsign::SendContractService::PDF_SOURCE, template_name: params.require(:template_name), pdf: params[:file].read }
+      { template_token: Zapsign::SendContractService::PDF_SOURCE, template_name: params.require(:template_name), pdf: document.pdf }
     else
       { template_token: params.require(:template_token), template_name: params.require(:template_name),
         answers: params.require(:answers).map { |answer| answer.permit(:variable, :value).to_h } }
     end
   end
 
-  # ZapSign takes PDFs of up to 10 MB
-  def valid_pdf?
-    params[:file].respond_to?(:read) && params[:file].content_type == 'application/pdf' && params[:file].size <= 10.megabytes
+  # The contract attached already filled in (ZapSign takes PDFs of up to 10 MB): a PDF, or a Word
+  # file kzsign turns into PDF
+  def document
+    @document ||= KzSignature::AttachedDocument.new(params[:file])
   end
 
   def present(document)

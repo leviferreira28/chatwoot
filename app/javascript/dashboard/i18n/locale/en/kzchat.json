@@ -802,10 +802,7 @@
     "SEND_TITLE": "Send contract for signature",
     "SEND_DESCRIPTION": "Choose the model and check the details before sending.",
     "SEND_CONFIRM": "Send for signature",
-    "MODEL": "Model",
-    "PICK_MODEL": "Choose the model",
     "SIGNER": "Signer name",
-    "CHECK_HINT": "The link goes to this conversation's WhatsApp ({phone}). Check and complete the fields; those marked with * are required.",
     "LOADING": "Loading…",
     "EMPTY": "No contract sent to this contact.",
     "SENT": "Contract sent for signature",
@@ -823,14 +820,10 @@
       "expired": "Link expired",
       "canceled": "Canceled"
     },
-    "MODES": {
-      "model": "Contract model",
-      "pdf": "Ready PDF"
-    },
-    "PDF_HINT": "Attach the contract already filled in (for example, the one generated in HubSoft). The document is created from the PDF and the link goes to the customer in this conversation.",
-    "PDF_FILE": "PDF file (up to 10 MB)",
+    "PDF_HINT": "Attach the contract already filled in, as a PDF or Word (.docx) file, for example the one from HubSoft. Word is turned into PDF, and the link goes to the customer in this conversation.",
+    "PDF_FILE": "Contract as PDF or Word (up to 10 MB)",
     "PDF_NAME": "Contract name",
-    "PDF_INVALID": "Choose a PDF file of up to 10 MB.",
+    "PDF_INVALID": "Choose a PDF or Word (.docx) file of up to 10 MB.",
     "PROVIDER": "Sign with",
     "PROVIDERS": {
       "kzchat": "KzSign",
@@ -884,7 +877,15 @@
       "CREATE": "Add model",
       "CREATED": "Model added",
       "SAVED": "Model saved",
-      "ERROR": "Could not save the model."
+      "ERROR": "Could not save the model.",
+      "AI_GROUP": "Use in AI for",
+      "AI_GROUP_HELP": "When the AI generates the term with KzSign (Tools › Contracts), it uses the model marked for the offer's kind of term and fills the variables with the plan and customer data; the fixed values are this model's. Each kind of term goes to one model only: marking it here takes it from the model that had it.",
+      "AI_NONE": "Do not use in AI",
+      "AI_GROUPS": {
+        "scm": "AI: Internet (TERMO_SCM_FIBRA)",
+        "combo": "AI: Combo internet + mobile (TERMO_COMBO_KZ_CONECTA)",
+        "movel": "AI: Mobile only (TERMO_KZMOVEL)"
+      }
     },
     "OPTIONS": {
       "TITLE": "What the customer does to sign",

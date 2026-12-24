@@ -44,12 +44,12 @@ class Api::V1::Accounts::AgentToolsController < Api::V1::Accounts::BaseControlle
 
   def payload
     { tools: AgentTools::Registry.catalog(Current.account, @setting), config: @setting.config_with_defaults,
-      google_maps_key_saved: @setting.google_maps_api_key.present?,
+      google_maps_key_saved: @setting.google_maps_api_key.present?, contract_signers: @setting.contract_signers,
       limits: AgentToolSetting::NUMBERS.transform_values { |(default, range)| { default: default, min: range.min, max: range.max } } }
   end
 
   def config_params
-    values = params.fetch(:config, {}).permit(*AgentToolSetting::NUMBERS.keys, :id_crm, vencimentos: {}).to_h
+    values = params.fetch(:config, {}).permit(*AgentToolSetting::NUMBERS.keys, :id_crm, :assinador, vencimentos: {}).to_h
     terms = params.dig(:config, :kzplay_termos)
     terms.nil? ? values : values.merge('kzplay_termos' => Array(terms).map(&:to_s))
   end

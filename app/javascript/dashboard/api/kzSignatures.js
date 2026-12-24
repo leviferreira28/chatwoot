@@ -1,8 +1,8 @@
 /* global axios */
 import ApiClient from './ApiClient';
 
-// "Contratos" with the KzSign: models, a model's fields filled for the
-// conversation, the contact's contracts, sending a new one and canceling one
+// "Contratos" with the KzSign: the contact's contracts, sending a new one (the contract
+// attached, PDF or Word) and canceling one
 class KzSignaturesAPI extends ApiClient {
   constructor() {
     super('kz_signatures', { accountScoped: true });
@@ -12,22 +12,8 @@ class KzSignaturesAPI extends ApiClient {
     return axios.get(`${this.url}/status`);
   }
 
-  templates() {
-    return axios.get(`${this.url}/templates`);
-  }
-
-  template(id, conversationId) {
-    return axios.get(`${this.url}/templates/${id}`, {
-      params: { conversation_id: conversationId },
-    });
-  }
-
   documents(conversationId) {
     return axios.get(this.url, { params: { conversation_id: conversationId } });
-  }
-
-  send(payload) {
-    return axios.post(this.url, payload);
   }
 
   sendPdf({ conversationId, file, name, signerName }) {

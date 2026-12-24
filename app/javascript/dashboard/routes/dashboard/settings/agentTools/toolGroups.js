@@ -53,7 +53,7 @@ export const SECTIONS_BY_INTEGRATION = {
       extras: ['id_crm', 'vencimentos', 'google_maps_key'],
     },
   ],
-  zapsign: [
+  contratos: [
     {
       key: 'contratos',
       tools: ['gerar_contrato'],

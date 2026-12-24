@@ -2,21 +2,29 @@
 import { computed, ref } from 'vue';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
+import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import ToolRulesForm from './ToolRulesForm.vue';
 
 // One section of an integration (Identificação, Financeiro...): a header that folds it and
 // counts the tools on, compact tool cards that open to show their rules and a "Testar"
-// button, and the rules that affect these tools (the contract models of gerar_contrato are
-// set in Integração › ZapSign, linked from here).
+// button, and the rules that affect these tools. For gerar_contrato: who signs the contracts
+// the AI generates (ZapSign or KzSign, when both work) and a link to where that signer's
+// models are set.
 const props = defineProps({
   section: { type: Object, required: true },
   config: { type: Object, required: true },
   limits: { type: Object, required: true },
   isSaving: { type: Boolean, default: false },
   googleMapsKeySaved: { type: Boolean, default: false },
+  contractSigners: { type: Array, default: () => [] },
 });
 
 const emit = defineEmits(['toggle', 'save', 'test']);
+
+const SIGNER_ROUTES = {
+  zapsign: 'settings_integration_zapsign',
+  kzsign: 'settings_integration_kz_signature',
+};
 
 const isOpen = ref(true);
 const openTool = ref('');
@@ -34,6 +42,12 @@ const hasRules = computed(
 );
 const hasContracts = computed(() =>
   props.section.extras.includes(CONTRACTS_EXTRA)
+);
+// The signer chosen, or the only one working (as the server picks it)
+const contractSigner = computed(() =>
+  props.contractSigners.includes(props.config.assinador)
+    ? props.config.assinador
+    : props.contractSigners[0]
 );
 
 const toggleTool = name => {
@@ -132,18 +146,48 @@ const toggleTool = name => {
         </div>
       </div>
 
-      <p
+      <div
         v-if="hasContracts"
-        class="pt-3 mt-1 border-t border-n-weak text-label-small text-n-slate-11"
+        class="flex flex-col gap-2 pt-3 mt-1 border-t border-n-weak text-label-small text-n-slate-11"
       >
-        {{ $t('AGENT_TOOLS.CONTRACTS.WHERE') }}
-        <router-link
-          :to="{ name: 'settings_integration_zapsign' }"
-          class="text-n-brand underline"
-        >
-          {{ $t('AGENT_TOOLS.CONTRACTS.OPEN') }}
-        </router-link>
-      </p>
+        <p v-if="!contractSigners.length" class="mb-0 text-n-amber-11">
+          {{ $t('AGENT_TOOLS.CONTRACTS.NO_SIGNER') }}
+        </p>
+        <template v-else>
+          <span class="flex items-center gap-1 font-medium text-n-slate-12">
+            {{ $t('AGENT_TOOLS.CONTRACTS.SIGNER') }}
+            <HelpTip
+              :title="$t('AGENT_TOOLS.CONTRACTS.SIGNER')"
+              :text="$t('AGENT_TOOLS.CONTRACTS.SIGNER_HELP')"
+            />
+          </span>
+          <div class="flex flex-wrap gap-2">
+            <Button
+              v-for="signer in contractSigners"
+              :key="signer"
+              type="button"
+              :label="$t(`AGENT_TOOLS.CONTRACTS.SIGNERS.${signer}`)"
+              :slate="contractSigner !== signer"
+              :faded="contractSigner !== signer"
+              :disabled="isSaving || contractSigners.length === 1"
+              sm
+              @click="emit('save', { assinador: signer })"
+            />
+          </div>
+          <p class="mb-0">
+            <!-- eslint-disable-next-line @intlify/vue-i18n/no-dynamic-keys -->
+            {{
+              $t(`AGENT_TOOLS.CONTRACTS.WHERE_${contractSigner.toUpperCase()}`)
+            }}
+            <router-link
+              :to="{ name: SIGNER_ROUTES[contractSigner] }"
+              class="text-n-brand underline"
+            >
+              {{ $t('AGENT_TOOLS.CONTRACTS.OPEN') }}
+            </router-link>
+          </p>
+        </template>
+      </div>
 
       <div v-if="hasRules" class="pt-3 mt-1 border-t border-n-weak">
         <ToolRulesForm

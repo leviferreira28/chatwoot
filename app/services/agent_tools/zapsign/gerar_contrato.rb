@@ -1,12 +1,15 @@
-# Generates the term of adhesion of a closed sale in ZapSign, as n8n's gerar_contrato_kznet:
-# the kind of term (internet SCM, Combo, Móvel) picks the model set on the Tools screen, whose
-# fixed values win over what the agent sends, and the customer's data the AI registered
-# (cadastro_prospect) fill what the agent leaves out. The agent sends the signing link in its
-# own reply and hands over. Never repeated: after a contract, or an answer that leaves it
-# unclear whether ZapSign created it, the next call refuses.
+# Generates the term of adhesion of a closed sale, as n8n's gerar_contrato_kznet, with the signer
+# picked in Ferramentas › Contratos (ZapSign or KzSign; the only one working when there is one):
+# the kind of term (internet SCM, Combo, Móvel) picks the model (ZapSign: set in Integração ›
+# ZapSign; KzSign: the model marked "Usar na IA para" in Integração › KzSign), whose fixed values
+# win over what the agent sends, and the customer's data the AI registered (cadastro_prospect)
+# fill what the agent leaves out. The agent sends the signing link in its own reply and hands
+# over. Never repeated: after a contract, or an answer that leaves it unclear whether it was
+# created, the next call refuses.
 class AgentTools::Zapsign::GerarContrato < AgentTools::Base
   NAME = 'gerar_contrato'.freeze
-  INTEGRATION = 'zapsign'.freeze
+  INTEGRATION = 'contratos'.freeze
+  SIGNER_NAMES = { 'zapsign' => 'ZapSign', 'kzsign' => 'KzSign' }.freeze
   CHANGES_DATA = true
   LOG_INPUT = false
   REQUIRED = %w[codigo_oferta nome_cliente cpf_cnpj_cliente valor_mensal].freeze
@@ -51,7 +54,7 @@ class AgentTools::Zapsign::GerarContrato < AgentTools::Base
   }.freeze
 
   def self.available?(account)
-    ::Zapsign::Client.for(account).present?
+    AgentToolSetting.for(account).contract_signer.present?
   end
 
   def perform(arguments)
@@ -61,7 +64,9 @@ class AgentTools::Zapsign::GerarContrato < AgentTools::Base
     data = with_registration(arguments)
     model = model_for!(data)
     answers = contract_answers(data, model)
-    return success(text('simulado', modelo: model_name(model)), 'campos' => answers) if context.simulate || context.conversation.nil?
+    if context.simulate || context.conversation.nil?
+      return success(text('simulado', modelo: model_name(model), signer: signer_name), 'campos' => answers)
+    end
 
     generate(data, model, answers)
   end
@@ -85,7 +90,7 @@ class AgentTools::Zapsign::GerarContrato < AgentTools::Base
   def model_for!(data)
     group = ::Zapsign::ContractData.group_for(data['modelo_termo'], data['categoria'])
     refuse!(text('termo_desconhecido')) if group.nil?
-    model = setting.contract_model(group) || refuse!(text('sem_modelo', termo: text("termos.#{group}")))
+    model = signer_model(group) || refuse!(text('sem_modelo', termo: text("termos.#{group}"), signer: signer_name))
     missing = REQUIRED.select { |field| data[field].blank? }
     refuse!(text('faltando', fields: missing.join(', '))) if missing.any?
     model.merge('grupo' => group)
@@ -99,16 +104,45 @@ class AgentTools::Zapsign::GerarContrato < AgentTools::Base
     fixed + ::Zapsign::ContractData.new(data, model['grupo']).answers.reject { |answer| taken.include?(answer['variable']) }
   end
 
+  # The model of this kind of term with the signer: { 'modelo', 'nome', 'fixos' } (KzSign: also 'template')
+  def signer_model(group)
+    return setting.contract_model(group) unless signer == 'kzsign'
+
+    template = context.account.kz_signature_templates.active.find_by(ai_group: group)
+    template && { 'modelo' => template.id.to_s, 'nome' => template.name, 'fixos' => template.fixed_values, 'template' => template }
+  end
+
   def generate(data, model, answers)
+    sign_url, name = signer == 'kzsign' ? send_kzsign(data, model, answers) : send_zapsign(data, model, answers)
+    state.store!('contrato_gerado' => true)
+    success(text('gerado'), 'sign_url' => sign_url, 'contrato' => name)
+  rescue ::Zapsign::SendContractService::Error, ::KzSignature::SendService::Error => e
+    state.store!('contrato_incerto' => true)
+    { 'success' => false, 'message' => text('falha', error: e.message.truncate(200), signer: signer_name), 'acao' => 'escalar', 'data' => {} }
+  end
+
+  def send_zapsign(data, model, answers)
     record = ::Zapsign::SendContractService.new(
       conversation: context.conversation, template_token: model['modelo'], template_name: model_name(model),
       signer_name: data['nome_cliente'], sent_by: context.agent_name, answers: answers, notify_customer: false
     ).perform
-    state.store!('contrato_gerado' => true)
-    success(text('gerado'), 'sign_url' => record.sign_url, 'contrato' => record.name)
-  rescue ::Zapsign::SendContractService::Error => e
-    state.store!('contrato_incerto' => true)
-    { 'success' => false, 'message' => text('falha', error: e.message.truncate(200)), 'acao' => 'escalar', 'data' => {} }
+    [record.sign_url, record.name]
+  end
+
+  def send_kzsign(data, model, answers)
+    request = ::KzSignature::SendService.new(
+      conversation: context.conversation, template: model['template'], signer_name: data['nome_cliente'],
+      sent_by: context.agent_name, answers: answers, notify_customer: false
+    ).perform
+    [request.link_url, request.name]
+  end
+
+  def signer
+    @signer ||= setting.contract_signer
+  end
+
+  def signer_name
+    SIGNER_NAMES.fetch(signer.to_s, signer.to_s)
   end
 
   def model_name(model)

@@ -35,4 +35,21 @@ RSpec.describe 'KzChat signature templates API', type: :request do
     expect(response).to have_http_status(:unprocessable_entity)
     expect(account.kz_signature_templates).to be_empty
   end
+
+  it 'marks a model for a kind of term of the AI, taking it from the model that had it' do
+    first = account.kz_signature_templates.new(name: 'Termo A', ai_group: 'scm')
+    first.file.attach(io: StringIO.new('docx'), filename: 'a.docx', content_type: KzSignatureTemplate::DOCX_TYPE)
+    first.save!
+    second = account.kz_signature_templates.new(name: 'Termo B')
+    second.file.attach(io: StringIO.new('docx'), filename: 'b.docx', content_type: KzSignatureTemplate::DOCX_TYPE)
+    second.save!
+
+    patch "#{url}/#{second.id}", params: { ai_group: 'scm' }, headers: admin.create_new_auth_token
+
+    expect(response.parsed_body['ai_group']).to eq('scm')
+    expect(first.reload.ai_group).to be_nil
+
+    patch "#{url}/#{second.id}", params: { ai_group: 'outro' }, headers: admin.create_new_auth_token
+    expect(response).to have_http_status(:unprocessable_entity)
+  end
 end

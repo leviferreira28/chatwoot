@@ -8,7 +8,7 @@
     "INTEGRATION": {
       "hubsoft": "HubSoft",
       "kzchat": "KzChat",
-      "zapsign": "ZapSign"
+      "contratos": "Contratos"
     },
     "CHANGES_DATA": "Executa ação",
     "READ_ONLY": "Só consulta",
@@ -87,7 +87,7 @@
     "SECTION_RULES": "Regras deste grupo",
     "CONTRACTS": {
       "TITLE": "Modelos de contrato",
-      "HELP": "Escolha o modelo da ZapSign de cada tipo de termo. O agente de IA com gerar_contrato usa o tipo de termo da oferta na base de planos (modelo_termo) para escolher o modelo. Valores fixos valem em todos os contratos do modelo e também já vêm preenchidos no envio manual pela aba Contratos da conversa.",
+      "HELP": "Escolha o modelo da ZapSign de cada tipo de termo. O agente de IA com gerar_contrato usa o tipo de termo da oferta na base de planos (modelo_termo) para escolher o modelo. Valores fixos valem em todos os contratos do modelo.",
       "NO_TEMPLATES": "Nenhum modelo encontrado na ZapSign com esta chave. Confira o ambiente e se há modelos ativos.",
       "GROUPS": {
         "scm": "Internet (TERMO_SCM_FIBRA)",
@@ -99,8 +99,16 @@
       "REMOVE": "Remover valor fixo",
       "ADD_FIXED": "Adicionar campo com valor fixo…",
       "ADD": "Adicionar",
-      "WHERE": "O modelo e os valores fixos de cada tipo de termo ficam em Configuração › Integração › ZapSign.",
-      "OPEN": "Abrir"
+      "OPEN": "Abrir",
+      "NO_SIGNER": "Nenhum assinador ativo. Configure a ZapSign ou a KzSign em Configuração › Integração para a IA gerar contratos.",
+      "SIGNER": "Assinador dos contratos gerados pela IA",
+      "SIGNER_HELP": "Com a ZapSign e a KzSign ativas, escolha por qual a IA gera o termo de adesão. Com só uma ativa, ela é usada automaticamente. O corpo do contrato é o mesmo: a IA preenche as variáveis do modelo com os dados do plano e do cliente.",
+      "SIGNERS": {
+        "zapsign": "ZapSign",
+        "kzsign": "KzSign"
+      },
+      "WHERE_ZAPSIGN": "O modelo e os valores fixos de cada tipo de termo ficam em Configuração › Integração › ZapSign.",
+      "WHERE_KZSIGN": "Em Configuração › Integração › KzSign, marque em cada modelo \"Usar na IA para\" (Internet, Combo ou Móvel); os valores fixos são os do próprio modelo."
     }
   }
 }
