@@ -797,7 +797,7 @@
   },
   "ZAPSIGN": {
     "TITLE": "Contracts",
-    "HELP": "Contracts sent for signature through ZapSign to this contact. When sending, you choose a ZapSign model or attach a PDF already filled in (such as the one generated in HubSoft); with a model, check the details already filled in (from the AI registration, HubSoft and the contact) and the signing link goes to the customer in this conversation. Once signed, the signed PDF arrives here as a private note.",
+    "HELP": "Contracts sent for signature to this contact. When sending, you choose how to sign and a contract model, or attach a PDF already filled in (such as the one generated in HubSoft); with a model, check the details already filled in (from the AI registration, HubSoft and the contact) and the signing link goes to the customer in this conversation. Once signed, the signed PDF arrives here as a private note.",
     "SEND": "Send contract",
     "SEND_TITLE": "Send contract for signature",
     "SEND_DESCRIPTION": "Choose the model and check the details before sending.",
@@ -809,7 +809,7 @@
     "LOADING": "Loading…",
     "EMPTY": "No contract sent to this contact.",
     "SENT": "Contract sent for signature",
-    "ERROR": "Could not reach ZapSign",
+    "ERROR": "Could not complete it right now. Try again.",
     "COPY_LINK": "Copy signing link",
     "LINK_COPIED": "Link copied",
     "SENT_LINE": "Sent by {by} on {date} · conversation #{conversation}",
@@ -823,10 +823,10 @@
       "expired": "Link expired"
     },
     "MODES": {
-      "model": "ZapSign model",
+      "model": "Contract model",
       "pdf": "Ready PDF"
     },
-    "PDF_HINT": "Attach the contract already filled in (for example, the one generated in HubSoft). ZapSign creates the document from the PDF and the link goes to the customer in this conversation.",
+    "PDF_HINT": "Attach the contract already filled in (for example, the one generated in HubSoft). The document is created from the PDF and the link goes to the customer in this conversation.",
     "PDF_FILE": "PDF file (up to 10 MB)",
     "PDF_NAME": "Contract name",
     "PDF_INVALID": "Choose a PDF file of up to 10 MB.",

@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "CONTRACT_MODEL_LABEL": {
+        "TITLE": "Contracts without the ZapSign name where it applies to both",
+        "TEXT": "In the send contract dialog, the \"ZapSign model\" option is now called \"Contract model\", since the model works for both KzChat Signature and ZapSign. The Contracts tab help and error message no longer mention only ZapSign."
+      },
       "DATE_LOCALE_FIX": {
         "TITLE": "Dates in Portuguese on two more screens",
         "TEXT": "Editing a scheduled WhatsApp campaign and the Captain resolution trend chart could break when showing dates in Portuguese, for the same reason as the KzChat Signature screen. Fixed."
