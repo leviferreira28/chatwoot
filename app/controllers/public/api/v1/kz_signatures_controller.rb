@@ -43,6 +43,13 @@ class Public::Api::V1::KzSignaturesController < PublicController
     render json: { error: e.message }, status: :unprocessable_entity
   end
 
+  def document_type
+    photos.choose_document!(params[:document_type].to_s, request)
+    render json: present
+  rescue KzSignature::Photos::Error => e
+    render json: { error: e.message }, status: :unprocessable_entity
+  end
+
   def sign
     error = sign_error
     return render json: { error: error }, status: :unprocessable_entity if error
@@ -153,8 +160,14 @@ class Public::Api::V1::KzSignaturesController < PublicController
       name: contract.name, company: contract.account.name, signer_name: contract.signer_name, status: contract.status,
       expires_at: contract.expires_at, signed_sha256: contract.signed_sha256, codes: contract.code_channels.map { |channel| code_state(channel) },
       location_required: contract.location_required?, draw: contract.settings['draw'], type: contract.settings['type'],
-      photos: { required: photos.required, taken: photos.taken, upload: contract.settings['document_upload'] }
+      photos: photos_state
     }
+  end
+
+  def photos_state
+    settings = @signature_request.settings
+    { required: photos.required, taken: photos.taken, upload: settings['document_upload'], document: settings['document_photo'],
+      document_type: photos.document_type, document_types: photos.document_types }
   end
 
   # Where each code goes, shown only in part

@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KZSIGN_DOCUMENT_CHOICE": {
+        "TITLE": "KzSign: document choice, PDF and automatic selfie",
+        "TEXT": "When signing, the customer now picks the document they have (CNH, new ID, old ID or digital CNH) and only its sides are asked for: the CNH and the new ID just the front, the old ID front and back. With \"Accept a file from the phone\", the document can also be sent as a PDF, like the digital CNH; in the report its first page shows with the CONFIDENCIAL mark. For the selfie, the camera says what to adjust (come closer, centre, hold still) and takes the photo once the face fits the oval; the button is still there."
+      },
       "KZSIGN_LIGHT_FORCED_DARK": {
         "TITLE": "Signing page light in Chrome with dark sites",
         "TEXT": "The KzSign signing page now stays light even when the phone's Chrome is set to darken websites."

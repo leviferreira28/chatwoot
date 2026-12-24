@@ -1353,7 +1353,8 @@ pt_BR:
     errors:
       photos: "Envie as fotos pedidas antes de assinar."
       photo_kind: "Este contrato não pede essa foto."
-      photo_file: "A foto precisa ser JPG ou PNG de até 8 MB. Tire outra ou escolha outro arquivo."
+      photo_file: "O arquivo precisa ser foto (JPG ou PNG) ou, no documento, PDF, de até 8 MB. Tire outra foto ou escolha outro arquivo."
+      document_type: "Escolha um dos documentos da lista."
       disabled: "A KzSign está desativada em Configuração › Integração › KzSign."
       remove_waiting: "Há %{count} contrato(s) aguardando assinatura ou sendo lacrado(s). A KzSign só pode ser removida depois que eles forem assinados ou cancelados (aba Contratos da conversa)."
       not_ready: "Configure o certificado A1 em Configuração › Integração › KzSign."
@@ -1423,6 +1424,9 @@ pt_BR:
       photo_document_front: Documento (frente)
       photo_document_back: Documento (verso)
       photo_selfie: Selfie
+      document_cnh: Documento (CNH)
+      document_cin: Documento (RG novo, CIN)
+      document_digital: Documento (CNH digital ou arquivo)
       confidential: CONFIDENCIAL
       attachments: Anexos
       photo_sent_at: "Enviada em %{at}"
@@ -1434,6 +1438,10 @@ pt_BR:
         photo_document_front: Foto da frente do documento enviada
         photo_document_back: Foto do verso do documento enviada
         photo_selfie: Selfie enviada
+        document_cnh: "Documento escolhido: CNH"
+        document_cin: "Documento escolhido: RG novo (CIN)"
+        document_rg: "Documento escolhido: RG antigo"
+        document_digital: "Documento escolhido: CNH digital ou arquivo"
         created: Contrato enviado para assinatura
         opened: Link aberto pelo signatário
         otp_sent: Código enviado ao WhatsApp

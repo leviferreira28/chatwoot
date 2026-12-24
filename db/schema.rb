@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_24_164756) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_24_180512) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1958,6 +1958,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_24_164756) do
     t.datetime "email_otp_verified_at"
     t.bigint "sent_by_user_id"
     t.string "verify_token"
+    t.string "document_type"
     t.index ["account_id", "status"], name: "index_kz_signature_requests_on_account_id_and_status"
     t.index ["contact_id"], name: "index_kz_signature_requests_on_contact_id"
     t.index ["conversation_id"], name: "index_kz_signature_requests_on_conversation_id"

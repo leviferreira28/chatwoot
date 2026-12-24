@@ -14,13 +14,17 @@ export default {
   documentHeaders: { 'X-Signature-Token': token },
   documentUrl: '/public/api/v1/kz_signature/document',
   show: () => client.get(''),
-  // kind: document_front, document_back or selfie; image: a Blob (JPEG)
+  // kind: document_front, document_back or selfie; image: a Blob (JPEG, or the document's PDF)
   sendPhoto: (kind, image) => {
     const form = new FormData();
+    const extension = image.type === 'application/pdf' ? 'pdf' : 'jpg';
     form.append('kind', kind);
-    form.append('image', image, `${kind}.jpg`);
+    form.append('image', image, `${kind}.${extension}`);
     return client.post('/photo', form);
   },
+  // documentType: cnh, cin, rg or digital
+  chooseDocument: documentType =>
+    client.post('/document_type', { document_type: documentType }),
   // channel: whatsapp or email
   sendCode: channel => client.post('/otp', { channel }),
   verifyCode: (channel, code) => client.post('/verify', { channel, code }),

@@ -1,11 +1,19 @@
 <script setup>
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
 import { drawPart, fileToJpeg, frameOfVideo } from '../helpers/photo';
+import {
+  HINTS,
+  faceHint,
+  findFaces,
+  loadFaceDetector,
+} from '../helpers/faceGuide';
 
 // The camera on the whole screen with a frame to fit what is photographed: an oval for the
 // face (front camera, shown like a mirror) or a card for the document (back camera), the
 // tips around it, then the photo to check before using it. The photo is the part inside the
 // frame. When the browser can't open the camera here, the phone's own camera opens instead.
+// The selfie takes itself once the face fills the oval and stays still for a moment (a face
+// detector on the phone says what to adjust); the button still works for those who prefer it.
 const props = defineProps({
   kind: { type: String, required: true },
 });
@@ -18,6 +26,16 @@ const stream = ref(null);
 const preview = ref('');
 const photo = ref(null);
 const failed = ref(false);
+const hint = ref('');
+
+// A look at the camera every CHECK_MS; the photo once the face is right STEADY_CHECKS in a row
+const CHECK_MS = 200;
+const STEADY_CHECKS = 5;
+let detector = null;
+let detectorLoading = null;
+let timer = null;
+let steady = 0;
+let closed = false;
 
 const isSelfie = computed(() => props.kind === 'selfie');
 const tips = computed(() =>
@@ -26,9 +44,57 @@ const tips = computed(() =>
     : 'SIGNATURE.PHOTO.DOCUMENT_TIPS'
 );
 
+const stopGuide = () => {
+  clearTimeout(timer);
+  timer = null;
+  steady = 0;
+  hint.value = '';
+};
+
 const stop = () => {
+  stopGuide();
   stream.value?.getTracks().forEach(track => track.stop());
   stream.value = null;
+};
+
+const show = blob => {
+  photo.value = blob;
+  preview.value = URL.createObjectURL(blob);
+};
+
+const shoot = async () => {
+  show(await drawPart(video.value, frameOfVideo(video.value, frame.value)));
+  stop();
+};
+
+const check = () => {
+  timer = null;
+  if (!stream.value || preview.value) return;
+  if (!(video.value?.readyState >= 2 && frame.value)) {
+    timer = setTimeout(check, CHECK_MS);
+    return;
+  }
+
+  let found = HINTS.NO_FACE;
+  try {
+    const area = frameOfVideo(video.value, frame.value);
+    found = faceHint(findFaces(detector, video.value), area);
+  } catch (error) {
+    stopGuide();
+    return;
+  }
+  hint.value = found;
+  steady = found === HINTS.HOLD ? steady + 1 : 0;
+  if (steady >= STEADY_CHECKS) shoot();
+  else timer = setTimeout(check, CHECK_MS);
+};
+
+const startGuide = async () => {
+  detectorLoading = detectorLoading || loadFaceDetector();
+  detector = await detectorLoading;
+  if (closed) detector?.close();
+  else if (detector && stream.value && !timer)
+    timer = setTimeout(check, CHECK_MS);
 };
 
 const start = async () => {
@@ -44,19 +110,10 @@ const start = async () => {
     await nextTick();
     video.value.srcObject = stream.value;
     await video.value.play();
+    if (isSelfie.value) startGuide();
   } catch (error) {
     failed.value = true;
   }
-};
-
-const show = blob => {
-  photo.value = blob;
-  preview.value = URL.createObjectURL(blob);
-};
-
-const shoot = async () => {
-  show(await drawPart(video.value, frameOfVideo(video.value, frame.value)));
-  stop();
 };
 
 const retake = () => {
@@ -82,7 +139,9 @@ const close = () => {
 
 onMounted(start);
 onBeforeUnmount(() => {
+  closed = true;
   stop();
+  detector?.close();
   if (preview.value) URL.revokeObjectURL(preview.value);
 });
 </script>
@@ -126,14 +185,25 @@ onBeforeUnmount(() => {
         >
           <div
             ref="frame"
-            class="border-2 border-white shadow-[0_0_0_100vmax_rgba(0,0,0,0.55)]"
-            :class="
+            class="shadow-[0_0_0_100vmax_rgba(0,0,0,0.55)] transition-colors"
+            :class="[
               isSelfie
                 ? 'w-[68vw] max-w-xs aspect-[3/4] rounded-[50%]'
-                : 'w-[88vw] max-w-md aspect-[1.586] rounded-2xl'
-            "
+                : 'w-[88vw] max-w-md aspect-[1.586] rounded-2xl',
+              hint === HINTS.HOLD
+                ? 'border-4 border-[#22C55E]'
+                : 'border-2 border-white',
+            ]"
           />
         </div>
+        <p
+          v-if="hint"
+          class="absolute inset-x-0 top-4 mx-auto mb-0 w-fit max-w-[90vw] px-4 py-2 rounded-full text-center text-body-main font-medium bg-[#000]/70"
+          aria-live="polite"
+        >
+          <!-- eslint-disable-next-line @intlify/vue-i18n/no-dynamic-keys -->
+          {{ $t(`SIGNATURE.PHOTO.GUIDE.${hint}`) }}
+        </p>
       </template>
       <div
         v-else

@@ -1255,7 +1255,8 @@ en:
     errors:
       photos: "Send the requested photos before signing."
       photo_kind: "This contract does not ask for this photo."
-      photo_file: "The photo must be a JPG or PNG up to 8 MB. Take another one or pick another file."
+      photo_file: "The file must be a photo (JPG or PNG) or, for the document, a PDF, up to 8 MB. Take another photo or pick another file."
+      document_type: "Choose one of the documents in the list."
       disabled: "KzSign is turned off in Setup › Integration › KzSign."
       remove_waiting: "There are %{count} contract(s) waiting for the signature or being sealed. KzSign can only be removed once they are signed or canceled (the conversation Contracts tab)."
       not_ready: "Set the A1 certificate in Setup › Integration › KzSign."
@@ -1325,6 +1326,9 @@ en:
       photo_document_front: Document (front)
       photo_document_back: Document (back)
       photo_selfie: Selfie
+      document_cnh: Document (CNH)
+      document_cin: Document (new ID card, CIN)
+      document_digital: Document (digital CNH or file)
       confidential: CONFIDENTIAL
       attachments: Attachments
       photo_sent_at: "Sent on %{at}"
@@ -1336,6 +1340,10 @@ en:
         photo_document_front: Document front photo sent
         photo_document_back: Document back photo sent
         photo_selfie: Selfie sent
+        document_cnh: "Document chosen: driver's license (CNH)"
+        document_cin: "Document chosen: new ID card (CIN)"
+        document_rg: "Document chosen: old ID card (RG)"
+        document_digital: "Document chosen: digital CNH or file"
         created: Contract sent for signature
         opened: Link opened by the signer
         otp_sent: Code sent to WhatsApp

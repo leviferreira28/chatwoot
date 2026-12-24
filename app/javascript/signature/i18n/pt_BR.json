@@ -67,16 +67,49 @@
       "SELFIE": "Selfie",
       "TAKE": "Tirar foto",
       "RETAKE": "Tirar outra",
-      "GALLERY": "Escolher da galeria",
-      "SENDING": "Enviando a foto…",
+      "GALLERY": "Galeria ou arquivo",
+      "SENDING": "Enviando…",
       "USE": "Usar esta foto",
       "SHOOT": "Tirar a foto",
       "DOCUMENT_TIPS": "Encaixe o documento inteiro na moldura.\nLugar bem iluminado, sem reflexo na foto.\nTodos os dados precisam ficar legíveis.",
-      "SELFIE_TIPS": "Encaixe o rosto na moldura, olhando para a câmera.\nLugar bem iluminado.\nSem óculos escuros, boné ou máscara.",
+      "SELFIE_TIPS": "Encaixe o rosto no oval e fique parado: a foto é tirada sozinha.\nLugar bem iluminado, olhando para a câmera.\nSem óculos escuros, boné ou máscara.",
       "CHECK_DOCUMENT": "Confira se todos os dados estão legíveis e sem reflexo.",
       "CHECK_SELFIE": "Confira se o rosto está inteiro, nítido e bem iluminado.",
       "NO_CAMERA": "Não foi possível abrir a câmera aqui. Use a câmera do celular para tirar a foto.",
-      "OPEN_CAMERA": "Abrir a câmera do celular"
+      "OPEN_CAMERA": "Abrir a câmera do celular",
+      "DOCUMENT_ONE": "Documento: lado com a foto",
+      "DOCUMENT_FILE": "Arquivo do documento (PDF ou foto)",
+      "FILE": "Escolher arquivo",
+      "PDF_SENT": "PDF",
+      "GUIDE": {
+        "NO_FACE": "Posicione o rosto no oval",
+        "ONE_FACE": "Só uma pessoa na foto",
+        "CLOSER": "Aproxime o rosto",
+        "FARTHER": "Afaste um pouco o celular",
+        "CENTER": "Centralize o rosto no oval",
+        "HOLD": "Perfeito, fique parado…"
+      },
+      "DOCUMENT": {
+        "TITLE": "Qual documento você vai enviar?",
+        "CHANGE": "Trocar",
+        "CNH": {
+          "TITLE": "CNH",
+          "TEXT": "Carteira de motorista física, fechada ou aberta. Só o lado com a foto."
+        },
+        "CIN": {
+          "TITLE": "RG novo (CIN)",
+          "TEXT": "Carteira de Identidade Nacional, com o CPF na frente. Só a frente."
+        },
+        "RG": {
+          "TITLE": "RG antigo",
+          "TEXT": "Frente (com a foto) e verso (com o nome e o CPF)."
+        },
+        "DIGITAL": {
+          "TITLE": "CNH digital ou arquivo",
+          "TEXT": "O PDF ou um print da CNH digital, do app Carteira Digital de Trânsito."
+        }
+      },
+      "TOO_BIG": "O arquivo tem mais de 8 MB. Escolha um arquivo menor."
     }
   }
 }

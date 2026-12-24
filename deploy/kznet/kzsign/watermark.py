@@ -1,8 +1,11 @@
 """The verification photos of a signature (document and selfie) marked before they go into the
 signatures report: the lines asked for (such as CONFIDENCIAL and the date and time it was
 sent), spaced out, between two dashed lines, across the middle of the photo, in a translucent
-grey that leaves the photo visible but stops it from being reused as a clean picture."""
+grey that leaves the photo visible but stops it from being reused as a clean picture. A document
+sent as a PDF (such as the digital CNH) is marked on its first page, made a picture by poppler."""
 import io
+import subprocess
+import tempfile
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -10,9 +13,24 @@ FONT_PATH = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 INK = (70, 70, 70, 150)
 DASH = 0.04
 QUALITY = 85
+PDF_DPI = '150'
+
+
+def first_page(pdf: bytes) -> bytes:
+    """The first page of a PDF as a PNG."""
+    with tempfile.TemporaryDirectory() as folder:
+        source = f'{folder}/document.pdf'
+        with open(source, 'wb') as file:
+            file.write(pdf)
+        subprocess.run(['pdftoppm', '-png', '-r', PDF_DPI, '-f', '1', '-l', '1', '-singlefile', source, f'{folder}/page'],
+                       check=True, capture_output=True, timeout=60)
+        with open(f'{folder}/page.png', 'rb') as file:
+            return file.read()
 
 
 def mark(image: bytes, lines: list) -> bytes:
+    if image.startswith(b'%PDF'):
+        image = first_page(image)
     photo = Image.open(io.BytesIO(image)).convert('RGB')
     width, height = photo.size
     layer = Image.new('RGBA', photo.size, (0, 0, 0, 0))

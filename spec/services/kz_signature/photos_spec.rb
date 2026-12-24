@@ -9,8 +9,29 @@ RSpec.describe KzSignature::Photos do
   end
   let(:client) { instance_double(KzSignature::Client) }
 
-  it 'asks for the document front and back and the selfie, in that order' do
-    expect(described_class.new(request).required).to eq(%w[document_front document_back selfie])
+  it 'asks only for the sides of the document the signer chose, then the selfie' do
+    photos = described_class.new(request)
+    expect(photos.document_types).to eq(%w[cnh cin rg digital])
+
+    photos.choose_document!('rg', nil)
+    expect(photos.required).to eq(%w[document_front document_back selfie])
+
+    request.document_back.attach(io: StringIO.new("\xFF\xD8\xFF verso".b), filename: 'b.jpeg', content_type: 'image/jpeg')
+    photos.choose_document!('cnh', nil)
+    expect(photos.required).to eq(%w[document_front selfie])
+    expect(request.reload.document_back).not_to be_attached
+    expect { photos.choose_document!('passport', nil) }.to raise_error(described_class::Error)
+  end
+
+  it 'takes the document as a PDF only when the model allows files from the phone' do
+    pdf = StringIO.new('%PDF-1.7 cnh digital')
+    request.update!(document_type: 'digital', options: request.options.merge('document_upload' => false))
+    expect { described_class.new(request).store!('document_front', pdf, nil) }.to raise_error(described_class::Error)
+
+    request.update!(options: request.options.merge('document_upload' => true))
+    described_class.new(request).store!('document_front', StringIO.new('%PDF-1.7 cnh digital'), nil)
+    expect(request.document_front.content_type).to eq('application/pdf')
+    expect { described_class.new(request).store!('selfie', StringIO.new('%PDF-1.7'), nil) }.to raise_error(described_class::Error)
   end
 
   it 'marks the photos sent with CONFIDENCIAL and when each one was sent' do

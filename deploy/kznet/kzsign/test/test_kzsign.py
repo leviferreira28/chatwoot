@@ -174,6 +174,17 @@ class WatermarkTest(unittest.TestCase):
         self.assertLess(corner[1] - corner[0], 10)
 
 
+    def test_marks_the_first_page_of_a_pdf_document(self):
+        from PIL import Image
+        import watermark
+        pdf = pdf_with_pages(2)
+
+        marked = Image.open(io.BytesIO(watermark.mark(pdf, ['CONFIDENCIAL'])))
+
+        self.assertEqual(marked.format, 'JPEG')
+        self.assertGreater(marked.size[0], 500)
+
+
 class ReportPartsTest(unittest.TestCase):
     def test_drops_empty_pages_and_keeps_the_others(self):
         two_blank = pdf_with_pages(2)

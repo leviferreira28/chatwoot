@@ -1,22 +1,40 @@
-# The photos a contract asks the signer for: the identity document with a photo (front and
-# back, from the camera or, when the model allows, from the phone's gallery) and a selfie from
-# the camera. The page sends each one as a JPEG or PNG; it is kept with the contract as sent and
-# goes to the signatures report marked CONFIDENCIAL with when it was sent; its sending goes to
-# the audit trail. Signing waits for all of them.
+# The photos a contract asks the signer for: the identity document with a photo and a selfie
+# from the camera. The signer first says which document they have, and only its sides are
+# asked for: the CNH and the new RG (CIN) have everything on the front, the old RG has the name
+# and CPF on the back, and the digital CNH is a file (PDF or picture) from the phone. The page
+# sends each photo as a JPEG or PNG, or the document as a PDF when the model allows files from
+# the phone; it is kept with the contract as sent and goes to the signatures report marked
+# CONFIDENCIAL with when it was sent; its sending goes to the audit trail. Signing waits for
+# all of them.
 class KzSignature::Photos
   class Error < StandardError; end
 
   DOCUMENT_KINDS = %w[document_front document_back].freeze
   KINDS = (DOCUMENT_KINDS + %w[selfie]).freeze
+  DOCUMENT_TYPES = {
+    'cnh' => %w[document_front], 'cin' => %w[document_front], 'rg' => DOCUMENT_KINDS, 'digital' => %w[document_front]
+  }.freeze
   MAX_BYTES = 8.megabytes
   SIGNATURES = { 'image/jpeg' => "\xFF\xD8\xFF".b, 'image/png' => "\x89PNG".b }.freeze
+  PDF = { 'application/pdf' => '%PDF'.b }.freeze
 
   pattr_initialize :request
+
+  # The documents the signer can choose: the digital CNH only when files from the phone are allowed
+  def document_types
+    request.settings['document_upload'] ? DOCUMENT_TYPES.keys : DOCUMENT_TYPES.keys - %w[digital]
+  end
+
+  # The one chosen; a contract whose photos came before the choice existed counts by its sides
+  def document_type
+    request.document_type.presence || (request.document_back.attached? ? 'rg' : nil)
+  end
 
   # The photos this contract needs, in the order the page asks for them
   def required
     settings = request.settings
-    (settings['document_photo'] ? DOCUMENT_KINDS : []) + (settings['selfie'] ? %w[selfie] : [])
+    documents = settings['document_photo'] ? DOCUMENT_TYPES.fetch(document_type.to_s, %w[document_front]) : []
+    documents + (settings['selfie'] ? %w[selfie] : [])
   end
 
   def taken
@@ -24,10 +42,19 @@ class KzSignature::Photos
   end
 
   def complete?
-    taken.size == required.size
+    taken.size == required.size && (document_type.present? || !request.settings['document_photo'])
   end
 
-  # The photos for the report, marked by kzsign: { kind => { image:, at: } }, in KINDS order
+  # Changing the document drops the sides the new one doesn't have
+  def choose_document!(type, http_request)
+    raise Error, I18n.t('kz_signature.errors.document_type') unless request.settings['document_photo'] && document_types.include?(type)
+
+    request.update!(document_type: type)
+    (DOCUMENT_KINDS - required).each { |kind| request.public_send(kind).purge }
+    request.record_event!("document_#{type}", http_request)
+  end
+
+  # The photos for the report, marked by kzsign (a PDF by its first page): { kind => { image:, at: } }
   def marked(client = KzSignature::Client.new)
     KINDS.select { |kind| request.public_send(kind).attached? }.index_with do |kind|
       at = sent_at(kind)
@@ -36,12 +63,12 @@ class KzSignature::Photos
     end
   end
 
-  # file: the uploaded photo
+  # file: the uploaded photo, or the document's PDF
   def store!(kind, file, http_request)
-    raise Error, I18n.t('kz_signature.errors.photo_kind') unless required.include?(kind)
+    raise Error, I18n.t('kz_signature.errors.photo_kind') unless required.include?(kind) && (kind == 'selfie' || document_type)
 
     data = file.respond_to?(:read) ? file.read : ''
-    type = SIGNATURES.find { |_type, start| data.start_with?(start) }&.first
+    type = accepted(kind).find { |_type, start| data.start_with?(start) }&.first
     raise Error, I18n.t('kz_signature.errors.photo_file') if type.nil? || data.bytesize > MAX_BYTES
 
     request.public_send(kind).attach(io: StringIO.new(data), filename: "#{kind}.#{type.split('/').last}", content_type: type)
@@ -49,6 +76,10 @@ class KzSignature::Photos
   end
 
   private
+
+  def accepted(kind)
+    DOCUMENT_KINDS.include?(kind) && request.settings['document_upload'] ? SIGNATURES.merge(PDF) : SIGNATURES
+  end
 
   def sent_at(kind)
     event = request.events.reverse.find { |item| item['event'] == "photo_#{kind}" }

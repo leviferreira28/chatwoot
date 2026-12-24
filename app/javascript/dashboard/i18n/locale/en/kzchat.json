@@ -899,9 +899,9 @@
       "DRAW": "Draw the signature",
       "TYPE": "Type the name",
       "PHOTOS": "Photos",
-      "PHOTOS_HELP": "Document photo: the customer photographs the front and back of an ID with a photo, with a frame on the camera. With \"Accept a photo from the gallery\", they can also send a photo already on the phone. Selfie: front camera only, with a face frame. The photos go to the Signatures Report.",
-      "DOCUMENT_PHOTO": "Document photo (front and back)",
-      "DOCUMENT_UPLOAD": "Accept a photo from the phone gallery",
+      "PHOTOS_HELP": "Document photo: the customer picks the document they have and only its sides are asked for (CNH and new ID: the front; old ID: front and back), with a frame on the camera. With \"Accept a file from the phone\", they can also send a gallery photo or the PDF, and the digital CNH option shows up. Selfie: front camera, with a face frame; the photo takes itself once the face fits. Everything goes to the Signatures Report.",
+      "DOCUMENT_PHOTO": "Document photo",
+      "DOCUMENT_UPLOAD": "Accept a file from the phone (photo or PDF)",
       "SELFIE": "Selfie"
     },
     "ENABLED": "KzSign on (turn off to pause new sends; contracts already sent go on)",

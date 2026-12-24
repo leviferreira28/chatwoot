@@ -67,16 +67,49 @@
       "SELFIE": "Selfie",
       "TAKE": "Take photo",
       "RETAKE": "Take another",
-      "GALLERY": "Pick from gallery",
-      "SENDING": "Sending the photo…",
+      "GALLERY": "Gallery or file",
+      "SENDING": "Sending…",
       "USE": "Use this photo",
       "SHOOT": "Take the photo",
       "DOCUMENT_TIPS": "Fit the whole document in the frame.\nWell-lit place, no glare on the photo.\nAll details must be readable.",
-      "SELFIE_TIPS": "Fit your face in the frame, looking at the camera.\nWell-lit place.\nNo sunglasses, cap or mask.",
+      "SELFIE_TIPS": "Fit your face in the oval and hold still: the photo takes itself.\nWell-lit place, looking at the camera.\nNo sunglasses, cap or mask.",
       "CHECK_DOCUMENT": "Check that all details are readable and without glare.",
       "CHECK_SELFIE": "Check that the face is whole, sharp and well lit.",
       "NO_CAMERA": "The camera could not be opened here. Use the phone camera to take the photo.",
-      "OPEN_CAMERA": "Open the phone camera"
+      "OPEN_CAMERA": "Open the phone camera",
+      "DOCUMENT_ONE": "ID: the side with the photo",
+      "DOCUMENT_FILE": "ID file (PDF or photo)",
+      "FILE": "Choose file",
+      "PDF_SENT": "PDF",
+      "GUIDE": {
+        "NO_FACE": "Place your face in the oval",
+        "ONE_FACE": "Only one person in the photo",
+        "CLOSER": "Come closer",
+        "FARTHER": "Move the phone a bit away",
+        "CENTER": "Centre your face in the oval",
+        "HOLD": "Perfect, hold still…"
+      },
+      "DOCUMENT": {
+        "TITLE": "Which document will you send?",
+        "CHANGE": "Change",
+        "CNH": {
+          "TITLE": "Driver's license (CNH)",
+          "TEXT": "Physical license, closed or open. Only the side with the photo."
+        },
+        "CIN": {
+          "TITLE": "New ID card (CIN)",
+          "TEXT": "National ID card, with the CPF on the front. Only the front."
+        },
+        "RG": {
+          "TITLE": "Old ID card (RG)",
+          "TEXT": "Front (with the photo) and back (with the name and CPF)."
+        },
+        "DIGITAL": {
+          "TITLE": "Digital CNH or file",
+          "TEXT": "The PDF or a screenshot of the digital CNH, from the Carteira Digital de Trânsito app."
+        }
+      },
+      "TOO_BIG": "The file is larger than 8 MB. Choose a smaller file."
     }
   }
 }

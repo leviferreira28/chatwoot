@@ -95,9 +95,17 @@ class KzSignature::AuditPage
 
   def attachment_cell(kind, photo)
     sent = photo[:at] && t('photo_sent_at', at: photo[:at].strftime('%d/%m/%Y %H:%M:%S'))
-    "<td width=\"50%\" align=\"center\" valign=\"top\"><p class=\"s\"><b>#{h(t("photo_#{kind}"))}</b><br>" \
+    "<td width=\"50%\" align=\"center\" valign=\"top\"><p class=\"s\"><b>#{h(photo_label(kind))}</b><br>" \
       "#{h(request.signer_name.to_s.upcase)}<br>#{h(sent)}</p>" \
       "<p><img src=\"data:image/jpeg;base64,#{Base64.strict_encode64(photo[:image])}\" height=\"200\"></p></td>"
+  end
+
+  # A document of one side shows by its name (CNH, RG novo, CNH digital)
+  def photo_label(kind)
+    type = request.document_type
+    return t("document_#{type}") if kind == 'document_front' && %w[cnh cin digital].include?(type)
+
+    t("photo_#{kind}")
   end
 
   # The closing lines: the ICP-Brasil integrity and where to check it
