@@ -39,7 +39,7 @@ RSpec.describe 'HubSoft settings API', type: :request do
     post "#{url}/test", headers: admin.create_new_auth_token, as: :json
 
     expect(response).to have_http_status(:unprocessable_entity)
-    expect(response.parsed_body['message']).to include('The user credentials were incorrect.')
+    expect(response.parsed_body['error']).to include('The user credentials were incorrect.')
   end
 
   it 'is only available to administrators' do

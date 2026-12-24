@@ -49,8 +49,9 @@ const fillForm = data => {
   };
 };
 
+// A refused test or save comes in error; a rejected field in message
 const errorMessage = (error, fallback) =>
-  error?.response?.data?.message || fallback;
+  error?.response?.data?.error || error?.response?.data?.message || fallback;
 
 const save = async () => {
   isSaving.value = true;

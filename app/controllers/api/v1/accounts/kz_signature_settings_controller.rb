@@ -27,9 +27,7 @@ class Api::V1::Accounts::KzSignatureSettingsController < Api::V1::Accounts::Base
 
   def destroy
     waiting = @setting.contracts_in_progress.count
-    if waiting.positive?
-      return render json: { error: I18n.t('kz_signature.errors.remove_waiting', count: waiting) }, status: :unprocessable_entity
-    end
+    return render json: { error: I18n.t('kz_signature.errors.remove_waiting', count: waiting) }, status: :unprocessable_entity if waiting.positive?
 
     @setting.destroy! if @setting.persisted?
     head :ok

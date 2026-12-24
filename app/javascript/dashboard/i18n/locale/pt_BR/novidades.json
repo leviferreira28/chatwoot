@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "HUBSOFT_TEST_ERROR_FIX": {
+        "TITLE": "Motivo do erro no teste do HubSoft",
+        "TEXT": "Ao testar a conexão do HubSoft em Configuração › Integração, quando o HubSoft recusava o acesso a tela mostrava só um erro genérico. Agora mostra o motivo que o HubSoft devolveu, como usuário ou senha incorretos."
+      },
       "KZSIGN_PHOTOS": {
         "TITLE": "KzSign: foto do documento e selfie, etapas só na integração",
         "TEXT": "Cada modelo da KzSign (e os contratos em PDF anexado) pode pedir a foto do documento com foto, frente e verso, e uma selfie. A câmera abre em tela cheia com moldura para enquadrar o documento ou o rosto, com as dicas e a conferência antes de usar a foto. O documento também pode vir da galeria, se o administrador permitir. As fotos aparecem no Relatório de Assinaturas. A localização agora vem ligada por padrão, e as etapas só são escolhidas pelo administrador em Configuração › Integração › KzSign: na hora de enviar, o atendente não muda nada."

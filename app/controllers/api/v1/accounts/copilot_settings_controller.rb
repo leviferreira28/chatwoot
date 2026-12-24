@@ -48,11 +48,17 @@ class Api::V1::Accounts::CopilotSettingsController < Api::V1::Accounts::BaseCont
     settings['api_key'] = copilot_params[:api_key].strip if copilot_params[:api_key].present?
     settings['auto_suggestions'] = ActiveModel::Type::Boolean.new.cast(copilot_params[:auto_suggestions]) || false
     settings['custom_prompt'] = copilot_params[:custom_prompt].to_s.strip
-    settings['provider'] = copilot_params[:provider].presence || settings['provider'] || 'openai'
-    settings['api_base'] = copilot_params[:api_base].to_s.strip
-    settings['model'] = copilot_params[:model].to_s.strip
-    settings['max_tokens'] = copilot_params[:max_tokens].presence&.to_i
-    settings
+    settings.merge(engine_settings(settings))
+  end
+
+  # Which AI answers: provider, address, model and reply size
+  def engine_settings(settings)
+    {
+      'provider' => copilot_params[:provider].presence || settings['provider'] || 'openai',
+      'api_base' => copilot_params[:api_base].to_s.strip,
+      'model' => copilot_params[:model].to_s.strip,
+      'max_tokens' => copilot_params[:max_tokens].presence&.to_i
+    }
   end
 
   # A key belongs to one provider and address, so changing them asks for the new key
@@ -77,13 +83,18 @@ class Api::V1::Accounts::CopilotSettingsController < Api::V1::Accounts::BaseCont
     }
     return payload unless Current.account_user.administrator?
 
-    payload.merge(
+    payload.merge(admin_setting(settings))
+  end
+
+  # What only administrators see (never the key itself)
+  def admin_setting(settings)
+    {
       has_api_key: settings['api_key'].present?,
       custom_prompt: settings['custom_prompt'].to_s,
       provider: settings['provider'].presence || 'openai',
       api_base: settings['api_base'].to_s,
       model: settings['model'].to_s,
       max_tokens: settings['max_tokens']
-    )
+    }
   end
 end
