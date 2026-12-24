@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KZSIGN_SIGNATURE_BOX_WHITE": {
+        "TITLE": "Signature box always white",
+        "TEXT": "On phones whose browser darkens websites (Chrome or Samsung), the box to draw the signature now stays white, so the ink is visible."
+      },
       "KZSIGN_FACE_MODEL_LOCAL": {
         "TITLE": "Automatic selfie without fetching anything from Google",
         "TEXT": "The face detector of the automatic selfie is now served by KzChat itself: the customer's phone no longer fetches the model from Google, and the analysis still happens only on the device."

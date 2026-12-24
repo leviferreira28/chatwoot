@@ -4,12 +4,15 @@ import { SIGNATURE_INK } from '../constants';
 
 // A box to sign with the finger or the mouse, as large as its place on the screen. It keeps
 // its pixel size in step with the box (phones rotate, the address bar comes and goes) and
-// redraws what was signed. Emits the drawing as a PNG data URL (empty when cleared).
+// redraws what was signed. Emits the drawing as a PNG data URL (empty when cleared). The white
+// behind the ink is painted on a canvas of its own: browsers that darken sites (Chrome's or
+// Samsung's dark mode) darken CSS backgrounds but not canvas pixels, so the box stays white.
 const emit = defineEmits(['change']);
 
 const LINE_WIDTH = 2.5;
 
 const canvas = ref(null);
+const paper = ref(null);
 const hasInk = ref(false);
 let context = null;
 let drawing = false;
@@ -31,6 +34,14 @@ const setPen = ratio => {
   context.strokeStyle = SIGNATURE_INK;
 };
 
+const paintPaper = (width, height) => {
+  paper.value.width = width;
+  paper.value.height = height;
+  const page = paper.value.getContext('2d');
+  page.fillStyle = '#FFFFFF';
+  page.fillRect(0, 0, width, height);
+};
+
 const resize = () => {
   const ratio = window.devicePixelRatio || 1;
   const width = Math.round(canvas.value.clientWidth * ratio);
@@ -39,6 +50,7 @@ const resize = () => {
   if (width === canvas.value.width && height === canvas.value.height) return;
   canvas.value.width = width;
   canvas.value.height = height;
+  paintPaper(width, height);
   setPen(ratio);
   if (!lastImage) return;
   const image = new Image();
@@ -98,6 +110,10 @@ defineExpose({ clear });
   <div
     class="relative w-full h-[45vh] min-h-56 max-h-96 rounded-xl border-2 border-dashed border-n-slate-7 bg-white"
   >
+    <canvas
+      ref="paper"
+      class="absolute inset-0 w-full h-full rounded-xl pointer-events-none"
+    />
     <canvas
       ref="canvas"
       class="absolute inset-0 w-full h-full rounded-xl touch-none select-none cursor-crosshair"

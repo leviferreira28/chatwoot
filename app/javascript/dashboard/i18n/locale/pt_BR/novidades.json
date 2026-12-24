@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZSIGN_SIGNATURE_BOX_WHITE": {
+        "TITLE": "Quadro da assinatura sempre branco",
+        "TEXT": "No celular com o navegador escurecendo os sites (Chrome ou Samsung), o quadro de desenhar a assinatura agora continua branco, e a tinta fica visível."
+      },
       "KZSIGN_FACE_MODEL_LOCAL": {
         "TITLE": "Selfie automática sem buscar nada no Google",
         "TEXT": "O detector de rosto da selfie automática agora é servido pelo próprio KzChat: o celular do cliente não busca mais o modelo no Google, e a análise continua acontecendo só no aparelho."
