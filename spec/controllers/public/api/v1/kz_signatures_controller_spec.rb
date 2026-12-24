@@ -104,7 +104,7 @@ RSpec.describe 'Public KzChat signature API', type: :request do
     expect(response).to have_http_status(:unprocessable_entity)
 
     post "#{url}/document_type", params: { document_type: 'rg' }, headers: headers, as: :json
-    expect(response.parsed_body['photos']).to include('document_type' => 'rg', 'document_types' => %w[cnh cin rg digital])
+    expect(response.parsed_body['photos']).to include('document_type' => 'rg', 'document_types' => %w[cnh cin rg digital], 'ai_check' => false)
 
     post "#{url}/photo", params: { kind: 'document_front', image: jpeg }, headers: headers
     expect(response.parsed_body['photos']).to include('required' => %w[document_front document_back], 'taken' => %w[document_front])

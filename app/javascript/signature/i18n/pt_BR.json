@@ -109,7 +109,8 @@
           "TEXT": "O PDF ou um print da CNH digital, do app Carteira Digital de Trânsito."
         }
       },
-      "TOO_BIG": "O arquivo tem mais de 8 MB. Escolha um arquivo menor."
+      "TOO_BIG": "O arquivo tem mais de 8 MB. Escolha um arquivo menor.",
+      "AI_NOTICE": "As imagens e os dados do contrato (nome e CPF) podem ser analisados por inteligência artificial para confirmar sua identidade. O resultado é usado só pela empresa, para conferir a assinatura."
     }
   }
 }

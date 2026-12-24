@@ -116,6 +116,13 @@ onBeforeUnmount(() => Object.values(previews.value).forEach(revoke));
     <p class="mb-0 text-body-main text-n-slate-11">
       {{ $t('SIGNATURE.PHOTO.WHY') }}
     </p>
+    <p
+      v-if="photos.ai_check"
+      class="flex gap-2 mb-0 p-3 rounded-xl text-label-small text-n-slate-11 bg-n-alpha-2"
+    >
+      <span class="i-lucide-sparkles size-4 shrink-0 mt-0.5 text-kzsign" />
+      {{ $t('SIGNATURE.PHOTO.AI_NOTICE') }}
+    </p>
 
     <fieldset v-if="askDocument" class="flex flex-col gap-3">
       <legend class="mb-3 text-body-main font-medium">

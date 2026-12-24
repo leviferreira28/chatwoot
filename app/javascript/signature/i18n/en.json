@@ -109,7 +109,8 @@
           "TEXT": "The PDF or a screenshot of the digital CNH, from the Carteira Digital de Trânsito app."
         }
       },
-      "TOO_BIG": "The file is larger than 8 MB. Choose a smaller file."
+      "TOO_BIG": "The file is larger than 8 MB. Choose a smaller file.",
+      "AI_NOTICE": "The pictures and the contract details (name and CPF) may be analysed by artificial intelligence to confirm your identity. The result is used only by the company, to check the signature."
     }
   }
 }

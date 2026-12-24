@@ -167,7 +167,14 @@ class Public::Api::V1::KzSignaturesController < PublicController
   def photos_state
     settings = @signature_request.settings
     { required: photos.required, taken: photos.taken, upload: settings['document_upload'], document: settings['document_photo'],
-      document_type: photos.document_type, document_types: photos.document_types }
+      document_type: photos.document_type, document_types: photos.document_types,
+      ai_check: ai_check? }
+  end
+
+  # The photos go to the AI identity check (the page tells the customer so)
+  def ai_check?
+    settings = @signature_request.settings
+    (settings['document_photo'] && settings['ai_check'] && @signature_request.account.kz_signature_setting&.ai_credential.present?) || false
   end
 
   # Where each code goes, shown only in part
