@@ -14,7 +14,16 @@ class KzSignature::IdentityCheckNote
 
   def content
     I18n.t('kz_signature.identity_check.note',
-           contract: request.name, signer: request.signer_name,
+           contract: request.name, signer: request.signer_name, checks: check_lines,
            result: I18n.t("kz_signature.identity_check.results.#{result['result']}"), reason: result['reason'].presence || '-')
+  end
+
+  # One line per check the AI answered: "Rosto (selfie x documento): confere"
+  def check_lines
+    lines = result['checks'].to_h.map do |check, answer|
+      word = I18n.t("kz_signature.identity_check.answers.#{answer}", default: answer.to_s.tr('_', ' '))
+      "#{I18n.t("kz_signature.identity_check.checks.#{check}")}: #{word}"
+    end
+    lines.any? ? "#{lines.join("\n")}\n" : ''
   end
 end

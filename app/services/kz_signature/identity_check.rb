@@ -9,6 +9,8 @@ class KzSignature::IdentityCheck
   RESULTS = %w[match attention mismatch].freeze
   # The AI's words for each result
   ANSWERS = { 'confere' => 'match', 'atencao' => 'attention', 'nao_confere' => 'mismatch' }.freeze
+  # Each check the AI answers, as the note lists it (face, name, CPF, document)
+  CHECKS = { 'face' => 'rosto', 'name' => 'nome', 'cpf' => 'cpf', 'document' => 'documento' }.freeze
   SYSTEM = <<~PROMPT.freeze
     Você confere a identidade de quem assina um contrato, olhando as imagens enviadas por ele.
     Responda só com um JSON, sem nenhum texto fora dele, neste formato:
@@ -58,9 +60,14 @@ class KzSignature::IdentityCheck
     result = ANSWERS[data['resultado'].to_s]
     return { 'result' => 'unchecked', 'reason' => I18n.t('kz_signature.identity_check.unreadable') } unless result
 
-    { 'result' => result, 'reason' => data['motivo'].to_s.first(300) }
+    { 'result' => result, 'reason' => data['motivo'].to_s.first(300), 'checks' => checks(data) }
   rescue JSON::ParserError
     { 'result' => 'unchecked', 'reason' => I18n.t('kz_signature.identity_check.unreadable') }
+  end
+
+  # { 'face' => 'confere', ... } with the AI's word for each check it answered
+  def checks(data)
+    CHECKS.transform_values { |key| data[key].to_s.first(20) }.compact_blank
   end
 
   def prompt

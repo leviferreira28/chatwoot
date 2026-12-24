@@ -21,7 +21,8 @@ RSpec.describe KzSignature::IdentityCheck do
   end
 
   it 'sends the document, the selfie and the contract data, keeps the result and warns the team in a private note' do
-    stub_request(:post, completions).to_return(answer('```json {"resultado": "nao_confere", "motivo": "Rosto diferente do documento."} ```'))
+    json = '{"rosto": "nao_confere", "nome": "confere", "resultado": "nao_confere", "motivo": "Rosto diferente do documento."}'
+    stub_request(:post, completions).to_return(answer("```json #{json} ```"))
 
     described_class.new(request).perform
 
@@ -34,7 +35,7 @@ RSpec.describe KzSignature::IdentityCheck do
     expect(request.reload.identity_check).to include('result' => 'mismatch', 'reason' => 'Rosto diferente do documento.')
     note = conversation.messages.last
     expect(note).to have_attributes(private: true, message_type: 'outgoing')
-    expect(note.content).to include('Termo SCM', 'Rosto diferente do documento.')
+    expect(note.content).to include('Termo SCM', 'Rosto diferente do documento.', "#{I18n.t('kz_signature.identity_check.checks.face')}: ")
   end
 
   it 'checks the same photos only once and reports when the AI fails, without stopping anything' do

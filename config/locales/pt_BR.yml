@@ -1344,7 +1344,21 @@ pt_BR:
     contract_note: "Assinado eletronicamente por %{name} em %{at} (UTC-03:00) pelo KzSign. Confira o Relatório de Assinaturas na página seguinte."
     footer: "KzSign %{protocol} · Código de acesso %{code}. Documento assinado eletronicamente, conforme MP 2.200-2/2001 e Lei 14.063/2020."
     identity_check:
-      note: "🪪 Verificação de identidade pela IA (KzSign)\nContrato: %{contract}\nSignatário: %{signer}\nResultado: %{result}\nMotivo: %{reason}\n\nChecagem automática, pode errar: confira o documento e a selfie antes de seguir."
+      note: "🪪 Verificação de identidade pela IA (KzSign)\nContrato: %{contract}\nSignatário: %{signer}\n%{checks}Resultado: %{result}\nMotivo: %{reason}\n\nChecagem automática, pode errar: confira o documento e a selfie antes de seguir."
+      checks:
+        face: Rosto (selfie x foto do documento)
+        name: Nome
+        cpf: CPF
+        document: Documento
+      answers:
+        confere: confere
+        nao_confere: não confere
+        inconclusivo: inconclusivo
+        sem_selfie: sem selfie
+        ilegivel: ilegível
+        sem_cpf: sem CPF para comparar
+        parece_original: parece original
+        suspeito: suspeito
       unreadable: "A IA não devolveu uma resposta que deu para ler."
       results:
         match: Confere

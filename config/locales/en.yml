@@ -1246,7 +1246,21 @@ en:
     contract_note: "Electronically signed by %{name} on %{at} (UTC-03:00) with KzSign. See the Signatures Report on the next page."
     footer: "KzSign %{protocol} · Access code %{code}. Document electronically signed under MP 2.200-2/2001 and Law 14.063/2020."
     identity_check:
-      note: "🪪 Identity check by AI (KzSign)\nContract: %{contract}\nSigner: %{signer}\nResult: %{result}\nReason: %{reason}\n\nAutomatic check, it may be wrong: look at the document and the selfie before going on."
+      note: "🪪 Identity check by AI (KzSign)\nContract: %{contract}\nSigner: %{signer}\n%{checks}Result: %{result}\nReason: %{reason}\n\nAutomatic check, it may be wrong: look at the document and the selfie before going on."
+      checks:
+        face: Face (selfie x document photo)
+        name: Name
+        cpf: CPF
+        document: Document
+      answers:
+        confere: match
+        nao_confere: mismatch
+        inconclusivo: inconclusive
+        sem_selfie: no selfie
+        ilegivel: unreadable
+        sem_cpf: no CPF to compare
+        parece_original: looks genuine
+        suspeito: suspicious
       unreadable: "The AI did not send back an answer that could be read."
       results:
         match: Match
