@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZSIGN_AI_NOTE_DETAILS": {
+        "TITLE": "Nota da verificação por IA mais detalhada",
+        "TEXT": "A nota privada da verificação de identidade por IA agora mostra o resultado de cada conferência separada: rosto (selfie comparada com a foto do documento), nome, CPF e documento, além do resultado geral e do motivo."
+      },
       "KZSIGN_AI_CPF": {
         "TITLE": "Verificação por IA: CPF do contrato em PDF e sem alerta por falta de CPF",
         "TEXT": "A verificação de identidade por IA da KzSign agora encontra o CPF escrito no próprio contrato em PDF (como os vindos do HubSoft, na qualificação do cliente); se não achar, usa o CPF salvo no contato ou na conversa. O nome do contrato pode ser só parte do nome do documento, e a falta do CPF não gera mais \"Atenção\" sozinha."
