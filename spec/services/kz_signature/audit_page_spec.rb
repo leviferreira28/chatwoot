@@ -31,11 +31,12 @@ RSpec.describe KzSignature::AuditPage do
     expect(described_class.new(request, setting, timestamp: false).html).not_to include(ERB::Util.h(seal_with_timestamp))
   end
 
-  it 'shows the verification photos the signer sent' do
-    request.selfie.attach(io: StringIO.new("\xFF\xD8\xFF\xE0 selfie".b), filename: 'selfie.jpeg', content_type: 'image/jpeg')
+  it 'shows the marked verification photos under Anexos and ends with the integrity lines' do
+    photos = { 'selfie' => { image: 'marked-selfie', at: Time.zone.parse('2026-12-24 13:40:14 -03:00') } }
 
-    html = described_class.new(request, setting).html
+    html = described_class.new(request, setting, photos: photos).html
 
-    expect(html).to include('data:image/jpeg;base64,', I18n.t('kz_signature.audit.photo_selfie'))
+    expect(html).to include(I18n.t('kz_signature.audit.attachments'), "data:image/jpeg;base64,#{Base64.strict_encode64('marked-selfie')}",
+                            '24/12/2026 13:40:14', I18n.t('kz_signature.audit.integrity'))
   end
 end

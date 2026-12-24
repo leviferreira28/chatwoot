@@ -1,9 +1,9 @@
 # The signatures report joined after a signed contract, one page in the layout of the
 # reports people know from other signing platforms: the document (status, protocol, the SHA-256
 # before signing) with the QR Code of the ITI validator and its access code, a card for the
-# signer (signature picture, when, the codes confirmed, location, IP, device, the document and
-# selfie photos when asked), the history of
-# steps and the ICP-Brasil seal. Written as HTML for kzsign to turn into PDF with LibreOffice,
+# signer (signature picture, when, the codes confirmed, location, IP, device), the history of
+# steps, the document and selfie photos marked CONFIDENCIAL (when asked), the ICP-Brasil seal
+# and the integrity lines. Written as HTML for kzsign to turn into PDF with LibreOffice,
 # which reads table layout and type from attributes and tags (<b>, <font>), not reliably from
 # CSS classes, and takes no nested tables; kzsign puts in the pictures
 # named kzsign:logo and kzsign:qr. Every value is escaped.
@@ -15,7 +15,8 @@ class KzSignature::AuditPage
   CARD = '<table width="100%" border="1" cellpadding="6" cellspacing="0" bordercolor="#D1D5DB">'.freeze
   ROW = '<table width="100%" cellpadding="1" cellspacing="0">'.freeze
 
-  pattr_initialize :request, :setting, [{ timestamp: true }]
+  # photos: { kind => { image:, at: } } already marked (KzSignature::Photos#marked)
+  pattr_initialize :request, :setting, [{ timestamp: true, photos: {} }]
 
   def html
     <<~HTML
@@ -26,7 +27,9 @@ class KzSignature::AuditPage
       #{signer_card}
       #{heading(t('history'))}
       <p class="s">#{history}</p>
+      #{attachments}
       #{seal}
+      #{integrity}
       </body></html>
     HTML
   end
@@ -77,22 +80,30 @@ class KzSignature::AuditPage
       "<p class=\"s\">#{h(t('signed_at', at: local(request.signed_at)))}<br>#{h(signature_kind)}</p></td>" \
       "<td width=\"25%\" align=\"center\" valign=\"top\"><p class=\"s\">#{h(t('signature'))}</p>#{signature_picture}" \
       "<p class=\"s\">#{h(request.signer_name)}</p></td></tr>" \
-      "<tr><td colspan=\"2\" valign=\"top\"><p><b>#{h(t('authentication'))}</b></p><p class=\"s\">#{authentication}</p></td></tr>" \
-      "#{photos_row}</table>"
+      "<tr><td colspan=\"2\" valign=\"top\"><p><b>#{h(t('authentication'))}</b></p><p class=\"s\">#{authentication}</p></td></tr></table>"
   end
 
-  # The document and selfie photos the contract asked for, small, with what each one is
-  def photos_row
-    kinds = KzSignature::Photos::KINDS.select { |kind| request.public_send(kind).attached? }
-    return '' if kinds.empty?
+  # The document and selfie photos, marked CONFIDENCIAL with when they were sent, two per row
+  def attachments
+    return '' if photos.empty?
 
-    pictures = kinds.map do |kind|
-      "<img src=\"data:#{request.public_send(kind).content_type};base64," \
-        "#{Base64.strict_encode64(request.public_send(kind).blob.open(&:read))}\" height=\"90\">"
+    rows = photos.map { |kind, photo| attachment_cell(kind, photo) }.each_slice(2).map do |pair|
+      "<tr>#{pair.join}#{'<td width="50%"></td>' if pair.size == 1}</tr>"
     end
-    labels = kinds.map { |kind| h(t("photo_#{kind}")) }.join(' &nbsp;·&nbsp; ')
-    "<tr><td colspan=\"2\" valign=\"top\"><p><b>#{h(t('photos'))}</b></p><p>#{pictures.join('&nbsp;&nbsp;')}</p>" \
-      "<p class=\"s\">#{labels}</p></td></tr>"
+    "#{heading(t('attachments'))}#{CARD}#{rows.join}</table>"
+  end
+
+  def attachment_cell(kind, photo)
+    sent = photo[:at] && t('photo_sent_at', at: photo[:at].strftime('%d/%m/%Y %H:%M:%S'))
+    "<td width=\"50%\" align=\"center\" valign=\"top\"><p class=\"s\"><b>#{h(t("photo_#{kind}"))}</b><br>" \
+      "#{h(request.signer_name.to_s.upcase)}<br>#{h(sent)}</p>" \
+      "<p><img src=\"data:image/jpeg;base64,#{Base64.strict_encode64(photo[:image])}\" height=\"200\"></p></td>"
+  end
+
+  # The closing lines: the ICP-Brasil integrity and where to check it
+  def integrity
+    "<hr><p>#{green(t('integrity'))}</p><p class=\"s\">#{h(t('integrity_text'))}<br>#{h(t('integrity_check'))}</p>" \
+      "<p class=\"s\">#{h(t('report_part', protocol: "KZS-#{request.id}", contract: request.name))}</p>"
   end
 
   def authentication

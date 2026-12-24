@@ -19,6 +19,11 @@ class KzSignature::Client
     request('/certificate', pkcs12: encode(pkcs12), password: password)
   end
 
+  # A verification photo with the lines written across it (CONFIDENCIAL, when it was sent)
+  def watermark(image, lines)
+    decode(request('/watermark', image: encode(image), lines: lines)['image'])
+  end
+
   # The contract (with the signature note at its end, when there is room) and the signatures
   # report after it, sealed with the certificate: [pdf, sha256].
   # report: { audit_html:, qr_url:, note:, reason: } (the QR Code of qr_url goes in the report)

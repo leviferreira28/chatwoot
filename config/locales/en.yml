@@ -1324,6 +1324,13 @@ en:
       photo_document_front: Document (front)
       photo_document_back: Document (back)
       photo_selfie: Selfie
+      confidential: CONFIDENTIAL
+      attachments: Attachments
+      photo_sent_at: "Sent on %{at}"
+      integrity: CERTIFIED INTEGRITY - ICP-BRASIL
+      integrity_text: "Document electronically signed under MP nº 2.200-2/2001 and Law nº 14.063/2020, and sealed with an ICP-Brasil digital certificate."
+      integrity_check: "Confirm the document integrity at validar.iti.gov.br by reading the QR Code and entering the access code."
+      report_part: "This report is an integral part of the document %{contract} (protocol %{protocol}), signed with KzSign."
       events:
         photo_document_front: Document front photo sent
         photo_document_back: Document back photo sent

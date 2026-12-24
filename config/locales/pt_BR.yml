@@ -1422,6 +1422,13 @@ pt_BR:
       photo_document_front: Documento (frente)
       photo_document_back: Documento (verso)
       photo_selfie: Selfie
+      confidential: CONFIDENCIAL
+      attachments: Anexos
+      photo_sent_at: "Enviada em %{at}"
+      integrity: INTEGRIDADE CERTIFICADA - ICP-BRASIL
+      integrity_text: "Documento assinado eletronicamente, conforme a MP nº 2.200-2/2001 e a Lei nº 14.063/2020, e lacrado com certificado digital ICP-Brasil."
+      integrity_check: "Confirme a integridade do documento em validar.iti.gov.br, lendo o QR Code e informando o código de acesso."
+      report_part: "Este relatório é parte integrante do documento %{contract} (protocolo %{protocol}), assinado pelo KzSign."
       events:
         photo_document_front: Foto da frente do documento enviada
         photo_document_back: Foto do verso do documento enviada

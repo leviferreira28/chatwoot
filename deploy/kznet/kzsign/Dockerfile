@@ -9,7 +9,7 @@ RUN apt-get update \
 WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
-COPY docx_fill.py documents.py server.py ./
+COPY docx_fill.py documents.py server.py watermark.py ./
 COPY assets ./assets
 COPY test ./test
 USER nobody

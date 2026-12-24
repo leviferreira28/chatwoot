@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KZSIGN_ATTACHMENTS": {
+        "TITLE": "Photos marked CONFIDENTIAL and integrity in the report",
+        "TEXT": "In the KzSign Signatures Report, the document photo and selfie now show larger, in an Attachments section, marked CONFIDENTIAL with the date and time they were sent, like ZapSign. The report ends with the ICP-Brasil certified integrity block, which explains the legal validity and how to check the document."
+      },
       "HUBSOFT_TEST_ERROR_FIX": {
         "TITLE": "HubSoft test error reason",
         "TEXT": "When testing the HubSoft connection in Setup › Integration and HubSoft refused the access, the screen showed only a generic error. It now shows the reason HubSoft returned, such as a wrong user or password."

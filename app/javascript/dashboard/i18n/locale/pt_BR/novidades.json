@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZSIGN_ATTACHMENTS": {
+        "TITLE": "Fotos marcadas como CONFIDENCIAL e integridade no relatório",
+        "TEXT": "No Relatório de Assinaturas da KzSign, a foto do documento e a selfie agora aparecem maiores, numa seção Anexos, marcadas com CONFIDENCIAL e a data e hora em que foram enviadas, como na ZapSign. O relatório termina com o bloco Integridade certificada ICP-Brasil, que explica a validade legal e como conferir o documento."
+      },
       "HUBSOFT_TEST_ERROR_FIX": {
         "TITLE": "Motivo do erro no teste do HubSoft",
         "TEXT": "Ao testar a conexão do HubSoft em Configuração › Integração, quando o HubSoft recusava o acesso a tela mostrava só um erro genérico. Agora mostra o motivo que o HubSoft devolveu, como usuário ou senha incorretos."

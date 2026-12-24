@@ -1,7 +1,8 @@
 # The photos a contract asks the signer for: the identity document with a photo (front and
 # back, from the camera or, when the model allows, from the phone's gallery) and a selfie from
-# the camera. The page sends each one as a JPEG or PNG; it is kept with the contract, goes to the
-# signatures report and its sending goes to the audit trail. Signing waits for all of them.
+# the camera. The page sends each one as a JPEG or PNG; it is kept with the contract as sent and
+# goes to the signatures report marked CONFIDENCIAL with when it was sent; its sending goes to
+# the audit trail. Signing waits for all of them.
 class KzSignature::Photos
   class Error < StandardError; end
 
@@ -26,6 +27,15 @@ class KzSignature::Photos
     taken.size == required.size
   end
 
+  # The photos for the report, marked by kzsign: { kind => { image:, at: } }, in KINDS order
+  def marked(client = KzSignature::Client.new)
+    KINDS.select { |kind| request.public_send(kind).attached? }.index_with do |kind|
+      at = sent_at(kind)
+      lines = [I18n.t('kz_signature.audit.confidential'), at&.strftime('%d/%m/%Y %H:%M:%S')].compact
+      { image: client.watermark(request.public_send(kind).blob.open(&:read), lines), at: at }
+    end
+  end
+
   # file: the uploaded photo
   def store!(kind, file, http_request)
     raise Error, I18n.t('kz_signature.errors.photo_kind') unless required.include?(kind)
@@ -36,5 +46,12 @@ class KzSignature::Photos
 
     request.public_send(kind).attach(io: StringIO.new(data), filename: "#{kind}.#{type.split('/').last}", content_type: type)
     request.record_event!("photo_#{kind}", http_request)
+  end
+
+  private
+
+  def sent_at(kind)
+    event = request.events.reverse.find { |item| item['event'] == "photo_#{kind}" }
+    event && Time.zone.parse(event['at'].to_s).in_time_zone(KzSignature::AuditPage::TIME_ZONE)
   end
 end

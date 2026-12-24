@@ -158,6 +158,22 @@ class SealTest(unittest.TestCase):
             documents.seal(blank_pdf(), make_certificate(), 'errada')
 
 
+class WatermarkTest(unittest.TestCase):
+    def test_marks_a_photo_keeping_its_size(self):
+        from PIL import Image
+        import watermark
+        source = io.BytesIO()
+        Image.new('RGB', (800, 1000), (200, 160, 120)).save(source, 'JPEG')
+
+        marked = Image.open(io.BytesIO(watermark.mark(source.getvalue(), ['CONFIDENCIAL', '24/12/2026 13:40:14'])))
+
+        self.assertEqual(marked.size, (800, 1000))
+        middle = marked.crop((0, 400, 800, 600)).convert('L').getextrema()
+        corner = marked.crop((0, 0, 200, 200)).convert('L').getextrema()
+        self.assertGreater(middle[1] - middle[0], 30)
+        self.assertLess(corner[1] - corner[0], 10)
+
+
 class ReportPartsTest(unittest.TestCase):
     def test_drops_empty_pages_and_keeps_the_others(self):
         two_blank = pdf_with_pages(2)

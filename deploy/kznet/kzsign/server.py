@@ -6,6 +6,7 @@ GET  /health
 POST /variables   { docx }                      -> { variables }
 POST /render      { docx, values }              -> { pdf, pages }
 POST /certificate { pkcs12, password }          -> { subject, issuer, serial, not_before, not_after }
+POST /watermark   { image, lines }              -> { image }  (a verification photo marked)
 POST /finalize    { pdf, audit_html, qr_url, note, pkcs12, password, tsa_url, reason, location }
                                                 -> { pdf, sha256, pages }
 The report's HTML names its pictures kzsign:logo and kzsign:qr (the QR Code of qr_url).
@@ -20,6 +21,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import docx_fill
 import documents
+import watermark
 
 PORT = int(os.environ.get('PORT', '8080'))
 API_KEY = os.environ.get('API_KEY', '')
@@ -74,11 +76,19 @@ def handle_finalize(payload):
     return {'pdf': encode(sealed), 'sha256': documents.sha256(sealed), 'pages': documents.page_count(sealed)}
 
 
+def handle_watermark(payload):
+    lines = payload.get('lines') or []
+    if not isinstance(lines, list):
+        raise RequestError('lines must be a list')
+    return {'image': encode(watermark.mark(decode(payload, 'image'), lines))}
+
+
 ROUTES = {
     '/variables': handle_variables,
     '/render': handle_render,
     '/certificate': handle_certificate,
     '/finalize': handle_finalize,
+    '/watermark': handle_watermark,
 }
 
 
