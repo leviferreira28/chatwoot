@@ -3,8 +3,8 @@
 # and as image blocks for Anthropic.
 class KzSignature::IdentityCheckCompletion < Credentials::ChatCompletion
   # images: [{ mime_type:, data: }]
-  def initialize(images:, **options)
-    super(**options)
+  def initialize(images:, **)
+    super(**)
     @images = images
   end
 
