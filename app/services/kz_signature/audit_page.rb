@@ -50,7 +50,7 @@ class KzSignature::AuditPage
 
   def document_block
     "#{ROW}<tr><td width=\"80%\" valign=\"top\"><p>#{document_lines.join('<br>')}</p></td>" \
-      "<td width=\"20%\" align=\"center\" valign=\"top\"><img src=\"kzsign:qr\" width=\"90\"><br>" \
+      '<td width="20%" align="center" valign="top"><img src="kzsign:qr" width="90"><br>' \
       "<span class=\"s\">#{h(t('access_code'))}<br><b>#{h(request.access_code)}</b></span></td></tr></table>"
   end
 

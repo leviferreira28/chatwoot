@@ -19,7 +19,8 @@ RSpec.describe KzSignature::AuditPage do
 
     expect(html).to include('Maria &lt;b&gt;Silva&lt;/b&gt;', 'MARIA &lt;B&gt;SILVA&lt;/B&gt;', '52998224725', 'KZNET:123', 'KZS-')
     expect(html).to include('src="kzsign:qr"', 'src="kzsign:logo"', request.access_code)
-    expect(html).to include('177.1.2.3', '-11.66479, -38.99491', '23/12/2026 18:00:00', 'por Levi', '+5575999990000')
+    expect(html).to include('177.1.2.3', '-11.66479, -38.99491', '23/12/2026 18:00:00', I18n.t('kz_signature.audit.by', name: 'Levi'),
+                            '+5575999990000')
     expect(html).not_to include('<b>Silva</b>')
   end
 

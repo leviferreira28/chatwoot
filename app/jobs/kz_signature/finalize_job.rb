@@ -29,9 +29,9 @@ class KzSignature::FinalizeJob < ApplicationJob
 
   def finalize_arguments(request, timestamp)
     setting = KzSignatureSetting.for(request.account)
-    { pdf: request.original_pdf.blob.open(&:read), setting: setting, timestamp: timestamp, qr_url: request.verify_url, note: note(request),
-      audit_html: KzSignature::AuditPage.new(request, setting, timestamp: timestamp).html,
-      reason: I18n.t('kz_signature.seal_reason', name: request.signer_name) }
+    { pdf: request.original_pdf.blob.open(&:read), setting: setting, timestamp: timestamp,
+      report: { audit_html: KzSignature::AuditPage.new(request, setting, timestamp: timestamp).html, qr_url: request.verify_url,
+                note: note(request), reason: I18n.t('kz_signature.seal_reason', name: request.signer_name) } }
   end
 
   def note(request)

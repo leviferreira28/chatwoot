@@ -90,8 +90,17 @@ class KzSignature::Otp
   def check_can_send!
     raise Error, :limit if value(:sends) >= KzSignatureRequest::MAX_OTP_SENDS
     raise Error, :wait if value(:sent_at) && value(:sent_at) > KzSignatureRequest::OTP_RESEND_SECONDS.seconds.ago
-    raise Error, :window if channel == 'whatsapp' && !conversation.can_reply?
-    raise Error, :no_email if channel == 'email' && request.signer_email.blank?
+
+    check_channel!
+  end
+
+  # WhatsApp only inside its reply window; e-mail only with an address
+  def check_channel!
+    if channel == 'email'
+      raise Error, :no_email if request.signer_email.blank?
+    elsif !conversation.can_reply?
+      raise Error, :window
+    end
   end
 
   # The WhatsApp code keeps the digest it had before the e-mail code existed

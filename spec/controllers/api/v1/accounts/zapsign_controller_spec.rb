@@ -42,8 +42,8 @@ RSpec.describe 'ZapSign API', type: :request do
                                        name: 'Termo SCM', sent_by: agent.available_name, sent_by_user_id: agent.id)
     allow(client).to receive(:delete_document)
 
-    post "/api/v1/accounts/#{account.id}/zapsign/#{document.id}/cancel", params: { reason: 'Dados errados' },
-                                                                          headers: agent.create_new_auth_token, as: :json
+    cancel_url = "/api/v1/accounts/#{account.id}/zapsign/#{document.id}/cancel"
+    post cancel_url, params: { reason: 'Dados errados' }, headers: agent.create_new_auth_token, as: :json
 
     expect(client).to have_received(:delete_document).with('doc-1')
     expect(response.parsed_body).to include('status' => 'canceled')

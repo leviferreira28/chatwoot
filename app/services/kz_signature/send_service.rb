@@ -65,10 +65,15 @@ class KzSignature::SendService
   def request_attributes(document)
     {
       account: conversation.account, conversation: conversation, contact: conversation.contact, kz_signature_template: template,
-      name: (name.presence || template&.name).to_s, signer_name: signer_name, signer_phone: phone, signer_email: email,
-      sent_by: sent_by, sent_by_user_id: (message_sender.id if message_sender.is_a?(User)), answers: answers, options: settings,
+      name: (name.presence || template&.name).to_s, answers: answers, options: settings,
       original_sha256: Digest::SHA256.hexdigest(document), expires_at: setting.link_days.days.from_now
-    }
+    }.merge(people_attributes)
+  end
+
+  # Who signs and who sent it
+  def people_attributes
+    { signer_name: signer_name, signer_phone: phone, signer_email: email, sent_by: sent_by,
+      sent_by_user_id: (message_sender.id if message_sender.is_a?(User)) }
   end
 
   def send_link(request)

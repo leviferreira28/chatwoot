@@ -22,8 +22,12 @@ RSpec.describe KzSignature::Otp do
     expect(sent_code).to match(/\A\d{6}\z/)
     expect(request.reload.otp_digest).not_to include(sent_code)
     expect(request.otp_sends).to eq(1)
+  end
 
+  it 'confirms the WhatsApp code, which is all a default contract asks for' do
+    otp.deliver!
     otp.verify!(sent_code)
+
     expect(request.reload.otp_verified_at).to be_present
     expect(request.code_done?('whatsapp')).to be(true)
     expect(request.codes_done?).to be(true)
@@ -64,19 +68,32 @@ RSpec.describe KzSignature::Otp do
     before { request.update!(options: { 'whatsapp_code' => true, 'email_code' => true }, signer_email: 'maria@example.com') }
 
     it 'mails the code with its own state and asks for both codes before signing' do
-      with_modified_env('SMTP_ADDRESS' => 'smtp.example.com') do
-        expect { email_otp.deliver! }.to change(ActionMailer::Base.deliveries, :count).by(1)
+      code = nil
+      delivery = instance_double(ActionMailer::MessageDelivery, deliver_now: true)
+      allow(KzSignatureMailer).to receive(:with).and_return(KzSignatureMailer)
+      allow(KzSignatureMailer).to receive(:otp_code) do |_contract, sent|
+        code = sent
+        delivery
       end
 
-      mail = ActionMailer::Base.deliveries.last
-      code = mail.subject[/\d{6}/]
-      expect(mail.to).to eq(['maria@example.com'])
+      email_otp.deliver!
+      expect(delivery).to have_received(:deliver_now)
       expect(request.reload).to have_attributes(email_otp_sends: 1, otp_sends: 0)
 
       email_otp.verify!(code)
       expect(request.reload.code_done?('email')).to be(true)
       expect(request.codes_done?).to be(false)
       expect(request.events.pluck('event')).to eq(%w[email_otp_sent email_otp_verified])
+    end
+
+    it 'writes the e-mail with the code to the contact' do
+      with_modified_env('SMTP_ADDRESS' => 'smtp.example.com') do
+        mail = KzSignatureMailer.with(account: account).otp_code(request, '123456').message
+
+        expect(mail.to).to eq(['maria@example.com'])
+        expect(mail.subject).to include('123456')
+        expect(mail.body.decoded).to include('123456', 'Termo SCM')
+      end
     end
 
     it 'says when there is no e-mail or no mail server' do

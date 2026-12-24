@@ -47,9 +47,9 @@ class KzSignature::CancelService
   end
 
   def note
-    conversation.messages.create!(account: contract.account, inbox: conversation.inbox, message_type: :activity,
-                                  content: I18n.t('kz_signature.notes.canceled', contract: contract.name, by: user.available_name,
-                                                                                provider: provider, reason: clean_reason))
+    content = I18n.t('kz_signature.notes.canceled', contract: contract.name, by: user.available_name, provider: provider,
+                                                    reason: clean_reason)
+    conversation.messages.create!(account: contract.account, inbox: conversation.inbox, message_type: :activity, content: content)
   end
 
   def tell_customer
