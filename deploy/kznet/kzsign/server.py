@@ -8,6 +8,7 @@ POST /render      { docx, values }              -> { pdf, pages }
 POST /certificate { pkcs12, password }          -> { subject, issuer, serial, not_before, not_after }
 POST /watermark   { image, lines }              -> { image }  (a verification photo marked)
 POST /page        { pdf }                       -> { image }  (the first page of a PDF, as a PNG)
+POST /text        { pdf }                       -> { text }   (the text of the first pages)
 POST /finalize    { pdf, audit_html, qr_url, note, footer, pkcs12, password, tsa_url, reason, location }
                                                 -> { pdf, sha256, pages }
 The report's HTML names its pictures kzsign:logo and kzsign:qr (the QR Code of qr_url).
@@ -88,8 +89,13 @@ def handle_page(payload):
     return {'image': encode(watermark.first_page(decode(payload, 'pdf')))}
 
 
+def handle_text(payload):
+    return {'text': documents.page_text(decode(payload, 'pdf'))}
+
+
 ROUTES = {
     '/page': handle_page,
+    '/text': handle_text,
     '/variables': handle_variables,
     '/render': handle_render,
     '/certificate': handle_certificate,

@@ -17,7 +17,8 @@ class KzSignature::IdentityCheck
      "resultado": "confere|atencao|nao_confere", "motivo": "uma frase curta em português"}
     Regras:
     - rosto: a pessoa da selfie é a mesma da foto do documento.
-    - nome e cpf: comparados com os dados do contrato; diferenças só de acento, maiúsculas ou abreviação não contam.
+    - nome e cpf: comparados com os dados do contrato; diferenças só de acento, maiúsculas ou abreviação não contam,
+      e o nome do contrato pode ser só parte do nome completo do documento (ex.: sem o último sobrenome).
     - Sem CPF informado, use "sem_cpf": a falta do CPF não é motivo de "atencao" nem aparece no motivo.
     - documento suspeito: foto de tela, montagem, recorte, documento de outra pessoa ou imagem que não é documento.
     - resultado "confere" só quando tudo o que deu para conferir bate e o documento parece original;
@@ -70,10 +71,19 @@ class KzSignature::IdentityCheck
     lines.join("\n")
   end
 
-  # The CPF of the contract's variables, or else the one saved on the conversation or the contact
-  # (as HubSoft's lookup reads it), when there is one
+  # The CPF of the contract's variables, or else the one written in the contract (a PDF from
+  # HubSoft has it in the client's identification), or the one saved on the conversation or the
+  # contact (as HubSoft's lookup reads it), when there is one
   def cpf
-    @cpf ||= contract_cpf.presence || saved_cpf.to_s
+    @cpf ||= contract_cpf.presence || written_cpf.presence || saved_cpf.to_s
+  end
+
+  # The first CPF or CNPJ after a "CPF" label in the contract's first pages
+  def written_cpf
+    text = KzSignature::Client.new.page_text(request.original_pdf.download)
+    text[%r{CPF\D{0,30}(\d{2}\.?\d{3}\.?\d{3}/?\d{4}-?\d{2}|\d{3}\.?\d{3}\.?\d{3}-?\d{2})(?!\d)}, 1]
+  rescue KzSignature::Client::Error
+    nil
   end
 
   def contract_cpf

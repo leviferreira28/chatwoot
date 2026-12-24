@@ -201,6 +201,9 @@ class ReportPartsTest(unittest.TestCase):
     def test_makes_a_qr_code_picture(self):
         self.assertTrue(documents.qr_png('https://kzchat.example/verify/abc').startswith(b'\x89PNG'))
 
+    def test_reads_the_text_of_the_first_pages(self):
+        self.assertIn('CPF / CNPJ 123', documents.page_text(text_pdf('CPF / CNPJ 123')))
+
     def test_writes_the_footer_on_every_page(self):
         pages = join_pdfs(text_pdf('Contrato', 700), text_pdf('Relatório', 700))
 

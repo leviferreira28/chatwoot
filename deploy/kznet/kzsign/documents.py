@@ -162,6 +162,12 @@ def join(first: bytes, second: bytes) -> bytes:
     return output.getvalue()
 
 
+def page_text(pdf: bytes, pages: int = 3) -> str:
+    """The text of the first pages (the contract's identification data, such as the CPF)."""
+    reader = PdfReader(io.BytesIO(pdf))
+    return '\n'.join((page.extract_text() or '') for page in reader.pages[:pages])
+
+
 def page_count(pdf: bytes) -> int:
     return len(PdfReader(io.BytesIO(pdf)).pages)
 
