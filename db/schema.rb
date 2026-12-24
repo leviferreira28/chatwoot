@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_24_180512) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_24_192014) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1959,6 +1959,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_24_180512) do
     t.bigint "sent_by_user_id"
     t.string "verify_token"
     t.string "document_type"
+    t.jsonb "identity_check", default: {}, null: false
     t.index ["account_id", "status"], name: "index_kz_signature_requests_on_account_id_and_status"
     t.index ["contact_id"], name: "index_kz_signature_requests_on_contact_id"
     t.index ["conversation_id"], name: "index_kz_signature_requests_on_conversation_id"
@@ -1980,6 +1981,8 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_24_180512) do
     t.datetime "updated_at", null: false
     t.jsonb "pdf_options", default: {}, null: false
     t.boolean "enabled", default: true, null: false
+    t.bigint "ai_credential_id"
+    t.string "ai_model"
     t.index ["account_id"], name: "index_kz_signature_settings_on_account_id", unique: true
   end
 

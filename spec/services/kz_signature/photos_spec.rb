@@ -25,7 +25,7 @@ RSpec.describe KzSignature::Photos do
 
   it 'takes the document as a PDF only when the model allows files from the phone' do
     allow(KzSignature::Client).to receive(:new).and_return(client)
-    allow(client).to receive(:watermark).and_return('page')
+    allow(client).to receive(:page_image).and_return('page')
     pdf = StringIO.new('%PDF-1.7 cnh digital')
     request.update!(document_type: 'digital', options: request.options.merge('document_upload' => false))
     expect { described_class.new(request).store!('document_front', pdf, nil) }.to raise_error(described_class::Error)
@@ -38,7 +38,7 @@ RSpec.describe KzSignature::Photos do
 
   it 'refuses a PDF that kzsign cannot open, such as one with a password' do
     allow(KzSignature::Client).to receive(:new).and_return(client)
-    allow(client).to receive(:watermark).and_raise(KzSignature::Client::Error, 'kzsign: 422')
+    allow(client).to receive(:page_image).and_raise(KzSignature::Client::Error, 'kzsign: 422')
     request.update!(document_type: 'digital')
 
     expect { described_class.new(request).store!('document_front', StringIO.new('%PDF-1.7 senha'), nil) }
@@ -55,5 +55,13 @@ RSpec.describe KzSignature::Photos do
     expect(client).to have_received(:watermark).with("\xFF\xD8\xFF selfie".b, [I18n.t('kz_signature.audit.confidential'), '24/12/2026 13:40:14'])
     expect(marked.keys).to eq(%w[selfie])
     expect(marked['selfie'][:image]).to eq('marked')
+  end
+
+  it 'checks the identity with AI once all the photos are in, when the model asks for it' do
+    request.update!(document_type: 'cnh', options: request.options.merge('ai_check' => true))
+    jpeg = -> { StringIO.new("\xFF\xD8\xFF foto".b) }
+
+    expect { described_class.new(request).store!('document_front', jpeg.call, nil) }.not_to have_enqueued_job(KzSignature::IdentityCheckJob)
+    expect { described_class.new(request).store!('selfie', jpeg.call, nil) }.to have_enqueued_job(KzSignature::IdentityCheckJob).with(request.id)
   end
 end

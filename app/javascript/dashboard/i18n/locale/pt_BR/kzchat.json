@@ -899,16 +899,29 @@
       "DRAW": "Desenhar a assinatura",
       "TYPE": "Digitar o nome",
       "PHOTOS": "Fotos",
-      "PHOTOS_HELP": "Foto do documento: o cliente escolhe o documento que tem e só os lados dele são pedidos (CNH e RG novo: a frente; RG antigo: frente e verso), com moldura na câmera para enquadrar. Com \"Aceitar arquivo do celular\", ele também pode enviar uma foto da galeria ou o PDF, e aparece a opção CNH digital. Selfie: pela câmera frontal, com moldura do rosto; a foto é tirada sozinha quando o rosto se encaixa. Tudo vai para o Relatório de Assinaturas.",
+      "PHOTOS_HELP": "Foto do documento: o cliente escolhe o documento que tem e só os lados dele são pedidos (CNH e RG novo: a frente; RG antigo: frente e verso), com moldura na câmera para enquadrar. Com \"Aceitar arquivo do celular\", ele também pode enviar uma foto da galeria ou o PDF, e aparece a opção CNH digital. Selfie: pela câmera frontal, com moldura do rosto; a foto é tirada sozinha quando o rosto se encaixa. Tudo vai para o Relatório de Assinaturas. Verificar identidade com IA: depois das fotos, a IA confere se o rosto da selfie é o do documento, se o nome e o CPF batem com o contrato e se o documento parece original; o resultado vai para a equipe numa nota privada da conversa, sem impedir a assinatura. Precisa da credencial de IA escolhida em \"Verificação de identidade por IA\", nesta tela.",
       "DOCUMENT_PHOTO": "Foto do documento",
       "DOCUMENT_UPLOAD": "Aceitar arquivo do celular (foto ou PDF)",
-      "SELFIE": "Selfie"
+      "SELFIE": "Selfie",
+      "AI_CHECK": "Verificar identidade com IA"
     },
     "ENABLED": "KzSign ativa (desligue para pausar novos envios; contratos já enviados continuam)",
     "REMOVE_BLOCKED": "Há {count} contrato(s) aguardando assinatura ou sendo lacrado(s). A remoção fica liberada depois que eles forem assinados ou cancelados (aba Contratos da conversa).",
     "PDF_OPTIONS": {
       "TITLE": "Etapas para contrato em PDF anexado",
       "HINT": "Valem quando o atendente envia um PDF já preenchido (como o do HubSoft) em vez de um modelo. Cada modelo tem as suas próprias etapas, logo acima. Na hora do envio o atendente não muda nada: o que vale é o que está configurado aqui."
+    },
+    "AI": {
+      "TITLE": "Verificação de identidade por IA",
+      "HINT": "A credencial e o modelo usados quando um modelo de contrato tem \"Verificar identidade com IA\" ligado. Só aparecem credenciais que leem imagem (OpenAI, Gemini, Anthropic ou compatível), cadastradas em Configuração › Credenciais.",
+      "HELP": "Depois que o cliente envia o documento e a selfie, a IA confere o rosto, o nome, o CPF e se o documento parece original. O resultado (Confere, Atenção, Não confere ou Não verificado) chega à equipe como nota privada na conversa; não entra no PDF assinado e não bloqueia a assinatura. É uma checagem automática que pode errar: a decisão é do atendente.",
+      "CREDENTIAL": "Credencial",
+      "OFF": "Desligada",
+      "GLOBAL_OPTION": "{name} (global)",
+      "MODEL": "Modelo",
+      "MODEL_DEFAULT": "Padrão da credencial: {model}",
+      "SAVE": "Salvar",
+      "NONE": "Nenhuma credencial de IA que lê imagem. Cadastre uma em Configuração › Credenciais."
     }
   }
 }

@@ -185,6 +185,12 @@ class WatermarkTest(unittest.TestCase):
         self.assertGreater(marked.size[0], 500)
 
 
+    def test_gives_the_first_page_of_a_pdf_as_a_png(self):
+        import watermark
+
+        self.assertTrue(watermark.first_page(pdf_with_pages(1)).startswith(b'\x89PNG'))
+
+
 class ReportPartsTest(unittest.TestCase):
     def test_drops_empty_pages_and_keeps_the_others(self):
         two_blank = pdf_with_pages(2)

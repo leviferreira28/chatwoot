@@ -1245,6 +1245,14 @@ en:
     canceled_message: "The contract *%{contract}* we sent for signature was canceled and the link no longer works. If needed, we will send a new one. 😊"
     contract_note: "Electronically signed by %{name} on %{at} (UTC-03:00) with KzSign. See the Signatures Report on the next page."
     footer: "KzSign %{protocol} · Access code %{code}. Document electronically signed under MP 2.200-2/2001 and Law 14.063/2020."
+    identity_check:
+      note: "🪪 Identity check by AI (KzSign)\nContract: %{contract}\nSigner: %{signer}\nResult: %{result}\nReason: %{reason}\n\nAutomatic check, it may be wrong: look at the document and the selfie before going on."
+      unreadable: "The AI did not send back an answer that could be read."
+      results:
+        match: Match
+        attention: Attention
+        mismatch: Mismatch
+        unchecked: Not checked
     seal_reason: "Electronic signature by %{name} (KzSign)"
     notes:
       sent: "Contract \"%{contract}\" sent for signature by %{by} (KzSign)"

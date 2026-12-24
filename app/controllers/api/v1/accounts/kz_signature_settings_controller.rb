@@ -1,6 +1,7 @@
 # Integração › KzSign (administrators): the company's A1 certificate, checked by
 # kzsign before it is kept (who it belongs to and until when; the file and password are never
-# sent back), the timestamp server and how long a signing link lasts. Turning it off stops new
+# sent back), the timestamp server, how long a signing link lasts and the AI credential and
+# model of the identity check. Turning it off stops new
 # sends; removing it erases the certificate and settings (the contract models stay), and only
 # when no contract is waiting for the customer or being sealed, since sealing needs it.
 class Api::V1::Accounts::KzSignatureSettingsController < Api::V1::Accounts::BaseController
@@ -15,7 +16,7 @@ class Api::V1::Accounts::KzSignatureSettingsController < Api::V1::Accounts::Base
 
   def update
     store_certificate if params[:certificate].present?
-    @setting.assign_attributes(params.permit(:enabled, :tsa_url, :link_days).to_h)
+    @setting.assign_attributes(params.permit(:enabled, :tsa_url, :link_days, :ai_credential_id, :ai_model).to_h)
     @setting.pdf_options = JSON.parse(params[:pdf_options]) if params[:pdf_options].present?
     @setting.save!
     render json: present
@@ -54,7 +55,7 @@ class Api::V1::Accounts::KzSignatureSettingsController < Api::V1::Accounts::Base
       certificate_issuer: @setting.certificate_issuer, certificate_expires_at: @setting.certificate_expires_at,
       expiring_soon: @setting.expiring_soon?, tsa_url: @setting.tsa_url, default_tsa_url: KzSignatureSetting::DEFAULT_TSA_URL,
       link_days: @setting.link_days, enabled: @setting.enabled, contracts_in_progress: @setting.contracts_in_progress.count,
-      pdf_options: @setting.pdf_settings
+      pdf_options: @setting.pdf_settings, **@setting.ai_settings
     }
   end
 end

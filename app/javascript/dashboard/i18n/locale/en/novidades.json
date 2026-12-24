@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KZSIGN_AI_IDENTITY_CHECK": {
+        "TITLE": "KzSign: identity check by AI",
+        "TEXT": "New \"Check identity with AI\" option on contract models (and the attached PDF steps). Once the customer sends the document and the selfie, the AI checks whether the face is the document's, whether the name and CPF match the contract and whether the document looks genuine. The result (Match, Attention, Mismatch or Not checked, with the reason) reaches the team as a private note in the conversation for the agent to review; it does not block the signature and is not in the signed PDF. The AI credential and model are chosen in Settings › Integrations › KzSign, among the saved credentials that read images."
+      },
       "KZSIGN_SIGNATURE_BOX_WHITE": {
         "TITLE": "Signature box always white",
         "TEXT": "On phones whose browser darkens websites (Chrome or Samsung), the box to draw the signature now stays white, so the ink is visible."

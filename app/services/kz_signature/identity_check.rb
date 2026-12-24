@@ -1,0 +1,101 @@
+# The identity check by AI of a contract whose model has "Verificar com IA" on: once the
+# customer sent the document (and the selfie, when asked), the AI credential picked in
+# Integração › KzSign looks at them and says whether the face is the document's, whether the
+# name (and the CPF, when the contract has one) match, and whether the document looks
+# genuine. It only warns: the result goes to the team as a private note in the conversation
+# and is kept on the contract, never in the signed PDF, and never stops the signature.
+class KzSignature::IdentityCheck
+  WAIT = 20.seconds
+  RESULTS = %w[match attention mismatch].freeze
+  # The AI's words for each result
+  ANSWERS = { 'confere' => 'match', 'atencao' => 'attention', 'nao_confere' => 'mismatch' }.freeze
+  SYSTEM = <<~PROMPT.freeze
+    Você confere a identidade de quem assina um contrato, olhando as imagens enviadas por ele.
+    Responda só com um JSON, sem nenhum texto fora dele, neste formato:
+    {"rosto": "confere|nao_confere|inconclusivo|sem_selfie", "nome": "confere|nao_confere|ilegivel",
+     "cpf": "confere|nao_confere|ilegivel|sem_cpf", "documento": "parece_original|suspeito",
+     "resultado": "confere|atencao|nao_confere", "motivo": "uma frase curta em português"}
+    Regras:
+    - rosto: a pessoa da selfie é a mesma da foto do documento.
+    - nome e cpf: comparados com os dados do contrato; diferenças só de acento, maiúsculas ou abreviação não contam.
+    - documento suspeito: foto de tela, montagem, recorte, documento de outra pessoa ou imagem que não é documento.
+    - resultado "confere" só quando tudo o que deu para conferir bate e o documento parece original;
+      "nao_confere" quando o rosto, o nome ou o CPF claramente não batem; nos outros casos, "atencao".
+    - No motivo, não escreva números de documento nem dados além do necessário.
+  PROMPT
+
+  pattr_initialize :request
+
+  def perform
+    return unless due?
+
+    I18n.with_locale(request.account.locale) do
+      result = check
+      request.update!(identity_check: result.merge('photos' => fingerprint, 'at' => Time.current.iso8601))
+      KzSignature::IdentityCheckNote.new(request, result).perform
+    end
+  end
+
+  private
+
+  def due?
+    request.settings['ai_check'] && setting&.ai_credential && photos.complete? && request.document_front.attached? &&
+      request.identity_check['photos'] != fingerprint
+  end
+
+  def check
+    answer = KzSignature::IdentityCheckCompletion.new(credential: setting.ai_credential, model: setting.identity_model,
+                                                      system: SYSTEM, prompt: prompt, images: images).perform
+    parse(answer)
+  rescue Credentials::ChatCompletion::Error, KzSignature::Client::Error => e
+    { 'result' => 'unchecked', 'reason' => e.message.to_s.first(200) }
+  end
+
+  def parse(answer)
+    data = JSON.parse(answer.to_s[/\{.*\}/m].to_s)
+    result = ANSWERS[data['resultado'].to_s]
+    return { 'result' => 'unchecked', 'reason' => I18n.t('kz_signature.identity_check.unreadable') } unless result
+
+    { 'result' => result, 'reason' => data['motivo'].to_s.first(300) }
+  rescue JSON::ParserError
+    { 'result' => 'unchecked', 'reason' => I18n.t('kz_signature.identity_check.unreadable') }
+  end
+
+  def prompt
+    lines = ["Nome no contrato: #{request.signer_name}"]
+    lines << "CPF no contrato: #{cpf}" if cpf.present?
+    lines << "Documento informado: #{request.document_type.presence || 'não informado'}"
+    lines << "Imagens, nesta ordem: #{images.pluck(:label).join(', ')}."
+    lines.join("\n")
+  end
+
+  # The CPF filled in the contract's variables, when there is one
+  def cpf
+    @cpf ||= Array(request.answers).find { |answer| answer['variable'].to_s.downcase.include?('cpf') }&.dig('value').to_s
+  end
+
+  # { label:, mime_type:, data: } of each photo; a PDF document by its first page
+  def images
+    @images ||= photos.taken.map do |kind|
+      { label: I18n.t("kz_signature.audit.photo_#{kind}") }.merge(picture(request.public_send(kind).blob))
+    end
+  end
+
+  def picture(blob)
+    return { mime_type: 'image/png', data: KzSignature::Client.new.page_image(blob.download) } if blob.content_type == 'application/pdf'
+
+    { mime_type: blob.content_type, data: blob.download }
+  end
+
+  def fingerprint
+    @fingerprint ||= photos.taken.map { |kind| request.public_send(kind).blob.checksum }.join(',')
+  end
+
+  def photos
+    @photos ||= KzSignature::Photos.new(request)
+  end
+
+  def setting
+    @setting ||= request.account.kz_signature_setting
+  end
+end

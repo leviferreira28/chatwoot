@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZSIGN_AI_IDENTITY_CHECK": {
+        "TITLE": "KzSign: verificação de identidade por IA",
+        "TEXT": "Nova opção \"Verificar identidade com IA\" nos modelos de contrato (e nas etapas do PDF anexado). Depois que o cliente envia o documento e a selfie, a IA confere se o rosto é o do documento, se o nome e o CPF batem com o contrato e se o documento parece original. O resultado (Confere, Atenção, Não confere ou Não verificado, com o motivo) chega à equipe como nota privada na conversa, para o atendente analisar; não bloqueia a assinatura e não entra no PDF assinado. A credencial e o modelo de IA são escolhidos em Configuração › Integração › KzSign, entre as credenciais cadastradas que leem imagem."
+      },
       "KZSIGN_SIGNATURE_BOX_WHITE": {
         "TITLE": "Quadro da assinatura sempre branco",
         "TEXT": "No celular com o navegador escurecendo os sites (Chrome ou Samsung), o quadro de desenhar a assinatura agora continua branco, e a tinta fica visível."

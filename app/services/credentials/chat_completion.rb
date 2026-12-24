@@ -26,7 +26,7 @@ class Credentials::ChatCompletion
   def ask_openai_style
     HTTParty.post("#{credential.endpoint}/chat/completions",
                   headers: { 'Authorization' => "Bearer #{credential.api_key}", 'Content-Type' => 'application/json' },
-                  body: { model: model, messages: [{ role: 'system', content: system }, { role: 'user', content: prompt }] }.to_json,
+                  body: { model: model, messages: [{ role: 'system', content: system }, { role: 'user', content: user_content }] }.to_json,
                   timeout: TIMEOUT_SECONDS)
   end
 
@@ -34,8 +34,13 @@ class Credentials::ChatCompletion
     HTTParty.post("#{credential.endpoint}/messages",
                   headers: { 'x-api-key' => credential.api_key, 'anthropic-version' => Credentials::Tester::ANTHROPIC_VERSION,
                              'Content-Type' => 'application/json' },
-                  body: { model: model, max_tokens: MAX_TOKENS, system: system, messages: [{ role: 'user', content: prompt }] }.to_json,
+                  body: { model: model, max_tokens: MAX_TOKENS, system: system, messages: [{ role: 'user', content: user_content }] }.to_json,
                   timeout: TIMEOUT_SECONDS)
+  end
+
+  # What the user message carries: the prompt (a subclass may add images)
+  def user_content
+    prompt
   end
 
   def answer_text(body)

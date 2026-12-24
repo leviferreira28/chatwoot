@@ -53,6 +53,16 @@ RSpec.describe 'KzChat signature settings API', type: :request do
       expect(response).to have_http_status(:unprocessable_entity)
     end
 
+    it 'keeps the AI credential and model of the identity check, only one that reads images and belongs to the account' do
+      vision = create(:credential, account: account, provider: 'gemini')
+      patch url, params: { ai_credential_id: vision.id, ai_model: 'gemini-2.5-flash' }, headers: admin.create_new_auth_token
+      expect(response.parsed_body).to include('ai_credential_id' => vision.id, 'ai_model' => 'gemini-2.5-flash')
+
+      other = create(:credential, account: create(:account))
+      patch url, params: { ai_credential_id: other.id }, headers: admin.create_new_auth_token
+      expect(response).to have_http_status(:unprocessable_entity)
+    end
+
     it 'stops new sends while off' do
       patch url, params: { enabled: false }, headers: admin.create_new_auth_token
 

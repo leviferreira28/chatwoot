@@ -1,0 +1,61 @@
+require 'rails_helper'
+
+RSpec.describe KzSignature::IdentityCheck do
+  let(:account) { create(:account) }
+  let(:conversation) { create(:conversation, account: account) }
+  let(:credential) { create(:credential, account: account, default_model: 'gpt-4o-mini') }
+  let(:request) do
+    kz_signature_request(conversation, document_type: 'cnh', answers: [{ 'variable' => '{{cpf_cliente}}', 'value' => '123.456.789-09' }],
+                                       options: { 'whatsapp_code' => true, 'document_photo' => true, 'selfie' => true, 'ai_check' => true })
+  end
+  let(:completions) { 'https://api.openai.com/v1/chat/completions' }
+
+  def answer(json)
+    { status: 200, headers: { 'Content-Type' => 'application/json' }, body: { choices: [{ message: { content: json } }] }.to_json }
+  end
+
+  before do
+    ready_kz_signature(account).update!(ai_credential_id: credential.id)
+    request.document_front.attach(io: StringIO.new("\xFF\xD8\xFF cnh".b), filename: 'f.jpeg', content_type: 'image/jpeg')
+    request.selfie.attach(io: StringIO.new("\xFF\xD8\xFF selfie".b), filename: 's.jpeg', content_type: 'image/jpeg')
+  end
+
+  it 'sends the document, the selfie and the contract data, keeps the result and warns the team in a private note' do
+    stub_request(:post, completions).to_return(answer('```json {"resultado": "nao_confere", "motivo": "Rosto diferente do documento."} ```'))
+
+    described_class.new(request).perform
+
+    sent = a_request(:post, completions).with do |http|
+      body = JSON.parse(http.body)
+      content = body.dig('messages', 1, 'content')
+      body['model'] == 'gpt-4o-mini' && content.first['text'].include?('123.456.789-09') && content.count { |part| part['type'] == 'image_url' } == 2
+    end
+    expect(sent).to have_been_made.once
+    expect(request.reload.identity_check).to include('result' => 'mismatch', 'reason' => 'Rosto diferente do documento.')
+    note = conversation.messages.last
+    expect(note).to have_attributes(private: true, message_type: 'outgoing')
+    expect(note.content).to include('Termo SCM', 'Rosto diferente do documento.')
+  end
+
+  it 'checks the same photos only once and reports when the AI fails, without stopping anything' do
+    stub_request(:post, completions).to_return(status: 500, body: { error: { message: 'fora do ar' } }.to_json,
+                                               headers: { 'Content-Type' => 'application/json' })
+
+    2.times { described_class.new(request.reload).perform }
+
+    expect(a_request(:post, completions)).to have_been_made.once
+    expect(request.reload.identity_check['result']).to eq('unchecked')
+    expect(conversation.messages.where(private: true).count).to eq(1)
+  end
+
+  it 'does nothing when the model does not ask for it or no credential was picked' do
+    request.update!(options: request.options.merge('ai_check' => false))
+    described_class.new(request).perform
+
+    request.update!(options: request.options.merge('ai_check' => true))
+    account.kz_signature_setting.update!(ai_credential_id: nil)
+    described_class.new(request).perform
+
+    expect(conversation.messages.where(private: true)).to be_empty
+  end
+end

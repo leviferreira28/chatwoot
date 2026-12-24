@@ -24,6 +24,11 @@ class KzSignature::Client
     decode(request('/watermark', image: encode(image), lines: lines)['image'])
   end
 
+  # The first page of a PDF as a PNG (a document sent as PDF, for the identity check)
+  def page_image(pdf)
+    decode(request('/page', pdf: encode(pdf))['image'])
+  end
+
   # The contract (with the signature note at its end, when there is room) and the signatures
   # report after it, sealed with the certificate: [pdf, sha256].
   # report: { audit_html:, qr_url:, note:, footer:, reason: } (the QR Code of qr_url goes in the

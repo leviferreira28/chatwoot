@@ -899,16 +899,29 @@
       "DRAW": "Draw the signature",
       "TYPE": "Type the name",
       "PHOTOS": "Photos",
-      "PHOTOS_HELP": "Document photo: the customer picks the document they have and only its sides are asked for (CNH and new ID: the front; old ID: front and back), with a frame on the camera. With \"Accept a file from the phone\", they can also send a gallery photo or the PDF, and the digital CNH option shows up. Selfie: front camera, with a face frame; the photo takes itself once the face fits. Everything goes to the Signatures Report.",
+      "PHOTOS_HELP": "Document photo: the customer picks the document they have and only its sides are asked for (CNH and new ID: the front; old ID: front and back), with a frame on the camera. With \"Accept a file from the phone\", they can also send a gallery photo or the PDF, and the digital CNH option shows up. Selfie: front camera, with a face frame; the photo takes itself once the face fits. Everything goes to the Signatures Report. Check identity with AI: after the photos, the AI checks whether the selfie's face is the document's, whether the name and CPF match the contract and whether the document looks genuine; the result goes to the team as a private note in the conversation, without stopping the signature. It needs the AI credential chosen in \"Identity check by AI\", on this page.",
       "DOCUMENT_PHOTO": "Document photo",
       "DOCUMENT_UPLOAD": "Accept a file from the phone (photo or PDF)",
-      "SELFIE": "Selfie"
+      "SELFIE": "Selfie",
+      "AI_CHECK": "Check identity with AI"
     },
     "ENABLED": "KzSign on (turn off to pause new sends; contracts already sent go on)",
     "REMOVE_BLOCKED": "There are {count} contract(s) waiting for the signature or being sealed. Removal is allowed once they are signed or canceled (the conversation Contracts tab).",
     "PDF_OPTIONS": {
       "TITLE": "Steps for an attached PDF contract",
       "HINT": "They apply when the agent sends a PDF already filled in (like HubSoft's) instead of a model. Each model has its own steps, just above. When sending, the agent changes nothing: what is set here applies."
+    },
+    "AI": {
+      "TITLE": "Identity check by AI",
+      "HINT": "The credential and model used when a contract model has \"Check identity with AI\" on. Only credentials that read images (OpenAI, Gemini, Anthropic or compatible) show, from Settings › Credentials.",
+      "HELP": "Once the customer sends the document and the selfie, the AI checks the face, the name, the CPF and whether the document looks genuine. The result (Match, Attention, Mismatch or Not checked) reaches the team as a private note in the conversation; it is not in the signed PDF and does not block the signature. It is an automatic check that may be wrong: the agent decides.",
+      "CREDENTIAL": "Credential",
+      "OFF": "Off",
+      "GLOBAL_OPTION": "{name} (global)",
+      "MODEL": "Model",
+      "MODEL_DEFAULT": "Credential default: {model}",
+      "SAVE": "Save",
+      "NONE": "No AI credential that reads images. Add one in Settings › Credentials."
     }
   }
 }

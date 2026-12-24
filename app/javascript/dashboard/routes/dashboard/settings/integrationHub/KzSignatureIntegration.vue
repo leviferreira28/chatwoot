@@ -3,6 +3,7 @@ import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useAlert } from 'dashboard/composables';
 import KzSignatureSettingAPI from 'dashboard/api/kzSignatureSetting';
+import CredentialsAPI from 'dashboard/api/credentials';
 import BaseSettingsHeader from '../components/BaseSettingsHeader.vue';
 import SettingsLayout from '../SettingsLayout.vue';
 import Button from 'dashboard/components-next/button/Button.vue';
@@ -14,7 +15,7 @@ import KzSignatureTemplates from './KzSignatureTemplates.vue';
 
 // Integração › KzSign: the company's A1 certificate (checked before it is kept;
 // only who it belongs to and until when are shown), the timestamp server and the link's
-// validity, then the contract models. Turning it off stops new sends; removing it erases the
+// validity, then the contract models and the AI credential of the identity check. Turning it off stops new sends; removing it erases the
 // certificate and settings, only once no contract is waiting or being sealed.
 const { t, locale } = useI18n();
 
@@ -26,6 +27,25 @@ const certificateInput = ref(null);
 const password = ref('');
 const tsaUrl = ref('');
 const linkDays = ref(7);
+const credentials = ref([]);
+const aiCredentialId = ref('');
+const aiModel = ref('');
+
+// The services whose models read images (the identity check sends the document and the selfie)
+const VISION_PROVIDERS = ['openai', 'gemini', 'anthropic', 'openai_compatible'];
+const visionCredentials = computed(() =>
+  credentials.value.filter(item => VISION_PROVIDERS.includes(item.provider))
+);
+const credentialLabel = credential =>
+  credential.global
+    ? t('KZ_SIGNATURE.AI.GLOBAL_OPTION', { name: credential.name })
+    : credential.name;
+const aiModelPlaceholder = computed(() => {
+  const model = visionCredentials.value.find(
+    item => item.id === Number(aiCredentialId.value)
+  )?.default_model;
+  return model ? t('KZ_SIGNATURE.AI.MODEL_DEFAULT', { model }) : '';
+});
 
 const expiresAt = computed(() =>
   setting.value.certificate_expires_at
@@ -46,6 +66,8 @@ const apply = data => {
   setting.value = data;
   tsaUrl.value = data.tsa_url || '';
   linkDays.value = data.link_days;
+  aiCredentialId.value = data.ai_credential_id || '';
+  aiModel.value = data.ai_model || '';
 };
 
 const errorOf = error =>
@@ -82,6 +104,21 @@ const saveOptions = () =>
 
 const toggle = enabled => save({ enabled });
 
+const saveAi = () =>
+  save({
+    aiCredentialId: aiCredentialId.value,
+    aiModel: aiCredentialId.value ? aiModel.value.trim() : '',
+  });
+
+const loadCredentials = async () => {
+  try {
+    const { data } = await CredentialsAPI.get();
+    credentials.value = data.payload;
+  } catch (error) {
+    credentials.value = [];
+  }
+};
+
 const removalBlocked = computed(() =>
   setting.value.contracts_in_progress
     ? t('KZ_SIGNATURE.REMOVE_BLOCKED', {
@@ -99,7 +136,7 @@ const removeSetting = () => KzSignatureSettingAPI.remove();
 
 onMounted(async () => {
   try {
-    await load();
+    await Promise.all([load(), loadCredentials()]);
   } finally {
     isLoading.value = false;
   }
@@ -248,6 +285,62 @@ onMounted(async () => {
               :model-value="setting.pdf_options"
               :disabled="isSaving"
               @update:model-value="save({ pdfOptions: $event })"
+            />
+          </div>
+        </section>
+
+        <section
+          v-if="setting.configured"
+          class="flex flex-col gap-3 pt-6 border-t border-n-weak"
+        >
+          <span class="flex items-center gap-1 text-heading-3 text-n-slate-12">
+            {{ $t('KZ_SIGNATURE.AI.TITLE') }}
+            <HelpTip
+              :title="$t('KZ_SIGNATURE.AI.TITLE')"
+              :text="$t('KZ_SIGNATURE.AI.HELP')"
+            />
+          </span>
+          <p class="mb-0 text-body-main text-n-slate-11">
+            {{ $t('KZ_SIGNATURE.AI.HINT') }}
+          </p>
+          <p
+            v-if="!visionCredentials.length"
+            class="mb-0 text-label-small text-n-amber-11"
+          >
+            {{ $t('KZ_SIGNATURE.AI.NONE') }}
+          </p>
+          <div
+            v-else
+            class="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto] items-end gap-3"
+          >
+            <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+              {{ $t('KZ_SIGNATURE.AI.CREDENTIAL') }}
+              <select v-model="aiCredentialId" class="!mb-0">
+                <option value="">{{ $t('KZ_SIGNATURE.AI.OFF') }}</option>
+                <option
+                  v-for="credential in visionCredentials"
+                  :key="credential.id"
+                  :value="credential.id"
+                >
+                  {{ credentialLabel(credential) }}
+                </option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+              {{ $t('KZ_SIGNATURE.AI.MODEL') }}
+              <input
+                v-model="aiModel"
+                type="text"
+                class="!mb-0"
+                :disabled="!aiCredentialId"
+                :placeholder="aiModelPlaceholder"
+              />
+            </label>
+            <Button
+              :label="$t('KZ_SIGNATURE.AI.SAVE')"
+              sm
+              :is-loading="isSaving"
+              @click="saveAi"
             />
           </div>
         </section>

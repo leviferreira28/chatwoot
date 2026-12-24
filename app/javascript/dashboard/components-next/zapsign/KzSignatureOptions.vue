@@ -17,14 +17,17 @@ const GROUPS = [
   { key: 'CHECKS', options: ['location'], atLeastOne: false },
   {
     key: 'PHOTOS',
-    options: ['document_photo', 'document_upload', 'selfie'],
+    options: ['document_photo', 'document_upload', 'selfie', 'ai_check'],
     atLeastOne: false,
   },
   { key: 'SIGNATURE', options: ['draw', 'type'], atLeastOne: true },
 ];
 
 // An option that only means something with another one on
-const DEPENDS_ON = { document_upload: 'document_photo' };
+const DEPENDS_ON = {
+  document_upload: 'document_photo',
+  ai_check: 'document_photo',
+};
 
 const isLastOn = (group, option) =>
   group.atLeastOne &&

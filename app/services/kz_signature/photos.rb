@@ -52,6 +52,7 @@ class KzSignature::Photos
     request.update!(document_type: type)
     (DOCUMENT_KINDS - required).each { |kind| request.public_send(kind).purge }
     request.record_event!("document_#{type}", http_request)
+    check_identity_later
   end
 
   # The photos for the report, marked by kzsign (a PDF by its first page): { kind => { image:, at: } }
@@ -73,9 +74,18 @@ class KzSignature::Photos
 
     request.public_send(kind).attach(io: StringIO.new(data), filename: "#{kind}.#{type.split('/').last}", content_type: type)
     request.record_event!("photo_#{kind}", http_request)
+    check_identity_later
   end
 
   private
+
+  # The AI identity check, once all the photos are in (a photo taken again checks again); it
+  # waits a moment so a photo retaken right away is checked only once
+  def check_identity_later
+    return unless complete? && request.settings['ai_check'] && request.document_front.attached?
+
+    KzSignature::IdentityCheckJob.set(wait: KzSignature::IdentityCheck::WAIT).perform_later(request.id)
+  end
 
   def asks_for?(kind)
     required.include?(kind) && (kind == 'selfie' || document_type.present?)
@@ -92,7 +102,7 @@ class KzSignature::Photos
   end
 
   def readable_pdf?(data)
-    KzSignature::Client.new.watermark(data, [])
+    KzSignature::Client.new.page_image(data)
     true
   rescue KzSignature::Client::Error
     false
