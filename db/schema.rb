@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_24_213012) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_24_230605) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -1983,6 +1983,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_24_213012) do
     t.boolean "enabled", default: true, null: false
     t.bigint "ai_credential_id"
     t.string "ai_model"
+    t.integer "refused_photos_days", default: 7, null: false
     t.index ["account_id"], name: "index_kz_signature_settings_on_account_id", unique: true
   end
 

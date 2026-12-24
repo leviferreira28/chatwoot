@@ -34,6 +34,16 @@ class KzSignatureRequest < ApplicationRecord
   validates :status, inclusion: { in: STATUSES }
 
   scope :latest_first, -> { order(created_at: :desc) }
+  # Contracts whose team notes still carry photos the identity check refused
+  scope :with_refused_photos, lambda {
+    where(Arel::Nodes::InfixOperation.new('?', arel_table[:identity_check], Arel::Nodes.build_quoted('refused_notes')))
+  }
+
+  after_update_commit :purge_refused_photos_later, if: :finished_with_refused_photos?
+
+  def finished_with_refused_photos?
+    saved_change_to_status? && %w[pending signing].exclude?(status) && identity_check.key?('refused_notes')
+  end
 
   def open?
     OPEN_STATUSES.include?(status) && expires_at.future?
@@ -87,5 +97,11 @@ class KzSignatureRequest < ApplicationRecord
 
   def access_code?(given)
     ActiveSupport::SecurityUtils.secure_compare(given.to_s.upcase.delete('^A-Z0-9'), access_code.delete('-'))
+  end
+
+  private
+
+  def purge_refused_photos_later
+    KzSignature::RefusedPhotosPurgeJob.perform_later(id)
   end
 end

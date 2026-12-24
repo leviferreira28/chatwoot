@@ -933,7 +933,9 @@
       "MODEL": "Model",
       "MODEL_DEFAULT": "Credential default: {model}",
       "SAVE": "Save",
-      "NONE": "No AI credential that reads images. Add one in Settings › Credentials."
+      "NONE": "No AI credential that reads images. Add one in Settings › Credentials.",
+      "REFUSED_DAYS": "Keep refused photos (days)",
+      "REFUSED_DAYS_HELP": "When the AI refuses the identity, the photos go attached to the private note for the team to check. They are removed from the note when the contract is signed or canceled, or after these days (LGPD). The note stays, saying when the photos were removed."
     }
   }
 }

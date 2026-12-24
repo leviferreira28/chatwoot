@@ -1363,6 +1363,8 @@ pt_BR:
       locked: "🔒 Assinatura bloqueada depois de %{count} tentativas sem confirmar a identidade. Confira com o cliente e, se for o caso, envie um contrato novo."
       approved: "✅ Assinatura liberada por %{name} depois da conferência da equipe (contrato %{contract}). O cliente segue com as fotos já enviadas."
       approve_hint: "As fotos recusadas estão nesta nota. Se a IA errou, use \"Liberar assinatura\" no contrato, na aba Contratos."
+      retention: "Por segurança (LGPD), estas fotos são apagadas da nota quando o contrato for assinado ou cancelado, ou depois de %{days} dias."
+      photos_removed: "🗑️ Fotos apagadas em %{date} (prazo de retenção)."
       unreadable: "A IA não devolveu uma resposta que deu para ler."
       results:
         match: Confere

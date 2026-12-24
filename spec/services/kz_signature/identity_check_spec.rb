@@ -111,7 +111,10 @@ RSpec.describe KzSignature::IdentityCheck do
     expect(request.reload.identity_check).to include('failures' => 1, 'retake' => true)
     expect(KzSignature::Photos.new(request).taken).to be_empty
     expect(KzSignature::IdentityGate.new(request).state).to eq('mismatch')
-    expect(conversation.messages.last.attachments.count).to eq(2)
+    note = conversation.messages.last
+    expect(note.attachments.count).to eq(2)
+    expect(note.content).to include(I18n.t('kz_signature.identity_check.retention', days: 7))
+    expect(request.identity_check['refused_notes']).to eq([note.id])
   end
 
   it 'lets the team approve the identity the AI refused, the customer signing with the photos sent' do

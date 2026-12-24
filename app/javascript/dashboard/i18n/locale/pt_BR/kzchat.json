@@ -933,7 +933,9 @@
       "MODEL": "Modelo",
       "MODEL_DEFAULT": "Padrão da credencial: {model}",
       "SAVE": "Salvar",
-      "NONE": "Nenhuma credencial de IA que lê imagem. Cadastre uma em Configuração › Credenciais."
+      "NONE": "Nenhuma credencial de IA que lê imagem. Cadastre uma em Configuração › Credenciais.",
+      "REFUSED_DAYS": "Guardar fotos recusadas (dias)",
+      "REFUSED_DAYS_HELP": "Quando a IA recusa a identidade, as fotos vão anexadas na nota privada para a equipe conferir. Elas são apagadas da nota quando o contrato for assinado ou cancelado, ou depois destes dias (LGPD). A nota continua, avisando a data em que as fotos foram apagadas."
     }
   }
 }

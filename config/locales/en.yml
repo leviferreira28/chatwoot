@@ -1265,6 +1265,8 @@ en:
       locked: "🔒 Signature blocked after %{count} attempts without confirming the identity. Check with the customer and, if needed, send a new contract."
       approved: "✅ Signature approved by %{name} after the team checked it (contract %{contract}). The customer goes on with the photos already sent."
       approve_hint: "The refused photos are in this note. If the AI got it wrong, use \"Approve signature\" on the contract, in the Contracts tab."
+      retention: "For privacy (LGPD), these photos are removed from the note when the contract is signed or canceled, or after %{days} days."
+      photos_removed: "🗑️ Photos removed on %{date} (retention period)."
       unreadable: "The AI did not send back an answer that could be read."
       results:
         match: Match

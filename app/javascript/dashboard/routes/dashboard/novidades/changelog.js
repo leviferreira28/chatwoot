@@ -12,6 +12,11 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'KZSIGN_REFUSED_PHOTOS_RETENTION',
+    area: 'SERVICE',
+    date: '2026-12-24',
+  },
   { key: 'KZSIGN_AI_APPROVE', area: 'SERVICE', date: '2026-12-24' },
   { key: 'KZSIGN_AI_CONTRACTS', area: 'SERVICE', date: '2026-12-24' },
   { key: 'KZSIGN_AI_BLOCK', area: 'SERVICE', date: '2026-12-24' },

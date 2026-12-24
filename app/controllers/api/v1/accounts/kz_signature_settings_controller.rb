@@ -16,7 +16,7 @@ class Api::V1::Accounts::KzSignatureSettingsController < Api::V1::Accounts::Base
 
   def update
     store_certificate if params[:certificate].present?
-    @setting.assign_attributes(params.permit(:enabled, :tsa_url, :link_days, :ai_credential_id, :ai_model).to_h)
+    @setting.assign_attributes(params.permit(:enabled, :tsa_url, :link_days, :ai_credential_id, :ai_model, :refused_photos_days).to_h)
     @setting.pdf_options = JSON.parse(params[:pdf_options]) if params[:pdf_options].present?
     @setting.save!
     render json: present

@@ -165,3 +165,9 @@ ai_agents_followup_scan_job:
   cron: '*/5 * * * *'
   class: 'AiAgents::FollowupScanJob'
   queue: scheduled_jobs
+
+# KzNet: removes from the team's notes the photos the KzSign identity check refused, past the days set
+kz_signature_refused_photos_purge_job:
+  cron: '40 4 * * *'
+  class: 'KzSignature::RefusedPhotosPurgeJob'
+  queue: scheduled_jobs

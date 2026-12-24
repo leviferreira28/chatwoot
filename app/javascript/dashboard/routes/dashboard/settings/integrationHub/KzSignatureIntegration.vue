@@ -30,6 +30,7 @@ const linkDays = ref(7);
 const credentials = ref([]);
 const aiCredentialId = ref('');
 const aiModel = ref('');
+const refusedPhotosDays = ref(7);
 
 // The services whose models read images (the identity check sends the document and the selfie)
 const VISION_PROVIDERS = ['openai', 'gemini', 'anthropic', 'openai_compatible'];
@@ -68,6 +69,7 @@ const apply = data => {
   linkDays.value = data.link_days;
   aiCredentialId.value = data.ai_credential_id || '';
   aiModel.value = data.ai_model || '';
+  refusedPhotosDays.value = data.refused_photos_days;
 };
 
 const errorOf = error =>
@@ -108,6 +110,7 @@ const saveAi = () =>
   save({
     aiCredentialId: aiCredentialId.value,
     aiModel: aiCredentialId.value ? aiModel.value.trim() : '',
+    refusedPhotosDays: refusedPhotosDays.value,
   });
 
 const loadCredentials = async () => {
@@ -311,7 +314,7 @@ onMounted(async () => {
           </p>
           <div
             v-else
-            class="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto] items-end gap-3"
+            class="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto_auto] items-end gap-3"
           >
             <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
               {{ $t('KZ_SIGNATURE.AI.CREDENTIAL') }}
@@ -334,6 +337,22 @@ onMounted(async () => {
                 class="!mb-0"
                 :disabled="!aiCredentialId"
                 :placeholder="aiModelPlaceholder"
+              />
+            </label>
+            <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
+              <span class="flex items-center gap-1">
+                {{ $t('KZ_SIGNATURE.AI.REFUSED_DAYS') }}
+                <HelpTip
+                  :title="$t('KZ_SIGNATURE.AI.REFUSED_DAYS')"
+                  :text="$t('KZ_SIGNATURE.AI.REFUSED_DAYS_HELP')"
+                />
+              </span>
+              <input
+                v-model.number="refusedPhotosDays"
+                type="number"
+                min="1"
+                max="30"
+                class="!mb-0 md:w-32"
               />
             </label>
             <Button

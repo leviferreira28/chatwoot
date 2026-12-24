@@ -63,6 +63,14 @@ RSpec.describe 'KzChat signature settings API', type: :request do
       expect(response).to have_http_status(:unprocessable_entity)
     end
 
+    it 'keeps for how many days the refused photos stay in the note, from 1 to 30' do
+      patch url, params: { refused_photos_days: 3 }, headers: admin.create_new_auth_token
+      expect(response.parsed_body['refused_photos_days']).to eq(3)
+
+      patch url, params: { refused_photos_days: 31 }, headers: admin.create_new_auth_token
+      expect(response).to have_http_status(:unprocessable_entity)
+    end
+
     it 'stops new sends while off' do
       patch url, params: { enabled: false }, headers: admin.create_new_auth_token
 

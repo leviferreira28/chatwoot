@@ -11,7 +11,7 @@ class KzSignatureSettingAPI extends ApiClient {
     return axios.get(this.url);
   }
 
-  // { certificate (File), password, tsa_url, link_days, enabled, pdf_options, AI credential and model }
+  // { certificate (File), password, tsa_url, link_days, enabled, pdf_options, AI credential and model, days the refused photos are kept }
   save({
     certificate,
     password,
@@ -21,6 +21,7 @@ class KzSignatureSettingAPI extends ApiClient {
     pdfOptions,
     aiCredentialId,
     aiModel,
+    refusedPhotosDays,
   }) {
     const form = new FormData();
     if (certificate) {
@@ -34,6 +35,8 @@ class KzSignatureSettingAPI extends ApiClient {
     if (aiCredentialId !== undefined)
       form.append('ai_credential_id', aiCredentialId);
     if (aiModel !== undefined) form.append('ai_model', aiModel);
+    if (refusedPhotosDays !== undefined)
+      form.append('refused_photos_days', refusedPhotosDays);
     return axios.patch(this.url, form);
   }
 

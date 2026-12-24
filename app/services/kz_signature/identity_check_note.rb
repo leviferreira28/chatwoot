@@ -16,6 +16,7 @@ class KzSignature::IdentityCheckNote
                            file: { io: StringIO.new(photo[:image]), filename: "#{kind}.jpg", content_type: 'image/jpeg' })
     end
     note.save!
+    note
   end
 
   private
@@ -25,7 +26,13 @@ class KzSignature::IdentityCheckNote
                   contract: request.name, signer: request.signer_name, checks: check_lines,
                   result: I18n.t("kz_signature.identity_check.results.#{result['result']}"), reason: result['reason'].presence || '-')
     text = "#{text}\n\n#{I18n.t('kz_signature.identity_check.locked', count: KzSignature::IdentityGate::MAX_FAILURES)}" if result['locked']
-    photos.any? ? "#{text}\n\n#{I18n.t('kz_signature.identity_check.approve_hint')}" : text
+    photos.any? ? "#{text}\n\n#{photos_hint}" : text
+  end
+
+  # How the team approves with the refused photos, and when they are removed
+  def photos_hint
+    days = KzSignatureSetting.for(request.account).refused_photos_days
+    "#{I18n.t('kz_signature.identity_check.approve_hint')}\n#{I18n.t('kz_signature.identity_check.retention', days: days)}"
   end
 
   # One line per check the AI answered: "Rosto (selfie x documento): confere"

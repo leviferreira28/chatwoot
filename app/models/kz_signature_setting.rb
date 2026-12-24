@@ -6,11 +6,14 @@
 class KzSignatureSetting < ApplicationRecord
   include KzAuditable
   kz_audited screen: 'kz_signature', label: ->(_record) { I18n.t('kz_signature.audit_label') },
-             fields: { only: %w[enabled certificate_subject certificate_expires_at tsa_url link_days ai_credential_id ai_model] }
+             fields: { only: %w[enabled certificate_subject certificate_expires_at tsa_url link_days ai_credential_id ai_model
+                                     refused_photos_days] }
 
   # Free public RFC 3161 server, until an ICP-Brasil one is hired
   DEFAULT_TSA_URL = 'http://timestamp.digicert.com'.freeze
   LINK_DAYS = 1..30
+  # For how many days the photos the identity check refused stay in the team's note
+  REFUSED_PHOTOS_DAYS = 1..30
   # An A1 .pfx in base64 is well over the general 20,000-character limit of text columns
   MAX_CERTIFICATE_LENGTH = 100_000
   EXPIRY_WARNING_DAYS = 30
@@ -23,6 +26,7 @@ class KzSignatureSetting < ApplicationRecord
 
   validates :account_id, uniqueness: true
   validates :link_days, inclusion: { in: LINK_DAYS }
+  validates :refused_photos_days, inclusion: { in: REFUSED_PHOTOS_DAYS }
   validate :pdf_options_valid
   validate :ai_credential_available
   validates :certificate, length: { maximum: MAX_CERTIFICATE_LENGTH }
@@ -41,7 +45,7 @@ class KzSignatureSetting < ApplicationRecord
 
   # For the integration screen: the credential (when still available) and the model typed
   def ai_settings
-    { ai_credential_id: ai_credential&.id, ai_model: ai_model }
+    { ai_credential_id: ai_credential&.id, ai_model: ai_model, refused_photos_days: refused_photos_days }
   end
 
   # The model picked, or the credential's default

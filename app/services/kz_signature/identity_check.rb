@@ -36,10 +36,12 @@ class KzSignature::IdentityCheck
 
     I18n.with_locale(request.account.locale) do
       result = check
-      request.update!(identity_check: result.merge('photos' => fingerprint, 'at' => Time.current.iso8601, 'failures' => failures(result)))
+      notes = request.identity_check['refused_notes']
+      request.update!(identity_check: result.merge('photos' => fingerprint, 'at' => Time.current.iso8601, 'failures' => failures(result),
+                                                   'refused_notes' => notes).compact)
       refused = result['result'] == 'mismatch' && gate.required?
-      KzSignature::IdentityCheckNote.new(request, result.merge('locked' => gate.locked?), photos: refused ? refused_photos : {}).perform
-      retake_photos if refused
+      note = KzSignature::IdentityCheckNote.new(request, result.merge('locked' => gate.locked?), photos: refused ? refused_photos : {}).perform
+      retake_photos(note) if refused
     end
   end
 
@@ -53,10 +55,13 @@ class KzSignature::IdentityCheck
   # A mismatch that holds the signature asks for all the photos again, so each attempt is one
   # new set (a document retaken is never compared with the old selfie) and counts once. The
   # refused photos stay with the contract (and go to the team's note) until replaced, so the team
-  # can approve the identity with them.
-  def retake_photos
+  # can approve the identity with them. The note is kept so its photos are removed later
+  # (KzSignature::RefusedPhotosPurge).
+  def retake_photos(note)
     refused = photos.taken.index_with { |kind| request.public_send(kind).blob.id }
-    request.update!(identity_check: request.identity_check.merge('retake' => true, 'refused' => refused))
+    notes = Array(request.identity_check['refused_notes'])
+    notes += [note.id] if note.attachments.any?
+    request.update!(identity_check: request.identity_check.merge('retake' => true, 'refused' => refused, 'refused_notes' => notes.presence).compact)
   end
 
   # The refused photos marked CONFIDENCIAL for the team's note; none when kzsign can't mark them
