@@ -60,15 +60,18 @@ RSpec.describe KzSignature::IdentityCheck do
     expect(conversation.messages.where(private: true)).to be_empty
   end
 
-  it 'reads the CPF written in a contract sent as PDF, as from HubSoft' do
+  it 'reads the CPF and the name written in a contract sent as PDF, as from HubSoft' do
     request.update!(answers: [])
     stub_request(:post, %r{/text\z}).to_return(status: 200, headers: { 'Content-Type' => 'application/json' },
-                                                body: { text: "Nome LEVI\nCPF / CNPJ 01234567890\nRG 9" }.to_json)
+                                                body: { text: "Nome / Razão social MARIA SILVA SANTOS\nCPF / CNPJ 01234567890\nRG 9" }.to_json)
     stub_request(:post, completions).to_return(answer('{"resultado": "confere", "motivo": "Tudo confere."}'))
 
     described_class.new(request).perform
 
-    expect(a_request(:post, completions).with { |http| http.body.include?('CPF no contrato: 01234567890') }).to have_been_made.once
+    sent = a_request(:post, completions).with do |http|
+      http.body.include?('CPF no contrato: 01234567890') && http.body.include?('Nome escrito no contrato: MARIA SILVA SANTOS')
+    end
+    expect(sent).to have_been_made.once
   end
 
   it 'uses the CPF saved on the contact when the contract has none' do

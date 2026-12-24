@@ -20,8 +20,8 @@
         "TEXT": "The private note of the AI identity check now shows each check separately: face (selfie compared with the document photo), name, CPF and document, besides the overall result and the reason."
       },
       "KZSIGN_AI_CPF": {
-        "TITLE": "AI check: CPF from the PDF contract and no warning for a missing CPF",
-        "TEXT": "The KzSign AI identity check now finds the CPF written in the PDF contract itself (as in those from HubSoft, in the client's identification); otherwise it uses the CPF saved on the contact or the conversation. The contract's name may be only part of the document's full name, and a missing CPF alone no longer gives \"Attention\"."
+        "TITLE": "AI check: CPF and name from the PDF contract",
+        "TEXT": "The KzSign AI identity check now reads the CPF and the name written in the PDF contract itself (as in those from HubSoft, in the client's identification) and compares the document with them; without a CPF in the contract, it uses the one saved on the contact or the conversation. The name typed when sending may be only part of the full name, the AI warns when the contract belongs to someone else, and a missing CPF alone no longer gives \"Attention\"."
       },
       "KZSIGN_FASTER_PAGE": {
         "TITLE": "Signing page opens faster",

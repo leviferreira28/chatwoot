@@ -11,6 +11,9 @@ class KzSignature::IdentityCheck
   ANSWERS = { 'confere' => 'match', 'atencao' => 'attention', 'nao_confere' => 'mismatch' }.freeze
   # Each check the AI answers, as the note lists it (face, name, CPF, document)
   CHECKS = { 'face' => 'rosto', 'name' => 'nome', 'cpf' => 'cpf', 'document' => 'documento' }.freeze
+  # Where a contract writes the client's name (HubSoft's terms: "Nome / Razão social", "Nome do CLIENTE")
+  NAME_LABEL = %r{^\s*(?:nome\s*/\s*raz[ãa]o\s+social|nome\s+do\s+cliente|nome\s+completo)\s*:?\s+(\S.{2,119})$}i
+  CPF_PATTERN = %r{CPF\D{0,30}(\d{2}\.?\d{3}\.?\d{3}/?\d{4}-?\d{2}|\d{3}\.?\d{3}\.?\d{3}-?\d{2})(?!\d)}
   SYSTEM = <<~PROMPT.freeze
     Você confere a identidade de quem assina um contrato, olhando as imagens enviadas por ele.
     Responda só com um JSON, sem nenhum texto fora dele, neste formato:
@@ -19,8 +22,9 @@ class KzSignature::IdentityCheck
      "resultado": "confere|atencao|nao_confere", "motivo": "uma frase curta em português"}
     Regras:
     - rosto: a pessoa da selfie é a mesma da foto do documento.
-    - nome e cpf: comparados com os dados do contrato; diferenças só de acento, maiúsculas ou abreviação não contam,
-      e o nome do contrato pode ser só parte do nome completo do documento (ex.: sem o último sobrenome).
+    - nome e cpf: comparados com os dados do contrato; diferenças só de acento, maiúsculas ou abreviação não contam.
+      O nome do signatário (digitado no envio) pode ser só parte do nome completo; quando houver o nome escrito no
+      contrato, compare o documento principalmente com ele, e aponte se o nome escrito no contrato for de outra pessoa.
     - Sem CPF informado, use "sem_cpf": a falta do CPF não é motivo de "atencao" nem aparece no motivo.
     - documento suspeito: foto de tela, montagem, recorte, documento de outra pessoa ou imagem que não é documento.
     - resultado "confere" só quando tudo o que deu para conferir bate e o documento parece original;
@@ -71,7 +75,8 @@ class KzSignature::IdentityCheck
   end
 
   def prompt
-    lines = ["Nome no contrato: #{request.signer_name}"]
+    lines = ["Nome do signatário (informado no envio): #{request.signer_name}"]
+    lines << "Nome escrito no contrato: #{written_name}" if written_name.present?
     lines << "CPF no contrato: #{cpf}" if cpf.present?
     lines << "Documento informado: #{request.document_type.presence || 'não informado'}"
     lines << "Imagens, nesta ordem: #{images.pluck(:label).join(', ')}."
@@ -87,10 +92,19 @@ class KzSignature::IdentityCheck
 
   # The first CPF or CNPJ after a "CPF" label in the contract's first pages
   def written_cpf
-    text = KzSignature::Client.new.page_text(request.original_pdf.download)
-    text[%r{CPF\D{0,30}(\d{2}\.?\d{3}\.?\d{3}/?\d{4}-?\d{2}|\d{3}\.?\d{3}\.?\d{3}-?\d{2})(?!\d)}, 1]
+    contract_text[CPF_PATTERN, 1]
+  end
+
+  # The client's name written in the contract's first pages, when it has one of the labels
+  def written_name
+    @written_name ||= contract_text[NAME_LABEL, 1].to_s.strip
+  end
+
+  # The text of the contract's first pages (read once by kzsign); empty when it can't be read
+  def contract_text
+    @contract_text ||= KzSignature::Client.new.page_text(request.original_pdf.download)
   rescue KzSignature::Client::Error
-    nil
+    @contract_text = ''
   end
 
   def contract_cpf
