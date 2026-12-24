@@ -9,6 +9,7 @@ RSpec.describe KzSignature::IdentityCheck do
                                        options: { 'whatsapp_code' => true, 'document_photo' => true, 'selfie' => true, 'ai_check' => true })
   end
   let(:completions) { 'https://api.openai.com/v1/chat/completions' }
+  let(:json_headers) { { 'Content-Type' => 'application/json' } }
 
   def answer(json)
     { status: 200, headers: { 'Content-Type' => 'application/json' }, body: { choices: [{ message: { content: json } }] }.to_json }
@@ -18,6 +19,7 @@ RSpec.describe KzSignature::IdentityCheck do
     ready_kz_signature(account).update!(ai_credential_id: credential.id)
     request.document_front.attach(io: StringIO.new("\xFF\xD8\xFF cnh".b), filename: 'f.jpeg', content_type: 'image/jpeg')
     request.selfie.attach(io: StringIO.new("\xFF\xD8\xFF selfie".b), filename: 's.jpeg', content_type: 'image/jpeg')
+    stub_request(:post, %r{/text\z}).to_return(status: 200, headers: json_headers, body: { text: '' }.to_json)
   end
 
   it 'sends the document, the selfie and the contract data, keeps the result and warns the team in a private note' do
@@ -62,8 +64,8 @@ RSpec.describe KzSignature::IdentityCheck do
 
   it 'reads the CPF and the name written in a contract sent as PDF, as from HubSoft' do
     request.update!(answers: [])
-    stub_request(:post, %r{/text\z}).to_return(status: 200, headers: { 'Content-Type' => 'application/json' },
-                                                body: { text: "Nome / Razão social MARIA SILVA SANTOS\nCPF / CNPJ 01234567890\nRG 9" }.to_json)
+    text = "Representante CPF 99988877766\nNome / Razão social MARIA SILVA SANTOS\nCPF / CNPJ 01234567890\nRG 9"
+    stub_request(:post, %r{/text\z}).to_return(status: 200, headers: json_headers, body: { text: text }.to_json)
     stub_request(:post, completions).to_return(answer('{"resultado": "confere", "motivo": "Tudo confere."}'))
 
     described_class.new(request).perform
@@ -76,8 +78,7 @@ RSpec.describe KzSignature::IdentityCheck do
 
   it 'uses the CPF saved on the contact when the contract has none' do
     request.update!(answers: [])
-    stub_request(:post, %r{/text\z}).to_return(status: 200, headers: { 'Content-Type' => 'application/json' },
-                                                body: { text: 'Contrato sem documento' }.to_json)
+    stub_request(:post, %r{/text\z}).to_return(status: 200, headers: json_headers, body: { text: 'Contrato sem documento' }.to_json)
     request.contact.update!(custom_attributes: { 'cpf_cnpj' => '987.654.321-00' })
     stub_request(:post, completions).to_return(answer('{"resultado": "confere", "motivo": "Tudo confere."}'))
 

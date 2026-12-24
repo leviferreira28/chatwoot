@@ -11,8 +11,10 @@ class KzSignature::IdentityCheck
   ANSWERS = { 'confere' => 'match', 'atencao' => 'attention', 'nao_confere' => 'mismatch' }.freeze
   # Each check the AI answers, as the note lists it (face, name, CPF, document)
   CHECKS = { 'face' => 'rosto', 'name' => 'nome', 'cpf' => 'cpf', 'document' => 'documento' }.freeze
-  # Where a contract writes the client's name (HubSoft's terms: "Nome / Razão social", "Nome do CLIENTE")
-  NAME_LABEL = %r{^\s*(?:nome\s*/\s*raz[ãa]o\s+social|nome\s+do\s+cliente|nome\s+completo)\s*:?\s+(\S.{2,119})$}i
+  # The client's name in a contract (HubSoft's terms: "Nome / Razão social", "Nome do CLIENTE"): letters
+  # only, on the label's line, up to the line's end or a "CPF" written beside it
+  NAME_LABEL = %r{^[^\S\n]*(?:nome\s*/\s*raz[ãa]o\s+social|nome\s+do\s+cliente|nome\s+completo)[^\S\n]*:?[^\S\n]*
+                 (\p{L}[\p{L}\ '.-]{2,119}?)(?=[^\S\n]*CPF\b|[^\S\n]*$)}ix
   CPF_PATTERN = %r{CPF\D{0,30}(\d{2}\.?\d{3}\.?\d{3}/?\d{4}-?\d{2}|\d{3}\.?\d{3}\.?\d{3}-?\d{2})(?!\d)}
   SYSTEM = <<~PROMPT.freeze
     Você confere a identidade de quem assina um contrato, olhando as imagens enviadas por ele.
@@ -90,14 +92,21 @@ class KzSignature::IdentityCheck
     @cpf ||= contract_cpf.presence || written_cpf.presence || saved_cpf.to_s
   end
 
-  # The first CPF or CNPJ after a "CPF" label in the contract's first pages
+  # The client's CPF or CNPJ written in the contract: the first one after the client's name, so a
+  # representative's or a company's CPF written before it is not taken. None without the name.
   def written_cpf
-    contract_text[CPF_PATTERN, 1]
+    client_data&.post_match.to_s[CPF_PATTERN, 1]
   end
 
   # The client's name written in the contract's first pages, when it has one of the labels
   def written_name
-    @written_name ||= contract_text[NAME_LABEL, 1].to_s.strip
+    client_data.to_a[1].to_s.strip
+  end
+
+  def client_data
+    return @client_data if defined?(@client_data)
+
+    @client_data = contract_text.match(NAME_LABEL)
   end
 
   # The text of the contract's first pages (read once by kzsign); empty when it can't be read
