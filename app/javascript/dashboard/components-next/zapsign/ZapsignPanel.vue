@@ -10,6 +10,7 @@ import {
   isKzSignatureEnabled,
   isZapsignEnabled,
 } from 'dashboard/composables/useConversationSideTabs';
+import KzSignaturesAPI from 'dashboard/api/kzSignatures';
 import { CONTRACT_PROVIDERS, KZCHAT, ZAPSIGN } from './contractProviders';
 
 // "Contratos" of the conversation's contact: where each one stands, sending a new one with
@@ -49,6 +50,8 @@ const isSending = ref(false);
 const mode = ref('model');
 const pdfFile = ref(null);
 const pdfName = ref('');
+// The signer's name read from the PDF (the agent only checks it); typing replaces it
+const signerFromPdf = ref(false);
 const cancelDialogRef = ref(null);
 const canceling = ref(null);
 const cancelReason = ref('');
@@ -112,6 +115,7 @@ const resetForm = () => {
   pdfFile.value = null;
   pdfName.value = '';
   signerName.value = contactSigner.value;
+  signerFromPdf.value = false;
 };
 
 const openSend = () => {
@@ -140,6 +144,20 @@ const loadTemplate = async key => {
   }
 };
 
+// The client's name written in the PDF (HubSoft's terms), in place of the contact's name;
+// a PDF without it, or an account without KzSign, keeps the name as it was
+const fillSignerFromPdf = async file => {
+  signerFromPdf.value = false;
+  try {
+    const { data } = await KzSignaturesAPI.pdfSigner(file);
+    if (!data.name || pdfFile.value !== file) return;
+    signerName.value = data.name;
+    signerFromPdf.value = true;
+  } catch (error) {
+    // the name stays as it was
+  }
+};
+
 const pickPdf = event => {
   const [file] = event.target.files;
   if (!file) return;
@@ -150,6 +168,7 @@ const pickPdf = event => {
   }
   pdfFile.value = file;
   pdfName.value ||= file.name.replace(/\.pdf$/i, '');
+  fillSignerFromPdf(file);
 };
 
 const sendPdf = () =>
@@ -399,7 +418,19 @@ watch(
           </label>
           <label class="flex flex-col gap-1 text-label-small text-n-slate-11">
             {{ $t('ZAPSIGN.SIGNER') }}
-            <input v-model="signerName" type="text" class="!mb-0" />
+            <input
+              v-model="signerName"
+              type="text"
+              class="!mb-0"
+              @input="signerFromPdf = false"
+            />
+            <span
+              v-if="signerFromPdf"
+              class="flex items-center gap-1 text-n-teal-11"
+            >
+              <span class="i-lucide-file-check size-3.5" />
+              {{ $t('ZAPSIGN.SIGNER_FROM_PDF') }}
+            </span>
           </label>
         </template>
 

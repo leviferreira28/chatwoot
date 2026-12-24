@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KZSIGN_SIGNER_FROM_PDF": {
+        "TITLE": "Signer name read from the PDF",
+        "TEXT": "When sending a PDF contract from the Contracts tab, the \"Signer name\" field is now filled with the name written in the PDF itself (like the \"Nome / Razão social\" of HubSoft's terms) instead of the WhatsApp contact name. The agent just checks it; when the PDF has no name, the contact's stays, as before."
+      },
       "KZSIGN_AI_NOTE_DETAILS": {
         "TITLE": "More detailed AI check note",
         "TEXT": "The private note of the AI identity check now shows each check separately: face (selfie compared with the document photo), name, CPF and document, besides the overall result and the reason."

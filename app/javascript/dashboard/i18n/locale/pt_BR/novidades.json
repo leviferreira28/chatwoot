@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZSIGN_SIGNER_FROM_PDF": {
+        "TITLE": "Nome do signatário lido do PDF",
+        "TEXT": "Ao enviar um contrato em PDF pela aba Contratos, o campo \"Nome do signatário\" agora é preenchido com o nome escrito no próprio PDF (como o \"Nome / Razão social\" dos termos do HubSoft), no lugar do nome do contato do WhatsApp. O atendente só confere; se o PDF não tiver o nome, fica o do contato, como antes."
+      },
       "KZSIGN_AI_NOTE_DETAILS": {
         "TITLE": "Nota da verificação por IA mais detalhada",
         "TEXT": "A nota privada da verificação de identidade por IA agora mostra o resultado de cada conferência separada: rosto (selfie comparada com a foto do documento), nome, CPF e documento, além do resultado geral e do motivo."

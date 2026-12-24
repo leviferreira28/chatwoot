@@ -45,6 +45,14 @@ class Api::V1::Accounts::KzSignaturesController < Api::V1::Accounts::BaseControl
     render json: { error: e.message }, status: :unprocessable_entity
   end
 
+  # The client's name written in a PDF the agent is about to send, to fill the signer's name
+  # (empty when the PDF has none)
+  def pdf_signer
+    return render json: { error: I18n.t('zapsign.errors.pdf') }, status: :unprocessable_entity unless valid_pdf?
+
+    render json: { name: KzSignature::ContractText.new(params[:file].read).name }
+  end
+
   def cancel
     contract = Current.account.kz_signature_requests.find(params[:id])
     authorize(contract.conversation, :show?)

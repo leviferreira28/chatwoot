@@ -50,6 +50,17 @@ RSpec.describe 'KzChat signatures API', type: :request do
     expect(account.kz_signature_requests.last.sent_by).to eq(agent.available_name)
   end
 
+  it 'reads the client name written in a PDF about to be sent, for the signer field' do
+    ready_kz_signature(account)
+    text = { text: "Nome / Razão social MARIA SILVA SANTOS\nCPF / CNPJ 0" }.to_json
+    stub_request(:post, %r{/text\z}).to_return(status: 200, headers: { 'Content-Type' => 'application/json' }, body: text)
+    pdf = Rack::Test::UploadedFile.new(StringIO.new('%PDF-1.7 termo'), 'application/pdf', original_filename: 'termo.pdf')
+
+    post "#{url}/pdf_signer", params: { file: pdf }, headers: agent.create_new_auth_token
+
+    expect(response.parsed_body).to eq('name' => 'MARIA SILVA SANTOS')
+  end
+
   describe 'canceling a contract' do
     let(:admin) { create(:user, account: account, role: :administrator) }
     let(:other_agent) { create(:user, account: account, role: :agent) }

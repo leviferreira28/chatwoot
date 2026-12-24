@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'KZSIGN_SIGNER_FROM_PDF', area: 'SERVICE', date: '2026-12-24' },
   { key: 'KZSIGN_AI_NOTE_DETAILS', area: 'SERVICE', date: '2026-12-24' },
   { key: 'KZSIGN_AI_CPF', area: 'SERVICE', date: '2026-12-24', kind: 'fix' },
   {

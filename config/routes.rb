@@ -273,6 +273,7 @@ Rails.application.routes.draw do
               get :status
               get :templates
               get 'templates/:id', action: :template, as: :template
+              post :pdf_signer
             end
             member do
               post :cancel

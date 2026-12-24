@@ -39,6 +39,13 @@ class KzSignaturesAPI extends ApiClient {
     return axios.post(this.url, form);
   }
 
+  // The client's name written in a PDF about to be sent ({ name }, empty when it has none)
+  pdfSigner(file) {
+    const form = new FormData();
+    form.append('file', file);
+    return axios.post(`${this.url}/pdf_signer`, form);
+  }
+
   cancel(id, { reason, notifyCustomer }) {
     return axios.post(`${this.url}/${id}/cancel`, {
       reason,

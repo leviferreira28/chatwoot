@@ -846,7 +846,8 @@
       "NOTIFY": "Avisar o cliente no WhatsApp",
       "CONFIRM": "Cancelar contrato",
       "DONE": "Contrato cancelado"
-    }
+    },
+    "SIGNER_FROM_PDF": "Nome lido do PDF. Confira antes de enviar."
   },
   "KZ_SIGNATURE": {
     "TITLE": "KzSign",

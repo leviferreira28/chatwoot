@@ -846,7 +846,8 @@
       "NOTIFY": "Tell the customer on WhatsApp",
       "CONFIRM": "Cancel contract",
       "DONE": "Contract canceled"
-    }
+    },
+    "SIGNER_FROM_PDF": "Name read from the PDF. Check it before sending."
   },
   "KZ_SIGNATURE": {
     "TITLE": "KzSign",

@@ -11,11 +11,6 @@ class KzSignature::IdentityCheck
   ANSWERS = { 'confere' => 'match', 'atencao' => 'attention', 'nao_confere' => 'mismatch' }.freeze
   # Each check the AI answers, as the note lists it (face, name, CPF, document)
   CHECKS = { 'face' => 'rosto', 'name' => 'nome', 'cpf' => 'cpf', 'document' => 'documento' }.freeze
-  # The client's name in a contract (HubSoft's terms: "Nome / Razão social", "Nome do CLIENTE"): letters
-  # only, on the label's line, up to the line's end or a "CPF" written beside it
-  NAME_LABEL = %r{^[^\S\n]*(?:nome\s*/\s*raz[ãa]o\s+social|nome\s+do\s+cliente|nome\s+completo)[^\S\n]*:?[^\S\n]*
-                 (\p{L}[\p{L}\ '.-]{2,119}?)(?=[^\S\n]*CPF\b|[^\S\n]*$)}ix
-  CPF_PATTERN = %r{CPF\D{0,30}(\d{2}\.?\d{3}\.?\d{3}/?\d{4}-?\d{2}|\d{3}\.?\d{3}\.?\d{3}-?\d{2})(?!\d)}
   SYSTEM = <<~PROMPT.freeze
     Você confere a identidade de quem assina um contrato, olhando as imagens enviadas por ele.
     Responda só com um JSON, sem nenhum texto fora dele, neste formato:
@@ -92,32 +87,17 @@ class KzSignature::IdentityCheck
     @cpf ||= contract_cpf.presence || written_cpf.presence || saved_cpf.to_s
   end
 
-  # The client's CPF or CNPJ written in the contract: the first one after the client's name, so a
-  # representative's or a company's CPF written before it is not taken. None without the name.
   def written_cpf
-    client_data&.post_match.to_s[CPF_PATTERN, 1]
+    contract_text.cpf
   end
 
-  # The client's name written in the contract's first pages, when it has one of the labels
   def written_name
-    client_data.to_a[1].to_s.strip
+    contract_text.name
   end
 
-  def client_data
-    return @client_data if defined?(@client_data)
-
-    @client_data = contract_text.match(NAME_LABEL)
-  end
-
-  # The text of the contract's first pages (read once by kzsign); empty when it can't be read
+  # The client's name and CPF written in the contract PDF, read once
   def contract_text
-    @contract_text ||= KzSignature::Client.new.page_text(request.original_pdf.download)
-  rescue KzSignature::Client::Error
-    @contract_text = ''
-  end
-
-  def contract_cpf
-    Array(request.answers).find { |answer| answer['variable'].to_s.downcase.include?('cpf') }&.dig('value').to_s
+    @contract_text ||= KzSignature::ContractText.new(request.original_pdf.download)
   end
 
   def saved_cpf
