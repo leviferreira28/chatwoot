@@ -13,6 +13,12 @@ export const CHANGELOG_AREAS = [
 
 export const CHANGELOG = [
   {
+    key: 'KZ_SIGNATURE_PAGE_FIX',
+    area: 'SERVICE',
+    date: '2026-12-24',
+    kind: 'fix',
+  },
+  {
     key: 'CONTRACT_LOG_PRIVACY',
     area: 'SERVICE',
     date: '2026-12-23',

@@ -44,7 +44,9 @@ const canSign = computed(
 );
 const expiresAt = computed(() =>
   contract.value
-    ? new Date(contract.value.expires_at).toLocaleString(locale.value)
+    ? new Date(contract.value.expires_at).toLocaleString(
+        locale.value.replace('_', '-')
+      )
     : ''
 );
 

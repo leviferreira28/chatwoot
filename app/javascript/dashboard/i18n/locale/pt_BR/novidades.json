@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZ_SIGNATURE_PAGE_FIX": {
+        "TITLE": "Tela da Assinatura KzChat em branco",
+        "TEXT": "A tela Configuração › Integração › Assinatura KzChat ficava em branco depois de salvar o certificado, ao mostrar a validade dele. A página de assinatura do cliente tinha o mesmo problema na data de validade do link. As duas foram corrigidas."
+      },
       "CONTRACT_LOG_PRIVACY": {
         "TITLE": "Dados de quem assina fora dos logs",
         "TEXT": "Os avisos da ZapSign não gravam mais nos logs do servidor o nome, o e-mail, o IP e a localização de quem assinou, nem os links do contrato e da assinatura. O mesmo vale para a assinatura, o código e a localização enviados pela página da Assinatura KzChat."

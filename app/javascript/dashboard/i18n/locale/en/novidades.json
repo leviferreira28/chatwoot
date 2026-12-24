@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KZ_SIGNATURE_PAGE_FIX": {
+        "TITLE": "Blank KzChat Signature screen",
+        "TEXT": "The Setup › Integration › KzChat Signature screen went blank after saving the certificate, when showing its validity. The customer signing page had the same problem with the link expiry date. Both were fixed."
+      },
       "CONTRACT_LOG_PRIVACY": {
         "TITLE": "Signer data kept out of the logs",
         "TEXT": "ZapSign notices no longer write to the server logs the signer name, e-mail, IP and location, nor the contract and signature links. The same goes for the signature, code and location sent from the KzChat Signature page."

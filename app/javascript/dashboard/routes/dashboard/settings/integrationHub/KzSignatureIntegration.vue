@@ -26,7 +26,8 @@ const linkDays = ref(7);
 const expiresAt = computed(() =>
   setting.value.certificate_expires_at
     ? new Date(setting.value.certificate_expires_at).toLocaleDateString(
-        locale.value
+        // The app's locales use "_" (pt_BR); the browser takes BCP 47 (pt-BR)
+        locale.value.replace('_', '-')
       )
     : ''
 );
