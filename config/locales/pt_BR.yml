@@ -1353,7 +1353,7 @@ pt_BR:
     errors:
       photos: "Envie as fotos pedidas antes de assinar."
       photo_kind: "Este contrato não pede essa foto."
-      photo_file: "O arquivo precisa ser foto (JPG ou PNG) ou, no documento, PDF, de até 8 MB. Tire outra foto ou escolha outro arquivo."
+      photo_file: "O arquivo precisa ser foto (JPG ou PNG) ou, no documento, PDF sem senha, de até 8 MB. Tire outra foto ou escolha outro arquivo."
       document_type: "Escolha um dos documentos da lista."
       disabled: "A KzSign está desativada em Configuração › Integração › KzSign."
       remove_waiting: "Há %{count} contrato(s) aguardando assinatura ou sendo lacrado(s). A KzSign só pode ser removida depois que eles forem assinados ou cancelados (aba Contratos da conversa)."

@@ -63,19 +63,40 @@ class KzSignature::Photos
     end
   end
 
-  # file: the uploaded photo, or the document's PDF
+  # file: the uploaded photo, or the document's PDF (checked by kzsign, which must be able to open it)
   def store!(kind, file, http_request)
-    raise Error, I18n.t('kz_signature.errors.photo_kind') unless required.include?(kind) && (kind == 'selfie' || document_type)
+    raise Error, I18n.t('kz_signature.errors.photo_kind') unless asks_for?(kind)
 
     data = file.respond_to?(:read) ? file.read : ''
-    type = accepted(kind).find { |_type, start| data.start_with?(start) }&.first
-    raise Error, I18n.t('kz_signature.errors.photo_file') if type.nil? || data.bytesize > MAX_BYTES
+    type = file_type(kind, data)
+    raise Error, I18n.t('kz_signature.errors.photo_file') unless type
 
     request.public_send(kind).attach(io: StringIO.new(data), filename: "#{kind}.#{type.split('/').last}", content_type: type)
     request.record_event!("photo_#{kind}", http_request)
   end
 
   private
+
+  def asks_for?(kind)
+    required.include?(kind) && (kind == 'selfie' || document_type.present?)
+  end
+
+  # The file's type when it is one this photo takes, or nil (a PDF with a password or broken is refused)
+  def file_type(kind, data)
+    return if data.bytesize > MAX_BYTES
+
+    type = accepted(kind).find { |_type, start| data.start_with?(start) }&.first
+    return type unless type == 'application/pdf'
+
+    readable_pdf?(data) ? type : nil
+  end
+
+  def readable_pdf?(data)
+    KzSignature::Client.new.watermark(data, [])
+    true
+  rescue KzSignature::Client::Error
+    false
+  end
 
   def accepted(kind)
     DOCUMENT_KINDS.include?(kind) && request.settings['document_upload'] ? SIGNATURES.merge(PDF) : SIGNATURES

@@ -24,6 +24,8 @@ RSpec.describe KzSignature::Photos do
   end
 
   it 'takes the document as a PDF only when the model allows files from the phone' do
+    allow(KzSignature::Client).to receive(:new).and_return(client)
+    allow(client).to receive(:watermark).and_return('page')
     pdf = StringIO.new('%PDF-1.7 cnh digital')
     request.update!(document_type: 'digital', options: request.options.merge('document_upload' => false))
     expect { described_class.new(request).store!('document_front', pdf, nil) }.to raise_error(described_class::Error)
@@ -32,6 +34,16 @@ RSpec.describe KzSignature::Photos do
     described_class.new(request).store!('document_front', StringIO.new('%PDF-1.7 cnh digital'), nil)
     expect(request.document_front.content_type).to eq('application/pdf')
     expect { described_class.new(request).store!('selfie', StringIO.new('%PDF-1.7'), nil) }.to raise_error(described_class::Error)
+  end
+
+  it 'refuses a PDF that kzsign cannot open, such as one with a password' do
+    allow(KzSignature::Client).to receive(:new).and_return(client)
+    allow(client).to receive(:watermark).and_raise(KzSignature::Client::Error, 'kzsign: 422')
+    request.update!(document_type: 'digital')
+
+    expect { described_class.new(request).store!('document_front', StringIO.new('%PDF-1.7 senha'), nil) }
+      .to raise_error(described_class::Error, I18n.t('kz_signature.errors.photo_file'))
+    expect(request.reload.document_front).not_to be_attached
   end
 
   it 'marks the photos sent with CONFIDENCIAL and when each one was sent' do
