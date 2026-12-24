@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZSIGN_FOOTER": {
+        "TITLE": "Rodapé da KzSign em todas as páginas",
+        "TEXT": "O PDF assinado pela KzSign agora traz, no rodapé de todas as páginas (contrato e relatório), uma linha discreta com o protocolo, o código de acesso para conferir no validar.iti.gov.br e a base legal da assinatura eletrônica, como na ZapSign."
+      },
       "KZSIGN_ATTACHMENTS": {
         "TITLE": "Fotos marcadas como CONFIDENCIAL e integridade no relatório",
         "TEXT": "No Relatório de Assinaturas da KzSign, a foto do documento e a selfie agora aparecem maiores, numa seção Anexos, marcadas com CONFIDENCIAL e a data e hora em que foram enviadas, como na ZapSign. O relatório termina com o bloco Integridade certificada ICP-Brasil, que explica a validade legal e como conferir o documento."

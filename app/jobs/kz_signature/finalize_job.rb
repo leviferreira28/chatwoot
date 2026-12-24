@@ -31,11 +31,15 @@ class KzSignature::FinalizeJob < ApplicationJob
     setting = KzSignatureSetting.for(request.account)
     { pdf: request.original_pdf.blob.open(&:read), setting: setting, timestamp: timestamp,
       report: { audit_html: audit_html(request, setting, timestamp), qr_url: request.verify_url,
-                note: note(request), reason: I18n.t('kz_signature.seal_reason', name: request.signer_name) } }
+                note: note(request), footer: footer(request), reason: I18n.t('kz_signature.seal_reason', name: request.signer_name) } }
   end
 
   def audit_html(request, setting, timestamp)
     KzSignature::AuditPage.new(request, setting, timestamp: timestamp, photos: KzSignature::Photos.new(request).marked).html
+  end
+
+  def footer(request)
+    I18n.t('kz_signature.footer', protocol: "KZS-#{request.id}", code: request.access_code)
   end
 
   def note(request)

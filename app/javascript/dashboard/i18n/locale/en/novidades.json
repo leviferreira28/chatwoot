@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "KZSIGN_FOOTER": {
+        "TITLE": "KzSign footer on every page",
+        "TEXT": "The PDF signed with KzSign now has, at the foot of every page (contract and report), a discreet line with the protocol, the access code to check it at validar.iti.gov.br and the legal basis of the electronic signature, like ZapSign."
+      },
       "KZSIGN_ATTACHMENTS": {
         "TITLE": "Photos marked CONFIDENTIAL and integrity in the report",
         "TEXT": "In the KzSign Signatures Report, the document photo and selfie now show larger, in an Attachments section, marked CONFIDENTIAL with the date and time they were sent, like ZapSign. The report ends with the ICP-Brasil certified integrity block, which explains the legal validity and how to check the document."

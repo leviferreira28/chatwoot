@@ -7,7 +7,7 @@ POST /variables   { docx }                      -> { variables }
 POST /render      { docx, values }              -> { pdf, pages }
 POST /certificate { pkcs12, password }          -> { subject, issuer, serial, not_before, not_after }
 POST /watermark   { image, lines }              -> { image }  (a verification photo marked)
-POST /finalize    { pdf, audit_html, qr_url, note, pkcs12, password, tsa_url, reason, location }
+POST /finalize    { pdf, audit_html, qr_url, note, footer, pkcs12, password, tsa_url, reason, location }
                                                 -> { pdf, sha256, pages }
 The report's HTML names its pictures kzsign:logo and kzsign:qr (the QR Code of qr_url).
 """
@@ -69,7 +69,7 @@ def handle_finalize(payload):
         raise RequestError('audit_html is required')
     contract = documents.add_note(contract, str(payload.get('note') or ''))
     report = documents.report_pdf(audit_html, str(payload.get('qr_url') or ''))
-    joined = documents.join(contract, report)
+    joined = documents.add_footer(documents.join(contract, report), str(payload.get('footer') or ''))
     sealed = documents.seal(joined, decode(payload, 'pkcs12'), str(payload.get('password') or ''),
                             str(payload.get('tsa_url') or ''), str(payload.get('reason') or ''),
                             str(payload.get('location') or ''))

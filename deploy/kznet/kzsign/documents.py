@@ -1,7 +1,7 @@
 """PDF work of the signatures: a .docx or an HTML page turned into PDF by LibreOffice, the
 signatures report joined after the contract (with the KzSign logo and the QR Code of the ITI
-validator), a small note of the signature at the end of the contract when there is room, and
-the result sealed with the company's A1 certificate (PAdES B-T: CMS signature plus an
+validator), a small note of the signature at the end of the contract when there is room, a
+footer line on every page, and the result sealed with the company's A1 certificate (PAdES B-T: CMS signature plus an
 RFC 3161 timestamp, which Adobe validates)."""
 import base64
 import hashlib
@@ -25,6 +25,7 @@ from pyhanko.pdf_utils.reader import PdfFileReader
 from pyhanko.sign import fields, signers
 from pyhanko.sign.timestamps.requests_client import HTTPTimeStamper
 from pypdf import PdfReader, PdfWriter
+from pypdf.generic import ArrayObject, DecodedStreamObject, DictionaryObject, NameObject
 
 CONVERT_TIMEOUT_SECONDS = 120
 TIMESTAMP_TIMEOUT_SECONDS = 20
@@ -118,6 +119,40 @@ def add_note(pdf: bytes, note: str) -> bytes:
     return output.getvalue()
 
 
+FOOTER_X = 40
+FOOTER_Y = 14
+FOOTER_SIZE = 6.5
+FOOTER_FONT = '/KzSignFooter'
+
+
+def add_footer(pdf: bytes, footer: str) -> bytes:
+    """One small grey line at the foot of every page (the signature platform, the protocol and
+    the law), drawn straight into each page in Helvetica."""
+    if not footer:
+        return pdf
+    reader = PdfReader(io.BytesIO(pdf))
+    writer = PdfWriter(clone_from=reader)
+    font = writer._add_object(DictionaryObject({
+        NameObject('/Type'): NameObject('/Font'), NameObject('/Subtype'): NameObject('/Type1'),
+        NameObject('/BaseFont'): NameObject('/Helvetica'), NameObject('/Encoding'): NameObject('/WinAnsiEncoding'),
+    }))
+    text = _pdf_string(footer)
+    for page in writer.pages:
+        if '/Resources' not in page:
+            page[NameObject('/Resources')] = DictionaryObject()
+        resources = page['/Resources'].get_object()
+        if '/Font' not in resources:
+            resources[NameObject('/Font')] = DictionaryObject()
+        resources['/Font'].get_object()[NameObject(FOOTER_FONT)] = font
+        box = page.mediabox
+        line = (f'q 0.45 g BT {FOOTER_FONT} {FOOTER_SIZE} Tf {float(box.left) + FOOTER_X} '
+                f'{float(box.bottom) + FOOTER_Y} Td ({text}) Tj ET Q').encode('latin-1')
+        _append_content(writer, page, line)
+    output = io.BytesIO()
+    writer.write(output)
+    return output.getvalue()
+
+
 def join(first: bytes, second: bytes) -> bytes:
     writer = PdfWriter()
     for part in (first, second):
@@ -173,6 +208,26 @@ def seal(pdf: bytes, pkcs12_data: bytes, password: str, tsa_url: str = '', reaso
     except Exception as error:  # pyHanko raises several kinds (timestamp server, PDF structure)
         raise DocumentError(f'sealing failed: {type(error).__name__}: {str(error)[:200]}') from error
     return output.getvalue()
+
+
+def _append_content(writer, page, content: bytes):
+    """Draws content over the page, after its own, with the page's drawing state saved and
+    restored around it (so a page that leaves the coordinates changed can't move the footer)."""
+    def stream(data):
+        item = DecodedStreamObject()
+        item.set_data(data)
+        return writer._add_object(item)
+
+    existing = page.get('/Contents')
+    existing = existing.get_object() if existing is not None else None
+    parts = list(existing) if isinstance(existing, ArrayObject) else ([page.raw_get('/Contents')] if existing is not None else [])
+    page[NameObject('/Contents')] = ArrayObject([stream(b'q'), *parts, stream(b'Q'), stream(content)])
+
+
+def _pdf_string(text: str) -> str:
+    """Text for a PDF string in WinAnsi: brackets and backslashes escaped, other characters dropped."""
+    safe = text.encode('cp1252', 'ignore').decode('latin-1')
+    return safe.replace('\\', '\\\\').replace('(', '\\(').replace(')', '\\)')
 
 
 def _lowest_text(page):

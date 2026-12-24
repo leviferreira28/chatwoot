@@ -184,6 +184,13 @@ class ReportPartsTest(unittest.TestCase):
     def test_makes_a_qr_code_picture(self):
         self.assertTrue(documents.qr_png('https://kzchat.example/verify/abc').startswith(b'\x89PNG'))
 
+    def test_writes_the_footer_on_every_page(self):
+        pages = join_pdfs(text_pdf('Contrato', 700), text_pdf('Relatório', 700))
+
+        footed = PdfReader(io.BytesIO(documents.add_footer(pages, 'KzSign KZS-1 (teste) · Lei 14.063/2020')))
+
+        self.assertEqual([page.extract_text().splitlines()[-1] for page in footed.pages], ['KzSign KZS-1 (teste) · Lei 14.063/2020'] * 2)
+
     def test_adds_the_note_only_where_the_last_page_has_room(self):
         roomy = text_pdf('Fim do contrato', height=700)
         full = text_pdf('Rodapé', height=40)

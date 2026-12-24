@@ -18,6 +18,7 @@ RSpec.describe KzSignature::FinalizeJob do
     described_class.perform_now(request.id)
 
     report = hash_including(audit_html: a_string_including('Maria Silva'), note: a_string_including('MARIA SILVA'),
+                            footer: a_string_including("KZS-#{request.id}"),
                             qr_url: a_string_including('/public/api/v1/kz_signature_checks/'))
     expect(client).to have_received(:finalize).with(hash_including(timestamp: true, report: report))
     expect(request.reload).to have_attributes(status: 'signed', signed_sha256: 'f00d')

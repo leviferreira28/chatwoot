@@ -26,9 +26,10 @@ class KzSignature::Client
 
   # The contract (with the signature note at its end, when there is room) and the signatures
   # report after it, sealed with the certificate: [pdf, sha256].
-  # report: { audit_html:, qr_url:, note:, reason: } (the QR Code of qr_url goes in the report)
+  # report: { audit_html:, qr_url:, note:, footer:, reason: } (the QR Code of qr_url goes in the
+  # report; the footer line on every page)
   def finalize(pdf:, setting:, report:, timestamp: true)
-    body = report.slice(:audit_html, :qr_url, :note, :reason)
+    body = report.slice(:audit_html, :qr_url, :note, :footer, :reason)
                  .merge(pdf: encode(pdf), pkcs12: setting.certificate, password: setting.certificate_password,
                         tsa_url: timestamp ? setting.timestamp_url : '')
     result = request('/finalize', body)
