@@ -1,13 +1,13 @@
 // The selfie that takes itself: a face detector (MediaPipe, run on the phone; nothing leaves
 // it) looks at the camera a few times a second and says what to do (come closer, move back,
 // centre the face) until the face fills the oval and stays still, then the photo is taken.
-// The detector's code is served by KzChat; its model comes from Google's official address.
-// When it can't load, the customer takes the photo with the button, as before.
+// The detector's code and its model are served by KzChat itself (build.sh puts Google's official
+// model in the image), so the phone fetches nothing from Google. When it can't load, the
+// customer takes the photo with the button, as before.
 import loaderUrl from '@mediapipe/tasks-vision/wasm/vision_wasm_internal.js?url';
 import binaryUrl from '@mediapipe/tasks-vision/wasm/vision_wasm_internal.wasm?url';
 
-const MODEL_URL =
-  'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite';
+const MODEL_URL = '/kzsign/blaze_face_short_range.tflite';
 const MIN_CONFIDENCE = 0.6;
 // The face's width against the oval's: smaller asks to come closer, larger to move back
 const MIN_FILL = 0.45;

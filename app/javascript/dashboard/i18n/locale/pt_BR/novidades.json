@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "KZSIGN_FACE_MODEL_LOCAL": {
+        "TITLE": "Selfie automática sem buscar nada no Google",
+        "TEXT": "O detector de rosto da selfie automática agora é servido pelo próprio KzChat: o celular do cliente não busca mais o modelo no Google, e a análise continua acontecendo só no aparelho."
+      },
       "KZSIGN_DOCUMENT_CHOICE": {
         "TITLE": "KzSign: escolha do documento, PDF e selfie automática",
         "TEXT": "Na assinatura, o cliente agora escolhe o documento que tem (CNH, RG novo, RG antigo ou CNH digital) e só os lados dele são pedidos: a CNH e o RG novo só a frente, o RG antigo frente e verso. Com \"Aceitar arquivo do celular\", o documento também pode ser enviado em PDF, como a CNH digital; no relatório, a 1ª página aparece com a marca CONFIDENCIAL. Na selfie, a câmera mostra o que ajustar (aproxime, centralize, fique parado) e tira a foto sozinha quando o rosto se encaixa no oval; o botão continua disponível."
