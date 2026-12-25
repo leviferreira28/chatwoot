@@ -94,6 +94,12 @@ Migrations não são desfeitas. Se a versão nova alterou o banco de forma incom
 docker exec $(docker ps -qf name=kzchat_postgres) pg_dump -U postgres -Fc chatwoot_production > kzchat-$(date +%F).dump
 ```
 
+Os backups feitos antes de cada deploy ficam em `/root/backups/`. Depois de cada um, mantenha só os 10 mais recentes de cada banco:
+
+```sh
+./prune-backups.sh   # KEEP=10 e BACKUP_DIR=/root/backups por padrão
+```
+
 Guarde também `/etc/kzchat/kzchat.env`: sem `ACTIVE_RECORD_ENCRYPTION_*` os dados criptografados (como senhas de ramal) não podem ser lidos. Os anexos ficam no volume `kzchat_storage`.
 
 ## Testes
