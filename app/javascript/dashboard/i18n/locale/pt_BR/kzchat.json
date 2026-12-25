@@ -427,7 +427,8 @@
       "service_reasons": "Motivos de atendimento",
       "ai_agents": "Agentes",
       "ai_agent_filters": "Filtros de mensagens",
-      "kz_signature": "KzSign"
+      "kz_signature": "KzSign",
+      "quality_audit": "Auditoria de atendimentos"
     },
     "ACCESS": {
       "EMAIL": "E-mail",
@@ -939,6 +940,125 @@
       "NONE": "Nenhuma credencial de IA que lê imagem. Cadastre uma em Configuração › Credenciais.",
       "REFUSED_DAYS": "Guardar fotos recusadas (dias)",
       "REFUSED_DAYS_HELP": "Quando a IA recusa a identidade, as fotos vão anexadas na nota privada para a equipe conferir. Elas são apagadas da nota quando o contrato for assinado ou cancelado, ou depois destes dias (LGPD). A nota continua, avisando a data em que as fotos foram apagadas."
+    }
+  },
+  "QUALITY_AUDIT": {
+    "SIDEBAR": "Auditoria",
+    "HEADER": "Auditoria de atendimentos",
+    "DESCRIPTION": "Todo dia 1, a IA audita uma amostra das conversas resolvidas no mês anterior de cada atendente, com os 12 critérios de qualidade. A nota é calculada pelo sistema, e uma falha crítica deixa o atendimento como Crítico.",
+    "MONTH_OPTION": "Mês {month}",
+    "DOWNLOAD": "Baixar relatórios (.zip)",
+    "START": "Auditar agora",
+    "STARTED": "Auditoria iniciada com {count} conversas. Os resultados aparecem aqui conforme ficam prontos.",
+    "START_ERROR": "Não foi possível iniciar a auditoria",
+    "LOAD_ERROR": "Não foi possível carregar a auditoria",
+    "EMPTY": "Ainda não há auditoria. Ela é feita todo dia 1, quando um administrador liga a auditoria.",
+    "EMPTY_ADMIN": "Ainda não há auditoria. Em Configurar, escolha a credencial de IA e ligue a auditoria mensal, ou use Auditar agora para auditar um mês.",
+    "RUNNING": "Auditando: {done} de {total} conversas. A página se atualiza sozinha.",
+    "FAILED_ITEMS": "{count} conversa(s) não puderam ser auditadas e ficaram fora das médias. Filtre por \"Não auditadas\" para ver o motivo.",
+    "REPORT_ERROR": "Os PDFs não foram gerados: {error}",
+    "NO_ITEMS": "Nenhuma conversa do mês atendeu aos critérios da amostra (conversas resolvidas com o mínimo de respostas do atendente).",
+    "NO_TEAM": "Sem time",
+    "DISTRIBUTION": "Distribuição das notas",
+    "TEAMS": "Times",
+    "RANKING": "Atendentes (menor nota primeiro)",
+    "RANKING_HELP": "Clique em um atendente para ver as conversas auditadas dele.",
+    "CRITERIA": "Desempenho por critério",
+    "CRITERIA_HELP": "Aproveitamento de cada critério: Conforme vale 100, Parcialmente conforme 50 e Não conforme 0. Os N/A não entram.",
+    "FLAGGED": "{count} de {total} com ressalva",
+    "CRITICALS": "Atendimentos críticos",
+    "CRITICAL_FAILURE": "Falha crítica",
+    "CRITICAL_SCORE": "Nota crítica",
+    "ITEMS": "Conversas auditadas ({count})",
+    "AUDIO": "áudio",
+    "CARDS": {
+      "AVERAGE": "Nota média",
+      "AVERAGE_HELP": "Média das notas das conversas auditadas, de 0 a 100. Faixas: Excelente a partir de 90, Bom de 70 a 89, Regular de 50 a 69 e Crítico abaixo de 50 ou com falha crítica.",
+      "AUDITED": "Conversas auditadas",
+      "AUDITED_HELP": "Conversas da amostra que a IA conseguiu auditar.",
+      "AGENTS": "Atendentes",
+      "AGENTS_HELP": "Atendentes com conversas auditadas no mês.",
+      "CRITICALS": "Críticos",
+      "CRITICALS_HELP": "Conversas com falha crítica ou com nota abaixo de 50."
+    },
+    "CLASSES": {
+      "Excelente": "Excelente",
+      "Bom": "Bom",
+      "Regular": "Regular",
+      "Critico": "Crítico",
+      "NONE": "—"
+    },
+    "STATUS": {
+      "pending": "Aguardando",
+      "failed": "Não auditada",
+      "done": "Auditada"
+    },
+    "CRITERION": {
+      "CONFORME": "Conforme",
+      "PARCIALMENTE_CONFORME": "Parcialmente conforme",
+      "NAO_CONFORME": "Não conforme",
+      "N_A": "N/A"
+    },
+    "TABLE": {
+      "TEAM": "Time",
+      "AGENT": "Atendente",
+      "SCORE": "Nota",
+      "AUDITED": "Auditadas",
+      "CRITICALS": "Críticos",
+      "CONVERSATION": "Conversa",
+      "CLASS": "Classificação",
+      "FLAGGED": "Principais ressalvas"
+    },
+    "FILTERS": {
+      "ALL_AGENTS": "Todos os atendentes",
+      "ALL_TEAMS": "Todos os times",
+      "ALL_CLASSES": "Todas as classificações",
+      "FAILED": "Não auditadas"
+    },
+    "ITEM": {
+      "TITLE": "Conversa #{id} · {agent}",
+      "OPEN_CONVERSATION": "Abrir conversa",
+      "AUDIO_LIMITED": "nota parcial (áudios sem transcrição)",
+      "FAILED": "Não foi possível auditar: {error}",
+      "CRITICAL": "Falha crítica:",
+      "STRENGTHS": "Pontos fortes",
+      "IMPROVEMENTS": "Pontos de melhoria",
+      "RECOMMENDATION": "Recomendação:",
+      "NOTES": "Observações:"
+    },
+    "START_DIALOG": {
+      "TITLE": "Auditar um mês",
+      "DESCRIPTION": "A IA audita a amostra das conversas resolvidas no mês escolhido. Pode levar alguns minutos, e os resultados aparecem aqui conforme ficam prontos. No fim, os relatórios vão por e-mail.",
+      "CONFIRM": "Auditar",
+      "STARTS_OVER": "Este mês já foi auditado. A auditoria recomeça do zero, com as mesmas conversas sorteadas, e os resultados atuais são substituídos."
+    },
+    "SETTINGS": {
+      "BUTTON": "Configurar",
+      "TITLE": "Configurar auditoria",
+      "DESCRIPTION": "O prompt da auditoria, com os critérios e as regras, é interno do sistema. Aqui você ajusta o que muda de empresa para empresa.",
+      "SAVE": "Salvar",
+      "SAVED": "Configuração salva",
+      "LOAD_ERROR": "Não foi possível carregar a configuração",
+      "SAVE_ERROR": "Não foi possível salvar a configuração",
+      "ENABLED": "Auditoria mensal automática",
+      "ENABLED_HELP": "Ligada, todo dia 1 às 4h a IA audita o mês anterior e envia os relatórios por e-mail. Desligada, você ainda pode auditar um mês por Auditar agora.",
+      "CREDENTIAL": "Credencial de IA",
+      "CREDENTIAL_NONE": "Escolha uma credencial",
+      "MODEL": "Modelo",
+      "MODEL_PLACEHOLDER": "Modelo padrão da credencial",
+      "SAMPLE": "Conversas por atendente",
+      "SAMPLE_HELP": "Quantas conversas de cada atendente são sorteadas por mês. O sorteio é fixo para o mês: auditar de novo sorteia as mesmas.",
+      "MIN_REPLIES": "Mínimo de respostas",
+      "MIN_REPLIES_HELP": "Só entram no sorteio conversas em que o atendente respondeu pelo menos esta quantidade de vezes. Evita auditar atendimentos curtos demais.",
+      "EXCLUDED": "Não auditar",
+      "EXCLUDED_HELP": "Atendentes que não são auditados, como supervisores. As falas deles continuam na conversa como contexto.",
+      "EXCLUDED_PLACEHOLDER": "Ninguém",
+      "RECIPIENTS": "Enviar relatórios para",
+      "RECIPIENTS_HELP": "Até 5 e-mails, separados por vírgula. Recebem o .zip com um PDF por time e um por atendente. Em branco, os relatórios ficam só para baixar aqui.",
+      "RECIPIENTS_PLACEHOLDER": "supervisao@empresa.com.br",
+      "RULES": "Regras da empresa",
+      "RULES_HELP": "Regras que a IA deve considerar além das do sistema, uma por linha. Em conflito, as regras do sistema (escopo, contexto e falhas críticas) prevalecem.",
+      "RULES_PLACEHOLDER": "Ex.: Na troca de plano, o atendente deve informar a fidelidade antes de concluir."
     }
   }
 }

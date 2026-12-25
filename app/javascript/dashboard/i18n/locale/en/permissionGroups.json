@@ -48,7 +48,8 @@
       "PAUSES": "Pauses",
       "RETURNS": "Returns",
       "CALLS": "Calls",
-      "META": "Meta (official WhatsApp)"
+      "META": "Meta (official WhatsApp)",
+      "AUDIT": "Service audit"
     }
   }
 }

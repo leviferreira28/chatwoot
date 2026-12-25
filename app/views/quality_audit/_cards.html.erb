@@ -1,0 +1,5 @@
+<table width="100%" cellspacing="6" cellpadding="6" border="0"><tr>
+  <% cards.each do |value, label, color| %>
+    <td width="25%" bgcolor="#eef7ee" valign="top"><span class="big"><font color="<%= color || '#222222' %>"><%= value %></font></span><br><%= label %></td>
+  <% end %>
+</tr></table>

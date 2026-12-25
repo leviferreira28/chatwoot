@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.1].define(version: 2026_12_24_230605) do
+ActiveRecord::Schema[7.1].define(version: 2026_12_25_140013) do
   # These extensions should be enabled to support this database
   enable_extension "pg_stat_statements"
   enable_extension "pg_trgm"
@@ -2285,6 +2285,56 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_24_230605) do
     t.index ["portal_id", "user_id"], name: "index_portals_members_on_portal_id_and_user_id", unique: true
     t.index ["portal_id"], name: "index_portals_members_on_portal_id"
     t.index ["user_id"], name: "index_portals_members_on_user_id"
+  end
+
+  create_table "quality_audit_items", force: :cascade do |t|
+    t.bigint "quality_audit_run_id", null: false
+    t.bigint "account_id", null: false
+    t.bigint "conversation_id", null: false
+    t.bigint "user_id"
+    t.bigint "team_id"
+    t.string "status", default: "pending", null: false
+    t.decimal "score", precision: 4, scale: 1
+    t.string "classification"
+    t.boolean "critical", default: false, null: false
+    t.boolean "audio_limited", default: false, null: false
+    t.integer "total_in_period"
+    t.jsonb "result", default: {}, null: false
+    t.string "error"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["quality_audit_run_id", "status"], name: "index_quality_audit_items_on_quality_audit_run_id_and_status"
+    t.index ["quality_audit_run_id", "user_id"], name: "index_quality_audit_items_on_quality_audit_run_id_and_user_id"
+  end
+
+  create_table "quality_audit_runs", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "kind", default: "agents", null: false
+    t.date "period_start", null: false
+    t.date "period_end", null: false
+    t.string "status", default: "running", null: false
+    t.integer "items_count", default: 0, null: false
+    t.datetime "finished_at"
+    t.datetime "report_sent_at"
+    t.string "error"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "kind", "period_start"], name: "index_quality_audit_runs_on_account_id_and_kind_and_period_start", unique: true
+  end
+
+  create_table "quality_audit_settings", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.boolean "enabled", default: false, null: false
+    t.bigint "credential_id"
+    t.string "ai_model"
+    t.integer "sample_size", default: 30, null: false
+    t.integer "min_replies", default: 4, null: false
+    t.bigint "excluded_user_ids", default: [], null: false, array: true
+    t.string "recipients"
+    t.text "company_rules"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_quality_audit_settings_on_account_id", unique: true
   end
 
   create_table "related_categories", force: :cascade do |t|

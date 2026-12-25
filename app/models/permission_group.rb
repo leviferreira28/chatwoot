@@ -23,7 +23,7 @@ class PermissionGroup < ApplicationRecord
 
   KEYS = %w[view_audit return_to_queue mark_loyalty monitor_team view_reports].freeze
   # The reports a group with "Ver relatórios" sees
-  REPORT_KEYS = %w[overview conversations agents inboxes teams labels csat sla bot pauses returns calls meta].freeze
+  REPORT_KEYS = %w[overview conversations agents inboxes teams labels csat sla bot pauses returns calls meta audit].freeze
 
   belongs_to :account
   has_many :account_users, dependent: :nullify

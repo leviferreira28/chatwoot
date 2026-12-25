@@ -27,15 +27,24 @@ class Credentials::ChatCompletion
     HTTParty.post("#{credential.endpoint}/chat/completions",
                   headers: { 'Authorization' => "Bearer #{credential.api_key}", 'Content-Type' => 'application/json' },
                   body: { model: model, messages: [{ role: 'system', content: system }, { role: 'user', content: user_content }] }.to_json,
-                  timeout: TIMEOUT_SECONDS)
+                  timeout: timeout_seconds)
   end
 
   def ask_anthropic
     HTTParty.post("#{credential.endpoint}/messages",
                   headers: { 'x-api-key' => credential.api_key, 'anthropic-version' => Credentials::Tester::ANTHROPIC_VERSION,
                              'Content-Type' => 'application/json' },
-                  body: { model: model, max_tokens: MAX_TOKENS, system: system, messages: [{ role: 'user', content: user_content }] }.to_json,
-                  timeout: TIMEOUT_SECONDS)
+                  body: { model: model, max_tokens: max_tokens, system: system, messages: [{ role: 'user', content: user_content }] }.to_json,
+                  timeout: timeout_seconds)
+  end
+
+  # How long the answer may take and how long it may be (a subclass may allow more)
+  def timeout_seconds
+    TIMEOUT_SECONDS
+  end
+
+  def max_tokens
+    MAX_TOKENS
   end
 
   # What the user message carries: the prompt (a subclass may add images)

@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "QUALITY_AUDIT": {
+        "TITLE": "Auditoria de atendimentos",
+        "TEXT": "Nova tela em Relatórios › Auditoria. Todo dia 1, a IA audita uma amostra das conversas de cada atendente no mês anterior, com os 12 critérios de qualidade e as regras do auditor que já usávamos. A tela mostra a nota por time e por atendente, os critérios mais falhados, os atendimentos críticos e o detalhe de cada conversa. Os relatórios em PDF vão por e-mail. Para começar, abra Configurar, escolha a credencial de IA e ligue a auditoria."
+      },
       "AGENT_BUBBLE_GREEN": {
         "TITLE": "Respostas da equipe em verde",
         "TEXT": "O balão das mensagens enviadas pela equipe agora é verde, como no WhatsApp: verde-claro no tema claro e verde-escuro no tema escuro."

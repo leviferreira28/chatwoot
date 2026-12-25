@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><%= render partial: 'quality_audit/head' %></head><body>
+<% s = page.summary %>
+<% teams = page.teams_of_agent %>
+<%= render partial: 'quality_audit/header', locals: { page: page, heading: "Auditoria individual — #{page.title}", extra: teams.present? ? " · Time(s): #{teams}" : '' } %>
+<% clean = page.detail.count { |item| !item.critical && page.flagged(item).empty? } %>
+<% total = page.items.first&.total_in_period %>
+<%= render partial: 'quality_audit/cards', locals: { cards: [
+  [s[:average] || '-', "nota média (#{page.class_label(page.class_of(s[:average]))})", page.score_color(s[:average])],
+  [total ? "#{s[:audited]} de #{total}" : s[:audited], 'atendimentos auditados', nil], [clean, 'sem nenhuma ressalva', nil],
+  [s[:criticals].size, 'críticos', s[:criticals].any? ? '#b42318' : nil]
+] } %>
+
+<% rated = s[:criteria].reject { |row| row[:rate].nil? } %>
+<% strong = rated.select { |row| row[:rate] >= 90 }.last(3).reverse %>
+<% priorities = rated.select { |row| row[:rate] < 90 }.first(3) %>
+<table width="100%" cellspacing="0" cellpadding="6" border="0"><tr><td bgcolor="#eef7ee">
+  <b><font color="#1d7a46">✔ Pontos fortes:</font></b>
+  <% if strong.any? %><%= strong.map { |row| "#{row[:name]} (#{row[:rate]}%)" }.join(' · ') %><% else %><span class="mut">nenhum critério acima de 90% no período</span><% end %><br>
+  <b><font color="#b7791f">▲ Prioridades de melhoria:</font></b>
+  <% if priorities.any? %><%= priorities.map { |row| "#{row[:name]} (#{row[:rate]}%, ressalva em #{row[:parcial] + row[:nao_conforme]} de #{row[:conforme] + row[:parcial] + row[:nao_conforme]})" }.join(' · ') %><% else %><span class="mut">nenhuma prioridade relevante: todos os critérios acima de 90%</span><% end %>
+  <% if s[:criticals].any? %><br><span class="bad">⚠ Falhas críticas:</span> <%= s[:criticals].size %> atendimento(s) com falha crítica ou nota crítica (detalhados abaixo).<% end %>
+</td></tr></table>
+
+<h2>Distribuição das notas</h2>
+<%= render partial: 'quality_audit/distribution', locals: { page: page } %>
+
+<h2>Desempenho por critério (pontos fracos primeiro)</h2>
+<table width="100%" cellspacing="0" cellpadding="3" border="0">
+  <tr bgcolor="#eef7ee"><th>Critério</th><th width="100"></th><th class="n">Aproveitamento</th><th class="n">Com ressalva</th></tr>
+  <% s[:criteria].each do |row| %>
+    <tr><td><%= row[:name] %></td>
+      <td><%= render partial: 'quality_audit/bar', locals: { percent: row[:rate], color: page.rate_color(row[:rate]), width: 90 } %></td>
+      <td class="n"><b><font color="<%= page.rate_color(row[:rate]) %>"><%= row[:rate].nil? ? '—' : "#{row[:rate]}%" %></font></b></td>
+      <td class="n"><%= row[:parcial] + row[:nao_conforme] %> de <%= row[:conforme] + row[:parcial] + row[:nao_conforme] %></td></tr>
+  <% end %>
+</table>
+
+<h2>Casos para conversar com o atendente</h2>
+<% cases = page.detail.select { |item| item.critical || item.score < 70 } %>
+<% if cases.any? %>
+  <% cases.first(5).each do |item| %>
+    <table width="100%" cellspacing="0" cellpadding="0" border="0"><tr><td width="4" bgcolor="#b42318"></td><td>
+      <table width="100%" cellspacing="0" cellpadding="5" border="0"><tr><td bgcolor="#fdf3f2">
+        <b>Conversa #<%= item.conversation&.display_id %> · <%= page.date_of(item) %> · nota <%= item.score.to_f %> · <font color="<%= page.color(item.classification) %>"><%= page.class_label(item.classification) %></font></b>
+        <% if item.critical %><br><span class="bad">Falha crítica: <%= item.result['falha_critica_descricao'].to_s.squish.truncate(220) %></span><% end %>
+        <% page.flagged(item).first(3).each do |criterion| %>
+          <br>• <b><%= criterion['criterio'] %></b> (<%= criterion['classificacao'] == 'NAO CONFORME' ? 'não conforme' : 'parcial' %>)<% if criterion['justificativa'].present? %>: <%= criterion['justificativa'].squish.truncate(150) %><% end %>
+        <% end %>
+        <% if item.result['recomendacao_acao'].present? %><br><b>Recomendação:</b> <%= item.result['recomendacao_acao'].squish.truncate(200) %><% end %>
+      </td></tr></table>
+    </td></tr></table>
+    <br>
+  <% end %>
+  <% if cases.size > 5 %><p class="mut">+ <%= cases.size - 5 %> outro(s) caso(s) na tabela abaixo.</p><% end %>
+<% else %>
+  <p class="mut">Nenhum atendimento com falha crítica ou nota abaixo de 70 no período.</p>
+<% end %>
+
+<h2>Todos os atendimentos auditados</h2>
+<table width="100%" cellspacing="0" cellpadding="3" border="0">
+  <tr bgcolor="#eef7ee"><th>Conversa</th><th>Data</th><th>Time</th><th class="n">Nota</th><th>Classificação</th><th>Principais ressalvas</th></tr>
+  <% page.detail.each do |item| %>
+    <% names = page.flagged(item).map { |criterion| criterion['criterio'] } %>
+    <tr valign="top"><td><b>#<%= item.conversation&.display_id %></b></td><td><%= page.date_of(item) %></td><td><%= item.team&.name %></td>
+      <td class="n"><b><font color="<%= page.score_color(item.score) %>"><%= item.score.to_f %></font></b></td>
+      <td><font color="<%= page.color(item.classification) %>"><%= page.class_label(item.classification) %></font><% if item.critical %> <span class="bad">⚠</span><% end %><% if item.audio_limited %> <span class="mut">(áudio)</span><% end %></td>
+      <td><%= names.any? ? names.first(2).join(', ') : '—' %><% if names.size > 2 %> <span class="mut">+<%= names.size - 2 %></span><% end %></td></tr>
+  <% end %>
+</table>
+
+<%= render partial: 'quality_audit/foot', locals: { page: page } %>
+</body></html>

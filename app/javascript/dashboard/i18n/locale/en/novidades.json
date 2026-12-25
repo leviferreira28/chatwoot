@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "QUALITY_AUDIT": {
+        "TITLE": "Service audit",
+        "TEXT": "New screen in Reports › Audit. On day 1, the AI audits a sample of each agent's conversations of the month before, with the 12 quality criteria and the auditor rules we already used. The screen shows the score by team and by agent, the most failed criteria, the critical conversations and each conversation's detail. The PDF reports go by e-mail. To start, open Settings, choose the AI credential and turn the audit on."
+      },
       "AGENT_BUBBLE_GREEN": {
         "TITLE": "Team replies in green",
         "TEXT": "The bubble of messages sent by the team is now green, like WhatsApp: light green in the light theme and deep green in the dark theme."

@@ -74,6 +74,12 @@ def report_pdf(html: str, qr_url: str = '') -> bytes:
     return drop_blank_pages(to_pdf(html.encode(), 'html'))
 
 
+def html_pdf(html: str) -> bytes:
+    """An HTML page (the quality audit's reports) as a PDF, without the empty pages LibreOffice
+    may leave."""
+    return drop_blank_pages(to_pdf(html.encode(), 'html'))
+
+
 def qr_png(url: str) -> bytes:
     code = qrcode.QRCode(border=1, box_size=8, error_correction=qrcode.constants.ERROR_CORRECT_M)
     code.add_data(url)

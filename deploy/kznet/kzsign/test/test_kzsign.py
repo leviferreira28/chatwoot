@@ -231,6 +231,13 @@ class ConversionTest(unittest.TestCase):
         self.assertEqual(documents.page_count(joined), 2)
         self.assertIn('Maria', PdfReader(io.BytesIO(rendered)).pages[0].extract_text())
 
+    def test_converts_an_html_report_to_pdf(self):
+        html = '<html><body><h1>Auditoria de atendimento</h1><table><tr><td>Ana</td><td>92</td></tr></table></body></html>'
+        pdf = documents.html_pdf(html)
+
+        self.assertEqual(documents.page_count(pdf), 1)
+        self.assertIn('Auditoria de atendimento', PdfReader(io.BytesIO(pdf)).pages[0].extract_text())
+
     def test_puts_the_logo_and_the_qr_code_in_the_report(self):
         html = '<html><body><p>Relatório</p><img src="kzsign:logo" width="100"><img src="kzsign:qr" width="80"></body></html>'
         report = documents.report_pdf(html, 'https://kzchat.example/verify/abc')

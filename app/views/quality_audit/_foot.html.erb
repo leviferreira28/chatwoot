@@ -1,0 +1,12 @@
+<% if page.summary[:failed].positive? %>
+  <p class="note"><font color="#b7791f">⚠ <%= page.summary[:failed] %> auditoria(s) não puderam ser concluídas e ficaram fora das médias.</font></p>
+<% end %>
+<% if page.summary[:audio_limited].positive? %>
+  <p class="note">⚠ Áudios do atendente sem transcrição: nesses atendimentos os critérios não verificáveis foram desconsiderados e a nota é parcial.</p>
+<% end %>
+<p class="note">Notas de 0 a 100: Conforme = 100, Parcialmente conforme = 50, Não conforme = 0 (critérios N/A não entram). Faixas: Excelente ≥ 90 · Bom 70–89 · Regular 50–69 · Crítico &lt; 50 ou falha crítica. Auditoria por amostragem aleatória.</p>
+<hr size="1" color="#cfe5cf" noshade>
+<table width="100%" cellspacing="0" cellpadding="2" border="0"><tr>
+  <td class="note"><font color="#0b4f0b"><%= page.company %> · Auditoria de qualidade do atendimento</font></td>
+  <td class="note" align="right"><font color="#0b4f0b">Documento interno e confidencial</font></td>
+</tr></table>

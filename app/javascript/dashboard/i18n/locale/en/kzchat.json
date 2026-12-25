@@ -427,7 +427,8 @@
       "service_reasons": "Service reasons",
       "ai_agents": "Agents",
       "ai_agent_filters": "Message filters",
-      "kz_signature": "KzSign"
+      "kz_signature": "KzSign",
+      "quality_audit": "Service audit"
     },
     "ACCESS": {
       "EMAIL": "Email",
@@ -939,6 +940,125 @@
       "NONE": "No AI credential that reads images. Add one in Settings › Credentials.",
       "REFUSED_DAYS": "Keep refused photos (days)",
       "REFUSED_DAYS_HELP": "When the AI refuses the identity, the photos go attached to the private note for the team to check. They are removed from the note when the contract is signed or canceled, or after these days (LGPD). The note stays, saying when the photos were removed."
+    }
+  },
+  "QUALITY_AUDIT": {
+    "SIDEBAR": "Audit",
+    "HEADER": "Service audit",
+    "DESCRIPTION": "On day 1, the AI audits a sample of each agent's conversations resolved in the month before, with the 12 quality criteria. The system works out the score, and a critical failure makes the conversation Critical.",
+    "MONTH_OPTION": "Month {month}",
+    "DOWNLOAD": "Download reports (.zip)",
+    "START": "Audit now",
+    "STARTED": "Audit started with {count} conversations. The results show here as they are ready.",
+    "START_ERROR": "Could not start the audit",
+    "LOAD_ERROR": "Could not load the audit",
+    "EMPTY": "No audit yet. It runs on day 1, once an administrator turns it on.",
+    "EMPTY_ADMIN": "No audit yet. In Settings, choose the AI credential and turn on the monthly audit, or use Audit now to audit a month.",
+    "RUNNING": "Auditing: {done} of {total} conversations. The page refreshes by itself.",
+    "FAILED_ITEMS": "{count} conversation(s) could not be audited and are out of the averages. Filter by \"Not audited\" to see why.",
+    "REPORT_ERROR": "The PDFs were not made: {error}",
+    "NO_ITEMS": "No conversation of the month met the sample's criteria (resolved conversations with the agent's minimum of replies).",
+    "NO_TEAM": "No team",
+    "DISTRIBUTION": "Score distribution",
+    "TEAMS": "Teams",
+    "RANKING": "Agents (lowest score first)",
+    "RANKING_HELP": "Click an agent to see their audited conversations.",
+    "CRITERIA": "Performance by criterion",
+    "CRITERIA_HELP": "Each criterion's rate: Compliant counts 100, Partially compliant 50 and Not compliant 0. N/A is left out.",
+    "FLAGGED": "{count} of {total} flagged",
+    "CRITICALS": "Critical conversations",
+    "CRITICAL_FAILURE": "Critical failure",
+    "CRITICAL_SCORE": "Critical score",
+    "ITEMS": "Audited conversations ({count})",
+    "AUDIO": "audio",
+    "CARDS": {
+      "AVERAGE": "Average score",
+      "AVERAGE_HELP": "Average of the audited conversations' scores, from 0 to 100. Bands: Excellent from 90, Good 70 to 89, Fair 50 to 69 and Critical below 50 or with a critical failure.",
+      "AUDITED": "Audited conversations",
+      "AUDITED_HELP": "Conversations of the sample the AI could audit.",
+      "AGENTS": "Agents",
+      "AGENTS_HELP": "Agents with audited conversations in the month.",
+      "CRITICALS": "Critical",
+      "CRITICALS_HELP": "Conversations with a critical failure or a score below 50."
+    },
+    "CLASSES": {
+      "Excelente": "Excellent",
+      "Bom": "Good",
+      "Regular": "Fair",
+      "Critico": "Critical",
+      "NONE": "—"
+    },
+    "STATUS": {
+      "pending": "Waiting",
+      "failed": "Not audited",
+      "done": "Audited"
+    },
+    "CRITERION": {
+      "CONFORME": "Compliant",
+      "PARCIALMENTE_CONFORME": "Partially compliant",
+      "NAO_CONFORME": "Not compliant",
+      "N_A": "N/A"
+    },
+    "TABLE": {
+      "TEAM": "Team",
+      "AGENT": "Agent",
+      "SCORE": "Score",
+      "AUDITED": "Audited",
+      "CRITICALS": "Critical",
+      "CONVERSATION": "Conversation",
+      "CLASS": "Class",
+      "FLAGGED": "Main issues"
+    },
+    "FILTERS": {
+      "ALL_AGENTS": "All agents",
+      "ALL_TEAMS": "All teams",
+      "ALL_CLASSES": "All classes",
+      "FAILED": "Not audited"
+    },
+    "ITEM": {
+      "TITLE": "Conversation #{id} · {agent}",
+      "OPEN_CONVERSATION": "Open conversation",
+      "AUDIO_LIMITED": "partial score (audios without transcription)",
+      "FAILED": "Could not audit: {error}",
+      "CRITICAL": "Critical failure:",
+      "STRENGTHS": "Strengths",
+      "IMPROVEMENTS": "To improve",
+      "RECOMMENDATION": "Recommendation:",
+      "NOTES": "Notes:"
+    },
+    "START_DIALOG": {
+      "TITLE": "Audit a month",
+      "DESCRIPTION": "The AI audits the sample of conversations resolved in the chosen month. It may take a few minutes, and the results show here as they are ready. At the end, the reports go by e-mail.",
+      "CONFIRM": "Audit",
+      "STARTS_OVER": "This month was already audited. The audit starts over, with the same conversations drawn, and the current results are replaced."
+    },
+    "SETTINGS": {
+      "BUTTON": "Settings",
+      "TITLE": "Audit settings",
+      "DESCRIPTION": "The audit prompt, with its criteria and rules, is the system's. Here you set what changes from company to company.",
+      "SAVE": "Save",
+      "SAVED": "Settings saved",
+      "LOAD_ERROR": "Could not load the settings",
+      "SAVE_ERROR": "Could not save the settings",
+      "ENABLED": "Automatic monthly audit",
+      "ENABLED_HELP": "When on, on day 1 at 4 a.m. the AI audits the month before and e-mails the reports. When off, you can still audit a month with Audit now.",
+      "CREDENTIAL": "AI credential",
+      "CREDENTIAL_NONE": "Choose a credential",
+      "MODEL": "Model",
+      "MODEL_PLACEHOLDER": "Credential's default model",
+      "SAMPLE": "Conversations per agent",
+      "SAMPLE_HELP": "How many of each agent's conversations are drawn per month. The draw is fixed for the month: auditing again draws the same ones.",
+      "MIN_REPLIES": "Minimum replies",
+      "MIN_REPLIES_HELP": "Only conversations where the agent replied at least this many times enter the draw. Keeps very short conversations out.",
+      "EXCLUDED": "Don't audit",
+      "EXCLUDED_HELP": "Agents who are not audited, such as supervisors. Their messages stay in the conversation as context.",
+      "EXCLUDED_PLACEHOLDER": "Nobody",
+      "RECIPIENTS": "Send reports to",
+      "RECIPIENTS_HELP": "Up to 5 e-mails, separated by commas. They get the .zip with one PDF per team and one per agent. When blank, the reports are only downloaded here.",
+      "RECIPIENTS_PLACEHOLDER": "supervisors@company.com",
+      "RULES": "Company rules",
+      "RULES_HELP": "Rules the AI must follow besides the system's, one per line. When they conflict, the system's rules (scope, context and critical failures) win.",
+      "RULES_PLACEHOLDER": "E.g.: When changing plans, the agent must tell the loyalty period before finishing."
     }
   }
 }

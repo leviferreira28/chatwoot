@@ -21,6 +21,7 @@ export const FEATURE_FLAGS = {
   LABELS: 'labels',
   LAST_MESSAGE_SORT: 'last_message_sort',
   KZ_SIGNATURE: 'kz_signature',
+  QUALITY_AUDIT: 'quality_audit',
   MACROS: 'macros',
   HELP_CENTER: 'help_center',
   REPORTS: 'reports',

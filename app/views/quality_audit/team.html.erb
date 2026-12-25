@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><%= render partial: 'quality_audit/head' %></head><body>
+<% s = page.summary %>
+<%= render partial: 'quality_audit/header', locals: { page: page, heading: "Auditoria de atendimento — Time #{page.title}", extra: '' } %>
+<%= render partial: 'quality_audit/cards', locals: { cards: [
+  [s[:average] || '-', "nota média (#{page.class_label(page.class_of(s[:average]))})", page.score_color(s[:average])],
+  [s[:audited], 'atendimentos auditados', nil], [s[:ranking].size, 'atendentes', nil],
+  [s[:criticals].size, 'críticos', s[:criticals].any? ? '#b42318' : nil]
+] } %>
+
+<h2>Distribuição das notas</h2>
+<%= render partial: 'quality_audit/distribution', locals: { page: page } %>
+
+<h2>Atendentes (menor nota primeiro)</h2>
+<table width="100%" cellspacing="0" cellpadding="4" border="0">
+  <tr bgcolor="#eef7ee"><th>Atendente</th><th class="n">Nota</th><th width="100"></th><th>Classificação</th><th class="n">Auditados (no time / total)</th><th class="n">Críticos</th></tr>
+  <% s[:ranking].each do |row| %>
+    <tr>
+      <td><%= row[:name] %></td>
+      <td class="n"><b><font color="<%= page.score_color(row[:average]) %>"><%= row[:average] %></font></b></td>
+      <td><%= render partial: 'quality_audit/bar', locals: { percent: row[:average], color: page.score_color(row[:average]), width: 70 } %></td>
+      <td><font color="<%= page.score_color(row[:average]) %>"><%= page.class_label(page.class_of(row[:average])) %></font></td>
+      <td class="n"><%= row[:audited] %> de <%= row[:total_in_period] || row[:audited] %></td>
+      <td class="n"><%= row[:criticals].positive? ? raw("<span class=\"bad\">#{row[:criticals]}</span>") : 0 %></td>
+    </tr>
+  <% end %>
+</table>
+
+<h2>Principais pontos de atenção do time</h2>
+<% if s[:top_failures].any? %>
+  <table width="100%" cellspacing="0" cellpadding="4" border="0">
+    <tr bgcolor="#eef7ee"><th>Critério</th><th width="100"></th><th class="n">Atendimentos com ressalva</th></tr>
+    <% s[:top_failures].each do |row| %>
+      <% pct = s[:audited].zero? ? 0 : (row[:count] * 100.0 / s[:audited]).round %>
+      <tr><td><%= row[:name] %></td><td><%= render partial: 'quality_audit/bar', locals: { percent: pct, color: '#b7791f', width: 90 } %></td>
+        <td class="n"><%= row[:count] %> de <%= s[:audited] %> (<%= pct %>%)</td></tr>
+    <% end %>
+  </table>
+<% else %>
+  <p class="mut">Sem ocorrências.</p>
+<% end %>
+
+<h2>Atendimentos críticos</h2>
+<% if s[:criticals].any? %>
+  <table width="100%" cellspacing="0" cellpadding="4" border="0">
+    <tr bgcolor="#eef7ee"><th>Conversa</th><th>Atendente</th><th class="n">Nota</th><th>Motivo</th></tr>
+    <% s[:criticals].first(10).each do |row| %>
+      <tr valign="top"><td><b>#<%= row[:conversation_id] %></b></td><td><%= row[:agent] %></td><td class="n"><%= row[:score] %></td>
+        <td><%= row[:critical] ? raw('<span class="bad">Falha crítica</span>') : 'Nota crítica' %><% if row[:reason].present? %> — <span class="mut"><%= row[:reason].squish.truncate(150) %></span><% end %></td></tr>
+    <% end %>
+  </table>
+  <% if s[:criticals].size > 10 %><p class="mut">+ <%= s[:criticals].size - 10 %> outro(s) atendimento(s) crítico(s). Veja os relatórios individuais.</p><% end %>
+<% else %>
+  <p class="mut">Nenhum atendimento crítico no período.</p>
+<% end %>
+
+<%= render partial: 'quality_audit/foot', locals: { page: page } %>
+</body></html>

@@ -35,6 +35,7 @@ const REPORTS = [
   'returns',
   'calls',
   'meta',
+  'audit',
 ];
 const PERMISSION_LABELS = {
   view_audit: 'PERMISSION_GROUPS.PERMISSIONS.VIEW_AUDIT',

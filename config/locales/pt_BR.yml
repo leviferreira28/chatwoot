@@ -1335,6 +1335,22 @@ pt_BR:
       ai_not_linked: 'Vincule uma credencial em Configurações › IA › Criar modelos de mensagem'
       ai_failed: 'A IA não respondeu: %{error}'
       ai_format: 'A IA respondeu fora do formato; tente de novo'
+  quality_audit:
+    audit_label: Auditoria de atendimentos
+    no_team: Sem time
+    errors:
+      invalid_answer: A IA não devolveu a auditoria no formato esperado
+      no_criteria: Nenhum critério aplicável na auditoria
+      no_credential: Escolha a credencial e o modelo de IA da auditoria em Relatórios › Auditoria › Configurar
+      running: A auditoria deste mês ainda está em andamento
+      missing_conversation: A conversa ou o atendente não existem mais
+    email:
+      subject: "Auditoria de atendimento — %{period} — %{company}"
+      intro: "Segue em anexo o .zip com os relatórios da auditoria de atendimento de %{company}, período %{period}: um PDF por time e um por atendente."
+      average: Nota média geral
+      audited: Atendimentos auditados
+      criticals: Atendimentos críticos
+      note: Auditoria por amostragem de atendimentos por atendente. Os detalhes de cada conversa estão em Relatórios › Auditoria.
   kz_signature:
     audit_label: KzSign
     link_message: "%{name}, segue o contrato *%{contract}* para sua assinatura:\n%{link}\n\nAbra o link, leia o contrato e assine na própria tela pelo KzSign. O link vale por %{days} dias. 😊"

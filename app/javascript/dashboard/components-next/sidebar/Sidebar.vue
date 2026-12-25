@@ -769,6 +769,11 @@ const menuItems = computed(() => {
           label: t('META_REPORT.SIDEBAR'),
           to: accountScopedRoute('meta_reports'),
         },
+        {
+          name: 'Reports Audit',
+          label: t('QUALITY_AUDIT.SIDEBAR'),
+          to: accountScopedRoute('quality_audit_reports'),
+        },
         ...(isMonitorsAvailable.value
           ? [
               {

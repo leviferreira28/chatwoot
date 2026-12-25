@@ -1,0 +1,9 @@
+<% counts = page.summary[:distribution] %>
+<% total = [counts.values.sum, 1].max %>
+<% cells = 120 %>
+<p><% QualityAudit::Summary::CLASSES.each do |name| %><% size = (cells * counts[name] / total.to_f).round %><span style="background-color: <%= page.color(name) %>;"><%= raw('&nbsp;' * size) %></span><% end %><% if counts.values.sum.zero? %><span style="background-color: #e5e7eb;"><%= raw('&nbsp;' * cells) %></span><% end %></p>
+<p class="sub">
+  <% QualityAudit::Summary::CLASSES.each do |name| %>
+    <font color="<%= page.color(name) %>">■</font> <%= page.class_label(name) %>: <b><%= counts[name] %></b> (<%= (counts[name] * 100.0 / total).round %>%) &nbsp;&nbsp;
+  <% end %>
+</p>

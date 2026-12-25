@@ -30,6 +30,7 @@ import PauseReports from './PauseReports.vue';
 import ReturnReports from './ReturnReports.vue';
 import MetaReports from './MetaReports.vue';
 import CallReports from './CallReports.vue';
+import QualityAuditReports from './QualityAuditReports.vue';
 
 const meta = {
   featureFlag: FEATURE_FLAGS.REPORTS,
@@ -211,6 +212,15 @@ export default {
           name: 'meta_reports',
           meta: kzReportMeta('meta'),
           component: MetaReports,
+        },
+        {
+          path: 'audit',
+          name: 'quality_audit_reports',
+          meta: {
+            ...kzReportMeta('audit'),
+            featureFlag: FEATURE_FLAGS.QUALITY_AUDIT,
+          },
+          component: QualityAuditReports,
         },
       ],
     },

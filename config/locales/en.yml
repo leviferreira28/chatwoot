@@ -1237,6 +1237,22 @@ en:
       ai_not_linked: 'Link a credential in Settings › AI › Message templates'
       ai_failed: 'The AI did not answer: %{error}'
       ai_format: 'The AI answered in another format; try again'
+  quality_audit:
+    audit_label: Service quality audit
+    no_team: No team
+    errors:
+      invalid_answer: The AI did not return the audit in the expected format
+      no_criteria: No applicable criterion in the audit
+      no_credential: Choose the audit's AI credential and model in Reports › Audit › Settings
+      running: This month's audit is still running
+      missing_conversation: The conversation or the agent no longer exists
+    email:
+      subject: "Service audit — %{period} — %{company}"
+      intro: "Attached is the .zip with the service audit reports of %{company}, period %{period}: one PDF per team and one per agent."
+      average: Overall average score
+      audited: Audited conversations
+      criticals: Critical conversations
+      note: Audit of a sample of conversations per agent. Each conversation's details are in Reports › Audit.
   kz_signature:
     audit_label: KzSign
     link_message: "%{name}, here is the contract *%{contract}* for your signature:\n%{link}\n\nOpen the link, read the contract and sign on the screen with KzSign. The link is valid for %{days} days. 😊"

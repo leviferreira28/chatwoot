@@ -338,3 +338,8 @@
   # On by default like an account without a plan; a plan that doesn't include it turns it off
   enabled: true
   column: feature_flags_ext_1
+- name: quality_audit
+  display_name: Auditoria de atendimentos
+  # On by default like an account without a plan; a plan that doesn't include it turns it off
+  enabled: true
+  column: feature_flags_ext_1

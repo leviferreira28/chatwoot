@@ -266,6 +266,14 @@ Rails.application.routes.draw do
           resource :zapsign_setting, only: [:show, :update, :destroy] do
             post :test
           end
+          # Relatórios › Auditoria: monthly quality audit of the attendances
+          namespace :quality_audit do
+            resource :setting, only: [:show, :update]
+            resources :runs, only: [:index, :show, :create] do
+              get :report, on: :member
+            end
+            resources :items, only: [:show]
+          end
           resource :kz_signature_setting, only: [:show, :update, :destroy]
           resources :kz_signature_templates, only: [:index, :create, :update, :destroy]
           resources :kz_signatures, only: [:index, :create] do
