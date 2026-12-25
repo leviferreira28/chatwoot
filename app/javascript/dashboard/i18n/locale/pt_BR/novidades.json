@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "CHAT_DARK_LIGHTER": {
+        "TITLE": "Conversa mais clara no tema escuro",
+        "TEXT": "No tema escuro, o fundo da conversa ficou um cinza mais claro, com o desenho de fundo um pouco mais visível, deixando as mensagens mais destacadas e a leitura mais confortável."
+      },
       "KZSIGN_REFUSED_PHOTOS_RETENTION": {
         "TITLE": "Prazo para as fotos recusadas pela IA",
         "TEXT": "As fotos que a IA recusou na conferência de identidade agora são apagadas da nota privada quando o contrato é assinado ou cancelado, ou depois do prazo escolhido em Integração › KzSign (7 dias de padrão). A nota continua, com a data em que as fotos foram apagadas."

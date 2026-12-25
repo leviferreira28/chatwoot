@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "CHAT_DARK_LIGHTER": {
+        "TITLE": "Lighter conversation in the dark theme",
+        "TEXT": "In the dark theme, the conversation background is now a lighter gray, with the background pattern a bit more visible, so messages stand out and are easier to read."
+      },
       "KZSIGN_REFUSED_PHOTOS_RETENTION": {
         "TITLE": "Retention for the photos the AI refused",
         "TEXT": "The photos the AI refused in the identity check are now removed from the private note when the contract is signed or canceled, or after the period set in Integration › KzSign (7 days by default). The note stays, with the date the photos were removed."
