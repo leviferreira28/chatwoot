@@ -5,7 +5,7 @@ class QualityAudit::Transcript
   MAX_LENGTH = 60_000
   AUDIO_LIMIT_PERCENT = 40
   MASKS = [
-    [/\b\d{2}\.?\d{3}\.?\d{3}\/?\d{4}-?\d{2}\b/, '[CNPJ]'],
+    [%r{\b\d{2}\.?\d{3}\.?\d{3}/?\d{4}-?\d{2}\b}, '[CNPJ]'],
     [/\b\d{3}\.?\d{3}\.?\d{3}[-.]?\d{2}\b/, '[CPF]'],
     [/[\w.+-]+@[\w-]+\.[\w.-]+/, '[EMAIL]'],
     [/(LOGIN|SENHA|USU[ÁA]RIO)([^:\n]*):\s*\S+/i, '\1\2: [OCULTO]'],

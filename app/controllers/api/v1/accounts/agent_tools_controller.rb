@@ -15,12 +15,7 @@ class Api::V1::Accounts::AgentToolsController < Api::V1::Accounts::BaseControlle
   def settings
     attributes = { config: @setting.config.merge(config_params) }
     attributes[:disabled_tools] = Array(params[:disabled_tools]).map(&:to_s) if params.key?(:disabled_tools)
-    # The key is never shown again; blank keeps the saved one. A key Google refuses isn't saved,
-    # so a wrong one shows here and not as a missing address in a conversation.
-    if params[:google_maps_api_key].present?
-      check_google_maps_key!(params[:google_maps_api_key])
-      attributes[:google_maps_api_key] = params[:google_maps_api_key].strip
-    end
+    attributes.merge!(google_maps_key_attributes)
     @setting.update!(attributes)
     render json: payload
   rescue GoogleMaps::ReverseGeocode::Error => e
@@ -45,8 +40,14 @@ class Api::V1::Accounts::AgentToolsController < Api::V1::Accounts::BaseControlle
   private
 
   # One address lookup of a fixed point (Serrinha, BA): Google answers it with any valid key
-  def check_google_maps_key!(key)
-    GoogleMaps::ReverseGeocode.new(key.strip, -11.6646, -39.0075).perform
+  # The key is never shown again; blank keeps the saved one. A key Google refuses isn't saved,
+  # so a wrong one shows here and not as a missing address in a conversation.
+  def google_maps_key_attributes
+    key = params[:google_maps_api_key].to_s.strip
+    return {} if key.blank?
+
+    GoogleMaps::ReverseGeocode.new(key, -11.6646, -39.0075).perform
+    { google_maps_api_key: key }
   end
 
   def fetch_setting

@@ -1,6 +1,9 @@
 # KzNet's account settings and setting records, kept apart from the upstream Account.
 module AccountKznet
   extend ActiveSupport::Concern
+  # Monthly quality audit of the attendances (Relatórios › Auditoria); a concern, so it reaches
+  # Account with this one
+  include AccountQualityAudit
 
   included do
     # Changes to the account settings go to the audit (Auditoria)
@@ -10,8 +13,6 @@ module AccountKznet
     # Contracts sent for signature (ZapSign and the KzSign)
     include AccountKzSignature
     include AccountAgentTools
-    # Monthly quality audit of the attendances (Relatórios › Auditoria)
-    include AccountQualityAudit
     kz_audited screen: 'account', label: :name, account: :id, on: %i[create update],
                fields: { only: %w[name locale domain support_email auto_resolve_duration settings] }
 

@@ -58,7 +58,7 @@ class QualityAudit::ReportPage
 
   def flagged(item)
     criteria = Array(item.result['criterios'])
-    %w[NAO\ CONFORME PARCIALMENTE\ CONFORME].flat_map { |name| criteria.select { |criterion| criterion['classificacao'] == name } }
+    ['NAO CONFORME', 'PARCIALMENTE CONFORME'].flat_map { |name| criteria.select { |criterion| criterion['classificacao'] == name } }
   end
 
   def teams_of_agent

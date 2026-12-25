@@ -75,9 +75,9 @@ RSpec.describe 'AgentTools HubSoft identification' do # rubocop:disable RSpec/De
     expect(run('obter_cliente_telefone').dig('data', 'clientes').pluck('dados_cadastro')).to eq([nil, nil])
     result = run('obter_cliente_cpf_cnpj', 'cpf_cnpj' => '52998224725')
 
-    expect(result.dig('data', 'clientes', 0, 'dados_cadastro')).to eq('rg' => '1234567', 'rg_emissor' => 'SSP-BA',
-                                                                     'data_nascimento' => '26/01/1987', 'nome_mae' => 'Joana',
-                                                                     'email' => 'maria@kznet.com.br')
+    expected = { 'rg' => '1234567', 'rg_emissor' => 'SSP-BA', 'data_nascimento' => '26/01/1987', 'nome_mae' => 'Joana',
+                 'email' => 'maria@kznet.com.br' }
+    expect(result.dig('data', 'clientes', 0, 'dados_cadastro')).to eq(expected)
   end
 
   it 'asks for a hand-over above the contract limit' do

@@ -1,3 +1,5 @@
+require 'zip'
+
 # The finished run's reports, as the n8n auditor made them: one PDF per team and one per
 # attendant (the kzsign service turns the HTML into PDF), zipped and kept on the run, and the
 # e-mail with the .zip to the recipients set in Relatórios › Auditoria.
@@ -20,13 +22,21 @@ class QualityAudit::Report
   # [file name, page] of every PDF: the teams first, then the attendants
   def pages
     done = items.select { |item| item.status == 'done' }
-    teams = done.group_by(&:team).map do |team, list|
-      ["Time_#{slug(team&.name || I18n.t('quality_audit.no_team'))}", 'team', page(team&.name || I18n.t('quality_audit.no_team'), list)]
+    team_pages(done) + agent_pages(done)
+  end
+
+  def team_pages(done)
+    done.group_by(&:team).map do |team, list|
+      name = team&.name || I18n.t('quality_audit.no_team')
+      ["Time_#{slug(name)}", 'team', page(name, list)]
     end
-    agents = done.group_by(&:user).map do |user, list|
-      ["Atendente_#{slug(user&.name)}_id#{user&.id}", 'agent', page(user&.name.to_s, list)]
+  end
+
+  def agent_pages(done)
+    done.group_by(&:user).map do |user, list|
+      name = user&.name.to_s
+      ["Atendente_#{slug(name)}_id#{user&.id}", 'agent', page(name, list)]
     end
-    teams + agents
   end
 
   def page(title, list)

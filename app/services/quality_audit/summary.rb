@@ -43,25 +43,32 @@ class QualityAudit::Summary
   end
 
   def ranking
-    @done.group_by(&:user_id).map do |user_id, list|
+    rows = @done.group_by(&:user_id).map do |user_id, list|
       { user_id: user_id, name: list.first.user&.name, average: average(list), audited: list.size,
         total_in_period: list.first.total_in_period, criticals: list.count { |item| critical?(item) },
         audio_limited: list.count(&:audio_limited) }
-    end.sort_by { |row| row[:average] }
+    end
+    rows.sort_by { |row| row[:average] }
   end
 
   def teams
-    @done.group_by(&:team_id).map do |team_id, list|
+    rows = @done.group_by(&:team_id).map do |team_id, list|
       { team_id: team_id, name: list.first.team&.name, average: average(list), audited: list.size,
         agents: list.map(&:user_id).uniq.size, criticals: list.count { |item| critical?(item) } }
-    end.sort_by { |row| row[:average] }
+    end
+    rows.sort_by { |row| row[:average] }
   end
 
   def criteria
-    tally.values.map do |row|
-      rated = row[:conforme] + row[:parcial] + row[:nao_conforme]
-      row.merge(rate: rated.zero? ? nil : ((row[:conforme] * 100 + row[:parcial] * 50).to_f / rated).round)
-    end.sort_by { |row| row[:rate] || 101 }
+    rows = tally.values.map { |row| row.merge(rate: rate(row)) }
+    rows.sort_by { |row| row[:rate] || 101 }
+  end
+
+  def rate(row)
+    rated = row[:conforme] + row[:parcial] + row[:nao_conforme]
+    return if rated.zero?
+
+    (((row[:conforme] * 100) + (row[:parcial] * 50)).to_f / rated).round
   end
 
   def tally

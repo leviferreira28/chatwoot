@@ -2,6 +2,14 @@
 # settings, one run per month and kind, and one audited conversation per item
 class CreateQualityAudits < ActiveRecord::Migration[7.1]
   def change
+    create_settings
+    create_runs
+    create_items
+  end
+
+  private
+
+  def create_settings
     create_table :quality_audit_settings do |t|
       t.references :account, null: false, index: { unique: true }
       t.boolean :enabled, null: false, default: false
@@ -14,7 +22,9 @@ class CreateQualityAudits < ActiveRecord::Migration[7.1]
       t.text :company_rules
       t.timestamps
     end
+  end
 
+  def create_runs
     create_table :quality_audit_runs do |t|
       t.references :account, null: false, index: false
       t.string :kind, null: false, default: 'agents'
@@ -29,7 +39,9 @@ class CreateQualityAudits < ActiveRecord::Migration[7.1]
       # The default name passes PostgreSQL's 63-character limit
       t.index [:account_id, :kind, :period_start], unique: true, name: 'index_quality_audit_runs_on_account_kind_period'
     end
+  end
 
+  def create_items
     create_table :quality_audit_items do |t|
       t.references :quality_audit_run, null: false, index: false
       t.bigint :account_id, null: false

@@ -4,6 +4,9 @@
 class Api::V1::Accounts::QualityAudit::RunsController < Api::V1::Accounts::BaseController
   include QualityAuditFeature
 
+  # Criteria without a reservation
+  COMPLIANT = %w[CONFORME N/A].freeze
+
   before_action -> { check_authorization(:quality_audit) }
   before_action :fetch_run, only: [:show, :report]
 
@@ -55,6 +58,6 @@ class Api::V1::Accounts::QualityAudit::RunsController < Api::V1::Accounts::BaseC
 
   # The criteria with a reservation (partially or not compliant)
   def flagged(item)
-    Array(item.result['criterios']).reject { |criterion| %w[CONFORME N/A].include?(criterion['classificacao']) }.pluck('criterio')
+    Array(item.result['criterios']).reject { |criterion| COMPLIANT.include?(criterion['classificacao']) }.pluck('criterio')
   end
 end

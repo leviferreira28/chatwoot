@@ -43,8 +43,13 @@ class QualityAudit::Sampler
   def with_teams(rows)
     teams = run.account.conversations.where(id: rows.pluck(:conversation_id)).pluck(:id, :team_id).to_h
     rows.each { |row| row[:team_id] = teams[row[:conversation_id]] }
-    usual = rows.select { |row| row[:team_id] }.group_by { |row| row[:user_id] }
-                .transform_values { |list| list.map { |row| row[:team_id] }.tally.max_by(&:last).first }
+    usual = usual_teams(rows)
     rows.each { |row| row[:team_id] ||= usual[row[:user_id]] }
+  end
+
+  # { user_id => the team most of the attendant's drawn conversations have }
+  def usual_teams(rows)
+    by_user = rows.select { |row| row[:team_id] }.group_by { |row| row[:user_id] }
+    by_user.transform_values { |list| list.pluck(:team_id).tally.max_by(&:last).first }
   end
 end

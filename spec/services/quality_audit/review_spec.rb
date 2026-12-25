@@ -20,8 +20,8 @@ RSpec.describe QualityAudit::Review do
 
     expect(item.reload).to have_attributes(status: 'done', score: 50, classification: 'Regular', critical: false)
     expect(item.result['criterios'].pluck('nota')).to eq([50, 50, nil])
-    expect(QualityAudit::Completion).to have_received(:new).with(hash_including(model: 'gpt-test',
-                                                                               system: include('Informar a fidelidade na troca de plano')))
+    expected = hash_including(model: 'gpt-test', system: include('Informar a fidelidade na troca de plano'))
+    expect(QualityAudit::Completion).to have_received(:new).with(expected)
   end
 
   it 'makes a critical failure Critico whatever the average' do
