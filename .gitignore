@@ -110,3 +110,7 @@ Procfile.worktree
 # Cache that `rake ruby_llm:refresh_models` writes next to the model registry
 config/llm_models.json.published.json
 /public/kzsign/blaze_face_short_range.tflite
+
+# Python cache (kzsign tests)
+__pycache__/
+*.pyc
