@@ -12,6 +12,7 @@ import Button from 'dashboard/components-next/button/Button.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import FiltersDialog from './FiltersDialog.vue';
 import AgentEditor from './AgentEditor.vue';
+import TemplateSetup from './TemplateSetup.vue';
 import { channelChanges } from './channelChoice';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 
@@ -36,8 +37,7 @@ const reasons = ref([]);
 const editing = ref(null);
 const filtersDialog = ref(null);
 const editorDialog = ref(null);
-const templates = ref([]);
-const showTemplates = ref(false);
+const templateSetup = ref(null);
 const isLoading = ref(false);
 const isSaving = ref(false);
 
@@ -87,21 +87,10 @@ const loadOptions = async () => {
   reasons.value = reasonsResponse.data.payload.filter(reason => reason.active);
 };
 
-// "Modelos prontos": opens a new agent filled from the chosen template, to review and save
-const toggleTemplates = async () => {
-  showTemplates.value = !showTemplates.value;
-  if (!showTemplates.value || templates.value.length) return;
-  try {
-    const { data } = await AiAgentsAPI.templates();
-    templates.value = data.payload;
-  } catch (error) {
-    useAlert(errorOf(error));
-  }
-};
-
-const useTemplate = template => {
-  editing.value = { ...template, key: undefined, active: true };
-  showTemplates.value = false;
+// "Novo agente": from scratch, or from a template filled with the company's data, opened
+// in the editor to review and save
+const fromTemplate = agent => {
+  editing.value = { ...agent, active: true };
 };
 
 // The agent, then the channels it takes or leaves; turning the AI on in a channel is
@@ -184,16 +173,9 @@ onMounted(async () => {
             @click="filtersDialog.open()"
           />
           <Button
-            :label="$t('AI_AGENTS.TEMPLATES.BUTTON')"
-            icon="i-lucide-library"
-            slate
-            faded
-            @click="toggleTemplates"
-          />
-          <Button
             :label="$t('AI_AGENTS.NEW')"
             icon="i-lucide-plus"
-            @click="editing = {}"
+            @click="templateSetup.open()"
           />
         </template>
       </BaseSettingsHeader>
@@ -213,42 +195,11 @@ onMounted(async () => {
             })
           }}
         </p>
-        <section
-          v-if="showTemplates"
-          class="flex flex-col gap-3 p-4 rounded-xl outline outline-1 outline-n-weak bg-n-solid-1"
-        >
-          <span class="text-label-small text-n-slate-11">
-            {{ $t('AI_AGENTS.TEMPLATES.HELP') }}
-          </span>
-          <div class="grid gap-3 sm:grid-cols-3">
-            <div
-              v-for="template in templates"
-              :key="template.key"
-              class="flex flex-col gap-2 p-3 rounded-lg bg-n-alpha-1"
-            >
-              <span class="flex items-center gap-2">
-                <span class="text-heading-3 text-n-slate-12">
-                  {{ template.name }}
-                </span>
-                <code
-                  class="px-1.5 py-0.5 rounded-md text-label-small bg-n-alpha-2 text-n-slate-11"
-                >
-                  {{ template.role }}
-                </code>
-              </span>
-              <span class="flex-1 text-label-small text-n-slate-11">
-                {{ template.handoff_description }}
-              </span>
-              <div>
-                <Button
-                  :label="$t('AI_AGENTS.TEMPLATES.USE')"
-                  xs
-                  @click="useTemplate(template)"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
+        <TemplateSetup
+          ref="templateSetup"
+          @blank="editing = {}"
+          @done="fromTemplate"
+        />
 
         <FiltersDialog ref="filtersDialog" :channels="channels" />
 

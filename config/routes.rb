@@ -243,6 +243,7 @@ Rails.application.routes.draw do
             end
             collection do
               get :templates
+              post :render_template
               post :preview
               post :test_model
               patch :channels, action: :channels_update

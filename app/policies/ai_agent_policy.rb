@@ -19,6 +19,10 @@ class AiAgentPolicy < ApplicationPolicy
     @account_user.administrator?
   end
 
+  def render_template?
+    @account_user.administrator?
+  end
+
   def preview?
     @account_user.administrator?
   end

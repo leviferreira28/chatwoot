@@ -140,6 +140,27 @@ RSpec.describe 'AI agents API', type: :request do
     expect(response.parsed_body['payload'].pluck('role')).to eq(%w[comercial suporte triagem])
   end
 
+  it 'fills a template with the company data without saving, and keeps it on the agent' do
+    post "#{url}/render_template", params: { key: 'triagem', values: { tv: false, cidades: 'Feira de Santana' } },
+                                   headers: admin.create_new_auth_token, as: :json
+    filled = response.parsed_body
+
+    expect(filled).to include('template_key' => 'triagem', 'role' => 'triagem')
+    expect(filled['template_values']).to include('tv' => '', 'cidades' => 'Feira de Santana')
+    expect(filled['tools']).not_to include('enviar_login_kzplay')
+    expect(account.ai_agents.count).to eq(0)
+
+    post url, params: { ai_agent: filled.slice('name', 'role', 'prompt', 'template_key', 'template_values') },
+              headers: admin.create_new_auth_token, as: :json
+    expect(account.ai_agents.last).to have_attributes(template_key: 'triagem', template_values: include('cidades' => 'Feira de Santana'))
+  end
+
+  it 'answers not found for an unknown template' do
+    post "#{url}/render_template", params: { key: 'nenhum' }, headers: admin.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:not_found)
+  end
+
   it 'refuses agents' do
     get url, headers: agent_user.create_new_auth_token, as: :json
 

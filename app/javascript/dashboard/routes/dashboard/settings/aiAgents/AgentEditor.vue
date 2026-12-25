@@ -5,17 +5,12 @@ import Button from 'dashboard/components-next/button/Button.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
 import { sectionsFor } from '../agentTools/toolGroups';
 import ModelWizard from './ModelWizard.vue';
+import TemplateSetup from './TemplateSetup.vue';
 import AgentPhoto from './AgentPhoto.vue';
 import FollowupSettings from './FollowupSettings.vue';
 import { followupOf } from './followupChoice';
 import { DEFAULT_REASONING_EFFORT, usesReasoning } from './modelChoice';
 import { channelIdsOf } from './channelChoice';
-
-const omit = (object, key) => {
-  const copy = { ...object };
-  delete copy[key];
-  return copy;
-};
 
 // One agent, in its own window, as a step-by-step (Identidade → Prompt → Ferramentas →
 // Modelo → Canais → Retomada → Prévia, saved only at the end): who it is, its prompt and internal base, the tools
@@ -33,6 +28,12 @@ const props = defineProps({
 });
 
 const emit = defineEmits(['save', 'cancel']);
+
+const omit = (object, key) => {
+  const copy = { ...object };
+  delete copy[key];
+  return copy;
+};
 
 const TABS = [
   'identity',
@@ -90,6 +91,8 @@ watch(
       active: agent.active !== false,
       channel_ids: channelIdsOf(props.channels, agent.id),
       followup: followupOf(agent),
+      template_key: agent.template_key || null,
+      template_values: agent.template_values || {},
     };
     preview.value = null;
   },
@@ -222,6 +225,26 @@ const markers = computed(() => [
   ...(form.value.internal_base.match(MARKER) || []),
 ]);
 
+// "Atualizar pelo modelo": the template's current texts, filled with the company's data typed
+// when the agent was created (editable there), replace the prompt, the base, the handoff and the
+// tools in this form, to review; nothing is saved until Salvar
+const templateSetup = ref(null);
+const openTemplateUpdate = () => {
+  templateSetup.value.openForUpdate(form.value);
+};
+const applyTemplate = data => {
+  form.value = {
+    ...form.value,
+    handoff_description: data.handoff_description,
+    prompt: data.prompt,
+    internal_base: data.internal_base,
+    tools: [...data.tools],
+    template_key: data.template_key,
+    template_values: data.template_values,
+  };
+  preview.value = null;
+};
+
 const hasAgentsVariable = computed(() =>
   form.value.prompt.includes(AGENTS_VARIABLE)
 );
@@ -306,6 +329,23 @@ const hasAgentsVariable = computed(() =>
     </div>
 
     <div v-else-if="tab === 'prompt'" class="flex flex-col gap-3">
+      <div
+        v-if="form.template_key"
+        class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-n-alpha-1"
+      >
+        <span class="text-label-small text-n-slate-11">
+          {{ $t('AI_AGENTS.SETUP.FROM_TEMPLATE_NOTE') }}
+        </span>
+        <Button
+          :label="$t('AI_AGENTS.SETUP.UPDATE')"
+          icon="i-lucide-refresh-cw"
+          slate
+          faded
+          xs
+          @click="openTemplateUpdate"
+        />
+        <TemplateSetup ref="templateSetup" @done="applyTemplate" />
+      </div>
       <div class="flex flex-col gap-1">
         <span class="text-label-small text-n-slate-11">
           {{ $t('AI_AGENTS.FORM.VARIABLES') }}
@@ -417,7 +457,9 @@ const hasAgentsVariable = computed(() =>
             :key="index"
             class="flex flex-wrap items-center gap-2 px-3 py-2 rounded-lg bg-n-alpha-1 text-label"
           >
-            <span class="text-n-slate-11">{{ index + 1 }}º</span>
+            <span class="text-n-slate-11">
+              {{ $t('AI_AGENTS.FORM.ORDER', { position: index + 1 }) }}
+            </span>
             <span class="text-n-slate-12">
               {{ credentialName(item.credential_id) }}
             </span>

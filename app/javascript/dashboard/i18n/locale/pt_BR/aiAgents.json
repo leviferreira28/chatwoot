@@ -61,7 +61,8 @@
       "ADD_FALLBACK": "Adicionar reserva",
       "VARIABLES": "Variáveis (clique para inserir onde está o cursor). As da conversa (protocolo, telefone, nome, cliente, contrato) já vão no contexto técnico, no fim do prompt: usá-las no meio do texto deixa cada chamada mais cara, porque a IA não consegue reaproveitar o começo do prompt.",
       "BACK": "Voltar",
-      "NEXT": "Próximo"
+      "NEXT": "Próximo",
+      "ORDER": "{position}º"
     },
     "PREVIEW": {
       "TOKENS": "Cerca de {count} tokens",
@@ -84,9 +85,6 @@
       "agente_comercial": "O nome do agente com a função comercial"
     },
     "TEMPLATES": {
-      "BUTTON": "Modelos prontos",
-      "HELP": "Comece de um agente pronto. Ele abre preenchido para você revisar antes de salvar. Os nomes da empresa e dos agentes entram sozinhos; o que for diferente na sua empresa vem marcado com « ».",
-      "USE": "Usar este modelo",
       "MARKERS": "{count} trecho(s) marcado(s) com « » para trocar antes de ligar o agente:"
     },
     "FILTERS": {
@@ -204,6 +202,24 @@
       "SUMMARY": "Com esses tempos: 1ª retomada aos {first} min, 2ª aos {second} min e encerramento aos {total} min depois da última mensagem da IA, sempre dentro do horário escolhido.",
       "BAD_HOURS": "O horário de início precisa ser antes do fim.",
       "AUTO_RESOLVE_WARNING": "A resolução automática por inatividade (Automação › Fluxo de Conversa) fecha a conversa com {minutes} min, antes do fim da retomada ({total} min). Aumente esse tempo ou reduza os tempos daqui."
+    },
+    "SETUP": {
+      "TITLE": "Novo agente",
+      "DATA_TITLE": "Dados da empresa · {name}",
+      "DATA_HELP": "O modelo já vem pronto. Aqui você diz o que a sua empresa oferece: produto desligado sai do prompt, da base e das ferramentas, e o nome digitado entra no lugar. O que você não mudar fica com o padrão do sistema.",
+      "BLANK": "Começar do zero",
+      "BLANK_HELP": "Prompt e base em branco, para escrever o seu próprio agente.",
+      "FROM_TEMPLATE": "Usar o modelo {name}",
+      "PRODUCTS": "Produtos que a empresa oferece",
+      "FIELDS": "Dados da empresa",
+      "CREATE": "Criar e revisar",
+      "APPLY": "Atualizar textos",
+      "BACK": "Escolher outro modelo",
+      "CREATE_NOTE": "O agente abre preenchido para você revisar. Nada é salvo antes de clicar em Salvar.",
+      "UPDATE_NOTE": "O prompt, a base interna, a descrição de transferência e as ferramentas voltam aos do modelo atual, com estes dados. Ajustes feitos à mão nesses textos serão substituídos. Nada é salvo antes de clicar em Salvar.",
+      "UPDATE": "Atualizar pelo modelo",
+      "FROM_TEMPLATE_NOTE": "Este agente foi criado por um modelo. Quando o modelo melhorar, você pode trazer os textos novos com os dados da sua empresa.",
+      "TEMPLATE_GONE": "O modelo deste agente não existe mais."
     }
   }
 }

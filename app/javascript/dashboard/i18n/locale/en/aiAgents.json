@@ -61,7 +61,8 @@
       "ADD_FALLBACK": "Add fallback",
       "VARIABLES": "Variables (click to insert at the cursor). The conversation ones (protocol, phone, name, customer, contract) already go in the technical context at the end of the prompt: using them in the middle of the text makes each call cost more, because the AI can't reuse the start of the prompt.",
       "BACK": "Back",
-      "NEXT": "Next"
+      "NEXT": "Next",
+      "ORDER": "#{position}"
     },
     "PREVIEW": {
       "TOKENS": "About {count} tokens",
@@ -84,9 +85,6 @@
       "agente_comercial": "The name of the agent with the comercial role"
     },
     "TEMPLATES": {
-      "BUTTON": "Ready-made agents",
-      "HELP": "Start from a ready-made agent. It opens filled in for you to review before saving. The company and agent names fill in by themselves; what differs in your company is marked with « ».",
-      "USE": "Use this template",
       "MARKERS": "{count} part(s) marked with « » to replace before turning the agent on:"
     },
     "FILTERS": {
@@ -204,6 +202,24 @@
       "SUMMARY": "With these times: 1st follow-up at {first} min, 2nd at {second} min and closing at {total} min after the AI's last message, always within the chosen hours.",
       "BAD_HOURS": "The start hour must be before the end.",
       "AUTO_RESOLVE_WARNING": "The inactivity auto-resolve (Automation › Conversation Workflow) closes the conversation at {minutes} min, before the follow-up ends ({total} min). Raise that time or lower the times here."
+    },
+    "SETUP": {
+      "TITLE": "New agent",
+      "DATA_TITLE": "Company data · {name}",
+      "DATA_HELP": "The template is ready. Tell it what your company offers: a product turned off leaves the prompt, the base and the tools, and the name you type replaces the default. Anything you don't change keeps the system default.",
+      "BLANK": "Start from scratch",
+      "BLANK_HELP": "Blank prompt and base, to write your own agent.",
+      "FROM_TEMPLATE": "Use the {name} template",
+      "PRODUCTS": "Products your company offers",
+      "FIELDS": "Company data",
+      "CREATE": "Create and review",
+      "APPLY": "Update texts",
+      "BACK": "Choose another template",
+      "CREATE_NOTE": "The agent opens filled in for you to review. Nothing is saved until you click Save.",
+      "UPDATE_NOTE": "The prompt, the internal base, the handoff description and the tools go back to the current template's, with this data. Manual edits to those texts will be replaced. Nothing is saved until you click Save.",
+      "UPDATE": "Update from template",
+      "FROM_TEMPLATE_NOTE": "This agent was created from a template. When the template improves, you can bring in the new texts with your company data.",
+      "TEMPLATE_GONE": "This agent's template no longer exists."
     }
   }
 }

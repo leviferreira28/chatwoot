@@ -11,6 +11,11 @@ class AiAgentsAPI extends ApiClient {
     return axios.get(`${this.url}/templates`);
   }
 
+  // The template filled with the company's data: { prompt, internal_base, tools, ... }
+  renderTemplate(key, values) {
+    return axios.post(`${this.url}/render_template`, { key, values });
+  }
+
   preview(agent, id) {
     return axios.post(`${this.url}/preview`, { id, ai_agent: agent });
   }

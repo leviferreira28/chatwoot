@@ -1,4 +1,23 @@
 name: Kaio
 role: suporte
-handoff_description: Suporte técnico com cliente e contrato já identificados - sem conexão, lentidão, oscilação, reinício, Wi-Fi, dispositivo, uso do KzPlay e falha técnica do chip.
+handoff_description: "Suporte técnico com cliente e contrato já identificados - sem conexão, lentidão, oscilação, reinício, Wi-Fi, dispositivo[[#tv]], uso do [[tv]][[/tv]][[#movel]] e falha técnica do chip[[/movel]]."
 tools: [diagnostico_conexao, reiniciar_cpe, desbloqueio_confianca, enviar_login_kzplay, consultar_base_conhecimento]
+# Tools that go away with a product the company doesn't offer
+product_tools:
+  tv: [enviar_login_kzplay]
+# Products the company may offer: off takes their parts of the prompt and the base out; the name
+# typed replaces [[key]] in the text
+products:
+  - key: tv
+    label: Serviço de TV
+    help: App de TV próprio que vem no plano. Desligue se a empresa não oferece TV.
+    default: KzPlay
+  - key: tv_parceira
+    label: App de TV parceiro
+    help: App alternativo usado em aparelhos sem o app próprio (ex. Roku). Só vale com o serviço de TV ligado.
+    default: CDNTV
+    requires: tv
+  - key: movel
+    label: Plano móvel (chip 5G)
+    help: Chip e planos 5G, avulsos ou em combo com a fibra. Desligue se a empresa não vende chip.
+    default: KzMóvel

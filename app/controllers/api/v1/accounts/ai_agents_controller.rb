@@ -3,8 +3,8 @@
 # built from the form as it is, saved or not.
 class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
   FIELDS = [:name, :role, :handoff_description, :prompt, :internal_base, :credential_id, :model, :reasoning_effort,
-            :default_reason_id, :active,
-            { tools: [], fallbacks: [:credential_id, :model], followup: AiAgentFollowup::FOLLOWUP_DEFAULTS.keys }].freeze
+            :default_reason_id, :active, :template_key,
+            { tools: [], fallbacks: [:credential_id, :model], followup: AiAgentFollowup::FOLLOWUP_DEFAULTS.keys, template_values: {} }].freeze
   TEST_PROMPT = 'Responda apenas: ok'.freeze
 
   before_action -> { check_authorization(AiAgent) }
@@ -40,9 +40,19 @@ class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
     render json: present(@agent.reload)
   end
 
-  # "Modelos prontos": one agent per role, to start from
+  # Novo agente › Usar um modelo: one agent per role, with the products and company data it asks
   def templates
     render json: { payload: AiAgents::Templates.all }
+  end
+
+  # The template filled with the company's data (products offered and their names, cities...),
+  # for a new agent or to update one created from it ("Atualizar pelo modelo"). Nothing is saved:
+  # the editor opens with it to review.
+  def render_template
+    agent = AiAgents::Templates.render(params.require(:key), params.fetch(:values, ActionController::Parameters.new).permit!.to_h)
+    return head :not_found if agent.nil?
+
+    render json: agent
   end
 
   def preview
@@ -102,7 +112,7 @@ class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
 
   def present(agent)
     agent.slice(:id, :name, :role, :handoff_description, :prompt, :internal_base, :tools, :credential_id, :model, :reasoning_effort, :fallbacks,
-                :default_reason_id, :active, :updated_at)
+                :default_reason_id, :active, :updated_at, :template_key, :template_values)
          .merge(credential_name: agent.credential&.name, channel_count: agent.ai_agent_inboxes.size, avatar_url: agent.avatar_url,
                 followup: agent.followup_settings)
   end

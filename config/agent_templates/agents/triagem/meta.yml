@@ -1,4 +1,33 @@
 name: Katia
 role: triagem
-handoff_description: Identificação do cliente, financeiro (fatura, desbloqueio, pagamento), login do KzPlay, informações gerais e cancelamento. Recebe a primeira mensagem.
+handoff_description: "Identificação do cliente, financeiro (fatura, desbloqueio, pagamento), [[#tv]]login do [[tv]], [[/tv]]informações gerais e cancelamento. Recebe a primeira mensagem."
 tools: [obter_cliente_telefone, obter_cliente_cpf_cnpj, selecionar_contrato, listar_faturas_cliente, enviar_fatura_cliente, desbloqueio_confianca, enviar_login_kzplay, consultar_base_conhecimento]
+# Tools that go away with a product the company doesn't offer
+product_tools:
+  tv: [enviar_login_kzplay]
+# Products the company may offer: off takes their parts of the prompt and the base out; the name
+# typed replaces [[key]] in the text
+products:
+  - key: tv
+    label: Serviço de TV
+    help: App de TV próprio que vem no plano. Desligue se a empresa não oferece TV.
+    default: KzPlay
+  - key: tv_parceira
+    label: App de TV parceiro
+    help: App alternativo usado em aparelhos sem o app próprio (ex. Roku). Só vale com o serviço de TV ligado.
+    default: CDNTV
+    requires: tv
+  - key: movel
+    label: Plano móvel (chip 5G)
+    help: Chip e planos 5G, avulsos ou em combo com a fibra. Desligue se a empresa não vende chip.
+    default: KzMóvel
+# Other company data asked when the agent is created ([[key]] in the text)
+fields:
+  - key: cidades
+    label: Cidades das lojas
+    help: Onde ficam as lojas físicas (atendimento e retirada de chip).
+    default: Serrinha ou Teofilândia
+  - key: cidade_exemplo
+    label: Cidade de exemplo
+    help: Uma cidade atendida, usada nos exemplos de pergunta de cobertura.
+    default: Serrinha

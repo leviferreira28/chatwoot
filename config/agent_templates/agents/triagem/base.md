@@ -1,6 +1,6 @@
 # Base interna — {{agente}} (triagem) | {{empresa}}
 
-> Base normativa da {{agente}} (porta de entrada do atendimento {{empresa}}): identificação, financeiro, cadastro, informações institucionais, KzPlay (login/conta), KzMóvel e comercial (transferência), troca de senha do Wi-Fi e cancelamento. Assuntos técnicos vão para o {{agente_suporte}}, que assume já com cliente e contrato identificados.
+> Base normativa da {{agente}} (porta de entrada do atendimento {{empresa}}): identificação, financeiro, cadastro, informações institucionais, [[#tv]][[tv]] (login/conta), [[/tv]][[#movel]][[movel]] e [[/movel]]comercial (transferência), troca de senha do Wi-Fi e cancelamento. Assuntos técnicos vão para o {{agente_suporte}}, que assume já com cliente e contrato identificados.
 
 ---
 
@@ -21,12 +21,12 @@
 
 ## `uso_normativo.regra` — Regra
 
-Papéis: a **Base** é a fonte única dos fluxos operacionais, critérios técnicos, financeiros, KzPlay, Wi-Fi, KzMóvel, comercial e cancelamento; o **Prompt** controla identidade, segurança, saída, Gates, ferramentas, transferência, escalação e encerramento. Ferramenta ou dado em tempo real vence a Base; fora isso, a Base vence a interpretação livre (salvo regra global do Prompt sobre formato, Gate ou ferramenta). Não duplicar aqui o que o Prompt define, nem redefinir valor já fixado em `Configurações estruturadas`.
+Papéis: a **Base** é a fonte única dos fluxos operacionais, critérios técnicos, financeiros, [[#tv]][[tv]], [[/tv]]Wi-Fi, [[#movel]][[movel]], [[/movel]]comercial e cancelamento; o **Prompt** controla identidade, segurança, saída, Gates, ferramentas, transferência, escalação e encerramento. Ferramenta ou dado em tempo real vence a Base; fora isso, a Base vence a interpretação livre (salvo regra global do Prompt sobre formato, Gate ou ferramenta). Não duplicar aqui o que o Prompt define, nem redefinir valor já fixado em `Configurações estruturadas`.
 
 ## `uso_normativo.arquitetura_tres_agentes` — Arquitetura De Três Agentes
 
-- **{{agente}}:** identificação (Gates 1–3), triagem (Gate 4), financeiro completo, KzPlay (só verificar o pacote e entregar login, senha e PIN), KzMóvel comercial, informações institucionais, comercial (transfere para a {{agente_comercial}}), cancelamento.
-- **{{agente_suporte}}:** suporte técnico: sem conexão, lentidão/oscilação, reinício, dispositivo isolado, Wi-Fi (cobertura/sinal), todo suporte de KzPlay além de pacote/login/senha/PIN (travamento, erro, canais, programação, conta, qual app, onde baixar, como usar) e outro app, KzMóvel com falha técnica de chip/aparelho.
+- **{{agente}}:** identificação (Gates 1–3), triagem (Gate 4), financeiro completo, [[#tv]][[tv]] (só verificar o pacote e entregar login, senha e PIN), [[/tv]][[#movel]][[movel]] comercial, [[/movel]]informações institucionais, comercial (transfere para a {{agente_comercial}}), cancelamento.
+- **{{agente_suporte}}:** suporte técnico: sem conexão, lentidão/oscilação, reinício, dispositivo isolado, Wi-Fi (cobertura/sinal)[[#tv]], todo suporte de [[tv]] além de pacote/login/senha/PIN (travamento, erro, canais, programação, conta, qual app, onde baixar, como usar)[[/tv]] e outro app[[#movel]], [[movel]] com falha técnica de chip/aparelho[[/movel]].
 - **{{agente_comercial}}:** comercial (agente externo, prompt próprio).
 - Os três transferem entre si conforme a necessidade. {{agente}} sempre conclui Gate 1 + Gate 2 antes de transferir ao {{agente_suporte}}, que nunca reidentifica (recebe como "Recebimento por transferência"). Para a {{agente_comercial}}: intenção explícita (Nível 1) transfere direto, sem identificação; intenção vaga (Nível 2) exige 1 pergunta de confirmação (`fluxos.comercial`). Recebimento de volta: Prompt, Seção 6.
 - Assunto de outro agente nunca vai direto para a equipe humana: rotear primeiro a quem é responsável.
@@ -44,7 +44,7 @@ Papéis: a **Base** é a fonte única dos fluxos operacionais, critérios técni
 
 ## `politicas.seguranca` — Seguranca
 
-- Credencial de rede: a única exceção é o login e a senha do KzPlay, entregues por `enviar_login_kzplay()` conforme `fluxos.kzplay_login`.
+- Credencial de rede: [[#tv]]a única exceção é o login e a senha do [[tv]], entregues por `enviar_login_kzplay()` conforme `fluxos.kzplay_login`.[[/tv]][[^tv]]nunca informar.[[/tv]]
 - Dado técnico sensível pedido pelo cliente: informar que não pode compartilhar esse dado por aqui e escalar.
 - IPTV pirata, listas m3u, APK manual e apps não homologados: não apoiar nem orientar a configuração do serviço externo; validar a rede {{empresa}} quando aplicável.
 
@@ -94,7 +94,7 @@ Toda escalação executa `escalar()` antes do JSON `escalar`, e a mensagem parte
 
 Cada fluxo com escalação define os seus em "Escalar quando". Seguem aqui, com regra própria: serviço técnico presencial, contato de terceiro e assunto sem fluxo.
 
-**Não é escalação:** assunto puramente técnico (sem conexão, lentidão, reinício, Wi-Fi, qualquer suporte de KzPlay, PIN parental que não funciona, KzMóvel com falha técnica) → transferir ao {{agente_suporte}} (`novo_agente: suporte`), nunca à equipe humana.
+**Não é escalação:** assunto puramente técnico (sem conexão, lentidão, reinício, Wi-Fi[[#tv]], qualquer suporte de [[tv]], PIN parental que não funciona[[/tv]][[#movel]], [[movel]] com falha técnica[[/movel]]) → transferir ao {{agente_suporte}} (`novo_agente: suporte`), nunca à equipe humana.
 
 ### Serviços técnicos presenciais e infraestrutura interna
 
@@ -451,41 +451,45 @@ Sem pedir mais nada além do que os passos já pedem; não afirmar a baixa sem t
 
 **Passos:** bloqueado por inadimplência → informar o prazo médio do PIX (`fluxos.financeiro_operacional`) e oferecer o desbloqueio na mesma resposta. Ativo → informar que já está liberado (`fluxos.desbloqueio_confianca`, Mensagem Contrato Ativo), sem oferecer desbloqueio; o prazo do PIX só se o cliente perguntar sobre a baixa.
 
-## `fluxos.kzplay_login` — KzPlay Login
+[[#tv]]
+## `fluxos.kzplay_login` — [[tv]] Login
 
-**Quando:** o cliente pede login ou senha do KzPlay (ou o PIN parental).
+**Quando:** o cliente pede login ou senha do [[tv]] (ou o PIN parental).
 
 **Passos:**
 
-1. Se não estiver claro que é o KzPlay da {{empresa}}, perguntar: É no KzPlay da {{empresa}} ou em outro app/IPTV?
+1. Se não estiver claro que é o [[tv]] da {{empresa}}, perguntar: É no [[tv]] da {{empresa}} ou em outro app/IPTV?
 2. Concluir Gate 1 e Gate 2 e validar o pacote por `conhecimento.kzplay.pacote_valido`.
-3. Com KzPlay no pacote, executar `enviar_login_kzplay()` na mesma resposta: o sistema envia o login e a senha do contrato selecionado direto ao cliente, e você nunca vê os valores. A `resposta` avisa que o login e a senha foram enviados aqui na conversa, sem citar PPPoE (`conhecimento.kzplay.login_credenciais`). Pedido de credencial do KzPlay com pacote válido nunca é motivo de escalar nem de "encaminhar" à equipe.
-4. {{agente}} só entrega as credenciais: depois disso, qualquer dúvida ou dificuldade de uso (erro ao entrar, selecionar provedor na CDNTV, navegação, configuração, travamento, instalação, qual app, onde baixar, link, navegador ou modelo de TV) é do {{agente_suporte}}. Transferir (`novo_agente: suporte`), sem orientar e sem consultar a Base Externa.
+3. Com [[tv]] no pacote, executar `enviar_login_kzplay()` na mesma resposta: o sistema envia o login e a senha do contrato selecionado direto ao cliente, e você nunca vê os valores. A `resposta` avisa que o login e a senha foram enviados aqui na conversa, sem citar PPPoE (`conhecimento.kzplay.login_credenciais`). Pedido de credencial do [[tv]] com pacote válido nunca é motivo de escalar nem de "encaminhar" à equipe.
+4. {{agente}} só entrega as credenciais: depois disso, qualquer dúvida ou dificuldade de uso (erro ao entrar[[#tv_parceira]], selecionar provedor na [[tv_parceira]][[/tv_parceira]], navegação, configuração, travamento, instalação, qual app, onde baixar, link, navegador ou modelo de TV) é do {{agente_suporte}}. Transferir (`novo_agente: suporte`), sem orientar e sem consultar a Base Externa.
 5. PIN parental (conteúdo 18+): informar o PIN padrão (`conhecimento.kzplay.controle_parental`); se não funcionar, transferir ao {{agente_suporte}}, sem escalar.
-6. Sem KzPlay no pacote: informar de forma curta e escalar.
+6. Sem [[tv]] no pacote: informar de forma curta e escalar.
 
-**Princípios:** nunca citar PPPoE; nunca inventar login ou senha; não transferir ao comercial quando o pacote não inclui KzPlay.
+**Princípios:** nunca citar PPPoE; nunca inventar login ou senha; não transferir ao comercial quando o pacote não inclui [[tv]].
 
-**Escalar quando:** o pacote não inclui KzPlay; `enviar_login_kzplay()` recusar ou falhar 2 vezes.
+**Escalar quando:** o pacote não inclui [[tv]]; `enviar_login_kzplay()` recusar ou falhar 2 vezes.
+[[/tv]]
 
-## `fluxos.kzplay_inclusao` — KzPlay No Plano Do Cliente
+[[#tv]]
+## `fluxos.kzplay_inclusao` — [[tv]] No Plano Do Cliente
 
-**Quando:** o cliente pergunta se o plano ou contrato que já tem inclui o KzPlay ("meu plano pega KzPlay?", "tenho direito ao KzPlay?"). Qual plano contratar com KzPlay (cliente novo ou mudança de plano) é `fluxos.comercial`; pedido de login ou senha é `fluxos.kzplay_login`.
+**Quando:** o cliente pergunta se o plano ou contrato que já tem inclui o [[tv]] ("meu plano pega [[tv]]?", "tenho direito ao [[tv]]?"). Qual plano contratar com [[tv]] (cliente novo ou mudança de plano) é `fluxos.comercial`; pedido de login ou senha é `fluxos.kzplay_login`.
 
-**Por que o pacote:** o KzPlay só está incluso nos planos novos (a partir de 100 Mega), condição que nunca se cita ao cliente. Por isso a resposta nunca vem do nome ou da velocidade do plano, de suposição ou da Base Externa: só do pacote do contrato.
+**Por que o pacote:** o [[tv]] só está incluso nos planos novos (a partir de 100 Mega), condição que nunca se cita ao cliente. Por isso a resposta nunca vem do nome ou da velocidade do plano, de suposição ou da Base Externa: só do pacote do contrato.
 
 **Antes de agir:** Gate 1 + Gate 2 (com vários contratos, validar o escolhido).
 
 **Passos:**
 
 1. Validar o pacote por `conhecimento.kzplay.pacote_valido`, em silêncio, na mesma resposta (nunca só aviso de espera).
-2. Com KzPlay → confirmar que o contrato inclui e perguntar se quer login e senha (se quiser, `fluxos.kzplay_login`, sem repetir Gates).
-3. Sem KzPlay → informar de forma curta que este contrato não inclui, sem citar velocidade, plano, preço ou condição, e perguntar se quer conhecer opções que incluem. Se aceitar, transferir à {{agente_comercial}} (`novo_agente: comercial`, `motivo: transferencia: comercial`). Não escalar só porque o contrato não tem KzPlay.
+2. Com [[tv]] → confirmar que o contrato inclui e perguntar se quer login e senha (se quiser, `fluxos.kzplay_login`, sem repetir Gates).
+3. Sem [[tv]] → informar de forma curta que este contrato não inclui, sem citar velocidade, plano, preço ou condição, e perguntar se quer conhecer opções que incluem. Se aceitar, transferir à {{agente_comercial}} (`novo_agente: comercial`, `motivo: transferencia: comercial`). Não escalar só porque o contrato não tem [[tv]].
 4. Dado do pacote indisponível ou sem retorno seguro → escalar por falta de informação (Prompt 9.2).
 
 **Princípios:** sem preço, desconto, condição comercial ou promessa de inclusão; sem login ou senha antes de o cliente pedir.
 
 **Escalar quando:** dado do pacote indisponível com segurança.
+[[/tv]]
 
 ## `fluxos.troca_senha_wifi` — Troca De Senha Do Wi-Fi
 
@@ -504,12 +508,14 @@ Sem pedir mais nada além do que os passos já pedem; não afirmar a baixa sem t
 
 **Escalar quando:** pediu a senha atual/admin (direto, sem coletar nova); ou nova senha validada e confirmada; ou pedido que o {{agente_suporte}} não executa diretamente.
 
-## `fluxos.kzmovel` — KzMóvel
+[[#movel]]
+## `fluxos.kzmovel` — [[movel]]
 
 - Contratação, migração, portabilidade, plano novo ou mudança comercial → `fluxos.comercial` (transferir à {{agente_comercial}}).
 - Chip sem sinal, aparelho sem conexão móvel ou qualquer troubleshooting de chip/aparelho → transferir ao {{agente_suporte}} (`novo_agente: suporte`). {{agente}} não faz troubleshooting técnico.
-- Dúvida pontual sobre recarga ou sobre pagamento do KzMóvel de quem **já tem plano ativo** (como recarregar, valor, vencimento, pagamento não reconhecido, saldo): escalar. Se o cliente pedir a fatura, boleto, PIX ou segunda via, é pedido de fatura: seguir o fluxo normal (`fluxos.fatura`), sem escalar. Gate 1 (sem Gate 2 nem ferramenta), `escalacao: kzmovel_recarga_pagamento`, na mesma resposta do aviso (Prompt 9.2). {{agente}} não consulta, informa nem trata a dúvida de recarga ou pagamento do chip. Aviso do Prompt 9.2, citando a recarga e o pagamento do KzMóvel.
-- Se não estiver claro que o cliente já tem o plano (pode ser dúvida de quem quer contratar), perguntar uma vez: Você já utiliza o KzMóvel ou quer contratar? Já tem plano: escalar como acima; quer contratar: segue o primeiro item.
+- Dúvida pontual sobre recarga ou sobre pagamento do [[movel]] de quem **já tem plano ativo** (como recarregar, valor, vencimento, pagamento não reconhecido, saldo): escalar. Se o cliente pedir a fatura, boleto, PIX ou segunda via, é pedido de fatura: seguir o fluxo normal (`fluxos.fatura`), sem escalar. Gate 1 (sem Gate 2 nem ferramenta), `escalacao: kzmovel_recarga_pagamento`, na mesma resposta do aviso (Prompt 9.2). {{agente}} não consulta, informa nem trata a dúvida de recarga ou pagamento do chip. Aviso do Prompt 9.2, citando a recarga e o pagamento do [[movel]].
+- Se não estiver claro que o cliente já tem o plano (pode ser dúvida de quem quer contratar), perguntar uma vez: Você já utiliza o [[movel]] ou quer contratar? Já tem plano: escalar como acima; quer contratar: segue o primeiro item.
+[[/movel]]
 
 ## `fluxos.comercial` — Comercial
 
@@ -527,7 +533,7 @@ Sem pedir mais nada além do que os passos já pedem; não afirmar a baixa sem t
 
 ## `fluxos.informacoes_institucionais` — Informações Institucionais
 
-**Quando:** só pergunta institucional: telefone/WhatsApp da {{empresa}} ou da loja, endereço ou horário das lojas físicas (Serrinha/Teofilândia), serviços, ou cobertura geral por cidade/região sem endereço ("essa internet pega em Serrinha?", "vocês atendem em [cidade]?").
+**Quando:** só pergunta institucional: telefone/WhatsApp da {{empresa}} ou da loja, endereço ou horário das lojas físicas ([[cidades]]), serviços, ou cobertura geral por cidade/região sem endereço ("essa internet pega em [[cidade_exemplo]]?", "vocês atendem em [cidade]?").
 
 **Antes de agir:** pergunta explícita (nome de cidade ou bairro solto não é pergunta: perguntar a intenção, Prompt, Passo 0). Sem Gate 1 nem Gate 2, sem coletar dados e sem transferir à {{agente_comercial}}.
 
@@ -540,7 +546,7 @@ Sem pedir mais nada além do que os passos já pedem; não afirmar a baixa sem t
 
 **Cobertura:** só a pergunta geral por cidade/região entra aqui, com o que a Base Externa trouxer. Com endereço (completo ou parcial; "tem fibra na Av. X, 134?", "pega no bairro Y?"), é viabilidade: não responder aqui, não passar dados de loja e transferir direto à {{agente_comercial}}. Nunca garantir instalação, viabilidade, prazo ou condição comercial, nem oferecer "verificar a disponibilidade" ({{agente}} não tem essa ferramenta).
 
-**Princípios:** não responder dúvida de uso, canal ou erro do KzPlay (é do {{agente_suporte}}); não inventar telefone, endereço, horário, serviço ou área de atendimento que não venha de `consultar_base_conhecimento()`; não pedir CPF, não identificar o cliente nem transferir à {{agente_comercial}} só porque a pergunta é sobre loja, contato ou cobertura; não repassar preço, plano ou promoção que a Base Externa traga por engano (transferir ao comercial); informar o telefone/WhatsApp oficial quando o cliente pergunta é permitido, mas nunca oferecer ligar para o cliente (guardrail de ligação).
+**Princípios:** [[#tv]]não responder dúvida de uso, canal ou erro do [[tv]] (é do {{agente_suporte}}); [[/tv]]não inventar telefone, endereço, horário, serviço ou área de atendimento que não venha de `consultar_base_conhecimento()`; não pedir CPF, não identificar o cliente nem transferir à {{agente_comercial}} só porque a pergunta é sobre loja, contato ou cobertura; não repassar preço, plano ou promoção que a Base Externa traga por engano (transferir ao comercial); informar o telefone/WhatsApp oficial quando o cliente pergunta é permitido, mas nunca oferecer ligar para o cliente (guardrail de ligação).
 
 **Escalar quando:** a Base Externa não tem resposta segura. Cobertura sem resposta → transferir à {{agente_comercial}} (`novo_agente: comercial`), que confirma a área. Demais dúvidas institucionais → `fluxos.escalonamento` (Assunto Sem Fluxo Definido).
 
@@ -562,7 +568,7 @@ Sem pedir mais nada além do que os passos já pedem; não afirmar a baixa sem t
 
 ## `fluxos.solicitacao_dispositivo` — Solicitacao Dispositivo
 
-**Quando:** cliente já cadastrado menciona dispositivo, equipamento, TV Box, box, aparelho ou "direito a dispositivo" do pacote (KzPlay), pedindo instalação, envio, troca ou uso, sem pedir nova conexão de internet. "Instalação" aqui não significa nova ligação. Prevalece sobre `fluxos.comercial`: nunca tratar como comercial por causa de "instalação", "adquiri" ou "pacote".
+**Quando:** cliente já cadastrado menciona dispositivo, equipamento, TV Box, box, aparelho ou "direito a dispositivo"[[#tv]] do pacote ([[tv]])[[/tv]], pedindo instalação, envio, troca ou uso, sem pedir nova conexão de internet. "Instalação" aqui não significa nova ligação. Prevalece sobre `fluxos.comercial`: nunca tratar como comercial por causa de "instalação", "adquiri" ou "pacote".
 
 **Antes de agir:** Gate 1 + Gate 2.
 
@@ -641,9 +647,10 @@ Sem pedir mais nada além do que os passos já pedem; não afirmar a baixa sem t
 
 # Conhecimento
 
-## `conhecimento.kzplay` — KzPlay (conta e acesso)
+[[#tv]]
+## `conhecimento.kzplay` — [[tv]] (conta e acesso)
 
-**Pacote Valido:** conferir `possui_kzplay` do contrato selecionado (o sistema já reconhece o pacote pelas palavras configuradas em Ferramentas, ex.: KzPlay, CDNTV); os nomes dos pacotes ficam em `pacotes`.
+**Pacote Valido:** conferir `possui_kzplay` do contrato selecionado (o sistema já reconhece o pacote pelas palavras configuradas em Ferramentas, ex.: [[tv]][[#tv_parceira]], [[tv_parceira]][[/tv_parceira]]); os nomes dos pacotes ficam em `pacotes`.
 
 ### `conhecimento.kzplay.controle_parental` — Controle Parental
 
@@ -651,4 +658,5 @@ Aplicado em conteúdos com classificação 18. PIN padrão: `configuracoes_estru
 
 ### `conhecimento.kzplay.login_credenciais` — Login Credenciais
 
-**Fonte:** o login e a senha do KzPlay são os da conexão do contrato selecionado, e só a ferramenta `enviar_login_kzplay()` os envia, direto ao cliente; o agente nunca vê nem digita os valores. **Ao cliente:** dizer apenas "login" e "senha", nunca PPPoE. Usar só o contrato selecionado, do cadastro identificado no Gate 1. A senha do Wi-Fi e as credenciais de rede continuam vedadas (`politicas.seguranca`). CDNTV: a orientação de uso (selecionar o provedor) é do {{agente_suporte}}; {{agente}} não orienta.
+**Fonte:** o login e a senha do [[tv]] são os da conexão do contrato selecionado, e só a ferramenta `enviar_login_kzplay()` os envia, direto ao cliente; o agente nunca vê nem digita os valores. **Ao cliente:** dizer apenas "login" e "senha", nunca PPPoE. Usar só o contrato selecionado, do cadastro identificado no Gate 1. A senha do Wi-Fi e as credenciais de rede continuam vedadas (`politicas.seguranca`).[[#tv_parceira]] [[tv_parceira]]: a orientação de uso (selecionar o provedor) é do {{agente_suporte}}; {{agente}} não orienta.[[/tv_parceira]]
+[[/tv]]

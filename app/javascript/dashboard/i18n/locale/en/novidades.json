@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_TEMPLATE_SETUP": {
+        "TITLE": "New agent from a template with your company data",
+        "TEXT": "In AI Agents, New agent now asks whether to start from scratch or use a ready-made template. With a template you tick the products your company offers (TV, mobile, books…), type each name and the cities served; a product turned off leaves the prompt, the base and the tools, and anything you don't change keeps the default. Agents created from a template get an Update from template button that brings in the new texts with the same data for you to review before saving."
+      },
       "AI_LOCATION_BUTTON": {
         "TITLE": "Send location button and registration by phone",
         "TEXT": "New tool pedir_localizacao: the AI reply asking for the location carries WhatsApp's Send location button, and the customer sends where they are with one tap. On the linked channel, the steps go instead. In the sales agent template, before collecting data the AI looks up the customer's phone: when it finds a record, it asks whether the new order is for it and reuses the data; otherwise it goes straight to collecting."
