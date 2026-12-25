@@ -94,7 +94,7 @@ Migrations não são desfeitas. Se a versão nova alterou o banco de forma incom
 docker exec $(docker ps -qf name=kzchat_postgres) pg_dump -U postgres -Fc chatwoot_production > kzchat-$(date +%F).dump
 ```
 
-Os backups feitos antes de cada deploy ficam em `/root/backups/`. Depois de cada um, mantenha só os 10 mais recentes de cada banco:
+Os backups feitos antes de cada deploy ficam em `/root/backups/`, e a cópia dos logs dos containers (rails, sidekiq, zapo-gateway, kzsign) em `/root/backups/logs/<serviço>-<data-hora>-before-<commit>.log.gz`, com permissão 600. Depois de cada deploy, mantenha só os 10 mais recentes de cada banco e de cada serviço:
 
 ```sh
 ./prune-backups.sh   # KEEP=10 e BACKUP_DIR=/root/backups por padrão
