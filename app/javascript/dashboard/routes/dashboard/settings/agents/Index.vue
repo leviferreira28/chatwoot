@@ -1,4 +1,5 @@
 <script setup>
+import { useConfig } from 'dashboard/composables/useConfig';
 import { useAlert } from 'dashboard/composables';
 import {
   usePageCommands,
@@ -56,9 +57,12 @@ const uiFlags = computed(() => getters['agents/getUIFlags'].value);
 const currentUserId = computed(() => getters.getCurrentUserID.value);
 const customRoles = useMapGetter('customRole/getCustomRoles');
 
+const { isEnterprise } = useConfig();
+
 onMounted(() => {
   store.dispatch('agents/get');
-  store.dispatch('customRole/getCustomRole');
+  // Custom roles exist only in the Enterprise edition; KzChat (Community) has no such endpoint
+  if (isEnterprise) store.dispatch('customRole/getCustomRole');
 });
 
 const findCustomRole = agent =>
