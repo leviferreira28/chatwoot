@@ -136,9 +136,12 @@ const save = () => {
         {{ $t('AGENT_TOOLS.SETTINGS.GOOGLE_MAPS_KEY') }}
         <input
           v-model="googleMapsKey"
-          type="password"
+          type="text"
           autocomplete="off"
-          class="!mb-0"
+          spellcheck="false"
+          data-1p-ignore
+          data-lpignore="true"
+          class="!mb-0 [-webkit-text-security:disc]"
           :placeholder="
             googleMapsKeySaved ? $t('AGENT_TOOLS.SETTINGS.KEY_SAVED') : ''
           "

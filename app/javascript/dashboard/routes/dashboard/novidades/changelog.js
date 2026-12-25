@@ -12,6 +12,12 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'MAPS_KEY_NO_PASSWORD',
+    area: 'SERVICE',
+    date: '2026-12-25',
+    kind: 'fix',
+  },
   { key: 'AI_TEMPLATE_SETUP', area: 'SERVICE', date: '2026-12-25' },
   { key: 'AI_LOCATION_BUTTON', area: 'SERVICE', date: '2026-12-25' },
   {

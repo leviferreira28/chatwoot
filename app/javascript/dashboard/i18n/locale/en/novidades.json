@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "MAPS_KEY_NO_PASSWORD": {
+        "TITLE": "Google Maps key without the save-password prompt",
+        "TEXT": "In Tools, saving the Google Maps key no longer makes the browser offer to save it as a password (it took the due dates as the username). The key stays hidden while you type."
+      },
       "AI_TEMPLATE_SETUP": {
         "TITLE": "New agent from a template with your company data",
         "TEXT": "In AI Agents, New agent now asks whether to start from scratch or use a ready-made template. With a template you tick the products your company offers (TV, mobile, books…), type each name and the cities served; a product turned off leaves the prompt, the base and the tools, and anything you don't change keeps the default. Agents created from a template get an Update from template button that brings in the new texts with the same data for you to review before saving."

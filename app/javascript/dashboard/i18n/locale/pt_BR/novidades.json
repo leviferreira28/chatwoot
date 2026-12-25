@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "MAPS_KEY_NO_PASSWORD": {
+        "TITLE": "Chave do Google Maps sem o aviso de salvar senha",
+        "TEXT": "Em Ferramentas, ao salvar a chave do Google Maps, o navegador não oferece mais salvar como senha (ele usava os vencimentos como nome de usuário). A chave continua oculta enquanto você digita."
+      },
       "AI_TEMPLATE_SETUP": {
         "TITLE": "Novo agente com modelo e dados da empresa",
         "TEXT": "Em Agentes de IA, o botão Novo agente agora pergunta se você quer começar do zero ou usar um modelo pronto. Com o modelo, você marca os produtos que a empresa oferece (TV, móvel, livros…), digita o nome de cada um e as cidades atendidas; produto desligado sai do prompt, da base e das ferramentas, e o que você não mudar fica com o padrão. Agentes criados por modelo ganham o botão Atualizar pelo modelo, que traz os textos novos com os mesmos dados para você revisar antes de salvar."
