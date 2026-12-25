@@ -9,6 +9,10 @@
 # object (the agents' decision), as the n8n agents' structured output. Messages use Assistant::LlmClient's shape; an assistant message may carry the
 # raw output items of its round (provider_items), sent back as they came.
 class Assistant::OpenaiResponses
+  # OpenAI refuses the JSON format unless the input itself says "json" (the instructions don't
+  # count), so a JSON answer starts the input with this line
+  JSON_INSTRUCTION = { role: 'developer', content: 'Responda somente com um objeto JSON.' }.freeze
+
   pattr_initialize [:credential!, :model!, :reasoning_effort!, { cache_key: nil, json_output: false }]
 
   # { text:, tool_calls: [{ id:, name:, arguments: }], provider_items: }
@@ -26,12 +30,17 @@ class Assistant::OpenaiResponses
   end
 
   def body(system, messages, tools)
-    body = { model: model, instructions: system, input: messages.flat_map { |message| input_items(message) },
+    body = { model: model, instructions: system, input: input_of(messages),
              reasoning: { effort: reasoning_effort }, store: false, include: ['reasoning.encrypted_content'],
              prompt_cache_key: cache_key, text: json_output ? { format: { type: 'json_object' } } : nil }.compact
     return body if tools.empty?
 
     body.merge(tools: tools.map { |tool| strict_tool(tool) }, tool_choice: 'auto')
+  end
+
+  def input_of(messages)
+    input = messages.flat_map { |message| input_items(message) }
+    json_output ? [JSON_INSTRUCTION] + input : input
   end
 
   def input_items(message)

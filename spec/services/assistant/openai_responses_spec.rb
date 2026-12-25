@@ -30,10 +30,14 @@ RSpec.describe Assistant::OpenaiResponses do
   it 'asks for a JSON object when the caller wants the decision in JSON' do
     json_client = Assistant::LlmClient.new(credential: credential, model: 'gpt-6-luna', reasoning_effort: 'low', json_output: true)
     request = stub_request(:post, 'https://api.openai.com/v1/responses')
-              .with { |req| JSON.parse(req.body)['text'] == { 'format' => { 'type' => 'json_object' } } }
+              .with do |req|
+                body = JSON.parse(req.body)
+                body['text'] == { 'format' => { 'type' => 'json_object' } } && body['input'].first['role'] == 'developer' &&
+                  body['input'].first['content'].include?('JSON') && body['input'].second == { 'role' => 'user', 'content' => 'oi' }
+              end
               .to_return(status: 200, body: { output: [] }.to_json, headers: { 'Content-Type' => 'application/json' })
 
-    json_client.chat(system: 'Responda em JSON', messages: [{ role: 'user', content: 'oi' }], tools: [])
+    json_client.chat(system: 'Decida a resposta', messages: [{ role: 'user', content: 'oi' }], tools: [])
 
     expect(request).to have_been_made
   end
