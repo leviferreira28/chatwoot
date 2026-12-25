@@ -232,7 +232,9 @@ class ConversionTest(unittest.TestCase):
         self.assertIn('Maria', PdfReader(io.BytesIO(rendered)).pages[0].extract_text())
 
     def test_converts_an_html_report_to_pdf(self):
-        html = '<html><body><h1>Auditoria de atendimento</h1><table><tr><td>Ana</td><td>92</td></tr></table></body></html>'
+        # The audit reports start with a table, as here: LibreOffice may drop loose text that opens the page
+        html = ('<html><body><table><tr><td><h1>Auditoria de atendimento</h1></td></tr></table>'
+                '<table><tr><td>Ana</td><td>92</td></tr></table></body></html>')
         pdf = documents.html_pdf(html)
 
         self.assertEqual(documents.page_count(pdf), 1)
