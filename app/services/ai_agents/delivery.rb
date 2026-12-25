@@ -35,6 +35,7 @@ class AiAgents::Delivery
   end
 
   def deliver!
+    mark_location_request
     return AiAgents::DeliveryJob.finish(@conversation, @after) if @parts.empty?
 
     # A tool still sending (the invoice's QR code and PIX) can hold the first balloon up to its limit
@@ -48,6 +49,16 @@ class AiAgents::Delivery
   end
 
   private
+
+  # pedir_localizacao asked for WhatsApp's location button: it goes on the reply's last balloon
+  # (the question). The request is used once, even when the turn sent no reply.
+  def mark_location_request
+    state = AgentConversationState.find_by(conversation_id: @conversation.id)
+    return unless state&.data&.dig(AgentTools::Kzchat::PedirLocalizacao::STATE_KEY)
+
+    @parts.last['location_request'] = true if @parts.any?
+    state.store!(AgentTools::Kzchat::PedirLocalizacao::STATE_KEY => nil)
+  end
 
   # Who the balloon shows as its sender in the conversation (name and photo)
   def sender(agent)

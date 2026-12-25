@@ -1097,6 +1097,11 @@ pt_BR:
         viavel_confirmar: Há viabilidade nesta localização. Mostre o endereço ao cliente e pergunte se é o endereço da instalação antes de seguir.
         viavel_sem_endereco: Há viabilidade nesta localização. Peça ao cliente o endereço completo da instalação (rua, número, bairro e CEP).
         inviavel: Não há viabilidade para esta localização. Confirme com a equipe especializada → escalar.
+      pedir_localizacao:
+        description: Coloca o botão "Enviar localização" do WhatsApp na sua próxima resposta. Use quando for pedir a localização ou o endereço da instalação; a sua resposta faz o pedido.
+        rules: Não envia nada sozinha. O botão vai no último balão da próxima resposta do agente; no canal vinculado (sem botão), a resposta leva o passo a passo para enviar a localização.
+        simulado: "Simulação: a próxima resposta levaria o botão Enviar localização."
+        pronto: "O botão Enviar localização vai na sua próxima resposta. Nela, peça a localização ou o endereço completo (rua, número, bairro, cidade e CEP) em uma mensagem curta, sem explicar como usar o WhatsApp."
       consultar_base_conhecimento:
         description: Busca na base de conhecimento da empresa (planos, preços, procedimentos, suporte) pelas palavras do que o cliente quer saber. Use antes de responder sobre algo que não está no seu prompt.
         rules: Só itens ativos e em modo consulta, dos agentes que podem ler cada item (no teste, de todos). Traz até 3 itens, do mais parecido ao menos.

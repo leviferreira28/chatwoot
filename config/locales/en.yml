@@ -977,6 +977,11 @@ en:
         viavel_confirmar: There is coverage at this location. Show the customer the address and ask if it is the installation address before going on.
         viavel_sem_endereco: There is coverage at this location. Ask the customer for the full installation address (street, number, district and CEP).
         inviavel: No coverage at this location. Confirm with the specialised team → escalate.
+      pedir_localizacao:
+        description: Puts WhatsApp's "Send location" button on your next reply. Use it when asking for the installation's location or address; your reply makes the request.
+        rules: Sends nothing by itself. The button goes on the last balloon of the agent's next reply; on the linked channel (no button), the reply carries the steps to send the location.
+        simulado: "Simulation: the next reply would carry the Send location button."
+        pronto: "The Send location button goes on your next reply. In it, ask for the location or the full address (street, number, district, city and ZIP) in a short message, without explaining how to use WhatsApp."
       consultar_base_conhecimento:
         description: Searches the company knowledge base (plans, prices, procedures, support) by the words of what the customer wants to know. Use it before answering about something not in your prompt.
         rules: Only active items in consulta mode, of the agents allowed to read each item (in a test, of every agent). Brings up to 3 items, most similar first.

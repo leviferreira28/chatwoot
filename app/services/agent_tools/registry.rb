@@ -7,7 +7,7 @@ module AgentTools::Registry
       AgentTools::Hubsoft::ObterClienteTelefone, AgentTools::Hubsoft::ObterClienteCpfCnpj, AgentTools::Hubsoft::SelecionarContrato,
       AgentTools::Hubsoft::ListarFaturasCliente, AgentTools::Hubsoft::EnviarFaturaCliente, AgentTools::Hubsoft::DesbloqueioConfianca,
       AgentTools::Hubsoft::ReiniciarCpe, AgentTools::Hubsoft::EnviarLoginKzplay, AgentTools::Hubsoft::DiagnosticoConexao,
-      AgentTools::Hubsoft::ViabilidadeInstalacaoEndereco, AgentTools::Hubsoft::ViabilidadeInstalacaoCoordenadas,
+      AgentTools::Kzchat::PedirLocalizacao, AgentTools::Hubsoft::ViabilidadeInstalacaoEndereco, AgentTools::Hubsoft::ViabilidadeInstalacaoCoordenadas,
       AgentTools::Hubsoft::CadastroProspect, AgentTools::Zapsign::GerarContrato, AgentTools::Kzchat::ConsultarBaseConhecimento
     ]
   end

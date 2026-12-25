@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_LOCATION_BUTTON": {
+        "TITLE": "Botão de enviar localização e cadastro pelo telefone",
+        "TEXT": "Nova ferramenta pedir_localizacao: a resposta da IA que pede a localização leva o botão Enviar localização do WhatsApp, e o cliente manda onde está com um toque. No canal vinculado, vai o passo a passo. No modelo do agente comercial, antes de coletar os dados a IA consulta o telefone do cliente: se achar cadastro, pergunta se o novo pedido é para ele e aproveita os dados; se não achar, segue direto para a coleta."
+      },
       "JULIA_REGISTRATION_FIXES": {
         "TITLE": "Pré-cadastro de quem já é cliente e chave do Google Maps",
         "TEXT": "Na nova instalação de quem já é cliente, a IA agora recebe do HubSoft o RG, o órgão emissor, a data de nascimento, o nome da mãe e o e-mail do cadastro e pede só o que faltar. Com mais de um cadastro no número, ela pede o CPF completo na mesma mensagem da lista. A chave do Google Maps é conferida ao salvar na tela Ferramentas: uma chave recusada pelo Google não é salva e mostra o motivo. Sem isso, a localização não trazia o endereço para o cliente confirmar."

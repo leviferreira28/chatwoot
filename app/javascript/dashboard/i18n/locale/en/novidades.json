@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_LOCATION_BUTTON": {
+        "TITLE": "Send location button and registration by phone",
+        "TEXT": "New tool pedir_localizacao: the AI reply asking for the location carries WhatsApp's Send location button, and the customer sends where they are with one tap. On the linked channel, the steps go instead. In the sales agent template, before collecting data the AI looks up the customer's phone: when it finds a record, it asks whether the new order is for it and reuses the data; otherwise it goes straight to collecting."
+      },
       "JULIA_REGISTRATION_FIXES": {
         "TITLE": "Registration of existing customers and Google Maps key",
         "TEXT": "On a new installation for an existing customer, the AI now gets from HubSoft the ID number, issuer, birth date, mother's name and e-mail of the record, and asks only for what is missing. With more than one record on the number, it asks for the full CPF in the same message as the list. The Google Maps key is checked when saved on the Tools screen: a key Google refuses is not saved and shows why. Without it, the location didn't bring the address for the customer to confirm."

@@ -107,7 +107,12 @@ class AiAgents::DeliveryJob < ApplicationJob
 
   def send_part(conversation, part)
     conversation.messages.create!(account: conversation.account, inbox: conversation.inbox, message_type: :outgoing, content: part['text'],
-                                  content_attributes: { 'ai_agent' => { 'id' => part['agent_id'], 'name' => part['agent_name'],
-                                                                        'avatar_url' => part['agent_avatar'] }.compact })
+                                  content_attributes: part_attributes(part))
+  end
+
+  # The agent who wrote it and, on the balloon that asks for it, WhatsApp's location button
+  def part_attributes(part)
+    attributes = { 'ai_agent' => { 'id' => part['agent_id'], 'name' => part['agent_name'], 'avatar_url' => part['agent_avatar'] }.compact }
+    part['location_request'] ? attributes.merge('kz_interactive' => { 'type' => 'location_request' }) : attributes
   end
 end
