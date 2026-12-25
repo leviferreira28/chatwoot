@@ -260,7 +260,7 @@
     "DESCRIPTION": "Download the template, fill it in Excel or Google Sheets and save as CSV. Every agent gets the e-mail invitation.",
     "TEMPLATE": "Download template",
     "PICK_FILE": "Choose CSV file",
-    "COLUMNS": "Columns: Name*, E-mail*, Role* (agent or administrator) and Teams (optional, names split by {'|'}). * required.",
+    "COLUMNS": "Columns: Name*, E-mail*, Role* (agent or administrator), Teams (optional, names split by {'|'}), Extension and Extension password (optional, both together). * required.",
     "TOO_MANY": "The sheet has more than {max} rows. Split it into smaller files.",
     "LINE": "Line",
     "NAME": "Name",
@@ -276,8 +276,11 @@
       "EMAIL_EXISTS": "An agent already has this e-mail",
       "EMAIL_REPEATED": "E-mail repeated in the sheet",
       "ROLE_INVALID": "Role must be agent or administrator",
-      "TEAM_UNKNOWN": "Team not found: {teams}"
-    }
+      "TEAM_UNKNOWN": "Team not found: {teams}",
+      "SIP_PASSWORD_MISSING": "The extension password is missing",
+      "SIP_USERNAME_MISSING": "Extension password without the extension"
+    },
+    "SIP": "Extension"
   },
   "BULK_MESSAGE": {
     "TITLE": "Bulk message",

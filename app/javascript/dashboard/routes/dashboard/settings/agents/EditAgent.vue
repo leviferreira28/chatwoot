@@ -11,6 +11,7 @@ import AgentAPI from 'dashboard/api/agents';
 import Avatar from 'dashboard/components-next/avatar/Avatar.vue';
 import wootConstants from 'dashboard/constants/globals';
 import PermissionGroupField from './PermissionGroupField.vue';
+import SipExtensionFields from './SipExtensionFields.vue';
 
 const props = defineProps({
   id: {
@@ -49,6 +50,10 @@ const props = defineProps({
     type: Number,
     default: null,
   },
+  sipUsername: {
+    type: String,
+    default: '',
+  },
 });
 
 const emit = defineEmits(['close']);
@@ -64,6 +69,8 @@ const selectedRoleId = ref(props.customRoleId || props.type);
 const agentCredentials = ref({ email: props.email });
 const avatarUrl = ref(props.thumbnail);
 const permissionGroupId = ref(props.permissionGroupId ?? '');
+const sipUsername = ref(props.sipUsername || '');
+const sipPassword = ref('');
 
 // The photo shows next to the agent's messages in the conversation
 const updateAvatar = async ({ file, url }) => {
@@ -174,6 +181,13 @@ const editAgent = async () => {
     payload.permission_group_id =
       payload.role === 'agent' ? permissionGroupId.value || null : null;
 
+    // The extension goes only when changed: a blank user removes it, a blank password keeps it
+    const typedUsername = sipUsername.value.trim();
+    if (typedUsername !== (props.sipUsername || '') || sipPassword.value) {
+      payload.sip_username = typedUsername;
+      payload.sip_password = sipPassword.value;
+    }
+
     await store.dispatch('agents/update', payload);
     useAlert(t('AGENT_MGMT.EDIT.API.SUCCESS_MESSAGE'));
     emit('close');
@@ -238,6 +252,12 @@ const resetPassword = async () => {
       <PermissionGroupField
         v-if="selectedRole?.name === 'agent'"
         v-model="permissionGroupId"
+      />
+
+      <SipExtensionFields
+        v-model:username="sipUsername"
+        v-model:password="sipPassword"
+        :has-saved="!!props.sipUsername"
       />
 
       <div class="w-full">

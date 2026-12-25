@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AGENT_SIP_EXTENSION": {
+        "TITLE": "Ramal no cadastro do agente",
+        "TEXT": "O administrador já pode cadastrar o ramal do telefone do KzChat (usuário SIP e senha) ao adicionar ou editar um agente, e também pela planilha de importação, com as colunas Ramal e Senha do ramal. O agente entra com o ramal pronto, sem precisar configurar no Perfil."
+      },
       "CONNECTIONS_ACTIVE_ONLY": {
         "TITLE": "Indicador de conexões conta só canais em uso",
         "TEXT": "O indicador de números conectados, acima da lista de conversas, agora conta só os canais ativos. Os pausados, inativados e arquivados ficam de fora e não aparecem mais como desconectados."

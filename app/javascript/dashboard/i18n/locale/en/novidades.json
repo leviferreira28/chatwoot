@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AGENT_SIP_EXTENSION": {
+        "TITLE": "Extension on the agent form",
+        "TEXT": "Administrators can now set the KzChat phone extension (SIP user and password) when adding or editing an agent, and also in the import spreadsheet, with the Extension and Extension password columns. The agent starts with the extension ready, with no setup in Profile."
+      },
       "CONNECTIONS_ACTIVE_ONLY": {
         "TITLE": "Connections indicator counts only channels in use",
         "TEXT": "The connected numbers indicator above the conversation list now counts only active channels. Paused, inactivated and archived ones are left out and no longer show as disconnected."

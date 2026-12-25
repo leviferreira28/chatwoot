@@ -72,6 +72,10 @@ const importAgent = async row => {
     name: row.name,
     email: row.email,
     role: row.role,
+    ...(row.sipUsername && {
+      sip_username: row.sipUsername,
+      sip_password: row.sipPassword,
+    }),
   });
   await Promise.all(
     row.teamIds.map(teamId =>
@@ -171,6 +175,9 @@ defineExpose({ open });
               <th class="px-3 py-2 text-start">
                 {{ $t('AGENT_IMPORT.TEAMS') }}
               </th>
+              <th class="px-3 py-2 text-start">
+                {{ $t('AGENT_IMPORT.SIP') }}
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -187,9 +194,10 @@ defineExpose({ open });
                   }}
                 </td>
                 <td class="px-3 py-2">{{ row.teamNames.join(', ') }}</td>
+                <td class="px-3 py-2">{{ row.sipUsername }}</td>
               </tr>
               <tr v-if="row.errors.length">
-                <td colspan="5" class="px-3 pb-2 text-n-ruby-11">
+                <td colspan="6" class="px-3 pb-2 text-n-ruby-11">
                   {{ errorText(row) }}
                 </td>
               </tr>

@@ -132,6 +132,14 @@
       "LABEL": "Grupo de permissão",
       "NONE": "Nenhum (padrão do agente)",
       "HELP": "Dá ao agente as permissões do grupo, como ver auditoria, monitorar o time ou ver relatórios. Os grupos são criados em Configurações › Grupos de permissão. Administradores já podem tudo."
+    },
+    "SIP_EXTENSION": {
+      "USERNAME": "Ramal (usuário SIP)",
+      "USERNAME_PLACEHOLDER": "Ex.: 100",
+      "PASSWORD": "Senha do ramal",
+      "PASSWORD_PLACEHOLDER": "Senha do ramal no PABX",
+      "PASSWORD_KEEP": "Deixe em branco para manter",
+      "HELP": "Login do telefone do KzChat para este agente, o mesmo de Perfil › Telefone. Com ele preenchido, o agente já entra com o ramal conectado. Para tirar o ramal, apague o usuário."
     }
   }
 }

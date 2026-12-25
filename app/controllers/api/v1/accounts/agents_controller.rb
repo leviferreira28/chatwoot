@@ -4,28 +4,26 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
 
   def index
     @agents = agents
+    @sip_usernames = sip_usernames
   end
 
   def create
-    builder = AgentBuilder.new(
-      email: new_agent_params['email'],
-      name: new_agent_params['name'],
-      role: new_agent_params['role'],
-      availability: new_agent_params['availability'],
-      auto_offline: new_agent_params['auto_offline'],
-      inviter: current_user,
-      account: Current.account
-    )
-
-    @agent = builder.perform
+    sip_extension.check! if sip_extension_typed?
+    @agent = agent_builder.perform
     assign_permission_group if new_agent_params.key?(:permission_group_id)
+    sip_extension.assign!(@agent) if sip_extension_typed?
+    @sip_usernames = sip_usernames
   rescue AgentBuilder::LimitExceededError
     render_payment_required(I18n.t('kz_plans.errors.agents_limit'))
   end
 
   def update
-    @agent.update!(agent_params.slice(:name).compact)
-    @agent.current_account_user.update!(account_user_params)
+    ActiveRecord::Base.transaction do
+      @agent.update!(agent_params.slice(:name).compact)
+      @agent.current_account_user.update!(account_user_params)
+      sip_extension.assign!(@agent) if params.require(:agent).key?(:sip_username)
+    end
+    @sip_usernames = sip_usernames
   end
 
   def destroy
@@ -72,7 +70,36 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
   end
 
   def allowed_agent_params
-    [:name, :email, :role, :availability, :auto_offline, :permission_group_id]
+    [:name, :email, :role, :availability, :auto_offline, :permission_group_id, :sip_username, :sip_password]
+  end
+
+  def agent_builder
+    AgentBuilder.new(
+      email: new_agent_params['email'],
+      name: new_agent_params['name'],
+      role: new_agent_params['role'],
+      availability: new_agent_params['availability'],
+      auto_offline: new_agent_params['auto_offline'],
+      inviter: current_user,
+      account: Current.account
+    )
+  end
+
+  def sip_extension_typed?
+    new_agent_params[:sip_username].present?
+  end
+
+  # The extension (softphone login) typed on the add/edit agent dialog or in the spreadsheet
+  def sip_extension
+    agent = params.require(:agent)
+    Agents::SipExtensionService.new(account: Current.account, username: agent[:sip_username], password: agent[:sip_password])
+  end
+
+  # { user_id => SIP login } for the administrators' add/edit dialogs; agents don't get it
+  def sip_usernames
+    return {} unless Current.account_user&.administrator?
+
+    AgentSipCredential.where(account: Current.account).pluck(:user_id, :sip_username).to_h
   end
 
   def agent_params
@@ -80,7 +107,7 @@ class Api::V1::Accounts::AgentsController < Api::V1::Accounts::BaseController
   end
 
   def new_agent_params
-    params.require(:agent).permit(:email, :name, :role, :availability, :auto_offline, :permission_group_id)
+    params.require(:agent).permit(:email, :name, :role, :availability, :auto_offline, :permission_group_id, :sip_username, :sip_password)
   end
 
   def agents

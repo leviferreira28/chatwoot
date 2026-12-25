@@ -132,6 +132,14 @@
       "LABEL": "Permission group",
       "NONE": "None (agent defaults)",
       "HELP": "Gives the agent the group permissions. Groups are created in Settings › Permission groups. Administrators can do everything."
+    },
+    "SIP_EXTENSION": {
+      "USERNAME": "Extension (SIP user)",
+      "USERNAME_PLACEHOLDER": "E.g. 100",
+      "PASSWORD": "Extension password",
+      "PASSWORD_PLACEHOLDER": "Extension password on the PBX",
+      "PASSWORD_KEEP": "Leave blank to keep it",
+      "HELP": "The KzChat phone login for this agent, the same as Profile › Phone. When filled, the agent starts with the extension connected. To remove it, clear the user."
     }
   }
 }

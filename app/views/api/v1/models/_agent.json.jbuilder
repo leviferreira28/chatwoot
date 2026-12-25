@@ -11,5 +11,7 @@ json.custom_attributes resource.custom_attributes if resource.custom_attributes.
 json.name resource.name
 json.role resource.role
 json.permission_group_id resource.current_account_user&.permission_group_id
+# The softphone login, for the administrators' add/edit agent dialogs (never the password)
+json.sip_username sip_usernames[resource.id] if local_assigns[:sip_usernames]&.key?(resource.id)
 json.thumbnail resource.avatar_url
 json.custom_role_id resource.current_account_user&.custom_role_id if ChatwootApp.enterprise?

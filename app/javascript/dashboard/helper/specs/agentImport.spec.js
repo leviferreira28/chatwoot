@@ -18,8 +18,47 @@ describe('agentImport', () => {
         email: 'maria@kznet.com.br',
         role: 'agente',
         teams: 'Suporte|Financeiro',
+        sipUsername: '100',
+        sipPassword: 'senha-do-ramal',
       },
     ]);
+  });
+
+  it('takes the extension with its password, refusing one without the other', () => {
+    const base = { name: 'Ana', role: 'agente', teams: '' };
+    const rows = validateAgentRows(
+      [
+        {
+          ...base,
+          line: 2,
+          email: 'a@k.com',
+          sipUsername: ' 101 ',
+          sipPassword: 'x',
+        },
+        {
+          ...base,
+          line: 3,
+          email: 'b@k.com',
+          sipUsername: '102',
+          sipPassword: '',
+        },
+        {
+          ...base,
+          line: 4,
+          email: 'c@k.com',
+          sipUsername: '',
+          sipPassword: 'x',
+        },
+      ],
+      { existingEmails: [], teams }
+    );
+    expect(rows[0]).toMatchObject({
+      sipUsername: '101',
+      sipPassword: 'x',
+      errors: [],
+    });
+    expect(rows[1].errors).toEqual(['SIP_PASSWORD_MISSING']);
+    expect(rows[2].errors).toEqual(['SIP_USERNAME_MISSING']);
   });
 
   it('reads comma separated sheets with quoted fields', () => {

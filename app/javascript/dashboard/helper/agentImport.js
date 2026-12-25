@@ -1,11 +1,21 @@
 // Agents imported from a spreadsheet saved as CSV (Excel and Google Sheets both export it):
-// Nome*, E-mail*, Perfil* (agente or administrador) and Times (names split by ";" or "|")
-export const TEMPLATE_HEADER = ['Nome', 'E-mail', 'Perfil', 'Times'];
+// Nome*, E-mail*, Perfil* (agente or administrador), Times (names split by ";" or "|") and the
+// softphone extension: Ramal (SIP user) and Senha do ramal, both or neither
+export const TEMPLATE_HEADER = [
+  'Nome',
+  'E-mail',
+  'Perfil',
+  'Times',
+  'Ramal',
+  'Senha do ramal',
+];
 export const TEMPLATE_EXAMPLE = [
   'Maria Souza',
   'maria@kznet.com.br',
   'agente',
   'Suporte|Financeiro',
+  '100',
+  'senha-do-ramal',
 ];
 export const MAX_ROWS = 200;
 // Byte order mark: tells Excel the file is UTF-8, so accents open right
@@ -62,11 +72,23 @@ export const parseAgentSheet = text => {
   if (!lines.length) return [];
   const delimiter = detectDelimiter(lines[0]);
   return lines.slice(1).map((line, index) => {
-    const [name = '', email = '', role = '', teams = ''] = parseLine(
-      line,
-      delimiter
-    );
-    return { line: index + 2, name, email, role, teams };
+    const [
+      name = '',
+      email = '',
+      role = '',
+      teams = '',
+      sipUsername = '',
+      sipPassword = '',
+    ] = parseLine(line, delimiter);
+    return {
+      line: index + 2,
+      name,
+      email,
+      role,
+      teams,
+      sipUsername,
+      sipPassword,
+    };
   });
 };
 
@@ -84,6 +106,8 @@ export const validateAgentRows = (rows, { existingEmails, teams }) => {
       .split(/[|;,]/)
       .map(name => name.trim())
       .filter(Boolean);
+    const sipUsername = (row.sipUsername || '').trim();
+    const sipPassword = row.sipPassword || '';
     const unknownTeams = teamNames.filter(
       name => !teamsByName.has(normalize(name))
     );
@@ -95,6 +119,8 @@ export const validateAgentRows = (rows, { existingEmails, teams }) => {
     else if (seen.has(email)) errors.push('EMAIL_REPEATED');
     if (!role) errors.push('ROLE_INVALID');
     if (unknownTeams.length) errors.push('TEAM_UNKNOWN');
+    if (sipUsername && !sipPassword) errors.push('SIP_PASSWORD_MISSING');
+    if (!sipUsername && sipPassword) errors.push('SIP_USERNAME_MISSING');
     seen.add(email);
 
     return {
@@ -107,6 +133,8 @@ export const validateAgentRows = (rows, { existingEmails, teams }) => {
         .filter(Boolean),
       teamNames,
       unknownTeams,
+      sipUsername,
+      sipPassword,
       errors,
     };
   });

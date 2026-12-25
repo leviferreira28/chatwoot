@@ -7,6 +7,7 @@ import { useVuelidate } from '@vuelidate/core';
 import { required, email } from '@vuelidate/validators';
 import Button from 'dashboard/components-next/button/Button.vue';
 import PermissionGroupField from './PermissionGroupField.vue';
+import SipExtensionFields from './SipExtensionFields.vue';
 
 const emit = defineEmits(['close']);
 
@@ -17,6 +18,8 @@ const agentName = ref('');
 const agentEmail = ref('');
 const selectedRoleId = ref('agent');
 const permissionGroupId = ref('');
+const sipUsername = ref('');
+const sipPassword = ref('');
 
 const rules = {
   agentName: { required },
@@ -81,6 +84,10 @@ const addAgent = async () => {
     if (payload.role === 'agent' && permissionGroupId.value) {
       payload.permission_group_id = permissionGroupId.value;
     }
+    if (sipUsername.value.trim()) {
+      payload.sip_username = sipUsername.value.trim();
+      payload.sip_password = sipPassword.value;
+    }
 
     await store.dispatch('agents/create', payload);
     useAlert(t('AGENT_MGMT.ADD.API.SUCCESS_MESSAGE'));
@@ -143,6 +150,11 @@ const addAgent = async () => {
       <PermissionGroupField
         v-if="selectedRole?.name === 'agent'"
         v-model="permissionGroupId"
+      />
+
+      <SipExtensionFields
+        v-model:username="sipUsername"
+        v-model:password="sipPassword"
       />
 
       <div class="w-full">

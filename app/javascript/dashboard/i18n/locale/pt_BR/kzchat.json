@@ -260,7 +260,7 @@
     "DESCRIPTION": "Baixe o modelo, preencha no Excel ou no Google Planilhas e salve como CSV. Cada agente recebe o convite por e-mail.",
     "TEMPLATE": "Baixar modelo",
     "PICK_FILE": "Escolher arquivo CSV",
-    "COLUMNS": "Colunas: Nome*, E-mail*, Perfil* (agente ou administrador) e Times (opcional, nomes separados por {'|'}). * obrigatório.",
+    "COLUMNS": "Colunas: Nome*, E-mail*, Perfil* (agente ou administrador), Times (opcional, nomes separados por {'|'}), Ramal e Senha do ramal (opcionais, os dois juntos). * obrigatório.",
     "TOO_MANY": "A planilha passa de {max} linhas. Divida em arquivos menores.",
     "LINE": "Linha",
     "NAME": "Nome",
@@ -276,8 +276,11 @@
       "EMAIL_EXISTS": "Já existe um agente com esse e-mail",
       "EMAIL_REPEATED": "E-mail repetido na planilha",
       "ROLE_INVALID": "Perfil deve ser agente ou administrador",
-      "TEAM_UNKNOWN": "Time não encontrado: {teams}"
-    }
+      "TEAM_UNKNOWN": "Time não encontrado: {teams}",
+      "SIP_PASSWORD_MISSING": "Falta a senha do ramal",
+      "SIP_USERNAME_MISSING": "Senha do ramal sem o ramal"
+    },
+    "SIP": "Ramal"
   },
   "BULK_MESSAGE": {
     "TITLE": "Mensagem em massa",
