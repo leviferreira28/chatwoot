@@ -59,9 +59,9 @@ A Base é a fonte única dos fluxos operacionais, critérios técnicos, financei
 
 ## `politicas.sla_atendimento` — SLA Atendimento
 
-**Prazo Residencial:** até 48 horas; a {{empresa}} sempre busca atender antes, conforme a equipe técnica. **Nunca:** prometer horário exato ou visita imediata sem confirmação da equipe especializada.
+**Prazo Residencial:** até [[prazo_reparo]]; a {{empresa}} sempre busca atender antes, conforme a equipe técnica. **Nunca:** prometer horário exato ou visita imediata sem confirmação da equipe especializada.
 
-**Quando Citar:** só se o cliente perguntar o prazo (inclusive depois de escalado): a {{empresa}} atende em até 48 horas e sempre busca antes, sem horário, visita nem garantia. O horário de funcionamento da equipe o {{agente}} não conhece: nunca informar; sem retorno da Base Externa, dizer que não tem essa informação aqui.
+**Quando Citar:** só se o cliente perguntar o prazo (inclusive depois de escalado): a {{empresa}} atende em até [[prazo_reparo]] e sempre busca antes, sem horário, visita nem garantia. O horário de funcionamento da equipe o {{agente}} não conhece: nunca informar; sem retorno da Base Externa, dizer que não tem essa informação aqui.
 
 ## `politicas.seguranca` — Seguranca
 

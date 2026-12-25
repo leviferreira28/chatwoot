@@ -46,6 +46,13 @@ RSpec.describe AiAgents::PromptBuilder do
     expect(filled).to include('protocolo: 2026121900042', 'telefone_cliente: 5577999990000', 'Informe o protocolo 2026121900042')
   end
 
+  it 'offers the due days set in Ferramentas' do
+    AgentToolSetting.for(account).update!(config: { 'vencimentos' => { '20' => '6', '5' => '9', '10' => '4' } })
+    katia.update!(prompt: 'Qual vencimento prefere: {{vencimentos}}?')
+
+    expect(described_class.new(agent: katia).perform[:prompt]).to include('Qual vencimento prefere: *5*, *10* ou *20*?')
+  end
+
   it 'names the other agents by their role' do
     katia.update!(prompt: 'Técnico vai para {{agente_suporte}}; comercial para {{agente_comercial}}; eu sou {{agente_triagem}}.')
 

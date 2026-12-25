@@ -21,3 +21,10 @@ products:
     label: Plano móvel (chip 5G)
     help: Chip e planos 5G, avulsos ou em combo com a fibra. Desligue se a empresa não vende chip.
     default: KzMóvel
+# Other company data asked when the agent is created ([[key]] in the text)
+fields:
+  - key: prazo_reparo
+    group: Valores e prazos
+    label: Prazo de atendimento técnico
+    help: Prazo para resolver um chamado técnico residencial.
+    default: 48 horas

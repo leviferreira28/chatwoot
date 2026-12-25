@@ -24,10 +24,12 @@ products:
 # Other company data asked when the agent is created ([[key]] in the text)
 fields:
   - key: cidades
+    group: Dados da empresa
     label: Cidades das lojas
     help: Onde ficam as lojas físicas (atendimento e retirada de chip).
     default: Serrinha ou Teofilândia
   - key: cidade_exemplo
+    group: Dados da empresa
     label: Cidade de exemplo
     help: Uma cidade atendida, usada nos exemplos de pergunta de cobertura.
     default: Serrinha

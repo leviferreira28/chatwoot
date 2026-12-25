@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_TEMPLATE_FIELDS": {
+        "TITLE": "Modelos de agente sem trechos para trocar",
+        "TEXT": "Os avisos «TROCAR» dos modelos de agente viraram campos na tela Dados da empresa: cidades com CEP único (lista com cidade, UF e CEP), diferenciais, plano restrito a uma cidade (liga/desliga), fidelidade, instalação sem fidelidade, prazo de instalação, taxa de mudança e prazo de atendimento técnico. Os dias de vencimento que a IA oferece agora vêm de Ferramentas, sem tabela repetida na base."
+      },
       "MAPS_KEY_NO_PASSWORD": {
         "TITLE": "Chave do Google Maps sem o aviso de salvar senha",
         "TEXT": "Em Ferramentas, ao salvar a chave do Google Maps, o navegador não oferece mais salvar como senha (ele usava os vencimentos como nome de usuário). A chave continua oculta enquanto você digita."

@@ -17,13 +17,75 @@ products:
     label: App de livros
     help: Benefício de leitura incluído em planos. Desligue se a empresa não oferece.
     default: AyA Books
-# Other company data asked when the agent is created ([[key]] in the text)
+# Other company data asked when the agent is created ([[key]] in the text), by group. A list
+# also gives [[key_nomes]], [[key_negrito]], [[key_primeira]] and [[key_tabela]]; an option
+# (on or off) keeps or takes out its [[#key]] blocks, and the fields with its key as parent
+# show under it
 fields:
   - key: cidades
+    group: Dados da empresa
     label: Cidades das lojas
     help: Onde ficam as lojas físicas (atendimento e retirada de chip).
     default: Serrinha ou Teofilândia
-  - key: cidade_exemplo
-    label: Cidade de exemplo
-    help: Uma cidade atendida, usada nos exemplos de pergunta de cobertura.
-    default: Serrinha
+  - key: cidades_cep
+    group: Dados da empresa
+    type: list
+    label: Cidades com CEP único
+    help: A IA preenche o CEP sozinha quando o cliente diz uma destas cidades. A primeira também aparece nos exemplos de cobertura.
+    columns:
+      - { key: cidade, label: Cidade }
+      - { key: uf, label: UF }
+      - { key: cep, label: CEP, code: true }
+    default:
+      - { cidade: Serrinha, uf: BA, cep: '48700000' }
+      - { cidade: Teofilândia, uf: BA, cep: '48770000' }
+  - key: diferenciais
+    group: Dados da empresa
+    type: textarea
+    label: Diferenciais da empresa
+    help: O que a IA fala como diferencial. O plano móvel, quando ligado, entra depois.
+    default: Internet 100% fibra óptica; suporte técnico local e humanizado; instalação rápida e agendada; atendimento próximo e confiável.
+  - key: restricao
+    group: Dados da empresa
+    type: option
+    label: Plano disponível só em uma cidade
+    help: Desligue se todos os planos valem em todas as cidades.
+    default: true
+  - key: restricao_plano
+    group: Dados da empresa
+    parent: restricao
+    label: Plano
+    help: Como a IA chama o plano.
+    default: Básico de 60 Mbps
+  - key: restricao_cidade
+    group: Dados da empresa
+    parent: restricao
+    label: Única cidade do plano
+    default: Teofilândia
+  - key: fidelidade_meses
+    group: Valores e prazos
+    label: Fidelidade
+    help: Tempo de fidelidade dos planos de fibra, Combo e empresarial.
+    default: 12 meses
+  - key: taxa_sem_fidelidade
+    group: Valores e prazos
+    label: Instalação sem fidelidade
+    help: Valor da instalação para quem contrata sem fidelidade.
+    default: R$ 500,00
+  - key: parcelas_sem_fidelidade
+    group: Valores e prazos
+    label: Parcelamento da instalação sem fidelidade
+    default: 10x
+  - key: prazo_instalacao
+    group: Valores e prazos
+    label: Prazo de instalação
+    help: Previsão depois do cadastro confirmado.
+    default: 48h
+  - key: taxa_mudanca
+    group: Valores e prazos
+    label: Taxa de mudança de endereço
+    default: R$ 50,00
+  - key: mudanca_gratis
+    group: Valores e prazos
+    label: Mudança gratuita a cada
+    default: 12 meses

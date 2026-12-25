@@ -16,7 +16,7 @@ class AiAgents::PromptBuilder
   INTERNAL_KEY = /_internos?\z/
   CHARS_PER_TOKEN = 4.0
   # The variables of the conversation context, also listed on the Agents screen
-  VARIABLES = %w[telefone nome_whatsapp protocolo data_hora empresa agente cliente contrato].freeze
+  VARIABLES = %w[telefone nome_whatsapp protocolo data_hora empresa agente cliente contrato vencimentos].freeze
   ROLE_VARIABLE = /\{\{\s*agente_([a-z0-9_]+)\s*\}\}/
 
   pattr_initialize [:agent!, { context: {} }]
@@ -90,11 +90,22 @@ class AiAgents::PromptBuilder
     reason.instructions.present? ? "#{line} O que fazer: #{reason.instructions}" : line
   end
 
-  # In a conversation the context comes filled in; the preview keeps each variable as it is
+  # In a conversation the context comes filled in; the preview keeps each variable as it is.
+  # The company, the agent and the due days (Ferramentas) are the same in both.
   def context_values
     @context_values ||= VARIABLES.index_with do |key|
-      context[key].presence || { 'empresa' => account.name, 'agente' => agent.name }[key] || "{{#{key}}}"
+      context[key].presence || fixed_values[key] || "{{#{key}}}"
     end
+  end
+
+  def fixed_values
+    { 'empresa' => account.name, 'agente' => agent.name, 'vencimentos' => due_days }
+  end
+
+  # "*5*, *10* ou *15*": the due days set in Ferramentas, as the agent offers them
+  def due_days
+    days = AgentToolSetting.for(account).due_day_ids.keys.sort.map { |day| "*#{day}*" }
+    days.size > 1 ? "#{days[0..-2].join(', ')} ou #{days.last}" : days.first
   end
 
   def knowledge_items

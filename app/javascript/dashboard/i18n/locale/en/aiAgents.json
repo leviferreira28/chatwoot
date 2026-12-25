@@ -82,7 +82,8 @@
       "contrato": "The selected contract",
       "agente_triagem": "The name of the agent with the triagem role",
       "agente_suporte": "The name of the agent with the suporte role",
-      "agente_comercial": "The name of the agent with the comercial role"
+      "agente_comercial": "The name of the agent with the comercial role",
+      "vencimentos": "The due days set in Tools (e.g. *5*, *10* or *15*)"
     },
     "TEMPLATES": {
       "MARKERS": "{count} part(s) marked with « » to replace before turning the agent on:"
@@ -206,7 +207,7 @@
     "SETUP": {
       "TITLE": "New agent",
       "DATA_TITLE": "Company data · {name}",
-      "DATA_HELP": "The template is ready. Tell it what your company offers: a product turned off leaves the prompt, the base and the tools, and the name you type replaces the default. Anything you don't change keeps the system default.",
+      "DATA_HELP": "The template is ready. Tell it what your company offers and its values: a product or option turned off leaves the prompt, the base and the tools, and what you type replaces the default. Anything you don't change keeps the system default. After creating it, review the prompt and the base before turning the agent on.",
       "BLANK": "Start from scratch",
       "BLANK_HELP": "Blank prompt and base, to write your own agent.",
       "FROM_TEMPLATE": "Use the {name} template",
@@ -219,7 +220,9 @@
       "UPDATE_NOTE": "The prompt, the internal base, the handoff description and the tools go back to the current template's, with this data. Manual edits to those texts will be replaced. Nothing is saved until you click Save.",
       "UPDATE": "Update from template",
       "FROM_TEMPLATE_NOTE": "This agent was created from a template. When the template improves, you can bring in the new texts with your company data.",
-      "TEMPLATE_GONE": "This agent's template no longer exists."
+      "TEMPLATE_GONE": "This agent's template no longer exists.",
+      "ADD_ROW": "Add",
+      "REMOVE_ROW": "Remove"
     }
   }
 }

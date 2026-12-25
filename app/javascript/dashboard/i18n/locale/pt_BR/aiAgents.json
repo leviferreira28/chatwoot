@@ -82,7 +82,8 @@
       "contrato": "O contrato selecionado",
       "agente_triagem": "O nome do agente com a função triagem",
       "agente_suporte": "O nome do agente com a função suporte",
-      "agente_comercial": "O nome do agente com a função comercial"
+      "agente_comercial": "O nome do agente com a função comercial",
+      "vencimentos": "Os dias de vencimento configurados em Ferramentas (ex.: *5*, *10* ou *15*)"
     },
     "TEMPLATES": {
       "MARKERS": "{count} trecho(s) marcado(s) com « » para trocar antes de ligar o agente:"
@@ -206,7 +207,7 @@
     "SETUP": {
       "TITLE": "Novo agente",
       "DATA_TITLE": "Dados da empresa · {name}",
-      "DATA_HELP": "O modelo já vem pronto. Aqui você diz o que a sua empresa oferece: produto desligado sai do prompt, da base e das ferramentas, e o nome digitado entra no lugar. O que você não mudar fica com o padrão do sistema.",
+      "DATA_HELP": "O modelo já vem pronto. Aqui você diz o que a sua empresa oferece e os seus valores: produto ou opção desligada sai do prompt, da base e das ferramentas, e o que você digitar entra no lugar. O que você não mudar fica com o padrão do sistema. Depois de criar, revise o prompt e a base antes de ligar o agente.",
       "BLANK": "Começar do zero",
       "BLANK_HELP": "Prompt e base em branco, para escrever o seu próprio agente.",
       "FROM_TEMPLATE": "Usar o modelo {name}",
@@ -219,7 +220,9 @@
       "UPDATE_NOTE": "O prompt, a base interna, a descrição de transferência e as ferramentas voltam aos do modelo atual, com estes dados. Ajustes feitos à mão nesses textos serão substituídos. Nada é salvo antes de clicar em Salvar.",
       "UPDATE": "Atualizar pelo modelo",
       "FROM_TEMPLATE_NOTE": "Este agente foi criado por um modelo. Quando o modelo melhorar, você pode trazer os textos novos com os dados da sua empresa.",
-      "TEMPLATE_GONE": "O modelo deste agente não existe mais."
+      "TEMPLATE_GONE": "O modelo deste agente não existe mais.",
+      "ADD_ROW": "Adicionar",
+      "REMOVE_ROW": "Remover"
     }
   }
 }

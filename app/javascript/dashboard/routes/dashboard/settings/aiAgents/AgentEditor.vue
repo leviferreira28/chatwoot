@@ -58,6 +58,7 @@ const VARIABLES = [
   'agente_comercial',
   'cliente',
   'contrato',
+  'vencimentos',
 ];
 const AGENTS_VARIABLE = '{{agentes_disponiveis}}';
 

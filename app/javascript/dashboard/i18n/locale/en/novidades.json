@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_TEMPLATE_FIELDS": {
+        "TITLE": "Agent templates without parts to replace",
+        "TEXT": "The «TROCAR» notes of the agent templates became fields on the Company data screen: cities with a single postal code (a list with city, state and code), highlights, a plan limited to one city (on/off), loyalty period, installation without loyalty, installation time, address change fee and technical service time. The due days the AI offers now come from Tools, with no repeated table in the base."
+      },
       "MAPS_KEY_NO_PASSWORD": {
         "TITLE": "Google Maps key without the save-password prompt",
         "TEXT": "In Tools, saving the Google Maps key no longer makes the browser offer to save it as a password (it took the due dates as the username). The key stays hidden while you type."

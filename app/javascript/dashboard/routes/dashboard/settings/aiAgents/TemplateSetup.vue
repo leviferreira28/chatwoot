@@ -33,6 +33,57 @@ const loadTemplates = async () => {
   templates.value = data.payload;
 };
 
+// A list keeps copies of its rows; an option is on or off; the rest is text
+const fieldValue = (item, saved) => {
+  if (item.type === 'list') {
+    const rows = Array.isArray(saved) && saved.length ? saved : item.default;
+    return rows.map(row => ({ ...row }));
+  }
+  if (item.type === 'option') {
+    return saved === undefined ? Boolean(item.default) : saved !== '';
+  }
+  return saved || item.default;
+};
+
+// The fields by group, in the template's order; those of an option show under it
+const groups = computed(() => {
+  const list = [];
+  (template.value?.fields || [])
+    .filter(item => !item.parent)
+    .forEach(item => {
+      const name = item.group || t('AI_AGENTS.SETUP.FIELDS');
+      let group = list.find(entry => entry.name === name);
+      if (!group) {
+        group = { name, fields: [] };
+        list.push(group);
+      }
+      group.fields.push(item);
+    });
+  return list;
+});
+
+const childrenOf = item =>
+  template.value.fields.filter(field => field.parent === item.key);
+
+const addRow = item => {
+  fields.value[item.key].push(
+    Object.fromEntries(item.columns.map(column => [column.key, '']))
+  );
+};
+
+const removeRow = (item, index) => {
+  fields.value[item.key].splice(index, 1);
+};
+
+const typedField = item => {
+  const value = fields.value[item.key];
+  if (item.type === 'list') {
+    const first = item.columns[0].key;
+    return value.filter(row => String(row[first] || '').trim());
+  }
+  return value;
+};
+
 // What was typed for each product ({ on, name }) and field, or the template's defaults
 const fill = (chosen, values = {}) => {
   template.value = chosen;
@@ -50,7 +101,7 @@ const fill = (chosen, values = {}) => {
     })
   );
   fields.value = Object.fromEntries(
-    chosen.fields.map(item => [item.key, values[item.key] || item.default])
+    chosen.fields.map(item => [item.key, fieldValue(item, values[item.key])])
   );
 };
 
@@ -101,7 +152,9 @@ const values = () => ({
         : false,
     ])
   ),
-  ...fields.value,
+  ...Object.fromEntries(
+    template.value.fields.map(item => [item.key, typedField(item)])
+  ),
 });
 
 const confirm = async () => {
@@ -206,24 +259,104 @@ defineExpose({ open, openForUpdate });
         </div>
       </section>
 
-      <section v-if="template.fields.length" class="flex flex-col gap-2">
-        <h3 class="text-heading-3 text-n-slate-12">
-          {{ $t('AI_AGENTS.SETUP.FIELDS') }}
-        </h3>
-        <label
-          v-for="item in template.fields"
+      <section
+        v-for="group in groups"
+        :key="group.name"
+        class="flex flex-col gap-3"
+      >
+        <h3 class="text-heading-3 text-n-slate-12">{{ group.name }}</h3>
+        <div
+          v-for="item in group.fields"
           :key="item.key"
           class="flex flex-col gap-1 text-label-small text-n-slate-11"
         >
-          {{ item.label }}
-          <input
-            v-model="fields[item.key]"
-            type="text"
-            class="!mb-0"
-            :placeholder="item.default"
-          />
-          <span>{{ item.help }}</span>
-        </label>
+          <div
+            v-if="item.type === 'option'"
+            class="flex flex-col gap-2 p-3 rounded-lg bg-n-alpha-1"
+          >
+            <div class="flex items-center justify-between gap-3">
+              <span class="flex flex-col">
+                <span class="text-body-main text-n-slate-12">
+                  {{ item.label }}
+                </span>
+                <span>{{ item.help }}</span>
+              </span>
+              <Switch v-model="fields[item.key]" />
+            </div>
+            <template v-if="fields[item.key]">
+              <label
+                v-for="child in childrenOf(item)"
+                :key="child.key"
+                class="flex flex-col gap-1"
+              >
+                {{ child.label }}
+                <input
+                  v-model="fields[child.key]"
+                  type="text"
+                  class="!mb-0"
+                  :placeholder="child.default"
+                />
+                <span v-if="child.help">{{ child.help }}</span>
+              </label>
+            </template>
+          </div>
+          <template v-else-if="item.type === 'list'">
+            <span>{{ item.label }}</span>
+            <div
+              v-for="(row, index) in fields[item.key]"
+              :key="index"
+              class="flex items-center gap-2"
+            >
+              <input
+                v-for="(column, position) in item.columns"
+                :key="column.key"
+                v-model="row[column.key]"
+                type="text"
+                class="!mb-0 min-w-0"
+                :class="position === 0 ? 'flex-[2]' : 'flex-1'"
+                :placeholder="column.label"
+                :aria-label="column.label"
+              />
+              <Button
+                icon="i-lucide-trash-2"
+                slate
+                ghost
+                xs
+                :aria-label="$t('AI_AGENTS.SETUP.REMOVE_ROW')"
+                @click="removeRow(item, index)"
+              />
+            </div>
+            <div>
+              <Button
+                :label="$t('AI_AGENTS.SETUP.ADD_ROW')"
+                icon="i-lucide-plus"
+                slate
+                link
+                xs
+                @click="addRow(item)"
+              />
+            </div>
+            <span>{{ item.help }}</span>
+          </template>
+          <label v-else class="flex flex-col gap-1">
+            {{ item.label }}
+            <textarea
+              v-if="item.type === 'textarea'"
+              v-model="fields[item.key]"
+              rows="3"
+              class="!mb-0"
+              :placeholder="item.default"
+            />
+            <input
+              v-else
+              v-model="fields[item.key]"
+              type="text"
+              class="!mb-0"
+              :placeholder="item.default"
+            />
+            <span v-if="item.help">{{ item.help }}</span>
+          </label>
+        </div>
       </section>
 
       <p class="text-label-small text-n-slate-11">

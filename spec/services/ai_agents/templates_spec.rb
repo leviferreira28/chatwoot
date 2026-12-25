@@ -7,7 +7,8 @@ RSpec.describe AiAgents::Templates do
     expect(templates.pluck(:role)).to eq(%w[comercial suporte triagem])
     templates.each do |template|
       expect(template[:tools] - AgentTools::Registry.names).to be_empty
-      expect(template[:prompt]).to include('{{empresa}}', '«TROCAR')
+      expect(template[:prompt]).to include('{{empresa}}')
+      expect(template[:prompt] + template[:internal_base]).not_to include('«TROCAR')
       expect(template[:prompt] + template[:internal_base]).not_to include('KzNet', 'redirecionar_equipe_especializada')
     end
   end
@@ -37,6 +38,22 @@ RSpec.describe AiAgents::Templates do
 
       expect(texts).to include('Chip Net')
       expect(texts).not_to include('KzMóvel', 'AyA Books')
+    end
+
+    it 'fills the company lists, options and values' do
+      cities = [{ 'cidade' => 'Feira de Santana', 'uf' => 'BA', 'cep' => '44000000' }, { 'cidade' => ' ', 'uf' => 'BA' }]
+      agent = described_class.render('comercial', { 'cidades_cep' => cities, 'restricao' => false, 'fidelidade_meses' => '6 meses' })
+      texts = agent[:prompt] + agent[:internal_base]
+
+      expect(agent[:template_values]).to include('cidades_cep' => [cities.first], 'restricao' => '')
+      expect(texts).to include('| Feira de Santana | BA | `44000000` |', '**Feira de Santana**', '*6 meses* de fidelidade', '{{vencimentos}}')
+      expect(texts).not_to include('48700000', '60 Mbps', '[[')
+    end
+
+    it 'keeps the template lists and options when nothing is typed' do
+      texts = described_class.render('comercial', {}).values_at(:prompt, :internal_base).join
+
+      expect(texts).to include('**Serrinha** ou **Teofilândia**', '`48770000`', 'Plano Básico de 60 Mbps: só em Teofilândia', '*R$ 500,00*')
     end
 
     it 'is nil for a template that does not exist' do
