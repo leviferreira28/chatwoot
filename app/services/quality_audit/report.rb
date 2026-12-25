@@ -27,7 +27,8 @@ class QualityAudit::Report
 
   def team_pages(done)
     done.group_by(&:team).map do |team, list|
-      name = team&.name || I18n.t('quality_audit.no_team')
+      # Chatwoot keeps team names in lower case
+      name = team&.name&.titleize || I18n.t('quality_audit.no_team')
       ["Time_#{slug(name)}", 'team', page(name, list)]
     end
   end

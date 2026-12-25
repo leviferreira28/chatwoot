@@ -17,6 +17,15 @@ RSpec.describe QualityAudit::Report do
     allow(KzSignature::Client).to receive(:new).and_return(client)
   end
 
+  # Without SMTP_ADDRESS at boot, config/initializers/mailer.rb switches the tests to sendmail
+  around do |example|
+    delivery_method = ActionMailer::Base.delivery_method
+    ActionMailer::Base.delivery_method = :test
+    example.run
+  ensure
+    ActionMailer::Base.delivery_method = delivery_method
+  end
+
   it 'zips one PDF per team and one per attendant on the run and e-mails it to the recipients' do
     ready_quality_audit(account, recipients: 'supervisao@kznet.com.br')
 
@@ -24,7 +33,7 @@ RSpec.describe QualityAudit::Report do
       expect { described_class.new(run).perform }.to change(ActionMailer::Base.deliveries, :count).by(1)
     end
 
-    names = Zip::File.open_buffer(run.report.download) { |zip| zip.map(&:name) }
+    names = Zip::File.open_buffer(run.report.download).map(&:name)
     expect(names).to eq(['Time_Suporte.pdf', "Atendente_Ana_Souza_id#{ana.id}.pdf"])
     expect(client).to have_received(:html_pdf).with(include('Auditoria de atendimento — Time Suporte')).once
     expect(client).to have_received(:html_pdf).with(include('Auditoria individual — Ana Souza', 'Cordialidade')).once

@@ -32,7 +32,7 @@ class QualityAudit::Summary
 
   def criticals
     @done.select { |item| critical?(item) }.sort_by(&:score).map do |item|
-      { id: item.id, conversation_id: item.conversation&.display_id, agent: item.user&.name, team: item.team&.name,
+      { id: item.id, conversation_id: item.conversation&.display_id, agent: item.user&.name, team: item.team&.name&.titleize,
         score: item.score.to_f, critical: item.critical, reason: reason(item) }
     end
   end
@@ -53,7 +53,7 @@ class QualityAudit::Summary
 
   def teams
     rows = @done.group_by(&:team_id).map do |team_id, list|
-      { team_id: team_id, name: list.first.team&.name, average: average(list), audited: list.size,
+      { team_id: team_id, name: list.first.team&.name&.titleize, average: average(list), audited: list.size,
         agents: list.map(&:user_id).uniq.size, criticals: list.count { |item| critical?(item) } }
     end
     rows.sort_by { |row| row[:average] }

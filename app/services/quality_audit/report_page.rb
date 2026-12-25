@@ -62,6 +62,6 @@ class QualityAudit::ReportPage
   end
 
   def teams_of_agent
-    items.filter_map { |item| item.team&.name }.uniq.join(', ')
+    items.filter_map { |item| item.team&.name&.titleize }.uniq.join(', ')
   end
 end
