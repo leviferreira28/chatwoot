@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AGENT_BUBBLE_GREEN": {
+        "TITLE": "Team replies in green",
+        "TEXT": "The bubble of messages sent by the team is now green, like WhatsApp: light green in the light theme and deep green in the dark theme."
+      },
       "AGENT_SIP_EXTENSION": {
         "TITLE": "Extension on the agent form",
         "TEXT": "Administrators can now set the KzChat phone extension (SIP user and password) when adding or editing an agent, and also in the import spreadsheet, with the Extension and Extension password columns. The agent starts with the extension ready, with no setup in Profile."

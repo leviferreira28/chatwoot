@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'AGENT_BUBBLE_GREEN', area: 'SERVICE', date: '2026-12-25' },
   { key: 'AGENT_SIP_EXTENSION', area: 'SERVICE', date: '2026-12-25' },
   {
     key: 'CONNECTIONS_ACTIVE_ONLY',

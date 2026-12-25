@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AGENT_BUBBLE_GREEN": {
+        "TITLE": "Respostas da equipe em verde",
+        "TEXT": "O balão das mensagens enviadas pela equipe agora é verde, como no WhatsApp: verde-claro no tema claro e verde-escuro no tema escuro."
+      },
       "AGENT_SIP_EXTENSION": {
         "TITLE": "Ramal no cadastro do agente",
         "TEXT": "O administrador já pode cadastrar o ramal do telefone do KzChat (usuário SIP e senha) ao adicionar ou editar um agente, e também pela planilha de importação, com as colunas Ramal e Senha do ramal. O agente entra com o ramal pronto, sem precisar configurar no Perfil."
