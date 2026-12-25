@@ -1055,7 +1055,7 @@
       "EXCLUDED_PLACEHOLDER": "Nobody",
       "RECIPIENTS": "Send reports to",
       "RECIPIENTS_HELP": "Up to 5 e-mails, separated by commas. They get the .zip with one PDF per team and one per agent. When blank, the reports are only downloaded here.",
-      "RECIPIENTS_PLACEHOLDER": "supervisors@company.com",
+      "RECIPIENTS_PLACEHOLDER": "supervisors{'@'}company.com",
       "RULES": "Company rules",
       "RULES_HELP": "Rules the AI must follow besides the system's, one per line. When they conflict, the system's rules (scope, context and critical failures) win.",
       "RULES_PLACEHOLDER": "E.g.: When changing plans, the agent must tell the loyalty period before finishing."

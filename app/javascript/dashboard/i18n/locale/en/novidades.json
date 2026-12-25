@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AUDIT_SETTINGS_OPEN": {
+        "TITLE": "Audit settings open again",
+        "TEXT": "In Reports › Audit, the Configure button did not open the window because of an e-mail example text. Fixed."
+      },
       "AI_MODEL_USAGE": {
         "TITLE": "Reserve model usage",
         "TEXT": "AI Agents has a new Reserve model usage tab: how many answers of each agent came from the main model, a reserve one or failed (today, 7 or 30 days), the errors grouped by model and each occurrence with a link to the conversation. The agent card shows a yellow or red badge when a reserve was used today; click it for the details."

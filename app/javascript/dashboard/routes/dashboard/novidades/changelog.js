@@ -12,6 +12,12 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'AUDIT_SETTINGS_OPEN',
+    area: 'SERVICE',
+    date: '2026-12-25',
+    kind: 'fix',
+  },
   { key: 'AI_MODEL_USAGE', area: 'SERVICE', date: '2026-12-25' },
   { key: 'AI_JSON_FIX', area: 'SERVICE', date: '2026-12-25', kind: 'fix' },
   { key: 'AI_TEMPLATE_FIELDS', area: 'SERVICE', date: '2026-12-25' },

@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AUDIT_SETTINGS_OPEN": {
+        "TITLE": "Configurar auditoria volta a abrir",
+        "TEXT": "Em Relatórios › Auditoria, o botão Configurar não abria a janela por causa de um texto de exemplo do e-mail. Corrigido."
+      },
       "AI_MODEL_USAGE": {
         "TITLE": "Uso do modelo reserva",
         "TEXT": "Agentes de IA ganhou a aba Uso do modelo reserva: quantas respostas de cada agente saíram pelo modelo principal, pelo reserva ou falharam (hoje, 7 ou 30 dias), os erros agrupados por modelo e cada ocorrência com o link da conversa. O cartão do agente mostra um selo amarelo ou vermelho quando o reserva foi usado hoje; clique nele para ver os detalhes."

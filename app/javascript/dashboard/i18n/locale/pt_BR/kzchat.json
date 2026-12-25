@@ -1055,7 +1055,7 @@
       "EXCLUDED_PLACEHOLDER": "Ninguém",
       "RECIPIENTS": "Enviar relatórios para",
       "RECIPIENTS_HELP": "Até 5 e-mails, separados por vírgula. Recebem o .zip com um PDF por time e um por atendente. Em branco, os relatórios ficam só para baixar aqui.",
-      "RECIPIENTS_PLACEHOLDER": "supervisao@empresa.com.br",
+      "RECIPIENTS_PLACEHOLDER": "supervisao{'@'}empresa.com.br",
       "RULES": "Regras da empresa",
       "RULES_HELP": "Regras que a IA deve considerar além das do sistema, uma por linha. Em conflito, as regras do sistema (escopo, contexto e falhas críticas) prevalecem.",
       "RULES_PLACEHOLDER": "Ex.: Na troca de plano, o atendente deve informar a fidelidade antes de concluir."
