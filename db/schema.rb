@@ -2321,7 +2321,7 @@ ActiveRecord::Schema[7.1].define(version: 2026_12_25_164601) do
     t.string "error"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["account_id", "kind", "period_start"], name: "index_quality_audit_runs_on_account_id_and_kind_and_period_start", unique: true
+    t.index ["account_id", "kind", "period_start"], name: "index_quality_audit_runs_on_account_kind_period", unique: true
   end
 
   create_table "quality_audit_settings", force: :cascade do |t|

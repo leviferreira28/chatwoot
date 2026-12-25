@@ -22,7 +22,9 @@ class QualityAudit::Sampler
     replies = run.account.messages.where(conversation_id: conversations.select(:id), message_type: :outgoing,
                                          private: false, sender_type: 'User')
     replies = replies.where.not(sender_id: setting.excluded_user_ids) if setting.excluded_user_ids.any?
-    replies.group(:conversation_id, :sender_id).having(Message.arel_table[:id].count.gteq(setting.min_replies)).count.keys
+    # Message orders by created_at by default, which a GROUP BY can't carry
+    replies.reorder(nil).group(:conversation_id, :sender_id)
+           .having(Message.arel_table[:id].count.gteq(setting.min_replies)).count.keys
   end
 
   def conversations

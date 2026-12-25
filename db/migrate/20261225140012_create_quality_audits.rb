@@ -26,7 +26,8 @@ class CreateQualityAudits < ActiveRecord::Migration[7.1]
       t.datetime :report_sent_at
       t.string :error
       t.timestamps
-      t.index [:account_id, :kind, :period_start], unique: true
+      # The default name passes PostgreSQL's 63-character limit
+      t.index [:account_id, :kind, :period_start], unique: true, name: 'index_quality_audit_runs_on_account_kind_period'
     end
 
     create_table :quality_audit_items do |t|
