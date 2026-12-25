@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "CONNECTIONS_ACTIVE_ONLY": {
+        "TITLE": "Connections indicator counts only channels in use",
+        "TEXT": "The connected numbers indicator above the conversation list now counts only active channels. Paused, inactivated and archived ones are left out and no longer show as disconnected."
+      },
       "CHAT_DARK_LIGHTER": {
         "TITLE": "Lighter conversation in the dark theme",
         "TEXT": "In the dark theme, the conversation background is now a lighter gray, with the background pattern a bit more visible, so messages stand out and are easier to read."

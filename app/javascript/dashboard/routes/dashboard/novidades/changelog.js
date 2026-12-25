@@ -12,6 +12,12 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'CONNECTIONS_ACTIVE_ONLY',
+    area: 'SERVICE',
+    date: '2026-12-25',
+    kind: 'fix',
+  },
   { key: 'CHAT_DARK_LIGHTER', area: 'SERVICE', date: '2026-12-25' },
   {
     key: 'KZSIGN_REFUSED_PHOTOS_RETENTION',

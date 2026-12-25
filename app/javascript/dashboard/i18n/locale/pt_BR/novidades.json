@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "CONNECTIONS_ACTIVE_ONLY": {
+        "TITLE": "Indicador de conexões conta só canais em uso",
+        "TEXT": "O indicador de números conectados, acima da lista de conversas, agora conta só os canais ativos. Os pausados, inativados e arquivados ficam de fora e não aparecem mais como desconectados."
+      },
       "CHAT_DARK_LIGHTER": {
         "TITLE": "Conversa mais clara no tema escuro",
         "TEXT": "No tema escuro, o fundo da conversa ficou um cinza mais claro, com o desenho de fundo um pouco mais visível, deixando as mensagens mais destacadas e a leitura mais confortável."
