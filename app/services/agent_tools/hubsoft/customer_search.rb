@@ -2,7 +2,10 @@
 # and their contracts in the conversation state and answers in the n8n flows' cases: one
 # contract (selected at once), a few to choose from, too many (hand-over), a registration
 # without an active service, or nobody found. The model sees the CPF/CNPJ masked and never
-# the equipment serial, kept only for the CPE restart.
+# the equipment serial, kept only for the CPE restart. The registration data a new installation
+# reuses (RG, birth date, mother's name, e-mail) goes to the model only for one record found,
+# or after the customer typed the whole CPF/CNPJ: with several records on a phone, nobody's
+# data shows before the customer says which one is theirs.
 class AgentTools::Hubsoft::CustomerSearch
   # Services the agents handle; cancelled ones are left out
   ACTIVE_STATUSES = %w[servico_habilitado suspenso_parcialmente suspenso_debito suspenso_pedido_cliente aguardando_instalacao
@@ -48,12 +51,12 @@ class AgentTools::Hubsoft::CustomerSearch
   end
 
   def refuse(message, customers = [])
-    raise AgentTools::Refusal.new(message, { 'clientes' => customers.map { |customer| for_model(customer) } })
+    raise AgentTools::Refusal.new(message, { 'clientes' => customers.map { |customer| for_model(customer, customers) } })
   end
 
   # Several contracts still need the customer's choice, so success stays false as in n8n
   def result(success, message, customers, extra = {})
-    { 'success' => success, 'message' => message, 'data' => { 'clientes' => customers.map { |customer| for_model(customer) } } }
+    { 'success' => success, 'message' => message, 'data' => { 'clientes' => customers.map { |customer| for_model(customer, customers) } } }
       .merge(extra.stringify_keys)
   end
 
@@ -61,8 +64,9 @@ class AgentTools::Hubsoft::CustomerSearch
     I18n.t("agent_tools.customer.#{key}")
   end
 
-  def for_model(customer)
-    customer.except(*INTERNAL_KEYS).merge(
+  def for_model(customer, customers)
+    hidden = busca == 'cpf_cnpj' || customers.size == 1 ? INTERNAL_KEYS : INTERNAL_KEYS + ['dados_cadastro']
+    customer.except(*hidden).merge(
       'cpf_cnpj_final' => customer['cpf_cnpj'].to_s.gsub(/\D/, '').last(4),
       'contratos' => customer['contratos'].map { |contract| contract.except(*INTERNAL_KEYS) }
     )
@@ -72,10 +76,25 @@ class AgentTools::Hubsoft::CustomerSearch
     {
       'cliente_id' => customer['id_cliente'].to_s, 'nome_cliente' => customer['nome_razaosocial'],
       'tipo_cliente' => customer['tipo_pessoa'].to_s.upcase.presence, 'cpf_cnpj' => customer['cpf_cnpj'].to_s.gsub(/\D/, ''),
-      'alerta' => alert(customer['alerta'], customer['alerta_mensagens']),
+      'alerta' => alert(customer['alerta'], customer['alerta_mensagens']), 'dados_cadastro' => registration(customer),
       'contratos' => Array(customer['servicos']).select { |service| ACTIVE_STATUSES.include?(service['status_prefixo']) }
                                                 .map { |service| AgentTools::Hubsoft::ContractPresenter.new(service, context.setting).perform }
     }
+  end
+
+  # What a new registration of the same customer reuses. rg_emissao holds the issuing body when it
+  # has letters (SSP-BA); a date or a number there is not an issuer and is left out.
+  def registration(customer)
+    issuer = customer['rg_emissao'].to_s.strip
+    { 'rg' => customer['rg'], 'rg_emissor' => issuer.match?(/[[:alpha:]]/) ? issuer : nil,
+      'data_nascimento' => birth_date(customer['data_nascimento']), 'nome_mae' => customer['nome_mae'],
+      'email' => customer['email_principal'] }.transform_values { |value| value.to_s.strip.presence }.compact
+  end
+
+  def birth_date(value)
+    Date.parse(value.to_s).strftime('%d/%m/%Y')
+  rescue Date::Error
+    nil
   end
 
   def alert(active, messages)

@@ -66,6 +66,20 @@ RSpec.describe 'AgentTools HubSoft identification' do # rubocop:disable RSpec/De
     expect(result.dig('data', 'clientes').pluck('cliente_id')).to eq(%w[7 8])
   end
 
+  it 'gives the registration data a new installation reuses only for one record or after the whole CPF' do
+    personal = { 'rg' => '1234567', 'rg_emissao' => 'SSP-BA', 'data_nascimento' => '1987-01-26', 'nome_mae' => 'Joana',
+                 'email_principal' => 'maria@kznet.com.br' }
+    other = customer([service(9)]).merge('id_cliente' => 8, 'cpf_cnpj' => '11144477735')
+    allow(client).to receive(:get).and_return('clientes' => [customer([service(1)]).merge(personal), other])
+
+    expect(run('obter_cliente_telefone').dig('data', 'clientes').pluck('dados_cadastro')).to eq([nil, nil])
+    result = run('obter_cliente_cpf_cnpj', 'cpf_cnpj' => '52998224725')
+
+    expect(result.dig('data', 'clientes', 0, 'dados_cadastro')).to eq('rg' => '1234567', 'rg_emissor' => 'SSP-BA',
+                                                                     'data_nascimento' => '26/01/1987', 'nome_mae' => 'Joana',
+                                                                     'email' => 'maria@kznet.com.br')
+  end
+
   it 'asks for a hand-over above the contract limit' do
     AgentToolSetting.for(account).update!(config: { 'max_contratos' => '2' })
     allow(client).to receive(:get).and_return('clientes' => [customer([service(1), service(2), service(3)])])

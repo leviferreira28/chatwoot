@@ -1012,6 +1012,7 @@ pt_BR:
       not_configured: A integração desta ferramenta não está configurada nesta conta. Encaminhe para a equipe especializada.
       attempts: Esta ferramenta já falhou o número máximo de vezes neste atendimento. Não tente de novo → escalar.
       crm_id: "id_crm deve ser um número"
+      google_maps_key: "O Google recusou a chave do Google Maps (%{error}). Confira se a chave foi copiada inteira e se a Geocoding API está ativa no projeto do Google Cloud."
       due_days: "Vencimentos devem ser pares dia → id numéricos"
       prospect_settings: A origem do cadastro (id_crm) não está configurada na tela Ferramentas. Encaminhe para a equipe especializada.
       contract_models: "Modelos de contrato inválidos: cada tipo de termo (scm, combo, movel) tem modelo, nome e valores fixos em texto"

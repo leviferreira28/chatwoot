@@ -15,10 +15,16 @@ class Api::V1::Accounts::AgentToolsController < Api::V1::Accounts::BaseControlle
   def settings
     attributes = { config: @setting.config.merge(config_params) }
     attributes[:disabled_tools] = Array(params[:disabled_tools]).map(&:to_s) if params.key?(:disabled_tools)
-    # The key is never shown again; blank keeps the saved one
-    attributes[:google_maps_api_key] = params[:google_maps_api_key] if params[:google_maps_api_key].present?
+    # The key is never shown again; blank keeps the saved one. A key Google refuses isn't saved,
+    # so a wrong one shows here and not as a missing address in a conversation.
+    if params[:google_maps_api_key].present?
+      check_google_maps_key!(params[:google_maps_api_key])
+      attributes[:google_maps_api_key] = params[:google_maps_api_key].strip
+    end
     @setting.update!(attributes)
     render json: payload
+  rescue GoogleMaps::ReverseGeocode::Error => e
+    render_could_not_create_error(I18n.t('agent_tools.errors.google_maps_key', error: e.message))
   end
 
   def run
@@ -37,6 +43,11 @@ class Api::V1::Accounts::AgentToolsController < Api::V1::Accounts::BaseControlle
   end
 
   private
+
+  # One address lookup of a fixed point (Serrinha, BA): Google answers it with any valid key
+  def check_google_maps_key!(key)
+    GoogleMaps::ReverseGeocode.new(key.strip, -11.6646, -39.0075).perform
+  end
 
   def fetch_setting
     @setting = AgentToolSetting.for(Current.account)

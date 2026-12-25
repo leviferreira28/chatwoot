@@ -892,6 +892,7 @@ en:
       not_configured: This tool's integration is not set up in this account. Hand over to the specialised team.
       attempts: This tool already failed the most times allowed in this conversation. Don't try again → escalate.
       crm_id: "id_crm must be a number"
+      google_maps_key: "Google refused the Google Maps key (%{error}). Check that the whole key was copied and that the Geocoding API is on in the Google Cloud project."
       due_days: "Due days must be numeric day → id pairs"
       prospect_settings: The registration origin (id_crm) is not set on the Tools screen. Hand over to the specialised team.
       contract_models: Invalid contract models — each kind of term (scm, combo, movel) has a model, a name and fixed values as text

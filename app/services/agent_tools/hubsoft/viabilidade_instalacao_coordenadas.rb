@@ -36,7 +36,7 @@ class AgentTools::Hubsoft::ViabilidadeInstalacaoCoordenadas < AgentTools::Base
 
     GoogleMaps::ReverseGeocode.new(key, latitude, longitude).perform
   rescue GoogleMaps::ReverseGeocode::Error => e
-    Rails.logger.info "[AgentTools] Google Maps did not answer: #{e.message}"
+    Rails.logger.warn "[AgentTools] Google Maps did not answer (conversation #{context.conversation&.display_id}): #{e.message}"
     nil
   end
 end

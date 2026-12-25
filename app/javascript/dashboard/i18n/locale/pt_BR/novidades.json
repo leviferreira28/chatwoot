@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "JULIA_REGISTRATION_FIXES": {
+        "TITLE": "Pré-cadastro de quem já é cliente e chave do Google Maps",
+        "TEXT": "Na nova instalação de quem já é cliente, a IA agora recebe do HubSoft o RG, o órgão emissor, a data de nascimento, o nome da mãe e o e-mail do cadastro e pede só o que faltar. Com mais de um cadastro no número, ela pede o CPF completo na mesma mensagem da lista. A chave do Google Maps é conferida ao salvar na tela Ferramentas: uma chave recusada pelo Google não é salva e mostra o motivo. Sem isso, a localização não trazia o endereço para o cliente confirmar."
+      },
       "QUALITY_AUDIT": {
         "TITLE": "Auditoria de atendimentos",
         "TEXT": "Nova tela em Relatórios › Auditoria. Todo dia 1, a IA audita uma amostra das conversas de cada atendente no mês anterior, com os 12 critérios de qualidade e as regras do auditor que já usávamos. A tela mostra a nota por time e por atendente, os critérios mais falhados, os atendimentos críticos e o detalhe de cada conversa. Os relatórios em PDF vão por e-mail. Para começar, abra Configurar, escolha a credencial de IA e ligue a auditoria."

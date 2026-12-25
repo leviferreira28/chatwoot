@@ -12,6 +12,12 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  {
+    key: 'JULIA_REGISTRATION_FIXES',
+    area: 'SERVICE',
+    date: '2026-12-25',
+    kind: 'fix',
+  },
   { key: 'QUALITY_AUDIT', area: 'SERVICE', date: '2026-12-25' },
   { key: 'AGENT_BUBBLE_GREEN', area: 'SERVICE', date: '2026-12-25' },
   { key: 'AGENT_SIP_EXTENSION', area: 'SERVICE', date: '2026-12-25' },

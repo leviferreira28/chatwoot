@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "JULIA_REGISTRATION_FIXES": {
+        "TITLE": "Registration of existing customers and Google Maps key",
+        "TEXT": "On a new installation for an existing customer, the AI now gets from HubSoft the ID number, issuer, birth date, mother's name and e-mail of the record, and asks only for what is missing. With more than one record on the number, it asks for the full CPF in the same message as the list. The Google Maps key is checked when saved on the Tools screen: a key Google refuses is not saved and shows why. Without it, the location didn't bring the address for the customer to confirm."
+      },
       "QUALITY_AUDIT": {
         "TITLE": "Service audit",
         "TEXT": "New screen in Reports › Audit. On day 1, the AI audits a sample of each agent's conversations of the month before, with the 12 quality criteria and the auditor rules we already used. The screen shows the score by team and by agent, the most failed criteria, the critical conversations and each conversation's detail. The PDF reports go by e-mail. To start, open Settings, choose the AI credential and turn the audit on."

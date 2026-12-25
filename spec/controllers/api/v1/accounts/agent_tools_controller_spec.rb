@@ -40,12 +40,25 @@ RSpec.describe 'Agent tools API', type: :request do
   end
 
   it 'saves the Google Maps key without ever returning it, and keeps it when the field comes blank' do
-    patch "#{url}/settings", params: { google_maps_api_key: 'maps-key' }, headers: admin.create_new_auth_token, as: :json
+    geocode = instance_double(GoogleMaps::ReverseGeocode, perform: {})
+    allow(GoogleMaps::ReverseGeocode).to receive(:new).and_return(geocode)
+    patch "#{url}/settings", params: { google_maps_api_key: ' maps-key ' }, headers: admin.create_new_auth_token, as: :json
     patch "#{url}/settings", params: { google_maps_api_key: '' }, headers: admin.create_new_auth_token, as: :json
 
     expect(response.parsed_body['google_maps_key_saved']).to be(true)
     expect(response.body).not_to include('maps-key')
     expect(AgentToolSetting.for(account).google_maps_api_key).to eq('maps-key')
+  end
+
+  it 'refuses a Google Maps key that Google refuses, keeping the saved one' do
+    allow(GoogleMaps::ReverseGeocode).to receive(:new).with('bad-key', anything, anything)
+                                                      .and_raise(GoogleMaps::ReverseGeocode::Error, 'The provided API key is invalid.')
+
+    patch "#{url}/settings", params: { google_maps_api_key: 'bad-key' }, headers: admin.create_new_auth_token, as: :json
+
+    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response.parsed_body['error']).to include('The provided API key is invalid.')
+    expect(AgentToolSetting.for(account).google_maps_api_key).to be_blank
   end
 
   it 'tests a tool in a simulated session with the phone typed, keeping the session between calls' do
