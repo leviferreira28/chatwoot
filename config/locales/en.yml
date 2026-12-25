@@ -1473,6 +1473,8 @@ en:
         sugestao: 'Next step'
       filter_handoff: 'Message caught by the filter "%{pattern}": goes to a person.'
       reset_note: 'AI memory cleared in this conversation (test command).'
+    errors:
+      period: 'Invalid period. Use today, 7 or 30 days.'
   knowledge_base:
     import:
       not_json: 'The file is not valid JSON.'

@@ -155,6 +155,17 @@ RSpec.describe 'AI agents API', type: :request do
     expect(account.ai_agents.last).to have_attributes(template_key: 'triagem', template_values: include('cidades' => 'Feira de Santana'))
   end
 
+  it 'shows the reserve model usage to administrators only' do
+    get "#{url}/model_usage", params: { period: '7' }, headers: admin.create_new_auth_token, as: :json
+    expect(response.parsed_body).to include('agents' => [], 'items' => [], 'groups' => [])
+
+    get "#{url}/model_usage", params: { period: '90' }, headers: admin.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:unprocessable_entity)
+
+    get "#{url}/model_usage", headers: agent_user.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:unauthorized)
+  end
+
   it 'answers not found for an unknown template' do
     post "#{url}/render_template", params: { key: 'nenhum' }, headers: admin.create_new_auth_token, as: :json
 

@@ -223,6 +223,33 @@
       "TEMPLATE_GONE": "O modelo deste agente não existe mais.",
       "ADD_ROW": "Adicionar",
       "REMOVE_ROW": "Remover"
+    },
+    "TAB_AGENTS": "Agentes",
+    "TAB_USAGE": "Uso do modelo reserva",
+    "USAGE": {
+      "PERIODS": {
+        "TODAY": "Hoje",
+        "7": "7 dias",
+        "30": "30 dias"
+      },
+      "ALL_AGENTS": "Todos os agentes",
+      "HELP": "Reserva: outro modelo falhou e o seguinte da ordem do agente respondeu. Falha: todos os modelos falharam e a conversa foi para a equipe. Uma nova tentativa no mesmo modelo que depois respondeu não conta como reserva.",
+      "BY_AGENT": "Respostas por agente",
+      "EMPTY": "Nenhuma resposta de agente de IA no período.",
+      "AGENT": "Agente",
+      "ANSWERS": "Respostas",
+      "MAIN": "Modelo principal",
+      "RESERVE": "Reserva",
+      "FAILED": "Falha",
+      "GROUPS": "Erros agrupados",
+      "LAST_AT": "Última vez: {when}",
+      "ITEMS": "Ocorrências (as 100 mais recentes)",
+      "KIND_RESERVE": "respondida por {model}",
+      "KIND_FAILED": "todos os modelos falharam",
+      "BADGE": "Reserva: {rate}% hoje",
+      "ERROR": "Não foi possível carregar o uso do modelo reserva.",
+      "TIMES": "{count}×",
+      "RATE": "%"
     }
   }
 }

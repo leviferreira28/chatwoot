@@ -16,6 +16,11 @@ class AiAgentsAPI extends ApiClient {
     return axios.post(`${this.url}/render_template`, { key, values });
   }
 
+  // "Uso do modelo reserva": { agents, items, groups } of the period (today, 7, 30)
+  modelUsage(period, agent) {
+    return axios.get(`${this.url}/model_usage`, { params: { period, agent } });
+  }
+
   preview(agent, id) {
     return axios.post(`${this.url}/preview`, { id, ai_agent: agent });
   }

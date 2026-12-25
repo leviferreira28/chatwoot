@@ -13,6 +13,9 @@ import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import FiltersDialog from './FiltersDialog.vue';
 import AgentEditor from './AgentEditor.vue';
 import TemplateSetup from './TemplateSetup.vue';
+import ModelUsage from './ModelUsage.vue';
+import TabBar from 'dashboard/components-next/tabbar/TabBar.vue';
+import { usageLevel, usageRate } from './modelUsage';
 import { channelChanges } from './channelChoice';
 import Dialog from 'dashboard/components-next/dialog/Dialog.vue';
 
@@ -38,6 +41,30 @@ const editing = ref(null);
 const filtersDialog = ref(null);
 const editorDialog = ref(null);
 const templateSetup = ref(null);
+// "Agentes" or "Uso do modelo reserva"; a card's badge opens the second on its agent
+const activeTab = ref(0);
+const usageAgent = ref('');
+const todayUsage = ref([]);
+const tabs = computed(() => [
+  { label: t('AI_AGENTS.TAB_AGENTS') },
+  { label: t('AI_AGENTS.TAB_USAGE') },
+]);
+
+const usageOf = agent => todayUsage.value.find(row => row.name === agent.name);
+
+const loadTodayUsage = async () => {
+  try {
+    const { data } = await AiAgentsAPI.modelUsage('today');
+    todayUsage.value = data.agents;
+  } catch (error) {
+    todayUsage.value = [];
+  }
+};
+
+const openUsage = agent => {
+  usageAgent.value = agent.name;
+  activeTab.value = 1;
+};
 const isLoading = ref(false);
 const isSaving = ref(false);
 
@@ -144,6 +171,7 @@ const remove = async agent => {
 };
 
 onMounted(async () => {
+  loadTodayUsage();
   isLoading.value = true;
   try {
     await Promise.all([load(), loadOptions()]);
@@ -182,6 +210,16 @@ onMounted(async () => {
     </template>
     <template #body>
       <div class="flex flex-col gap-4">
+        <TabBar
+          :tabs="tabs"
+          :initial-active-tab="activeTab"
+          @tab-changed="tab => (activeTab = tabs.indexOf(tab))"
+        />
+        <ModelUsage
+          v-if="activeTab === 1"
+          v-model:agent="usageAgent"
+          :agent-names="agents.map(agent => agent.name)"
+        />
         <p
           v-for="channel in botConflicts"
           :key="channel.inbox_id"
@@ -226,11 +264,17 @@ onMounted(async () => {
           />
         </Dialog>
 
-        <p v-if="!agents.length" class="text-body-main text-n-slate-11">
+        <p
+          v-if="activeTab === 0 && !agents.length"
+          class="text-body-main text-n-slate-11"
+        >
           {{ $t('AI_AGENTS.EMPTY') }}
         </p>
 
-        <template v-for="agent in agents" :key="agent.id">
+        <template
+          v-for="agent in activeTab === 0 ? agents : []"
+          :key="agent.id"
+        >
           <div
             class="flex items-start gap-3 p-4 rounded-xl outline outline-1 outline-n-weak bg-n-solid-1"
             :class="{ 'opacity-60': !agent.active }"
@@ -252,6 +296,23 @@ onMounted(async () => {
                 >
                   {{ $t('AI_AGENTS.INACTIVE') }}
                 </span>
+                <button
+                  v-if="usageLevel(usageOf(agent))"
+                  type="button"
+                  class="px-1.5 py-0.5 rounded-md text-label-small"
+                  :class="
+                    usageLevel(usageOf(agent)) === 'alert'
+                      ? 'bg-n-ruby-3 text-n-ruby-11'
+                      : 'bg-n-amber-3 text-n-amber-11'
+                  "
+                  @click="openUsage(agent)"
+                >
+                  {{
+                    $t('AI_AGENTS.USAGE.BADGE', {
+                      rate: usageRate(usageOf(agent)),
+                    })
+                  }}
+                </button>
               </div>
               <span
                 v-if="agent.handoff_description"

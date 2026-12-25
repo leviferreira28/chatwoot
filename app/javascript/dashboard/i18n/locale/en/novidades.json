@@ -15,6 +15,14 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_MODEL_USAGE": {
+        "TITLE": "Reserve model usage",
+        "TEXT": "AI Agents has a new Reserve model usage tab: how many answers of each agent came from the main model, a reserve one or failed (today, 7 or 30 days), the errors grouped by model and each occurrence with a link to the conversation. The agent card shows a yellow or red badge when a reserve was used today; click it for the details."
+      },
+      "AI_JSON_FIX": {
+        "TITLE": "AI agents use the main model again",
+        "TEXT": "OpenAI refused the agents' answers on the main model (it required the word json in the conversation) and the reserve model answered instead. Fixed: the main model answers again."
+      },
       "AI_TEMPLATE_FIELDS": {
         "TITLE": "Agent templates without parts to replace",
         "TEXT": "The «TROCAR» notes of the agent templates became fields on the Company data screen: cities with a single postal code (a list with city, state and code), highlights, a plan limited to one city (on/off), loyalty period, installation without loyalty, installation time, address change fee and technical service time. The due days the AI offers now come from Tools, with no repeated table in the base."

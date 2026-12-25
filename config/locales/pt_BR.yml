@@ -1571,6 +1571,8 @@ pt_BR:
         sugestao: 'Pode ser feito'
       filter_handoff: 'Mensagem pega pelo filtro "%{pattern}": passa para um atendente.'
       reset_note: 'Memória da IA apagada nesta conversa (comando de teste).'
+    errors:
+      period: 'Período inválido. Use hoje, 7 ou 30 dias.'
   knowledge_base:
     import:
       not_json: 'O arquivo não é um JSON válido.'

@@ -19,6 +19,14 @@ class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
     render json: present(Current.account.ai_agents.create!(agent_params))
   end
 
+  # "Uso do modelo reserva": the answers of the period (hoje, 7 or 30 days), by agent
+  def model_usage
+    period = params[:period].presence || 'today'
+    return render_could_not_create_error(I18n.t('ai_agents.errors.period')) unless AiAgents::ModelUsage::PERIODS.key?(period)
+
+    render json: AiAgents::ModelUsage.new(account: Current.account, period: period, agent_name: params[:agent]).perform
+  end
+
   def update
     @agent.update!(agent_params)
     render json: present(@agent)

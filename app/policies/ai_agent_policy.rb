@@ -23,6 +23,10 @@ class AiAgentPolicy < ApplicationPolicy
     @account_user.administrator?
   end
 
+  def model_usage?
+    @account_user.administrator?
+  end
+
   def preview?
     @account_user.administrator?
   end

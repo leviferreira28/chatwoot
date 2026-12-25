@@ -223,6 +223,33 @@
       "TEMPLATE_GONE": "This agent's template no longer exists.",
       "ADD_ROW": "Add",
       "REMOVE_ROW": "Remove"
+    },
+    "TAB_AGENTS": "Agents",
+    "TAB_USAGE": "Reserve model usage",
+    "USAGE": {
+      "PERIODS": {
+        "TODAY": "Today",
+        "7": "7 days",
+        "30": "30 days"
+      },
+      "ALL_AGENTS": "All agents",
+      "HELP": "Reserve: another model failed and the next one in the agent's order answered. Failed: every model failed and the conversation went to the team. A retry on the same model that then answered does not count as reserve.",
+      "BY_AGENT": "Answers by agent",
+      "EMPTY": "No AI agent answers in the period.",
+      "AGENT": "Agent",
+      "ANSWERS": "Answers",
+      "MAIN": "Main model",
+      "RESERVE": "Reserve",
+      "FAILED": "Failed",
+      "GROUPS": "Grouped errors",
+      "LAST_AT": "Last time: {when}",
+      "ITEMS": "Occurrences (latest 100)",
+      "KIND_RESERVE": "answered by {model}",
+      "KIND_FAILED": "every model failed",
+      "BADGE": "Reserve: {rate}% today",
+      "ERROR": "Could not load the reserve model usage.",
+      "TIMES": "{count}×",
+      "RATE": "%"
     }
   }
 }

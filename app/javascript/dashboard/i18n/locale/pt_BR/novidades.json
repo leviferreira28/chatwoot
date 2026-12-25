@@ -15,6 +15,14 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_MODEL_USAGE": {
+        "TITLE": "Uso do modelo reserva",
+        "TEXT": "Agentes de IA ganhou a aba Uso do modelo reserva: quantas respostas de cada agente saíram pelo modelo principal, pelo reserva ou falharam (hoje, 7 ou 30 dias), os erros agrupados por modelo e cada ocorrência com o link da conversa. O cartão do agente mostra um selo amarelo ou vermelho quando o reserva foi usado hoje; clique nele para ver os detalhes."
+      },
+      "AI_JSON_FIX": {
+        "TITLE": "Agentes de IA voltam a usar o modelo principal",
+        "TEXT": "A OpenAI recusava as respostas dos agentes no modelo principal (exigia a palavra json na conversa) e o modelo reserva respondia no lugar. Corrigido: o modelo principal volta a responder."
+      },
       "AI_TEMPLATE_FIELDS": {
         "TITLE": "Modelos de agente sem trechos para trocar",
         "TEXT": "Os avisos «TROCAR» dos modelos de agente viraram campos na tela Dados da empresa: cidades com CEP único (lista com cidade, UF e CEP), diferenciais, plano restrito a uma cidade (liga/desliga), fidelidade, instalação sem fidelidade, prazo de instalação, taxa de mudança e prazo de atendimento técnico. Os dias de vencimento que a IA oferece agora vêm de Ferramentas, sem tabela repetida na base."
