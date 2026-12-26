@@ -15,7 +15,7 @@ class AiAgents::TemplateMerge
   pattr_initialize [:rendered!, :current!, :snapshot!]
 
   def perform
-    TEXTS.to_h { |field| [field, field == 'handoff_description' ? whole(field) : sections(field)] }
+    TEXTS.index_with { |field| field == 'handoff_description' ? whole(field) : sections(field) }
          .merge('tools' => tools)
   end
 

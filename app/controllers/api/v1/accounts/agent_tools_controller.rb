@@ -36,13 +36,16 @@ class Api::V1::Accounts::AgentToolsController < Api::V1::Accounts::BaseControlle
     period = params[:period].presence || '7'
     return render_could_not_create_error(I18n.t('ai_agents.errors.period')) unless AgentTools::RunsReport::PERIODS.key?(period)
 
-    report = AgentTools::RunsReport.new(account: Current.account, period: period, tools: Array(params[:tools]).compact_blank,
-                                        status: params[:status].presence, agent: params[:agent].presence,
-                                        search: params[:search].presence, page: [params[:page].to_i, 1].max).perform
+    report = AgentTools::RunsReport.new(account: Current.account, period: period, **runs_filters).perform
     render json: report.merge(payload: report[:payload].map { |record| present_run(record) })
   end
 
   private
+
+  def runs_filters
+    { tools: Array(params[:tools]).compact_blank, status: params[:status].presence, agent: params[:agent].presence,
+      search: params[:search].presence, page: [params[:page].to_i, 1].max }
+  end
 
   # One address lookup of a fixed point (Serrinha, BA): Google answers it with any valid key
   # The key is never shown again; blank keeps the saved one. A key Google refuses isn't saved,

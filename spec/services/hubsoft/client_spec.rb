@@ -40,8 +40,8 @@ describe Hubsoft::Client do
   end
 
   it 'treats "nothing found" as an empty result' do
-    stub_request(:get, %r{/api/v1/integracao/cliente}).to_return(status: 200, body: { status: 'error', msg: 'Nenhum cliente' }.to_json,
-                                                                headers: json)
+    body = { status: 'error', msg: 'Nenhum cliente' }.to_json
+    stub_request(:get, %r{/api/v1/integracao/cliente}).to_return(status: 200, body: body, headers: json)
 
     expect { client.get('cliente', busca: 'telefone', termo_busca: '1') }.to raise_error(Hubsoft::Client::EmptyResult)
   end
