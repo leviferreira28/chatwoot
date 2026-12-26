@@ -54,11 +54,12 @@ describe Hubsoft::Client do
       .to raise_error(Hubsoft::Client::Rejected, 'Dados inválidos → data_nascimento: não é uma data válida')
   end
 
-  it 'keeps the fields HubSoft points out with a 200 error, whatever the key' do
-    body = { status: 'error', msg: 'Os dados fornecidos não são válidos.', erros: { cep: ['inválido'] } }
+  # The prospect route's real answer to a birth date as dd/mm/aaaa
+  it 'keeps the reasons HubSoft lists with a 200 error' do
+    body = { status: 'error', msg: 'Os dados fornecidos não são válidos', errors: ['O campo data nascimento não contém uma data válida.'] }
     stub_request(:post, %r{/api/v1/integracao/prospecto}).to_return(status: 200, body: body.to_json, headers: json)
 
     expect { client.post('prospecto', {}) }
-      .to raise_error(Hubsoft::Client::EmptyResult, 'Os dados fornecidos não são válidos. → cep: inválido')
+      .to raise_error(Hubsoft::Client::EmptyResult, 'Os dados fornecidos não são válidos → O campo data nascimento não contém uma data válida.')
   end
 end
