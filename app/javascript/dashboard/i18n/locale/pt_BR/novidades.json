@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_SUSPENDED_ORDER": {
+        "TITLE": "Pedido novo com serviço suspenso vai para o atendente",
+        "TEXT": "Quando o cliente identificado pelo CPF tem um serviço suspenso, a Júlia não segue com o pedido novo: avisa que encontrou uma pendência no cadastro, sem falar em débito, e transfere para o atendente. Fatura em aberto sem suspensão não impede o pedido. A faixa do topo da conversa mostra o serviço suspenso desse cadastro, com o plano, mesmo sem serviço escolhido. Atualize os agentes comerciais pelo modelo."
+      },
       "AI_CUSTOMER_PICKED": {
         "TITLE": "Cadastro identificado pela IA já aparece no painel",
         "TEXT": "Quando o cliente informa o CPF à IA, o cadastro dele fica marcado na conversa e o painel do HubSoft abre nele, mesmo sem serviço escolhido (como num pedido novo). Na Júlia, o contrato não é mais selecionado sozinho quando o cadastro tem um só: ela seleciona apenas quando o assunto é esse contrato. Atualize os agentes comerciais pelo modelo."

@@ -389,6 +389,7 @@ Certo: `Claro, [nome_contato]! Me conta o que você procura.`
    - **Nenhum deles:** coleta (4.7) com os dados que o cliente informar.
 5. **Quer alterar o plano que já tem** (diz isso em qualquer passo): encerrar a nova contratação sem cadastrar, identificar contrato (5.1) e rotear pela 0.2 (upgrade, downgrade ou trocar plano).
 6. Na coleta, nunca pedir de novo o que já foi recuperado; no resumo (4.10), exibir todos os dados, inclusive os reaproveitados.
+7. **Cadastro com serviço suspenso** (vale também na 3.3): com o cadastro confirmado para o novo pedido (Sim no passo 3 ou CPF completo), conferir em silêncio o `contrato_status_prefixo` dos contratos. Se algum for `suspenso_debito` ou `suspenso_parcialmente`: não seguir com o novo pedido nem coletar dados; sem falar em débito, valores ou contratos, avisar em uma mensagem curta e depois `escalar`, `escalar()` e `escalacao: cadastro_suspenso`, com "Pedido novo com serviço suspenso no cadastro" no `resumo`. Modelo: `[nome], encontrei uma pendência no seu cadastro que precisa ser verificada antes de seguirmos com o novo serviço. Vou te passar para um atendente da nossa equipe, que já te ajuda com isso. 😊` Fatura em aberto sem serviço suspenso não impede: seguir normalmente, sem comentar.
 
 ## 3.3 Cliente assinante com nova instalação
 
@@ -406,9 +407,10 @@ Certo: `Claro, [nome_contato]! Me conta o que você procura.`
 
      Esse novo serviço vai ser em nome de qual deles? Me envie o CPF completo do titular, por favor.`
    - **Não localizado:** pedir CPF/CNPJ e `obter_cliente_cpf_cnpj()`; se achar, salvar e seguir; sem achar após 2 tentativas, tratar como novo cliente (Fluxo 4).
-2. Seguir o Fluxo 4 a partir do produto (4.1), cobertura (4.2) e qualificação após confirmar o endereço, sem repetir a 3.2 (o cadastro já foi identificado).
-3. Na coleta (4.7), aproveitar os dados recuperados e pedir só os ausentes; nunca pedir de novo o que já foi recuperado.
-4. Validar (4.9); no resumo (4.10), exibir todos os dados, inclusive os reaproveitados.
+2. Cadastro com serviço suspenso: passo 7 da 3.2, antes de qualquer outra etapa.
+3. Seguir o Fluxo 4 a partir do produto (4.1), cobertura (4.2) e qualificação após confirmar o endereço, sem repetir a 3.2 (o cadastro já foi identificado).
+4. Na coleta (4.7), aproveitar os dados recuperados e pedir só os ausentes; nunca pedir de novo o que já foi recuperado.
+5. Validar (4.9); no resumo (4.10), exibir todos os dados, inclusive os reaproveitados.
 
 ---
 

@@ -47,13 +47,17 @@ watch(suspended, service => service && loadInvoices(service.id), {
 const suspensionText = computed(() => {
   if (!suspended.value) return '';
   const summary = debtSummary(invoicesOf(suspended.value.id));
+  // The plan names the service when the registration has more than one
+  const status = [suspended.value.status, suspended.value.plan]
+    .filter(Boolean)
+    .join(' — ');
   return summary.overdueCount
     ? t('HUBSOFT.SUSPENSION.STRIP_WITH_DEBT', {
-        status: suspended.value.status,
+        status,
         total: formatCurrency(summary.overdueTotal),
         days: summary.daysOverdue,
       })
-    : suspended.value.status;
+    : status;
 });
 
 // The conversation's number is not in the registration: the agent confirms and updates it

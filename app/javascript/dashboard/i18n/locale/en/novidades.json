@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_SUSPENDED_ORDER": {
+        "TITLE": "New order with a suspended service goes to an agent",
+        "TEXT": "When the customer identified by CPF has a suspended service, Júlia doesn't go on with the new order: she says she found a pending issue in the registration, without mentioning debt, and hands over to an agent. An open invoice without suspension doesn't stop the order. The conversation's top strip shows that registration's suspended service, with its plan, even with no service chosen. Update sales agents from the template."
+      },
       "AI_CUSTOMER_PICKED": {
         "TITLE": "Registration identified by the AI shows in the panel",
         "TEXT": "When the customer gives the AI their CPF, their registration is marked on the conversation and the HubSoft panel opens on it, even with no service chosen (as in a new order). For Júlia, the contract is no longer selected by itself when the registration has only one: she selects it only when that contract is the subject. Update sales agents from the template."

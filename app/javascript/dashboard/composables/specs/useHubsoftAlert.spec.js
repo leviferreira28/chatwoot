@@ -50,7 +50,7 @@ describe('suspendedServiceFrom', () => {
   const suspended = { id: 1, status_key: 'suspenso_debito' };
   const active = { id: 2, status_key: 'servico_habilitado' };
 
-  it('points out the saved service when suspended, or the only service', () => {
+  it('points out the saved service when suspended, or any suspended one while none is saved', () => {
     expect(
       suspendedServiceFrom([{ services: [suspended, active] }], 1)
     ).toEqual(suspended);
@@ -60,9 +60,10 @@ describe('suspendedServiceFrom', () => {
     expect(suspendedServiceFrom([{ services: [suspended] }], NaN)).toEqual(
       suspended
     );
-    expect(suspendedServiceFrom([{ services: [suspended, active] }], NaN)).toBe(
-      null
-    );
+    expect(
+      suspendedServiceFrom([{ services: [active, suspended] }], NaN)
+    ).toEqual(suspended);
+    expect(suspendedServiceFrom([{ services: [active] }], NaN)).toBe(null);
     expect(
       suspendedServiceFrom(
         [{ services: [suspended] }, { services: [active] }],

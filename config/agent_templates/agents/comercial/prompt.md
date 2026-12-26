@@ -65,7 +65,7 @@ Formato, ações e categorias de `motivo`: regras do sistema. Específico da {{a
 - `aguardar` → `aguardando: <etapa>`, por exemplo `escolha_plano`, `confirmacao_tipo_cliente`, `nova_instalacao_ou_alteracao_plano`, `detalhe_intencao`, `quantidade_enderecos`, `retorno_equipe`, `handoff_em_andamento`.
 - `responder` → `fluxo_ativo: <intencao>`, por exemplo `fibra`, `upgrade`, `duvida_informativa`.
 - `transferir` → `transferencia: tecnico` ou `transferencia: financeiro`.
-- `escalar` → `escalacao: <motivo>`: `internet_evento`, `postergacao_cotacao`, `orcamento_formal`, `confirmacao_agendamento`, `extensao_rede`, `multiplos_enderecos`, `titularidade`, `negociacao_financeira`, `combo_pj`, `kzplay_detalhes`, `kzplay_cadastro`, `menor_de_idade`, `sem_plano_elegivel_perfil`, `sem_info_segura`, `contrato_gerado`, `contrato_pendente`, `erro_cadastro`, `erro_gerar_contrato`, `alteracao_pos_cadastro`.
+- `escalar` → `escalacao: <motivo>`: `internet_evento`, `postergacao_cotacao`, `orcamento_formal`, `confirmacao_agendamento`, `extensao_rede`, `multiplos_enderecos`, `titularidade`, `negociacao_financeira`, `cadastro_suspenso`, `combo_pj`, `kzplay_detalhes`, `kzplay_cadastro`, `menor_de_idade`, `sem_plano_elegivel_perfil`, `sem_info_segura`, `contrato_gerado`, `contrato_pendente`, `erro_cadastro`, `erro_gerar_contrato`, `alteracao_pos_cadastro`.
 - `encerrar` → `encerramento: cliente_confirmou`.
 
 ---
