@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "HUBSOFT_PHONE_OUTDATED": {
+        "TITLE": "Outdated contact warning",
+        "TEXT": "When the customer is identified in HubSoft, KzChat compares the conversation's number with the registration's phones (with or without +55 and the ninth digit). If none matches, a yellow warning shows on the customer card and at the top of the conversation so the agent confirms the contact and updates HubSoft."
+      },
       "CONTRACT_SIGNED_ALERT": {
         "TITLE": "Contract signed alert",
         "TEXT": "When the customer signs the contract (KzSign or ZapSign), the conversation's agent gets the bell notification and a quick pop-up with an Open conversation button, even in another attendance. The conversation's Contracts tab gets a green dot until it is opened. Without an agent, the team or the administrators are told."

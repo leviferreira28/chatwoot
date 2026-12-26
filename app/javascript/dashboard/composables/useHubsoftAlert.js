@@ -3,6 +3,7 @@ import HubsoftAPI from 'dashboard/api/hubsoft';
 import {
   SELECTED_SERVICE_ATTRIBUTE,
   isSuspended,
+  phoneInRegistration,
 } from 'dashboard/helper/hubsoft';
 
 // HubSoft registrations of each open conversation, kept for the page visit so the alert
@@ -48,6 +49,19 @@ export const suspendedServiceFrom = (customers, savedServiceId) => {
   const service =
     saved || (customer.services.length === 1 ? customer.services[0] : null);
   return service && isSuspended(service) ? service : null;
+};
+
+// The conversation's number is not in the registration: only when the registration is known
+// (the saved service's, or the only one), never guessed among several
+export const phoneOutdatedFrom = (customers, savedServiceId, contactPhone) => {
+  const list = customers || [];
+  const customer =
+    list.find(item =>
+      item.services.some(service => service.id === savedServiceId)
+    ) || (list.length === 1 ? list[0] : null);
+  return (
+    Boolean(customer) && !phoneInRegistration(contactPhone, customer.phones)
+  );
 };
 
 export function useHubsoftAlert() {
@@ -99,6 +113,20 @@ export function useHubsoftAlert() {
       );
     });
 
+  const phoneOutdatedFor = conversation =>
+    computed(() => {
+      const id = conversation.value?.id;
+      if (!id) return false;
+      const savedServiceId = Number(
+        conversation.value.custom_attributes?.[SELECTED_SERVICE_ATTRIBUTE]
+      );
+      return phoneOutdatedFrom(
+        customersByConversation.value[id],
+        savedServiceId,
+        conversation.value.meta?.sender?.phone_number
+      );
+    });
+
   const loadInvoices = serviceId => {
     if (invoicesByService.value[serviceId]) return;
     HubsoftAPI.invoices(serviceId)
@@ -113,5 +141,13 @@ export function useHubsoftAlert() {
 
   const invoicesOf = serviceId => invoicesByService.value[serviceId] || [];
 
-  return { load, record, alertsFor, suspendedFor, loadInvoices, invoicesOf };
+  return {
+    load,
+    record,
+    alertsFor,
+    suspendedFor,
+    phoneOutdatedFor,
+    loadInvoices,
+    invoicesOf,
+  };
 }

@@ -208,6 +208,8 @@
     "CHOOSE_CUSTOMER": "Este cliente tem {count} cadastros vinculados. Selecione o cadastro do atendimento.",
     "CHOOSE_CUSTOMER_PLACEHOLDER": "Selecione o cadastro…",
     "CHOOSE_SERVICE": "Este cadastro tem {count} serviços. Selecione o serviço do atendimento para ver financeiro, suporte e rede.",
-    "CHOOSE_SERVICE_PLACEHOLDER": "Selecione o serviço…"
+    "CHOOSE_SERVICE_PLACEHOLDER": "Selecione o serviço…",
+    "PHONE_OUTDATED": "O número desta conversa ({phone}) não está no cadastro do HubSoft. Possível contato desatualizado: confirme com o cliente e atualize no HubSoft.",
+    "PHONE_OUTDATED_STRIP": "Contato possivelmente desatualizado: o número desta conversa não está no cadastro do HubSoft. Confirme com o cliente e atualize."
   }
 }

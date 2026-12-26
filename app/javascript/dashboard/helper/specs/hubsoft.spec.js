@@ -6,6 +6,7 @@ import {
   planSpeeds,
   serviceOptionLabel,
   statusClass,
+  phoneInRegistration,
 } from '../hubsoft';
 
 describe('hubsoft helper', () => {
@@ -68,5 +69,24 @@ describe('planSpeeds', () => {
       '↓ 60 Mb · ↑ 30 Mb'
     );
     expect(planSpeeds({})).toBe('');
+  });
+});
+
+describe('phoneInRegistration', () => {
+  it('finds the number however it was written, with or without +55 and the ninth digit', () => {
+    expect(phoneInRegistration('+5575991234567', ['(75) 9123-4567'])).toBe(
+      true
+    );
+    expect(phoneInRegistration('+5575991234567', ['75 99123-4567', ''])).toBe(
+      true
+    );
+  });
+
+  it('points out a number that is not in the registration, and stays quiet without phones', () => {
+    expect(phoneInRegistration('+5575991234567', ['(71) 99123-4567'])).toBe(
+      false
+    );
+    expect(phoneInRegistration('+5575991234567', ['75988887777'])).toBe(false);
+    expect(phoneInRegistration('+5575991234567', [])).toBe(true);
   });
 });

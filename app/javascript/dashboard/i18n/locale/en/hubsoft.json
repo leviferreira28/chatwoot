@@ -208,6 +208,8 @@
     "CHOOSE_CUSTOMER": "This customer has {count} linked registrations. Select the one for this attendance.",
     "CHOOSE_CUSTOMER_PLACEHOLDER": "Select the registration…",
     "CHOOSE_SERVICE": "This registration has {count} services. Select the one for this attendance to see billing, support and network.",
-    "CHOOSE_SERVICE_PLACEHOLDER": "Select the service…"
+    "CHOOSE_SERVICE_PLACEHOLDER": "Select the service…",
+    "PHONE_OUTDATED": "This conversation's number ({phone}) is not in the HubSoft registration. Possibly outdated contact: confirm with the customer and update it in HubSoft.",
+    "PHONE_OUTDATED_STRIP": "Possibly outdated contact: this conversation's number is not in the HubSoft registration. Confirm with the customer and update it."
   }
 }

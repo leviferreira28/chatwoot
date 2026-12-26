@@ -22,8 +22,14 @@ const props = defineProps({
 });
 
 const { t } = useI18n();
-const { load, alertsFor, suspendedFor, loadInvoices, invoicesOf } =
-  useHubsoftAlert();
+const {
+  load,
+  alertsFor,
+  suspendedFor,
+  phoneOutdatedFor,
+  loadInvoices,
+  invoicesOf,
+} = useHubsoftAlert();
 const { selectTab, activeTab, isPanelOpen } = useConversationSideTabs();
 const conversationRef = computed(() => props.conversation);
 const alerts = alertsFor(conversationRef);
@@ -48,9 +54,15 @@ const suspensionText = computed(() => {
     : suspended.value.status;
 });
 
+// The conversation's number is not in the registration: the agent confirms and updates it
+const isPhoneOutdated = phoneOutdatedFor(conversationRef);
+const hasRedAlert = computed(
+  () => alerts.value.length > 0 || Boolean(suspended.value)
+);
+
 const visible = computed(
   () =>
-    (alerts.value.length > 0 || Boolean(suspended.value)) &&
+    (hasRedAlert.value || isPhoneOutdated.value) &&
     !hidden.value.has(props.conversation.id)
 );
 const text = computed(() => alerts.value.map(alert => alert.text).join('\n'));
@@ -71,7 +83,11 @@ const openSection = section => {
   if (isPanelOpen.value && activeTab.value === section) return;
   selectTab(section);
 };
-const openSupport = () => openSection(HUBSOFT_SECTIONS.SUPPORT);
+// The alerts are read in Suporte; an outdated phone is fixed from the customer's tab
+const openSupport = () =>
+  openSection(
+    hasRedAlert.value ? HUBSOFT_SECTIONS.SUPPORT : HUBSOFT_SECTIONS.CUSTOMER
+  );
 // The payment promise sits on the Financeiro tab
 const openFinance = () => openSection(HUBSOFT_SECTIONS.FINANCE);
 const hide = () => {
@@ -83,10 +99,16 @@ const hide = () => {
   <div
     v-if="visible"
     role="alert"
-    class="flex items-start gap-2 px-3 py-2 bg-n-ruby-3 text-n-ruby-12 border-b border-n-ruby-6"
+    class="flex items-start gap-2 px-3 py-2 border-b"
+    :class="
+      hasRedAlert
+        ? 'bg-n-ruby-3 text-n-ruby-12 border-n-ruby-6'
+        : 'bg-n-amber-3 text-n-amber-12 border-n-amber-6'
+    "
   >
     <span
-      class="i-lucide-triangle-alert size-5 mt-0.5 flex-shrink-0 text-n-ruby-11"
+      class="i-lucide-triangle-alert size-5 mt-0.5 flex-shrink-0"
+      :class="hasRedAlert ? 'text-n-ruby-11' : 'text-n-amber-11'"
     />
     <button
       type="button"
@@ -99,6 +121,13 @@ const hide = () => {
       >
         <span class="i-lucide-octagon-pause size-3.5" />
         {{ suspensionText }}
+      </span>
+      <span
+        v-if="isPhoneOutdated"
+        class="flex items-center gap-1 text-label-small font-semibold"
+      >
+        <span class="i-lucide-phone-off size-3.5" />
+        {{ $t('HUBSOFT.PHONE_OUTDATED_STRIP') }}
       </span>
       <template v-if="alerts.length">
         <span class="text-label-small font-semibold">

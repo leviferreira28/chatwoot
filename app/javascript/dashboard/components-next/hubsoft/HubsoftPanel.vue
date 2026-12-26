@@ -10,6 +10,7 @@ import {
   SEARCH_TYPES,
   SELECTED_SERVICE_ATTRIBUTE,
   formatCurrency,
+  phoneInRegistration,
   planSpeeds,
   serviceOptionLabel,
 } from 'dashboard/helper/hubsoft';
@@ -150,6 +151,13 @@ const selectService = async serviceId => {
 const contactPhone = computed(
   () => conversation.value?.meta?.sender?.phone_number || ''
 );
+// The conversation's number is not among the registration's phones: possibly outdated
+const isPhoneOutdated = computed(
+  () =>
+    Boolean(customer.value) &&
+    !phoneInRegistration(contactPhone.value, customer.value.phones)
+);
+
 const searchByPhone = () => {
   searchTerm.value = '';
   load({ busca: 'telefone', termo: contactPhone.value }, true);
@@ -304,6 +312,13 @@ watch(
             {{ $t('HUBSOFT.CUSTOMER_OPTION', item) }}
           </option>
         </select>
+        <p
+          v-if="isPhoneOutdated"
+          class="flex items-start gap-1.5 m-0 text-label-small text-n-amber-11"
+        >
+          <span class="i-lucide-phone-off size-3.5 mt-0.5 shrink-0" />
+          {{ $t('HUBSOFT.PHONE_OUTDATED', { phone: contactPhone }) }}
+        </p>
         <div class="flex flex-col items-start">
           <button
             v-if="customer.name"

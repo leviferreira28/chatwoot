@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "HUBSOFT_PHONE_OUTDATED": {
+        "TITLE": "Aviso de contato desatualizado",
+        "TEXT": "Quando o cliente é identificado no HubSoft, o KzChat compara o número da conversa com os telefones do cadastro (com ou sem +55 e o nono dígito). Se nenhum bater, aparece um aviso amarelo no cartão do cliente e no topo da conversa para o atendente confirmar o contato e atualizar no HubSoft."
+      },
       "CONTRACT_SIGNED_ALERT": {
         "TITLE": "Aviso de contrato assinado",
         "TEXT": "Quando o cliente assina o contrato (KzSign ou ZapSign), o atendente da conversa recebe a notificação no sininho e um aviso rápido na tela com o botão Abrir conversa, mesmo estando em outro atendimento. A aba Contratos da conversa ganha um ponto verde até ser aberta. Sem atendente, avisa o time da conversa ou os administradores."

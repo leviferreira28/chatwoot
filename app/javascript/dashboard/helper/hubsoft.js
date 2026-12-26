@@ -103,3 +103,28 @@ export const planSpeeds = service =>
   ]
     .filter(Boolean)
     .join(' · ');
+
+// A phone as DDD and its last 8 digits, without +55 or the ninth digit, so the same number
+// written in different ways compares equal
+const phoneKey = phone => {
+  let digits = String(phone || '').replace(/\D/g, '');
+  if (digits.length >= 12 && digits.startsWith('55')) digits = digits.slice(2);
+  if (digits.length < 8) return null;
+  return {
+    ddd: digits.length >= 10 ? digits.slice(0, 2) : '',
+    local: digits.slice(-8),
+  };
+};
+
+// Whether the conversation's number is one of the registration's phones; true when there is
+// nothing to compare, so the warning only shows for a real difference
+export const phoneInRegistration = (contactPhone, phones) => {
+  const contact = phoneKey(contactPhone);
+  const registered = (phones || []).map(phoneKey).filter(Boolean);
+  if (!contact || !registered.length) return true;
+  return registered.some(
+    item =>
+      item.local === contact.local &&
+      (!item.ddd || !contact.ddd || item.ddd === contact.ddd)
+  );
+};
