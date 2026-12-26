@@ -40,7 +40,7 @@ const toggle = () => {
     <button
       v-if="collapsed"
       type="button"
-      class="flex flex-col items-center justify-center gap-1 w-16 py-2 rounded-xl"
+      class="flex flex-col items-center justify-center gap-1 w-[4.5rem] py-2 rounded-xl"
       :class="
         isPanelOpen || isOnCall
           ? 'text-white bg-n-brand shadow-sm'
@@ -56,7 +56,9 @@ const toggle = () => {
           :class="dotClass"
         />
       </span>
-      <span class="w-full px-0.5 text-xxs leading-tight text-center truncate">
+      <span
+        class="w-full px-0.5 text-xxs leading-tight text-center break-words"
+      >
         {{ label }}
       </span>
     </button>

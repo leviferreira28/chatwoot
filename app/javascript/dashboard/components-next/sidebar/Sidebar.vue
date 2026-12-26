@@ -1315,7 +1315,7 @@ const functionEntries = computed(() =>
       v-show="isPanelShown"
       class="relative flex flex-col flex-grow min-w-0 h-full bg-n-sidebar"
       :class="{
-        'md:absolute md:top-0 ltr:md:left-[4.5rem] rtl:md:right-[4.5rem] md:z-50 md:shadow-lg ltr:md:border-r rtl:md:border-l md:border-n-weak':
+        'md:absolute md:top-0 ltr:md:left-[5rem] rtl:md:right-[5rem] md:z-50 md:shadow-lg ltr:md:border-r rtl:md:border-l md:border-n-weak':
           isPeeking,
       }"
       :style="isMobile ? undefined : { width: `${panelWidth}px` }"
@@ -1403,7 +1403,7 @@ const functionEntries = computed(() =>
         </div>
       </section>
       <nav
-        class="grid overflow-y-scroll flex-grow gap-2 pb-5 no-scrollbar min-w-0 px-2"
+        class="grid content-start overflow-y-scroll flex-grow gap-2 pb-5 no-scrollbar min-w-0 px-2"
       >
         <h2
           v-if="!isMobile && shownSection"

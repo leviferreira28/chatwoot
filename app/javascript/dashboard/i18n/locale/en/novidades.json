@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "LAYOUT_MENU_SPACING": {
+        "TITLE": "Menu",
+        "TEXT": "Fixed the empty space in the menu panel between the area's title and its items; the rail's names now show in full."
+      },
       "LAYOUT_MENU_RAIL": {
         "TITLE": "Menu with an areas rail",
         "TEXT": "The side menu now has an icon rail with the areas (Home, Service, Management, Messages, AI, Automation, Admin and Setup) and, beside it, a panel with only the chosen area's items. The panel closes by itself when you open a conversation (you can turn that off with the button next to dark mode); while it is closed, rest the mouse on an icon to see the items over the screen. A green dot on Service means a conversation is unread."

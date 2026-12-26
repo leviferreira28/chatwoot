@@ -22,7 +22,7 @@ const { t } = useI18n();
 <template>
   <nav
     :aria-label="t('SIDEBAR.RAIL_LABEL')"
-    class="hidden md:flex flex-col items-center flex-shrink-0 gap-1 w-[4.5rem] py-3 ltr:border-r rtl:border-l border-n-weak"
+    class="hidden md:flex flex-col items-center flex-shrink-0 gap-1 w-[5rem] py-3 ltr:border-r rtl:border-l border-n-weak"
   >
     <router-link
       v-tooltip.right="$t('SIDEBAR.GO_HOME')"
@@ -36,7 +36,7 @@ const { t } = useI18n();
       v-for="section in sections"
       :key="section.key"
       type="button"
-      class="relative flex flex-col items-center gap-1 w-16 py-2 rounded-xl text-xxs leading-tight"
+      class="relative flex flex-col items-center gap-1 w-[4.5rem] py-2 rounded-xl text-xxs leading-tight"
       :class="
         activeKey === section.key && isPanelOpen
           ? 'bg-n-brand/10 text-n-brand'
@@ -49,7 +49,7 @@ const { t } = useI18n();
       @mouseenter="emit('peek', section.key)"
     >
       <Icon :icon="section.icon" class="size-5" />
-      <span class="w-full px-0.5 text-center truncate">
+      <span class="w-full px-0.5 text-center break-words">
         {{ t(`SIDEBAR_RAIL.${section.key}`) }}
       </span>
       <span

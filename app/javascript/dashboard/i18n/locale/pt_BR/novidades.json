@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "LAYOUT_MENU_SPACING": {
+        "TITLE": "Menu",
+        "TEXT": "Corrigido o espaço vazio no painel do menu, entre o título da área e os itens, e os nomes do trilho agora aparecem inteiros."
+      },
       "LAYOUT_MENU_RAIL": {
         "TITLE": "Menu com trilho de áreas",
         "TEXT": "O menu lateral agora tem um trilho de ícones com as áreas (Início, Atendimento, Gestão, Mensagens, IA, Automação, Administração e Configuração) e, ao lado, o painel só com os itens da área escolhida. O painel recolhe sozinho quando você abre uma conversa (dá para desligar no botão ao lado do modo escuro); com ele recolhido, passe o mouse num ícone para ver os itens por cima da tela. O ponto verde em Atendimento avisa que há conversa não lida."
