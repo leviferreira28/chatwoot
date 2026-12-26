@@ -13,14 +13,21 @@ const requests = new Map();
 // Open invoices of suspended services, by service, for the strip's debt summary
 const invoicesByService = ref({});
 
-// The registration of the saved service, otherwise the first one; its saved service's
-// alert (or every service's, while none is chosen) and the customer's general alert
-export const alertsFromCustomers = (customers, savedServiceId) => {
+// The registration the conversation is about: the saved service's, or the only one. With
+// several and none chosen it is unknown, and nothing of any of them is shown
+const knownCustomer = (customers, savedServiceId) => {
   const list = customers || [];
-  const customer =
+  return (
     list.find(item =>
       item.services.some(service => service.id === savedServiceId)
-    ) || list[0];
+    ) || (list.length === 1 ? list[0] : null)
+  );
+};
+
+// The known registration's saved service alert (or every service's, while none is chosen)
+// and the customer's general alert
+export const alertsFromCustomers = (customers, savedServiceId) => {
+  const customer = knownCustomer(customers, savedServiceId);
   if (!customer) return [];
 
   const saved = customer.services.find(
@@ -37,11 +44,7 @@ export const alertsFromCustomers = (customers, savedServiceId) => {
 
 // The suspended service to point out: the saved one, or the only one of the customer
 export const suspendedServiceFrom = (customers, savedServiceId) => {
-  const list = customers || [];
-  const customer =
-    list.find(item =>
-      item.services.some(service => service.id === savedServiceId)
-    ) || list[0];
+  const customer = knownCustomer(customers, savedServiceId);
   if (!customer) return null;
   const saved = customer.services.find(
     service => service.id === savedServiceId
@@ -51,14 +54,9 @@ export const suspendedServiceFrom = (customers, savedServiceId) => {
   return service && isSuspended(service) ? service : null;
 };
 
-// The conversation's number is not in the registration: only when the registration is known
-// (the saved service's, or the only one), never guessed among several
+// The conversation's number is not in the known registration
 export const phoneOutdatedFrom = (customers, savedServiceId, contactPhone) => {
-  const list = customers || [];
-  const customer =
-    list.find(item =>
-      item.services.some(service => service.id === savedServiceId)
-    ) || (list.length === 1 ? list[0] : null);
+  const customer = knownCustomer(customers, savedServiceId);
   return (
     Boolean(customer) && !phoneInRegistration(contactPhone, customer.phones)
   );

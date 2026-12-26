@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "HUBSOFT_STRIP_CHOICE": {
+        "TITLE": "Faixa do HubSoft só com o cadastro escolhido",
+        "TEXT": "Com vários cadastros ligados ao número, a faixa do topo da conversa não mostra mais alertas, suspensão ou débito de um deles antes de o atendente escolher o cadastro. Também corrigida a contagem de dias da fatura vencida, que aparecia como \"NaN dias\"."
+      },
       "AI_LOCATION_CURRENT": {
         "TITLE": "Pedido de localização mais claro",
         "TEXT": "O pedido de localização da Júlia vem em linhas separadas, com 📍 em \"Enviar localização atual\", e o texto do botão diz qual opção escolher. Na API oficial a localização em tempo real chega como \"mensagem não disponível\": nesse caso a Júlia pede de novo a localização atual ou o endereço, sem contar como tentativa. Atualize os agentes comerciais pelo modelo."

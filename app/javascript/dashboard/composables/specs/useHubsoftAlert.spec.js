@@ -35,6 +35,15 @@ describe('alertsFromCustomers', () => {
   it('has nothing without a registration', () => {
     expect(alertsFromCustomers(undefined, 1)).toEqual([]);
   });
+
+  it('shows nothing while several registrations wait for a choice', () => {
+    const several = [...customers, { alert: 'Outro', services: [{ id: 9 }] }];
+    expect(alertsFromCustomers(several, NaN)).toEqual([]);
+    expect(alertsFromCustomers(several, 1).map(alert => alert.text)).toEqual([
+      'Manutenção na rua',
+      'Cliente em negociação',
+    ]);
+  });
 });
 
 describe('suspendedServiceFrom', () => {
@@ -54,5 +63,11 @@ describe('suspendedServiceFrom', () => {
     expect(suspendedServiceFrom([{ services: [suspended, active] }], NaN)).toBe(
       null
     );
+    expect(
+      suspendedServiceFrom(
+        [{ services: [suspended] }, { services: [active] }],
+        NaN
+      )
+    ).toBe(null);
   });
 });

@@ -65,13 +65,20 @@ export const HUBSOFT_RESULT_ALERT = { duration: 10000, closable: true };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+// HubSoft sends due dates as DD/MM/YYYY (sometimes YYYY-MM-DD): both as YYYY-MM-DD, so they
+// sort and count days
+const isoDueDate = date => {
+  const match = String(date || '').match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+  return match ? `${match[3]}-${match[2]}-${match[1]}` : String(date || '');
+};
+
 // What a suspended service owes: overdue invoices, their total and the oldest one with its
 // days overdue, an estimate of how long the service is suspended (HubSoft's API gives no
 // suspension date)
 export const debtSummary = (invoices, today = new Date()) => {
   const overdue = (invoices || []).filter(isOverdue);
   const oldest = overdue
-    .map(invoice => invoice.due_date)
+    .map(invoice => isoDueDate(invoice.due_date))
     .filter(Boolean)
     .sort()[0];
   const daysOverdue = oldest

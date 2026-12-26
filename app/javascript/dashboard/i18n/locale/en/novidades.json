@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "HUBSOFT_STRIP_CHOICE": {
+        "TITLE": "HubSoft strip only for the chosen registration",
+        "TEXT": "With several registrations linked to the number, the conversation's top strip no longer shows one of them's alerts, suspension or debt before the agent picks the registration. The overdue invoice's day count, which showed as \"NaN days\", is fixed too."
+      },
       "AI_LOCATION_CURRENT": {
         "TITLE": "Clearer location request",
         "TEXT": "Júlia's location request comes on separate lines, with 📍 on \"Send current location\", and the button text says which option to choose. On the official API a live location arrives as \"message unavailable\": Júlia then asks again for the current location or the address, without counting it as an attempt. Update sales agents from the template."

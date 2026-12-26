@@ -61,6 +61,16 @@ describe('debtSummary', () => {
     });
     expect(debtSummary([], new Date(2026, 11, 16)).daysOverdue).toBe(0);
   });
+
+  it('reads due dates HubSoft sends as DD/MM/YYYY', () => {
+    const invoices = [
+      { status: 'vencido', amount: 230, due_date: '10/12/2026' },
+      { status: 'vencido', amount: 99.9, due_date: '23/11/2026' },
+    ];
+    const summary = debtSummary(invoices, new Date(2026, 11, 16));
+    expect(summary.oldestDueDate).toBe('2026-11-23');
+    expect(summary.daysOverdue).toBe(23);
+  });
 });
 
 describe('planSpeeds', () => {
