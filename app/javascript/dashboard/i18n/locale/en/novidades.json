@@ -15,6 +15,14 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_TEMPLATE_MERGE": {
+        "TITLE": "Update an agent from its template, section by section",
+        "TEXT": "Agents made before templates have a Link to a template button, and the agent card tells when its template has an update. When updating, KzChat compares each section of the prompt and the base: what only the system changed comes in, what is your company's stays, and where both changed you choose. Nothing is saved until you click Save."
+      },
+      "TOOL_RUNS_REPORT": {
+        "TITLE": "Tool runs report",
+        "TEXT": "In Tools, the Runs tab shows every tool call (today, 7 or 30 days), with filters by integration, tool, status and agent, search by attendance number or protocol, grouped failures and the detail of each run: the external system's whole message and the fields sent, with customer data hidden."
+      },
       "AI_CONFIRM_PHONE": {
         "TITLE": "AI confirms the phone instead of asking",
         "TEXT": "In a new registration, the AI no longer asks for the phone: it uses the one of the customer found in HubSoft (or the conversation's number) and only confirms the last digits, e.g. \"Can I keep the phone ending in 1234 for contact?\". Applies when updating the agent from the Commercial template."

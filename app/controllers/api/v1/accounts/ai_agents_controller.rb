@@ -3,8 +3,9 @@
 # built from the form as it is, saved or not.
 class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
   FIELDS = [:name, :role, :handoff_description, :prompt, :internal_base, :credential_id, :model, :reasoning_effort,
-            :default_reason_id, :active, :template_key,
-            { tools: [], fallbacks: [:credential_id, :model], followup: AiAgentFollowup::FOLLOWUP_DEFAULTS.keys, template_values: {} }].freeze
+            :default_reason_id, :active, :template_key, :template_version,
+            { tools: [], fallbacks: [:credential_id, :model], followup: AiAgentFollowup::FOLLOWUP_DEFAULTS.keys, template_values: {},
+              template_snapshot: [:prompt, :internal_base, :handoff_description, { tools: [] }] }].freeze
   TEST_PROMPT = 'Responda apenas: ok'.freeze
 
   before_action -> { check_authorization(AiAgent) }
@@ -12,7 +13,7 @@ class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
 
   def index
     agents = Current.account.ai_agents.ordered
-    render json: { payload: agents.map { |agent| present(agent) }, channels: channels }
+    render json: { payload: agents.map { |agent| present(agent) }, channels: channels, template_versions: AiAgents::Templates.versions }
   end
 
   def create
@@ -63,6 +64,17 @@ class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
     render json: agent
   end
 
+  # "Atualizar pelo modelo" / "Vincular a um modelo": the template filled with the company's data
+  # and, section by section, how it meets the agent's texts as they are in the form (see
+  # AiAgents::TemplateMerge). The snapshot is the saved agent's, when it came from this template.
+  def template_merge
+    rendered = AiAgents::Templates.render(params.require(:key), params.fetch(:values, ActionController::Parameters.new).permit!.to_h)
+    return head :not_found if rendered.nil?
+
+    render json: rendered.merge(merge: AiAgents::TemplateMerge.new(rendered: rendered.stringify_keys, current: merge_current,
+                                                                   snapshot: merge_snapshot(rendered[:template_key])).perform)
+  end
+
   def preview
     agent = params[:id].present? ? Current.account.ai_agents.find(params[:id]) : Current.account.ai_agents.new
     agent.assign_attributes(agent_params)
@@ -97,6 +109,15 @@ class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
     params.require(:ai_agent).permit(*FIELDS)
   end
 
+  def merge_current
+    params.fetch(:current, ActionController::Parameters.new).permit(:prompt, :internal_base, :handoff_description, tools: []).to_h
+  end
+
+  def merge_snapshot(key)
+    agent = Current.account.ai_agents.find_by(id: params[:id])
+    agent&.template_key == key ? agent.template_snapshot.to_h : {}
+  end
+
   def channel_params
     params.require(:channels).map { |channel| channel.permit(:inbox_id, :ai_agent_id).to_h.symbolize_keys }
   end
@@ -120,7 +141,7 @@ class Api::V1::Accounts::AiAgentsController < Api::V1::Accounts::BaseController
 
   def present(agent)
     agent.slice(:id, :name, :role, :handoff_description, :prompt, :internal_base, :tools, :credential_id, :model, :reasoning_effort, :fallbacks,
-                :default_reason_id, :active, :updated_at, :template_key, :template_values)
+                :default_reason_id, :active, :updated_at, :template_key, :template_values, :template_version)
          .merge(credential_name: agent.credential&.name, channel_count: agent.ai_agent_inboxes.size, avatar_url: agent.avatar_url,
                 followup: agent.followup_settings)
   end

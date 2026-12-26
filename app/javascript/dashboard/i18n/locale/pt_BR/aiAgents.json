@@ -217,12 +217,16 @@
       "APPLY": "Atualizar textos",
       "BACK": "Escolher outro modelo",
       "CREATE_NOTE": "O agente abre preenchido para você revisar. Nada é salvo antes de clicar em Salvar.",
-      "UPDATE_NOTE": "O prompt, a base interna, a descrição de transferência e as ferramentas voltam aos do modelo atual, com estes dados. Ajustes feitos à mão nesses textos serão substituídos. Nada é salvo antes de clicar em Salvar.",
+      "UPDATE_NOTE": "Na próxima tela você vê, seção por seção, o que o modelo muda: o que só o sistema mudou atualiza sozinho, o que é seu fica, e onde os dois mudaram você escolhe. Nada é salvo antes de clicar em Salvar.",
       "UPDATE": "Atualizar pelo modelo",
       "FROM_TEMPLATE_NOTE": "Este agente foi criado por um modelo. Quando o modelo melhorar, você pode trazer os textos novos com os dados da sua empresa.",
       "TEMPLATE_GONE": "O modelo deste agente não existe mais.",
       "ADD_ROW": "Adicionar",
-      "REMOVE_ROW": "Remover"
+      "REMOVE_ROW": "Remover",
+      "LINK_TITLE": "Vincular a um modelo",
+      "LINK": "Vincular a um modelo",
+      "LINK_NOTE": "Este agente não veio de um modelo. Vincule-o ao modelo da mesma função para receber as melhorias do sistema sem perder o que é da sua empresa.",
+      "UPDATE_AVAILABLE": "Atualização do modelo disponível"
     },
     "TAB_AGENTS": "Agentes",
     "TAB_USAGE": "Uso do modelo reserva",
@@ -250,6 +254,28 @@
       "ERROR": "Não foi possível carregar o uso do modelo reserva.",
       "TIMES": "{count}×",
       "RATE": "%"
+    },
+    "MERGE": {
+      "TITLE": "Atualizar pelo modelo",
+      "DESCRIPTION": "O que só o sistema mudou já entra sozinho e o que é só seu fica. Escolha abaixo onde os dois mudaram a mesma seção. Nada é salvo antes de clicar em Salvar.",
+      "APPLY": "Aplicar no formulário",
+      "STATUS": {
+        "AUTO": "atualizadas pelo modelo",
+        "MINE": "mantidas suas",
+        "CONFLICT": "para você escolher",
+        "SAME": "já iguais"
+      },
+      "SHOW_MINE": "Mostrar também as seções mantidas suas",
+      "NOTHING_TO_PICK": "Nenhuma seção para escolher: é só aplicar.",
+      "FIELDS": {
+        "PROMPT": "Prompt",
+        "INTERNAL_BASE": "Base interna",
+        "HANDOFF_DESCRIPTION": "Quando transferir"
+      },
+      "OPENING": "Início do texto",
+      "KEEP_MINE": "Manter a minha",
+      "USE_TEMPLATE": "Usar a do modelo",
+      "EMPTY_SIDE": "(sem esta seção)"
     }
   }
 }

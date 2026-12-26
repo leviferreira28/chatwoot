@@ -1,11 +1,12 @@
 <script setup>
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import AiAgentsAPI from 'dashboard/api/aiAgents';
 import Button from 'dashboard/components-next/button/Button.vue';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
 import { sectionsFor } from '../agentTools/toolGroups';
 import ModelWizard from './ModelWizard.vue';
 import TemplateSetup from './TemplateSetup.vue';
+import TemplateMergeDialog from './TemplateMergeDialog.vue';
 import AgentPhoto from './AgentPhoto.vue';
 import FollowupSettings from './FollowupSettings.vue';
 import { followupOf } from './followupChoice';
@@ -25,6 +26,10 @@ const props = defineProps({
   channels: { type: Array, required: true },
   agents: { type: Array, required: true },
   isSaving: { type: Boolean, default: false },
+  // { template key => current version }, to tell an agent its template has an update
+  templateVersions: { type: Object, default: () => ({}) },
+  // Opened from the card's "Atualização do modelo disponível": the update starts right away
+  startUpdate: { type: Boolean, default: false },
 });
 
 const emit = defineEmits(['save', 'cancel']);
@@ -94,6 +99,8 @@ watch(
       followup: followupOf(agent),
       template_key: agent.template_key || null,
       template_values: agent.template_values || {},
+      template_version: agent.template_version || null,
+      template_snapshot: agent.template_snapshot || {},
     };
     preview.value = null;
   },
@@ -226,25 +233,33 @@ const markers = computed(() => [
   ...(form.value.internal_base.match(MARKER) || []),
 ]);
 
-// "Atualizar pelo modelo": the template's current texts, filled with the company's data typed
-// when the agent was created (editable there), replace the prompt, the base, the handoff and the
-// tools in this form, to review; nothing is saved until Salvar
+// "Atualizar pelo modelo" (an agent from a template) or "Vincular a um modelo" (one made before):
+// the company's data (editable), then the template merged with the form's texts section by
+// section (TemplateMergeDialog); applying fills the form, and nothing is saved until Salvar
 const templateSetup = ref(null);
+const mergeDialog = ref(null);
+const formAgent = () => ({ ...form.value, id: props.agent.id });
 const openTemplateUpdate = () => {
-  templateSetup.value.openForUpdate(form.value);
+  templateSetup.value.openForUpdate(formAgent());
 };
-const applyTemplate = data => {
-  form.value = {
-    ...form.value,
-    handoff_description: data.handoff_description,
-    prompt: data.prompt,
-    internal_base: data.internal_base,
-    tools: [...data.tools],
-    template_key: data.template_key,
-    template_values: data.template_values,
-  };
+const openTemplateLink = () => {
+  templateSetup.value.openForLink(formAgent());
+};
+const reviewMerge = data => {
+  mergeDialog.value.open(data);
+};
+const applyTemplate = texts => {
+  form.value = { ...form.value, ...texts };
   preview.value = null;
 };
+const updateAvailable = computed(() => {
+  const version = props.templateVersions[form.value.template_key];
+  return Boolean(version) && version !== form.value.template_version;
+});
+
+onMounted(() => {
+  if (props.startUpdate && props.agent.template_key) openTemplateUpdate();
+});
 
 const hasAgentsVariable = computed(() =>
   form.value.prompt.includes(AGENTS_VARIABLE)
@@ -331,21 +346,38 @@ const hasAgentsVariable = computed(() =>
 
     <div v-else-if="tab === 'prompt'" class="flex flex-col gap-3">
       <div
-        v-if="form.template_key"
-        class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg bg-n-alpha-1"
+        v-if="form.template_key || agent.id"
+        class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg"
+        :class="updateAvailable ? 'bg-n-blue-2' : 'bg-n-alpha-1'"
       >
-        <span class="text-label-small text-n-slate-11">
-          {{ $t('AI_AGENTS.SETUP.FROM_TEMPLATE_NOTE') }}
+        <span class="flex flex-col text-label-small text-n-slate-11">
+          <strong v-if="updateAvailable" class="text-n-blue-11">
+            {{ $t('AI_AGENTS.SETUP.UPDATE_AVAILABLE') }}
+          </strong>
+          {{
+            form.template_key
+              ? $t('AI_AGENTS.SETUP.FROM_TEMPLATE_NOTE')
+              : $t('AI_AGENTS.SETUP.LINK_NOTE')
+          }}
         </span>
         <Button
+          v-if="form.template_key"
           :label="$t('AI_AGENTS.SETUP.UPDATE')"
           icon="i-lucide-refresh-cw"
-          slate
+          :color="updateAvailable ? 'blue' : 'slate'"
           faded
           xs
           @click="openTemplateUpdate"
         />
-        <TemplateSetup ref="templateSetup" @done="applyTemplate" />
+        <Button
+          v-else
+          :label="$t('AI_AGENTS.SETUP.LINK')"
+          icon="i-lucide-link"
+          slate
+          faded
+          xs
+          @click="openTemplateLink"
+        />
       </div>
       <div class="flex flex-col gap-1">
         <span class="text-label-small text-n-slate-11">
@@ -629,5 +661,7 @@ const hasAgentsVariable = computed(() =>
         @click="emit('save', payload(), form.channel_ids)"
       />
     </div>
+    <TemplateSetup ref="templateSetup" @done="reviewMerge" />
+    <TemplateMergeDialog ref="mergeDialog" @apply="applyTemplate" />
   </section>
 </template>

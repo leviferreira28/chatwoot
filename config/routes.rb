@@ -244,6 +244,7 @@ Rails.application.routes.draw do
             collection do
               get :templates
               post :render_template
+              post :template_merge
               get :model_usage
               post :preview
               post :test_model

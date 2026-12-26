@@ -56,6 +56,13 @@ RSpec.describe AiAgents::Templates do
       expect(texts).to include('**Serrinha** ou **Teofilândia**', '`48770000`', 'Plano Básico de 60 Mbps: só em Teofilândia', '*R$ 500,00*')
     end
 
+    it 'keeps the version and the texts it made, to update the agent later' do
+      agent = described_class.render('triagem', {})
+
+      expect(agent[:template_version]).to eq(described_class.versions['triagem']).and match(/\A\h{12}\z/)
+      expect(agent[:template_snapshot]).to eq(agent.slice(:handoff_description, :tools, :prompt, :internal_base))
+    end
+
     it 'is nil for a template that does not exist' do
       expect(described_class.render('nenhum', {})).to be_nil
     end

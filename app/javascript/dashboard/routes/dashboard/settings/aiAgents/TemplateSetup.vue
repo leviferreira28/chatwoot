@@ -20,10 +20,17 @@ const template = ref(null);
 const products = ref({});
 const fields = ref({});
 const isUpdate = ref(false);
+// The agent's form ("Atualizar pelo modelo" / "Vincular a um modelo"): the template then comes
+// back merged with its texts, section by section, instead of replacing them
+const mergeWith = ref(null);
 const isLoading = ref(false);
 
 const title = computed(() => {
-  if (!template.value) return t('AI_AGENTS.SETUP.TITLE');
+  if (!template.value) {
+    return mergeWith.value
+      ? t('AI_AGENTS.SETUP.LINK_TITLE')
+      : t('AI_AGENTS.SETUP.TITLE');
+  }
   return t('AI_AGENTS.SETUP.DATA_TITLE', { name: template.value.name });
 });
 
@@ -107,6 +114,7 @@ const fill = (chosen, values = {}) => {
 
 const open = async () => {
   isUpdate.value = false;
+  mergeWith.value = null;
   template.value = null;
   dialogRef.value?.open();
   try {
@@ -118,6 +126,7 @@ const open = async () => {
 
 const openForUpdate = async agent => {
   isUpdate.value = true;
+  mergeWith.value = agent;
   try {
     await loadTemplates();
     const chosen = templates.value.find(
@@ -129,6 +138,19 @@ const openForUpdate = async agent => {
     }
     fill(chosen, agent.template_values || {});
     dialogRef.value?.open();
+  } catch (error) {
+    useAlert(t('AI_AGENTS.ERROR'));
+  }
+};
+
+// An agent made before templates: pick its template and type the company's data once
+const openForLink = async agent => {
+  isUpdate.value = true;
+  mergeWith.value = agent;
+  template.value = null;
+  dialogRef.value?.open();
+  try {
+    await loadTemplates();
   } catch (error) {
     useAlert(t('AI_AGENTS.ERROR'));
   }
@@ -160,10 +182,20 @@ const values = () => ({
 const confirm = async () => {
   isLoading.value = true;
   try {
-    const { data } = await AiAgentsAPI.renderTemplate(
-      template.value.key,
-      values()
-    );
+    const agent = mergeWith.value;
+    const { data } = agent
+      ? await AiAgentsAPI.templateMerge({
+          id: agent.id,
+          key: template.value.key,
+          values: values(),
+          current: {
+            prompt: agent.prompt,
+            internal_base: agent.internal_base,
+            handoff_description: agent.handoff_description,
+            tools: agent.tools,
+          },
+        })
+      : await AiAgentsAPI.renderTemplate(template.value.key, values());
     dialogRef.value?.close();
     emit('done', data, isUpdate.value);
   } catch (error) {
@@ -173,7 +205,7 @@ const confirm = async () => {
   }
 };
 
-defineExpose({ open, openForUpdate });
+defineExpose({ open, openForUpdate, openForLink });
 </script>
 
 <template>
@@ -192,6 +224,7 @@ defineExpose({ open, openForUpdate });
   >
     <div v-if="!template" class="grid gap-3 sm:grid-cols-2">
       <button
+        v-if="!mergeWith"
         type="button"
         class="flex flex-col gap-1 p-4 text-start rounded-xl outline outline-1 outline-n-weak hover:bg-n-alpha-1"
         @click="startBlank"
@@ -366,7 +399,7 @@ defineExpose({ open, openForUpdate });
             : $t('AI_AGENTS.SETUP.CREATE_NOTE')
         }}
       </p>
-      <div v-if="!isUpdate">
+      <div v-if="!isUpdate || !mergeWith?.template_key">
         <Button
           :label="$t('AI_AGENTS.SETUP.BACK')"
           icon="i-lucide-arrow-left"

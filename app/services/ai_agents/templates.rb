@@ -24,8 +24,17 @@ module AiAgents::Templates
       key: folder.basename.to_s, name: meta['name'], role: meta['role'], handoff_description: meta['handoff_description'],
       tools: meta['tools'] & AgentTools::Registry.names, product_tools: meta['product_tools'] || {},
       products: Array(meta['products']), fields: Array(meta['fields']),
-      prompt: folder.join('prompt.md').read, internal_base: folder.join('base.md').read
+      prompt: folder.join('prompt.md').read, internal_base: folder.join('base.md').read, version: version_of(folder)
     }.then { |template| template.merge(description: fill(template[:handoff_description], defaults(template))) }
+  end
+
+  # Changes whenever one of the template's files changes: agents on another version can update
+  def version_of(folder)
+    Digest::SHA256.hexdigest(%w[meta.yml prompt.md base.md].map { |file| folder.join(file).read }.join("\0")).first(12)
+  end
+
+  def versions
+    all.to_h { |template| [template[:key], template[:version]] }
   end
 
   def defaults(template)
@@ -42,9 +51,14 @@ module AiAgents::Templates
     return if template.nil?
 
     values = AiAgents::TemplateValues.new(template, typed.to_h.stringify_keys)
-    text = values.text
-    { template_key: template[:key], template_values: values.stored, name: template[:name], role: template[:role],
-      handoff_description: fill(template[:handoff_description], text), tools: tools_for(template, text),
+    texts = texts_for(template, values.text)
+    { template_key: template[:key], template_version: template[:version], template_values: values.stored,
+      template_snapshot: texts, name: template[:name], role: template[:role] }.merge(texts)
+  end
+
+  # What the template makes with the company's data; kept on the agent as its snapshot
+  def texts_for(template, text)
+    { handoff_description: fill(template[:handoff_description], text), tools: tools_for(template, text),
       prompt: fill(template[:prompt], text), internal_base: fill(template[:internal_base], text) }
   end
 

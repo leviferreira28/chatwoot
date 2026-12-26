@@ -15,6 +15,14 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_TEMPLATE_MERGE": {
+        "TITLE": "Atualizar agente pelo modelo, seção por seção",
+        "TEXT": "Agentes feitos antes dos modelos ganharam o botão Vincular a um modelo, e o cartão do agente avisa quando o modelo tem atualização. Ao atualizar, o KzChat compara cada seção do prompt e da base: o que só o sistema mudou entra sozinho, o que é da sua empresa fica, e onde os dois mudaram você escolhe entre manter a sua ou usar a do modelo. Nada é salvo antes de clicar em Salvar."
+      },
+      "TOOL_RUNS_REPORT": {
+        "TITLE": "Relatório de execuções das ferramentas",
+        "TEXT": "Em Ferramentas, a aba Execuções mostra todas as chamadas das ferramentas (hoje, 7 ou 30 dias), com filtros por integração, ferramenta, situação e agente, busca pelo número do atendimento ou protocolo, falhas agrupadas e o detalhe de cada execução: a mensagem completa do sistema externo e os campos enviados, com os dados do cliente ocultos."
+      },
       "AI_CONFIRM_PHONE": {
         "TITLE": "IA confirma o telefone em vez de pedir",
         "TEXT": "No novo cadastro, a IA não pede mais o telefone: usa o do cadastro encontrado no HubSoft (ou, sem ele, o número da conversa) e só confirma com o final do número, ex.: \"Posso manter o telefone final 1234 para contato?\". Vale ao atualizar o agente pelo modelo Comercial."

@@ -38,6 +38,17 @@ const tools = ref([]);
 const credentials = ref([]);
 const reasons = ref([]);
 const editing = ref(null);
+// { template key => version }: an agent on an older version gets "Atualização do modelo disponível"
+const templateVersions = ref({});
+const startUpdate = ref(false);
+const hasTemplateUpdate = agent => {
+  const version = templateVersions.value[agent.template_key];
+  return Boolean(version) && version !== agent.template_version;
+};
+const openTemplateUpdate = agent => {
+  startUpdate.value = true;
+  editing.value = agent;
+};
 const filtersDialog = ref(null);
 const editorDialog = ref(null);
 const templateSetup = ref(null);
@@ -72,7 +83,10 @@ const isSaving = ref(false);
 // Cancelar or after saving, so a click outside doesn't lose a long prompt
 watch(editing, (agent, previous) => {
   if (agent && !previous) editorDialog.value.open();
-  if (!agent && previous) editorDialog.value.close();
+  if (!agent && previous) {
+    editorDialog.value.close();
+    startUpdate.value = false;
+  }
 });
 const channelNames = agent =>
   channels.value
@@ -98,6 +112,7 @@ const load = async () => {
   const { data } = await AiAgentsAPI.get();
   agents.value = data.payload;
   channels.value = data.channels;
+  templateVersions.value = data.template_versions || {};
 };
 
 const loadOptions = async () => {
@@ -259,6 +274,8 @@ onMounted(async () => {
             :channels="channels"
             :agents="agents"
             :is-saving="isSaving"
+            :template-versions="templateVersions"
+            :start-update="startUpdate"
             @save="save"
             @cancel="editing = null"
           />
@@ -296,6 +313,14 @@ onMounted(async () => {
                 >
                   {{ $t('AI_AGENTS.INACTIVE') }}
                 </span>
+                <button
+                  v-if="hasTemplateUpdate(agent)"
+                  type="button"
+                  class="px-1.5 py-0.5 rounded-md text-label-small bg-n-blue-3 text-n-blue-11"
+                  @click="openTemplateUpdate(agent)"
+                >
+                  {{ $t('AI_AGENTS.SETUP.UPDATE_AVAILABLE') }}
+                </button>
                 <button
                   v-if="usageLevel(usageOf(agent))"
                   type="button"

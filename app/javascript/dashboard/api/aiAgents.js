@@ -16,6 +16,11 @@ class AiAgentsAPI extends ApiClient {
     return axios.post(`${this.url}/render_template`, { key, values });
   }
 
+  // The template with the company's data, merged section by section with the agent's texts
+  templateMerge(payload) {
+    return axios.post(`${this.url}/template_merge`, payload);
+  }
+
   // "Uso do modelo reserva": { agents, items, groups } of the period (today, 7, 30)
   modelUsage(period, agent) {
     return axios.get(`${this.url}/model_usage`, { params: { period, agent } });

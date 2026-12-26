@@ -166,6 +166,22 @@ RSpec.describe 'AI agents API', type: :request do
     expect(response).to have_http_status(:unauthorized)
   end
 
+  it 'merges a template with the form texts of an agent made before templates, and keeps the snapshot on save' do
+    agent = account.ai_agents.create!(name: 'Júlia', role: 'comercial', prompt: "## Minha seção\nregra da empresa\n")
+    post "#{url}/template_merge", params: { id: agent.id, key: 'comercial', values: {}, current: { prompt: agent.prompt, tools: [] } },
+                                  headers: admin.create_new_auth_token, as: :json
+    merged = response.parsed_body
+
+    expect(merged['template_version']).to eq(AiAgents::Templates.versions['comercial'])
+    expect(merged.dig('merge', 'prompt')).to include(include('key' => '## Minha seção', 'status' => 'mine'))
+    expect(merged['merge']['prompt']).to all(include('status' => be_in(%w[same conflict mine])))
+
+    patch "#{url}/#{agent.id}", params: { ai_agent: merged.slice('template_key', 'template_version', 'template_snapshot') },
+                                headers: admin.create_new_auth_token, as: :json
+    expect(agent.reload).to have_attributes(template_key: 'comercial', template_version: merged['template_version'])
+    expect(agent.template_snapshot['prompt']).to eq(merged['prompt'])
+  end
+
   it 'answers not found for an unknown template' do
     post "#{url}/render_template", params: { key: 'nenhum' }, headers: admin.create_new_auth_token, as: :json
 

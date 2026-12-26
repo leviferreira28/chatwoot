@@ -217,12 +217,16 @@
       "APPLY": "Update texts",
       "BACK": "Choose another template",
       "CREATE_NOTE": "The agent opens filled in for you to review. Nothing is saved until you click Save.",
-      "UPDATE_NOTE": "The prompt, the internal base, the handoff description and the tools go back to the current template's, with this data. Manual edits to those texts will be replaced. Nothing is saved until you click Save.",
+      "UPDATE_NOTE": "Next you see, section by section, what the template changes: what only the system changed updates by itself, what is yours stays, and where both changed you choose. Nothing is saved until you click Save.",
       "UPDATE": "Update from template",
       "FROM_TEMPLATE_NOTE": "This agent was created from a template. When the template improves, you can bring in the new texts with your company data.",
       "TEMPLATE_GONE": "This agent's template no longer exists.",
       "ADD_ROW": "Add",
-      "REMOVE_ROW": "Remove"
+      "REMOVE_ROW": "Remove",
+      "LINK_TITLE": "Link to a template",
+      "LINK": "Link to a template",
+      "LINK_NOTE": "This agent did not come from a template. Link it to the template of the same role to get the system improvements without losing your company's own content.",
+      "UPDATE_AVAILABLE": "Template update available"
     },
     "TAB_AGENTS": "Agents",
     "TAB_USAGE": "Reserve model usage",
@@ -250,6 +254,28 @@
       "ERROR": "Could not load the reserve model usage.",
       "TIMES": "{count}×",
       "RATE": "%"
+    },
+    "MERGE": {
+      "TITLE": "Update from template",
+      "DESCRIPTION": "What only the system changed comes in by itself and what is only yours stays. Pick below where both changed the same section. Nothing is saved until you click Save.",
+      "APPLY": "Apply to the form",
+      "STATUS": {
+        "AUTO": "updated by the template",
+        "MINE": "kept yours",
+        "CONFLICT": "for you to pick",
+        "SAME": "already the same"
+      },
+      "SHOW_MINE": "Also show the sections kept yours",
+      "NOTHING_TO_PICK": "No section to pick: just apply.",
+      "FIELDS": {
+        "PROMPT": "Prompt",
+        "INTERNAL_BASE": "Internal base",
+        "HANDOFF_DESCRIPTION": "When to hand over"
+      },
+      "OPENING": "Start of the text",
+      "KEEP_MINE": "Keep mine",
+      "USE_TEMPLATE": "Use the template's",
+      "EMPTY_SIDE": "(without this section)"
     }
   }
 }
