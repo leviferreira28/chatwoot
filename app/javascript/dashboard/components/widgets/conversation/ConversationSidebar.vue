@@ -41,8 +41,12 @@ const activeTab = computed(() => {
 });
 
 // Until an agent takes or starts the conversation (Espera, Automação, Iniciar atendimento),
-// its contact and customer tabs are for reading: nothing in them can be changed or run
-const isReadOnly = computed(() => Boolean(queueState(props.currentChat)));
+// and once it is resolved (until reopened), its contact and customer tabs are for reading:
+// nothing in them can be changed or run
+const isResolved = computed(() => props.currentChat.status === 'resolved');
+const isReadOnly = computed(
+  () => isResolved.value || Boolean(queueState(props.currentChat))
+);
 
 const isSmallScreen = computed(
   () => windowWidth.value < wootConstants.SMALL_SCREEN_BREAKPOINT
@@ -131,7 +135,11 @@ onBeforeUnmount(closeContactPanel);
       class="flex items-center gap-2 mb-0 px-4 py-2 border-b border-n-weak text-label-small text-n-slate-11"
     >
       <span class="i-lucide-lock size-3.5 shrink-0" />
-      {{ $t('CONVERSATION_SIDE_TABS.READ_ONLY') }}
+      {{
+        isResolved
+          ? $t('CONVERSATION_SIDE_TABS.READ_ONLY_RESOLVED')
+          : $t('CONVERSATION_SIDE_TABS.READ_ONLY')
+      }}
     </p>
     <fieldset
       :disabled="isReadOnly"

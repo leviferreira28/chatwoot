@@ -2,6 +2,7 @@
 # invoices of a service (sent as text, PIX or PDF), trust unlock, CPE restart and support
 # tickets (atendimentos). Available to every agent of the account.
 class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
+  include OpenConversationRequired
   # The Suporte tab shows 5 at a time ("Mostrar mais") out of these
   TICKET_LIMIT = 30
   TICKET_TYPES_CACHE_TTL = 10.minutes
@@ -9,6 +10,7 @@ class Api::V1::Accounts::HubsoftController < Api::V1::Accounts::BaseController
   before_action :fetch_setting, except: [:status]
   before_action :fetch_conversation,
                 only: [:customers, :trust_unlock, :create_ticket, :update_ticket, :ticket_summary, :reboot_cpe, :send_invoice_pdf]
+  before_action :ensure_open_conversation, only: [:trust_unlock, :create_ticket, :update_ticket, :reboot_cpe, :send_invoice_pdf]
   before_action :validate_search, only: [:customers]
 
   def customers

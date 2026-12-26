@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'RESOLVED_READ_ONLY', area: 'SERVICE', date: '2026-12-26' },
   { key: 'PROSPECT_NUMBERS', area: 'SERVICE', date: '2026-12-26', kind: 'fix' },
   { key: 'AI_TEMPLATE_MERGE', area: 'SERVICE', date: '2026-12-26' },
   { key: 'TOOL_RUNS_REPORT', area: 'SERVICE', date: '2026-12-26' },

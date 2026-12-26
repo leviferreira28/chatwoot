@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "RESOLVED_READ_ONLY": {
+        "TITLE": "Atendimento encerrado fica só para consulta",
+        "TEXT": "Em atendimentos encerrados, as abas Contato, Cliente, Financeiro, Suporte, Rede, Lead e Contratos ficam em modo leitura: dá para ver tudo, mas não editar nem executar ações (enviar fatura, desbloqueio em confiança, chamado, reiniciar equipamento, enviar contrato). O próprio sistema também recusa essas ações. Ao reabrir o atendimento, tudo volta a funcionar."
+      },
       "PROSPECT_NUMBERS": {
         "TITLE": "Pré-cadastro com valores no formato do HubSoft",
         "TEXT": "O pré-cadastro passa a enviar o valor do plano, o código do plano e o número da casa como números, do jeito que o HubSoft exige: \"R$ 144,99\" vai como 144.99, e endereço sem número vai como 0, com \"Endereço sem número\" na observação."

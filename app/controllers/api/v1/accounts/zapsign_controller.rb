@@ -4,8 +4,10 @@
 # account's credential. Without a conversation a model's fields come empty (Ferramentas ›
 # ZapSign, where the fixed values of each model are set).
 class Api::V1::Accounts::ZapsignController < Api::V1::Accounts::BaseController
+  include OpenConversationRequired
   before_action :fetch_client, except: [:status, :cancel]
   before_action :fetch_conversation, only: [:documents, :create]
+  before_action :ensure_open_conversation, only: [:create]
 
   def status
     render json: { enabled: Zapsign::Client.for(Current.account).present? }

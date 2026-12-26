@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "RESOLVED_READ_ONLY": {
+        "TITLE": "Resolved attendances are read-only",
+        "TEXT": "In resolved attendances, the Contact, Customer, Billing, Support, Network, Lead and Contracts tabs are read-only: you can see everything but not edit or run actions (send invoice, trust unlock, ticket, restart equipment, send contract). The system refuses them too. Reopening the attendance brings everything back."
+      },
       "PROSPECT_NUMBERS": {
         "TITLE": "Prospect with values in HubSoft's format",
         "TEXT": "The prospect registration now sends the plan value, the plan code and the house number as numbers, as HubSoft requires: \"R$ 144,99\" goes as 144.99, and an address without number goes as 0 with a note."

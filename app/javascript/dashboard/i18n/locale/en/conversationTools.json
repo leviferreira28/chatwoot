@@ -7,7 +7,8 @@
     "NETWORK": "Network",
     "LEAD": "Lead",
     "READ_ONLY": "Read only: take or start the conversation to edit or run actions.",
-    "CONTRACTS": "Contracts"
+    "CONTRACTS": "Contracts",
+    "READ_ONLY_RESOLVED": "Read-only: this attendance is resolved. Reopen it to edit or run actions."
   },
   "CONVERSATION_TIMER": {
     "ELAPSED": "Elapsed time",

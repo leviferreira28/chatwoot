@@ -101,6 +101,23 @@ RSpec.describe 'HubSoft API', type: :request do
     expect(conversation.messages.activity.last.content).to include('Desbloqueio realizado até 12/12/2026')
   end
 
+  it 'keeps a resolved attendance read-only until it is reopened' do
+    unlock = stub_request(:post, "#{base}/api/v1/integracao/cliente/desbloqueio_confianca")
+             .to_return(status: 200, body: { status: 'success', msg: 'ok' }.to_json, headers: { 'Content-Type' => 'application/json' })
+    conversation.update!(status: :resolved)
+
+    post "#{url}/trust_unlock", params: { service_id: 11_000, days: 2, conversation_id: conversation.display_id },
+                                headers: agent.create_new_auth_token, as: :json
+    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response.parsed_body['error']).to eq(I18n.t('conversations.errors.resolved_read_only'))
+    expect(unlock).not_to have_been_requested
+
+    conversation.update!(status: :open)
+    post "#{url}/trust_unlock", params: { service_id: 11_000, days: 2, conversation_id: conversation.display_id },
+                                headers: agent.create_new_auth_token, as: :json
+    expect(unlock).to have_been_requested
+  end
+
   it 'shows the HubSoft error message' do
     stub_request(:post, "#{base}/api/v1/integracao/cliente/desbloqueio_confianca")
       .to_return(status: 200, body: { status: 'error', msg: 'Dias acima do permitido' }.to_json, headers: { 'Content-Type' => 'application/json' })

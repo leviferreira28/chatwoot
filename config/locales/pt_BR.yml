@@ -542,6 +542,8 @@ pt_BR:
     attachment: 'Anexo'
     no_content: 'Sem conteúdo'
   conversations:
+    errors:
+      resolved_read_only: 'Atendimento encerrado: as integrações ficam só para consulta. Reabra o atendimento para usar.'
     bulk_message:
       invalid_content: 'Escreva a mensagem (até 4096 caracteres)'
     standard_messages:

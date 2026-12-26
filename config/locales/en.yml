@@ -443,6 +443,8 @@ en:
     attachment: 'Attachment'
     no_content: 'No content'
   conversations:
+    errors:
+      resolved_read_only: 'Resolved attendance: the integrations are read-only. Reopen the attendance to use them.'
     bulk_message:
       invalid_content: 'Write the message (up to 4096 characters)'
     standard_messages:

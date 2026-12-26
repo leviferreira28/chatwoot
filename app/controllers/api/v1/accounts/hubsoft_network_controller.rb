@@ -1,8 +1,10 @@
 # "Rede" tab of the HubSoft panel: drop the connection, clear the MAC bound to the
 # authentication and show the PPPoE login and password, always from a conversation.
 class Api::V1::Accounts::HubsoftNetworkController < Api::V1::Accounts::BaseController
+  include OpenConversationRequired
   before_action :fetch_setting
   before_action :fetch_conversation
+  before_action :ensure_open_conversation, only: [:run]
 
   def run
     action = params.require(:network_action)

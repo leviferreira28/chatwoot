@@ -7,7 +7,8 @@
     "NETWORK": "Rede",
     "LEAD": "Lead",
     "READ_ONLY": "Somente leitura: assuma ou inicie o atendimento para editar ou executar ações.",
-    "CONTRACTS": "Contratos"
+    "CONTRACTS": "Contratos",
+    "READ_ONLY_RESOLVED": "Somente leitura: atendimento encerrado. Reabra o atendimento para editar ou executar ações."
   },
   "CONVERSATION_TIMER": {
     "ELAPSED": "Tempo decorrido",

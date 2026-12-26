@@ -4,12 +4,14 @@
 # a PDF already filled in (what the customer goes through is set in Integração › KzSign). Any
 # agent who can see the conversation may send; who sent it and administrators may cancel.
 class Api::V1::Accounts::KzSignaturesController < Api::V1::Accounts::BaseController
+  include OpenConversationRequired
   include KzSignatureFeature
 
   # Without these the contract can't be identified
   REQUIRED_VARIABLES = %w[nome_cliente cpf_cnpj_cliente].freeze
 
   before_action :fetch_conversation, only: [:template, :index, :create]
+  before_action :ensure_open_conversation, only: [:create]
 
   def status
     render json: { enabled: KzSignatureSetting.for(Current.account).ready? }
