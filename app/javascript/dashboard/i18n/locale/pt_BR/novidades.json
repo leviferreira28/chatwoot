@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "RESOLVED_REPLY_READ_ONLY": {
+        "TITLE": "Atendimento encerrado só para leitura",
+        "TEXT": "Num atendimento encerrado, a caixa de resposta dá lugar a um aviso de somente leitura com o botão Reabrir: para responder, reabra o atendimento."
+      },
       "LAYOUT_MENU_SPACING": {
         "TITLE": "Menu",
         "TEXT": "Corrigido o espaço vazio no painel do menu, entre o título da área e os itens, e os nomes do trilho agora aparecem inteiros."

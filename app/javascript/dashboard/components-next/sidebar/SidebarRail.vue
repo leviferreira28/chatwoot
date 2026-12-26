@@ -35,6 +35,7 @@ const { t } = useI18n();
     <button
       v-for="section in sections"
       :key="section.key"
+      v-tooltip.right="t(`SIDEBAR_SECTIONS.${section.key}`)"
       type="button"
       class="relative flex flex-col items-center gap-1 w-[4.5rem] py-2 rounded-xl text-xxs leading-tight"
       :class="

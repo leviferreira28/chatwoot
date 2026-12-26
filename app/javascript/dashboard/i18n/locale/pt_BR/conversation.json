@@ -951,5 +951,10 @@
     "GUEST_HINT": "Você entrou nesta conversa como convidado; o responsável continua sendo outro atendente",
     "GATE_TITLE": "Você foi convidado para este atendimento",
     "GATE_TEXT": "{inviter} convidou você. Aceite para ver a conversa e ajudar; o atendimento continua com quem convidou."
+  },
+  "CONVERSATION_RESOLVED": {
+    "READ_ONLY": "Atendimento encerrado: somente leitura. Reabra para responder.",
+    "REOPEN": "Reabrir",
+    "ERROR": "Não foi possível reabrir o atendimento"
   }
 }

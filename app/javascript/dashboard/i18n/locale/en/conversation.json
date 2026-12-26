@@ -965,5 +965,10 @@
     "GUEST_HINT": "You joined this conversation as a guest; another agent remains responsible",
     "GATE_TITLE": "You were invited to this conversation",
     "GATE_TEXT": "{inviter} invited you. Accept to see the conversation and help; it stays with whoever invited you."
+  },
+  "CONVERSATION_RESOLVED": {
+    "READ_ONLY": "Resolved conversation: read only. Reopen it to reply.",
+    "REOPEN": "Reopen",
+    "ERROR": "Could not reopen the conversation"
   }
 }

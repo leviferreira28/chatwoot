@@ -26,6 +26,7 @@ import ReplyBox from './ReplyBox.vue';
 import MessageList from 'next/message/MessageList.vue';
 import PinnedMessageBanner from './tools/PinnedMessageBanner.vue';
 import QueueActionBar from './QueueActionBar.vue';
+import ResolvedActionBar from './ResolvedActionBar.vue';
 import AdReferralBanner from './tools/AdReferralBanner.vue';
 import { queueState } from 'dashboard/helper/conversationQueue';
 import ContactConversationLink from './ContactConversationLink.vue';
@@ -88,6 +89,7 @@ export default {
     MessageList,
     PinnedMessageBanner,
     QueueActionBar,
+    ResolvedActionBar,
     AdReferralBanner,
     ReplyBox,
     Banner,
@@ -731,6 +733,10 @@ export default {
       :state="conversationQueueState"
       @accepted="draftGreeting"
       @taken="draftGreeting"
+    />
+    <ResolvedActionBar
+      v-else-if="currentChat.status === 'resolved'"
+      :conversation="currentChat"
     />
     <div v-else class="flex relative flex-col bg-n-surface-1">
       <div

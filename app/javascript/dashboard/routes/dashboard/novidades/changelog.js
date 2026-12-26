@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'RESOLVED_REPLY_READ_ONLY', area: 'SERVICE', date: '2026-12-26' },
   {
     key: 'LAYOUT_MENU_SPACING',
     area: 'SERVICE',

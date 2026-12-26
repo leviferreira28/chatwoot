@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "RESOLVED_REPLY_READ_ONLY": {
+        "TITLE": "Resolved conversations are read only",
+        "TEXT": "In a resolved conversation the reply box gives way to a read-only notice with a Reopen button: reopen the conversation to reply."
+      },
       "LAYOUT_MENU_SPACING": {
         "TITLE": "Menu",
         "TEXT": "Fixed the empty space in the menu panel between the area's title and its items; the rail's names now show in full."
