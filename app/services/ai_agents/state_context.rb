@@ -1,13 +1,15 @@
 # The customer and the contract of the conversation as the AI reads them in the technical
 # context, every turn: the results of the HubSoft tools stay only in the turn that called
 # them, so a choice the customer answers in the next message ("1") still finds its ids here.
-# While nothing is chosen, it lists the options in the order the customer saw them.
+# While nothing is chosen, it lists the options in the order the customer saw them. The chosen
+# record also carries the registration data a new installation reuses (RG, birth date, mother's
+# name, e-mail), so the agent doesn't ask for them again a few turns later.
 class AiAgents::StateContext
   pattr_initialize :state
 
   def customer
     chosen = state.invoice_customer
-    return customer_line(chosen) if chosen
+    return chosen_line(chosen) if chosen
     return 'não identificado' if state.customers.empty?
 
     "ainda não escolhido. Cadastros deste telefone, na ordem mostrada ao cliente: #{numbered(state.customers) { |item| customer_line(item) }}"
@@ -27,6 +29,15 @@ class AiAgents::StateContext
 
   def numbered(items, &)
     items.each_with_index.map { |item, index| "#{index + 1}) #{yield(item)}" }.join('; ')
+  end
+
+  def chosen_line(customer)
+    registration = customer['dados_cadastro']
+    # As in the search's answer: one record found (or searched by the whole CPF/CNPJ), never one
+    # picked among several on a phone
+    return customer_line(customer) if registration.blank? || !state.customers.one?
+
+    "#{customer_line(customer)} — dados_cadastro: #{registration.to_json}"
   end
 
   def customer_line(customer)

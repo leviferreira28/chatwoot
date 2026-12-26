@@ -35,6 +35,19 @@ RSpec.describe AiAgents::StateContext do
       .to eq('contrato_id 3 — Fibra 60 — velocidade do plano: download 60 Mbps, upload 30 Mbps')
   end
 
+  it "keeps the identified record's registration data for the following turns, never while several wait" do
+    registration = { 'rg' => '1234567', 'nome_mae' => 'MARIA', 'uso' => 'reaproveitar' }
+    with_data = customers.map { |customer| customer.merge('dados_cadastro' => registration) }
+    state.store!('clientes' => with_data)
+    expect(described_class.new(state).customer).not_to include('dados_cadastro')
+    state.store!('cliente_selecionado' => '8')
+    expect(described_class.new(state).customer).not_to include('dados_cadastro')
+
+    state.store!('clientes' => [with_data.last])
+    expect(described_class.new(state).customer)
+      .to eq("cliente_id 8 — LEVI — CPF/CNPJ final 7540 — dados_cadastro: #{registration.to_json}")
+  end
+
   it 'says not identified when no record was found' do
     expect(described_class.new(state).customer).to eq('não identificado')
   end

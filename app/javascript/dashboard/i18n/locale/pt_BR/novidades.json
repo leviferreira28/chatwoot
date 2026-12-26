@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_REUSE_KEPT": {
+        "TITLE": "IA não pede de novo os dados do cadastro",
+        "TEXT": "Os dados do cadastro do HubSoft que a IA reaproveita (RG, nascimento, nome da mãe, e-mail) agora ficam com ela nos turnos seguintes. Antes ela só os via na mensagem em que consultou o cadastro e, mais adiante na coleta, pedia de novo."
+      },
       "HUBSOFT_STRIP_CHOICE": {
         "TITLE": "Faixa do HubSoft só com o cadastro escolhido",
         "TEXT": "Com vários cadastros ligados ao número, a faixa do topo da conversa não mostra mais alertas, suspensão ou débito de um deles antes de o atendente escolher o cadastro. Também corrigida a contagem de dias da fatura vencida, que aparecia como \"NaN dias\"."

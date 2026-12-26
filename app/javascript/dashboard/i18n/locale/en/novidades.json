@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_REUSE_KEPT": {
+        "TITLE": "AI no longer asks again for registration data",
+        "TEXT": "The HubSoft registration data the AI reuses (ID, birth date, mother's name, e-mail) now stays with it in the following turns. Before, it only saw them in the message where it looked up the registration and asked again later in the collection."
+      },
       "HUBSOFT_STRIP_CHOICE": {
         "TITLE": "HubSoft strip only for the chosen registration",
         "TEXT": "With several registrations linked to the number, the conversation's top strip no longer shows one of them's alerts, suspension or debt before the agent picks the registration. The overdue invoice's day count, which showed as \"NaN days\", is fixed too."
