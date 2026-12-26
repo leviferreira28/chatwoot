@@ -77,10 +77,7 @@ class AgentConversationState < ApplicationRecord
   def show_selected_service(contract_id)
     return if conversation.nil?
 
-    attribute = Hubsoft::CustomerLookupService::SELECTED_SERVICE_ATTRIBUTE
-    return if conversation.custom_attributes&.dig(attribute).to_s == contract_id.to_s
-
-    conversation.update!(custom_attributes: (conversation.custom_attributes || {}).merge(attribute => contract_id.to_i))
+    mark_conversation(Hubsoft::CustomerLookupService::SELECTED_SERVICE_ATTRIBUTE, contract_id.to_i)
   end
 
   # The registration the AI identified, even with no contract chosen (a new order): its CPF/CNPJ
@@ -90,9 +87,14 @@ class AgentConversationState < ApplicationRecord
     document = customer&.dig('cpf_cnpj').to_s.gsub(/\D/, '')
     return if conversation.nil? || document.blank?
 
-    attribute = Hubsoft::CustomerLookupService::DOCUMENT_ATTRIBUTES.first
-    return if conversation.custom_attributes&.dig(attribute).to_s == document
+    mark_conversation(Hubsoft::CustomerLookupService::DOCUMENT_ATTRIBUTES.first, document)
+  end
 
-    conversation.update!(custom_attributes: (conversation.custom_attributes || {}).merge(attribute => document))
+  # Saves the attribute on the conversation, only when it changed
+  def mark_conversation(attribute, value)
+    attributes = conversation.custom_attributes || {}
+    return if attributes[attribute].to_s == value.to_s
+
+    conversation.update!(custom_attributes: attributes.merge(attribute => value))
   end
 end
