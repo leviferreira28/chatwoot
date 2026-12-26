@@ -59,7 +59,7 @@ describe Hubsoft::Client do
     body = { status: 'error', msg: 'Os dados fornecidos não são válidos', errors: ['O campo data nascimento não contém uma data válida.'] }
     stub_request(:post, %r{/api/v1/integracao/prospecto}).to_return(status: 200, body: body.to_json, headers: json)
 
-    expect { client.post('prospecto', {}) }
-      .to raise_error(Hubsoft::Client::EmptyResult, 'Os dados fornecidos não são válidos → O campo data nascimento não contém uma data válida.')
+    reason = 'Os dados fornecidos não são válidos → O campo data nascimento não contém uma data válida.'
+    expect { client.post('prospecto', {}) }.to raise_error(Hubsoft::Client::EmptyResult, reason)
   end
 end
