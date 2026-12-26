@@ -252,6 +252,29 @@ export default {
       }),
     },
     {
+      path: frontendURL('accounts/:accountId/closed/conversations'),
+      name: 'conversation_closed',
+      meta: {
+        permissions: CONVERSATION_PERMISSIONS,
+      },
+      component: ConversationView,
+      props: () => ({ conversationType: 'closed' }),
+    },
+    {
+      path: frontendURL(
+        'accounts/:accountId/closed/conversations/:conversationId'
+      ),
+      name: 'conversation_through_closed',
+      meta: {
+        permissions: CONVERSATION_PERMISSIONS,
+      },
+      component: ConversationView,
+      props: route => ({
+        conversationId: route.params.conversationId,
+        conversationType: 'closed',
+      }),
+    },
+    {
       path: frontendURL('accounts/:accountId/participating/conversations'),
       name: 'conversation_participating',
       meta: {

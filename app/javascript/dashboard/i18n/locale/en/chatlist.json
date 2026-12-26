@@ -154,6 +154,11 @@
     "UNREAD_COUNT_OVERFLOW": "9+",
     "FAVORITES_FILTER": "Favorites",
     "HYBRID_MODE": "Hybrid mode: the official number sends through the QR code session",
-    "OPEN_PHOTO": "View photo"
+    "OPEN_PHOTO": "View photo",
+    "CLOSED_HEADING": "Closed",
+    "TEAM_VIEW": "See all",
+    "TEAM_VIEW_HINT": "Also shows your colleagues' conversations",
+    "WAITING_OLDEST": "Oldest waiting for {minutes} min",
+    "WAITING_OLDEST_HOURS": "Oldest waiting for {hours} h {minutes} min"
   }
 }

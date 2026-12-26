@@ -59,6 +59,8 @@ useKeyboardEvents(keyboardEvents);
       :name="item.name"
       :count="item.count ?? 0"
       :show-badge="item.count !== null"
+      :tone="item.tone"
+      :title="item.title"
       is-compact
     />
   </woot-tabs>

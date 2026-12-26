@@ -154,6 +154,11 @@
     "UNREAD_COUNT_OVERFLOW": "9+",
     "FAVORITES_FILTER": "Favoritas",
     "HYBRID_MODE": "Modo híbrido: o número oficial envia pela sessão do QR code",
-    "OPEN_PHOTO": "Ver foto"
+    "OPEN_PHOTO": "Ver foto",
+    "CLOSED_HEADING": "Encerrados",
+    "TEAM_VIEW": "Ver todos",
+    "TEAM_VIEW_HINT": "Mostra também os atendimentos dos colegas",
+    "WAITING_OLDEST": "Mais antigo em espera há {minutes} min",
+    "WAITING_OLDEST_HOURS": "Mais antigo em espera há {hours} h {minutes} min"
   }
 }

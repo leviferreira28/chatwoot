@@ -208,9 +208,8 @@ const toggleTrigger = () => {
     !isExpanded.value &&
     !hasActiveChild.value
   ) {
-    // if not already expanded, navigate to the first child
-    const firstItem = accessibleItems.value[0];
-    router.push(firstItem.to);
+    // if not already expanded, open the group's own page (Atendimentos) or its first child
+    router.push(props.to ?? accessibleItems.value[0].to);
   }
   setExpandedItem(props.name);
 };

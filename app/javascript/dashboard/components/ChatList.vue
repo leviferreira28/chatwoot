@@ -75,6 +75,8 @@ import {
 } from 'dashboard/helper/closedConversations';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import { useConversationFolders } from 'dashboard/composables/useConversationFolders';
+import { useTeamView } from 'dashboard/composables/useTeamView';
+import Switch from 'dashboard/components-next/switch/Switch.vue';
 import {
   useConversationMarks,
   sortPinnedFirst,
@@ -224,7 +226,23 @@ const isAutomationTabActive = computed(
     activeAssigneeTab.value === wootConstants.ASSIGNEE_TYPE.ALL
 );
 
-// "Fechados": the latest resolved conversations of everyone, up to the account limit
+const { canSeeTeamView, showTeamConversations } = useTeamView();
+
+// "Encerrados" in the menu: the list shows the latest resolved conversations, without tabs
+const isClosedView = computed(
+  () => props.conversationType === wootConstants.CONVERSATION_TYPE.CLOSED
+);
+
+// "Ver todos" (supervisors): Andamento lists the colleagues' conversations too, those the
+// supervisor can see (the teams' channels). Off by default, and again on every page load.
+const isTeamViewActive = computed(
+  () =>
+    showTeamConversations.value &&
+    activeStatus.value === wootConstants.STATUS_TYPE.OPEN &&
+    activeAssigneeTab.value === wootConstants.ASSIGNEE_TYPE.ALL
+);
+
+// The latest resolved conversations of everyone, up to the account limit
 const isClosedTabActive = computed(
   () =>
     activeStatus.value === wootConstants.STATUS_TYPE.RESOLVED &&
@@ -266,15 +284,74 @@ const assigneeTabItems = computed(() => {
   }));
 });
 
-// Assignee tabs, with "Automação" (every pending conversation, the ones still with the
-// bot or the AI) and "Fechados" (latest resolved) in place of "Todos". Automação always
-// shows its count; Fechados has none.
+const openCounts = computed(() =>
+  isAutomationTabActive.value || isClosedTabActive.value
+    ? openStatusCounts.value
+    : conversationStats.value
+);
+// Andamento with "Ver todos": every open conversation that has an agent
+const assignedCount = computed(() =>
+  Math.max(
+    0,
+    (openCounts.value.allCount || 0) - (openCounts.value.unAssignedCount || 0)
+  )
+);
+// The list's own filters (channel, team, label) on the open conversations
+const openFilters = computed(() => ({
+  inboxId: props.conversationInbox || undefined,
+  teamId: props.teamId || undefined,
+  labels: props.label ? [props.label] : undefined,
+  status: wootConstants.STATUS_TYPE.OPEN,
+}));
+const hasUnreadInProgress = computed(() =>
+  mineChatsList
+    .value(openFilters.value)
+    .some(conversation => conversation.unread_count > 0)
+);
+// How long the oldest customer in Espera has waited, when Espera's conversations are loaded
+const waitingTitle = computed(() => {
+  const since = unAssignedChatsList
+    .value(openFilters.value)
+    .map(conversation => conversation.waiting_since || conversation.created_at)
+    .filter(Boolean);
+  if (!since.length) return '';
+  const minutes = Math.max(
+    0,
+    Math.floor((Date.now() / 1000 - Math.min(...since)) / 60)
+  );
+  return minutes >= 60
+    ? t('CHAT_LIST.WAITING_OLDEST_HOURS', {
+        hours: Math.floor(minutes / 60),
+        minutes: minutes % 60,
+      })
+    : t('CHAT_LIST.WAITING_OLDEST', { minutes });
+});
+
+// The list's tabs: Andamento, Espera and Automação (every pending conversation, the ones still
+// with the bot or the AI). Espera stands out while customers wait to be taken; Andamento shows
+// a green dot while one of its conversations has an unread message.
 const chatTypeTabItems = computed(() => {
   const items = assigneeTabItems.value;
   if (!items.some(item => item.key === wootConstants.ASSIGNEE_TYPE.ALL)) {
     return items;
   }
-  const statusTabs = [
+  const tabs = items
+    .filter(item => item.key !== wootConstants.ASSIGNEE_TYPE.ALL)
+    .map(item => {
+      if (item.key === wootConstants.ASSIGNEE_TYPE.UNASSIGNED) {
+        return { ...item, tone: 'waiting', title: waitingTitle.value };
+      }
+      if (item.key === wootConstants.ASSIGNEE_TYPE.ME) {
+        return {
+          ...item,
+          count: isTeamViewActive.value ? assignedCount.value : item.count,
+          tone: hasUnreadInProgress.value ? 'unread' : 'default',
+        };
+      }
+      return item;
+    });
+  return [
+    ...tabs,
     {
       key: AUTOMATION_TAB,
       name: t('CHAT_LIST.ASSIGNEE_TYPE_TABS.automation'),
@@ -282,21 +359,12 @@ const chatTypeTabItems = computed(() => {
         ? conversationStats.value.allCount
         : pendingStatusCounts.value.allCount,
     },
-    {
-      key: CLOSED_TAB,
-      name: t('CHAT_LIST.ASSIGNEE_TYPE_TABS.closed'),
-      count: null,
-    },
-  ];
-  return [
-    ...items.filter(item => item.key !== wootConstants.ASSIGNEE_TYPE.ALL),
-    ...statusTabs,
   ];
 });
 
 const activeChatTypeTab = computed(() => {
   if (isAutomationTabActive.value) return AUTOMATION_TAB;
-  if (isClosedTabActive.value) return CLOSED_TAB;
+  if (isTeamViewActive.value) return wootConstants.ASSIGNEE_TYPE.ME;
   return activeAssigneeTab.value;
 });
 
@@ -364,7 +432,9 @@ const conversationFilters = computed(() => {
     page: conversationListPagination.value,
     labels: props.label ? [props.label] : undefined,
     teamId: props.teamId || undefined,
-    conversationType: props.conversationType || undefined,
+    conversationType: isClosedView.value
+      ? undefined
+      : props.conversationType || undefined,
     folderId: props.kzFolderId || undefined,
   };
 });
@@ -414,6 +484,9 @@ const pageTitle = computed(() => {
   if (props.conversationType === wootConstants.CONVERSATION_TYPE.UNATTENDED) {
     return t('CHAT_LIST.UNATTENDED_HEADING');
   }
+  if (isClosedView.value) {
+    return t('CHAT_LIST.CLOSED_HEADING');
+  }
   if (hasActiveFolders.value) {
     return activeFolder.value.name;
   }
@@ -454,6 +527,10 @@ const conversationList = computed(() => {
       localConversationList = [...mineChatsList.value(filters)];
     } else if (activeAssigneeTab.value === 'unassigned') {
       localConversationList = [...unAssignedChatsList.value(filters)];
+    } else if (isTeamViewActive.value) {
+      localConversationList = allChatList
+        .value(filters)
+        .filter(conversation => conversation.meta?.assignee);
     } else {
       localConversationList = [...allChatList.value(filters)];
     }
@@ -813,13 +890,26 @@ const STATUS_TABS = {
 };
 
 function onChatTypeTabChange(selectedTab) {
+  if (
+    selectedTab === wootConstants.ASSIGNEE_TYPE.ME &&
+    showTeamConversations.value
+  ) {
+    activeAssigneeTab.value = wootConstants.ASSIGNEE_TYPE.ALL;
+    activeStatus.value = wootConstants.STATUS_TYPE.OPEN;
+    resetAndFetchData();
+    return;
+  }
   if (STATUS_TABS[selectedTab]) {
     activeAssigneeTab.value = wootConstants.ASSIGNEE_TYPE.ALL;
     activeStatus.value = STATUS_TABS[selectedTab];
     resetAndFetchData();
     return;
   }
-  if (isAutomationTabActive.value || isClosedTabActive.value) {
+  if (
+    isAutomationTabActive.value ||
+    isClosedTabActive.value ||
+    isTeamViewActive.value
+  ) {
     activeAssigneeTab.value = selectedTab;
     activeStatus.value = wootConstants.STATUS_TYPE.OPEN;
     resetAndFetchData();
@@ -1024,9 +1114,31 @@ useConversationStatsRefetch({
 useEmitter(CMD_SWITCH_TAB, updateAssigneeTab);
 useEmitter(CMD_MARK_UNREAD, markAsUnread);
 
+// Encerrados (menu) shows the latest resolved conversations; leaving it goes back to Andamento
+function applyClosedView() {
+  if (isClosedView.value) {
+    activeAssigneeTab.value = wootConstants.ASSIGNEE_TYPE.ALL;
+    activeStatus.value = wootConstants.STATUS_TYPE.RESOLVED;
+  } else if (isClosedTabActive.value) {
+    activeAssigneeTab.value = wootConstants.ASSIGNEE_TYPE.ME;
+    activeStatus.value = wootConstants.STATUS_TYPE.OPEN;
+  }
+}
+
+// "Ver todos" switches Andamento between the agent's own and the team's conversations
+function onTeamViewChange() {
+  if (activeChatTypeTab.value !== wootConstants.ASSIGNEE_TYPE.ME) return;
+  activeAssigneeTab.value = showTeamConversations.value
+    ? wootConstants.ASSIGNEE_TYPE.ALL
+    : wootConstants.ASSIGNEE_TYPE.ME;
+  activeStatus.value = wootConstants.STATUS_TYPE.OPEN;
+  resetAndFetchData();
+}
+
 function initializeConversationList() {
   store.dispatch('setChatListFilters', conversationFilters.value);
   setFiltersFromUISettings();
+  applyClosedView();
   store.dispatch('setChatStatusFilter', activeStatus.value);
   store.dispatch('setChatSortFilter', activeSortBy.value);
   if (!applyRouteFilters()) resetAndFetchData();
@@ -1165,7 +1277,10 @@ watch(
 );
 watch(
   computed(() => props.conversationType),
-  () => resetAndFetchData()
+  () => {
+    applyClosedView();
+    resetAndFetchData();
+  }
 );
 watch(
   computed(() => props.kzFolderId),
@@ -1279,8 +1394,22 @@ watch(appliedFilters, () => resetBulkActions());
 
     <CloseConversationDialog ref="closeConversationDialog" />
     <HoldConversationDialog ref="holdConversationDialog" />
+    <div
+      v-if="
+        canSeeTeamView && !isClosedView && !hasAppliedFiltersOrActiveFolders
+      "
+      class="flex items-center justify-between gap-2 px-3 pb-1"
+    >
+      <span class="text-label-small text-n-slate-11">
+        {{ $t('CHAT_LIST.TEAM_VIEW_HINT') }}
+      </span>
+      <label class="flex items-center gap-2 text-label-small text-n-slate-12">
+        {{ $t('CHAT_LIST.TEAM_VIEW') }}
+        <Switch v-model="showTeamConversations" @change="onTeamViewChange" />
+      </label>
+    </div>
     <ChatTypeTabs
-      v-if="!hasAppliedFiltersOrActiveFolders"
+      v-if="!hasAppliedFiltersOrActiveFolders && !isClosedView"
       data-tour="queue-tabs"
       :items="chatTypeTabItems"
       :active-tab="activeChatTypeTab"

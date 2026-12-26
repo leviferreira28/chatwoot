@@ -119,6 +119,19 @@ export function useHubsoftAlert() {
       );
     });
 
+  // The conversation's registration is known (saved service's, or the only one)
+  const identifiedFor = conversation =>
+    computed(() => {
+      const id = conversation.value?.id;
+      if (!id) return false;
+      const savedServiceId = Number(
+        conversation.value.custom_attributes?.[SELECTED_SERVICE_ATTRIBUTE]
+      );
+      return Boolean(
+        knownCustomer(customersByConversation.value[id], savedServiceId)
+      );
+    });
+
   const phoneOutdatedFor = conversation =>
     computed(() => {
       const id = conversation.value?.id;
@@ -154,6 +167,7 @@ export function useHubsoftAlert() {
     alertsFor,
     suspendedFor,
     phoneOutdatedFor,
+    identifiedFor,
     loadInvoices,
     invoicesOf,
   };

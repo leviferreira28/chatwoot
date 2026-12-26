@@ -255,9 +255,6 @@ useEventListener(document, 'touchend', onResizeEnd);
 
 const inboxes = useMapGetter('inboxes/getUsableInboxes');
 const labels = useMapGetter('labels/getLabelsOnSidebar');
-const allUnreadCount = useMapGetter(
-  'conversationUnreadCounts/getAllUnreadCount'
-);
 const getInboxUnreadCount = useMapGetter(
   'conversationUnreadCounts/getInboxUnreadCount'
 );
@@ -269,12 +266,6 @@ const getTeamUnreadCount = useMapGetter(
 );
 const mentionsUnreadCount = useMapGetter(
   'conversationUnreadCounts/getMentionsUnreadCount'
-);
-const participatingUnreadCount = useMapGetter(
-  'conversationUnreadCounts/getParticipatingUnreadCount'
-);
-const unattendedUnreadCount = useMapGetter(
-  'conversationUnreadCounts/getUnattendedUnreadCount'
 );
 const getFolderUnreadCount = useMapGetter(
   'conversationUnreadCounts/getFolderUnreadCount'
@@ -419,77 +410,56 @@ const menuItems = computed(() => {
       activeOn: ['kz_home'],
     },
     {
+      // Atendimentos opens the list at once; below it only what is used: Menções (while one
+      // is unread), Pastas (saved filters and "Minhas pastas" together), Encerrados, and
+      // the filters by team, channel and label
       name: 'Conversation',
       label: t('SIDEBAR.CONVERSATIONS'),
       icon: 'i-lucide-message-circle',
+      to: accountScopedRoute('home'),
+      activeOn: ['home', 'inbox_conversation'],
       children: [
-        {
-          name: 'All',
-          label: t('SIDEBAR.ALL_CONVERSATIONS'),
-          icon: 'i-lucide-inbox',
-          badgeCount: allUnreadCount.value,
-          activeOn: ['inbox_conversation'],
-          to: accountScopedRoute('home'),
-        },
-        {
-          name: 'Mentions',
-          label: t('SIDEBAR.MENTIONED_CONVERSATIONS'),
-          icon: 'i-lucide-at-sign',
-          badgeCount: hasFilteredUnreadCounts.value
-            ? mentionsUnreadCount.value
-            : 0,
-          activeOn: ['conversation_through_mentions'],
-          to: accountScopedRoute('conversation_mentions'),
-        },
-        {
-          name: 'Participating',
-          label: t('SIDEBAR.PARTICIPATING_CONVERSATIONS'),
-          icon: 'i-lucide-user-round-check',
-          badgeCount: hasFilteredUnreadCounts.value
-            ? participatingUnreadCount.value
-            : 0,
-          activeOn: ['conversation_through_participating'],
-          to: accountScopedRoute('conversation_participating'),
-        },
-        {
-          name: 'Unattended',
-          activeOn: ['conversation_through_unattended'],
-          label: t('SIDEBAR.UNATTENDED_CONVERSATIONS'),
-          icon: 'i-lucide-clock-alert',
-          badgeCount: hasFilteredUnreadCounts.value
-            ? unattendedUnreadCount.value
-            : 0,
-          to: accountScopedRoute('conversation_unattended'),
-        },
+        ...(!hasFilteredUnreadCounts.value || mentionsUnreadCount.value > 0
+          ? [
+              {
+                name: 'Mentions',
+                label: t('SIDEBAR.MENTIONED_CONVERSATIONS'),
+                icon: 'i-lucide-at-sign',
+                badgeCount: hasFilteredUnreadCounts.value
+                  ? mentionsUnreadCount.value
+                  : 0,
+                activeOn: ['conversation_through_mentions'],
+                to: accountScopedRoute('conversation_mentions'),
+              },
+            ]
+          : []),
         {
           name: 'Folders',
           label: t('SIDEBAR.CUSTOM_VIEWS_FOLDER'),
           icon: 'i-lucide-folder',
-          activeOn: ['conversations_through_folders'],
+          activeOn: [
+            'conversations_through_folders',
+            'conversation_through_kz_folder',
+          ],
           ...buildSortConfig(SIDEBAR_SORT_SECTIONS.FOLDERS),
           collapsible: true,
           showTreeLine: true,
-          children: sortedFolders.value.map(view => ({
-            name: `${view.name}-${view.id}`,
-            label: view.name,
-            badgeCount: hasFilteredUnreadCounts.value
-              ? getFolderUnreadCount.value(view.id)
-              : 0,
-            to: accountScopedRoute('folder_conversations', { id: view.id }),
-          })),
-        },
-        {
-          name: 'Kz Folders',
-          label: t('KZ_FOLDERS.SIDEBAR'),
-          icon: 'i-lucide-folder-heart',
-          activeOn: ['conversation_through_kz_folder'],
-          collapsible: true,
-          showTreeLine: true,
           children: [
+            // Saved filters: their conversations come in by themselves
+            ...sortedFolders.value.map(view => ({
+              name: `${view.name}-${view.id}`,
+              label: view.name,
+              icon: 'i-lucide-filter',
+              badgeCount: hasFilteredUnreadCounts.value
+                ? getFolderUnreadCount.value(view.id)
+                : 0,
+              to: accountScopedRoute('folder_conversations', { id: view.id }),
+            })),
+            // "Minhas pastas": the agent puts conversations in them
             ...kzFolders.value.map(folder => ({
               name: `kz-folder-${folder.id}`,
-              label: folder.name,
-              badgeCount: folder.conversation_ids.length,
+              label: `${folder.name} (${folder.conversation_ids.length})`,
+              icon: 'i-lucide-folder-heart',
               to: accountScopedRoute('kz_folder_conversations', {
                 folderId: folder.id,
               }),
@@ -501,6 +471,13 @@ const menuItems = computed(() => {
               to: accountScopedRoute('kz_folders_manage'),
             },
           ],
+        },
+        {
+          name: 'Closed',
+          label: t('SIDEBAR.CLOSED_CONVERSATIONS'),
+          icon: 'i-lucide-archive',
+          activeOn: ['conversation_through_closed'],
+          to: accountScopedRoute('conversation_closed'),
         },
         {
           name: 'Teams',

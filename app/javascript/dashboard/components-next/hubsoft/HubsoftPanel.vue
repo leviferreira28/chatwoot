@@ -74,13 +74,6 @@ const searchLabels = computed(() => ({
   codigo_cliente: t('HUBSOFT.SEARCH_TYPES.CODE'),
 }));
 
-const sectionTitles = computed(() => ({
-  [HUBSOFT_SECTIONS.CUSTOMER]: t('HUBSOFT.SECTIONS.CUSTOMER'),
-  [HUBSOFT_SECTIONS.FINANCE]: t('HUBSOFT.SECTIONS.FINANCE'),
-  [HUBSOFT_SECTIONS.SUPPORT]: t('HUBSOFT.SECTIONS.SUPPORT'),
-  [HUBSOFT_SECTIONS.NETWORK]: t('HUBSOFT.SECTIONS.NETWORK'),
-}));
-
 const isCustomerSection = computed(
   () => props.section === HUBSOFT_SECTIONS.CUSTOMER
 );
@@ -205,10 +198,7 @@ watch(
 
 <template>
   <div class="flex flex-col gap-3 p-3">
-    <div class="flex items-center justify-between gap-2">
-      <h3 class="text-heading-3 text-n-slate-12">
-        {{ sectionTitles[section] }}
-      </h3>
+    <div class="flex items-center justify-end gap-2 -mb-2">
       <Button
         v-tooltip.top="$t('HUBSOFT.RELOAD')"
         icon="i-lucide-refresh-cw"

@@ -1,13 +1,13 @@
 <script setup>
 import {
   CONTRACTS_TAB,
+  ERP_TAB,
   useConversationSideTabs,
 } from 'dashboard/composables/useConversationSideTabs';
 import { hasContractSigned } from 'dashboard/composables/useContractSigned';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import { useMapGetter } from 'dashboard/composables/store';
 import { useHubsoftAlert } from 'dashboard/composables/useHubsoftAlert';
-import { HUBSOFT_SECTIONS } from 'dashboard/helper/hubsoft';
 import {
   assistantProfile,
   isAssistantColumnOpen,
@@ -15,12 +15,17 @@ import {
   loadAssistantStatus,
 } from 'dashboard/composables/useAssistant';
 
-// Icon rail between the messages and the side panel, one icon per panel tab
-const { tabs, activeTab, isPanelOpen, selectTab } = useConversationSideTabs();
+// Icon rail between the messages and the side panel: Contato, the ERP and Contratos
+const { railTabs, activeRailTab, isPanelOpen, selectRailTab } =
+  useConversationSideTabs();
 
-// A red dot on Suporte while the customer has an alert in HubSoft
+// On the ERP: red while the customer has an alert or a suspended service, green once the
+// conversation's registration is identified
 const currentChat = useMapGetter('getSelectedChat');
-const alerts = useHubsoftAlert().alertsFor(currentChat);
+const hubsoftAlert = useHubsoftAlert();
+const alerts = hubsoftAlert.alertsFor(currentChat);
+const suspended = hubsoftAlert.suspendedFor(currentChat);
+const identified = hubsoftAlert.identifiedFor(currentChat);
 // The assistant (mascot) opens its own column, beside whichever tab is open
 loadAssistantStatus();
 const toggleAssistant = () => {
@@ -28,7 +33,8 @@ const toggleAssistant = () => {
 };
 
 const hasAlert = key =>
-  key === HUBSOFT_SECTIONS.SUPPORT && alerts.value.length > 0;
+  key === ERP_TAB && (alerts.value.length > 0 || Boolean(suspended.value));
+const isIdentified = key => key === ERP_TAB && identified.value;
 
 // A green dot on Contratos when the customer signed and nobody opened the tab since
 const hasSignedContract = key =>
@@ -41,17 +47,17 @@ const hasSignedContract = key =>
     class="hidden md:flex flex-col items-center gap-1 w-14 flex-shrink-0 py-2 bg-n-surface-1 ltr:border-l rtl:border-r border-n-weak"
   >
     <button
-      v-for="tab in tabs"
+      v-for="tab in railTabs"
       :key="tab.key"
       type="button"
       class="flex flex-col items-center gap-0.5 w-12 py-1.5 rounded-lg text-xxs leading-tight"
       :class="
-        isPanelOpen && activeTab === tab.key
+        isPanelOpen && activeRailTab === tab.key
           ? 'bg-n-brand/10 text-n-brand'
           : 'text-n-slate-11 hover:bg-n-alpha-2 hover:text-n-slate-12'
       "
-      :aria-pressed="isPanelOpen && activeTab === tab.key"
-      @click="selectTab(tab.key)"
+      :aria-pressed="isPanelOpen && activeRailTab === tab.key"
+      @click="selectRailTab(tab.key)"
     >
       <span class="relative">
         <span class="block size-5" :class="tab.icon" />
@@ -61,6 +67,10 @@ const hasSignedContract = key =>
         />
         <span
           v-else-if="hasSignedContract(tab.key)"
+          class="absolute -top-0.5 -end-1 size-2.5 rounded-full bg-n-teal-9 ring-2 ring-n-surface-1"
+        />
+        <span
+          v-else-if="isIdentified(tab.key)"
           class="absolute -top-0.5 -end-1 size-2.5 rounded-full bg-n-teal-9 ring-2 ring-n-surface-1"
         />
       </span>

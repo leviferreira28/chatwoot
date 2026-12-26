@@ -152,7 +152,7 @@
     "LABEL": "Ajuda",
     "QUEUES": {
       "TITLE": "Lista de atendimentos",
-      "TEXT": "Andamento: seus atendimentos.\nEspera: aguardando um atendente do time.\nAutomação: com o robô.\nFechados: já resolvidos.\nFavoritas mostra só as conversas com estrela. Para iniciar um atendimento digitando o número, use Nova conversa, no topo da tela."
+      "TEXT": "Andamento: seus atendimentos.\nEspera: aguardando um atendente do time.\nAutomação: com o robô.\nOs atendimentos encerrados ficam em Encerrados, no menu. Supervisores podem ligar Ver todos para ver também os atendimentos dos colegas.\nFavoritas mostra só as conversas com estrela. Para iniciar um atendimento digitando o número, use Nova conversa, no topo da tela."
     },
     "HEADER": {
       "TITLE": "Atalhos do atendimento",
@@ -160,7 +160,7 @@
     },
     "SIDE_RAIL": {
       "TITLE": "Painel do cliente",
-      "TEXT": "Contato: dados e histórico do contato.\nCliente: cadastro no HubSoft e escolha do serviço.\nFinanceiro: faturas, boleto, PIX e promessa de pagamento.\nSuporte: recorrência, conexão, reinício da CPE e chamados.\nRede: situação da conexão do cliente."
+      "TEXT": "Contato: dados e histórico do contato.\nHubSoft: cadastro do cliente, com as abas Cliente, Financeiro, Suporte, Rede e Lead no topo do painel. Ponto verde: cliente identificado; vermelho: alerta ou serviço suspenso.\nContratos: termos enviados para assinatura."
     },
     "RECURRENCE": "Quantos outros atendimentos este número teve no período escolhido, em qualquer canal, somando os outros telefones do cliente selecionado no HubSoft. Quando o cliente tem mais de um serviço, conta só os atendimentos marcados com o serviço selecionado; use Todos os serviços para ver tudo. A cor sobe de verde para vermelho conforme o cliente volta mais vezes. Clique no total para ver a lista.",
     "CUSTOMER": "Cliente encontrado no HubSoft pelo telefone ou documento. Quando ele tem mais de um serviço, escolha o endereço do atendimento e clique em Selecionar serviço: as abas Financeiro, Suporte e Rede passam a usar esse serviço.",

@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, watch } from 'vue';
 import ContactPanel from 'dashboard/routes/dashboard/conversation/ContactPanel.vue';
 import HubsoftPanel from 'dashboard/components-next/hubsoft/HubsoftPanel.vue';
 import HubsoftLead from 'dashboard/components-next/hubsoft/HubsoftLead.vue';
+import HubsoftSectionTabs from 'dashboard/components-next/hubsoft/HubsoftSectionTabs.vue';
 import ZapsignPanel from 'dashboard/components-next/zapsign/ZapsignPanel.vue';
 import { HUBSOFT_SECTIONS } from 'dashboard/helper/hubsoft';
 import { queueState } from 'dashboard/helper/conversationQueue';
@@ -26,9 +27,11 @@ const props = defineProps({
 
 const { uiSettings, updateUISettings } = useUISettings();
 const {
-  tabs: sideTabs,
+  railTabs,
   activeTab: activeSideTab,
-  selectTab,
+  activeRailTab,
+  isErpSection,
+  selectRailTab,
 } = useConversationSideTabs();
 const { width: windowWidth } = useWindowSize();
 
@@ -64,7 +67,7 @@ const closeContactPanel = () => {
 
 // On a phone the icon rail is hidden, so the panel brings its own tabs and a close button
 const openSideTab = key => {
-  if (key !== activeSideTab.value) selectTab(key);
+  if (key !== activeRailTab.value) selectRailTab(key);
 };
 
 const closePanel = () => {
@@ -120,12 +123,12 @@ onBeforeUnmount(closeContactPanel);
     >
       <div class="flex flex-1 gap-1 overflow-x-auto">
         <button
-          v-for="tab in sideTabs"
+          v-for="tab in railTabs"
           :key="tab.key"
           type="button"
           class="flex items-center gap-1 shrink-0 px-2.5 py-1.5 rounded-lg text-xs"
           :class="
-            activeSideTab === tab.key
+            activeRailTab === tab.key
               ? 'bg-n-brand/10 text-n-brand'
               : 'text-n-slate-11 hover:bg-n-alpha-2'
           "
@@ -155,6 +158,10 @@ onBeforeUnmount(closeContactPanel);
           : $t('CONVERSATION_SIDE_TABS.READ_ONLY')
       }}
     </p>
+    <HubsoftSectionTabs
+      v-if="isErpSection(activeSideTab)"
+      :conversation="currentChat"
+    />
     <fieldset
       :disabled="isReadOnly"
       class="flex flex-1 min-w-0 m-0 p-0 border-0 overflow-auto"

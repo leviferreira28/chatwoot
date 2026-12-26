@@ -30,6 +30,12 @@ export const isOnUnattendedView = ({ route: { name: routeName } }) => {
   return UNATTENDED_ROUTES.includes(routeName);
 };
 
+export const isOnClosedView = ({ route: { name: routeName } }) => {
+  return ['conversation_closed', 'conversation_through_closed'].includes(
+    routeName
+  );
+};
+
 export const isOnParticipatingView = ({ route: { name: routeName } }) => {
   const PARTICIPATING_ROUTES = [
     'conversation_participating',

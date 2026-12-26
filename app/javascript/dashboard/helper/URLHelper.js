@@ -37,6 +37,8 @@ export const conversationUrl = ({
     url = `accounts/${accountId}/participating/conversations/${id}`;
   } else if (conversationType === 'unattended') {
     url = `accounts/${accountId}/unattended/conversations/${id}`;
+  } else if (conversationType === 'closed') {
+    url = `accounts/${accountId}/closed/conversations/${id}`;
   }
   return url;
 };
@@ -66,6 +68,7 @@ export const conversationListPageURL = ({
       mention: 'mentions/conversations',
       participating: 'participating/conversations',
       unattended: 'unattended/conversations',
+      closed: 'closed/conversations',
     };
     url = `accounts/${accountId}/${urlMap[conversationType]}`;
   }

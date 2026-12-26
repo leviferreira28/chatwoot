@@ -819,7 +819,7 @@
   },
   "CLOSED_CONVERSATIONS": {
     "TITLE": "Atendimentos fechados na lista",
-    "NOTE": "Quantos atendimentos resolvidos a aba Fechados carrega, dos mais recentes para os mais antigos. Um número menor deixa o sistema mais leve (de 10 a 500, padrão 50).",
+    "NOTE": "Quantos atendimentos resolvidos Encerrados (no menu) carrega, dos mais recentes para os mais antigos. Um número menor deixa o sistema mais leve (de 10 a 500, padrão 50).",
     "SAVE": "Salvar",
     "SAVED": "Limite salvo",
     "ERROR": "Não foi possível salvar o limite"

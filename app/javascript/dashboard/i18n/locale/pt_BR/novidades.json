@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "LAYOUT_SERVICE_SCREEN": {
+        "TITLE": "Nova organização da tela de atendimento",
+        "TEXT": "O menu Atendimentos abre a lista com um clique e mostra só o que se usa: Menções (quando há menção não lida), Pastas (filtros salvos e Minhas pastas juntos), Encerrados e os filtros por time, canal e etiqueta. As abas da lista ficam Andamento, Espera e Automação: Espera em destaque âmbar enquanto há cliente aguardando, Andamento com ponto verde quando há mensagem não lida. Supervisores têm a chave Ver todos, desligada ao entrar, para ver também os atendimentos dos colegas. O painel lateral agora tem Contato, HubSoft e Contratos: no HubSoft, as abas Cliente, Financeiro, Suporte, Rede e Lead ficam no topo, com o sinal de cliente identificado. O menu de IA passa a se chamar Agentes de IA."
+      },
       "AI_ONE_QUESTION": {
         "TITLE": "Uma pergunta por vez na coleta",
         "TEXT": "A Júlia agora avisa o telefone de contato e a data de nascimento que vai usar, em vez de perguntar, para não mandar duas perguntas seguidas. O cliente corrige se precisar. Atualize os agentes comerciais pelo modelo."

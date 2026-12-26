@@ -152,7 +152,7 @@
     "LABEL": "Help",
     "QUEUES": {
       "TITLE": "Conversation list",
-      "TEXT": "Ongoing: your conversations.\nWaiting: the queue to pick from.\nAutomation: with the bot.\nClosed: already resolved.\nFavorites shows only starred conversations. To start a conversation by typing the number, use Start conversation at the top of the screen."
+      "TEXT": "Ongoing: your conversations.\nWaiting: the queue to pick from.\nAutomation: with the bot.\nResolved conversations are in Closed, in the menu. Supervisors can turn on See all to also see their colleagues\u0027 conversations.\nFavorites shows only starred conversations. To start a conversation by typing the number, use Start conversation at the top of the screen."
     },
     "HEADER": {
       "TITLE": "Conversation shortcuts",
@@ -160,7 +160,7 @@
     },
     "SIDE_RAIL": {
       "TITLE": "Customer panel",
-      "TEXT": "Contact: contact details and history.\nCustomer: HubSoft record and service choice.\nFinance: invoices, boleto, PIX and payment promise.\nSupport: recurrence, connection, CPE restart and tickets.\nNetwork: the customer's connection status."
+      "TEXT": "Contact: the contact's details and history.\nHubSoft: the customer's registration, with the Customer, Finance, Support, Network and Lead tabs at the top of the panel. Green dot: customer identified; red: alert or suspended service.\nContracts: terms sent for signature."
     },
     "RECURRENCE": "How many other conversations this number had in the chosen period, in any channel, adding the other phones of the customer selected in HubSoft. When the customer has more than one service, only conversations marked with the selected service count; use All services to see everything. The color goes from green to red as the customer comes back more often. Click the total to see the list.",
     "CUSTOMER": "Customer found in HubSoft by phone or document. When they have more than one service, pick the address in question and click Select service: the Finance, Support and Network tabs then use that service.",

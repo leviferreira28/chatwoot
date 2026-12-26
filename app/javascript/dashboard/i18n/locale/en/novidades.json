@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "LAYOUT_SERVICE_SCREEN": {
+        "TITLE": "New layout of the service screen",
+        "TEXT": "The Conversations menu opens the list in one click and shows only what is used: Mentions (while one is unread), Folders (saved filters and My folders together), Closed and the filters by team, channel and label. The list's tabs are Ongoing, Waiting and Automation: Waiting stands out in amber while customers wait, Ongoing shows a green dot when a message is unread. Supervisors get the See all switch, off on every login, to also see their colleagues' conversations. The side panel now has Contact, HubSoft and Contracts: in HubSoft, the Customer, Finance, Support, Network and Lead tabs sit at the top, with the customer-identified sign. The AI menu is now called AI agents."
+      },
       "AI_ONE_QUESTION": {
         "TITLE": "One question at a time while collecting data",
         "TEXT": "Júlia now states the contact phone and birth date she will use instead of asking, so she doesn't send two questions in a row. The customer corrects them if needed. Update sales agents from the template."

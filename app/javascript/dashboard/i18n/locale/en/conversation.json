@@ -833,7 +833,7 @@
   },
   "CLOSED_CONVERSATIONS": {
     "TITLE": "Closed conversations in the list",
-    "NOTE": "How many resolved conversations the Closed tab loads, newest first. A smaller number keeps the dashboard lighter (10 to 500, default 50).",
+    "NOTE": "How many resolved conversations Closed (in the menu) loads, newest first. A smaller number keeps the dashboard lighter (10 to 500, default 50).",
     "SAVE": "Save",
     "SAVED": "Limit saved",
     "ERROR": "Could not save the limit"

@@ -16,6 +16,8 @@ export default {
     MENTION: 'mention',
     PARTICIPATING: 'participating',
     UNATTENDED: 'unattended',
+    // "Encerrados" in the menu: the latest resolved conversations
+    CLOSED: 'closed',
   },
   // KzNet: urgent and high priority conversations first and, within each priority, the
   // longest waiting first (a fair queue); an agent's own choice in the list's sort menu wins

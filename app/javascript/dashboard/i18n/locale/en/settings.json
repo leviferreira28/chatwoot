@@ -462,7 +462,8 @@
       "LIGHT_MODE": "Light mode"
     },
     "STANDARD_MESSAGES": "Standard messages",
-    "GO_HOME": "Go to Home"
+    "GO_HOME": "Go to Home",
+    "CLOSED_CONVERSATIONS": "Closed"
   },
   "DATA_IMPORTS": {
     "HEADER": "Data",

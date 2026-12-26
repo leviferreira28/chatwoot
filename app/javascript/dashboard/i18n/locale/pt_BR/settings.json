@@ -342,7 +342,7 @@
     "CURRENTLY_VIEWING_ACCOUNT": "Visualização atual:",
     "SWITCH": "Trocar",
     "INBOX_VIEW": "Notificações",
-    "CONVERSATIONS": "Conversas",
+    "CONVERSATIONS": "Atendimentos",
     "INBOX": "Notificações",
     "ALL_CONVERSATIONS": "Todas as conversas",
     "MENTIONED_CONVERSATIONS": "Menções",
@@ -462,7 +462,8 @@
       "LIGHT_MODE": "Modo claro"
     },
     "STANDARD_MESSAGES": "Mensagens padrão",
-    "GO_HOME": "Ir para o Início"
+    "GO_HOME": "Ir para o Início",
+    "CLOSED_CONVERSATIONS": "Encerrados"
   },
   "DATA_IMPORTS": {
     "HEADER": "Dados",

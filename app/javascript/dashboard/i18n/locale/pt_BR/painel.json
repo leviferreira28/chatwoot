@@ -187,7 +187,7 @@
       },
       "QUEUE_TABS": {
         "TITLE": "Abas de atendimento",
-        "DESCRIPTION": "Andamento são os seus atendimentos, Espera é o que aguarda um atendente, Automação está com o robô e Fechados são os resolvidos."
+        "DESCRIPTION": "Andamento são os seus atendimentos, Espera é o que aguarda um atendente, Automação está com o robô; os resolvidos ficam em Encerrados, no menu."
       },
       "NEW_BY_NUMBER": {
         "TITLE": "Nova conversa",
