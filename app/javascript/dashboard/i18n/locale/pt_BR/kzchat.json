@@ -1060,5 +1060,15 @@
       "RULES_HELP": "Regras que a IA deve considerar além das do sistema, uma por linha. Em conflito, as regras do sistema (escopo, contexto e falhas críticas) prevalecem.",
       "RULES_PLACEHOLDER": "Ex.: Na troca de plano, o atendente deve informar a fidelidade antes de concluir."
     }
+  },
+  "SIDEBAR_RAIL": {
+    "MAIN": "Início",
+    "SERVICE": "Atendimento",
+    "MANAGEMENT": "Gestão",
+    "MESSAGES": "Mensagens",
+    "AI": "IA",
+    "AUTOMATION": "Automação",
+    "ADMIN": "Admin.",
+    "SETUP": "Config."
   }
 }

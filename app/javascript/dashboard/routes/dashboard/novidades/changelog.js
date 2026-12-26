@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'LAYOUT_MENU_RAIL', area: 'SERVICE', date: '2026-12-26' },
   { key: 'LAYOUT_SERVICE_SCREEN', area: 'SERVICE', date: '2026-12-26' },
   { key: 'AI_ONE_QUESTION', area: 'SERVICE', date: '2026-12-26', kind: 'fix' },
   { key: 'AI_SUSPENDED_ORDER', area: 'SERVICE', date: '2026-12-26' },

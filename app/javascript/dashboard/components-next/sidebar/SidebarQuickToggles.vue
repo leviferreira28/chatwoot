@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n';
 import { LocalStorage } from 'shared/helpers/localStorage';
 import { LOCAL_STORAGE_KEYS } from 'dashboard/constants/localStorage';
 import { setColorTheme } from 'dashboard/helper/themeHelper';
+import { useUISettings } from 'dashboard/composables/useUISettings';
 import Icon from 'dashboard/components-next/icon/Icon.vue';
 import SoundModeMenu from './SoundModeMenu.vue';
 
@@ -14,6 +15,15 @@ defineProps({
 const { t } = useI18n();
 
 const isDark = ref(document.body.classList.contains('dark'));
+
+// Whether the menu's panel closes by itself when a conversation opens (on by default)
+const { uiSettings, updateUISettings } = useUISettings();
+const isAutoCollapse = computed(
+  () => uiSettings.value.sidebar_auto_collapse !== false
+);
+const toggleAutoCollapse = () => {
+  updateUISettings({ sidebar_auto_collapse: !isAutoCollapse.value });
+};
 
 const toggleTheme = () => {
   const theme = isDark.value ? 'light' : 'dark';
@@ -32,6 +42,16 @@ const buttons = computed(() => [
     active: false,
     action: toggleTheme,
   },
+  {
+    key: 'auto-collapse',
+    icon: 'i-lucide-panel-left-dashed',
+    label: isAutoCollapse.value
+      ? t('SIDEBAR.QUICK_TOGGLES.AUTO_COLLAPSE_ON')
+      : t('SIDEBAR.QUICK_TOGGLES.AUTO_COLLAPSE_OFF'),
+    active: isAutoCollapse.value,
+    activeClass: 'bg-n-brand/10 text-n-brand',
+    action: toggleAutoCollapse,
+  },
 ]);
 </script>
 
@@ -49,7 +69,7 @@ const buttons = computed(() => [
       :class="[
         isCollapsed ? 'w-10' : 'flex-1',
         button.active
-          ? 'bg-n-ruby-3 text-n-ruby-11'
+          ? button.activeClass || 'bg-n-ruby-3 text-n-ruby-11'
           : 'text-n-slate-11 hover:bg-n-alpha-2',
       ]"
       :aria-label="button.label"

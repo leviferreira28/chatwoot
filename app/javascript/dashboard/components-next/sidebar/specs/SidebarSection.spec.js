@@ -20,9 +20,15 @@ const groups = [
   },
 ];
 
-const mountSection = isOpen =>
+const mountSection = (isOpen, flat = false) =>
   mount(SidebarSection, {
-    props: { sectionKey: 'SERVICE', color: 'bg-n-blue-9', groups, isOpen },
+    props: {
+      sectionKey: 'SERVICE',
+      color: 'bg-n-blue-9',
+      groups,
+      isOpen,
+      flat,
+    },
     global: {
       mocks: { $t: key => key },
       stubs: { SidebarGroup: { template: '<li class="entry" />' } },
@@ -43,5 +49,12 @@ describe('SidebarSection', () => {
     await wrapper.find('button').trigger('click');
 
     expect(wrapper.emitted('toggle')).toHaveLength(1);
+  });
+
+  it('shows its entries without the folding title in the rail panel', () => {
+    const wrapper = mountSection(false, true);
+
+    expect(wrapper.find('button').exists()).toBe(false);
+    expect(wrapper.find('ul').attributes('style')).toBeUndefined();
   });
 });

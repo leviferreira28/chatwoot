@@ -152,7 +152,7 @@
     "LABEL": "Help",
     "QUEUES": {
       "TITLE": "Conversation list",
-      "TEXT": "Ongoing: your conversations.\nWaiting: the queue to pick from.\nAutomation: with the bot.\nResolved conversations are in Closed, in the menu. Supervisors can turn on See all to also see their colleagues\u0027 conversations.\nFavorites shows only starred conversations. To start a conversation by typing the number, use Start conversation at the top of the screen."
+      "TEXT": "Ongoing: your conversations.\nWaiting: the queue to pick from.\nAutomation: with the bot.\nResolved conversations are in Closed, in the menu. Supervisors can turn on See all to also see their colleagues' conversations.\nFavorites shows only starred conversations. To start a conversation by typing the number, use Start conversation at the top of the screen."
     },
     "HEADER": {
       "TITLE": "Conversation shortcuts",
@@ -1060,5 +1060,15 @@
       "RULES_HELP": "Rules the AI must follow besides the system's, one per line. When they conflict, the system's rules (scope, context and critical failures) win.",
       "RULES_PLACEHOLDER": "E.g.: When changing plans, the agent must tell the loyalty period before finishing."
     }
+  },
+  "SIDEBAR_RAIL": {
+    "MAIN": "Home",
+    "SERVICE": "Service",
+    "MANAGEMENT": "Management",
+    "MESSAGES": "Messages",
+    "AI": "AI",
+    "AUTOMATION": "Automation",
+    "ADMIN": "Admin",
+    "SETUP": "Setup"
   }
 }

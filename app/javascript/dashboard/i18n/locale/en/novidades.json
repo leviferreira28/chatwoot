@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "LAYOUT_MENU_RAIL": {
+        "TITLE": "Menu with an areas rail",
+        "TEXT": "The side menu now has an icon rail with the areas (Home, Service, Management, Messages, AI, Automation, Admin and Setup) and, beside it, a panel with only the chosen area's items. The panel closes by itself when you open a conversation (you can turn that off with the button next to dark mode); while it is closed, rest the mouse on an icon to see the items over the screen. A green dot on Service means a conversation is unread."
+      },
       "LAYOUT_SERVICE_SCREEN": {
         "TITLE": "New layout of the service screen",
         "TEXT": "The Conversations menu opens the list in one click and shows only what is used: Mentions (while one is unread), Folders (saved filters and My folders together), Closed and the filters by team, channel and label. The list's tabs are Ongoing, Waiting and Automation: Waiting stands out in amber while customers wait, Ongoing shows a green dot when a message is unread. Supervisors get the See all switch, off on every login, to also see their colleagues' conversations. The side panel now has Contact, HubSoft and Contracts: in HubSoft, the Customer, Finance, Support, Network and Lead tabs sit at the top, with the customer-identified sign. The AI menu is now called AI agents."

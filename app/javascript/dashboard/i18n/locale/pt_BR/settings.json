@@ -459,11 +459,14 @@
     "COPILOT": "Copilot",
     "QUICK_TOGGLES": {
       "DARK_MODE": "Modo escuro",
-      "LIGHT_MODE": "Modo claro"
+      "LIGHT_MODE": "Modo claro",
+      "AUTO_COLLAPSE_ON": "Recolher o menu ao abrir uma conversa: ligado",
+      "AUTO_COLLAPSE_OFF": "Recolher o menu ao abrir uma conversa: desligado"
     },
     "STANDARD_MESSAGES": "Mensagens padrão",
     "GO_HOME": "Ir para o Início",
-    "CLOSED_CONVERSATIONS": "Encerrados"
+    "CLOSED_CONVERSATIONS": "Encerrados",
+    "RAIL_LABEL": "Áreas do menu"
   },
   "DATA_IMPORTS": {
     "HEADER": "Dados",

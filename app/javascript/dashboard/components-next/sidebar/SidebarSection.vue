@@ -14,6 +14,8 @@ const props = defineProps({
   color: { type: String, required: true },
   groups: { type: Array, required: true },
   isOpen: { type: Boolean, default: false },
+  // In the rail's panel the area's items show without its folding title
+  flat: { type: Boolean, default: false },
 });
 
 const emit = defineEmits(['toggle']);
@@ -30,7 +32,7 @@ const visibleGroups = computed(() =>
     .filter(group => group.items.length)
 );
 
-const isExpanded = computed(() => props.isOpen);
+const isExpanded = computed(() => props.flat || props.isOpen);
 </script>
 
 <!-- eslint-disable-next-line vue/no-root-v-if -->
@@ -38,7 +40,7 @@ const isExpanded = computed(() => props.isOpen);
   <li v-if="visibleGroups.length" class="grid gap-1 min-w-0 list-none">
     <div v-if="isCollapsed" class="mx-auto my-1 w-8 h-px bg-n-weak" />
     <button
-      v-else
+      v-else-if="!flat"
       type="button"
       class="flex items-center gap-2 px-1.5 h-7 w-full min-w-0 rounded-md bg-n-alpha-1 hover:bg-n-alpha-2 text-n-slate-11 hover:text-n-slate-12"
       :aria-expanded="isExpanded"
