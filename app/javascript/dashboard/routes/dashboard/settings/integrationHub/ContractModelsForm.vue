@@ -20,7 +20,7 @@ const GROUPS = ['scm', 'combo', 'movel'];
 const SUGGESTED_FIXED = {
   '{{versao_contrato_scm}}': 'SCM-2024.12',
   '{{data_vigencia_contrato_scm}}': '06/12/2024',
-  '{{url_central_assinante}}': 'https://central.kznet.com.br',
+  '{{url_central_assinante}}': 'https://central.kznet.hubsoft.com.br',
   '{{sms_mensais_movel}}': '100',
   '{{valor_reposicao_chip}}': '15',
   '{{autoriza_mensagens_publicitarias}}': 'Sim',

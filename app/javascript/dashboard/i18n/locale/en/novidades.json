@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "CENTRAL_LINK": {
+        "TITLE": "Subscriber portal link",
+        "TEXT": "The suggested value for the subscriber portal link in contract models is now the correct HubSoft address."
+      },
       "HUBSOFT_PHONE_OUTDATED": {
         "TITLE": "Outdated contact warning",
         "TEXT": "When the customer is identified in HubSoft, KzChat compares the conversation's number with the registration's phones (with or without +55 and the ninth digit). If none matches, a yellow warning shows on the customer card and at the top of the conversation so the agent confirms the contact and updates HubSoft."

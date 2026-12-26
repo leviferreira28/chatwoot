@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "CENTRAL_LINK": {
+        "TITLE": "Link da Central do Assinante",
+        "TEXT": "O valor sugerido para o link da Central do Assinante nos modelos de contrato agora é o endereço correto do HubSoft."
+      },
       "HUBSOFT_PHONE_OUTDATED": {
         "TITLE": "Aviso de contato desatualizado",
         "TEXT": "Quando o cliente é identificado no HubSoft, o KzChat compara o número da conversa com os telefones do cadastro (com ou sem +55 e o nono dígito). Se nenhum bater, aparece um aviso amarelo no cartão do cliente e no topo da conversa para o atendente confirmar o contato e atualizar no HubSoft."
