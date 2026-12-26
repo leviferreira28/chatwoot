@@ -17,11 +17,14 @@ export const SIDEBAR_SECTIONS = [
       {
         items: [
           'Conversation',
-          'Inbox',
+          'Mentions',
+          'Closed',
+          'Internal Chat',
+          'Folders',
           'Appointments',
           'Contacts',
           'Companies',
-          'Internal Chat',
+          'Inbox',
           'Calls',
         ],
       },

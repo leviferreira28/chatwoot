@@ -18,6 +18,8 @@ const props = defineProps({
   activeOn: { type: Array, default: () => [] },
   children: { type: Array, default: undefined },
   getterKeys: { type: Object, default: () => ({}) },
+  // Folds open without going anywhere (Pastas): its entries are chosen one by one
+  expandOnly: { type: Boolean, default: false },
 });
 
 const {
@@ -204,6 +206,7 @@ const toggleTrigger = () => {
   if (!hasChildren.value && props.to) {
     router.push(props.to);
   } else if (
+    !props.expandOnly &&
     hasAccessibleChildren.value &&
     !isExpanded.value &&
     !hasActiveChild.value

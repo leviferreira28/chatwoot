@@ -159,6 +159,16 @@
     "TEAM_VIEW": "See all",
     "TEAM_VIEW_HINT": "Also shows your colleagues' conversations",
     "WAITING_OLDEST": "Oldest waiting for {minutes} min",
-    "WAITING_OLDEST_HOURS": "Oldest waiting for {hours} h {minutes} min"
+    "WAITING_OLDEST_HOURS": "Oldest waiting for {hours} h {minutes} min",
+    "SCOPE_FILTER": {
+      "BUTTON": "Filter",
+      "INBOXES": "Inboxes",
+      "TEAMS": "Teams",
+      "LABELS": "Labels",
+      "INBOX": "Inbox",
+      "TEAM": "Team",
+      "LABEL": "Label",
+      "CLEAR": "See every conversation"
+    }
   }
 }

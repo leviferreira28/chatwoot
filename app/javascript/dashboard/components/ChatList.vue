@@ -77,6 +77,7 @@ import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import { useConversationFolders } from 'dashboard/composables/useConversationFolders';
 import { useTeamView } from 'dashboard/composables/useTeamView';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
+import ConversationScopeFilter from './widgets/ConversationScopeFilter.vue';
 import {
   useConversationMarks,
   sortPinnedFirst,
@@ -1395,15 +1396,15 @@ watch(appliedFilters, () => resetBulkActions());
     <CloseConversationDialog ref="closeConversationDialog" />
     <HoldConversationDialog ref="holdConversationDialog" />
     <div
-      v-if="
-        canSeeTeamView && !isClosedView && !hasAppliedFiltersOrActiveFolders
-      "
+      v-if="!isClosedView && !hasAppliedFiltersOrActiveFolders"
       class="flex items-center justify-between gap-2 px-3 pb-1"
     >
-      <span class="text-label-small text-n-slate-11">
-        {{ $t('CHAT_LIST.TEAM_VIEW_HINT') }}
-      </span>
-      <label class="flex items-center gap-2 text-label-small text-n-slate-12">
+      <ConversationScopeFilter />
+      <label
+        v-if="canSeeTeamView"
+        :title="$t('CHAT_LIST.TEAM_VIEW_HINT')"
+        class="flex flex-shrink-0 items-center gap-2 text-label-small text-n-slate-12"
+      >
         {{ $t('CHAT_LIST.TEAM_VIEW') }}
         <Switch v-model="showTeamConversations" @change="onTeamViewChange" />
       </label>

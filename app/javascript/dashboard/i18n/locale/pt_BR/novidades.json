@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "LAYOUT_SERVICE_FLAT": {
+        "TITLE": "Atendimento sem submenus e Filtrar na lista",
+        "TEXT": "Na área Atendimento, o menu fica todo no mesmo nível: Atendimentos, Menções (quando houver), Encerrados, Chat interno, Pastas, Agendamentos, Contatos e o restante. Caixas, Times e Etiquetas saíram do menu e ficam no botão Filtrar, no topo da lista de conversas, com o número de não lidas de cada um; o filtro em uso aparece como um selo, e o × volta para todas as conversas."
+      },
       "RESOLVED_REPLY_READ_ONLY": {
         "TITLE": "Atendimento encerrado só para leitura",
         "TEXT": "Num atendimento encerrado, a caixa de resposta dá lugar a um aviso de somente leitura com o botão Reabrir: para responder, reabra o atendimento."

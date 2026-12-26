@@ -159,6 +159,16 @@
     "TEAM_VIEW": "Ver todos",
     "TEAM_VIEW_HINT": "Mostra também os atendimentos dos colegas",
     "WAITING_OLDEST": "Mais antigo em espera há {minutes} min",
-    "WAITING_OLDEST_HOURS": "Mais antigo em espera há {hours} h {minutes} min"
+    "WAITING_OLDEST_HOURS": "Mais antigo em espera há {hours} h {minutes} min",
+    "SCOPE_FILTER": {
+      "BUTTON": "Filtrar",
+      "INBOXES": "Caixas",
+      "TEAMS": "Times",
+      "LABELS": "Etiquetas",
+      "INBOX": "Caixa",
+      "TEAM": "Time",
+      "LABEL": "Etiqueta",
+      "CLEAR": "Ver todas as conversas"
+    }
   }
 }
