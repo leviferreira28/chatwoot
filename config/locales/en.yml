@@ -909,6 +909,7 @@ en:
       multiplos_cadastros: 'There is more than one customer record on this phone. List for the customer only each one''s name and CPF/CNPJ ending, numbered, and ask them to choose. Then use the chosen cliente_id (also in the technical context): for an invoice, listar_faturas_cliente(cliente_id); for anything else, selecionar_contrato(contrato_id) among that record''s contracts.'
       multiplos_contratos: The customer has more than one contract. Ask them to pick one from the list and run selecionar_contrato(contrato_id).
       contrato_unico: Registration and single contract found. Contract already selected. Go on with the service.
+      contrato_unico_sem_selecao: 'One record and one contract found. The contract was not selected: to handle that contract (5.1), run selecionar_contrato(contrato_id); for a new order (3.3), do not select it.'
     tools:
       obter_cliente_telefone:
         description: Identifies the customer in HubSoft by this conversation's WhatsApp number. First identification attempt; no parameters.

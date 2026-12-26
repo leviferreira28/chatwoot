@@ -59,6 +59,7 @@ class AgentConversationState < ApplicationRecord
     changes = changes.stringify_keys
     with_lock { update!(data: data.merge(changes)) }
     show_selected_service(changes['contrato_selecionado']) if changes['contrato_selecionado'].present?
+    show_selected_customer(changes['cliente_selecionado']) if changes['cliente_selecionado'].present?
   end
 
   def bump_counter!(name)
@@ -80,5 +81,18 @@ class AgentConversationState < ApplicationRecord
     return if conversation.custom_attributes&.dig(attribute).to_s == contract_id.to_s
 
     conversation.update!(custom_attributes: (conversation.custom_attributes || {}).merge(attribute => contract_id.to_i))
+  end
+
+  # The registration the AI identified, even with no contract chosen (a new order): its CPF/CNPJ
+  # becomes the conversation's, which the HubSoft panel searches when no service is saved
+  def show_selected_customer(customer_id)
+    customer = customers.find { |item| item['cliente_id'].to_s == customer_id.to_s }
+    document = customer&.dig('cpf_cnpj').to_s.gsub(/\D/, '')
+    return if conversation.nil? || document.blank?
+
+    attribute = Hubsoft::CustomerLookupService::DOCUMENT_ATTRIBUTES.first
+    return if conversation.custom_attributes&.dig(attribute).to_s == document
+
+    conversation.update!(custom_attributes: (conversation.custom_attributes || {}).merge(attribute => document))
   end
 end

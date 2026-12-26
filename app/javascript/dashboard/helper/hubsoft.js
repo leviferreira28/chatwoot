@@ -17,6 +17,9 @@ export const HUBSOFT_SECTIONS = Object.freeze({
 });
 // Conversation attribute with the HubSoft service (id_cliente_servico) in question
 export const SELECTED_SERVICE_ATTRIBUTE = 'hubsoft_servico_id';
+// The CPF/CNPJ of the registration the AI identified (even with no service chosen, as in a new
+// order): the conversation's lookup searches it when no service is saved
+export const DOCUMENT_ATTRIBUTE = 'cpf_cnpj';
 
 // "Rua A, 161 - Centro": services are told apart by their address; the plan name only
 // when HubSoft has no address for the service

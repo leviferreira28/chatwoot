@@ -9,6 +9,7 @@ import {
   HUBSOFT_SECTIONS,
   SEARCH_TYPES,
   SELECTED_SERVICE_ATTRIBUTE,
+  DOCUMENT_ATTRIBUTE,
   formatCurrency,
   phoneInRegistration,
   planSpeeds,
@@ -167,6 +168,24 @@ const searchManually = () => {
   if (!searchTerm.value.trim()) return;
   load({ busca: searchType.value, termo: searchTerm.value.trim() });
 };
+
+// The AI identified the registration by CPF (a new order has no service): open it, unless
+// the agent is looking at a search of their own
+watch(
+  () => [
+    props.conversationId,
+    conversation.value?.custom_attributes?.[DOCUMENT_ATTRIBUTE],
+  ],
+  ([id, document], [previousId, previousDocument]) => {
+    if (
+      id === previousId &&
+      document !== previousDocument &&
+      !searchTerm.value
+    ) {
+      load();
+    }
+  }
+);
 
 // The AI agent (or a colleague) chose a service: open its registration
 watch(savedServiceId, () => {

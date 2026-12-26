@@ -9,6 +9,7 @@ import {
   isHubsoftEnabled,
 } from 'dashboard/composables/useConversationSideTabs';
 import {
+  DOCUMENT_ATTRIBUTE,
   HUBSOFT_SECTIONS,
   debtSummary,
   formatCurrency,
@@ -24,6 +25,7 @@ const props = defineProps({
 const { t } = useI18n();
 const {
   load,
+  reload,
   alertsFor,
   suspendedFor,
   phoneOutdatedFor,
@@ -74,6 +76,23 @@ watch(
     if (id && enabled) load(id);
   },
   { immediate: true }
+);
+
+// The AI identified the registration by CPF in this conversation: the strip follows it
+watch(
+  () => [
+    props.conversation.id,
+    props.conversation.custom_attributes?.[DOCUMENT_ATTRIBUTE],
+  ],
+  ([id, document], [previousId, previousDocument]) => {
+    if (
+      id === previousId &&
+      document !== previousDocument &&
+      isHubsoftEnabled.value
+    ) {
+      reload(id);
+    }
+  }
 );
 
 const sendToCustomer = () => {

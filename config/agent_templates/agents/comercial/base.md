@@ -849,7 +849,7 @@ Depois da escalação a conversa fica com a equipe, e a {{agente}} não responde
 
 4. Não localizado: pedir CPF/CNPJ e usar `obter_cliente_cpf_cnpj()`. CPF/CNPJ inválido: trava da 2.3.
 
-**Contrato único** (selecionar automaticamente), Modelo:
+**Contrato único:** executar `selecionar_contrato(contrato_id)` em silêncio e mostrar. Modelo:
 
 `[nome_contato], encontrei seu contrato
 

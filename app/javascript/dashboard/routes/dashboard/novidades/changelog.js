@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'AI_CUSTOMER_PICKED', area: 'SERVICE', date: '2026-12-26' },
   { key: 'AI_REUSE_KEPT', area: 'SERVICE', date: '2026-12-26', kind: 'fix' },
   {
     key: 'HUBSOFT_STRIP_CHOICE',

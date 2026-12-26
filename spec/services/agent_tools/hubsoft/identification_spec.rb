@@ -45,6 +45,29 @@ RSpec.describe 'AgentTools HubSoft identification' do # rubocop:disable RSpec/De
     expect(client).to have_received(:get).with('cliente', hash_including(busca: 'telefone', termo_busca: '75992511474'))
   end
 
+  it "lets the sales agent select the only contract itself, and opens the CPF's record in the panel" do
+    context.agent_role = 'comercial'
+    allow(client).to receive(:get).and_return('clientes' => [customer([service(5327)])])
+
+    result = run('obter_cliente_cpf_cnpj', 'cpf_cnpj' => '529.982.247-25')
+
+    expect(result['message']).to eq(I18n.t('agent_tools.customer.contrato_unico_sem_selecao'))
+    expect(context.state.data['contrato_selecionado']).to be_nil
+    expect(context.state.data['cliente_selecionado']).to eq('7')
+    expect(conversation.reload.custom_attributes).to include('cpf_cnpj' => '52998224725')
+    expect(conversation.custom_attributes).not_to have_key('hubsoft_servico_id')
+  end
+
+  it 'does not mark a record found only by phone among several' do
+    other = customer([service(9)]).merge('id_cliente' => 8, 'cpf_cnpj' => '11144477735')
+    allow(client).to receive(:get).and_return('clientes' => [customer([service(1)]), other])
+
+    run('obter_cliente_telefone')
+
+    expect(context.state.data['cliente_selecionado']).to be_nil
+    expect(conversation.reload.custom_attributes).not_to have_key('cpf_cnpj')
+  end
+
   it 'asks the customer to choose among a few contracts and leaves cancelled ones out' do
     services = [service(1), service(2, 'suspenso_debito'), service(3, 'servico_cancelado')]
     allow(client).to receive(:get).and_return('clientes' => [customer(services)])

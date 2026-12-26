@@ -85,6 +85,14 @@ export function useHubsoftAlert() {
     requests.set(conversationId, request);
   };
 
+  // The conversation's registration changed (the AI identified one by CPF): ask again
+  const reload = conversationId => {
+    const { [conversationId]: _previous, ...others } =
+      customersByConversation.value;
+    customersByConversation.value = others;
+    load(conversationId);
+  };
+
   const alertsFor = conversation =>
     computed(() => {
       const id = conversation.value?.id;
@@ -141,6 +149,7 @@ export function useHubsoftAlert() {
 
   return {
     load,
+    reload,
     record,
     alertsFor,
     suspendedFor,

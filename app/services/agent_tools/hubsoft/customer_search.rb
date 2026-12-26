@@ -5,7 +5,10 @@
 # the equipment serial, kept only for the CPE restart. The registration data a new installation
 # reuses (RG, birth date, mother's name, e-mail) goes to the model only for one record found,
 # or after the customer typed the whole CPF/CNPJ: with several records on a phone, nobody's
-# data shows before the customer says which one is theirs.
+# data shows before the customer says which one is theirs. A record found by the whole CPF/CNPJ
+# is the conversation's customer (the HubSoft panel opens it); its only contract is selected at
+# once, except for the sales agent, who may be taking a new order and selects it only when the
+# subject is that contract.
 class AgentTools::Hubsoft::CustomerSearch
   # Services the agents handle; cancelled ones are left out
   ACTIVE_STATUSES = %w[servico_habilitado suspenso_parcialmente suspenso_debito suspenso_pedido_cliente aguardando_instalacao
@@ -22,7 +25,8 @@ class AgentTools::Hubsoft::CustomerSearch
 
   def perform
     customers = termos.flat_map { |termo| find(termo) }.uniq { |customer| customer['id_cliente'] }.map { |customer| present(customer) }
-    context.state.store!('clientes' => customers, 'contrato_selecionado' => nil, 'faturas' => [])
+    context.state.store!('clientes' => customers, 'contrato_selecionado' => nil, 'faturas' => [], 'cliente_selecionado' => nil)
+    context.state.store!('cliente_selecionado' => customers.first['cliente_id']) if busca == 'cpf_cnpj' && customers.one?
     answer(customers)
   end
 
@@ -41,6 +45,7 @@ class AgentTools::Hubsoft::CustomerSearch
     # The contract limit is per record: with several records, the customer chooses one first
     return result(false, text('multiplos_cadastros'), customers) if customers.size > 1
     return several_contracts(customers, contracts) if contracts.size > 1
+    return result(true, text('contrato_unico_sem_selecao'), customers) if context.agent_role == 'comercial'
 
     context.state.store!('contrato_selecionado' => contracts.first['contrato_id'])
     result(true, text('contrato_unico'), customers)

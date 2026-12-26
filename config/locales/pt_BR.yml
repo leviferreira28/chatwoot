@@ -1029,6 +1029,7 @@ pt_BR:
       multiplos_cadastros: 'Há mais de um cadastro neste telefone. Liste para o cliente só o nome e o final do CPF/CNPJ de cada um, numerados, e peça que escolha. Depois use o cliente_id do escolhido (ele também fica no contexto técnico): para fatura, listar_faturas_cliente(cliente_id); para outro assunto, selecionar_contrato(contrato_id) entre os contratos desse cadastro.'
       multiplos_contratos: Cliente possui mais de um contrato. Solicite que escolha um da lista e execute selecionar_contrato(contrato_id).
       contrato_unico: Cadastro e contrato único encontrados. Contrato já selecionado automaticamente. Prossiga com o atendimento.
+      contrato_unico_sem_selecao: 'Cadastro e contrato único encontrados. O contrato não foi selecionado: para tratar desse contrato (5.1), execute selecionar_contrato(contrato_id); numa contratação nova (3.3), não selecione.'
     tools:
       obter_cliente_telefone:
         description: Identifica o cliente no HubSoft pelo número de WhatsApp desta conversa. É a primeira tentativa de identificação; não precisa de parâmetros.

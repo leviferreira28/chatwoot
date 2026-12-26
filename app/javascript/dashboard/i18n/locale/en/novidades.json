@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_CUSTOMER_PICKED": {
+        "TITLE": "Registration identified by the AI shows in the panel",
+        "TEXT": "When the customer gives the AI their CPF, their registration is marked on the conversation and the HubSoft panel opens on it, even with no service chosen (as in a new order). For Júlia, the contract is no longer selected by itself when the registration has only one: she selects it only when that contract is the subject. Update sales agents from the template."
+      },
       "AI_REUSE_KEPT": {
         "TITLE": "AI no longer asks again for registration data",
         "TEXT": "The HubSoft registration data the AI reuses (ID, birth date, mother's name, e-mail) now stays with it in the following turns. Before, it only saw them in the message where it looked up the registration and asked again later in the collection."
