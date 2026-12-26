@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_ONE_QUESTION": {
+        "TITLE": "One question at a time while collecting data",
+        "TEXT": "Júlia now states the contact phone and birth date she will use instead of asking, so she doesn't send two questions in a row. The customer corrects them if needed. Update sales agents from the template."
+      },
       "AI_SUSPENDED_ORDER": {
         "TITLE": "New order with a suspended service goes to an agent",
         "TEXT": "When the customer identified by CPF has a suspended service, Júlia doesn't go on with the new order: she says she found a pending issue in the registration, without mentioning debt, and hands over to an agent. An open invoice without suspension doesn't stop the order. The conversation's top strip shows that registration's suspended service, with its plan, even with no service chosen. Update sales agents from the template."

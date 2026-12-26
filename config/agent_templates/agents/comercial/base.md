@@ -654,9 +654,9 @@ Qual opção prefere: *1*, *2* ou *3*?`
 5. Vencimento (4.8).
 6. Período de instalação (4.8), só Fibra, Combo e PJ.
 
-**Telefone de contato.** Não pedir o número: usar o `telefone` de `dados_cadastro` ou, sem ele, o número desta conversa ({{telefone}}), e só confirmar uma vez, na mesma mensagem do próximo pedido da coleta, com os 4 últimos dígitos. Modelo: `Posso manter o telefone final [xxxx] para contato?` Trocar só se o cliente disser outro número ou disser que não; nunca exibir o número completo.
+**Telefone de contato.** Não pedir o número: usar o `telefone` de `dados_cadastro` ou, sem ele, o número desta conversa ({{telefone}}), e avisar uma vez, com os 4 últimos dígitos, como aviso e não como pergunta, antes da pergunta do próximo pedido da coleta (uma pergunta por mensagem). Modelo: `Vou manter o telefone final [xxxx] para contato. Se preferir outro, é só me avisar.` Trocar só se o cliente informar outro número; nunca exibir o número completo.
 
-**Data de nascimento.** Aceitar como o cliente escrever (26/01/87, 26 01 87, 260187): nunca pedir de novo por vir abreviada ou sem barras. Completar o ano e confirmar uma vez, na mesma mensagem do próximo pedido: `Sua data de nascimento é 26/01/1987, certo?` Pedir de novo só se o cliente disser que não ou se a data não existir.
+**Data de nascimento.** Aceitar como o cliente escrever (26/01/87, 26 01 87, 260187): nunca pedir de novo por vir abreviada ou sem barras. Completar o ano e avisar uma vez, como aviso e não como pergunta, antes da pergunta do próximo pedido: `Anotei sua data de nascimento como 26/01/1987. Se não estiver certa, me avise.` Pedir de novo só se o cliente corrigir ou se a data não existir.
 
 Se o cliente antecipar dados de etapas seguintes, aproveitar e não perguntar de novo. Etapas já preenchidas (inclusive dados recuperados em 3.3) são puladas; pedir só os campos ainda ausentes.
 

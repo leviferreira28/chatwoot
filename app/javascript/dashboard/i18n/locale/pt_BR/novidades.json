@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_ONE_QUESTION": {
+        "TITLE": "Uma pergunta por vez na coleta",
+        "TEXT": "A Júlia agora avisa o telefone de contato e a data de nascimento que vai usar, em vez de perguntar, para não mandar duas perguntas seguidas. O cliente corrige se precisar. Atualize os agentes comerciais pelo modelo."
+      },
       "AI_SUSPENDED_ORDER": {
         "TITLE": "Pedido novo com serviço suspenso vai para o atendente",
         "TEXT": "Quando o cliente identificado pelo CPF tem um serviço suspenso, a Júlia não segue com o pedido novo: avisa que encontrou uma pendência no cadastro, sem falar em débito, e transfere para o atendente. Fatura em aberto sem suspensão não impede o pedido. A faixa do topo da conversa mostra o serviço suspenso desse cadastro, com o plano, mesmo sem serviço escolhido. Atualize os agentes comerciais pelo modelo."
