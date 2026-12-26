@@ -68,11 +68,18 @@ class Hubsoft::Client
     raise Error, error_text(body).presence || I18n.t('hubsoft.errors.http', code: response.code)
   end
 
-  # HubSoft's message with the fields it points out ({ "errors": { "campo": ["motivo"] } })
+  # HubSoft's message with the fields it points out, under whatever key it uses for them
+  # ({ "errors": { "campo": ["motivo"] } }, "erros", "validacao"...)
   def error_text(body)
     message = body['msg'].presence || body['message'].to_s
-    fields = body['errors'].is_a?(Hash) ? body['errors'].map { |field, reasons| "#{field}: #{Array(reasons).join(', ')}" } : Array(body['errors'])
-    [message, fields.join('; ').presence].compact_blank.join(' → ').truncate(400)
+    details = body.except('status', 'msg', 'message').values.select { |value| value.is_a?(Hash) || value.is_a?(Array) }
+    [message, details.flat_map { |detail| reasons_of(detail) }.join('; ').presence].compact_blank.join(' → ').truncate(400)
+  end
+
+  def reasons_of(detail)
+    return detail.map { |item| item.is_a?(String) ? item : item.to_json } if detail.is_a?(Array)
+
+    detail.map { |field, reasons| "#{field}: #{Array(reasons).join(', ')}" }
   end
 
   # Some routes (the CPE restart) answer with a body that is not JSON

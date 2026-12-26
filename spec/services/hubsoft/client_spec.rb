@@ -53,4 +53,12 @@ describe Hubsoft::Client do
     expect { client.post('prospecto', {}) }
       .to raise_error(Hubsoft::Client::Rejected, 'Dados inválidos → data_nascimento: não é uma data válida')
   end
+
+  it 'keeps the fields HubSoft points out with a 200 error, whatever the key' do
+    body = { status: 'error', msg: 'Os dados fornecidos não são válidos.', erros: { cep: ['inválido'] } }
+    stub_request(:post, %r{/api/v1/integracao/prospecto}).to_return(status: 200, body: body.to_json, headers: json)
+
+    expect { client.post('prospecto', {}) }
+      .to raise_error(Hubsoft::Client::EmptyResult, 'Os dados fornecidos não são válidos. → cep: inválido')
+  end
 end

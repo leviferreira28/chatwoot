@@ -21,7 +21,7 @@
       },
       "PROSPECT_NUMBERS": {
         "TITLE": "Pré-cadastro com valores no formato do HubSoft",
-        "TEXT": "O pré-cadastro passa a enviar o valor do plano, o código do plano e o número da casa como números, do jeito que o HubSoft exige: \"R$ 144,99\" vai como 144.99, e endereço sem número vai como 0, com \"Endereço sem número\" na observação."
+        "TEXT": "O pré-cadastro passa a enviar o valor do plano, o código do plano e o número da casa como números, do jeito que o HubSoft exige: \"R$ 144,99\" vai como 144.99, e endereço sem número vai como 0, com \"Endereço sem número\" na observação. A data de nascimento vai como aaaa-mm-dd, e quando o HubSoft recusar, a mensagem traz os campos que ele apontar."
       },
       "AI_TEMPLATE_MERGE": {
         "TITLE": "Atualizar agente pelo modelo, seção por seção",

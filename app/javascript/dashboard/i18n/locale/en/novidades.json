@@ -21,7 +21,7 @@
       },
       "PROSPECT_NUMBERS": {
         "TITLE": "Prospect with values in HubSoft's format",
-        "TEXT": "The prospect registration now sends the plan value, the plan code and the house number as numbers, as HubSoft requires: \"R$ 144,99\" goes as 144.99, and an address without number goes as 0 with a note."
+        "TEXT": "The prospect registration now sends the plan value, the plan code and the house number as numbers, as HubSoft requires: \"R$ 144,99\" goes as 144.99, and an address without number goes as 0 with a note. The birth date goes as yyyy-mm-dd, and when HubSoft refuses, the message brings the fields it points out."
       },
       "AI_TEMPLATE_MERGE": {
         "TITLE": "Update an agent from its template, section by section",

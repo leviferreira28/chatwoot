@@ -68,9 +68,11 @@ RSpec.describe 'AgentTools HubSoft viability and prospect' do # rubocop:disable 
     context.state.store!('endereco_instalacao' => { 'logradouro' => 'Rua A', 'numero' => 'SN', 'bairro' => 'Centro', 'cep' => '48700000' })
     allow(client).to receive(:post).and_return('status' => 'success')
 
-    run('cadastro_prospect', prospect.merge('plano_valor' => 'R$ 1.144,99', 'plano_id' => 'ID 171', 'tipo_cadastro' => 'fibra'))
+    run('cadastro_prospect', prospect.merge('plano_valor' => 'R$ 1.144,99', 'plano_id' => 'ID 171', 'tipo_cadastro' => 'fibra',
+                                            'data_nascimento' => '26/01/1987'))
 
-    expected = { 'numero' => '0', 'servico' => { 'id_servico' => '171', 'valor' => '1144.99' }, 'observacao' => 'manhã | Endereço sem número' }
+    expected = { 'numero' => '0', 'servico' => { 'id_servico' => '171', 'valor' => '1144.99' }, 'observacao' => 'manhã | Endereço sem número',
+                 'data_nascimento' => '1987-01-26' }
     expect(client).to have_received(:post).with('prospecto', hash_including(expected))
   end
 
