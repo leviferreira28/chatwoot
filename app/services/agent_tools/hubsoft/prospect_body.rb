@@ -1,15 +1,19 @@
 # The body of HubSoft's prospect registration, built from what the agent collected: the
 # agent sends the customer's data and the conditions, this class sets the account's CRM
 # origin, turns the due day into HubSoft's id and writes the note for the kind of sale.
+# HubSoft takes the plan, the value, the CEP and the house number as numbers: "R$ 144,99"
+# goes as 144.99, and an address without number ("SN") goes as 0 with the note saying so.
 class AgentTools::Hubsoft::ProspectBody
   NOT_INFORMED = 'Não informado'.freeze
+  WITHOUT_NUMBER = 'Endereço sem número'.freeze
 
   pattr_initialize :data, :setting
 
   def perform
     customer.merge(personal).merge(address).merge(
-      'servico' => { 'id_servico' => data['plano_id'].to_s, 'valor' => data['plano_valor'].to_s },
-      'id_crm' => setting.crm_id, 'id_vencimento' => setting.due_day_ids[data['dia_vencimento'].to_i].to_s, 'observacao' => note
+      'servico' => { 'id_servico' => data['plano_id'].to_s.gsub(/\D/, ''), 'valor' => price },
+      'id_crm' => setting.crm_id, 'id_vencimento' => setting.due_day_ids[data['dia_vencimento'].to_i].to_s,
+      'observacao' => [note, (WITHOUT_NUMBER if house_number == '0')].compact_blank.join(' | ')
     )
   end
 
@@ -29,8 +33,19 @@ class AgentTools::Hubsoft::ProspectBody
   end
 
   def address
-    { 'cep' => data['cep'].to_s.gsub(/\D/, ''), 'endereco' => data['logradouro'], 'numero' => data['numero'], 'bairro' => data['bairro'],
+    { 'cep' => data['cep'].to_s.gsub(/\D/, ''), 'endereco' => data['logradouro'], 'numero' => house_number, 'bairro' => data['bairro'],
       'referencia' => data['referencia'].presence || NOT_INFORMED }
+  end
+
+  def house_number
+    data['numero'].to_s[/\d+/] || '0'
+  end
+
+  # "144.99", "144,99", "R$ 1.144,99" => "144.99" / "1144.99"
+  def price
+    text = data['plano_valor'].to_s.gsub(/[^\d.,]/, '')
+    text = text.delete('.').tr(',', '.') if text.include?(',')
+    format('%.2f', text.to_f)
   end
 
   def note

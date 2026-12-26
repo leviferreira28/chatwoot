@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "PROSPECT_NUMBERS": {
+        "TITLE": "Pré-cadastro com valores no formato do HubSoft",
+        "TEXT": "O pré-cadastro passa a enviar o valor do plano, o código do plano e o número da casa como números, do jeito que o HubSoft exige: \"R$ 144,99\" vai como 144.99, e endereço sem número vai como 0, com \"Endereço sem número\" na observação."
+      },
       "AI_TEMPLATE_MERGE": {
         "TITLE": "Atualizar agente pelo modelo, seção por seção",
         "TEXT": "Agentes feitos antes dos modelos ganharam o botão Vincular a um modelo, e o cartão do agente avisa quando o modelo tem atualização. Ao atualizar, o KzChat compara cada seção do prompt e da base: o que só o sistema mudou entra sozinho, o que é da sua empresa fica, e onde os dois mudaram você escolhe entre manter a sua ou usar a do modelo. Nada é salvo antes de clicar em Salvar."

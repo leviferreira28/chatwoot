@@ -64,6 +64,25 @@ RSpec.describe 'AgentTools HubSoft viability and prospect' do # rubocop:disable 
     expect(account.agent_tool_runs.order(:id).first.input.to_json).not_to include('Maria', '529')
   end
 
+  it 'sends the plan value, the plan and the house number as HubSoft numbers' do
+    context.state.store!('endereco_instalacao' => { 'logradouro' => 'Rua A', 'numero' => 'SN', 'bairro' => 'Centro', 'cep' => '48700000' })
+    allow(client).to receive(:post).and_return('status' => 'success')
+
+    run('cadastro_prospect', prospect.merge('plano_valor' => 'R$ 1.144,99', 'plano_id' => 'ID 171', 'tipo_cadastro' => 'fibra'))
+
+    expected = { 'numero' => '0', 'servico' => { 'id_servico' => '171', 'valor' => '1144.99' }, 'observacao' => 'manhã | Endereço sem número' }
+    expect(client).to have_received(:post).with('prospecto', hash_including(expected))
+  end
+
+  it 'lets the agent fix the data after HubSoft refuses it' do
+    context.state.store!('endereco_instalacao' => { 'logradouro' => 'Rua A', 'numero' => '10', 'bairro' => 'Centro', 'cep' => '48700000' })
+    allow(client).to receive(:post).and_raise(Hubsoft::Client::Rejected, 'Dados inválidos → data_nascimento: não é uma data válida')
+
+    expect(run('cadastro_prospect', prospect)['message']).to include('data_nascimento: não é uma data válida')
+    expect(run('cadastro_prospect', prospect)['message']).not_to eq(I18n.t('agent_tools.tools.cadastro_prospect.incerto'))
+    expect(client).to have_received(:post).twice
+  end
+
   it 'refuses a due day the account has no id for, and blocks new attempts after an unclear answer' do
     context.state.store!('endereco_instalacao' => { 'logradouro' => 'Rua A', 'numero' => '10', 'bairro' => 'Centro', 'cep' => '48700000' })
     allow(client).to receive(:post).and_raise(Hubsoft::Client::Error, 'timeout')

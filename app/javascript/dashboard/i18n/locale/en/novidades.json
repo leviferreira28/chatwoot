@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "PROSPECT_NUMBERS": {
+        "TITLE": "Prospect with values in HubSoft's format",
+        "TEXT": "The prospect registration now sends the plan value, the plan code and the house number as numbers, as HubSoft requires: \"R$ 144,99\" goes as 144.99, and an address without number goes as 0 with a note."
+      },
       "AI_TEMPLATE_MERGE": {
         "TITLE": "Update an agent from its template, section by section",
         "TEXT": "Agents made before templates have a Link to a template button, and the agent card tells when its template has an update. When updating, KzChat compares each section of the prompt and the base: what only the system changed comes in, what is your company's stays, and where both changed you choose. Nothing is saved until you click Save."
