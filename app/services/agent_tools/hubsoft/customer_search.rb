@@ -89,11 +89,11 @@ class AgentTools::Hubsoft::CustomerSearch
   # has letters (SSP-BA); a date or a number there is not an issuer and is left out.
   def registration(customer)
     issuer = customer['rg_emissao'].to_s.strip
-    { 'rg' => customer['rg'], 'rg_emissor' => issuer.match?(/[[:alpha:]]/) ? issuer : nil,
-      'data_nascimento' => birth_date(customer['data_nascimento']), 'nome_mae' => customer['nome_mae'],
-      'email' => customer['email_principal'],
-      'telefone' => customer['telefone_primario'].to_s.gsub(/\D/, '') }.transform_values { |value| value.to_s.strip.presence }.compact
-         .then { |data| data.empty? ? data : data.merge('uso' => REUSE_NOTE) }
+    data = { 'rg' => customer['rg'], 'rg_emissor' => issuer.match?(/[[:alpha:]]/) ? issuer : nil,
+             'data_nascimento' => birth_date(customer['data_nascimento']), 'nome_mae' => customer['nome_mae'],
+             'email' => customer['email_principal'],
+             'telefone' => customer['telefone_primario'].to_s.gsub(/\D/, '') }.transform_values { |value| value.to_s.strip.presence }.compact
+    data.empty? ? data : data.merge('uso' => REUSE_NOTE)
   end
 
   def birth_date(value)

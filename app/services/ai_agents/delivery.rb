@@ -63,8 +63,8 @@ class AiAgents::Delivery
     state.store!(AgentTools::Kzchat::PedirLocalizacao::STATE_KEY => nil)
     return unless @parts.any? && @conversation.inbox.channel.is_a?(Channel::Whatsapp)
 
-    @parts << @parts.last.slice('agent_id', 'agent_name', 'agent_avatar')
-                     .merge('text' => I18n.t('ai_agents.location_button_text'), 'location_request' => true)
+    last_sender = @parts.last.slice('agent_id', 'agent_name', 'agent_avatar')
+    @parts << last_sender.merge('text' => I18n.t('ai_agents.location_button_text'), 'location_request' => true)
   end
 
   # Who the balloon shows as its sender in the conversation (name and photo)

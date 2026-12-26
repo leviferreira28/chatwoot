@@ -34,10 +34,14 @@ class NotificationBuilder
       notification_type: notification_type,
       account: account,
       primary_actor: primary_actor,
-      # secondary_actor is secondary_actor if present, else current_user
-      secondary_actor: secondary_actor || current_user,
+      secondary_actor: notification_secondary_actor,
       meta: meta || {}
     )
+  end
+
+  # secondary_actor is secondary_actor if present, else current_user
+  def notification_secondary_actor
+    secondary_actor || current_user
   end
 
   def user_can_access_conversation?
