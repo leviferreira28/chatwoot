@@ -71,7 +71,7 @@ class AgentTools::Hubsoft::CadastroProspect < AgentTools::Base
     state.store!('prospecto_cadastrado' => true, 'prospecto' => data)
     sender.activity(text('atividade', agent: context.agent_name, name: data['nome_cliente']))
     success(text('cadastrado'))
-  rescue Hubsoft::Client::EmptyResult => e
+  rescue Hubsoft::Client::EmptyResult, Hubsoft::Client::Rejected => e
     refuse!(text('recusado', error: e.message))
   rescue Hubsoft::Client::Error => e
     state.store!('prospecto_incerto' => true)

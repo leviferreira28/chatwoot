@@ -28,6 +28,14 @@ RSpec.describe AiAgents::ReplyFormatter do
       .to eq(["Planos\nVeja em site: https://kznet.com.br/planos."])
   end
 
+  it 'gives each line of an italic sentence pair its own markers, as WhatsApp needs' do
+    text = 'Qual período você prefere: _manhã_ ou _tarde_?' \
+           "\n\n_A previsão é de até 48h após a confirmação. O agendamento será confirmado pela equipe._"
+
+    expect(parts_of(text).last).to end_with("_A previsão é de até 48h após a confirmação._\n_O agendamento será confirmado pela equipe._")
+    expect(parts_of(text).last).to include('_manhã_ ou _tarde_')
+  end
+
   it 'sends a PIX code alone in its balloon' do
     pix = '00020126580014br.gov.bcb.pix0136123e4567e89b12d3a456426614174000'
 

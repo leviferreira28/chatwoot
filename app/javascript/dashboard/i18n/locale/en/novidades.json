@@ -15,6 +15,14 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_ITALIC_LINES": {
+        "TITLE": "AI italics without underscores on WhatsApp",
+        "TEXT": "When the AI put two sentences in italics and the system split them into lines, WhatsApp showed the underscores instead of italics. Now each line gets its own italics (bold and strike too)."
+      },
+      "HUBSOFT_ERROR_FIELDS": {
+        "TITLE": "HubSoft errors name the field",
+        "TEXT": "When HubSoft refuses a registration, the tool now shows the fields it pointed out (e.g. invalid birth date). A validation refusal no longer locks the registration as an uncertain answer: the AI fixes the data and tries again."
+      },
       "AUDIT_SETTINGS_OPEN": {
         "TITLE": "Audit settings open again",
         "TEXT": "In Reports › Audit, the Configure button did not open the window because of an e-mail example text. Fixed."

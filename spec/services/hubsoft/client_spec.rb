@@ -45,4 +45,12 @@ describe Hubsoft::Client do
 
     expect { client.get('cliente', busca: 'telefone', termo_busca: '1') }.to raise_error(Hubsoft::Client::EmptyResult)
   end
+
+  it 'refuses a 422 with the fields HubSoft points out' do
+    body = { message: 'Dados inválidos', errors: { data_nascimento: ['não é uma data válida'] } }
+    stub_request(:post, %r{/api/v1/integracao/prospecto}).to_return(status: 422, body: body.to_json, headers: json)
+
+    expect { client.post('prospecto', {}) }
+      .to raise_error(Hubsoft::Client::Rejected, 'Dados inválidos → data_nascimento: não é uma data válida')
+  end
 end

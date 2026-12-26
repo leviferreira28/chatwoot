@@ -12,6 +12,13 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'AI_ITALIC_LINES', area: 'SERVICE', date: '2026-12-25', kind: 'fix' },
+  {
+    key: 'HUBSOFT_ERROR_FIELDS',
+    area: 'SERVICE',
+    date: '2026-12-25',
+    kind: 'fix',
+  },
   {
     key: 'AUDIT_SETTINGS_OPEN',
     area: 'SERVICE',

@@ -15,6 +15,14 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_ITALIC_LINES": {
+        "TITLE": "Itálico da IA sem tracinhos no WhatsApp",
+        "TEXT": "Quando a IA deixava duas frases em itálico e o sistema as separava em linhas, o WhatsApp mostrava os tracinhos (_) em vez do itálico. Agora cada linha leva o próprio itálico (vale também para negrito e tachado)."
+      },
+      "HUBSOFT_ERROR_FIELDS": {
+        "TITLE": "Erros do HubSoft dizem qual campo",
+        "TEXT": "Quando o HubSoft recusa um cadastro, a ferramenta passa a mostrar quais campos ele apontou (ex.: data de nascimento inválida). Uma recusa por validação não trava mais o cadastro como resposta incerta: a IA corrige o dado e tenta de novo."
+      },
       "AUDIT_SETTINGS_OPEN": {
         "TITLE": "Configurar auditoria volta a abrir",
         "TEXT": "Em Relatórios › Auditoria, o botão Configurar não abria a janela por causa de um texto de exemplo do e-mail. Corrigido."

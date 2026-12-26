@@ -18,6 +18,9 @@ class AiAgents::ReplyFormatter
   TITLE = /\A(?:#{EMOJI}[ \t]*[^\n]{2,40}|\*[^\n*]{2,40}\*:?|[^\n:]{2,40}:\*?)[ \t]*\z/
   UPPERCASE = /[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/
   # Words a period doesn't end a sentence after (Sr. Silva, Av. Brasil, Apto. 2)
+  # An italic, bold or strike span that crosses a line break, which WhatsApp shows with the
+  # markers as plain text: each line gets its own markers
+  MULTILINE_STYLE = /(^|[\s(])([_*~])(?!\s)([^_*~]*\n[^_*~]*?)(?<!\s)\2(?=$|[\s.,!?;:)])/
   ABBREVIATIONS = %w[Sr Sra Srta Dr Dra Prof Profa Eng Av Tv Trav Al Rod Est Pç Pça Qd Lt Bl Ap Apto Cj Jd Vl Pq Lj Ed Cond Km Nº
                      Ref Obs Tel Cel Ltda Cia].freeze
 
@@ -32,7 +35,7 @@ class AiAgents::ReplyFormatter
   end
 
   def perform
-    message = AiAgents::ReplyFormatter::Breaks.new(clean_markdown(@text)).perform
+    message = per_line_styles(AiAgents::ReplyFormatter::Breaks.new(clean_markdown(@text)).perform)
     return Result.new([], false) if message.blank?
 
     parts = group(glue_titles(blocks_of(message)))
@@ -50,6 +53,13 @@ class AiAgents::ReplyFormatter
         .gsub(%r{\*?(https?://[^\s)*]+)\*?}, '\1')
         .gsub(/\#{1,6}\s*/, '')
         .gsub('**', '*')
+  end
+
+  def per_line_styles(text)
+    text.gsub(MULTILINE_STYLE) do
+      lead, mark, content = Regexp.last_match.captures
+      lead + content.split("\n").map { |line| line.strip.empty? ? line : "#{mark}#{line.strip}#{mark}" }.join("\n")
+    end
   end
 
   def link_text(label, url)

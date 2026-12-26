@@ -5,6 +5,8 @@ class Hubsoft::Client
   class Error < StandardError; end
   # HubSoft answers 200 with status "error" when a search finds nothing
   class EmptyResult < Error; end
+  # 422: HubSoft validated the data and refused it, so nothing was saved
+  class Rejected < Error; end
 
   TIMEOUT_SECONDS = 15
   INVOICE_LIMIT = 12
@@ -60,9 +62,17 @@ class Hubsoft::Client
   def parse(response)
     body = parsed_body(response)
     return body if response.success? && body['status'] != 'error'
-    raise EmptyResult, body['msg'].presence || body['message'].to_s if response.success?
+    raise EmptyResult, error_text(body) if response.success?
+    raise Rejected, error_text(body).presence || I18n.t('hubsoft.errors.http', code: response.code) if response.code == 422
 
-    raise Error, body['msg'].presence || body['message'].presence || I18n.t('hubsoft.errors.http', code: response.code)
+    raise Error, error_text(body).presence || I18n.t('hubsoft.errors.http', code: response.code)
+  end
+
+  # HubSoft's message with the fields it points out ({ "errors": { "campo": ["motivo"] } })
+  def error_text(body)
+    message = body['msg'].presence || body['message'].to_s
+    fields = body['errors'].is_a?(Hash) ? body['errors'].map { |field, reasons| "#{field}: #{Array(reasons).join(', ')}" } : Array(body['errors'])
+    [message, fields.join('; ').presence].compact_blank.join(' → ').truncate(400)
   end
 
   # Some routes (the CPE restart) answer with a body that is not JSON
