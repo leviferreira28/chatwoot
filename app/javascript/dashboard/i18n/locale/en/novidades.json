@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_CONFIRM_PHONE": {
+        "TITLE": "AI confirms the phone instead of asking",
+        "TEXT": "In a new registration, the AI no longer asks for the phone: it uses the one of the customer found in HubSoft (or the conversation's number) and only confirms the last digits, e.g. \"Can I keep the phone ending in 1234 for contact?\". Applies when updating the agent from the Commercial template."
+      },
       "AI_ITALIC_LINES": {
         "TITLE": "AI italics without underscores on WhatsApp",
         "TEXT": "When the AI put two sentences in italics and the system split them into lines, WhatsApp showed the underscores instead of italics. Now each line gets its own italics (bold and strike too)."

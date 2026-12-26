@@ -88,7 +88,8 @@ class AgentTools::Hubsoft::CustomerSearch
     issuer = customer['rg_emissao'].to_s.strip
     { 'rg' => customer['rg'], 'rg_emissor' => issuer.match?(/[[:alpha:]]/) ? issuer : nil,
       'data_nascimento' => birth_date(customer['data_nascimento']), 'nome_mae' => customer['nome_mae'],
-      'email' => customer['email_principal'] }.transform_values { |value| value.to_s.strip.presence }.compact
+      'email' => customer['email_principal'],
+      'telefone' => customer['telefone_primario'].to_s.gsub(/\D/, '') }.transform_values { |value| value.to_s.strip.presence }.compact
   end
 
   def birth_date(value)

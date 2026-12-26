@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_CONFIRM_PHONE": {
+        "TITLE": "IA confirma o telefone em vez de pedir",
+        "TEXT": "No novo cadastro, a IA não pede mais o telefone: usa o do cadastro encontrado no HubSoft (ou, sem ele, o número da conversa) e só confirma com o final do número, ex.: \"Posso manter o telefone final 1234 para contato?\". Vale ao atualizar o agente pelo modelo Comercial."
+      },
       "AI_ITALIC_LINES": {
         "TITLE": "Itálico da IA sem tracinhos no WhatsApp",
         "TEXT": "Quando a IA deixava duas frases em itálico e o sistema as separava em linhas, o WhatsApp mostrava os tracinhos (_) em vez do itálico. Agora cada linha leva o próprio itálico (vale também para negrito e tachado)."

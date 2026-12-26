@@ -68,7 +68,7 @@ RSpec.describe 'AgentTools HubSoft identification' do # rubocop:disable RSpec/De
 
   it 'gives the registration data a new installation reuses only for one record or after the whole CPF' do
     personal = { 'rg' => '1234567', 'rg_emissao' => 'SSP-BA', 'data_nascimento' => '1987-01-26', 'nome_mae' => 'Joana',
-                 'email_principal' => 'maria@kznet.com.br' }
+                 'email_principal' => 'maria@kznet.com.br', 'telefone_primario' => '(75) 99999-1234' }
     other = customer([service(9)]).merge('id_cliente' => 8, 'cpf_cnpj' => '11144477735')
     allow(client).to receive(:get).and_return('clientes' => [customer([service(1)]).merge(personal), other])
 
@@ -76,7 +76,7 @@ RSpec.describe 'AgentTools HubSoft identification' do # rubocop:disable RSpec/De
     result = run('obter_cliente_cpf_cnpj', 'cpf_cnpj' => '52998224725')
 
     expected = { 'rg' => '1234567', 'rg_emissor' => 'SSP-BA', 'data_nascimento' => '26/01/1987', 'nome_mae' => 'Joana',
-                 'email' => 'maria@kznet.com.br' }
+                 'email' => 'maria@kznet.com.br', 'telefone' => '75999991234' }
     expect(result.dig('data', 'clientes', 0, 'dados_cadastro')).to eq(expected)
   end
 
