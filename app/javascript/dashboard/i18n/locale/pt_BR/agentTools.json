@@ -55,9 +55,6 @@
       "NONE": "nenhum"
     },
     "LOG": {
-      "TITLE": "Últimas execuções",
-      "EMPTY": "Nenhuma execução ainda.",
-      "REFRESH": "Atualizar",
       "SIMULATED": "teste",
       "CONVERSATION": "Conversa #{id}",
       "STATUS": {
@@ -81,7 +78,7 @@
     "VIEWS": {
       "tools": "Ferramentas",
       "test": "Testar",
-      "log": "Registro"
+      "log": "Execuções"
     },
     "TEST_TOOL": "Testar",
     "SECTION_RULES": "Regras deste grupo",
@@ -109,6 +106,30 @@
       },
       "WHERE_ZAPSIGN": "O modelo e os valores fixos de cada tipo de termo ficam em Configuração › Integração › ZapSign.",
       "WHERE_KZSIGN": "Em Configuração › Integração › KzSign, marque em cada modelo \"Usar na IA para\" (Internet, Combo ou Móvel); os valores fixos são os do próprio modelo."
+    },
+    "RUNS": {
+      "TITLE": "Execuções ({count})",
+      "EMPTY": "Nenhuma execução com esses filtros.",
+      "ERROR": "Não foi possível carregar as execuções.",
+      "PERIODS": {
+        "TODAY": "Hoje",
+        "7": "7 dias",
+        "30": "30 dias"
+      },
+      "ALL_INTEGRATIONS": "Todas as integrações",
+      "ALL_TOOLS": "Todas as ferramentas",
+      "ALL_STATUSES": "Todas as situações",
+      "ALL_AGENTS": "Todos os agentes",
+      "SEARCH": "Nº do atendimento ou protocolo",
+      "SUMMARY": "{total} execuções · {failures} com falha",
+      "GROUPS": "Falhas agrupadas",
+      "TIMES": "{count}×",
+      "LAST_AT": "Última vez: {when}",
+      "DURATION": "{ms} ms",
+      "OPEN_CONVERSATION": "Abrir conversa #{id}",
+      "PROTOCOL": "Protocolo {protocol}",
+      "INPUT": "Campos enviados (dados do cliente ocultos)",
+      "PAGE": "Página {page} de {pages}"
     }
   }
 }

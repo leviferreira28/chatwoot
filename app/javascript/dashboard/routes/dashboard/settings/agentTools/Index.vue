@@ -10,13 +10,13 @@ import TabBar from 'dashboard/components-next/tabbar/TabBar.vue';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import ToolRulesForm from './ToolRulesForm.vue';
 import ToolTestBench from './ToolTestBench.vue';
-import ToolRunsLog from './ToolRunsLog.vue';
+import ToolRunsReport from './ToolRunsReport.vue';
 import ToolSection from './ToolSection.vue';
 import { GENERAL_RULES, sectionsFor } from './toolGroups';
 
 // "Ferramentas": the rules every tool follows, then one tab per integration (HubSoft,
 // ZapSign...). Each tab has three views: its tools in sections by subject (each with the
-// rules that affect them), a test bench and the log of its latest calls.
+// rules that affect them), a test bench and the report of the tools' calls (Execuções).
 const VIEWS = ['tools', 'test', 'log'];
 const { t } = useI18n();
 
@@ -54,10 +54,6 @@ const integrationTools = computed(() =>
     tool =>
       tool.integration === (activeIntegration.value || integrations.value[0])
   )
-);
-
-const integrationToolNames = computed(() =>
-  integrationTools.value.map(tool => tool.name)
 );
 
 const sections = computed(() =>
@@ -203,7 +199,11 @@ onMounted(load);
             :selected="testTool"
           />
 
-          <ToolRunsLog v-else :tool-names="integrationToolNames" />
+          <ToolRunsReport
+            v-else
+            :tools="tools"
+            :integration="activeIntegration || integrations[0]"
+          />
         </div>
       </div>
     </template>

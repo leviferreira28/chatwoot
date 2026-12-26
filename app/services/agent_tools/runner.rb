@@ -55,7 +55,7 @@ class AgentTools::Runner
   def record(name, arguments, status, message, started_at)
     AgentToolRun.create!(account: context.account, conversation: context.conversation, user: context.user, agent: context.agent,
                          tool: name, status: status, simulated: context.simulate || false, input: logged_input(name, arguments),
-                         message: message.to_s.truncate(500), duration_ms: ((Time.current - started_at) * 1000).round)
+                         message: message.to_s.truncate(AgentToolRun::MESSAGE_LIMIT), duration_ms: ((Time.current - started_at) * 1000).round)
     log_in_conversation(name, status, message)
   end
 

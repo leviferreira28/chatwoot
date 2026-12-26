@@ -55,9 +55,6 @@
       "NONE": "none"
     },
     "LOG": {
-      "TITLE": "Latest calls",
-      "EMPTY": "No calls yet.",
-      "REFRESH": "Refresh",
       "SIMULATED": "test",
       "CONVERSATION": "Conversation #{id}",
       "STATUS": {
@@ -81,7 +78,7 @@
     "VIEWS": {
       "tools": "Tools",
       "test": "Test",
-      "log": "Log"
+      "log": "Runs"
     },
     "TEST_TOOL": "Test",
     "SECTION_RULES": "Rules of this group",
@@ -109,6 +106,30 @@
       },
       "WHERE_ZAPSIGN": "The model and fixed values of each kind of term are in Settings › Integrations › ZapSign.",
       "WHERE_KZSIGN": "In Settings › Integrations › KzSign, mark \"Use in AI for\" (Internet, Combo or Mobile) on each model; the fixed values are the model's own."
+    },
+    "RUNS": {
+      "TITLE": "Runs ({count})",
+      "EMPTY": "No runs with these filters.",
+      "ERROR": "Could not load the runs.",
+      "PERIODS": {
+        "TODAY": "Today",
+        "7": "7 days",
+        "30": "30 days"
+      },
+      "ALL_INTEGRATIONS": "All integrations",
+      "ALL_TOOLS": "All tools",
+      "ALL_STATUSES": "All statuses",
+      "ALL_AGENTS": "All agents",
+      "SEARCH": "Attendance # or protocol",
+      "SUMMARY": "{total} runs · {failures} failed",
+      "GROUPS": "Grouped failures",
+      "TIMES": "{count}×",
+      "LAST_AT": "Last time: {when}",
+      "DURATION": "{ms} ms",
+      "OPEN_CONVERSATION": "Open conversation #{id}",
+      "PROTOCOL": "Protocol {protocol}",
+      "INPUT": "Fields sent (customer data hidden)",
+      "PAGE": "Page {page} of {pages}"
     }
   }
 }

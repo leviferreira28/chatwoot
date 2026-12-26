@@ -31,10 +31,15 @@ class Api::V1::Accounts::AgentToolsController < Api::V1::Accounts::BaseControlle
     render json: { result: result, session: session_summary }
   end
 
+  # "Execuções": the calls of the period, filtered, a page at a time
   def runs
-    records = Current.account.agent_tool_runs.includes(:conversation).latest
-    records = records.where(tool: params[:tool]) if params[:tool].present?
-    render json: { payload: records.map { |record| present_run(record) } }
+    period = params[:period].presence || '7'
+    return render_could_not_create_error(I18n.t('ai_agents.errors.period')) unless AgentTools::RunsReport::PERIODS.key?(period)
+
+    report = AgentTools::RunsReport.new(account: Current.account, period: period, tools: Array(params[:tools]).compact_blank,
+                                        status: params[:status].presence, agent: params[:agent].presence,
+                                        search: params[:search].presence, page: [params[:page].to_i, 1].max).perform
+    render json: report.merge(payload: report[:payload].map { |record| present_run(record) })
   end
 
   private
@@ -84,7 +89,8 @@ class Api::V1::Accounts::AgentToolsController < Api::V1::Accounts::BaseControlle
   end
 
   def present_run(record)
+    conversation = record.conversation
     record.slice(:id, :tool, :agent, :status, :simulated, :input, :message, :duration_ms, :conversation_id, :created_at)
-          .merge(conversation_display_id: record.conversation&.display_id)
+          .merge(conversation_display_id: conversation&.display_id, protocol: conversation && ConversationTools::Protocol.for(conversation))
   end
 end
