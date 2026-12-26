@@ -1,9 +1,8 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import { useRouter } from 'vue-router';
 import { useI18n } from 'vue-i18n';
-import { useMapGetter } from 'dashboard/composables/store';
 import WhatsappConnectionsAPI from 'dashboard/api/whatsappConnections';
+import SearchMessagesWindow from './SearchMessagesWindow.vue';
 
 // Shortcuts above the conversation list, like ZPRO's: search inside messages, how many
 // WhatsApp numbers are connected, refresh the list, show only conversations on hold or
@@ -23,8 +22,6 @@ const emit = defineEmits([
 const CONNECTIONS_REFRESH_MS = 60000;
 
 const { t } = useI18n();
-const router = useRouter();
-const accountId = useMapGetter('getCurrentAccountId');
 
 const connections = ref([]);
 let timer = null;
@@ -63,8 +60,11 @@ const loadConnections = async () => {
   }
 };
 
-const searchMessages = () =>
-  router.push({ name: 'search', params: { accountId: accountId.value } });
+// The message search opens over the list, in a floating window
+const isSearchOpen = ref(false);
+const searchMessages = () => {
+  isSearchOpen.value = true;
+};
 
 const buttonClass =
   'relative grid place-content-center h-7 min-w-7 px-1.5 rounded-lg outline outline-1 -outline-offset-1 transition-colors';
@@ -161,5 +161,6 @@ onBeforeUnmount(() => clearInterval(timer));
     >
       <span class="i-lucide-megaphone size-4" />
     </button>
+    <SearchMessagesWindow v-model="isSearchOpen" />
   </div>
 </template>

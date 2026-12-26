@@ -169,6 +169,7 @@
       "TEAM": "Time",
       "LABEL": "Etiqueta",
       "CLEAR": "Ver todas as conversas"
-    }
+    },
+    "QUICK_SEARCH": "Buscar nome ou número na lista"
   }
 }

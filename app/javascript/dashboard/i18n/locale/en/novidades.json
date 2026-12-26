@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "LIST_QUICK_SEARCH": {
+        "TITLE": "Search in the list, and a floating message search",
+        "TEXT": "Above the conversation list there is a box to find a conversation by the contact's name or number among those in the list. The search messages button now opens a floating window, with the same tabs as before, without leaving the service screen; it closes on the ×, on Esc or when a result opens."
+      },
       "LAYOUT_SERVICE_FLAT": {
         "TITLE": "Service without submenus, and Filter in the list",
         "TEXT": "In the Service area the menu sits on one level: Conversations, Mentions (when there are any), Closed, Internal chat, Folders, Appointments, Contacts and the rest. Inboxes, Teams and Labels left the menu for the Filter button at the top of the conversation list, each with its unread count; the filter in use shows as a chip, and its × goes back to every conversation."

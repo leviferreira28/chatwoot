@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "LIST_QUICK_SEARCH": {
+        "TITLE": "Busca na lista e busca de mensagens flutuante",
+        "TEXT": "Acima da lista de conversas há uma caixa para achar o atendimento pelo nome ou número do contato, entre os que estão na lista. O botão de buscar mensagens agora abre uma janela flutuante, com as mesmas abas de antes, sem sair da tela de atendimento; ela fecha no ×, no Esc ou ao abrir um resultado."
+      },
       "LAYOUT_SERVICE_FLAT": {
         "TITLE": "Atendimento sem submenus e Filtrar na lista",
         "TEXT": "Na área Atendimento, o menu fica todo no mesmo nível: Atendimentos, Menções (quando houver), Encerrados, Chat interno, Pastas, Agendamentos, Contatos e o restante. Caixas, Times e Etiquetas saíram do menu e ficam no botão Filtrar, no topo da lista de conversas, com o número de não lidas de cada um; o filtro em uso aparece como um selo, e o × volta para todas as conversas."

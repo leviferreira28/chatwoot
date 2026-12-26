@@ -169,6 +169,7 @@
       "TEAM": "Team",
       "LABEL": "Label",
       "CLEAR": "See every conversation"
-    }
+    },
+    "QUICK_SEARCH": "Search name or number in the list"
   }
 }

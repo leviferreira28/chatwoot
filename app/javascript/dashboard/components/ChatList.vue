@@ -78,6 +78,7 @@ import { useConversationFolders } from 'dashboard/composables/useConversationFol
 import { useTeamView } from 'dashboard/composables/useTeamView';
 import Switch from 'dashboard/components-next/switch/Switch.vue';
 import ConversationScopeFilter from './widgets/ConversationScopeFilter.vue';
+import { matchesQuickSearch } from 'dashboard/helper/conversationQuickSearch';
 import {
   useConversationMarks,
   sortPinnedFirst,
@@ -506,6 +507,9 @@ function filterByAssigneeTab(conversations) {
   return [...conversations];
 }
 
+// The search box above the list: by name or number, among the conversations in it
+const quickSearch = ref('');
+
 // "Atendimentos em espera" shortcut above the list
 const showOnlyOnHold = ref(false);
 // "Retorno pendente" shortcut, and the bulk message dialog
@@ -578,6 +582,12 @@ const conversationList = computed(() => {
   if (showOnlyStarred.value) {
     localConversationList = localConversationList.filter(conversation =>
       starredIds.value.includes(conversation.id)
+    );
+  }
+
+  if (quickSearch.value.trim()) {
+    localConversationList = localConversationList.filter(conversation =>
+      matchesQuickSearch(conversation, quickSearch.value)
     );
   }
 
@@ -1395,6 +1405,18 @@ watch(appliedFilters, () => resetBulkActions());
 
     <CloseConversationDialog ref="closeConversationDialog" />
     <HoldConversationDialog ref="holdConversationDialog" />
+    <label class="relative flex items-center mx-3 mb-2">
+      <span
+        class="absolute i-lucide-search size-3.5 ltr:left-2.5 rtl:right-2.5 text-n-slate-10"
+      />
+      <input
+        v-model="quickSearch"
+        type="search"
+        class="!mb-0 w-full !h-8 !py-1 ltr:!pl-8 rtl:!pr-8 text-sm"
+        :placeholder="$t('CHAT_LIST.QUICK_SEARCH')"
+        :aria-label="$t('CHAT_LIST.QUICK_SEARCH')"
+      />
+    </label>
     <div
       v-if="!isClosedView && !hasAppliedFiltersOrActiveFolders"
       class="flex items-center justify-between gap-2 px-3 pb-1"

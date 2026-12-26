@@ -26,14 +26,21 @@ import SearchResultMessagesList from './SearchResultMessagesList.vue';
 import SearchResultContactsList from './SearchResultContactsList.vue';
 import SearchResultArticlesList from './SearchResultArticlesList.vue';
 
+// Embedded: inside the floating search of the conversation list, it keeps its tab and
+// query to itself (no address changes) and "Voltar" closes the window
+const props = defineProps({
+  embedded: { type: Boolean, default: false },
+});
+const emit = defineEmits(['close']);
+
 const router = useRouter();
 const route = useRoute();
 const store = useStore();
 const { currentAccount } = useAccount();
 const { t } = useI18n();
 
-const selectedTab = ref(route.params.tab || 'all');
-const query = ref(route.query.q || '');
+const selectedTab = ref((!props.embedded && route.params.tab) || 'all');
+const query = ref((!props.embedded && route.query.q) || '');
 const pages = ref({
   contacts: 1,
   conversations: 1,
@@ -276,6 +283,7 @@ const buildSearchPayload = (basePayload = {}, searchType = 'message') => {
 };
 
 const updateURL = () => {
+  if (props.embedded) return;
   const params = {
     accountId: route.params.accountId,
     ...(selectedTab.value !== 'all' && { tab: selectedTab.value }),
@@ -308,6 +316,10 @@ const onFilterChange = () => {
 };
 
 const onBack = () => {
+  if (props.embedded) {
+    emit('close');
+    return;
+  }
   if (window.history.length > 2) {
     router.go(-1);
   } else {
@@ -356,7 +368,7 @@ onMounted(() => {
 watch(
   () => currentAccount.value?.id,
   id => {
-    if (!id) return;
+    if (!id || props.embedded) return;
     filters.value = parseURLParams(
       route.query,
       isFeatureFlagEnabled(FEATURE_FLAGS.ADVANCED_SEARCH)
@@ -371,6 +383,7 @@ watch(
 watch(
   () => [route.params.tab, route.query.q],
   ([tab, q]) => {
+    if (props.embedded) return;
     selectedTab.value = tab || 'all';
     if (q && q !== query.value.trim()) onSearch(q);
   }
@@ -384,7 +397,7 @@ onUnmounted(() => {
 
 <template>
   <div class="flex flex-col w-full h-full bg-n-surface-1">
-    <div class="flex w-full p-4">
+    <div v-if="!embedded" class="flex w-full p-4">
       <NextButton
         :label="t('GENERAL_SETTINGS.BACK')"
         icon="i-lucide-chevron-left"

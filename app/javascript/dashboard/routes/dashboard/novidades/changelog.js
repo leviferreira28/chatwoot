@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'LIST_QUICK_SEARCH', area: 'SERVICE', date: '2026-12-26' },
   { key: 'LAYOUT_SERVICE_FLAT', area: 'SERVICE', date: '2026-12-26' },
   { key: 'RESOLVED_REPLY_READ_ONLY', area: 'SERVICE', date: '2026-12-26' },
   {
