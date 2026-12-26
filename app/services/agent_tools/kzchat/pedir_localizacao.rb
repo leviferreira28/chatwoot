@@ -1,4 +1,4 @@
-# Puts WhatsApp's "Enviar localização" button on the agent's next reply: the customer taps it
+# Puts WhatsApp's "Enviar localização" button after the agent's next reply: the customer taps it
 # and sends where they are now (a live location doesn't reach the official API). The reply
 # itself asks for the location or the full address, so nothing is sent twice. QR code and
 # linked sessions, without the button, get the reply with the steps to send the location.

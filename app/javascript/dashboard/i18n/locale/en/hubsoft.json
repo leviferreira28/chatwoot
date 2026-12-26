@@ -204,6 +204,10 @@
     "TICKET_CLOSING": "Closing description",
     "TICKET_SHOW_DETAILS": "See full description",
     "TICKET_HIDE_DETAILS": "Hide description",
-    "TICKETS_SHOW_MORE": "Show more ({count} left)"
+    "TICKETS_SHOW_MORE": "Show more ({count} left)",
+    "CHOOSE_CUSTOMER": "This customer has {count} linked registrations. Select the one for this attendance.",
+    "CHOOSE_CUSTOMER_PLACEHOLDER": "Select the registration…",
+    "CHOOSE_SERVICE": "This registration has {count} services. Select the one for this attendance to see billing, support and network.",
+    "CHOOSE_SERVICE_PLACEHOLDER": "Select the service…"
   }
 }

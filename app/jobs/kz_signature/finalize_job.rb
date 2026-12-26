@@ -23,6 +23,7 @@ class KzSignature::FinalizeJob < ApplicationJob
     pdf, sha256 = KzSignature::Client.new.finalize(**finalize_arguments(request, timestamp))
     store(request, pdf, sha256, timestamp)
     KzSignature::Delivery.new(request, pdf).perform
+    Contracts::SignedNotifier.new(request.conversation, request.name, request.signer_name).perform
   rescue KzSignature::Client::Error => e
     retry_or_fail(request, attempt, e)
   end

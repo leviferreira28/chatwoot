@@ -32,6 +32,7 @@ class Zapsign::WebhookJob < ApplicationJob
 
     record.update!(status: 'signed', signed_at: Time.current)
     attach_signed_file(record, payload['signed_file'])
+    Contracts::SignedNotifier.new(record.conversation, record.name, nil).perform
   end
 
   def finish(record, status)

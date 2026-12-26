@@ -36,11 +36,12 @@ class Zapsign::ContractData
     'descricao_oferta' => 'descricao', 'beneficios_inclusos' => 'beneficios', 'plano_movel' => 'movel_nome_plano',
     'franquia_total_movel' => 'movel_franquia_total', 'franquia_base_movel' => 'movel_franquia_base',
     'franquia_bonus_movel' => 'movel_franquia_bonus', 'franquia_portabilidade_movel' => 'movel_franquia_portabilidade',
-    'sms_mensais_movel' => 'movel_sms_mensais', 'valor_reposicao_chip' => 'movel_reposicao_chip_valor',
+    'sms_mensais_movel' => 'movel_sms_mensais',
     'apps_ilimitados_movel' => 'movel_apps_ilimitados'
   }.freeze
   MONEY = { 'valor_mensal_contratado' => 'valor_mensal', 'valor_mensal_apos_promocao' => 'valor_mensal_apos_promocao',
-            'valor_recarga_mensal' => 'valor_mensal' }.freeze
+            'valor_recarga_mensal' => 'valor_mensal', 'valor_beneficio_fidelidade' => 'valor_beneficio_fidelidade',
+            'multa_maxima_rescisao' => 'multa_maxima_rescisao', 'valor_reposicao_chip' => 'movel_reposicao_chip_valor' }.freeze
   YES_NO = %w[portabilidade_solicitada autoriza_mensagens_publicitarias].freeze
   LISTS = { 'servicos_inclusos' => ' · ', 'beneficios_inclusos' => ' · ', 'apps_ilimitados_movel' => ', ' }.freeze
 

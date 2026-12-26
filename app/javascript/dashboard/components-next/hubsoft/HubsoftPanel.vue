@@ -50,7 +50,9 @@ const getConversationById = useMapGetter('getConversationById');
 
 const customers = ref([]);
 const { record: recordAlerts } = useHubsoftAlert();
-const customerIndex = ref(0);
+// null while a number with more than one registration has none chosen: nothing is picked for
+// the agent, so no action lands on the wrong registration
+const customerIndex = ref(null);
 const isLoading = ref(false);
 const errorMessage = ref('');
 const searchType = ref(SEARCH_TYPES[0]);
@@ -80,16 +82,19 @@ const sectionTitles = computed(() => ({
 const isCustomerSection = computed(
   () => props.section === HUBSOFT_SECTIONS.CUSTOMER
 );
-const customer = computed(() => customers.value[customerIndex.value]);
+const customer = computed(() =>
+  customerIndex.value === null ? null : customers.value[customerIndex.value]
+);
 const services = computed(() => customer.value?.services || []);
 const isServiceSaved = computed(() =>
   services.value.some(service => service.id === savedServiceId.value)
 );
-// The saved service when it belongs to this customer, otherwise the first one
+// The saved service when it belongs to this customer, or the only one; with more than one
+// and none saved, the agent picks it
 const currentService = computed(
   () =>
     services.value.find(service => service.id === savedServiceId.value) ||
-    services.value[0]
+    (services.value.length === 1 ? services.value[0] : null)
 );
 
 // With more than one registration on the number, the one of the saved service
@@ -110,7 +115,9 @@ const load = async (search = {}, isContactLookup = !search.termo) => {
     // The conversation's own lookup also feeds the alert strip; a manual search may be
     // someone else, so it doesn't
     if (isContactLookup) recordAlerts(props.conversationId, customers.value);
-    customerIndex.value = Math.max(savedCustomerIndex(), 0);
+    const saved = savedCustomerIndex();
+    if (saved >= 0) customerIndex.value = saved;
+    else customerIndex.value = customers.value.length === 1 ? 0 : null;
   } catch (error) {
     customers.value = [];
     errorMessage.value =
@@ -228,11 +235,36 @@ watch(
       {{ errorMessage }}
     </p>
     <p
-      v-else-if="!isLoading && !customer"
+      v-else-if="!isLoading && !customers.length"
       class="text-label-small text-n-slate-11"
     >
       {{ $t('HUBSOFT.NOT_FOUND') }}
     </p>
+
+    <div
+      v-if="customers.length > 1 && !customer"
+      class="flex flex-col gap-2 p-2.5 rounded-lg border border-n-amber-6 bg-n-amber-2"
+    >
+      <span class="text-label-small text-n-amber-11">
+        {{ $t('HUBSOFT.CHOOSE_CUSTOMER', { count: customers.length }) }}
+      </span>
+      <select
+        v-model.number="customerIndex"
+        :aria-label="$t('HUBSOFT.CUSTOMER')"
+        class="!mb-0 !py-1 text-label-small"
+      >
+        <option :value="null" disabled>
+          {{ $t('HUBSOFT.CHOOSE_CUSTOMER_PLACEHOLDER') }}
+        </option>
+        <option
+          v-for="(item, index) in customers"
+          :key="item.id"
+          :value="index"
+        >
+          {{ $t('HUBSOFT.CUSTOMER_OPTION', item) }}
+        </option>
+      </select>
+    </div>
 
     <template v-if="customer">
       <div
@@ -303,12 +335,18 @@ watch(
           {{ $t('HUBSOFT.NO_SERVICES') }}
         </p>
         <template v-else>
+          <span v-if="!currentService" class="text-label-small text-n-amber-11">
+            {{ $t('HUBSOFT.CHOOSE_SERVICE', { count: services.length }) }}
+          </span>
           <select
-            :value="currentService.id"
+            :value="currentService?.id ?? ''"
             :aria-label="$t('HUBSOFT.SERVICE')"
             class="!mb-0 !py-1 text-label-small"
             @change="selectService(Number($event.target.value))"
           >
+            <option v-if="!currentService" value="" disabled>
+              {{ $t('HUBSOFT.CHOOSE_SERVICE_PLACEHOLDER') }}
+            </option>
             <option
               v-for="service in services"
               :key="service.id"
@@ -318,7 +356,7 @@ watch(
             </option>
           </select>
           <Button
-            v-if="!isServiceSaved"
+            v-if="!isServiceSaved && currentService"
             :label="$t('HUBSOFT.SELECT_SERVICE')"
             icon="i-lucide-check"
             xs

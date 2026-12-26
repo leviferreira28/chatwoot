@@ -1,5 +1,9 @@
 <script setup>
-import { useConversationSideTabs } from 'dashboard/composables/useConversationSideTabs';
+import {
+  CONTRACTS_TAB,
+  useConversationSideTabs,
+} from 'dashboard/composables/useConversationSideTabs';
+import { hasContractSigned } from 'dashboard/composables/useContractSigned';
 import HelpTip from 'dashboard/components-next/helpTip/HelpTip.vue';
 import { useMapGetter } from 'dashboard/composables/store';
 import { useHubsoftAlert } from 'dashboard/composables/useHubsoftAlert';
@@ -25,6 +29,10 @@ const toggleAssistant = () => {
 
 const hasAlert = key =>
   key === HUBSOFT_SECTIONS.SUPPORT && alerts.value.length > 0;
+
+// A green dot on Contratos when the customer signed and nobody opened the tab since
+const hasSignedContract = key =>
+  key === CONTRACTS_TAB && hasContractSigned(currentChat.value?.id);
 </script>
 
 <template>
@@ -50,6 +58,10 @@ const hasAlert = key =>
         <span
           v-if="hasAlert(tab.key)"
           class="absolute -top-0.5 -end-1 size-2.5 rounded-full bg-n-ruby-9 ring-2 ring-n-surface-1"
+        />
+        <span
+          v-else-if="hasSignedContract(tab.key)"
+          class="absolute -top-0.5 -end-1 size-2.5 rounded-full bg-n-teal-9 ring-2 ring-n-surface-1"
         />
       </span>
       {{ tab.label }}

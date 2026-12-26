@@ -15,6 +15,34 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "CONTRACT_SIGNED_ALERT": {
+        "TITLE": "Contract signed alert",
+        "TEXT": "When the customer signs the contract (KzSign or ZapSign), the conversation's agent gets the bell notification and a quick pop-up with an Open conversation button, even in another attendance. The conversation's Contracts tab gets a green dot until it is opened. Without an agent, the team or the administrators are told."
+      },
+      "AI_LOCATION_TEXT_FIRST": {
+        "TITLE": "Location request that works on WhatsApp Web",
+        "TEXT": "The AI asks for the location or the full address in a text everyone sees, with the steps to send the location from the phone. On the official API the Send location button follows in its own balloon."
+      },
+      "AI_BALLOON_PACE": {
+        "TITLE": "AI balloons at the set pace",
+        "TEXT": "The AI reply balloons go out at the interval set in Tools, without the 3 to 4 second waits that sometimes happened. \"Typing…\" counts within the interval and, on the official API (hybrid mode too), goes through the API itself."
+      },
+      "AI_SIGN_LINK": {
+        "TITLE": "Contract link sent by the AI",
+        "TEXT": "The signing link the AI sent lost its # and opened an error page. Fixed."
+      },
+      "CONTRACT_MONEY": {
+        "TITLE": "Contract values with cents",
+        "TEXT": "In the term, the loyalty benefit, the most fine and the chip replacement show as R$ 500,00 even when the plan has 500."
+      },
+      "HUBSOFT_NO_AUTO_PICK": {
+        "TITLE": "Panel doesn't pick a registration by itself",
+        "TEXT": "When the phone has more than one HubSoft registration, the Customer tab no longer selects the first: it asks to choose. With more than one service, it asks to choose the service first."
+      },
+      "AI_BIRTH_DATE": {
+        "TITLE": "AI reads short birth dates and reuses the registration",
+        "TEXT": "In a new order, the AI accepts the birth date as typed (26/01/87, 260187), completes the year and only confirms. Data HubSoft already has is not asked again, and the several-registrations message is more natural."
+      },
       "RESOLVED_READ_ONLY": {
         "TITLE": "Resolved attendances are read-only",
         "TEXT": "In resolved attendances, the Contact, Customer, Billing, Support, Network, Lead and Contracts tabs are read-only: you can see everything but not edit or run actions (send invoice, trust unlock, ticket, restart equipment, send contract). The system refuses them too. Reopening the attendance brings everything back."

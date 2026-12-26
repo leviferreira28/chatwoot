@@ -76,7 +76,7 @@ RSpec.describe 'AgentTools HubSoft identification' do # rubocop:disable RSpec/De
     result = run('obter_cliente_cpf_cnpj', 'cpf_cnpj' => '52998224725')
 
     expected = { 'rg' => '1234567', 'rg_emissor' => 'SSP-BA', 'data_nascimento' => '26/01/1987', 'nome_mae' => 'Joana',
-                 'email' => 'maria@kznet.com.br', 'telefone' => '75999991234' }
+                 'email' => 'maria@kznet.com.br', 'telefone' => '75999991234', 'uso' => AgentTools::Hubsoft::CustomerSearch::REUSE_NOTE }
     expect(result.dig('data', 'clientes', 0, 'dados_cadastro')).to eq(expected)
   end
 

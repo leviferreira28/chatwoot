@@ -25,11 +25,16 @@ describe AiAgents::Typing do
     expect(request).to have_been_requested
   end
 
-  it 'shows the presence on the transport session in hybrid mode, without marking the message read' do
+  it 'uses the official API in hybrid mode when the last message came through it, the session presence otherwise' do
     transport = create(:whatsapp_qr_connection, inbox: create(:channel_api, account: account, webhook_url: nil).inbox)
     official.assign_hybrid_transport!(transport.inbox)
     conversation = conversation_on(official.inbox)
     create(:message, conversation: conversation, message_type: :incoming, source_id: 'wamid.LAST')
+    official_request = stub_request(:post, 'https://graph.facebook.com/v24.0/123456789/messages')
+    described_class.new(conversation: conversation).show
+    expect(official_request).to have_been_requested.once
+
+    create(:message, conversation: conversation, message_type: :incoming, source_id: '3EB0SESSION')
     presence = stub_request(:post, 'http://evo-go.test/message/presence')
                .with(body: { number: '5575999990000', state: 'composing', isAudio: false }.to_json)
 
@@ -38,7 +43,7 @@ describe AiAgents::Typing do
     end
 
     expect(presence).to have_been_requested
-    expect(a_request(:post, /graph\.facebook\.com/)).not_to have_been_made
+    expect(official_request).to have_been_requested.once
   end
 
   it 'never gets in the way of the reply when WhatsApp fails' do

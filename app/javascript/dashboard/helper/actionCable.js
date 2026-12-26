@@ -19,10 +19,13 @@ import {
   handleInternalChatEvent,
   INTERNAL_CHAT_EVENTS,
 } from 'dashboard/composables/useInternalChat';
+import { markContractSigned } from 'dashboard/composables/useContractSigned';
+import { conversationUrl, frontendURL } from 'dashboard/helper/URLHelper';
 
 const { isImpersonating } = useImpersonation();
 const UNREAD_COUNTS_REFETCH_THROTTLE_MS = 5000;
 const HANDOFF_ALERT_WINDOW_MS = 2500;
+const CONTRACT_SIGNED_TOAST_MS = 8000;
 const FILTERED_UNREAD_COUNTS_REFRESH_RETRY_MS = 30000;
 const FILTERED_UNREAD_COUNTS_REFRESH_RETRY_JITTER_MS = 15000;
 const MENTION_UNREAD_COUNTS_REFETCH_DELAY_MS =
@@ -431,6 +434,31 @@ class ActionCableConnector extends BaseActionCableConnector {
 
   onNotificationCreated = data => {
     this.app.$store.dispatch('notifications/addNotification', data);
+    if (data.notification?.notification_type === 'contract_signed') {
+      this.showContractSigned(data.notification);
+    }
+  };
+
+  // A short pop-up inside KzChat (no browser permission needed) and a green dot on the
+  // conversation's Contratos tab, beside the bell's notification
+  showContractSigned = notification => {
+    const conversation = notification.primary_actor || {};
+    markContractSigned(notification.primary_actor_id);
+    emitter.emit(BUS_EVENTS.SHOW_TOAST, {
+      message: notification.push_message_body,
+      action: {
+        type: 'link',
+        message: this.app.$t('CONVERSATION_SIDE_TABS.OPEN_CONVERSATION'),
+        to: frontendURL(
+          conversationUrl({
+            accountId: notification.account_id,
+            id: conversation.id,
+          })
+        ),
+        duration: CONTRACT_SIGNED_TOAST_MS,
+        closable: true,
+      },
+    });
   };
 
   onNotificationDeleted = data => {

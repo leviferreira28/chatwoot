@@ -15,6 +15,34 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "CONTRACT_SIGNED_ALERT": {
+        "TITLE": "Aviso de contrato assinado",
+        "TEXT": "Quando o cliente assina o contrato (KzSign ou ZapSign), o atendente da conversa recebe a notificação no sininho e um aviso rápido na tela com o botão Abrir conversa, mesmo estando em outro atendimento. A aba Contratos da conversa ganha um ponto verde até ser aberta. Sem atendente, avisa o time da conversa ou os administradores."
+      },
+      "AI_LOCATION_TEXT_FIRST": {
+        "TITLE": "Pedido de localização que funciona no WhatsApp Web",
+        "TEXT": "A IA pede a localização ou o endereço completo num texto que todos veem, com o passo a passo para enviar a localização pelo celular. Na API oficial, o botão Enviar localização vem logo depois, num balão próprio: no celular é só tocar, e no WhatsApp Web, onde o botão não aparece, o pedido já está no texto."
+      },
+      "AI_BALLOON_PACE": {
+        "TITLE": "Balões da IA no ritmo configurado",
+        "TEXT": "Os balões da resposta da IA saem no intervalo configurado em Ferramentas, sem as esperas de 3 a 4 segundos que às vezes aconteciam. O \"digitando…\" conta dentro do intervalo, e na API oficial (inclusive no modo híbrido) ele sai pela própria API."
+      },
+      "AI_SIGN_LINK": {
+        "TITLE": "Link do contrato enviado pela IA",
+        "TEXT": "O link de assinatura que a IA mandava chegava sem o # e abria uma página de erro. Corrigido: o link chega completo."
+      },
+      "CONTRACT_MONEY": {
+        "TITLE": "Valores do contrato com centavos",
+        "TEXT": "No termo de adesão, o valor do benefício da fidelidade, a multa máxima e a reposição do chip saem como R$ 500,00, mesmo que o plano esteja cadastrado como 500."
+      },
+      "HUBSOFT_NO_AUTO_PICK": {
+        "TITLE": "Painel não escolhe cadastro sozinho",
+        "TEXT": "Quando o telefone tem mais de um cadastro no HubSoft, a aba Cliente não seleciona mais o primeiro: mostra um aviso para escolher o cadastro do atendimento. Com mais de um serviço, pede para escolher o serviço antes de mostrar financeiro, suporte e rede."
+      },
+      "AI_BIRTH_DATE": {
+        "TITLE": "IA entende data abreviada e aproveita o cadastro",
+        "TEXT": "No novo pedido, a IA aceita a data de nascimento como o cliente escrever (26/01/87, 26 01 87, 260187), completa o ano e só confirma. Os dados que o cadastro do HubSoft já tem (RG, órgão emissor, nascimento, e-mail, telefone) não são pedidos de novo, e a mensagem de vários cadastros no telefone ficou mais natural."
+      },
       "RESOLVED_READ_ONLY": {
         "TITLE": "Atendimento encerrado fica só para consulta",
         "TEXT": "Em atendimentos encerrados, as abas Contato, Cliente, Financeiro, Suporte, Rede, Lead e Contratos ficam em modo leitura: dá para ver tudo, mas não editar nem executar ações (enviar fatura, desbloqueio em confiança, chamado, reiniciar equipamento, enviar contrato). O próprio sistema também recusa essas ações. Ao reabrir o atendimento, tudo volta a funcionar."

@@ -6,19 +6,29 @@ RSpec.describe AgentTools::Kzchat::PedirLocalizacao do
   let(:context) { AgentTools::Context.new(account: account, conversation: conversation, agent: 'Júlia') }
   let(:agent) { instance_double(AiAgent, id: 3, name: 'Júlia', avatar_url: '') }
 
-  def delivered_parts
-    delivery = AiAgents::Delivery.new(conversation)
-    delivery.instance_variable_set(:@parts, [{ 'text' => 'Perfeito!' }, { 'text' => 'Toque em Enviar localização' }])
+  def delivered_parts(on = conversation)
+    delivery = AiAgents::Delivery.new(on)
+    delivery.instance_variable_set(:@parts, [{ 'text' => 'Perfeito!' }, { 'text' => 'Me envie a localização ou o endereço', 'agent_id' => 3 }])
     allow(AiAgents::DeliveryJob).to receive(:perform_later)
     delivery.deliver!
     delivery.parts
   end
 
-  it "puts WhatsApp's location button on the last balloon of the next reply, once" do
-    result = AgentTools::Runner.new(context: context).perform('pedir_localizacao', {})
+  it "sends WhatsApp's location button in a balloon of its own after the text, once" do
+    channel = create(:channel_whatsapp, provider: 'whatsapp_cloud', sync_templates: false, validate_provider_config: false, account: account)
+    official = create(:conversation, account: account, inbox: channel.inbox)
+    official_context = AgentTools::Context.new(account: account, conversation: official, agent: 'Júlia')
 
-    expect(result['success']).to be(true)
-    expect(delivered_parts.pluck('location_request')).to eq([nil, true])
+    expect(AgentTools::Runner.new(context: official_context).perform('pedir_localizacao', {})['success']).to be(true)
+    parts = delivered_parts(official)
+    expect(parts.pluck('location_request')).to eq([nil, nil, true])
+    expect(parts.last).to include('text' => I18n.t('ai_agents.location_button_text'), 'agent_id' => 3)
+    expect(delivered_parts(official).size).to eq(2)
+  end
+
+  it 'keeps only the text on channels without the button' do
+    AgentTools::Runner.new(context: context).perform('pedir_localizacao', {})
+
     expect(delivered_parts.pluck('location_request')).to eq([nil, nil])
   end
 

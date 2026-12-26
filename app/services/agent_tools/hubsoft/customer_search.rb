@@ -15,6 +15,9 @@ class AgentTools::Hubsoft::CustomerSearch
   QUERY = { limit: RESULT_LIMIT, relacoes: 'endereco_instalacao,pacotes', ultima_conexao: 'sim', inativo: 'todos', cancelado: 'nao',
             incluir_contrato: 'nao' }.freeze
 
+  # Read by the agent with the registration data, whatever its base says
+  REUSE_NOTE = 'Dados já cadastrados no HubSoft: reaproveitar no novo pedido sem pedir de novo; pedir só o que não está aqui.'.freeze
+
   pattr_initialize [:context!, :busca!, :termos!, :not_found_message!]
 
   def perform
@@ -90,6 +93,7 @@ class AgentTools::Hubsoft::CustomerSearch
       'data_nascimento' => birth_date(customer['data_nascimento']), 'nome_mae' => customer['nome_mae'],
       'email' => customer['email_principal'],
       'telefone' => customer['telefone_primario'].to_s.gsub(/\D/, '') }.transform_values { |value| value.to_s.strip.presence }.compact
+         .then { |data| data.empty? ? data : data.merge('uso' => REUSE_NOTE) }
   end
 
   def birth_date(value)

@@ -28,6 +28,13 @@ RSpec.describe AiAgents::ReplyFormatter do
       .to eq(["Planos\nVeja em site: https://kznet.com.br/planos."])
   end
 
+  it 'keeps the # of a link and takes out only the markdown headings' do
+    text = "## Contrato\nAssine aqui: https://kzchat.exemplo.com.br/assinar#AbC123 e me avise."
+
+    expect(parts_of(text).join("\n")).to include('https://kzchat.exemplo.com.br/assinar#AbC123').and include('Contrato')
+    expect(parts_of(text).join("\n")).not_to include('## ')
+  end
+
   it 'gives each line of an italic sentence pair its own markers, as WhatsApp needs' do
     text = 'Qual período você prefere: _manhã_ ou _tarde_?' \
            "\n\n_A previsão é de até 48h após a confirmação. O agendamento será confirmado pela equipe._"

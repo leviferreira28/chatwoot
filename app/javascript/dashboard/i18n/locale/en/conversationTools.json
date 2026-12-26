@@ -8,7 +8,8 @@
     "LEAD": "Lead",
     "READ_ONLY": "Read only: take or start the conversation to edit or run actions.",
     "CONTRACTS": "Contracts",
-    "READ_ONLY_RESOLVED": "Read-only: this attendance is resolved. Reopen it to edit or run actions."
+    "READ_ONLY_RESOLVED": "Read-only: this attendance is resolved. Reopen it to edit or run actions.",
+    "OPEN_CONVERSATION": "Open conversation"
   },
   "CONVERSATION_TIMER": {
     "ELAPSED": "Elapsed time",

@@ -204,6 +204,10 @@
     "TICKET_CLOSING": "Descrição do fechamento",
     "TICKET_SHOW_DETAILS": "Ver descrição completa",
     "TICKET_HIDE_DETAILS": "Ocultar descrição",
-    "TICKETS_SHOW_MORE": "Mostrar mais ({count} restantes)"
+    "TICKETS_SHOW_MORE": "Mostrar mais ({count} restantes)",
+    "CHOOSE_CUSTOMER": "Este cliente tem {count} cadastros vinculados. Selecione o cadastro do atendimento.",
+    "CHOOSE_CUSTOMER_PLACEHOLDER": "Selecione o cadastro…",
+    "CHOOSE_SERVICE": "Este cadastro tem {count} serviços. Selecione o serviço do atendimento para ver financeiro, suporte e rede.",
+    "CHOOSE_SERVICE_PLACEHOLDER": "Selecione o serviço…"
   }
 }

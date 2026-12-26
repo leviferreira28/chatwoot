@@ -7,24 +7,23 @@ RSpec.describe AiAgents::DeliveryJob do
     [{ 'text' => 'Oi!', 'agent_id' => 1, 'agent_name' => 'Katia' }, { 'text' => 'Qual o seu CPF?', 'agent_id' => 1, 'agent_name' => 'Katia' }]
   end
 
-  it 'sends one balloon and schedules the next after a typing pause' do
-    expect { described_class.perform_now(conversation.id, parts, 0, nil) }
-      .to have_enqueued_job(described_class).with(conversation.id, parts, 1, nil)
-    expect(conversation.messages.outgoing.last).to have_attributes(content: 'Oi!', sender: nil)
-    expect(conversation.messages.outgoing.last.content_attributes['ai_agent']).to eq('id' => 1, 'name' => 'Katia')
+  let(:typing) { instance_double(AiAgents::Typing, show: nil) }
+
+  before do
+    allow(AiAgents::Typing).to receive(:new).and_return(typing)
+    allow(described_class).to receive(:pause).and_return(0)
   end
 
-  it 'shows "digitando..." before the next balloon, then sends it after the pause' do
-    typing = instance_double(AiAgents::Typing, show: nil)
-    allow(AiAgents::Typing).to receive(:new).with(conversation: conversation).and_return(typing)
+  it 'sends every balloon in order within the job, with "digitando..." before each one after the first' do
+    expect { described_class.perform_now(conversation.id, parts, 0, nil) }.not_to have_enqueued_job(described_class)
 
-    expect { described_class.perform_now(conversation.id, parts, 1, nil) }
-      .to have_enqueued_job(described_class).with(conversation.id, parts, 1, nil, typed: true)
-    expect(typing).to have_received(:show)
-    expect(conversation.messages.outgoing.count).to eq(0)
+    expect(conversation.messages.outgoing.pluck(:content)).to eq(['Oi!', 'Qual o seu CPF?'])
+    expect(conversation.messages.outgoing.first.content_attributes['ai_agent']).to eq('id' => 1, 'name' => 'Katia')
+    expect(typing).to have_received(:show).once
   end
 
   it "pauses about the account's interval between balloons, 1 s by default" do
+    allow(described_class).to receive(:pause).and_call_original
     expect(described_class.pause_ms(account)).to eq(1000)
     expect(described_class.pause(1000)).to be_between(0.8, 1.2)
 
@@ -36,7 +35,7 @@ RSpec.describe AiAgents::DeliveryJob do
     team = create(:team, account: account)
 
     after = { 'action' => 'hand_to_team', 'team_id' => team.id, 'label' => 'segunda_via' }
-    described_class.perform_now(conversation.id, parts, 1, after, typed: true)
+    described_class.perform_now(conversation.id, parts, 1, after)
 
     expect(conversation.reload).to have_attributes(team: team, status: 'open')
     expect(conversation.label_list).to include('segunda_via')

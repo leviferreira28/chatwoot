@@ -531,6 +531,7 @@ pt_BR:
         review_notes: Notas de Avaliação
   notifications:
     notification_title:
+      contract_signed: 'Contrato assinado na conversa (#%{display_id})'
       conversation_creation: 'A conversa (#%{display_id}) foi criada em %{inbox_name}'
       conversation_assignment: 'Uma conversa (#%{display_id}) foi atribuída a você'
       assigned_conversation_new_message: 'Uma nova mensagem foi criada na conversa (#%{display_id})'
@@ -539,6 +540,7 @@ pt_BR:
       sla_missed_next_response: 'Meta de SLA de Próxima Resposta não alcançada para a conversa (#%{display_id})'
       sla_missed_resolution: 'Meta de SLA de Resolução não alcançada para a conversa (#%{display_id})'
       voice_call_missed: 'Chamada perdida · %{inbox_name}'
+    contract_signed: '%{signer} acabou de assinar o contrato: %{contract}'
     attachment: 'Anexo'
     no_content: 'Sem conteúdo'
   conversations:
@@ -1101,9 +1103,9 @@ pt_BR:
         inviavel: Não há viabilidade para esta localização. Confirme com a equipe especializada → escalar.
       pedir_localizacao:
         description: Coloca o botão "Enviar localização" do WhatsApp na sua próxima resposta. Use quando for pedir a localização ou o endereço da instalação; a sua resposta faz o pedido.
-        rules: Não envia nada sozinha. O botão vai no último balão da próxima resposta do agente; no canal vinculado (sem botão), a resposta leva o passo a passo para enviar a localização.
+        rules: Não envia nada sozinha. A próxima resposta do agente pede a localização ou o endereço em texto; na API oficial o botão vai logo depois, num balão próprio (no WhatsApp Web ele aparece como não suportado).
         simulado: "Simulação: a próxima resposta levaria o botão Enviar localização."
-        pronto: "O botão Enviar localização vai na sua próxima resposta. Nela, peça a localização ou o endereço completo (rua, número, bairro, cidade e CEP) em uma mensagem curta, sem explicar como usar o WhatsApp."
+        pronto: "Na sua próxima resposta, peça a localização (no celular: 📎 › Localização › Enviar localização atual) ou o endereço completo (rua, número, bairro, cidade e CEP) em uma mensagem curta. Na API oficial, o sistema manda logo depois o botão Enviar localização: não fale do botão."
       consultar_base_conhecimento:
         description: Busca na base de conhecimento da empresa (planos, preços, procedimentos, suporte) pelas palavras do que o cliente quer saber. Use antes de responder sobre algo que não está no seu prompt.
         rules: Só itens ativos e em modo consulta, dos agentes que podem ler cada item (no teste, de todos). Traz até 3 itens, do mais parecido ao menos.
@@ -1531,6 +1533,7 @@ pt_BR:
       deleted: "Contrato \"%{contract}\" foi excluído na ZapSign"
 
   ai_agents:
+    location_button_text: 'Se estiver no celular, é só tocar no botão abaixo para enviar sua localização atual:'
     activity_actor: '%{agent} (agente de IA)'
     followup:
       failed: 'Retomada: a IA não escreveu a mensagem (todos os modelos falharam)'

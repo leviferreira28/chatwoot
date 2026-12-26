@@ -27,7 +27,8 @@
       "SLA_MISSED_FIRST_RESPONSE": "Primeira resposta da meta de SLA perdida na conversa",
       "SLA_MISSED_NEXT_RESPONSE": "Próxima resposta da meta de SLA perdida na conversa",
       "SLA_MISSED_RESOLUTION": "A resolução da meta de SLA foi perdida na conversa",
-      "VOICE_CALL_MISSED": "Chamada perdida"
+      "VOICE_CALL_MISSED": "Chamada perdida",
+      "CONTRACT_SIGNED": "Contrato assinado na conversa"
     },
     "TYPES_NEXT": {
       "CONVERSATION_MENTION": "Mencionado",
@@ -40,7 +41,8 @@
       "ASSIGNED_CONVERSATION_NEW_MESSAGE": "Nova Mensagem",
       "VOICE_CALL_MISSED": "Chamada perdida",
       "SNOOZED_UNTIL": "Fora da lista até {time}",
-      "SNOOZED_ENDS": "Adiamento encerrado"
+      "SNOOZED_ENDS": "Adiamento encerrado",
+      "CONTRACT_SIGNED": "Contrato assinado"
     },
     "NO_CONTENT": "Nenhum conteúdo disponível",
     "MENU_ITEM": {

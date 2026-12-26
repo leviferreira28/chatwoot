@@ -12,6 +12,7 @@ import {
   useConversationSideTabs,
 } from 'dashboard/composables/useConversationSideTabs';
 import { useUISettings } from 'dashboard/composables/useUISettings';
+import { clearContractSigned } from 'dashboard/composables/useContractSigned';
 import { useWindowSize } from '@vueuse/core';
 import { vOnClickOutside } from '@vueuse/components';
 import wootConstants from 'dashboard/constants/globals';
@@ -77,6 +78,19 @@ const closePanel = () => {
 // another conversation or leaves it, as in ZPRO. Not on mount: the panel only mounts once
 // the agent opened it, and closing it right away kept it from ever showing on a phone.
 watch(() => props.currentChat?.id, closeContactPanel);
+
+// Opening Contratos takes away the green dot of a newly signed contract
+watch(
+  () => [
+    props.currentChat?.id,
+    activeSideTab.value,
+    uiSettings.value?.is_contact_sidebar_open,
+  ],
+  ([id, tab, isOpen]) => {
+    if (isOpen && tab === CONTRACTS_TAB) clearContractSigned(id);
+  },
+  { immediate: true }
+);
 onBeforeUnmount(closeContactPanel);
 </script>
 

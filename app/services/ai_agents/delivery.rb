@@ -52,12 +52,19 @@ class AiAgents::Delivery
 
   # pedir_localizacao asked for WhatsApp's location button: it goes on the reply's last balloon
   # (the question). The request is used once, even when the turn sent no reply.
+  # The reply asks for the location or the address in text, which every customer sees; on the
+  # official API the "Enviar localização" button follows it in a balloon of its own, because
+  # WhatsApp Web shows the button's message as unsupported. Sessions without the button only
+  # get the text.
   def mark_location_request
     state = AgentConversationState.find_by(conversation_id: @conversation.id)
     return unless state&.data&.dig(AgentTools::Kzchat::PedirLocalizacao::STATE_KEY)
 
-    @parts.last['location_request'] = true if @parts.any?
     state.store!(AgentTools::Kzchat::PedirLocalizacao::STATE_KEY => nil)
+    return unless @parts.any? && @conversation.inbox.channel.is_a?(Channel::Whatsapp)
+
+    @parts << @parts.last.slice('agent_id', 'agent_name', 'agent_avatar')
+                     .merge('text' => I18n.t('ai_agents.location_button_text'), 'location_request' => true)
   end
 
   # Who the balloon shows as its sender in the conversation (name and photo)

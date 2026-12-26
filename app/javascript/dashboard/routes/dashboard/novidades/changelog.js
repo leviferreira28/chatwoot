@@ -12,6 +12,13 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'CONTRACT_SIGNED_ALERT', area: 'SERVICE', date: '2026-12-26' },
+  { key: 'AI_LOCATION_TEXT_FIRST', area: 'SERVICE', date: '2026-12-26' },
+  { key: 'AI_BALLOON_PACE', area: 'SERVICE', date: '2026-12-26', kind: 'fix' },
+  { key: 'AI_SIGN_LINK', area: 'SERVICE', date: '2026-12-26', kind: 'fix' },
+  { key: 'CONTRACT_MONEY', area: 'SERVICE', date: '2026-12-26', kind: 'fix' },
+  { key: 'HUBSOFT_NO_AUTO_PICK', area: 'SERVICE', date: '2026-12-26' },
+  { key: 'AI_BIRTH_DATE', area: 'SERVICE', date: '2026-12-26' },
   { key: 'RESOLVED_READ_ONLY', area: 'SERVICE', date: '2026-12-26' },
   { key: 'PROSPECT_NUMBERS', area: 'SERVICE', date: '2026-12-26', kind: 'fix' },
   { key: 'AI_TEMPLATE_MERGE', area: 'SERVICE', date: '2026-12-26' },

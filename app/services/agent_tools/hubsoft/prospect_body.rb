@@ -3,7 +3,8 @@
 # origin, turns the due day into HubSoft's id and writes the note for the kind of sale.
 # HubSoft takes the plan, the value, the CEP and the house number as numbers: "R$ 144,99"
 # goes as 144.99, and an address without number ("SN") goes as 0 with the note saying so.
-# The birth date goes as aaaa-mm-dd: read as a PHP date, 26/01/1987 is month 26 and invalid.
+# The birth date goes as aaaa-mm-dd, however it was typed (26/01/87, 260187...): read as a PHP
+# date, 26/01/1987 is month 26 and invalid.
 class AgentTools::Hubsoft::ProspectBody
   NOT_INFORMED = 'Não informado'.freeze
   WITHOUT_NUMBER = 'Endereço sem número'.freeze
@@ -39,10 +40,7 @@ class AgentTools::Hubsoft::ProspectBody
   end
 
   def birth_date
-    day, month, year = data['data_nascimento'].to_s.scan(/\d+/)
-    return data['data_nascimento'].to_s unless year&.length == 4
-
-    format('%<year>s-%<month>02d-%<day>02d', year: year, month: month.to_i, day: day.to_i)
+    AgentTools::BirthDate.parse(data['data_nascimento'])&.iso8601 || data['data_nascimento'].to_s
   end
 
   def house_number

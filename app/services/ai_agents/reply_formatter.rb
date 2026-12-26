@@ -51,7 +51,7 @@ class AiAgents::ReplyFormatter
         .gsub(%r{!\[.*?\]\((https?://[^\s)]+)\)}, '\1')
         .gsub(%r{\[([^\]]*?)\]\((https?://[^\s)]+)\)}) { link_text(Regexp.last_match(1), Regexp.last_match(2)) }
         .gsub(%r{\*?(https?://[^\s)*]+)\*?}, '\1')
-        .gsub(/\#{1,6}\s*/, '')
+        .gsub(/^[ \t]*\#{1,6}[ \t]+/, '')
         .gsub('**', '*')
   end
 

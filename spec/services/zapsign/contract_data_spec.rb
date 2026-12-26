@@ -24,6 +24,13 @@ RSpec.describe Zapsign::ContractData do
     expect(result).not_to have_key('plano_movel')
   end
 
+  it 'writes the loyalty benefit, the most fine and the chip replacement in reais too' do
+    result = values({ 'valor_beneficio_fidelidade' => '500', 'multa_maxima_rescisao' => 'R$ 500', 'movel_reposicao_chip_valor' => '15.5' },
+                    'combo')
+
+    expect(result).to include('valor_beneficio_fidelidade' => '500,00', 'multa_maxima_rescisao' => '500,00', 'valor_reposicao_chip' => '15,50')
+  end
+
   it 'fills the mobile part with its defaults' do
     combo = values({ 'movel_apps_ilimitados' => 'WhatsApp, Waze', 'movel_nome_plano' => '20GB', 'portabilidade_solicitada' => 'false' }, 'combo')
     mobile = values({ 'valor_mensal' => 'R$ 1.049,90', 'modalidade' => 'Fatura' }, 'movel')
