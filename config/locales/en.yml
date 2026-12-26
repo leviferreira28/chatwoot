@@ -869,7 +869,7 @@ en:
   whatsapp_qr:
     alerts:
       email_subject: 'WhatsApp %{inbox} was disconnected'
-    location_request_steps: 'In WhatsApp: tap the clip 📎 › Location › Send your current location.'
+    location_request_steps: 'In WhatsApp: tap the clip 📎 › Location › 📍Send current location.'
     license:
       already_active: 'This engine is already activated'
     errors:
@@ -985,7 +985,7 @@ en:
         description: Puts WhatsApp's "Send location" button on your next reply. Use it when asking for the installation's location or address; your reply makes the request.
         rules: Sends nothing by itself. The agent's next reply asks for the location or the address in text; on the official API the button follows it in a balloon of its own (WhatsApp Web shows it as unsupported).
         simulado: "Simulation: the next reply would carry the Send location button."
-        pronto: "In your next reply, ask for the location (on the phone: 📎 › Location › Send current location) or the full address (street, number, district, city and ZIP) in a short message. On the official API the system then sends the Send location button: do not mention it."
+        pronto: "In your next reply, ask for the location (on the phone: 📎 › Location › 📍Send current location) or the full address (street, number, district, city and ZIP) in a short message, on separate lines. On the official API the system then sends the Send location button: do not mention it."
       consultar_base_conhecimento:
         description: Searches the company knowledge base (plans, prices, procedures, support) by the words of what the customer wants to know. Use it before answering about something not in your prompt.
         rules: Only active items in consulta mode, of the agents allowed to read each item (in a test, of every agent). Brings up to 3 items, most similar first.
@@ -1435,7 +1435,7 @@ en:
       deleted: "Contract \"%{contract}\" was deleted in ZapSign"
 
   ai_agents:
-    location_button_text: 'On your phone, just tap the button below to send your current location:'
+    location_button_text: 'On your phone, tap the button below and choose 📍 *Send current location* (live location does not reach us):'
     activity_actor: '%{agent} (AI agent)'
     followup:
       failed: 'Follow-up: the AI did not write the message (every model failed)'

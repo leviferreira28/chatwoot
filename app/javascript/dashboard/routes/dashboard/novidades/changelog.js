@@ -12,6 +12,7 @@ export const CHANGELOG_AREAS = [
 ];
 
 export const CHANGELOG = [
+  { key: 'AI_LOCATION_CURRENT', area: 'SERVICE', date: '2026-12-26' },
   { key: 'CENTRAL_LINK', area: 'SERVICE', date: '2026-12-26', kind: 'fix' },
   { key: 'HUBSOFT_PHONE_OUTDATED', area: 'SERVICE', date: '2026-12-26' },
   { key: 'CONTRACT_SIGNED_ALERT', area: 'SERVICE', date: '2026-12-26' },

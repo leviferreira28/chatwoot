@@ -15,6 +15,10 @@
       "AI": "Artificial intelligence"
     },
     "ENTRIES": {
+      "AI_LOCATION_CURRENT": {
+        "TITLE": "Clearer location request",
+        "TEXT": "Júlia's location request comes on separate lines, with 📍 on \"Send current location\", and the button text says which option to choose. On the official API a live location arrives as \"message unavailable\": Júlia then asks again for the current location or the address, without counting it as an attempt. Update sales agents from the template."
+      },
       "CENTRAL_LINK": {
         "TITLE": "Subscriber portal link",
         "TEXT": "The suggested value for the subscriber portal link in contract models is now the correct HubSoft address."

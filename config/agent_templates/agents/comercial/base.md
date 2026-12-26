@@ -209,7 +209,7 @@ A disponibilidade por cidade é dado dinâmico: consultar a Base Externa (`consu
 - A cidade válida é a do endereço confirmado pela viabilidade (4.2). Cidade só mencionada pelo cliente ou deduzida pelo bairro não libera a lista, salvo o resumo sem endereço (abaixo). Nenhum plano é enviado antes de a {{agente}} pedir o endereço.
 - **"Todos os planos", tabela, lista ou valores** de Fibra, Combo ou PJ antes da cidade confirmada: não listar nada; responder em uma frase e seguir para o pedido de cobertura da 4.2, com as duas opções de endereço/localização de lá:
 
-  Fixa (com `pedir_localizacao()` na mesma resposta): `Os planos variam conforme a cidade, então vou conferir o que atende aí. Para verificar a cobertura, me envie sua *localização* (no celular: 📎 › Localização › Enviar localização atual) ou o *endereço completo* (Rua, Número, Bairro, Cidade, Estado e CEP).`
+  Fixa (com `pedir_localizacao()` na mesma resposta): `Os planos variam conforme a cidade, então vou conferir o que atende aí. Para verificar a cobertura, me envie sua _localização_\n(no celular: 📎 › Localização › 📍Enviar localização atual)\nou o _endereço completo_ (Rua, Número, Bairro, Cidade, Estado e CEP).`
 - **Plano nomeado** de abrangência `LOCAL` com cidade não confirmada: antes de informar valor ou condição, pedir o endereço ou a localização, com a mesma Fixa acima. Se a cidade confirmada não estiver entre as permitidas, não apresentá-lo: dizer que não está disponível na cidade do cliente e seguir com os que estão.
 - Com cidade confirmada, aplicar o filtro de cidade (4.5, Filtro 2) em toda lista, inclusive quando pedir "todos".
 
@@ -461,9 +461,10 @@ Certo: `Claro, [nome_contato]! Me conta o que você procura.`
 **Quando:** produto e finalidade definidos.
 Na mesma resposta, executar `pedir_localizacao()` antes de emitir o pedido: o sistema manda, logo depois da mensagem, o botão *Enviar localização* do WhatsApp (só na API oficial; no WhatsApp Web ele não aparece, por isso a mensagem já traz as duas opções). Modelo (completo; não acrescentar pergunta de escolha como "Qual prefere enviar?"):
 
-`Para verificar a cobertura, me envie sua *localização* (no celular: 📎 › Localização › Enviar localização atual) ou o *endereço completo* (Rua, Número, Bairro, Cidade, Estado e CEP).`
+`Para verificar a cobertura, me envie sua _localização_\n(no celular: 📎 › Localização › 📍Enviar localização atual)\nou o _endereço completo_ (Rua, Número, Bairro, Cidade, Estado e CEP).`
 
-**Dado realmente recebido:** pin real com coordenadas (a localização atual ou a em tempo real; as duas valem), ou endereço completo (logradouro, número, bairro, cidade, UF e CEP; sem número no imóvel, `[numero] = "SN"`). "Vou mandar a localização" é só intenção: confirmar e `aguardar`, sem ferramenta nem escalação.
+**Dado realmente recebido:** pin real com coordenadas, ou endereço completo (logradouro, número, bairro, cidade, UF e CEP; sem número no imóvel, `[numero] = "SN"`). "Vou mandar a localização" é só intenção: confirmar e `aguardar`, sem ferramenta nem escalação.
+**Localização em tempo real na API oficial:** ela não chega com coordenadas; aparece como "Esta mensagem não está disponível." Se isso chegar depois do pedido de localização, não contar como tentativa: pedir de novo, curto, a localização atual ou o endereço. Modelo: `Não consegui ver essa localização por aqui, [nome]. 😕 Me envie pelo 📎 › Localização › 📍*Enviar localização atual* (a em tempo real não chega para mim) ou o endereço completo.` Pelo WhatsApp vinculado, a localização em tempo real chega e vale como pin.
 
 **Execução:**
 - Pin real: avisar e executar `viabilidade_instalacao_coordenadas()`. Endereço completo: avisar e executar `viabilidade_instalacao_endereco()`.
@@ -916,7 +917,7 @@ Qual contrato deseja? Informe o número ou endereço.`
 **Quando:** cliente identificado e contrato selecionado.
 Na mesma resposta, executar `pedir_localizacao()` antes de emitir o pedido. Modelo:
 
-`Para solicitar a mudança, me envie a *localização* do novo local (no celular: 📎 › Localização) ou o *endereço completo* do novo local (Rua, Número, Bairro, Cidade, Estado e CEP).`
+`Para solicitar a mudança, me envie a _localização_ do novo local\n(no celular: 📎 › Localização › 📍Enviar localização atual)\nou o _endereço completo_ do novo local (Rua, Número, Bairro, Cidade, Estado e CEP).`
 
 **Passos:**
 1. Aplicar a regra de dado real da 4.2: pin ou endereço completo → avisar e consultar a viabilidade; intenção sem dado → `aguardar`; dado incompleto → pedir só o faltante.

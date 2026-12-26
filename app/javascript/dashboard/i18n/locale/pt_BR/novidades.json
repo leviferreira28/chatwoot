@@ -15,6 +15,10 @@
       "AI": "Inteligência artificial"
     },
     "ENTRIES": {
+      "AI_LOCATION_CURRENT": {
+        "TITLE": "Pedido de localização mais claro",
+        "TEXT": "O pedido de localização da Júlia vem em linhas separadas, com 📍 em \"Enviar localização atual\", e o texto do botão diz qual opção escolher. Na API oficial a localização em tempo real chega como \"mensagem não disponível\": nesse caso a Júlia pede de novo a localização atual ou o endereço, sem contar como tentativa. Atualize os agentes comerciais pelo modelo."
+      },
       "CENTRAL_LINK": {
         "TITLE": "Link da Central do Assinante",
         "TEXT": "O valor sugerido para o link da Central do Assinante nos modelos de contrato agora é o endereço correto do HubSoft."
